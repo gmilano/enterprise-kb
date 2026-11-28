@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 
 # 📡 Tendencias — Enterprise
@@ -3321,3 +3321,87 @@ humana **tiene hoy una sola opción abierta y mantenida para la segunda mitad**,
 > **Oportunidad, no lamento:** el *fork* de Dispatch es viable (Apache-2.0, y su README invita
 > explícitamente a forkear). Pero **es asumir mantenimiento y hay que cotizarlo como tal**, no
 > presentarlo como «reutilizamos un proyecto de Netflix».
+
+
+## Vigesimoséptimo pase — 2026-11-28 — el límite del cambio: 2026 es el año en que «quién aprobó esto» dejó de ser una pregunta de auditoría y pasó a ser un requisito de construcción
+
+### 46. El expediente del cambio es el segundo límite que una ley nombra literalmente — y el método no está normalizado
+
+El pase 26 encontró que **el interruptor** era el único de 26 límites que una ley nombraba de forma
+literal (art. 14(4)(e), *stop button*). **Ya son dos.** El **art. 12 del AI Act** exige que los
+sistemas de alto riesgo estén **construidos** para **registrar eventos automáticamente durante todo
+su ciclo de vida**, y que esos registros permitan identificar **«situaciones de riesgo o
+modificaciones sustanciales»**, el seguimiento post-comercialización y la supervisión del *deployer*.
+El **art. 19** obliga al proveedor a **conservarlos**.
+
+**La palabra cara es «automáticamente».** La lectura dominante es que **excluye la documentación
+manual**, lo que invalida de un golpe el método real de la mayoría de los clientes: la carpeta de
+capturas de pantalla. Kognitos lo dice en la versión de auditoría financiera:
+*«capturas de pantalla en una carpeta compartida no sobrevivirán a un ciclo de auditoría 2026»*.
+
+**Y aquí está la oportunidad, que es estructural y no coyuntural:** **no existe norma técnica
+final.** Los borradores son **prEN 18229-1** e **ISO/IEC DIS 24970**, y **ninguno está completo**.
+**Deber con fecha + método sin estándar es exactamente la configuración en la que se paga a un
+integrador**, porque quien define el formato de evidencia primero fija el de su cliente.
+
+> **Fechas, con el conflicto registrado y sin reconciliar:** la lectura del **art. 113** da
+> **2027-12-02 (Anexo III)** y **2028-08-02 (Anexo I)**. Una fuente de baja calidad afirma
+> obligaciones plenas desde **2026-08-02**: **se registra y se rechaza como poco fiable.** Coincide
+> con lo que esta KB ya sostenía.
+
+**So what:** dejar de vender «cumplimiento del AI Act» y empezar a vender **el expediente**. El
+cliente ya tiene el deber (SOX ITGC en NA, art. 12 + NIS2 en EMEA); lo que no tiene es el artefacto
+que lo demuestra sin intervención humana.
+
+### 47. La misma función cambia de licencia según **qué** inventaría, y eso decide si se puede forkear
+
+Medido este pase sobre 10 plataformas con licencia leída byte a byte: **la fuente de verdad es
+permisiva cuando el activo es una red y copyleft cuando es el negocio.**
+
+- **Red → permisiva y a escala:** `netbox-community/netbox` **Apache-2.0, 21.963 ★** (el artefacto
+  más estrellado de todo el plano), `nautobot/nautobot` Apache-2.0, `opsmill/infrahub` Apache-2.0.
+- **Activos y servicios → copyleft:** `grokability/snipe-it` **AGPL-3.0, 15.278 ★**,
+  `openspug/spug` AGPL-3.0 11.122 ★, `glpi` GPL-3.0, `veops/cmdb` AGPL-3.0, `Combodo/iTop` AGPL-3.0.
+- **Las dos excepciones permisivas:** `allegro/ralph` **Apache-2.0, 2.533 ★** (origen EMEA) y
+  `TencentBlueKing/bk-cmdb` **MIT, 5.772 ★** (origen APAC, y **la API lo reportaba `NOASSERTION`**).
+
+**Por qué importa y no es trivia de licencias:** determina **si el artefacto puede entrar en el
+producto del cliente o sólo hablarle por API**. Es la cuarta capa en la que esta KB llega a la misma
+conclusión (tras Odoo/ERPNext, los modelos del pase 12 y Unleash del pase 26): **la capacidad es
+gratis, y lo que se cobra es la integración gobernada.**
+
+**So what:** la pregunta de arranque de un engagement de este plano no es «¿qué CMDB?» sino
+**«¿el inventario que importa es de red o de negocio?»** — porque la respuesta cambia el modelo de
+entrega, no sólo la herramienta.
+
+### 48. Bajo licencia permisiva, **quitar el verbo es un default, no un control** — y la capa de agentes está sana sólo donde el sistema de registro es permisivo
+
+**La corrección al pase 26, y la declara el proveedor.** `netboxlabs/netbox-mcp-server` (Apache-2.0,
+259 ★) es **de sólo lectura por diseño**, y su README dice en la misma frase que es *«hard to misuse
+(read-only by default, no plugin surface)»* y que *«**forking under Apache 2.0 is a first-class
+path** for users who need capabilities beyond the project's scope»*. **Ya existen dos forks
+permisivos independientes que devuelven la escritura**, uno de ellos con **hash de licencia idéntico
+al upstream**. Conclusión (**T102**): la ausencia del verbo **no restringe nada**, porque la licencia
+concede el derecho a añadirlo. **El control exigible es el alcance de la credencial sobre el sistema
+de registro** — y el propio README lo dice: con un token insuficiente *«NetBox rejects the tool
+calls»*. **La negativa la emite el sistema de registro, no la herramienta.**
+
+**Y el segundo patrón, que es el que fija el precio:** *la capa de agentes está sana donde el sistema
+de registro es permisivo y enferma donde es propietario.*
+
+| Sistema de registro | Estado de su capa de agentes |
+|---|---|
+| **NetBox** (Apache-2.0) | **El proveedor mantiene el MCP** (259 ★, commit de hace 3 días) |
+| **Infrahub** (Apache-2.0) | **El proveedor mantiene MCP y *agent skills*** (Apache-2.0 los dos) |
+| **ServiceNow** (propietario) | El más estrellado (**305 ★**) está **dormido 14 meses**; el segundo (**231 ★**) **no es open source** (Elastic 2.0). Lo permisivo y vivo **no pasa de 56 ★** |
+
+**So what:** cuando el sistema de registro del cliente es propietario, **la capa de agente se cotiza
+como construcción**, y la propuesta debe decirlo. El nombre que el cliente encontrará primero en
+GitHub —`echelon-ai-labs/servicenow-mcp`, 305 ★, MIT— es precisamente **el que no hay que proponer**:
+su `pushed_at` dice 2026-04-26 y su último commit es de **2025-10-03**, siete meses de divergencia.
+
+> **El corolario comercial del pase, en una línea:** la decisión de plataforma está resuelta y es
+> gratis; el registro de aprobación está resuelto y es permisivo (**Atlantis, 9.373 ★, Apache-2.0**,
+> que pone la aprobación en el *pull request*); **lo que no existe es el expediente ni una prueba de
+> deriva mantenida** — `snyk/driftctl` (2.663 ★) está **en modo mantenimiento por declaración de su
+> propio README** aunque su metadato diga lo contrario (**T104**).

@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 
 # 🏢 Enterprise KB
@@ -27,50 +27,74 @@ enterprise-kb/
 2. **Proponer solución AI**: `agents/top.md` + `compose/patterns.md`
 3. **Mantenerse al día**: correr `ingest/update.sh` semanalmente
 
-## Estado de la KB — medido, no estimado (vigesimosexto pase, 2026-11-25)
+## Estado de la KB — medido, no estimado (vigesimoséptimo pase, 2026-11-28)
 
 | Medida | Valor |
 |---|---|
 | Archivos de contenido | 9 (8 + README) |
-| Líneas de contenido | **23.154** (+1.048) |
-| Direcciones de repositorio distintas | **796** (+30) |
-| …en `github.com` | 774 |
+| Líneas de contenido | **24.025** (+871) |
+| Direcciones de repositorio distintas | **829** (+33) |
+| …en `github.com` | 807 |
 | …en `gitlab.com` | 22 |
-| Direcciones **probadas** este pase | **29 una a una** — **28 existen** y **1 era una conjetura propia** (`open-feature/flagd-ui`, no existe) · **+60 inventariadas** por listado de organización |
-| …de ellas **nuevas** para la KB | **30** (dedup **medido** antes de escribir: los 27 nombres sondeados dieron **27 ceros**) |
-| Recetas numeradas en `compose/patterns.md` | **56** (+54 a 56) |
-| Tendencias numeradas en `intel/trends.md` | **45** (+42 a 45) |
-| Clases de licencia registradas | **22** (**+1 nueva: FCL-1.0 «Fair Core License, MIT Future»**, cero apariciones antes de este pase) |
-| Formas registradas de equivocarse | **61** (+T98 a T101) |
-| Proyectos parados-o-archivados pero recomendados | **21** (+`grafana/oncall`, +`Netflix/dispatch`, +`open-feature/watchman`) |
-| Filas de tabla / cabeceras / **cabeceras compiladas como dato** | 2.228 / 206 / **0** |
-| Preguntas registradas como **sin resolver** | **25** |
+| Direcciones **probadas** este pase | **30 una a una** — **30 existen (30/30 vivas)**, rama por defecto y licencia **leída byte a byte** · **+5 inventariadas** sólo por API de búsqueda |
+| …de ellas **nuevas** para la KB | **35** (dedup **medido** antes de escribir: las 30 direcciones sondeadas dieron **30 ceros** por nombre completo) |
+| Recetas numeradas en `compose/patterns.md` | **59** (+57 a 59) |
+| Tendencias numeradas en `intel/trends.md` | **48** (+46 a 48) |
+| Clases de licencia registradas | **22** (**+0 — y es un dato**: MPL-2.0 y Elastic License 2.0 **ya estaban**, ver la autocorrección abajo) |
+| Formas registradas de equivocarse | **65** (+T102 a T105) |
+| Proyectos parados-o-archivados pero recomendados | **22** (+`snyk/driftctl`, **en modo mantenimiento declarado por su README, con `archived = false`**) |
+| Filas de tabla / cabeceras / **cabeceras compiladas como dato** | 2.724 / 2 / **0** |
+| Preguntas registradas como **sin resolver** | **28** (+3: la fecha del art. 12, las concreciones NIS2 por Estado miembro, y el cero de oferta LATAM) |
 
-> **Nota de instrumentación: este pase añadió un tercer carril y con él se cierra el conjunto.**
-> Sigue vigente lo del pase 24 (`api.github.com` y `github.com` por `curl` → **403**; `HEAD`
-> bloqueado, **verificar con GET**) y lo del pase 25 (**`WebFetch` sí alcanza el HTML de
-> `github.com`** y devuelve estrellas, licencia de *sidebar* y badge «Public archive» **con fecha**;
-> y `orgs/<org>/repositories?type=source` da la organización entera **paginando a 30** — la
-> página 2 es donde estaban **los 5 archivados de 60** en `open-feature`). **Lo nuevo:**
-> **`git clone --bare --depth 1 --filter=blob:none` + `git ls-tree -r --name-only HEAD` da el
-> árbol de ficheros completo sin descargar contenido**, y es **el único instrumento que resuelve
-> «permisiva excepto estos directorios»**: así se midió que GrowthBook tiene **289 ficheros
-> propietarios de 7.020** y que el `ee/` de Keep son **13 de 2.755**. Con `git log -1 --format=%cI`
-> sobre el mismo clon, y `git ls-remote --symref` para la rama por defecto, el conjunto queda
-> completo **sin API**: existencia + rama + licencia byte a byte + **árbol** + fecha real de commit
-> + estrellas + bandera de archivo.
+> **Nota de instrumentación: este pase NO añadió carril, y confirma que el conjunto del pase 26 ya
+> estaba completo.** Se usaron los cuatro: `git ls-remote --symref` (existencia + rama por defecto),
+> `raw.githubusercontent.com` (licencia byte a byte), `git clone --bare --depth 1
+> --filter=blob:none` + `git log -1 --format=%cI` (**fecha real de commit**, el árbitro de T98) y
+> `gh api search/repositories` (estrellas + SPDX + `pushed_at`). **Lo que sí cambia es la escalera de
+> nombres de licencia: debe incluir minúsculas** (`license`, `license.txt`, `license.md`), porque
+> `raw.githubusercontent.com` **distingue mayúsculas** y `Combodo/iTop` sirve su AGPL-3.0 en
+> `license.txt` — **1 de 30, y era el único repo donde el fallo cambiaba el veredicto** (T105).
 >
-> **Tres correcciones de contabilidad, porque los números de esta KB sólo valen si se corrigen.**
-> (1) El bloque de estado anterior era del **pase 24**: el **pase 25 empujó contenido sin
-> actualizarlo**, así que los deltas de esta tabla se miden contra el árbol real, no contra la
-> tabla anterior. (2) El contador de direcciones devolvió **797** y el valor correcto es **796**:
-> incluía `github.com/orgs/open-feature`, que es **un listado de organización usado como
-> instrumento, no un repositorio**. (3) **Las 29 direcciones probadas una a una y los 60
-> repositorios inventariados por organización son dos niveles de evidencia distintos y no se
-> suman**; los 13 SDKs de OpenFeature se nombran **en prosa y no como enlace**, y por eso **no
-> entran en el recuento de direcciones** — la misma causa que produjo la discrepancia de uno en el
-> pase 24.
+> **Y una advertencia de instrumento que esta KB debe dejar de repetir: `pushed_at` y `SPDX` de la
+> API fallaron otra vez, en direcciones opuestas.** `NOASSERTION` escondió **tres licencias
+> reales** (`bk-cmdb` = **MIT**, `infrahub-skills` = **Apache-2.0**, `nautobot-app-golden-config` =
+> **Apache-2.0** en forma corta de 591 B) **y acertó una vez** (`aartiq/servicenow-mcp` = **Elastic
+> License 2.0**). Y `pushed_at` **sobreestimó la vida de la fila más estrellada de ServiceNow en 7
+> meses** (`echelon-ai-labs/servicenow-mcp`: `pushed_at` 2026-04-26, **último commit 2025-10-03**).
 >
+> **Dos autocorrecciones, hechas antes de publicar y contra el propio HEAD.** (1) Este pase redactó
+> **MPL-2.0 como «clase de licencia nueva»** en tres ficheros; un `grep` contra `HEAD` encontró
+> **43 apariciones previas** (`priyankark/a11y-mcp`, `coqui-ai/TTS`) y **las tres afirmaciones se
+> corrigieron**: es nueva sólo *sobre un motor de infraestructura*. (2) Redactó **ELv2 como «la
+> primera licencia que tarifa el modelo de entrega»**; la KB **ya tenía ELv2** (`invoiceninja`, con
+> la nota «prohíbe *hosted or managed service*») **y ya exigía leer BSL 1.1 «contra el modelo de
+> entrega concreto»**. Lo que queda en pie —y es más pequeño y verdadero— es **la mitad
+> afirmativa**: es la primera cabecera ELv2 que **autoriza expresamente la entrega a clientes**.
+> **La regla de la casa funcionó: medir contra HEAD antes de reclamar una novedad.**
+>
+> **Nota de contabilidad.** El bloque anterior declaraba **796** direcciones (**774** en GitHub); el
+> mismo `grep` con el que se midió **este** bloque da **772** para ese `HEAD`. **La diferencia de 2
+> es de método de recuento, no de contenido**, y el delta real de este pase es **+33 direcciones
+> distintas**. De las **35 nuevas**, **30 se probaron una a una** (ls-remote + licencia byte a byte)
+> y **5 sólo constan por API de búsqueda** (`netbox-docker`, `pynetbox`, `openspug/spug`,
+> `opendevops-cn/opendevops`, `znuny/Znuny`): **son dos niveles de evidencia distintos y no se
+> suman.** `orchesterra/cloud-drift-report` se nombra **en prosa y no como enlace**, y por eso **no
+> entra en el recuento** — la misma regla de los pases 24 y 25.
+>
+> **Lea esto antes de prometer que un cambio es auditable.** Veintiséis pases construyeron
+> veintiséis límites. El vigesimoséptimo construye **el del cambio** —qué existe, quién lo aprobó,
+> qué prueba que nada más se movió— y encuentra que **la plataforma está resuelta y es gratis**
+> (NetBox **Apache-2.0, 21.963 ★**, el artefacto más estrellado del plano), **el registro de
+> aprobación está resuelto y es permisivo** (Atlantis **Apache-2.0, 9.373 ★**, que pone la
+> aprobación en el *pull request*), **y lo que no existe es el expediente**. El artefacto mejor
+> documentado del mundo para producirlo es el *SOX Change Management Testing Agent* de Microsoft, y
+> **es cerrado**. Dos reglas para llevarse: **(a) la fuente de verdad es permisiva cuando inventaría
+> una red y copyleft cuando inventaría el negocio** —`allegro/ralph` (Apache-2.0, EMEA) y `bk-cmdb`
+> (MIT, APAC) son las dos únicas excepciones a escala—; **(b) bajo licencia permisiva, quitar el
+> verbo de escritura es un DEFAULT, no un CONTROL** (T102): el propio README de NetBox invita al
+> fork, dos forks ya devolvieron la escritura, **y el control exigible es el alcance del token sobre
+> el sistema de registro**, que es lo único que un fork no se puede conceder a sí mismo.
+
 > **Lea esto antes de prometer que un agente se puede apagar.** Veinticinco pases construyeron
 > veintiséis límites —lectura, escritura, procedencia, contención, borrado, pesos, accesibilidad,
 > consumo, idioma, documento fiscal, calendario, sistema heredado, ciclo de vida, voz, tenencia,

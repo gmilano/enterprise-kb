@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 
 # 🏗️ Repos fundacionales — Enterprise
@@ -3787,3 +3787,50 @@ conviven en esta tabla y **sólo uno se detecta leyendo `LICENSE`**.
 > resilience4j y Polly apagan lo que **se está rompiendo ahora** y nadie ha mirado todavía. El
 > art. 14(4)(e) pide lo primero. Un sistema que sólo tiene lo primero **se cae igual**, sólo que
 > con un humano mirando.
+
+
+## El límite del cambio — la fuente de verdad, el registro de aprobación y la prueba de deriva (añadido en el vigesimoséptimo pase, 2026-11-28)
+
+**El hallazgo estructural del pase, y no es una impresión:** *la misma función —decir qué existe—
+es permisiva cuando el activo inventariado es una **red** y copyleft cuando es el **negocio**.*
+
+### Fuente de verdad de red — permisiva y a escala
+
+| Repo | Licencia **leída byte a byte** | ★ | Rama | Último commit | Nota |
+|---|---|---|---|---|---|
+| [netbox-community/netbox](https://github.com/netbox-community/netbox) | **Apache-2.0** (10.174 B, `0d542e0c8804`) | **21.963** | `main` | 2026-11-26 | **El artefacto más estrellado de todo el plano**, y es permisivo. Su propia descripción dice *"Open source under Apache 2"*. |
+| [nautobot/nautobot](https://github.com/nautobot/nautobot) | **Apache-2.0** (10.174 B, **`0d542e0c8804`** — hash idéntico a NetBox) | 1.651 | **`develop`** | 2026-11-28 | *Network Source of Truth & Network Automation Platform*. El hash idéntico delata el linaje: **Nautobot nace de NetBox y heredó el aviso literal**. |
+| [opsmill/infrahub](https://github.com/opsmill/infrahub) | **Apache-2.0** (11.340 B, `ec640eee4c55`) | 555 | **`stable`** | 2026-11-28 | Plataforma **basada en grafo con control de versiones y flujos CI integrados**: es la única de las tres que trata el cambio como *commit*, no como edición. |
+| [netbox-community/netbox-docker](https://github.com/netbox-community/netbox-docker) | Apache-2.0 | 2.834 | — | 2026-11-26 | Despliegue de referencia. |
+| [netbox-community/pynetbox](https://github.com/netbox-community/pynetbox) | Apache-2.0 | 694 | — | 2026-11-24 | Cliente Python: **la superficie que llama el agente** si no se usa MCP. |
+
+### Fuente de verdad de activos y servicios — copyleft, con **una** excepción permisiva a escala
+
+| Repo | Licencia **leída byte a byte** | ★ | Rama | Nota comercial |
+|---|---|---|---|---|
+| [allegro/ralph](https://github.com/allegro/ralph) | **Apache-2.0** (11.351 B, `2109aae22860`) | 2.533 | **`ng`** | **La única CMDB permisiva a escala para el estado de negocio**, y es **de origen EMEA** (Allegro, Polonia). Último commit 2026-11-23. **Es la respuesta cuando el cliente no puede aceptar AGPL.** |
+| [TencentBlueKing/bk-cmdb](https://github.com/TencentBlueKing/bk-cmdb) | **MIT** (34.497 B, `424306a7ac86`) — la API decía `NOASSERTION` | 5.772 | `master` | **La segunda permisiva, y estaba escondida.** MIT concedido en el **primer párrafo**; los ~34 KB restantes son avisos de terceros. Origen **APAC** (Tencent). |
+| [grokability/snipe-it](https://github.com/grokability/snipe-it) | **AGPL-3.0** (34.519 B, `91b65277959e`) | **15.278** | `master` | El inventario de activos más usado del mundo abierto. **Integrar por API, nunca forkear dentro del producto del cliente.** |
+| [openspug/spug](https://github.com/openspug/spug) | **AGPL-3.0** (SPDX; estrellas y fecha por API) | **11.122** | — | Plataforma de operación ligera con CMDB. Origen APAC. |
+| [glpi-project/glpi](https://github.com/glpi-project/glpi) | GPL-3.0 | 6.680 | — | **Ya estaba en esta KB** como plataforma ITSM; aquí se reencuadra como **el registro de activos y contratos** del plano. |
+| [veops/cmdb](https://github.com/veops/cmdb) | **AGPL-3.0** (34.502 B, `c685f13bb6c2`) | 2.283 | `master` | Origen APAC. **Cinco bytes de diferencia con el MIT de `bk-cmdb`** — ver la refutación de la longitud en `repos/trending.md`. |
+| [Combodo/iTop](https://github.com/Combodo/iTop) | **AGPL-3.0** (34.520 B, `57c8ff33c9c0`, en **`license.txt` minúsculas**) | 1.226 | **`develop`** | CMDB + ITSM. **Estuvo a punto de publicarse como «sin licencia» por el nombre del fichero** (T105). |
+| [edmozley/freeitsm](https://github.com/edmozley/freeitsm) | **MIT** (1.066 B, `324e25179826`) | 140 | `main` | Commit **2026-11-28**. ITSM permisivo, joven y activo: **vale como base de prototipo**, no como sustituto de GLPI/iTop. |
+| [Happy-Technologies-LLC/happycmdb](https://github.com/Happy-Technologies-LLC/happycmdb) | Apache-2.0 (11.232 B, `e8409105f933`) | 7 | `main` | *"graph-based relationship modeling, AI-powered discovery, 43 integrations"*. **7 estrellas: se cita como señal de dirección, no como base de producción.** |
+
+### Registro de aprobación y prueba de deriva
+
+| Repo | Licencia **leída** | ★ | Último commit | Para qué |
+|---|---|---|---|---|
+| [runatlantis/atlantis](https://github.com/runatlantis/atlantis) | **Apache-2.0** (11.357 B, `c71d239df917`) | **9.373** | **2026-11-28** | **El anclaje del registro de aprobación**: la aprobación vive en el *pull request*, que ya es el rastro de auditoría del cliente y ya tiene identidad, revisores y sellos de tiempo. |
+| [opentofu/opentofu](https://github.com/opentofu/opentofu) | **MPL-2.0** (16.048 B, `142b957651ba`) | **31.027** | 2026-11-27 | El motor declarativo. **MPL-2.0 = copyleft por fichero**; la clase **ya estaba en esta KB** (`a11y-mcp`, `coqui-ai/TTS`), es nueva sólo sobre un motor de infraestructura — se puede integrar y distribuir, pero **un fichero MPL modificado sigue siendo MPL**. |
+| [nautobot/nautobot-app-golden-config](https://github.com/nautobot/nautobot-app-golden-config) | **Apache-2.0** (591 B, `108e86d3ebb3`, forma corta) | 129 | 2026-11-13 | **El estado pretendido.** Sin esto, «deriva» no tiene referencia contra la que medirse. |
+| [nautobot/nautobot-app-ssot](https://github.com/nautobot/nautobot-app-ssot) | **Apache-2.0** (591 B, `108e86d3ebb3`) | 63 | 2026-11-20 | Reconcilia varias fuentes en una sola verdad. |
+| [cresta/atlantis-drift-detection](https://github.com/cresta/atlantis-drift-detection) | Apache-2.0 (11.357 B, `c71d239df917`) | 116 | 2026-10-05 | Deriva de Terraform **dentro de Atlantis**: cierra el bucle sin añadir una herramienta nueva. |
+| [annetutil/annet](https://github.com/annetutil/annet) | **MIT** (1.079 B, `c8fc65edd9e8`, titular **YANDEX LLC**) | 201 | 2026-11-27 | Genera, **diffea** y despliega configuración multi-vendor. **El diff es la evidencia.** |
+| [snyk/driftctl](https://github.com/snyk/driftctl) | Apache-2.0 (11.345 B, `d606ffc5fffd`) | 2.663 | 2026-10-20 | **EN MODO MANTENIMIENTO por declaración de su propio README**, aunque `archived = false` y el commit sea reciente (**T104**). **No proponer como vivo**; un fork se cotiza como asumir mantenimiento. |
+
+> **El hueco de esta capa, declarado y no rellenado:** por debajo de `driftctl` sólo hay
+> microproyectos (`orchesterra/cloud-drift-report`, Apache-2.0, **4 ★**, autodenominado *"driftctl
+> alternative"*). **La prueba de «nada más se movió» no tiene hoy anclaje abierto mantenido a
+> escala.** Es la pieza que se construye, y el art. 12 la va a pedir con fecha.

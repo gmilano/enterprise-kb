@@ -1,14 +1,129 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 
 # 📈 Repos trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-11-25 — vigesimosexto pase (latest) — el plano del interruptor: 26 términos medidos en cero, 45 direcciones verificadas, 27 nuevas, y la única ley que nombra el botón
+## 2026-11-28 — vigesimoséptimo pase (latest) — el plano del cambio: 29 términos medidos en cero, 4 trampas de subcadena cazadas, 30 direcciones verificadas y 4 nuevas formas de equivocarse
+
+> **Plano:** la fuente de verdad (qué existe), el registro de aprobación (quién autorizó el cambio) y
+> la prueba de deriva (que nada más se movió). **Virgen medido:** 29 términos en cero sobre 23.154
+> líneas (lista completa en `agents/trending.md` de este mismo pase).
+> **Instrumentación:** `git ls-remote --symref` (existencia + rama por defecto),
+> `raw.githubusercontent.com` (licencia byte a byte),
+> `git clone --bare --depth 1 --filter=blob:none` + `git log -1 --format=%cI` (fecha real de commit),
+> `gh api search/repositories` (estrellas + SPDX + `pushed_at`). **30/30 vivos.**
+
+### La capa de registro del cambio y de la deriva (nuevo en esta KB)
+
+| Repo | Licencia **leída byte a byte** | ★ | Rama | Último commit | Para qué sirve aquí |
+|---|---|---|---|---|---|
+| [runatlantis/atlantis](https://github.com/runatlantis/atlantis) | **Apache-2.0** (11.357 B, `c71d239df917`) | **9.373** | `main` | **2026-11-28** | *Terraform Pull Request Automation*: **pone la aprobación en el PR**, que ya es el rastro de auditoría del cliente. **El anclaje permisivo del registro de aprobación.** |
+| [opentofu/opentofu](https://github.com/opentofu/opentofu) | **MPL-2.0** (16.048 B, `142b957651ba`) | **31.027** | `main` | 2026-11-27 | El motor declarativo, **MPL-2.0 = copyleft *por fichero*** — **y la clase NO es nueva en esta KB**: ya la tenía en `priyankark/a11y-mcp` y `coqui-ai/TTS` (**autocorrección: este pase estuvo a punto de declararla nueva**; es la primera vez sobre un **motor de infraestructura**, nada más). Su `LICENSE` lleva **las dos** líneas de copyright — *"The OpenTofu Authors"* y *"2014 HashiCorp, Inc."*: **el linaje del fork está dentro del propio fichero de licencia.** |
+| [snyk/driftctl](https://github.com/snyk/driftctl) | Apache-2.0 (11.345 B, `d606ffc5fffd`) | 2.663 | `main` | 2026-10-20 | **EN MODO MANTENIMIENTO por declaración de su README**, con `archived = false`. Ver T104. **No recomendar como vivo.** |
+| [cresta/atlantis-drift-detection](https://github.com/cresta/atlantis-drift-detection) | Apache-2.0 (11.357 B, `c71d239df917`) | 116 | `main` | 2026-10-05 | Detecta deriva **de Terraform dentro de Atlantis**: la pieza que cierra el bucle del expediente. |
+| [nautobot/nautobot-app-golden-config](https://github.com/nautobot/nautobot-app-golden-config) | **Apache-2.0** (591 B, `108e86d3ebb3`) — la API decía `NOASSERTION` | 129 | `develop` | 2026-11-13 | **Configuración «de oro»**: estado pretendido vs. estado real. Es el *intended state* del expediente. |
+| [nautobot/nautobot-app-ssot](https://github.com/nautobot/nautobot-app-ssot) | **Apache-2.0** (591 B, `108e86d3ebb3` — mismo hash) | 63 | `develop` | 2026-11-20 | *Single Source of Truth*: reconcilia varias fuentes en una. |
+| [annetutil/annet](https://github.com/annetutil/annet) | **MIT** (1.079 B, `c8fc65edd9e8`, titular **YANDEX LLC**) | 201 | `main` | 2026-11-27 | Genera, **diffea** y despliega configuración multi-vendor. El *diff* es la evidencia. |
+
+### Las cuatro formas nuevas de equivocarse (T102–T105), y tres son fallos que estuvieron a punto de publicarse
+
+### T102 — bajo licencia permisiva, **quitar el verbo es un DEFAULT, no un CONTROL**
+
+El pase 26 cerró con «quitar el verbo, no documentar que no se use», a partir de `open-feature/mcp`.
+Este pase lo acota. `netboxlabs/netbox-mcp-server` es de **sólo lectura por diseño** y **su propio
+README invita al fork**: *"Forking under Apache 2.0 is a first-class path for users who need
+capabilities beyond the project's scope."* Y hay **dos forks permisivos independientes** que
+restituyen la escritura (`skuldgerry/netbox-mcp`, 14 ★, *"comprehensive write operations support"*;
+`thomaschristory/netbox-mcp-server-extended`, 2 ★, **hash de licencia idéntico al upstream**,
+`cfc7749b96f6`). **Conclusión:** la ausencia del verbo no es una restricción, porque la licencia
+concede el derecho a añadirlo. **El control exigible es el alcance de la credencial sobre el sistema
+de registro** —un token de API de sólo lectura— porque es **lo único que el fork no se puede conceder
+a sí mismo**. Extensión directa de T99 (MIT concede el derecho a borrar el verificador) al límite de
+escritura.
+
+### T103 — una licencia puede tarifar el **MODELO DE ENTREGA** y no la funcionalidad
+
+`aartiq/servicenow-mcp` (231 ★, la API decía `NOASSERTION`) es **Elastic License 2.0** y su cabecera
+**permite expresamente** *"use it within your organisation, including **to deliver ServiceNow work
+for your clients**, at no charge"* mientras **prohíbe** *"provide the software to third parties as a
+hosted or managed service"*. **El mismo artefacto es utilizable para consultoría y prohibido para
+servicio gestionado.** Todas las puertas comerciales que esta KB había registrado (T99 clave de
+licencia en runtime, T100 prefijo de directorio, T101 `ee/`) separaban **funciones**; ésta separa
+**formas de facturar**. Regla: **ante ELv2 no se pregunta «qué hace», se pregunta «cómo lo cobramos
+nosotros».**
+
+> **Acotación honesta, medida contra el propio HEAD antes de publicar:** **ELv2 ya estaba en esta
+> KB** (`invoiceninja`, 3.891 B, con la nota «prohíbe *hosted or managed service*») y la KB **ya
+> decía** de BSL 1.1 que *«hay que leerlo contra el modelo de entrega concreto»*. **Así que el
+> principio no es nuevo y T103 no lo reclama.** Lo nuevo es la **mitad afirmativa**: es la primera
+> cabecera ELv2 que esta KB encuentra que **autoriza expresamente la entrega a clientes** — las
+> anteriores sólo se leían por lo que prohibían. Un artefacto **permitido** para consultoría y
+> **prohibido** para servicio gestionado, dicho por la licencia misma.
+
+### T104 — la liveness tiene **tres oráculos** y pueden discrepar los tres; el que manda es la **declaración del mantenedor**
+
+`snyk/driftctl`, 2.663 ★: `archived = false` (**vivo**), `pushed_at` 2026-11-25 y **último commit
+2026-10-20** (**vivo y reciente**) — y **la primera línea del README** dice *"This project is now in
+maintenance mode."* (**muerto**). T98 estableció «cita el commit, el badge es un acto administrativo
+posterior». **Esto lo amplía: el commit tampoco basta.** Un commit reciente es compatible con un
+proyecto que su mantenedor ya declaró cerrado a contribuciones. **Para recomendar a un cliente, el
+oráculo que gobierna es la declaración del mantenedor**, y sólo se ve **leyendo la cabecera del
+README**. Es el espejo del pase 25 (`alephdata/aleph`, *muerto sin decirlo*): aquí está **vivo en el
+metadato y muerto en la prosa**.
+
+### T105 — la escalera de nombres de licencia debe ser **sensible a mayúsculas**, y costó un «sin licencia» falso
+
+`Combodo/iTop` (**1.226 ★**, vivo, rama por defecto `develop`) devolvió **404 en `LICENSE`,
+`LICENSE.md`, `LICENSE.txt`, `COPYING`, `LICENSE-APACHE`, `LICENCE` y `licence`** — siete nombres —
+y **sirve su AGPL-3.0 en `license.txt` en minúsculas** (34.520 B, `57c8ff33c9c0`).
+`raw.githubusercontent.com` **distingue mayúsculas**. Este pase estuvo **a un paso de publicar una
+herramienta ITSM/CMDB viva y correctamente licenciada como «ungranted and live»**, que es la
+acusación más grave que esta KB emite sobre un repo. **Frecuencia medida: 1 de 30** repos usa nombre
+en minúsculas — raro, y cayó justo en el único donde cambiaba el veredicto. **La escalera correcta
+incluye `license`, `license.txt`, `license.md` en minúsculas.**
+
+### Y la refutación más dura del pase: **la longitud del fichero de licencia es activamente engañosa entre FAMILIAS**
+
+T89 (education p965) dijo que la longitud es «una huella débil del *publicador*, nunca un test de la
+*licencia*». **Esto es más fuerte: cuatro ficheros dentro de 23 bytes, tres AGPL-3.0 y uno MIT.**
+
+| Repo | Bytes | sha256_12 | Licencia **real** |
+|---|---|---|---|
+| TencentBlueKing/bk-cmdb | **34.497** | `424306a7ac86` | **MIT** |
+| veops/cmdb | **34.502** | `c685f13bb6c2` | **AGPL-3.0** |
+| grokability/snipe-it | **34.519** | `91b65277959e` | **AGPL-3.0** |
+| Combodo/iTop | **34.520** | `57c8ff33c9c0` | **AGPL-3.0** |
+
+**`bk-cmdb` (MIT) y `veops/cmdb` (AGPL-3.0) difieren en CINCO BYTES y son familias opuestas.** El
+fichero de Tencent concede **MIT en su primer párrafo** y dedica los ~34 KB restantes a avisos de
+terceros (`Apache License` ×6, `Mozilla Public License` ×5, `MIT License` ×5) — el caso espejo de
+`admin-shell-io/aasx-package-explorer` (75.733 B, Apache-2.0, automotive cycle 7). **Procedimiento
+definitivo: leer el PRIMER PÁRRAFO. La longitud no distingue ni familia ni fuerza de copyleft.**
+
+### Y la confirmación de la regla contraria, por segunda vez en dos pases
+
+`nautobot-app-golden-config` y `nautobot-app-ssot` sirven **591 B** y la API dice `NOASSERTION`. Es
+un **grant Apache-2.0 válido** en la forma corta prescrita por el propio licenciante
+(*"Apache Software License 2.0 / Copyright (c) 2026, Network to Code, LLC / Licensed under the Apache
+License, Version 2.0… You may obtain a copy of the License at <URL>"*). **591 B es incluso más corto
+que los 682 B de `samvera/hyku`** que p965 registró. **Un fichero de licencia corto es un motivo para
+LEER, nunca para rechazar** — y cualquier puerta por longitud mínima que esta flota construya
+rechazaría estos dos.
+
+### Ramas por defecto: **7 de 30 no son `main` ni `master`**, y todas llevan su grant
+
+`nautobot/nautobot`, `Combodo/iTop`, `nautobot-app-golden-config`, `nautobot-app-ssot` → **`develop`**;
+`opsmill/infrahub` y `opsmill/infrahub-mcp` → **`stable`**; **`allegro/ralph` → `ng`** (quinto
+nombre de rama por defecto sin barra ni versión que registra la flota, tras `v2`, `dev`, `3.x`,
+`beta`). **Una petición ciega a `raw.../main/LICENSE` habría devuelto 404 en siete repos vivos** y
+los habría anotado como no licenciados.
+
+## 2026-11-25 — vigesimosexto pase — el plano del interruptor: 26 términos medidos en cero, 45 direcciones verificadas, 27 nuevas, y la única ley que nombra el botón
 
 > **Hueco medido antes de escribir, y dedup medido antes de escribir.** Veintiséis términos de la
 > capa sobre **22.106 líneas y 25 pases previos**: `openfeature`, `flagd`, `unleash`, `flipt`,

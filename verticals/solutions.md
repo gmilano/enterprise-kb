@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 
 # 🏭 Verticales de partida — Enterprise
@@ -1500,3 +1500,36 @@ que existe es **una plataforma de *feature flags* a la que se le puede declarar 
 funcionalidad**. Esa es la propuesta honesta, y es más barata y más auditable que construir el
 panel. Lo que Globant aporta es **el mapeo** —capacidad del agente ↔ flag ↔ inquilino ↔ estado
 seguro— y **el estado seguro**, que ninguna de estas plataformas define.
+
+
+## CMDB, gestión de activos y mesa de servicio — las plataformas del límite del cambio (añadido en el vigesimoséptimo pase, 2026-11-28)
+
+Plataformas reales, desplegadas, **customizables con AI por encima** — el criterio de este fichero.
+Todas verificadas vivas el 2026-11-28 con `git ls-remote` y licencia leída byte a byte.
+
+| Plataforma | Repo | Licencia **leída** | ★ | Stack | Qué es y cómo se ataca con AI |
+|---|---|---|---|---|---|
+| **NetBox** | [netbox-community/netbox](https://github.com/netbox-community/netbox) | **Apache-2.0** (10.174 B) | **21.963** | Django + Postgres | **La fuente de verdad de red de referencia del mercado abierto.** Permisiva, así que **se puede forkear y redistribuir dentro del producto del cliente**. El proveedor ya mantiene un **MCP de sólo lectura** (Apache-2.0): el agente consulta el inventario sin tocarlo. |
+| **Nautobot** | [nautobot/nautobot](https://github.com/nautobot/nautobot) | **Apache-2.0** (10.174 B) | 1.651 | Django + Postgres | Alternativa con **ecosistema de *apps*** (golden-config, ssot, device-lifecycle). Rama por defecto **`develop`**. La vía cuando el cliente necesita *intended state* y reconciliación, no sólo inventario. |
+| **Infrahub** | [opsmill/infrahub](https://github.com/opsmill/infrahub) | **Apache-2.0** (11.340 B) | 555 | Grafo + CI | **La única que trata el cambio como un *commit*:** control de versiones y flujos CI integrados sobre los datos de infraestructura. Rama **`stable`**. Tiene MCP (Apache-2.0) y *agent skills* (Apache-2.0) **del proveedor**. |
+| **Ralph** | [allegro/ralph](https://github.com/allegro/ralph) | **Apache-2.0** (11.351 B) | 2.533 | Django | **La única CMDB permisiva a escala para activos de centro de datos y *back office*.** Origen EMEA (Allegro, Polonia). Rama **`ng`**. **Es la respuesta a «no podemos aceptar AGPL».** |
+| **BlueKing CMDB** | [TencentBlueKing/bk-cmdb](https://github.com/TencentBlueKing/bk-cmdb) | **MIT** (34.497 B) | 5.772 | Go + Vue | CMDB de operación a escala de Tencent. **MIT**, concedido en el primer párrafo de un fichero de 34 KB lleno de avisos de terceros. Origen APAC; documentación mayoritariamente en chino — **coste de adopción real para un equipo hispanohablante**. |
+| **Snipe-IT** | [grokability/snipe-it](https://github.com/grokability/snipe-it) | **AGPL-3.0** (34.519 B) | **15.278** | PHP/Laravel | El inventario de activos de TI más desplegado del mundo abierto. **AGPL: integrar por su API, nunca forkear dentro del producto del cliente** (misma regla que Odoo/ERPNext/Unleash en este fichero). Hay **MCP MIT de terceros** (`jameshgordy/snipeit-mcp`, 41 ★) — **la vía correcta**: el agente habla por API y la AGPL no contamina. |
+| **iTop** | [Combodo/iTop](https://github.com/Combodo/iTop) | **AGPL-3.0** (34.520 B, en `license.txt`) | 1.226 | PHP | **CMDB + ITSM en un solo producto**, muy implantado en el sector público y mediana empresa EMEA. Rama **`develop`**. Misma regla AGPL. |
+| **GLPI** | [glpi-project/glpi](https://github.com/glpi-project/glpi) | GPL-3.0 | 6.680 | PHP | *(Ya estaba en este fichero)*. Se reencuadra: además de mesa de servicio, es **el registro de activos y contratos** contra el que un agente de cambio debe reconciliar. |
+| **Znuny** | [znuny/Znuny](https://github.com/znuny/Znuny) | GPL-3.0 | 616 | Perl | Mesa de ayuda (heredero de OTRS). Relevante como **destino del ticket de cambio** cuando el cliente no tiene ServiceNow. |
+| **FreeITSM** | [edmozley/freeitsm](https://github.com/edmozley/freeitsm) | **MIT** (1.066 B) | 140 | — | Commit **2026-11-28**. **Permisivo**, joven. Útil como **base de prototipo o de demo** en una propuesta; no como reemplazo de GLPI/iTop en producción. |
+
+### La regla de licencia de esta capa, dicha sin adornos
+
+**El inventario de red es permisivo; el inventario de negocio es AGPL salvo dos excepciones
+(`allegro/ralph` y `bk-cmdb`).** Consecuencia práctica para una propuesta:
+
+1. Si el cliente quiere **AI sobre su inventario de red** → se construye sobre NetBox/Nautobot/
+   Infrahub con libertad total, incluida redistribución.
+2. Si quiere **AI sobre su estado de activos y servicios** → **Ralph** si puede migrar y necesita
+   permisiva; **integración por API** sobre Snipe-IT/GLPI/iTop si ya los tiene (lo normal).
+3. **Lo que Globant aporta no es la plataforma** —está resuelta y es gratis— **sino el expediente del
+   cambio** (Receta 57): el registro que prueba quién propuso, quién aprobó, cuál era el estado
+   pretendido y qué derivó. Ninguna de estas plataformas lo produce con forma de evidencia, y el
+   **art. 12 del AI Act** lo va a exigir con fecha.

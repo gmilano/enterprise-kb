@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 
 # 🎯 Agentes AI — Enterprise
@@ -1547,3 +1547,71 @@ producto abierto**, y eso la convierte en el entregable de la Receta 54.
 **aplicaba** un flag en el *admission* de Kubernetes, y está **archivado desde el 10-abr-2025**
 y declarado **demo** por su propio README. La evaluación está resuelta; **la aplicación en el
 borde, no.**
+
+
+## Vigesimoséptimo pase — 2026-11-28 — el límite del cambio: la capa de agentes está sana donde el sistema de registro es permisivo y enferma donde es propietario
+
+> **Qué es este límite:** el agente propone cambiar una configuración. Hace falta saber **qué existe**
+> (fuente de verdad), **quién aprobó** el cambio (registro) y **que nada más se movió** (deriva).
+> Es el **segundo** límite de esta KB que una ley nombra literalmente: **art. 12 del AI Act**
+> (registro automático de eventos durante todo el ciclo de vida, y los registros deben permitir
+> identificar **«modificaciones sustanciales»**) y **art. 19** (el proveedor debe conservarlos).
+
+### Las filas reales de esta capa (10 verificadas el 2026-11-28, licencia leída byte a byte, 10/10 vivas)
+
+| Agente / servicio | Repo | Licencia **leída** | ★ | Rama | Último commit | Por qué está aquí |
+|---|---|---|---|---|---|---|
+| **NetBox MCP (proveedor)** | [netboxlabs/netbox-mcp-server](https://github.com/netboxlabs/netbox-mcp-server) | **Apache-2.0** (11.358 B, `cfc7749b96f6`) | **259** | `main` | 2026-11-25 | **De sólo lectura por diseño** y mantenido por el proveedor de la fuente de verdad. La fila de referencia del plano. |
+| NetBox MCP con escritura | [skuldgerry/netbox-mcp](https://github.com/skuldgerry/netbox-mcp) | **Apache-2.0** (11.357 B, `c71d239df917`) | 14 | `main` | 2026-11-21 | Fork que **restituye create/update/delete**. Es la prueba viva de **T102**. |
+| NetBox MCP con escritura | [thomaschristory/netbox-mcp-server-extended](https://github.com/thomaschristory/netbox-mcp-server-extended) | **Apache-2.0** (11.358 B, **`cfc7749b96f6`**, hash idéntico al upstream) | 2 | `main` | 2026-11-05 | *"write-enabled fork… tracks upstream automatically"*. Segundo fork independiente del mismo verbo. |
+| Infrahub MCP (proveedor) | [opsmill/infrahub-mcp](https://github.com/opsmill/infrahub-mcp) | Apache-2.0 (11.340 B, `0bc024cb5c67`) | 10 | **`stable`** | 2026-11-27 | MCP mantenido por el proveedor de Infrahub. |
+| Infrahub *agent skills* | [opsmill/infrahub-skills](https://github.com/opsmill/infrahub-skills) | **Apache-2.0** (10.930 B, `163d01dca875`) — la API decía `NOASSERTION` | 27 | `main` | 2026-11-27 | *Skills* de agente **mantenidas por el proveedor**, no por la comunidad. Poco común en esta KB. |
+| ServiceNow MCP multi-instancia | [Happy-Technologies-LLC/happy-platform-mcp](https://github.com/Happy-Technologies-LLC/happy-platform-mcp) | Apache-2.0 (11.311 B, `0a87a92adc5a`) | 56 | `main` | **2026-11-28** | **La opción ServiceNow permisiva y viva más estrellada.** Multi-instancia. |
+| Snipe-IT MCP | [jameshgordy/snipeit-mcp](https://github.com/jameshgordy/snipeit-mcp) | MIT (1.105 B, `cc0d98de03b1`) | 41 | `main` | 2026-11-16 | Agente sobre el inventario de activos AGPL **sin forkearlo** — integra por API. |
+| ServiceNow MCP (Table API + CMDB) | [jschuller/mcp-server-servicenow](https://github.com/jschuller/mcp-server-servicenow) | MIT (1.070 B, `01350947c7e8`) | 28 | `main` | 2026-11-24 | Permisivo, vivo, y **toca la CMDB explícitamente**. |
+| SQL sobre la CMDB de ServiceNow | [turbot/steampipe-plugin-servicenow](https://github.com/turbot/steampipe-plugin-servicenow) | Apache-2.0 (11.357 B, `c71d239df917`) | 4 | `main` | 2026-11-13 | **La vía de lectura más limpia**: convierte la CMDB en tablas SQL, sin credenciales de escritura. |
+| Automatización SoT para agentes | [freed-dev-llc/argus](https://github.com/freed-dev-llc/argus) | Apache-2.0 (10.763 B, `ba1ff1cfd619`) | 3 | `main` | 2026-11-23 | *"NetBox-backed network source-of-truth automation for MCP coding agents"*. |
+
+### La propiedad de diseño que justifica la primera fila — y la corrección que obliga al pase 26
+
+El README de `netbox-mcp-server` dice que es *"hard to misuse (**read-only by default, no plugin
+surface**)"* **y en la misma frase** que *"**Forking under Apache 2.0 is a first-class path** for
+users who need capabilities beyond the project's scope."* Las dos cosas son ciertas a la vez, y por
+eso **la ausencia del verbo no es un control**: dos forks permisivos ya lo devolvieron. **El control
+es el token** — el paso 1 del propio README pide *"Create a **read-only** API token in NetBox"*, y el
+README remata que una credencial insuficiente *"gets no data, because **NetBox rejects the tool
+calls** made with it"*. **La negativa la emite el sistema de registro, no la herramienta.** Es
+**T102** y es la aportación de este pase a la doctrina del pase 26.
+
+### La trampa de licencia de este pase: el segundo ELv2 de la flota, y separa **cómo facturamos**
+
+[aartiq/servicenow-mcp](https://github.com/aartiq/servicenow-mcp) — **231 ★, el segundo servidor MCP
+de ServiceNow más estrellado**, `NOASSERTION` en la API — es **Elastic License 2.0** (4.751 B,
+`07edea005a23`) y además un **rebrand**: el repo se llama `servicenow-mcp` y la licencia concede
+**«NowAIKit»**. Permite expresamente **entregar trabajo de ServiceNow a clientes sin coste** y
+**prohíbe** ofrecerlo **como servicio alojado o gestionado**.
+
+> **Cómo se lleva a la reunión:** no es «descartado». Es **utilizable en consultoría, prohibido en
+> servicio gestionado**. Si el engagement es *staff + entrega*, entra; si el engagement es *nosotros
+> lo operamos*, no entra. **Hay que leerla con el contrato de Globant delante, no con la
+> arquitectura** — y la novedad no es ese principio (la KB ya lo decía de BSL 1.1 y ya tenía ELv2 en
+> `invoiceninja`), sino que **esta cabecera concede la entrega a clientes de forma expresa**. (T103)
+
+### La fila más estrellada de la capa ServiceNow está **dormida**, y su metadato lo oculta 7 meses
+
+[echelon-ai-labs/servicenow-mcp](https://github.com/echelon-ai-labs/servicenow-mcp) — **MIT**
+(1.076 B, `d7c9161aeaa4`), **305 ★, el más estrellado del nicho**. `pushed_at` dice **2026-04-26**;
+**`git log -1` dice 2025-10-03**, es decir **~14 meses sin commit** y **7 meses de divergencia entre
+los dos indicadores**. No está archivado y no lo advierte. **Clase «divergencia» de p965**, y aquí
+decide una recomendación: es el nombre que un cliente encontrará primero en GitHub y **es el que no
+hay que proponer**.
+
+### El cero de la capa, declarado y no rellenado
+
+**No se localizó ningún agente permisivo, vivo y con tracción que produzca el EXPEDIENTE del cambio**
+—quién propuso, quién aprobó, cuál era el estado pretendido, qué derivó— contra una CMDB o un ITSM.
+El artefacto mejor documentado del mundo para esto es el **«SOX Change Management Testing Agent»** de
+**Microsoft (material interno FY26)**: un agente de extracción de atributos que saca **nombres de
+tester y aprobador y fechas**, y un agente de anotación que **marca dónde se validó cada atributo en
+el ticket de origen**. **Es cerrado.** Duty nombrado + artefacto cerrado = **posición N18 de esta
+KB**: es trabajo de construcción, y se cotiza como tal (Receta 57).

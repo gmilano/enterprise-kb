@@ -1,14 +1,160 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 
 # 📈 Agentes trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-11-25 — vigesimosexto pase (latest) — el límite del interruptor: la capa que apaga al agente existe, es permisiva, y casi no tiene agentes dentro
+## 2026-11-28 — vigesimoséptimo pase (latest) — el límite del cambio: la capa que dice **qué existe** es permisiva cuando el activo es una red y copyleft cuando es el negocio
+
+> Tema: **qué dice con autoridad que una cosa existe, qué registro prueba que el cambio fue aprobado,
+> y qué prueba que nada más se movió.** Veintiséis pases construyeron lo que el agente lee, escribe,
+> firma, envía, con quién trata y cómo se apaga. Ninguno construyó **el expediente del cambio** — y
+> resulta ser **el segundo** de todos estos límites que una ley **nombra literalmente** (el primero
+> fue el interruptor del pase 26, art. 14(4)(e); éste es el **art. 12**, registro automático).
+
+> **Hueco medido antes de buscar, sobre 23.154 líneas y 26 pases previos, y es un cero limpio:**
+> `CMDB` = 0, `configuration item` = 0, `elemento de configuración` = 0, `change advisory` = 0,
+> `maintenance window` = 0, `ventana de mantenimiento` = 0, `ITGC` = 0, `change control` = 0,
+> `control de cambios` = 0, `service catalog` = 0, `catálogo de servicios` = 0,
+> `asset inventory` = 0, `inventario de activos` = 0, `records management` = 0,
+> `netbox` = 0, `nautobot` = 0, `infrahub` = 0, `i-doit` = 0, `snipe-it` = 0, `ralph` = 0,
+> `atlantis` = 0, `runatlantis` = 0, `driftctl` = 0, `opentofu` = 0, `infracost` = 0,
+> `golden config` = 0, `open policy agent` = 0, `openpolicyagent` = 0, `conftest` = 0.
+> **Dedup medido sobre las 30 direcciones nuevas: 30 ceros por nombre completo.**
+>
+> **Y cuatro trampas de subcadena cazadas ANTES de elegir el plano, que es el aporte de método del
+> pase.** `CAB` devolvía **145 apariciones** y habría parecido el término mejor cubierto de la capa:
+> es **ruido español al 100 %** — en**cab**ezado, a**cab**a, **cab**ecera, verifi**cab**le,
+> publi**cab**a. El *Change Advisory Board* no estaba. `iTop` devolvía 12 y **todas eran
+> `GitOps`/`ITOps`**. `nbox` devolvía 4 y **todas eran `inbox-zero`**. `SoD` devolvía ~7 **reales,
+> pero son la prosa del pase 8 sobre escritura en el ERP**, no control de cambios ITGC.
+> `mayan` = 19 sí era Mayan EDMS y por eso **se excluyó** del plano. **Se inspeccionan las
+> coincidencias, nunca el número** — p964 y p965 avisaron de esto y aquí decidió el plano.
+
+### El hallazgo: la misma función cambia de licencia según **qué** inventaría
+
+No es una impresión, son estrellas y licencias leídas byte a byte el 2026-11-28:
+
+| Qué inventaría | Artefacto | Licencia (byte-read) | ★ | Rama |
+|---|---|---|---|---|
+| **Red** | [netbox-community/netbox](https://github.com/netbox-community/netbox) | **Apache-2.0** (10.174 B, `0d542e0c8804`) | **21.963** | `main` |
+| **Red** | [nautobot/nautobot](https://github.com/nautobot/nautobot) | **Apache-2.0** (10.174 B, `0d542e0c8804` — *hash idéntico a NetBox*) | 1.651 | `develop` |
+| **Red / infra** | [opsmill/infrahub](https://github.com/opsmill/infrahub) | **Apache-2.0** (11.340 B, `ec640eee4c55`) | 555 | `stable` |
+| **Activo de negocio** | [allegro/ralph](https://github.com/allegro/ralph) | **Apache-2.0** (11.351 B, `2109aae22860`) | 2.533 | **`ng`** |
+| Activo de negocio | [grokability/snipe-it](https://github.com/grokability/snipe-it) | **AGPL-3.0** (34.519 B, `91b65277959e`) | **15.278** | `master` |
+| Activo + mesa | [Combodo/iTop](https://github.com/Combodo/iTop) | **AGPL-3.0** (34.520 B, `57c8ff33c9c0`) | 1.226 | `develop` |
+| Activo de negocio | [veops/cmdb](https://github.com/veops/cmdb) | **AGPL-3.0** (34.502 B, `c685f13bb6c2`) | 2.283 | `master` |
+| Activo de negocio | [TencentBlueKing/bk-cmdb](https://github.com/TencentBlueKing/bk-cmdb) | **MIT** (34.497 B, `424306a7ac86`) — *la API decía `NOASSERTION`* | 5.772 | `master` |
+| Mesa de ayuda | [edmozley/freeitsm](https://github.com/edmozley/freeitsm) | **MIT** (1.066 B, `324e25179826`) | 140 | `main` |
+| CMDB + grafo | [Happy-Technologies-LLC/happycmdb](https://github.com/Happy-Technologies-LLC/happycmdb) | **Apache-2.0** (11.232 B, `e8409105f933`) | 7 | `main` |
+
+**La regla que sale de aquí y que se lleva a la reunión:** si el inventario del agente es **la red**,
+se puede construir sobre la fuente de verdad **y redistribuirla**. Si es **el estado de activos y
+servicios**, se **integra por API y no se forkea dentro del producto del cliente** — la misma regla
+que esta KB ya aplica a Odoo/ERPNext (pase 1) y a Unleash (pase 26), ahora confirmada en una
+**cuarta** capa. El único CMDB permisivo **a escala** para el estado de negocio es `allegro/ralph`,
+y es **de origen EMEA** (Allegro, Polonia).
+
+### La ley de este pase, y la declara el propio proveedor — corrige al pase 26
+
+`netboxlabs/netbox-mcp-server` (**Apache-2.0**, 11.358 B `cfc7749b96f6`, **259 ★**, commit
+**2026-11-25**) es **de sólo lectura por diseño**. Su README lo dice así:
+
+> *"The server is intentionally simple: easy to get started with, hard to misuse (**read-only by
+> default, no plugin surface**), and easy to fork and adapt. **Forking under Apache 2.0 is a
+> first-class path** for users who need capabilities beyond the project's scope."*
+
+Y **existen ya dos forks permisivos independientes cuyo único propósito es devolver el verbo**:
+
+| Fork | Licencia | ★ | Commit | Qué añade |
+|---|---|---|---|---|
+| [skuldgerry/netbox-mcp](https://github.com/skuldgerry/netbox-mcp) | Apache-2.0 (11.357 B, `c71d239df917`) | 14 | 2026-11-21 | *"comprehensive write operations support — create, update, delete"* |
+| [thomaschristory/netbox-mcp-server-extended](https://github.com/thomaschristory/netbox-mcp-server-extended) | Apache-2.0 (11.358 B, **`cfc7749b96f6` — hash idéntico al upstream**) | 2 | 2026-11-05 | *"write-enabled fork… tracks upstream automatically"* |
+
+**El pase 26 concluyó: «quitar el verbo, no documentar que no se use».** Este pase lo **corrige en su
+alcance**: bajo licencia permisiva **quitar el verbo es un DEFAULT, no un CONTROL** — la licencia
+concede expresamente el derecho a volver a ponerlo, el upstream **lo invita**, y dos forks ya
+aceptaron la invitación. **El control exigible no está en la superficie de herramientas; está en el
+alcance de la credencial sobre el sistema de registro** (un token de API de NetBox de sólo lectura —
+el paso 1 del propio README), porque **eso es lo único que el fork no se puede conceder a sí mismo**.
+Es la misma lógica que T99 («MIT concede el derecho a borrar el verificador») llevada al límite de
+escritura. Queda como **T102**.
+
+### La capa de agentes se parte según **quién posee** el sistema de registro
+
+- **NetBox (fuente de verdad permisiva):** el **proveedor** mantiene el servidor MCP, Apache-2.0,
+  259 ★, commit de hace tres días. La capa está **sana**.
+- **ServiceNow (fuente de verdad propietaria):** los dos líderes están, respectivamente, **dormido**
+  y **fuera del open source**:
+
+| Fila | Licencia **leída** | ★ | Estado real | Veredicto |
+|---|---|---|---|---|
+| [echelon-ai-labs/servicenow-mcp](https://github.com/echelon-ai-labs/servicenow-mcp) | **MIT** (1.076 B, `d7c9161aeaa4`) | **305** — el más estrellado | `pushed_at` = 2026-04-26 pero **último commit 2025-10-03** ≈ **14 meses** | **Dormido.** `pushed_at` **sobreestima su vida en 7 meses** |
+| [aartiq/servicenow-mcp](https://github.com/aartiq/servicenow-mcp) | **Elastic License 2.0** (4.751 B, `07edea005a23`) — la API decía `NOASSERTION` | 231 | Vivo (commit 2026-11-21) | **No es open source**, y además es un **rebrand**: el repo es `servicenow-mcp`, la licencia concede *"NowAIKit"* |
+| [Happy-Technologies-LLC/happy-platform-mcp](https://github.com/Happy-Technologies-LLC/happy-platform-mcp) | Apache-2.0 (11.311 B, `0a87a92adc5a`) | 56 | Commit 2026-11-28 | **Permisivo y vivo** — multi-instancia |
+| [jameshgordy/snipeit-mcp](https://github.com/jameshgordy/snipeit-mcp) | MIT (1.105 B, `cc0d98de03b1`) | 41 | Commit 2026-11-16 | Permisivo y vivo (Snipe-IT) |
+| [jschuller/mcp-server-servicenow](https://github.com/jschuller/mcp-server-servicenow) | MIT (1.070 B, `01350947c7e8`) | 28 | Commit 2026-11-24 | Permisivo y vivo — *Table API, CMDB* |
+| [turbot/steampipe-plugin-servicenow](https://github.com/turbot/steampipe-plugin-servicenow) | Apache-2.0 (11.357 B, `c71d239df917`) | 4 | Commit 2026-11-13 | **SQL sobre la CMDB de ServiceNow** — la vía de lectura más limpia |
+| [opsmill/infrahub-mcp](https://github.com/opsmill/infrahub-mcp) | Apache-2.0 (11.340 B, `0bc024cb5c67`) | 10 | Commit 2026-11-27 | MCP del proveedor, rama `stable` |
+| [opsmill/infrahub-skills](https://github.com/opsmill/infrahub-skills) | **Apache-2.0** (10.930 B, `163d01dca875`) — la API decía `NOASSERTION` | 27 | Commit 2026-11-27 | *Agent skills* mantenidas por el proveedor |
+| [freed-dev-llc/argus](https://github.com/freed-dev-llc/argus) | Apache-2.0 (10.763 B, `ba1ff1cfd619`) | 3 | Commit 2026-11-23 | *"NetBox-backed source-of-truth automation for MCP coding agents"* |
+| [lance0/nbox](https://github.com/lance0/nbox) | Apache-2.0 (11.342 B, `e107adb5172f`, fichero `LICENSE-APACHE`) | 20 | Commit 2026-11-25 | TUI + CLI + MCP sobre NetBox |
+
+**Conclusión comercial, y es la más limpia del pase:** *la capa de agentes está sana donde el sistema
+de registro es permisivo y enferma donde es propietario.* Para **ServiceNow** —el ITSM que el README
+de esta KB nombra— **la vía de lectura permisiva existe y es pequeña (≤56 ★), y la de escritura se
+cotiza como construcción**, no como reutilización.
+
+### El matiz de licencia que decide el modelo de negocio, no la función — **T103**
+
+La cabecera ELv2 de `aartiq/servicenow-mcp` permite **expresamente**:
+
+> *"You may read, run, modify, fork and distribute it, and use it within your organisation,
+> **including to deliver ServiceNow work for your clients, at no charge**"*
+
+y **prohíbe** *"provide the software to third parties as a hosted or managed service"*.
+
+**ELv2 ya estaba en esta KB** (`invoiceninja`) y la KB ya exigía leer BSL 1.1 *«contra el modelo de
+entrega concreto»*, así que el principio **no es un hallazgo**. Lo nuevo es la **mitad afirmativa** —
+la primera cabecera ELv2 que **autoriza expresamente la entrega a clientes**, en vez de limitarse a
+prohibir:
+**utilizable en un engagement de consultoría de Globant, prohibida en un servicio gestionado de
+Globant.** El mismo artefacto, dos veredictos, según cómo se factura. **No se rechaza: se clasifica
+por modelo de entrega.**
+
+### El cero de la capa, declarado y no rellenado
+
+**La herramienta famosa de *drift* está en modo mantenimiento y su metadato no lo dice.**
+`snyk/driftctl` (Apache-2.0, 11.345 B `d606ffc5fffd`, **2.663 ★**): `archived = false`,
+`pushed_at` = 2026-11-25, **último commit 2026-10-20** — y **la primera línea de su README** dice:
+
+> *"This project is now in maintenance mode. We cannot promise to review contributions. Please feel
+> free to fork the project to apply any changes you might want to make."*
+
+Debajo sólo hay microproyectos (`orchesterra/cloud-drift-report`, Apache-2.0, **4 ★**, que se
+autodenomina *"driftctl alternative"*). **Así que la prueba de «nada más se movió» no tiene hoy un
+anclaje abierto mantenido a escala, y se declara como hueco** en vez de rellenarse con una fila
+plausible.
+
+### Qué decirle a un lead de engagement
+
+1. **La decisión de plataforma está resuelta y es gratis** si el inventario es de red (NetBox/
+   Nautobot/Infrahub, Apache-2.0). Si es de activos de negocio, **Ralph es la única permisiva a
+   escala**; el resto es AGPL y se integra por API.
+2. **El registro de aprobación también está resuelto y es permisivo:** Atlantis (9.373 ★,
+   Apache-2.0) pone la aprobación **en el pull request**, que ya es el rastro de auditoría del
+   cliente.
+3. **Lo que no existe es el expediente** (Receta 57) y **la prueba de deriva mantenida**. Eso es lo
+   diferenciado, y el art. 12 lo va a pedir con fecha.
+4. **El control no es la herramienta, es el token** (T102). Si la propuesta dice «el MCP es de sólo
+   lectura», un auditor puede forkearlo en una tarde; si dice «el token es de sólo lectura en el
+   sistema de registro», no.
+
+## 2026-11-25 — vigesimosexto pase — el límite del interruptor: la capa que apaga al agente existe, es permisiva, y casi no tiene agentes dentro
 
 > Tema: **cómo se apaga el agente, para quién, en cuánto tiempo, y qué prueba que estuvo apagado.**
 > Veintiséis pases construyeron lo que el agente lee, escribe, prueba, alcanza, firma, envía y con

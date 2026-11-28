@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 
 # 🗺️ Mapa de mercado — Enterprise
@@ -1090,6 +1090,38 @@ la aprobación hasta el apagado efectivo— como **artefacto de gestión de ries
 *compliance*. Y hay un dato de palanca: **la ruta de salida de `grafana/oncall` es Grafana Cloud
 (SaaS)**, de modo que un cliente de NA que quiera guardia autoalojada **ya tiene un problema de
 proveedor**, y Keep (MIT) es la respuesta.
+
+#### El límite del cambio en NA — se vende sobre SOX/ITGC, no sobre ley de AI (vigesimoséptimo pase, 2026-11-28)
+
+**Ninguna economía norteamericana tiene un estatuto horizontal de AI, así que aquí el expediente del
+cambio no lo pide una ley de AI: lo pide el auditor financiero.** Y la pregunta que define el alcance
+del engagement la formula **PwC** textualmente: *«¿está la capa de orquestación de agentes incluida
+tanto en nuestro alcance de ITGC como en la evaluación SOX?»*. PwC sostiene que **la capa que enruta
+tareas entre agentes debe recibir los mismos controles de gestión de cambios y de acceso que
+cualquier otro sistema financieramente significativo**.
+
+- **BDO:** los dominios ITGC tradicionales **siguen aplicando** a las soluciones de AI, **incluido
+  *program change***, y el auditor debe determinar cómo se trata cada agente dentro del marco ITGC.
+- **Kognitos (vendor, pero el argumento es el correcto):** **un fallo de ITGC invalida la confianza
+  en los controles automatizados y en los informes generados por el sistema que están por encima**;
+  y *«capturas de pantalla en una carpeta compartida no sobrevivirán a un ciclo de auditoría 2026»*.
+- **Microsoft, material interno FY26:** existe ya un **«SOX Change Management Testing Agent»** con un
+  agente de extracción de atributos (**nombres de tester y aprobador, fechas**) y un agente de
+  anotación de evidencia que **marca dónde se validó cada atributo en el ticket de origen**.
+  **Es cerrado** → posición N18: *el deber está nombrado y el artefacto no se puede comprar abierto*.
+- **Dentons (encuesta legal norteamericana):** **muy pocas organizaciones han implantado un sistema
+  de gestión de AI integrado y auditable** — que es, literalmente, el entregable de este plano.
+- Marco general ya sostenido por esta KB y reconfirmado: **America's AI Action Plan (jul-2025)** con
+  postura de habilitación, **los estados como reguladores primarios**, y Deloitte *State of AI 2026*
+  (3.200+ líderes, **175 canadienses**).
+
+> **La oferta en NA:** *inventario de alcance ITGC de la capa agéntica* + *expediente de cambio
+> automatizado*. **No se vende «cumplimiento del AI Act»; se vende que el control de cambios que el
+> cliente ya firma cada trimestre siga sosteniéndose cuando el que cambia la configuración es un
+> agente.** La oferta tiene comprador identificado: **el dueño de SOX, no el CISO ni el CDO.**
+> **Suministro NA:** NetBox Labs y Network to Code son de origen NA, así que **la fuente de verdad
+> permisiva de red es tecnología local** — argumento útil frente a compras conservadoras.
+
 
 ### EMEA
 
@@ -2285,6 +2317,46 @@ ruta de salida **Grafana Cloud IRM**. **Un cliente europeo con requisito de sobe
 de supervisión humana tiene hoy una sola opción abierta y mantenida, y se llama Keep** (MIT
 excepto 13 ficheros de SSO). Esa frase abre una conversación de arquitectura con fecha límite.
 
+#### El límite del cambio en EMEA — la única región donde el expediente lo exige una ley con fecha (vigesimoséptimo pase, 2026-11-28)
+
+**Es el segundo límite de esta KB que una ley nombra literalmente** (el primero fue el interruptor,
+art. 14(4)(e), pase 26):
+
+- **AI Act art. 12 — registro automático.** Los sistemas de alto riesgo deben estar **construidos**
+  para registrar eventos **automáticamente durante todo su ciclo de vida**, y los registros deben
+  permitir identificar **«situaciones de riesgo o modificaciones sustanciales»**, el seguimiento
+  post-comercialización y la supervisión del *deployer*. **Art. 19:** el proveedor **debe
+  conservarlos**. La lectura dominante es que **«automático» excluye la documentación manual** —
+  lo que mata la carpeta de capturas de pantalla.
+- **Y aquí está la oportunidad, porque el método NO está normalizado:** **no existe norma técnica
+  final**. Los borradores son **prEN 18229-1** e **ISO/IEC DIS 24970**, y **ninguno está completo**.
+  **Deber con fecha + método sin estándar = exactamente donde se paga a un integrador.**
+- **Fechas, con el conflicto registrado y SIN reconciliar**, como manda la casa: la lectura del
+  **art. 113** da **2027-12-02 (Anexo III)** y **2028-08-02 (Anexo I)**; una fuente de baja calidad
+  afirma que las obligaciones plenas aplican desde **2026-08-02** y **se registra como poco fiable,
+  no se adopta**. Coincide con lo que esta KB ya sostenía en el pase 26.
+- **NIS2 art. 21(2)(i) nombra la gestión de activos** entre las medidas de gestión de riesgos — es
+  decir, **el inventario es un deber de directiva, no una buena práctica**. *Las concreciones por
+  Estado miembro provienen de blogs de proveedor y se marcan **ATRIBUIDO-NO VERIFICADO**:* el
+  NIS2UmsuCG alemán y un horizonte 2027; Italia (D.Lgs. 138/2024) con reporte desde ene-2026 y
+  medidas base vencidas en oct-2026; y una **remisión de la Comisión de jul-2026 contra Irlanda,
+  España, Francia y Países Bajos** ante el TJUE por transposición incompleta — **no se localizó
+  documento primario**.
+- **Mercado:** **Gartner** cifra el gasto en gobernanza de AI en **492 M USD en 2026** mientras
+  **sólo el 12 %** de las organizaciones tiene estructuras de gobernanza dedicadas; **IDC**: sólo
+  el **9 %** de las organizaciones EMEA obtuvo resultados medibles de la mayoría de sus proyectos de
+  AI; **Veeam**: **88 % ya opera agentes y sólo el 7 % se siente preparado** para gestionarlos
+  (ya sostenido, reconfirmado). **Dinamarca** supera ya la media de adopción empresarial de EE. UU.
+- **Suministro:** **la única CMDB permisiva a escala para activos de negocio es de origen EMEA** —
+  `allegro/ralph` (Apache-2.0, 2.533 ★, Polonia). En una región con requisito de soberanía **eso es
+  un argumento de compra, no un detalle técnico**.
+
+> **La oferta en EMEA:** *expediente de cambio conforme al art. 12*, construido **íntegramente con
+> licencias permisivas** y **autoalojable** (Receta 57). El comprador es el **oficial de riesgo o de
+> cumplimiento**, y el gancho es que **el método no está estandarizado todavía**, así que quien lo
+> defina primero fija el formato de evidencia del cliente.
+
+
 ### APAC
 
 - **Regulatory shape: diverging, and binding in several markets.** South Korea's **AI Basic
@@ -3375,6 +3447,41 @@ señala gobernanza y cumplimiento como freno para escalar, frente al 73% en APAC
 localización, **la cadena de la Receta 54 tiene aquí una ventaja que no tiene en NA: es
 autoalojable de punta a punta y permisiva** (flagd, operador, OFREP, 13 SDKs, Apache-2.0). Ni un
 componente obliga a SaaS, y eso es un criterio de adjudicación en varias de estas jurisdicciones.
+
+#### El límite del cambio en APAC — la sorpresa del pase: **APAC es el lado de la OFERTA** (vigesimoséptimo pase, 2026-11-28)
+
+**Esto invierte el hallazgo habitual de esta KB sobre APAC («deber alto, suministro permisivo
+delgado»).** En este plano, **el mayor patrimonio abierto de CMDB del mundo es chino**:
+
+| Repo | Licencia | ★ | Permisiva |
+|---|---|---|---|
+| [openspug/spug](https://github.com/openspug/spug) | AGPL-3.0 | **11.122** | No |
+| [TencentBlueKing/bk-cmdb](https://github.com/TencentBlueKing/bk-cmdb) | **MIT** | 5.772 | **Sí** |
+| [opendevops-cn/opendevops](https://github.com/opendevops-cn/opendevops) | GPL-3.0 | 4.105 | No |
+| [veops/cmdb](https://github.com/veops/cmdb) | AGPL-3.0 | 2.283 | No |
+
+**Cuatro proyectos, más de 23.000 estrellas sumadas, y sólo UNO es permisivo — y ése estaba
+escondido detrás de `NOASSERTION` en la API.** Lectura: **la oferta existe y es grande; lo escaso no
+es el código sino la licencia utilizable y la documentación en un idioma que el equipo de entrega
+lea.** El coste de adopción de `bk-cmdb` es real y es **lingüístico**, no técnico.
+
+- **Y la cifra de adopción que encaja exactamente con este plano:** **Forrester mide 53 % de
+  adopción de AI predictiva en ITOps y 63 % de genAI en APAC** — **la cifra específica de ITOps más
+  alta que sostiene esta KB**, y ITOps *es* este plano. **Lenovo:** 96 % de las organizaciones APAC
+  aumentará inversión en AI, **+15 % de media en 2026**.
+- **Regulación:** **Corea — AI Basic Act en vigor desde enero de 2026**, con 2026 como periodo
+  piloto y un año de gracia en sanciones (ya sostenido). **Australia creó una Office of AI en
+  jul-2026** para coordinar política. **China** empareja el programa nacional **«AI Plus»** con
+  medidas de gobernanza extensas y **registro obligatorio**. **Singapur** consulta sobre el uso de
+  AI en instituciones financieras — es decir, **el regulador sectorial empieza a fijar el límite**.
+  **Forrester:** la soberanía condicionará la elección de infraestructura de AI en **la mitad** de
+  las empresas.
+
+> **La oferta en APAC:** se vende sobre **coste y soberanía**, no sobre ley. Y hay una jugada
+> específica que ninguna otra región permite: **adoptar `bk-cmdb` (MIT) y vender la localización y la
+> documentación como parte del engagement** — el artefacto es gratis y utilizable, y **la barrera que
+> lo mantiene infrautilizado fuera de China es justo lo que un integrador resuelve**.
+
 
 ### LATAM
 
@@ -4692,6 +4799,40 @@ inconsistentes y de páginas de baja calidad: se omiten deliberadamente en lugar
 (**BSD-3-Clause**, commit 2026-11-21). **No es un detalle menor: el núcleo transaccional de buena
 parte de la banca y los seguros latinoamericanos es .NET**, y la alternativa permisiva existe y
 está viva. Para JVM, `resilience4j` (Apache-2.0, commit 2026-10-30).
+
+#### El límite del cambio en LATAM — **cero medido en la oferta**, dicho como cero y no como silencio (vigesimoséptimo pase, 2026-11-28)
+
+**No se localizó ningún artefacto de CMDB, ITSM o deriva de origen latinoamericano.** Y se dice con
+los términos exactos que se usaron, para que el próximo pase no repita el trabajo: las búsquedas
+**`cmdb inventario activos español`** y **`itsm mesa de ayuda open source`** devolvieron
+**cero repositorios**. Los demás términos del plano (`inventario de activos`, `control de cambios`,
+`ventana de mantenimiento`, `catálogo de servicios`) tampoco devolvieron artefactos regionales.
+**Es un hueco de OFERTA y probablemente de IDIOMA** —el mismo patrón que el pase de energy encontró
+en su capa— **no una medida de la demanda.**
+
+**La demanda, en cambio, está cuantificada, y el número que importa es el de gobernanza:**
+
+- **RSM, *AI Readiness in Latin America 2026*** (encuesta a **más de 400 líderes empresariales**):
+  **~40 % ya implementa AI**, **68 % de esos adoptantes planea expandirla en 12 meses**, y
+  **menos de 1 de cada 5 declara tener un marco formal de gobernanza de AI**.
+  *Fuente única de consultora: indicativo, no bibliografía.*
+- **Baker McKenzie:** **ningún país de la región tiene hoy un régimen de AI plenamente maduro y
+  armonizado** entre sectores. **IBA:** el enfoque regional **sigue el modelo de la UE**, con voces
+  que advierten que copiarlo arriesga sobre-regular.
+- Ya sostenido y reconfirmado: **Uruguay** primer firmante del Convenio Marco del Consejo de Europa;
+  **Perú** con reglamento de su ley de AI publicado en sep-2025; **716 instrumentos en 23 países**
+  (Universidad de los Andes); **LATAM captó 8.200 M USD** de los 190.000 M de inversión privada
+  global en AI en 2025.
+
+> **La inversión que hace esto vendible, y es la misma del pase 26 con otro comprador:** el
+> `<1 de cada 5 con gobernanza formal` junto al `~40 % que ya implementa` **es la cuantificación de
+> la oportunidad**: hay despliegue sin marco. Y el deber llega igualmente **por licitación de
+> exportación** — un proveedor latinoamericano que vende a un cliente europeo **hereda el art. 12 de
+> su cliente**. Así que **el entregable es idéntico al de EMEA (el expediente del art. 12) y el
+> comprador es distinto: el director de exportación o el dueño del contrato, no el oficial de
+> riesgo.** Con la ventaja de que **la plataforma es gratis y permisiva en los dos lados** (NetBox/
+> Ralph/Atlantis), así que el proyecto es de integración y evidencia, no de licencias.
+
 
 ## Posicionamiento Globant
 

@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 
 # 🧩 Patrones de composición — Enterprise
@@ -4134,3 +4134,173 @@ se equivoca en 73 días** (T98).
    **Cotizarlo como adopción de mantenimiento de un proyecto de 6,5k ★ sin aguas arriba**, no como
    reutilización. Es una respuesta legítima; lo que no es legítimo es el presupuesto que la
    presenta como gratis.
+
+
+## Receta 57 — El expediente del cambio: evidencia con forma de art. 12 para un agente que cambia una configuración (added twenty-seventh pass, 2026-11-28)
+
+**El problema.** Un agente propone cambiar una configuración. Para que el cambio sea defendible hace
+falta responder cuatro preguntas **con artefactos, no con prosa**: *¿qué existía?*, *¿quién lo
+aprobó?*, *¿cuál era el estado pretendido?* y *¿qué más se movió?*. El **art. 12 del AI Act** exige
+registro **automático** durante todo el ciclo de vida y que permita identificar **modificaciones
+sustanciales**; **SOX ITGC *program change*** exige lo mismo en NA con otro vocabulario. **Ninguna
+plataforma de este plano produce ese expediente**, y el artefacto mejor documentado del mundo
+(el *SOX Change Management Testing Agent* de Microsoft, FY26) **es cerrado**.
+
+**Toda la cadena es permisiva y autoalojable.** Licencias leídas byte a byte el 2026-11-28.
+
+| Pieza | Artefacto | Licencia | Por qué esta |
+|---|---|---|---|
+| Fuente de verdad (red) | [netbox-community/netbox](https://github.com/netbox-community/netbox) | **Apache-2.0** | 21.963 ★, forkeable y redistribuible |
+| Fuente de verdad (activos de negocio) | [allegro/ralph](https://github.com/allegro/ralph) | **Apache-2.0** | **La única permisiva a escala**; rama `ng` |
+| Estado pretendido | [nautobot/nautobot-app-golden-config](https://github.com/nautobot/nautobot-app-golden-config) | **Apache-2.0** (591 B, forma corta) | Sin *intended state*, «deriva» no tiene referencia |
+| Lectura del agente | [netboxlabs/netbox-mcp-server](https://github.com/netboxlabs/netbox-mcp-server) | **Apache-2.0** | **Sólo lectura por diseño**, mantenido por el proveedor |
+| Registro de aprobación | [runatlantis/atlantis](https://github.com/runatlantis/atlantis) | **Apache-2.0** | **La aprobación vive en el PR**: identidad, revisores y sello de tiempo ya existen |
+| Motor declarativo | [opentofu/opentofu](https://github.com/opentofu/opentofu) | **MPL-2.0** | El `plan` **es** el diff del cambio |
+| Prueba de deriva | [cresta/atlantis-drift-detection](https://github.com/cresta/atlantis-drift-detection) | **Apache-2.0** | Deriva **dentro de Atlantis**, sin herramienta nueva |
+| Reconciliación multi-fuente | [nautobot/nautobot-app-ssot](https://github.com/nautobot/nautobot-app-ssot) | **Apache-2.0** | Cuando hay más de una «verdad» |
+
+**Cómo se cablea.**
+
+```
+  ┌─ 1. LEER ────────────────────────────────────────────────┐
+  │ agente → netbox-mcp-server (Apache-2.0)                  │
+  │ CREDENCIAL: token de API NetBox de SÓLO LECTURA  ← control│
+  │ (NO «el MCP es de sólo lectura» — eso es un default, T102)│
+  └──────────────────────────────────────────────────────────┘
+                      ↓ el agente PROPONE, no aplica
+  ┌─ 2. PROPONER ────────────────────────────────────────────┐
+  │ salida del agente = un PULL REQUEST de OpenTofu/Terraform│
+  │ `tofu plan` = el diff, legible por una persona           │
+  └──────────────────────────────────────────────────────────┘
+                      ↓
+  ┌─ 3. APROBAR (y aquí nace la evidencia) ──────────────────┐
+  │ Atlantis: `atlantis apply` exige aprobación en el PR     │
+  │ → QUIÉN aprobó, CUÁNDO, sobre QUÉ diff: ya es inmutable  │
+  │ SoD: el que propone ≠ el que aprueba (ver Receta/pase 8) │
+  └──────────────────────────────────────────────────────────┘
+                      ↓
+  ┌─ 4. PROBAR QUE NADA MÁS SE MOVIÓ ────────────────────────┐
+  │ golden-config: estado pretendido vs real                 │
+  │ atlantis-drift-detection: deriva fuera del PR = alerta   │
+  └──────────────────────────────────────────────────────────┘
+                      ↓
+  ┌─ 5. EL EXPEDIENTE (lo que se factura) ───────────────────┐
+  │ {ci_id, estado_antes, diff, pr_url, proponente,          │
+  │  aprobador, timestamp_aprobación, intended_state,        │
+  │  resultado_drift, needs_review[]}                        │
+  └──────────────────────────────────────────────────────────┘
+```
+
+**Las cinco reglas que hacen que esto aguante una auditoría.**
+
+1. **El control es el token, no la herramienta** (**T102**). La propuesta nunca debe decir «el MCP es
+   de sólo lectura»: un auditor puede forkearlo en una tarde y los **dos forks permisivos ya
+   existen**. Debe decir **«el token es de sólo lectura en el sistema de registro»**, porque **la
+   negativa la emite NetBox**, no el adaptador.
+2. **El agente propone, nunca aplica.** El verbo de escritura vive en Atlantis, detrás de una
+   aprobación humana. Esto es lo que convierte el art. 14(4)(e) (pase 26) y el art. 12 en **un solo
+   diseño** en vez de dos proyectos.
+3. **Separación de funciones real:** el agente que propone **no** puede ser el que aprueba, y el
+   token del agente **no** tiene permiso de `apply`. Es la regla del pase 8 aplicada a configuración
+   en vez de a datos de negocio.
+4. **El expediente se genera del PR, no del log del modelo.** El PR ya es inmutable, atribuible y
+   sellado en el tiempo; el log del modelo no lo es. **Es la diferencia entre evidencia y telemetría.**
+5. **`needs_review` obligatorio** en cualquier campo que el agente haya inferido (propósito del
+   cambio, criticidad del CI, ventana aplicable). Nunca se emite una afirmación de cumplimiento
+   generada por el modelo sin marca.
+
+**Qué se le dice al cliente.** *«La plataforma y el registro de aprobación ya existen, son permisivos
+y no te los vamos a cobrar. Lo que te falta —y lo que el art. 12 va a pedir con fecha— es el
+expediente, y el método todavía no está normalizado (prEN 18229-1 e ISO/IEC DIS 24970 siguen en
+borrador). Lo definimos nosotros y queda como tu formato de evidencia.»*
+
+---
+
+## Receta 58 — Cotizar la capa de agente de ServiceNow sin mentir: una tabla de decisión por **modelo de entrega** (added twenty-seventh pass, 2026-11-28)
+
+**El problema.** ServiceNow es el ITSM que el README de esta KB nombra, y su capa de agentes abierta
+**parece sana y no lo está**. Lo que un cliente (o un comercial) encuentra en GitHub en treinta
+segundos es exactamente lo que no debe proponerse.
+
+| Fila | ★ | Licencia **leída** | Realidad medida | Veredicto |
+|---|---|---|---|---|
+| [echelon-ai-labs/servicenow-mcp](https://github.com/echelon-ai-labs/servicenow-mcp) | **305** | MIT (1.076 B) | **Último commit 2025-10-03**, `pushed_at` dice 2026-04-26 → **7 meses de divergencia, ~14 meses dormido** | **NO proponer.** Es el primero que aparece buscando |
+| [aartiq/servicenow-mcp](https://github.com/aartiq/servicenow-mcp) | 231 | **Elastic License 2.0** (4.751 B) — API decía `NOASSERTION` | Vivo. **Rebrand**: el repo es `servicenow-mcp`, la licencia concede «NowAIKit» | **Depende del contrato** → ver abajo |
+| [Happy-Technologies-LLC/happy-platform-mcp](https://github.com/Happy-Technologies-LLC/happy-platform-mcp) | 56 | Apache-2.0 | Commit 2026-11-28 | **La mejor opción permisiva viva** |
+| [jschuller/mcp-server-servicenow](https://github.com/jschuller/mcp-server-servicenow) | 28 | MIT | Commit 2026-11-24, *Table API + CMDB* | Viable |
+| [turbot/steampipe-plugin-servicenow](https://github.com/turbot/steampipe-plugin-servicenow) | 4 | Apache-2.0 | Commit 2026-11-13 | **La vía de lectura más limpia: SQL sobre la CMDB, sin credencial de escritura** |
+
+**La tabla de decisión, y es por CÓMO FACTURAMOS — no por qué hace el software (T103).**
+
+```
+¿Cómo entrega Globant este trabajo?
+│
+├─ Consultoría / staff aumentado, el cliente opera
+│    → aartiq/servicenow-mcp (ELv2) ESTÁ PERMITIDO:
+│      su cabecera autoriza EXPRESAMENTE «use it within your
+│      organisation, including to DELIVER SERVICENOW WORK FOR
+│      YOUR CLIENTS, at no charge»
+│    → 500+ herramientas disponibles sin construir nada
+│
+└─ Servicio gestionado / nosotros lo operamos / SaaS
+     → aartiq/servicenow-mcp ESTÁ PROHIBIDO:
+       ELv2 veda «provide the software to third parties as a
+       hosted or managed service»
+     → Vía permisiva: happy-platform-mcp (Apache-2.0) para
+       escritura + steampipe-plugin-servicenow (Apache-2.0)
+       para lectura analítica
+     → Y el delta de funcionalidad se COTIZA COMO CONSTRUCCIÓN
+```
+
+**La regla reutilizable:** **ante una licencia de la familia Elastic/BUSL/FCL no se pregunta «¿qué
+hace?», se pregunta «¿cómo lo cobramos nosotros?»** — un principio que **esta KB ya sostenía** para
+BSL 1.1 e `invoiceninja`. **Lo nuevo aquí es que la licencia CONCEDE la entrega a clientes de forma
+expresa**, de modo que **el mismo artefacto recibe dos veredictos opuestos según el contrato que
+firme Globant**, y el permitido está escrito, no inferido.
+
+> **Y la lectura estratégica, que es la que justifica el precio:** la capa de agentes está sana
+> cuando el sistema de registro es permisivo (NetBox: el **proveedor** mantiene su MCP) y enferma
+> cuando es propietario (ServiceNow: dormido y ELv2). **Cuando el sistema de registro del cliente es
+> propietario, la capa de agente es trabajo de construcción. Decirlo en la propuesta es lo que
+> diferencia una estimación de una sorpresa.**
+
+---
+
+## Receta 59 — La prueba de deriva cuando la herramienta famosa está en modo mantenimiento (added twenty-seventh pass, 2026-11-28)
+
+**El problema.** «¿Qué más se movió?» es la cuarta pregunta del expediente y la que no tiene anclaje.
+`snyk/driftctl` es el nombre que todo el mundo cita (**2.663 ★, Apache-2.0**) y **sus tres oráculos
+de liveness se contradicen**: `archived = false`, último commit **2026-10-20** (reciente) y la
+**primera línea de su README**: *«This project is now in maintenance mode. We cannot promise to
+review contributions. Please feel free to fork the project.»* (**T104**). Debajo sólo hay
+microproyectos: `orchesterra/cloud-drift-report` (Apache-2.0, **4 ★**) se autodenomina
+*"driftctl alternative"*.
+
+**La vía correcta: no añadir una herramienta de deriva, derivar la deriva del motor que ya se usa.**
+
+| Pieza | Artefacto | Licencia | Rol |
+|---|---|---|---|
+| Motor + diff | [opentofu/opentofu](https://github.com/opentofu/opentofu) | **MPL-2.0** | `tofu plan` contra el estado guardado **es** la detección de deriva, sin dependencia extra |
+| Deriva programada | [cresta/atlantis-drift-detection](https://github.com/cresta/atlantis-drift-detection) | **Apache-2.0** | Corre el `plan` periódicamente **dentro de Atlantis** y alerta si algo cambió fuera del PR |
+| Deriva de configuración de red | [nautobot/nautobot-app-golden-config](https://github.com/nautobot/nautobot-app-golden-config) | **Apache-2.0** | Compara estado pretendido vs. real en dispositivos |
+| Diff multi-vendor | [annetutil/annet](https://github.com/annetutil/annet) | **MIT** (titular YANDEX LLC) | Genera y **diffea** configuración cuando el parque no es homogéneo |
+
+**Las tres reglas.**
+
+1. **Nunca presentar `driftctl` como vivo.** Si el cliente ya lo usa, se documenta que está en
+   mantenimiento declarado y se planifica la salida. **Un fork es legítimo pero es asumir el
+   mantenimiento de un proyecto de 2.663 ★ sin upstream, y se cotiza como tal** — exactamente la
+   misma regla que el pase 26 fijó para `Netflix/dispatch`.
+2. **La deriva sin estado pretendido no existe.** Medir «cambios» sin `golden-config` o sin estado de
+   OpenTofu produce ruido, no evidencia. **Primero el *intended state*, después la deriva.**
+3. **Verificar liveness con los tres oráculos, y que mande la declaración del mantenedor**
+   (**T104**): badge de archivado, `git log -1 --format=%cI` **y la cabecera del README**. Este pase
+   los vio discrepar los tres en un solo repositorio.
+
+> **Nota de licencia que hay que llevar a la reunión:** **OpenTofu es MPL-2.0, no Apache-2.0** —
+> copyleft **por fichero**. Se puede integrar, invocar y distribuir con software propietario sin
+> contaminarlo; **pero un fichero MPL que se modifique sigue siendo MPL y hay que publicarlo**. Para
+> el uso de esta receta (invocar el binario) **no hay obligación alguna**; para un *fork* del motor,
+> sí. **No es una clase nueva en esta KB** (ya estaba en `a11y-mcp` y `coqui-ai/TTS`), pero sí es la
+> primera vez que recae sobre un **motor de infraestructura**, y conviene no confundirla con las
+> permisivas al redactar el apartado de licencias de una propuesta.
