@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🗺️ Mapa de mercado — Enterprise
@@ -1122,6 +1122,55 @@ cualquier otro sistema financieramente significativo**.
 > **Suministro NA:** NetBox Labs y Network to Code son de origen NA, así que **la fuente de verdad
 > permisiva de red es tecnología local** — argumento útil frente a compras conservadoras.
 
+
+
+#### El límite del empleado en North America — **la norma que pide el artefacto es la que no se aplica** (vigesimoctavo pase, 2026-11-29)
+
+**El dato que reordena la venta.** La **Local Law 144** de Nueva York es, hasta donde este pase pudo
+medir, **la única norma del mundo que obliga a publicar un artefacto calculable**: tasas de
+selección y de puntuación, *impact ratios* por sexo y por raza/etnia **y también
+interseccionales**, auditados por un **auditor independiente** dentro del año anterior al uso, más
+aviso al candidato. **Y es también la que no se ha aplicado.** La auditoría del **Comptroller del
+Estado de Nueva York (dic-2025**, periodo **jul-2023 → jun-2025)** califica la actuación del
+**DCWP** de **ineficaz** y reporta: **2 quejas** recibidas en dos años, **32 empresas** revisadas,
+**1 incumplimiento** identificado (una corrección posterior precisa «un caso entre las 32», no una
+infracción confirmada), **0 sanciones civiles** y **2 cartas de requerimiento**.
+
+**Illinois es el otro lado de la moneda, y es el que muerde.** **HB 3773 / PA 103-0804**, en vigor
+desde el **2026-01-01**, **no exige auditoría ninguna**: modifica la **Illinois Human Rights Act**
+para convertir en **violación de derechos civiles** el uso de IA que tenga el **efecto** de
+discriminar por clase protegida en decisiones de empleo, **prohíbe usar el código postal como
+proxy** y obliga a **avisar al empleado**. El reglamento de aviso está sin cerrar: el borrador fue
+**retirado el 2026-06-02** y a sep-2026 no había nuevo calendario (una fuente de nov-2026 lo
+describe todavía «en desarrollo»). Sigue vigente además la **AI Video Interview Act** (2020) para
+consentimiento y explicación del análisis de vídeo.
+
+**Conclusión comercial, y es distinta de la que esta KB venía usando para NA.** Los pases anteriores
+vendían el límite sobre **SOX/ITGC** (pase 27) y sobre **responsabilidad civil** (pase 26). Aquí la
+palanca es más dura: **el expediente de sesgo se vende como PRUEBA PARA UN LITIGIO, no como
+cumplimiento administrativo** — la multa de la auditoría es improbable (2 quejas en dos años), la
+demanda bajo Title VII o la IHRA no lo es, y en una demanda el expediente **lo pide la parte
+contraria**. Para el estudio esto cambia quién firma el proyecto: **no el responsable de
+cumplimiento, el abogado laboral y el VP de Talento**.
+
+**Conflictos y huecos declarados, no promediados.** (a) **Las cifras de sanción no coinciden entre
+fuentes**: un calendario de $375 (primera) / $1 350 (segunda) / $1 500 (siguientes) frente a «hasta
+$500 la primera y $500-1 500 después» frente a «hasta **$1 500 por violación y por día**» (DLA
+Piper). (b) Un **acuerdo de $125 000** y el paso del DCWP a **investigaciones proactivas desde
+ene-2026** aparecen **sólo en blogs de proveedor** y **no se pudieron corroborar**: **no se citan a
+un cliente**. (c) **Colorado sigue sin reconciliar** en esta KB: las fuentes mezclan SB 24-205, SB
+25B-004 y SB 26-189 — el pase 26 ya había corregido «litigada hasta desaparecer» por «derogada y
+sustituida, efectiva 2027-01-01», y sigue siendo conflicto abierto. (d) Canadá y México **sin ley
+general de IA**, luego el deber de empleo allí entra por derecho laboral y de datos, no por norma de
+IA. (e) Se buscó y **no se encontró** jurisprudencia 2026 de EE. UU. que haya valorado un
+*impact ratio* producido por una herramienta abierta: **hueco de búsqueda, no de existencia**.
+
+**Mercado, para dimensionar.** North America concentra ~**38,5 %** del mercado de IA empresarial y
+EE. UU. captó **US$159 000 M** (79 % de la inversión global de 2025) — **cifra de un único blog de
+investigación de mercado, indicativa**. Deloitte: dos tercios de las organizaciones reportan mejoras
+de eficiencia y **sólo una de cada cinco** ve aumento de ingresos; Gartner: **22 %** logró escalar IA
+a varias unidades de negocio. **Sobre esa base, un proyecto cuyo entregable es un expediente
+defendible compite bien: no promete ingresos, elimina una pérdida.**
 
 ### EMEA
 
@@ -2357,6 +2406,71 @@ art. 14(4)(e), pase 26):
 > defina primero fija el formato de evidencia del cliente.
 
 
+
+#### El límite del empleado en EMEA — **el aplazamiento del Anexo III no aplazó nada, y España ya obliga por escrito** (vigesimoctavo pase, 2026-11-29)
+
+**Lo primero, porque invalida el plan de proyecto del cliente.** El **Omnibus Digital** —Reglamento
+(UE) **2026/1744**, en vigor el **2026-07-27**— movió las obligaciones de alto riesgo del **Anexo
+III** de agosto de 2026 a **2027-12-02** (Anexo I a agosto de 2028). **El punto 4 del Anexo III es
+empleo y gestión de trabajadores**, así que la lectura inmediata es «hay dos años». **Tres
+instrumentos europeos muerden antes:**
+
+1. **España, RD 723/2026: en vigor el 2026-10-05.** Las empresas deben **informar por escrito a cada
+   empleado** de los algoritmos que intervienen en decisiones que le afectan. Es la **capa
+   individual** que se añade al **derecho colectivo** del **art. 64.4.d del Estatuto de los
+   Trabajadores** (introducido por la **Ley 12/2021**, la «ley rider»), cuyo alcance —y esto es lo
+   que casi todo el mundo lee mal— **no se limita a plataformas: aplica a cualquier empresa de
+   cualquier sector con representación de los trabajadores**. Precedente de aplicación: la
+   Inspección de Trabajo catalana habría multado a Amazon por no entregar información del algoritmo
+   al comité — **fuente única, marcado como no corroborado**.
+2. **Directiva (UE) 2024/2831 (trabajo en plataformas): transposición el 2026-12-02** —**tres días
+   después de este pase**— y la Comisión ha declarado que **no cabe prórroga**. Obliga a declarar
+   los sistemas automatizados de seguimiento y decisión y los datos que recogen, exige **humano en
+   el lazo** para decisiones como la suspensión de cuenta y **prohíbe** tratar emociones y
+   conversaciones privadas. **Las fuentes discrepan sobre quién queda dentro** (algunas sostienen
+   que las reglas de gestión algorítmica alcanzan a todo trabajador; otras insisten en que no todo
+   empleador es una plataforma digital de trabajo) **y sobre el estado de la transposición** (una
+   fuente dice que a may-2026 Francia, Alemania, Países Bajos y Bélgica se habían comprometido sin
+   borrador verificable; otra, que a mediados de 2026 sólo Italia y España tenían borrador). **Se
+   registran ambos conflictos.** Para España se documenta consulta previa del Ministerio de Trabajo
+   del **31-jul al 14-ago de 2026** y **sin proyecto de ley localizado al 2026-10-19**.
+3. **Alemania, § 87(1) nº 6 BetrVG.** Donde hay comité de empresa, introducir o usar **dispositivos
+   técnicos aptos para vigilar conducta o rendimiento** es materia de **codecisión**: no se enciende
+   sin **acuerdo de empresa**. Basta un centro con **5 empleados con derecho a voto** para que pueda
+   existir comité. Encima, el **art. 26(7) del AI Act** obliga al empleador que despliega alto
+   riesgo a **informar a los representantes**. *Conflicto declarado: si el § 90 (configuración del
+   puesto) da codecisión o sólo información y consulta — la lectura conservadora, que es la que
+   sostienen las fuentes más técnicas, es la segunda.* **El paquete de reforma laboral de 2026
+   anunció cambios en derecho de comités y, según CMS, dejó las preguntas de codecisión sobre IA
+   expresamente sin responder.**
+
+**EL NUDO TÉCNICO-JURÍDICO DEL PLANO, Y ES EUROPEO.** Toda métrica de equidad necesita el **atributo
+protegido**; el RGPD lo sella. El **art. 10(5) del AI Act** abre una excepción **estricta** para
+**detectar y corregir sesgos** en sistemas de alto riesgo, con condiciones **cumulativas**: que la
+detección **no pueda lograrse con otros datos, incluidos sintéticos o anonimizados**;
+pseudonimización y seguridad; **sin transferencia a terceros**; supresión al corregir o al vencer la
+retención; y **documentar las razones**. **Y la objeción está publicada y hay que llevarla a la
+reunión:** Engelfriet, *«Permitted by Design? Article 10(5) AIA, Sensitive Data, and the Legal
+Illusion of Bias Correction»*, sostiene que el 10(5) **no es base jurídica autónoma** y debe leerse
+como **derogación dependiente que activa el art. 9(2)(g) del RGPD**, proponiendo limitar su uso a
+casos donde el sesgo sistémico constituya incidente grave. **Consecuencia de arquitectura, no de
+redacción: lo que vuelve defendible la auditoría es computar sin transferir** (Receta 61).
+
+**Normalización: la primera norma armonizada ya existe y no es la que hace falta.** Se publicó **EN
+18286 el 2026-10-14**, y es de **sistema de gestión de calidad** (una fuente única, por verificar en
+el Diario Oficial). La norma de **sesgo** sigue en borrador: **prEN 18229-1** e **ISO/IEC DIS 24970**
+(ya registradas en el pase 27). **Traducción comercial: la presunción de conformidad está
+disponible para el proceso y no para la métrica** — exactamente el hueco que un integrador llena con
+método documentado.
+
+**Mercado.** IDC: sólo **9 %** de las organizaciones EMEA obtuvo resultados medibles de la mayoría de
+sus proyectos de IA en dos años, y el cuello de botella **no es la ambición, es la ejecución**. Una
+encuesta patrocinada (Veeam) da **88 %** con agentes ya operando y **7 %** que se consideran
+preparadas para gestionarlos. OCDE, vía TheNextWeb: **la mitad de las pymes** cita la falta de
+competencias como barrera principal, por delante de la regulación. **Y el dato de 2026 que esta KB
+venía repitiendo con la fecha vieja queda corregido aquí: quien vendía «alto riesgo en agosto de
+2026» ahora vende una fecha equivocada — y quien venda «ya no corre prisa» vende otra.**
+
 ### APAC
 
 - **Regulatory shape: diverging, and binding in several markets.** South Korea's **AI Basic
@@ -3482,6 +3596,62 @@ lea.** El coste de adopción de `bk-cmdb` es real y es **lingüístico**, no té
 > documentación como parte del engagement** — el artefacto es gratis y utilizable, y **la barrera que
 > lo mantiene infrautilizado fuera de China es justo lo que un integrador resuelve**.
 
+
+
+#### El límite del empleado en APAC — **el regulador que abre el dato, y el primer deber de consulta laboral de la región** (vigesimoctavo pase, 2026-11-29)
+
+**El hallazgo regional del pase, porque es el espejo invertido del nudo europeo.** En la UE hay que
+**justificar** el tratamiento del atributo protegido para poder medir el sesgo (art. 10(5), con su
+base jurídica disputada). En **Singapur**, la guía del regulador de datos (**PDPC**) **permite
+expresamente** usar datos personales **para evaluar sesgo**. Mismo problema técnico, permiso
+concedido en vez de condicionado: **una auditoría de sesgo es más fácil de hacer legalmente en
+Singapur que en Europa**, y eso convierte a Singapur en el sitio natural para **construir y validar
+el método** que después se despliega en la UE bajo el 10(5).
+
+**Lo que está en vigor, por país:**
+
+- **Corea del Sur — el único con ley aplicable y la contratación dentro del alcance.** La **Ley
+  Marco de IA** se aplica desde el **2026-01-22** y su categoría de **«IA de alto impacto»**
+  incluye los sistemas usados para **contratación** y otros juicios que afectan materialmente a las
+  personas; 2026 funciona como periodo piloto con **gracia de un año** en sanciones (registrado en
+  el pase 26 y reconfirmado). **Y el dato nuevo: hay un comité tripartito lanzado en mar-2026 que
+  avanza hacia la CONSULTA OBLIGATORIA CON LA REPRESENTACIÓN LABORAL ANTES DE DESPLEGAR IA.** Si se
+  aprueba, sería **el primer deber de consulta laboral por IA de APAC** y el equivalente funcional
+  del § 87 alemán. *Fuentes secundarias; una de ellas afirma además que la ley exige vigilancia de
+  sesgo para alto impacto en contratación y finanzas, y no se pudo confirmar en primario.*
+- **Japón — nada vinculante y el dato manda.** La **AI Promotion Act** (2025) sigue siendo
+  orientación no vinculante; **lo estricto es la APPI** sobre datos de empleados y candidatos.
+  Esta KB vuelve a medir **cero reglas sectoriales de IA** en Japón — el pase 26 ya había
+  corregido cuatro pases de «nada establecido en Japón o Corea» dejando a Corea con ley en vigor y
+  a Japón sin ella, y este pase lo confirma **desde el ángulo del empleo**.
+- **India — sin norma de contratación.** La obligación es la **DPDP Act** con sus **Reglas de 2025**
+  en implantación progresiva y **deberes principales desde may-2027**; sigue en pie la enmienda de
+  reglas de intermediarios para contenido generado por IA (**2026-02-20**, pase 26).
+- **Singapur — el deber llega tarde y el permiso llega ya.** La **Workplace Fairness Act** se espera
+  **desde finales de 2027** para empleadores de **≥25 empleados** (*conflicto declarado: una fuente
+  de proveedor dice 2026/27; la mayoría apunta a finales de 2027*), mientras **AI Verify** sigue
+  siendo **voluntario**. **Y aquí está la oferta: `aiverify-foundation/aiverify` (Apache-2.0) es el
+  único artefacto de este plano respaldado por un regulador** —fundación impulsada por la IMDA— con
+  pruebas de equidad y robustez por plugins. Nota de instrumentación que importa para no
+  descartarlo: su repo principal **lleva 8 meses sin commit en `main`** mientras
+  `aiverify-evals-toolkit` recibió commit el **2026-11-23**: **el proyecto está vivo y el repo
+  central está quieto.**
+
+**La oferta de código del plano también tiene origen APAC, y es la segunda vez que esta KB lo
+mide.** `xt765/ResumeScreening` (**MIT**, 20 ★, documentado en chino) es un cribado de CV con
+LangChain + LangGraph; `shravangithub/AgentATS` (**MIT**) y `recruitops-agent` (**MIT**, 155 ★)
+completan el lado empleador. **Frappe HR (GPL-3.0, 9 124 ★) y Horilla (LGPL-2.1, 1 531 ★) son ambas
+de origen indio** (Frappe Technologies y Cybrosys; coherente con el huso de sus commits, **+05:30**
+en los dos): la vertical de RR.HH. abierta **la está escribiendo APAC**, igual que el pase 27
+midió 23 000 ★ de CMDB chino. **Pero con la misma pega que allí: casi nada es permisivo** (aquí,
+**cero**).
+
+**Mercado.** Lenovo (CIO Playbook 2026): **96 %** de las organizaciones APAC prevé aumentar la
+inversión en IA, **+15 %** de media. Forrester sitúa a **Singapur, Australia, Nueva Zelanda y Corea
+del Sur** por delante de la mayoría de países norteamericanos y europeos en adopción empresarial.
+KPMG: la mayoría de las empresas de Asia-Pacífico sigue en fases iniciales. **La lectura para un
+engagement: la región compra velocidad, y el expediente de empleo se vende como habilitador de
+velocidad —permite desplegar el agente de contratación sin parar el programa—, no como freno.**
 
 ### LATAM
 
@@ -4833,6 +5003,65 @@ en su capa— **no una medida de la demanda.**
 > riesgo.** Con la ventaja de que **la plataforma es gratis y permisiva en los dos lados** (NetBox/
 > Ralph/Atlantis), así que el proyecto es de integración y evidencia, no de licencias.
 
+
+
+#### El límite del empleado en LATAM — **cero medido en oferta, en DOS idiomas, y un derecho que entra por el juzgado** (vigesimoctavo pase, 2026-11-29)
+
+**La oferta es cero y se dice como cero, con los términos exactos.** Búsqueda de repositorios en
+**portugués** —`auditoria de viés IA contratação`— y en **español** —`sesgo algorítmico contratación
+auditoría`—: **0 resultados cada una**. Se midió en los dos idiomas a propósito, porque **T97** nació
+de que el cero de LATAM en el plano de la firma **era del idioma**: allí el portugués devolvió seis
+repos donde el español devolvía cero. **Aquí no: el cero resiste el cambio de idioma.** Los cuatro
+artefactos regulatorios del plano son de autoría estadounidense y coreana. **Dicho de otro modo: la
+región que más va a necesitar el expediente no está escribiendo la herramienta.**
+
+**Pero el derecho sí está, y es más fuerte de lo que esta KB suponía.**
+
+- **Convenio nº 193 de la OIT, adoptado el 2026-06-12** — según la revista del **TST** brasileño, es
+  el **primer instrumento internacional dedicado específicamente a la economía de plataformas**, y
+  trata de forma expresa el **gerenciamento algorítmico**, que automatiza seguimiento, evaluación de
+  desempeño y decisiones antes tomadas directamente por el empleador. **Es la primera norma de
+  alcance global de este plano y nace en el ámbito laboral, no en el de la IA.**
+- **Brasil — LGPD art. 20 y la ANPD subiendo el estándar.** El titular tiene derecho a **revisión de
+  decisiones tomadas únicamente sobre tratamiento automatizado**, **incluidas las que definen perfil
+  profesional**; y la autoridad habría sostenido en **jun-2026** que impugnar una decisión
+  automatizada implica también **comprenderla y oponerse a ella**, no sólo pedir revisión. Límite
+  que conviene decir antes de que lo diga el cliente: **no hay derecho automático al código
+  fuente**. El **PL 2338/2023** sigue **pendiente en la Cámara** (al 2026-09-02) y el proyecto de
+  plataformas también.
+- **Brasil — el riesgo real es el laboral, no el administrativo.** El **STF** debía juzgar el **Tema
+  1.291** —si la **subordinación algorítmica** configura vínculo de empleo— con efecto vinculante
+  sobre **~10 000 procesos**. **El resultado no se pudo verificar y no debe citarse como decidido.**
+  Y desde 2026 la **NR-01** exige evaluar **riesgos psicosociales**, incluida la
+  hiperconectividad: **el seguimiento algorítmico pasa a ser también materia de salud laboral**, un
+  frente que ninguna herramienta de este plano cubre.
+- **Chile** — proyecto de ley de IA en el Senado (**Boletín 16821-19**) y **Ley 21.719** de datos
+  personales con vigencia prevista el **2026-12-01** y una **postergación a oct-2027 en trámite**:
+  *conflicto declarado, y es material para un plan de proyecto chileno*.
+- **México** — **sin ley general de IA**; avanza por sectores y uno de esos frentes es la
+  transparencia laboral. **Cuarta confirmación consecutiva en esta KB.**
+
+**Cómo se vende aquí, y es distinto de NA y de EMEA.** En NA el comprador es el abogado laboral
+(litigio); en EMEA, el responsable de riesgo y el comité de empresa (deber datado). **En LATAM hay
+dos puertas y ninguna es una multa administrativa:** (1) **el juzgado laboral** —si la
+subordinación algorítmica se vuelve vínculo, el expediente de cómo decide el algoritmo es prueba en
+~10 000 procesos—; y (2) **el cliente exportador**, que ya conocemos del pase 26: las obligaciones
+europeas aplican a quien vende en la UE, así que la empresa latinoamericana adopta el expediente
+**para conservar el contrato europeo**, no para obedecer a su regulador. **Mismo entregable, dos
+compradores, ninguno es cumplimiento local.**
+
+**Mercado, con la calidad de fuente marcada.** RSM (encuesta a 400+ líderes, *AI Readiness in Latin
+America 2026*): ~**40 %** ya implementa IA, **68 %** de esos planea ampliar en 12 meses, eficiencia
+como motivación principal (**67 %**) y **menos de 1 de cada 5** con marco formal de gobernanza —**la
+misma brecha que el pase 27 midió y la que justifica el proyecto**. McKinsey/WEF: **1,9-2,3 %** de
+productividad anual y **US$1,1-1,7 billones** de valor potencial, con la adopción temprana
+concentrada en el sector financiero. Thomson Reuters: la región fue el **1,12 %** del gasto mundial
+en IA en 2025. Baker McKenzie: **ningún país** de la región tiene un régimen de IA maduro y
+armonizado; Uruguay sigue siendo el primer firmante regional del convenio del Consejo de Europa y
+Perú tiene reglamento de la Ley 31814 publicado. **Hueco declarado: no se encontró ningún
+instrumento latinoamericano que exija auditoría de sesgo en contratación — es el **tercer pase
+consecutivo** con un cero medido en la región (supervisión humana en el 26, expediente de cambio en
+el 27, auditoría de sesgo en el 28), y se dice como cero.**
 
 ## Posicionamiento Globant
 

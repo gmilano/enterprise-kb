@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🏢 Enterprise KB
@@ -27,60 +27,144 @@ enterprise-kb/
 2. **Proponer solución AI**: `agents/top.md` + `compose/patterns.md`
 3. **Mantenerse al día**: correr `ingest/update.sh` semanalmente
 
-## Estado de la KB — medido, no estimado (vigesimoséptimo pase, 2026-11-28)
+## Estado de la KB — medido, no estimado (vigesimoctavo pase, 2026-11-29)
 
 | Medida | Valor |
 |---|---|
 | Archivos de contenido | 9 (8 + README) |
-| Líneas de contenido | **24.025** (+871) |
-| Direcciones de repositorio distintas | **829** (+33) |
-| …en `github.com` | 807 |
-| …en `gitlab.com` | 22 |
-| Direcciones **probadas** este pase | **30 una a una** — **30 existen (30/30 vivas)**, rama por defecto y licencia **leída byte a byte** · **+5 inventariadas** sólo por API de búsqueda |
-| …de ellas **nuevas** para la KB | **35** (dedup **medido** antes de escribir: las 30 direcciones sondeadas dieron **30 ceros** por nombre completo) |
-| Recetas numeradas en `compose/patterns.md` | **59** (+57 a 59) |
-| Tendencias numeradas en `intel/trends.md` | **48** (+46 a 48) |
-| Clases de licencia registradas | **22** (**+0 — y es un dato**: MPL-2.0 y Elastic License 2.0 **ya estaban**, ver la autocorrección abajo) |
-| Formas registradas de equivocarse | **65** (+T102 a T105) |
-| Proyectos parados-o-archivados pero recomendados | **22** (+`snyk/driftctl`, **en modo mantenimiento declarado por su README, con `archived = false`**) |
-| Filas de tabla / cabeceras / **cabeceras compiladas como dato** | 2.724 / 2 / **0** |
-| Preguntas registradas como **sin resolver** | **28** (+3: la fecha del art. 12, las concreciones NIS2 por Estado miembro, y el cero de oferta LATAM) |
+| Líneas de contenido | **24.964** (+924) |
+| Direcciones de repositorio distintas | **873** (+46) |
+| …en `github.com` | 852 |
+| …en `gitlab.com` | 21 |
+| Direcciones **probadas** este pase | **43 una a una** — **43/43 vivas**, rama por defecto y licencia **leída byte a byte** · **+5 inventariadas** sólo por API de búsqueda (los prototipos de esta semana) · **+1 conjetura propia que 404** |
+| …de ellas **nuevas** para la KB | **46 direcciones distintas**, medidas por diferencia de conjuntos con **el mismo regex** contra `HEAD` (827 → 873), **0 direcciones perdidas** |
+| Recetas numeradas en `compose/patterns.md` | **62** (+60 a 62) |
+| Tendencias numeradas en `intel/trends.md` | **51** (+49 a 51) |
+| Clases de licencia registradas | **23** (**+1: `CATS Public License 1.1a`**, medida en **0** apariciones antes de este pase) |
+| Formas registradas de equivocarse | **70** (+T106 a T110) |
+| Proyectos parados-o-archivados pero recomendados | **27** (+`SeldonIO/alibi`, +`linkedin/LiFT`, +`workforce-data-initiative/skills-ml`, +`MinBZK/algoritmeregister`, +`jinzaix/agentic-recruitment-protocol`) |
+| Filas de tabla / cabeceras / **cabeceras compiladas como dato** | 2.794 / 391 / **0** (detector: toda fila con pinta de cabecera debe ir seguida de separador; se ejecutó sobre los nueve ficheros) |
+| Preguntas registradas como **sin resolver** | **32** (+4: el acuerdo de $125 000 del DCWP, si el deber de informar del art. 26(7) se movió con el Anexo III, el texto del RD 723/2026 español y el resultado del Tema 1.291 del STF) |
 
-> **Nota de instrumentación: este pase NO añadió carril, y confirma que el conjunto del pase 26 ya
-> estaba completo.** Se usaron los cuatro: `git ls-remote --symref` (existencia + rama por defecto),
-> `raw.githubusercontent.com` (licencia byte a byte), `git clone --bare --depth 1
-> --filter=blob:none` + `git log -1 --format=%cI` (**fecha real de commit**, el árbitro de T98) y
-> `gh api search/repositories` (estrellas + SPDX + `pushed_at`). **Lo que sí cambia es la escalera de
-> nombres de licencia: debe incluir minúsculas** (`license`, `license.txt`, `license.md`), porque
-> `raw.githubusercontent.com` **distingue mayúsculas** y `Combodo/iTop` sirve su AGPL-3.0 en
-> `license.txt` — **1 de 30, y era el único repo donde el fallo cambiaba el veredicto** (T105).
+> **Nota de instrumentación: este pase tampoco añadió carril, y usa uno más de los existentes para
+> medir ausencias DENTRO de un repositorio.** Los cuatro de siempre —`git ls-remote --symref`
+> (existencia + rama por defecto), `raw.githubusercontent.com` con la **escalera de 13 nombres
+> incluidas minúsculas** (licencia byte a byte), `git clone --bare --depth 1 --filter=blob:none` +
+> `git log -1 --format=%cI` (**fecha real de commit**) y `gh api search/repositories` con
+> `repo:… fork:true` (estrellas + SPDX + `pushed_at`)— más **`gh api search/code`**, con el que se
+> midió que las cuatro suites de contratación **no contienen el vocabulario de la auditoría**
+> (`"adverse impact"`, `"impact ratio"`, `"selection rate"` → **12 ceros sobre 12 consultas**).
 >
-> **Y una advertencia de instrumento que esta KB debe dejar de repetir: `pushed_at` y `SPDX` de la
-> API fallaron otra vez, en direcciones opuestas.** `NOASSERTION` escondió **tres licencias
-> reales** (`bk-cmdb` = **MIT**, `infrahub-skills` = **Apache-2.0**, `nautobot-app-golden-config` =
-> **Apache-2.0** en forma corta de 591 B) **y acertó una vez** (`aartiq/servicenow-mcp` = **Elastic
-> License 2.0**). Y `pushed_at` **sobreestimó la vida de la fila más estrellada de ServiceNow en 7
-> meses** (`echelon-ai-labs/servicenow-mcp`: `pushed_at` 2026-04-26, **último commit 2025-10-03**).
+> **Y dos avisos de instrumento, uno nuevo y grave.** (1) **`git ls-remote` honra en silencio un
+> nombre muerto**: `pytorch/captum` y `horilla-opensource/horilla` **devuelven éxito y rama por
+> defecto** porque git sigue la redirección, mientras `search/repositories` con `repo:` devuelve
+> **422** — los nombres canónicos son **`meta-pytorch/captum`** y **`horilla/horilla-hr`** (cambió
+> organización **y** nombre). **Un 422 no significa «no existe», significa «ese nombre ya no es el
+> canónico»** (T107, espejo exacto de T94). (2) **`pushed_at` sobreestimó la vida tres veces más**:
+> `aiverify` 7,5 meses, `Workday/ai-conversation-bridge` 3 meses, `skills-ml` 19 meses — y en
+> `aiverify` la actividad está **en otro repo de la misma organización**, que no es lo mismo que
+> estar muerto. **Ramas por defecto: 13 de 43 no son `main`** (una `develop`, una `2.0`, once
+> `master`).
 >
-> **Dos autocorrecciones, hechas antes de publicar y contra el propio HEAD.** (1) Este pase redactó
-> **MPL-2.0 como «clase de licencia nueva»** en tres ficheros; un `grep` contra `HEAD` encontró
-> **43 apariciones previas** (`priyankark/a11y-mcp`, `coqui-ai/TTS`) y **las tres afirmaciones se
-> corrigieron**: es nueva sólo *sobre un motor de infraestructura*. (2) Redactó **ELv2 como «la
-> primera licencia que tarifa el modelo de entrega»**; la KB **ya tenía ELv2** (`invoiceninja`, con
-> la nota «prohíbe *hosted or managed service*») **y ya exigía leer BSL 1.1 «contra el modelo de
-> entrega concreto»**. Lo que queda en pie —y es más pequeño y verdadero— es **la mitad
-> afirmativa**: es la primera cabecera ELv2 que **autoriza expresamente la entrega a clientes**.
-> **La regla de la casa funcionó: medir contra HEAD antes de reclamar una novedad.**
+> **Refutación medida, contra una tentación de esta propia KB: el tamaño del fichero no sirve de
+> huella para Apache-2.0.** Los **17 ficheros MIT** de este pase caen en **1 065-1 168 B**, tercera
+> confirmación del rango conocido; los **11 ficheros Apache** van de **10 758 a 14 103 B** —**3 345 B
+> de rango para el mismo texto**—, los tres inspeccionados **terminan idénticos** (el apéndice está
+> en los tres) y el detector de GitHub marcó `NOASSERTION` en uno de 11 078 B mientras aceptaba uno
+> de 10 758 B. **Para MIT la huella de tamaño es un buen pre-filtro; para Apache hay que leer la
+> cabecera.**
 >
-> **Nota de contabilidad.** El bloque anterior declaraba **796** direcciones (**774** en GitHub); el
-> mismo `grep` con el que se midió **este** bloque da **772** para ese `HEAD`. **La diferencia de 2
-> es de método de recuento, no de contenido**, y el delta real de este pase es **+33 direcciones
-> distintas**. De las **35 nuevas**, **30 se probaron una a una** (ls-remote + licencia byte a byte)
-> y **5 sólo constan por API de búsqueda** (`netbox-docker`, `pynetbox`, `openspug/spug`,
-> `opendevops-cn/opendevops`, `znuny/Znuny`): **son dos niveles de evidencia distintos y no se
-> suman.** `orchesterra/cloud-drift-report` se nombra **en prosa y no como enlace**, y por eso **no
-> entra en el recuento** — la misma regla de los pases 24 y 25.
+> **Recalibración honesta de `NOASSERTION`, que corrige la lectura del pase 27 sin contradecir su
+> medición.** Allí fue **falso 3 de 4** (eran MIT y Apache canónicos con la línea de copyright
+> envuelta); **aquí fue correcto 4 de 4**: BSL 1.1 real, *clickwrap* académico, **fichero de 1 byte**
+> y **doble licencia**. La regla verdadera y más pequeña: **`NOASSERTION` significa «el fichero no es
+> una licencia estándar reconocible», y eso es una orden de leer, no un veredicto** (T108).
 >
+> **Nota de contabilidad.** El bloque anterior declaraba **829** direcciones; **el mismo regex con el
+> que se midió este bloque da 827 para ese `HEAD`**, así que **la diferencia de 2 es de método de
+> recuento, no de contenido** — tercera vez que esta KB registra esa brecha, y la razón de que el
+> delta se calcule **por diferencia de conjuntos y no por aritmética**. `BrianSagini/ai-hiring-bias-detector`
+> (sin fichero de licencia, datos sintéticos) y `dssg/skills-ml` (**conjetura propia que 404**: el
+> repositorio real es `workforce-data-initiative/skills-ml`) **se nombran en prosa y no como enlace,
+> y por eso no entran en el recuento** — misma regla de los pases 24, 25 y 27.
+
+> **Lea esto antes de prometer que un agente puede decidir sobre una persona.** Veintisiete pases
+> construyeron veintisiete límites —lectura, escritura, procedencia, contención, borrado, pesos,
+> accesibilidad, consumo, idioma, documento fiscal, calendario, sistema heredado, ciclo de vida,
+> voz, tenencia, remitente, firma, contraparte, interruptor y cambio— **y ninguno preguntó a quién
+> afecta la decisión**. Medido antes de buscar sobre **24.040 líneas**: `Local Law 144` **0** ·
+> `bias audit` **0** · `auditoría de sesgo` **0** · `adverse impact` **0** · `four-fifths` **0** ·
+> `EEOC` **0** · `Title VII` **0** · `platform work` **0** · `2024/2831` **0** ·
+> `algorithmic management` **0** · `works council` **0** · `comité de empresa` **0** ·
+> `GDPR art. 22` **0** · `profiling` **0** · `fairlearn` **0** · `aif360` **0** · `fairness` **0** ·
+> `equidad` **0** · `disparate impact` **0** · `OrangeHRM` **0** · `OpenCATS` **0** — **36 términos
+> en cero**, mientras **`Annex III` aparecía 20 veces**: esta KB citó la lista de alto riesgo veinte
+> veces **sin abrir nunca su punto 4, que es empleo**, y ya sabía evaluar modelos (`giskard` 45,
+> `promptfoo` 26, `langfuse` 25). **Sabía medir un modelo antes de saber auditar una decisión sobre
+> una persona.**
+>
+> **EL HALLAZGO DEL PASE: ES EL PRIMER LÍMITE DE LA SERIE DONDE EL RETRASO DE LA LEY DE IA NO MUEVE
+> LA FECHA.** El **Omnibus Digital** —Reglamento (UE) **2026/1744**, en vigor el **2026-07-27**—
+> movió el **Anexo III** a **2027-12-02**, y el punto 4 del Anexo III **es** empleo; la conclusión
+> natural del cliente («tengo dos años») **es falsa y se refuta con cuatro fechas anteriores**:
+> **RD 723/2026** español **en vigor el 2026-10-05** (informar **por escrito a cada empleado** de
+> los algoritmos que deciden sobre él), **Directiva (UE) 2024/2831** con transposición el
+> **2026-12-02** y la Comisión declarando que **no cabe prórroga**, **Illinois HB 3773** desde el
+> **2026-01-01** y la **Ley Marco de IA coreana** desde el **2026-01-22** con la contratación dentro
+> de «alto impacto». **En empleo el deber llega por derecho laboral y por norma local, que son más
+> rápidos y más numerosos que la norma de IA** — y por eso el inventario de jurisdicciones va
+> **antes** que la arquitectura.
+>
+> **Y EL HALLAZGO DE OFERTA INVIERTE LA ASIMETRÍA DE LOS 27 PASES ANTERIORES.** El repo grande de
+> este plano **está al otro lado de la mesa**: `career-ops-hq/career-ops` (**MIT**, **85 395 ★**,
+> 15 618 forks) existe para **adaptar el CV y pasar el ATS que el cliente compró**, mientras la mejor
+> herramienta de auditoría de sesgo, `tobiascanavesi/aedt-audit` (**Apache-2.0**, en PyPI, que cita
+> la norma por sección), tiene **3 ★**: **28 000 a 1**. Y el reparto se completa solo: **los
+> conectores para actuar sobre una persona están mantenidos y son permisivos** —`Workday` publica el
+> suyo en **Apache-2.0**, más `sf-mcp`, Greenhouse, Ashby y Huntflow en **MIT**— **mientras el
+> artefacto que prueba que la actuación fue lícita es un prototipo de semanas**. Dos consecuencias
+> que se dicen en la reunión: **(a)** cualquier medición de «calidad de candidato» de 2026 está
+> contaminada —el CV que llega ya pasó por un agente—; **(b)** lo que el cliente no puede comprar
+> hecho es **la prueba de que decidió bien**, y eso es exactamente lo que construye un integrador.
+>
+> **El nudo técnico-jurídico, que decide la arquitectura y no la métrica.** Toda métrica de equidad
+> necesita el **atributo protegido**, que es el dato que el RGPD sella. El **art. 10(5) del AI Act**
+> abre una excepción **estricta** para detectar y corregir sesgos con condiciones **cumulativas**
+> (que no basten datos sintéticos ni anonimizados, pseudonimización, **sin transferencia a
+> terceros**, supresión al corregir, razones documentadas) **y su naturaleza está disputada**:
+> Engelfriet sostiene que **no es base jurídica autónoma** sino derogación dependiente del
+> **art. 9(2)(g) del RGPD**. **El espejo invertido está en APAC: la guía del PDPC de Singapur permite
+> expresamente usar datos personales para evaluar sesgo.** Por eso lo que vuelve defendible la
+> auditoría es **dónde se computa**: `aedt-audit` corre el cálculo **dentro del navegador** sin subir
+> el fichero, que es la forma técnica de cumplir «sin transferencia» (Receta 61).
+>
+> **Y las vertientes comerciales, que son tres y distintas.** **NA:** la LL144 es la única norma del
+> mundo que obliga a **publicar un artefacto** y es también la que **no se aplica** —auditoría del
+> Comptroller del Estado de Nueva York, dic-2025: **2 quejas**, **32 empresas revisadas**, **1
+> incumplimiento**, **0 sanciones civiles**—, mientras **Illinois no pide auditoría y convierte el
+> efecto discriminatorio en violación de derechos civiles**: **el expediente se vende como prueba
+> para un litigio, no como cumplimiento**, y lo firma el abogado laboral, no el de cumplimiento.
+> **EMEA:** deber datado, comité de empresa (**§ 87(1) nº 6 BetrVG**: no se enciende sin acuerdo) y
+> **la primera norma armonizada publicada —EN 18286, 2026-10-14— es de calidad, no de sesgo**.
+> **APAC:** permiso del regulador y el **único artefacto del plano respaldado por uno**
+> (`aiverify`, Apache-2.0, IMDA). **LATAM: cero medido de oferta en DOS idiomas** (portugués y
+> español, 0 repos cada uno) con el derecho entrando por **el juzgado** —LGPD art. 20, **Tema 1.291
+> del STF** sobre subordinación algorítmica con ~10 000 procesos, **Convenio nº 193 de la OIT
+> adoptado el 2026-06-12**— y por **el contrato de exportación**.
+>
+> **Límite declarado, y es el de siempre con una vuelta peor.** Licencias, ramas y fechas de commit
+> son **byte a byte o carril de git**; **todo lo normativo de este pase es de fuente secundaria**
+> —despachos, blogs de cumplimiento y una revista judicial— porque **ninguna fuente primaria del
+> hallazgo es alcanzable desde esta sesión**: no se leyeron en primario el Reglamento (UE) 2026/1744,
+> el art. 10(5) ni el Anexo III del AI Act, la Directiva (UE) 2024/2831, el RD 723/2026, la Ley
+> 12/2021, el § 87 BetrVG, la LL144 (6 RCNY § 5-300), HB 3773, la Ley Marco coreana, la LGPD ni el
+> Convenio 193. **Conflictos registrados sin promediar:** las cifras de sanción de la LL144 (tres
+> versiones distintas), el alcance de la Directiva 2024/2831, el estado de su transposición, si el
+> § 90 BetrVG da codecisión, la fecha de la Workplace Fairness Act singapurense, la vigencia de la
+> Ley 21.719 chilena (2026-12-01 frente a oct-2027) y los números de proyecto de Colorado. **Y dos
+> afirmaciones que NO deben citarse a un cliente: el acuerdo de $125 000 del DCWP y la multa
+> catalana a Amazon, ambas de fuente única y no corroboradas.**
+
 > **Lea esto antes de prometer que un cambio es auditable.** Veintiséis pases construyeron
 > veintiséis límites. El vigesimoséptimo construye **el del cambio** —qué existe, quién lo aprobó,
 > qué prueba que nada más se movió— y encuentra que **la plataforma está resuelta y es gratis**

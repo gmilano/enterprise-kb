@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🏭 Verticales de partida — Enterprise
@@ -1533,3 +1533,49 @@ Todas verificadas vivas el 2026-11-28 con `git ls-remote` y licencia leída byte
    cambio** (Receta 57): el registro que prueba quién propuso, quién aprobó, cuál era el estado
    pretendido y qué derivó. Ninguna de estas plataformas lo produce con forma de evidencia, y el
    **art. 12 del AI Act** lo va a exigir con fecha.
+
+## Vigesimoctavo pase — 2026-11-29 — el límite del empleado: **7 de 7 suites de RR.HH. son copyleft y aquí no hay ni una excepción permisiva**
+
+El pase 27 dejó escrita una regla: **la fuente de verdad es permisiva cuando inventaría una red y
+copyleft cuando inventaría el negocio**, con dos excepciones a escala (`allegro/ralph` Apache-2.0 y
+`bk-cmdb` MIT). Este pase la prueba en una vertical sin ninguna relación técnica con la anterior
+—**el inventario de personas**— y el resultado es **más limpio y peor para quien quiera empaquetar**:
+siete plataformas medidas, **cero permisivas**, y **ninguna excepción a escala**.
+
+| Plataforma | Repo | Licencia (leída byte a byte) | ★ | Último commit | Qué es, y qué se le pone encima |
+|---|---|---|---|---|---|
+| **Frappe HR** | [frappe/hrms](https://github.com/frappe/hrms) | **GPL-3.0** (`license.txt`, **minúscula**, 34 916 B) | 9 124 | 2026-11-28 | **Ya estaba en esta KB** (se actualiza: 9 088 → 9 124 ★). RR.HH. y nómina sobre Frappe/ERPNext. **Rama por defecto `develop`, no `main`** |
+| **Horilla** | [horilla/horilla-hr](https://github.com/horilla/horilla-hr) | **LGPL-2.1** (26 526 B) | 1 531 | 2026-11-28 | HRMS Django completo (reclutamiento, onboarding, asistencia, nómina). **Estaba indexado como `horilla-opensource/horilla`: cambiaron organización Y nombre** (T107). **Rama por defecto `2.0`** |
+| **OrangeHRM** | [orangehrm/orangehrm](https://github.com/orangehrm/orangehrm) | **GPL-3.0** (35 823 B) | 1 164 | 2026-11-20 | La suite de RR.HH. clásica en PHP; su módulo de reclutamiento es secundario. La nube de pago **no publica precio** (cotización, mínimo 25 empleados, según comparativas) |
+| **OpenCATS** | [opencats/OpenCATS](https://github.com/opencats/OpenCATS) | **DOBLE: MPL-2.0 + CATS Public License 1.1a** (`LICENSE.md`, 43 229 B) | 789 | 2026-11-16 | **El único ATS autónomo autohospedado vivo.** Resucitado: liberó v0.10.0 el 2026-06-23 tras años casi dormido; las comparativas advierten que la reactivación **depende de un contribuidor** |
+| **Odoo (Recruitment / HR)** | [odoo/odoo](https://github.com/odoo/odoo) | **LGPL-3** (community) | — | — | **Ya estaba en esta KB.** ERP-first: pesa demasiado si sólo se quiere un ATS, y resuelve el resto del backoffice si ya está puesto |
+| **Kimai** | [kimai/kimai](https://github.com/kimai/kimai) | **AGPL-3.0** (34 523 B) | 5 187 | 2026-11-28 | Registro de tiempo autohospedado. Entra en el plano porque **la hora trabajada es el dato con el que se evalúa a la persona** |
+| **ActivityWatch** | [ActivityWatch/activitywatch](https://github.com/ActivityWatch/activitywatch) | **MPL-2.0** (`LICENSE.txt`, 16 726 B) | 19 873 | 2026-11-22 | El seguimiento de actividad más estrellado del mundo abierto, **y está diseñado para el lado del trabajador** (los datos se quedan en su máquina). Es la pieza que **la Directiva 2024/2831 obliga a declarar** si la usa el empleador |
+
+### La lectura que hay que llevar a la reunión
+
+**(a) No existe la suite de RR.HH. permisiva.** Sobre siete plataformas: dos GPL-3.0, una LGPL-2.1,
+una LGPL-3, una AGPL-3.0, una MPL-2.0 y una **doble**. En CMDB (pase 27) había dos excepciones a
+escala; **aquí hay cero**. Consecuencia de presupuesto, dicha sin adorno: **el sistema de registro
+de personas se adopta y se extiende, no se empaqueta dentro de un producto cerrado** — y lo que se
+entrega encima (el agente, el expediente de sesgo, el conector) **sí** puede ser permisivo, porque
+las piezas de medición lo son (`fairlearn` MIT, `aedt-audit` Apache-2.0) y los conectores MCP
+también (`Workday/ai-conversation-bridge` Apache-2.0 del propio proveedor).
+
+**(b) La licencia de OpenCATS no es un valor, es una disyunción, y es nueva en esta KB.** Su
+`LICENSE.md` empieza diciendo *«This application is available under two licenses»*: el código de
+OpenCATS va en **MPL-2.0** y **el código original del "CATS Project" de 2007 va en CATS Public
+License Version 1.1a**, descrita por el propio fichero como *«a modified Mozilla Public License»*.
+`CATS Public License` daba **0 apariciones** en esta KB antes de este pase: **clase de licencia
+nueva, la 23ª**. Antes de prometer una extensión de OpenCATS hay que saber **de qué mitad del árbol**
+sale el fichero que se va a tocar, y eso **no** se resuelve leyendo un campo SPDX (GitHub lo reporta
+`NOASSERTION`, correctamente).
+
+**(c) El dato que falta en las tres suites, y es el mismo que la norma pide.** Ninguna de las cuatro
+suites de contratación trae **tasas de selección por categoría, *impact ratio* ni el vocabulario de
+la auditoría**, y **se midió en el código, no en la intuición**: `search/code` sobre
+`frappe/hrms`, `horilla/horilla-hr`, `orangehrm/orangehrm` y `opencats/OpenCATS` con
+`"adverse impact"`, `"impact ratio"` y `"selection rate"` da **12 ceros sobre 12 consultas**
+(índice de la rama por defecto; ninguno de los cuatro es un fork, así que el límite de T94 no
+aplica). Es la misma ausencia que en la capa de agentes. **El ATS guarda la etapa; no guarda por qué.** Ese es el hueco del expediente (Receta
+60), y es el que hace que un ATS abierto sea un punto de partida y no una solución.

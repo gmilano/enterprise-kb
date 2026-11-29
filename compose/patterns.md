@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🧩 Patrones de composición — Enterprise
@@ -4304,3 +4304,144 @@ microproyectos: `orchesterra/cloud-drift-report` (Apache-2.0, **4 ★**) se auto
 > sí. **No es una clase nueva en esta KB** (ya estaba en `a11y-mcp` y `coqui-ai/TTS`), pero sí es la
 > primera vez que recae sobre un **motor de infraestructura**, y conviene no confundirla con las
 > permisivas al redactar el apartado de licencias de una propuesta.
+
+## Receta 60 — El expediente de sesgo que se defiende en un juicio, no en una inspección (added twenty-eighth pass, 2026-11-29)
+
+**Cuándo.** El cliente usa (o va a usar) un agente para cribar, puntuar u ordenar candidatos o
+empleados en **Estados Unidos**. No se vende «cumplimiento de la LL144»: se vende **la prueba**.
+Razón medida: la auditoría del Comptroller del Estado de Nueva York (dic-2025, periodo
+jul-2023→jun-2025) califica la aplicación de la LL144 por el DCWP de **ineficaz** — **2 quejas**,
+**32 empresas revisadas**, **1 incumplimiento identificado**, **0 sanciones civiles**, 2 cartas de
+requerimiento. **El riesgo exigible no es la multa; es la demanda por discriminación** (Title VII
+federal e **Illinois Human Rights Act** desde el 2026-01-01, que no pide auditoría alguna pero
+convierte el efecto discriminatorio en violación de derechos civiles). Un expediente que sólo sirva
+para publicar un resumen está mal diseñado.
+
+**Piezas, todas verificadas el 2026-11-29:**
+
+1. **Cálculo de los artefactos** — [`tobiascanavesi/aedt-audit`](https://github.com/tobiascanavesi/aedt-audit)
+   (**Apache-2.0**, 11 358 B, en PyPI v0.3.0). No necesita acceso al modelo ni PII: entra una tabla.
+   ```bash
+   pip install 'aedt-audit[excel,schema]'
+   aedt-audit summary applicants.csv --outcome selected --significance
+   ```
+   Las columnas por defecto son `sex` y `race_ethnicity` (`--sex` / `--race` para otras); las filas
+   **sin decisión registrada detienen la corrida** salvo `--drop-missing-outcome`, y entonces el
+   informe **dice cuántas quedaron fuera**.
+   Produce tasas de selección y de puntuación por categoría, *impact ratios* (categoría ÷ grupo de
+   referencia más alto), **interseccionalidad**, bandera EEOC de cuatro quintos (0,8) **etiquetada
+   como EEOC, porque la LL144 no fija umbral**, test z con p-valor bilateral, **exclusión declarada
+   de categorías <2 %** y la categoría `unknown` reportada sin servir de referencia.
+2. **Compuerta en CI** — con **`--fail-on-adverse-impact`** (o `--fail-on-review` en modo
+   `lifecycle`) la CLI **sale con estado 3** cuando una categoría referenciada cae por debajo de la
+   línea de cuatro quintos, **1** si la entrada es inválida y **0** si no hay hallazgo (leído en el
+   README del proyecto). **Sin la bandera no hay compuerta: el comando informa y devuelve 0.** Así
+   el *job* falla antes de que la herramienta llegue a producción. Es el patrón de la Receta 55 (canario con
+   aborto) aplicado a una métrica legal en vez de a una técnica.
+3. **Trazabilidad por decisión** — `schemas/score_traceability.schema.json` del mismo paquete:
+   identidad y versión de la herramienta, contribución por factor, compuertas, revisión humana.
+   **Rechaza campos extra**, de modo que el PII no viaja de polizón. `validate_record(record)` en el
+   mismo paso del pipeline que escribe la decisión.
+4. **Mitigación, si hay hallazgo** — [`fairlearn`](https://github.com/fairlearn/fairlearn) (**MIT**):
+   `ThresholdOptimizer` / `ExponentiatedGradient`. **La mitigación va después de la medición y se
+   documenta como cambio de versión de la herramienta**, porque cambia el resultado publicable.
+5. **Explicación individual** — [`shap`](https://github.com/shap/shap) (**MIT**) o
+   [`interpretml/interpret`](https://github.com/interpretml/interpret) (**MIT**, modelos
+   interpretables por construcción). **Nunca `SeldonIO/alibi` en un entregable comercial: es BSL
+   1.1 y su Additional Use Grant excluye los servicios vendidos a terceros.**
+6. **Vigilancia continua** — [`evidently`](https://github.com/evidentlyai/evidently)
+   (**Apache-2.0**) sobre el vector de *impact ratios* por periodo, no sobre la métrica de calidad
+   del modelo: lo que hay que detectar es **deriva del perfil**, que es lo que convierte una
+   auditoría anual en un control.
+
+**La compuerta determinista, en una frase:** *ninguna cifra del resumen publicable puede existir si
+no se resuelve a una fila del CSV de entrada y a un registro de trazabilidad válido; si falta uno de
+los dos, el expediente no compila.*
+
+**Los tres límites que se dicen al cliente antes de firmar.** (a) Bajo la LL144 **la auditoría la
+hace un auditor independiente**: esta cadena sirve al que la prepara y al que la ejecuta, **no la
+sustituye** (lo dice el propio README de la herramienta). (b) La regla de cuatro quintos **es una
+guía de los Uniform Guidelines (29 CFR § 1607.4(D)), no un umbral legal**, y hay crítica publicada
+a usarla como estimación puntual en auditorías interseccionales (`libra-check`). (c) **Las cifras de
+sanción están en conflicto entre fuentes** ($375/$1 350/$1 500 por tramo frente a «hasta $500 y
+luego $500-1 500» frente a «hasta $1 500 por violación y por día»): se citan como conflicto. **Y un
+supuesto acuerdo de $125 000 que circula en blogs de proveedor no se pudo corroborar: no se cita a
+un cliente.**
+
+## Receta 61 — La auditoría de sesgo que el RGPD permite: el permiso es el entregable (added twenty-eighth pass, 2026-11-29)
+
+**Cuándo.** El mismo agente, en la **UE**. Aquí el problema no es calcular: es **tener derecho al
+dato con el que se calcula**, porque toda métrica de equidad necesita el atributo protegido y el
+RGPD lo sella. **El entregable de esta receta es un expediente jurídico con un cómputo dentro, no un
+cuadro de mando.**
+
+1. **Base y necesidad (art. 10(5) del AI Act).** Documentar **por qué** no basta con datos
+   sintéticos ni anonimizados — es una condición **cumulativa**, no una preferencia — y escribir las
+   razones del tratamiento en el expediente. **Anclar también el art. 9(2)(g) del RGPD**, porque hay
+   doctrina publicada (Engelfriet) sosteniendo que el 10(5) **no es base autónoma** sino derogación
+   dependiente: si esa lectura prevalece, el expediente que sólo citó el 10(5) se queda sin base.
+2. **Arquitectura que hace cierta la condición «sin transferencia a terceros».** Correr el cálculo
+   **en el equipo del cliente**: la app web de `aedt-audit` ejecuta el mismo paquete Python
+   **dentro del navegador** (el fichero no se sube, no hay analítica, la página se puede guardar y
+   abrir en local). **La condición legal se cumple con topología, no con una cláusula.**
+3. **Minimización y supresión.** Pseudonimizar, restringir el acceso, **no transferir**, y **borrar
+   al corregir el sesgo** o al vencer la retención, lo que ocurra primero — con registro del
+   borrado, que es la pieza que el pase 13 (límite del borrado) ya sabe construir.
+4. **El paso que no es técnico y bloquea el *go-live*.** **Alemania:** acuerdo de empresa
+   (*Betriebsvereinbarung*) por **§ 87(1) nº 6 BetrVG** antes de encender nada — basta un centro con
+   **5 empleados con derecho a voto** para que exista comité; además el **art. 26(7) del AI Act**
+   obliga al empleador a informar a los representantes. *Conflicto de fuentes declarado: si el § 90
+   BetrVG da codecisión o sólo información y consulta; la lectura conservadora —sólo información— es
+   la que sostienen las fuentes más técnicas.* **España:** información al comité por **art. 64.4.d
+   del ET** (Ley 12/2021, **aplicable a cualquier sector**, no sólo plataformas) **y aviso
+   individual por escrito a cada persona desde el 2026-10-05 (RD 723/2026)**.
+5. **Si el cliente es plataforma, o tiene personal gestionado por algoritmo:** la **Directiva (UE)
+   2024/2831** debe estar transpuesta el **2026-12-02**, con **humano en el lazo** para suspensiones
+   y **prohibición** de tratar emociones y conversaciones privadas. La transposición está **muy
+   desigual** (sólo se documentaron borradores en Italia y España a mediados de 2026), así que **el
+   expediente se escribe contra la directiva y se parametriza por Estado miembro** — y eso es
+   facturable todos los años, porque las concreciones nacionales van llegando.
+
+**Secuencia que evita el retrabajo:** permiso (1) → topología (2) → cómputo (Receta 60, pasos 1-3) →
+representación (4) → aviso individual (4) → publicación si aplica. **Invertir 4 y el cómputo es el
+error caro**: en Alemania un cálculo hecho antes del acuerdo de empresa puede ser inutilizable.
+
+## Receta 62 — El conector permisivo con el verbo acotado: mover a una persona de etapa sin perder el expediente (added twenty-eighth pass, 2026-11-29)
+
+**Cuándo.** El agente tiene que **escribir** en el ATS o en el HCM (avanzar etapa, agendar, rechazar).
+La capa existe, es permisiva y está mantenida —**y ésa es justamente la asimetría peligrosa del
+plano**: actuar está empaquetado y probar no.
+
+**Conectores verificados (licencia leída byte a byte el 2026-11-29):**
+[`Workday/ai-conversation-bridge`](https://github.com/Workday/ai-conversation-bridge) (**Apache-2.0**,
+del propio proveedor) · [`aiadiguru2025/sf-mcp`](https://github.com/aiadiguru2025/sf-mcp) (**MIT**,
+SAP SuccessFactors, 43 herramientas) ·
+[`benmonopoli/open-greenhouse-mcp`](https://github.com/benmonopoli/open-greenhouse-mcp) (**MIT**) ·
+[`we-are-move/ashby-mcp-server`](https://github.com/we-are-move/ashby-mcp-server) (**MIT**, lectura
+**y escritura**) · [`theYahia/huntflow-mcp`](https://github.com/theYahia/huntflow-mcp) (**MIT**).
+
+**El control, y es T102 aplicado:** *quitar el verbo no sirve aquí* —todos estos repos invitan al
+fork y un fork devuelve la escritura—, **lo exigible es el alcance del token**: credencial del ATS
+limitada a **las requisiciones del proceso en curso y a las transiciones de etapa**, nunca a
+plantillas de puntuación, campos demográficos ni requisiciones de otros equipos. Es lo único que un
+fork **no se puede conceder a sí mismo**.
+
+**Las dos compuertas que se cablean delante de la escritura:**
+
+1. **Compuerta de expediente.** El agente no puede avanzar etapa si no se escribió primero el
+   registro `score_traceability` válido de esa decisión (Receta 60, paso 3). El orden importa: el
+   registro **antes** de la mutación, porque si la mutación falla hay que poder reconstruir qué se
+   intentó.
+2. **Compuerta de periodo.** Si el *impact ratio* del periodo vigente —leído del informe de
+   `aedt-audit`, no de una métrica interna— está por debajo de 0,8 para alguna categoría, el agente
+   **deja de decidir y pasa a recomendar**: el humano confirma cada transición. Es el estado seguro
+   del pase 26 **definido en unidades del plano**, y resuelve lo que ese pase declaró sin resolver
+   («la capa de flags sabe apagar y no sabe qué es un estado seguro»): **aquí el estado seguro es
+   “modo recomendación con revisión humana”, y es el que la Directiva 2024/2831 exige de todos modos
+   para suspender una cuenta**.
+
+**Lo que NO se compone, dicho explícitamente:** `Francis1998/agentic-career-search` (119 adaptadores
+de ATS, 102 ★) **no tiene fichero de licencia** y `crane-in-clear-sky/WorkWit-AI-Agent` (112 ★)
+**sólo afirma MIT en su README**; ninguno de los dos entra en un entregable. Y
+`workforce-data-initiative/skills-ml` **no se puede usar para cotejar competencias en un servicio
+vendido**: su propia licencia excluye *«any service or part of selling a service»*.

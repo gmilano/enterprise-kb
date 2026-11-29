@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🎯 Agentes AI — Enterprise
@@ -1615,3 +1615,104 @@ El artefacto mejor documentado del mundo para esto es el **«SOX Change Manageme
 tester y aprobador y fechas**, y un agente de anotación que **marca dónde se validó cada atributo en
 el ticket de origen**. **Es cerrado.** Duty nombrado + artefacto cerrado = **posición N18 de esta
 KB**: es trabajo de construcción, y se cotiza como tal (Receta 57).
+
+## Vigesimoctavo pase — 2026-11-29 — el límite del empleado: el repo grande de este plano está **al otro lado de la mesa**
+
+> **Plano virgen medido ANTES de buscar**, sobre **24.040 líneas** y los nueve ficheros:
+> `Local Law 144` **0** · `LL144` **0** · `bias audit` **0** · `auditoría de sesgo` **0** ·
+> `adverse impact` **0** · `four-fifths` **0** · `cuatro quintos` **0** · `EEOC` **0** ·
+> `Title VII` **0** · `platform work` **0** · `2024/2831` **0** · `algorithmic management` **0** ·
+> `gestión algorítmica` **0** · `works council` **0** · `comité de empresa` **0** ·
+> `co-determination` **0** · `GDPR art. 22` **0** · `profiling` **0** · `resume screening` **0** ·
+> `entrevista` **0** · `trabajador` **0** · `fairlearn` **0** · `aif360` **0** · `fairness` **0** ·
+> `equidad` **0** · `disparate impact` **0** · `demographic parity` **0** · `holisticai` **0** ·
+> `evidently` **0** · `interpretml` **0** · `captum` **0** · `explicabilidad` **0** ·
+> `OrangeHRM` **0** · `OpenCATS` **0** · `Horilla` **0** · `EN 18286` **0**.
+> **Y el contraste es la noticia: `Annex III` aparecía 20 veces** —esta KB citó la lista de alto
+> riesgo veinte veces **sin mirar nunca su punto 4, que es empleo**— y la capa de evaluación de
+> modelos ya estaba cubierta (`giskard` 45, `promptfoo` 26, `langfuse` 25, `ragas` 19,
+> `ISO/IEC 42001` 16, `model card` 14). **Esta KB sabía evaluar un modelo antes de saber auditar
+> una decisión sobre una persona.**
+>
+> **Seis trampas de subcadena cazadas antes de elegir el plano, y la sexta es del instrumento, no
+> del corpus:** `shap` 145 = `shape`/`shaped`; `lime` 3 = `realimentación`/`alimenta`; `ATS` 57 =
+> `NATS`/`stats`/`seats`; `UAT` 205 = `cuatro`/`evaluator`; `ARIA` 265 =
+> `varias`/`invariantlabs`; `ESCO` 18 = `esconde`/`escondía`; **y `O*NET` 360, que son todas
+> `net`** (`netbox`, `Internet`, `.NET`) **porque el metacarácter estaba en mi propia consulta**
+> (`grep -i 'O*NET'` = `O{0,}NET`). Con `grep -F`: **0**. Ver **T109**.
+
+### El hallazgo del pase: es el primer límite de la serie donde **el retraso de la ley de IA no mueve la fecha**
+
+El **Omnibus Digital** —Reglamento (UE) **2026/1744**, en vigor el **2026-07-27**— movió las
+obligaciones de alto riesgo del **Anexo III** de agosto de 2026 a **2027-12-02** (y el Anexo I a
+agosto de 2028). El **punto 4 del Anexo III es empleo y gestión de trabajadores**. Un cliente que
+puso su programa de IA en el calendario del AI Act concluiría que tiene **dos años más**. No los
+tiene: **cuatro instrumentos distintos muerden antes**, y ninguno es una ley de IA.
+
+| Instrumento | Fecha que manda | Qué obliga | Región |
+|---|---|---|---|
+| **RD 723/2026** (España) | **en vigor 2026-10-05** | informar **por escrito a cada empleado** de los algoritmos que intervienen en decisiones que le afectan (capa **individual** sobre el derecho colectivo del art. 64.4.d ET) | EMEA |
+| **Directiva (UE) 2024/2831** (trabajo en plataformas) | **transposición 2026-12-02** | transparencia de los sistemas automatizados de seguimiento y decisión, **humano en el lazo** para suspensiones, prohibición de tratar emociones y conversaciones privadas | EMEA |
+| **Illinois HB 3773** / PA 103-0804 | **2026-01-01** | usar IA con efecto discriminatorio en decisiones de empleo es **violación de derechos civiles** (Illinois Human Rights Act); prohibido el código postal como proxy; aviso al empleado | North America |
+| **Ley Marco de IA de Corea** | **2026-01-22** | la contratación entra en **«IA de alto impacto»** | APAC |
+
+**Lo que se le dice a un lead de engagement:** el deber de empleo **no llega por la ley de IA, llega
+por la ley laboral y por la ley local**, y por eso llega antes y en cuatro jurisdicciones a la vez.
+Fuentes secundarias (despachos y blogs de cumplimiento) en los cuatro casos; **ninguna fuente
+primaria de este pase es alcanzable desde esta sesión** (ver el límite declarado al final).
+
+### Las filas reales de la capa — 14 verificadas el 2026-11-29, licencia leída byte a byte
+
+**Lado empleador y conectores** (lo que mueve a una persona de etapa):
+
+| Agente / conector | Repo | Licencia (medida) | ★ | Último commit | Para qué sirve |
+|---|---|---|---|---|---|
+| **Workday AI Conversation Bridge** | [Workday/ai-conversation-bridge](https://github.com/Workday/ai-conversation-bridge) | **Apache-2.0** (`LICENSE`, 10 758 B) | 12 | 2026-08-31 | **Del propio proveedor de HCM y permisivo.** Chat sobre Workday vía MCP con LLM propio. `pushed_at` 2026-11-27 ≠ commit: 3 meses de diferencia |
+| **sf-mcp** | [aiadiguru2025/sf-mcp](https://github.com/aiadiguru2025/sf-mcp) | **MIT** (1 070 B) | 18 | 2026-07-03 | 43 herramientas MCP sobre **SAP SuccessFactors** |
+| **open-greenhouse-mcp** | [benmonopoli/open-greenhouse-mcp](https://github.com/benmonopoli/open-greenhouse-mcp) | **MIT** (1 068 B) | 5 | 2026-10-05 | MCP sobre **Greenhouse**, pensado para reclutadores |
+| **ashby-mcp-server** | [we-are-move/ashby-mcp-server](https://github.com/we-are-move/ashby-mcp-server) | **MIT** (1 071 B) | 0 | 2026-07-16 | MCP de **lectura y escritura** sobre Ashby ATS |
+| **huntflow-mcp** | [theYahia/huntflow-mcp](https://github.com/theYahia/huntflow-mcp) | **MIT** (1 065 B) | 1 | 2026-09-06 | ATS Huntflow: vacantes, candidatos |
+| **hh-mcp** | [theYahia/hh-mcp](https://github.com/theYahia/hh-mcp) | **MIT** (1 065 B) | 9 | 2026-09-06 | HeadHunter: búsqueda de vacantes y estadísticas salariales |
+| **recruitops-agent** | [849879772/recruitops-agent](https://github.com/849879772/recruitops-agent) | **MIT** (1 081 B) | 155 | 2026-10-07 | Agente local-first de inteligencia de reclutamiento y operación de candidaturas |
+| **ResumeScreening** | [xt765/ResumeScreening](https://github.com/xt765/ResumeScreening) | **MIT** (1 087 B) | 20 | 2026-03-13 | Cribado de CV con LangChain + LangGraph + FastAPI. **Origen APAC** (documentado en chino) |
+| **AgentATS** | [shravangithub/AgentATS](https://github.com/shravangithub/AgentATS) | **MIT** (1 078 B) | 1 | 2026-10-05 | ATS que corre dentro de la cuenta de Google del cliente |
+| **autonomous-hr-chatbot** | [stepanogil/autonomous-hr-chatbot](https://github.com/stepanogil/autonomous-hr-chatbot) | **MIT** (`LICENSE.md`, 1 077 B) | 462 | 2026-04-29 | Agente de consultas de RR.HH. con herramientas; su README se declara **prototipo** |
+| **agentic-recruitment-protocol** | [jinzaix/agentic-recruitment-protocol](https://github.com/jinzaix/agentic-recruitment-protocol) | **Apache-2.0** (11 078 B) | 4 | **2025-10-19** | Intento de **estándar** de reclutamiento agéntico. 13 meses sin commit: se cita como intento, no como estándar |
+
+**Lado candidato** (y aquí está el dato que ordena el plano):
+
+| Agente | Repo | Licencia (medida) | ★ | Último commit | Nota |
+|---|---|---|---|---|---|
+| **career-ops** | [career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops) | **MIT** (1 090 B) | **85 395** | **2026-11-28** | Agente de búsqueda de empleo: puntúa cada oferta 1-5 contra el CV, **adapta el CV para pasar el ATS**, prepara la entrevista. **15 618 forks**, creado 2026-04-04 |
+| **agentic-career-search** | [Francis1998/agentic-career-search](https://github.com/Francis1998/agentic-career-search) | **ninguna** (`LICENSE`, `LICENSE.md`, `license` → 404 los tres) | 102 | 2026-11-27 | **119 adaptadores de ATS y bolsas de empleo.** Sin concesión: no se puede incorporar a un entregable |
+
+**LA ASIMETRÍA, Y ES LA PRIMERA VEZ EN 28 PASES QUE SE INVIERTE.** En los veintisiete planos
+anteriores el repo más estrellado estaba **del lado de la empresa**. Aquí el artefacto grande está
+del lado del candidato —**85 395 ★ contra las 3 ★ de la mejor herramienta de auditoría de sesgo**
+(`aedt-audit`), una relación de **28 000 a 1**— y lo que hace es **vencer al sistema que el cliente
+compró**. Y el reparto se completa solo: **los conectores para actuar sobre una persona están
+mantenidos y son permisivos** (Workday publica el suyo en Apache-2.0), **mientras el artefacto que
+prueba que la actuación fue lícita tiene tres estrellas y dos meses de vida**. La capacidad de mover
+a un candidato de etapa está empaquetada; la de defender la decisión, no. **Eso es exactamente el
+hueco que factura un integrador.**
+
+### Dos filas que parecían MIT y no conceden nada — ambas nuevas en forma
+
+- **[`Sami123d/agent-recruiter`](https://github.com/Sami123d/agent-recruiter)** (0 ★, commit 2026-10-01). El resumen del buscador lo describió como
+  *«MIT-licensed, the closest match»*, su README lleva **un badge `License: MIT` de shields.io que
+  apunta a `LICENSE`**… y el fichero son **1 byte**. Devuelve **200** en la escalera de nombres y no
+  concede nada. **Un verificador que compruebe el código HTTP lo publica como MIT.** → **T106**.
+- **[`crane-in-clear-sky/WorkWit-AI-Agent`](https://github.com/crane-in-clear-sky/WorkWit-AI-Agent)** (112 ★, commit 2026-08-27). El README dice literalmente
+  *«Fully open source and self-hosted (MIT). No subscription, no per-seat fees, no vendor lock-in»*
+  y **no existe fichero de licencia** (`LICENSE`, `LICENSE.md`, `license` → 404). La afirmación vive
+  **sólo en prosa**. Tercera forma del mismo error en esta KB, después del badge sin fichero (T92) y
+  del README que misnombra su propia licencia (T94).
+
+### El cero de la capa, declarado y no rellenado
+
+**Ningún agente de este plano trae auditoría de sesgo dentro.** Se midió: de los 11 del lado
+empleador, el único que menciona el asunto es `agent-recruiter` —*«Built-in bias mitigation and
+opt-in Blind Recruitment mode»*— **y es el del fichero de licencia vacío**. La auditoría vive en
+bibliotecas separadas (`repos/foundations.md`), **ninguna de ellas con superficie de agente**. Se
+declara como hueco con punto de partida permisivo (`aedt-audit`, Apache-2.0) en vez de rellenarse
+con una fila plausible.

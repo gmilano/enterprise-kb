@@ -1,14 +1,85 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 📈 Agentes trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-11-28 — vigesimoséptimo pase (latest) — el límite del cambio: la capa que dice **qué existe** es permisiva cuando el activo es una red y copyleft cuando es el negocio
+## 2026-11-29 — vigesimoctavo pase (latest) — el límite del empleado: la capa de auditoría **se está escribiendo esta semana, en público, a 0 estrellas**
+
+> Tema: **qué puede decidir un agente sobre una persona que trabaja —o quiere trabajar— para el
+> cliente, y qué expediente lo prueba.** Veintisiete pases construyeron lo que el agente lee,
+> escribe, firma, envía, apaga y registra. Ninguno preguntó **a quién afecta la decisión**.
+
+> **Hueco medido antes de buscar, sobre 24.040 líneas y 27 pases:** `Local Law 144` 0 · `LL144` 0 ·
+> `bias audit` 0 · `auditoría de sesgo` 0 · `adverse impact` 0 · `four-fifths` 0 · `cuatro quintos`
+> 0 · `EEOC` 0 · `Title VII` 0 · `platform work` 0 · `2024/2831` 0 · `algorithmic management` 0 ·
+> `gestión algorítmica` 0 · `works council` 0 · `comité de empresa` 0 · `co-determination` 0 ·
+> `GDPR art. 22` 0 · `profiling` 0 · `resume screening` 0 · `trabajador` 0 · `fairlearn` 0 ·
+> `aif360` 0 · `fairness` 0 · `equidad` 0 · `disparate impact` 0 · `demographic parity` 0 ·
+> `holisticai` 0 · `evidently` 0 · `interpretml` 0 · `captum` 0 · `explicabilidad` 0 · `OrangeHRM`
+> 0 · `OpenCATS` 0 · `Horilla` 0 · `EN 18286` 0 · `CATS Public License` 0.
+> **El contraste:** `Annex III` **20** apariciones — veinte citas a la lista de alto riesgo **sin
+> abrir nunca su punto 4, que es empleo** — con `giskard` 45, `promptfoo` 26, `langfuse` 25,
+> `ISO/IEC 42001` 16. **Se sabía evaluar un modelo; no auditar una decisión sobre una persona.**
+
+### Lo que es nuevo ESTA SEMANA, y es la noticia del pase
+
+La capa de auditoría de sesgo en contratación **no es un ecosistema, es una obra en curso**.
+Repositorios **creados en los últimos 14 días** (búsqueda por fecha de creación, 2026-11-29):
+
+| Repo | Creado | Licencia (API) | ★ | Qué intenta |
+|---|---|---|---|---|
+| [LovableLynx/kane-fairness-auditor](https://github.com/LovableLynx/kane-fairness-auditor) | 2026-11-13 | NOASSERTION | 0 | Auditar herramientas de contratación **desde su propia interfaz**, con CV gemelos — auditoría *de caja negra* al proveedor |
+| [jpcunhadias/ai-hiring-matcher](https://github.com/jpcunhadias/ai-hiring-matcher) | 2026-11-17 | MIT | 0 | Cotejo semántico CV↔puesto **con auditoría de equidad automática en el mismo pipeline** |
+| [Spatzlyn/hiring-fairness-audit](https://github.com/Spatzlyn/hiring-fairness-audit) | 2026-11-18 | ninguna | 0 | Estudio controlado de **qué puede establecer realmente** una auditoría de equidad |
+| [gkiaurra/fair-hiring-audit-prototype](https://github.com/gkiaurra/fair-hiring-audit-prototype) | 2026-11-19 | MIT | 0 | Prototipo Streamlit sobre solicitantes sintéticos |
+| [rayan8129/saudi-fair-hiring-audit](https://github.com/rayan8129/saudi-fair-hiring-audit) | 2026-11-25 | ninguna | 0 | **Primer artefacto de este plano con foco en la «M» de EMEA** (Arabia Saudí) |
+
+**Cómo se lee esto sin exagerarlo:** son **prototipos individuales de 0 estrellas**, varios con datos
+sintéticos y dos **sin licencia**; **ninguno es adoptable**. Lo que importa es la **forma de la
+curva**: cinco repos en catorce días sobre un tema que esta KB medía en **cero absoluto** hace nueve
+días. **La capa se está formando ahora**, y el sitio donde ya cristalizó —`aedt-audit`,
+**Apache-2.0**, **3 ★**, en PyPI, citando la norma por sección— es el punto de partida que un
+estudio adopta antes de que lo adopte el mercado.
+
+### Y el contraste que ordena todo el plano
+
+| Lado de la mesa | Artefacto | Licencia | ★ |
+|---|---|---|---|
+| **Candidato** | [career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops) — puntúa ofertas contra el CV y **adapta el CV para pasar el ATS** | **MIT** (1 090 B) | **85 395** (15 618 forks) |
+| **Candidato** | [Francis1998/agentic-career-search](https://github.com/Francis1998/agentic-career-search) — **119 adaptadores de ATS** | **ninguna** (404 en los tres nombres) | 102 |
+| **Empleador** | [849879772/recruitops-agent](https://github.com/849879772/recruitops-agent) | **MIT** (1 081 B) | 155 |
+| **Auditoría** | [tobiascanavesi/aedt-audit](https://github.com/tobiascanavesi/aedt-audit) | **Apache-2.0** (11 358 B) | **3** |
+
+**28 000 a 1 entre el agente que ataca el sistema y la herramienta que lo defiende.** Primera
+inversión de la asimetría en 28 planos: en todos los anteriores el repo grande era del lado de la
+empresa. Consecuencia operativa inmediata para cualquier medición de calidad de candidatos: **el CV
+que llega ya pasó por un agente**, así que un cribado que premie forma sobre contenido está midiendo
+la herramienta del candidato y no a la persona.
+
+### Dos filas que dicen MIT y no conceden nada (ambas nuevas en forma)
+
+- **`Sami123d/agent-recruiter`** — badge `License: MIT` en el README **apuntando a `LICENSE`**, y el
+  fichero son **1 byte**. **200 en la escalera de nombres, cero concesión.** El resumen del buscador
+  lo describía como *«MIT-licensed, the closest match»*. → **T106**.
+- **`crane-in-clear-sky/WorkWit-AI-Agent`** (**112 ★**) — README: *«Fully open source and
+  self-hosted (MIT)»*, y **no hay fichero de licencia** (`LICENSE`, `LICENSE.md`, `license` → 404).
+
+### Conectores: lo que sí está mantenido, y quién lo publica
+
+`Workday/ai-conversation-bridge` (**Apache-2.0**, **del propio proveedor de HCM**), `sf-mcp`
+(**MIT**, SAP SuccessFactors, 43 herramientas), `open-greenhouse-mcp` (**MIT**), `ashby-mcp-server`
+(**MIT**, lectura **y** escritura), `huntflow-mcp` y `hh-mcp` (**MIT**). **Seis caminos permisivos
+para escribir en el sistema que decide sobre una persona, y tres estrellas para el artefacto que
+prueba que la escritura fue lícita.** Composición con el verbo acotado por alcance de token:
+`compose/patterns.md` **Receta 62**.
+
+
+## 2026-11-28 — vigesimoséptimo pase — el límite del cambio: la capa que dice **qué existe** es permisiva cuando el activo es una red y copyleft cuando es el negocio
 
 > Tema: **qué dice con autoridad que una cosa existe, qué registro prueba que el cambio fue aprobado,
 > y qué prueba que nada más se movió.** Veintiséis pases construyeron lo que el agente lee, escribe,

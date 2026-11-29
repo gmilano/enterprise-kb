@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🏗️ Repos fundacionales — Enterprise
@@ -3834,3 +3834,103 @@ es permisiva cuando el activo inventariado es una **red** y copyleft cuando es e
 > microproyectos (`orchesterra/cloud-drift-report`, Apache-2.0, **4 ★**, autodenominado *"driftctl
 > alternative"*). **La prueba de «nada más se movió» no tiene hoy anclaje abierto mantenido a
 > escala.** Es la pieza que se construye, y el art. 12 la va a pedir con fecha.
+
+## Vigesimoctavo pase — 2026-11-29 — el límite del empleado: la capa de medición existe, es permisiva y **ninguna de sus piezas conoce la regla que el cliente debe publicar**
+
+Este pase inventarió **la capa que mide si una decisión sobre una persona es defendible**. Son dos
+sub-capas y **no son la misma cosa**, aunque todas las listas de «herramientas de fairness» las
+mezclan: (1) **bibliotecas de equidad y explicabilidad** —generales, maduras, muy estrelladas,
+pensadas para *mejorar un modelo*—; (2) **artefactos regulatorios** —diminutos, de semanas de vida,
+que calculan **exactamente lo que una norma obliga a publicar**—. Una no sustituye a la otra, y el
+README de la mejor del grupo (2) lo dice sin rodeos: *«Use fairlearn to improve a model; use
+`aedt-audit` to produce the specific artifacts U.S. hiring regulation asks you to publish»*.
+
+### (1) Bibliotecas de equidad y explicabilidad — 12 verificadas el 2026-11-29, licencia byte a byte, 12/12 vivas
+
+| Repo | Licencia (leída) | ★ | Último commit | Rama | Por qué está aquí |
+|---|---|---|---|---|---|
+| [fairlearn/fairlearn](https://github.com/fairlearn/fairlearn) | **MIT** (1 168 B) | 2 313 | 2026-11-26 | main | La opción por defecto en Python para **equidad de grupo**: métricas + mitigación (`ExponentiatedGradient`, `ThresholdOptimizer`) |
+| [Trusted-AI/AIF360](https://github.com/Trusted-AI/AIF360) | **Apache-2.0** (11 372 B) | 2 886 | **2026-06-12** | main | El catálogo más amplio de métricas, incluido *disparate impact ratio*. **5,5 meses sin commit: el más lento del grupo** |
+| [dssg/aequitas](https://github.com/dssg/aequitas) | **MIT** (1 083 B) | 780 | 2026-05-12 | **master** | *Bias audit toolkit* con informe por grupo; de la escuela de política pública de Chicago |
+| [holistic-ai/holisticai](https://github.com/holistic-ai/holisticai) | **Apache-2.0** (11 357 B) | 114 | 2026-10-13 | main | Equidad + robustez + explicabilidad en un paquete; resuelve el conflicto MIT/Apache que reportan los blogs: **el fichero es Apache-2.0** |
+| [interpretml/interpret](https://github.com/interpretml/interpret) | **MIT** (1 085 B) | 6 991 | 2026-11-08 | main | *Glassbox* (EBM): modelos **interpretables por construcción**, no explicados a posteriori |
+| [shap/shap](https://github.com/shap/shap) | **MIT** (1 081 B) | 25 899 | 2026-11-24 | main | El estándar de facto de atribución por decisión. **La ruta permisiva para explicar una decisión individual** |
+| [meta-pytorch/captum](https://github.com/meta-pytorch/captum) | **BSD-3-Clause** (1 512 B) | 5 727 | 2026-11-25 | **master** | Atribución para modelos PyTorch. **Estaba en `pytorch/captum`: el nombre cambió** (T107) |
+| [Trusted-AI/AIX360](https://github.com/Trusted-AI/AIX360) | **Apache-2.0** (11 357 B) | 1 810 | 2026-09-05 | **master** | Explicabilidad hermana de AIF360 (directamente explicable + post-hoc) |
+| [tensorflow/fairness-indicators](https://github.com/tensorflow/fairness-indicators) | **Apache-2.0** (14 103 B) | 358 | 2026-07-10 | **master** | Métricas de equidad **por corte de datos a escala**, para pipelines ya instrumentados |
+| [microsoft/responsible-ai-toolbox](https://github.com/microsoft/responsible-ai-toolbox) | **MIT** (1 141 B) | 1 862 | 2026-11-25 | main | Panel que une error, equidad, interpretabilidad y contrafactuales |
+| [evidentlyai/evidently](https://github.com/evidentlyai/evidently) | **Apache-2.0** (11 353 B) | 8 089 | 2026-09-11 | main | Deriva y calidad **en producción**: la pieza que convierte una auditoría anual en vigilancia continua |
+| [linkedin/LiFT](https://github.com/linkedin/LiFT) | **BSD-2-Clause** (1 317 B) | 174 | **2025-12-19** | main | *LinkedIn Fairness Toolkit* para Spark. **La publica la empresa cuyo producto ES la contratación, y lleva 11 meses sin commit** |
+
+### (2) Los artefactos regulatorios — existen, son de este trimestre y **son diminutos**
+
+| Repo | Licencia (leída) | ★ | Último commit | Qué calcula |
+|---|---|---|---|---|
+| [tobiascanavesi/aedt-audit](https://github.com/tobiascanavesi/aedt-audit) | **Apache-2.0** (11 358 B) | **3** | 2026-10-02 | **La mejor pieza del plano.** Tasas de selección y de puntuación, *impact ratios* e interseccionalidad **citando la norma por sección** (6 RCNY § 5-301, 29 CFR § 1607.4(D)), test z con p-valor bilateral, exclusión de categorías <2 % **declarada y nunca silenciosa**, categoría `unknown` reportada sin servir de referencia, esquema JSON de trazabilidad por decisión, informe HTML publicable. **En PyPI** (`pip install aedt-audit`, v0.3.0) y con app web que corre **dentro del navegador** |
+| [SafeerAhmad211/avs-framework](https://github.com/SafeerAhmad211/avs-framework) | **MIT** (1 091 B) | 1 | 2026-09-11 | *Adverse impact* contra el grupo más seleccionado + test Z de dos proporciones agrupado, pruebas de **permuta de nombres** y deriva |
+| [MattJaxson/libra-check](https://github.com/MattJaxson/libra-check) | **Apache-2.0** (11 358 B) | 0 | 2026-11-02 | *Impact ratios* **con incertidumbre** y clasificación de tres estados; su autor sostiene que la regla de 4/5 como estimación puntual **sobre-marca** auditorías interseccionales (argumento propio, banco sintético propio) |
+| [GeunwooH/complylens](https://github.com/GeunwooH/complylens) | **MIT** (1 067 B) | 0 | 2026-08-27 | Análisis LL144 **según las reglas finales del DCWP** más kits multi-estado. Orientación comercial declarada |
+
+**LA PIEZA QUE JUSTIFICA LA PRIMERA FILA, Y ES EL PATRÓN DEL PASE 26 APLICADO AL AUDITOR.** El
+`README` de `aedt-audit`, leído en primario, declara su propio alcance así: *«It contains **only
+mathematics defined by statute, regulation, and federal guidance**. There is **no candidate ranking,
+matching, similarity, or scoring logic here, and none will be added**»*. Es **quitar el verbo por
+diseño declarado** —la herramienta que audita no puede puntuar— y por eso es la única del grupo que
+se puede poner en manos de un **auditor independiente**, que es lo que la LL144 exige. Y su esquema
+`score_traceability.schema.json` **rechaza campos extra**, de modo que **el PII no puede viajar de
+polizón** en el registro de trazabilidad: es el control del pase 8 (frontera de escritura)
+implementado como validación de esquema.
+
+### Las dos trampas de licencia del pase, y las dos están en la pieza que uno querría usar
+
+- **[`SeldonIO/alibi`](https://github.com/SeldonIO/alibi) NO ES CÓDIGO ABIERTO.** 2 648 ★, es la biblioteca de explicabilidad que una
+  auditoría de empleo querría para explicar **una decisión individual** (lo que el art. 86 del AI
+  Act llama derecho a explicación), y su `LICENSE` (4 435 B, leído byte a byte) es la **Business
+  Source License 1.1**: *Licensor* Seldon Technologies Limited, *Licensed Work* «Alibi Explain»,
+  **Additional Use Grant sólo para instituciones educativas sin ánimo de lucro** y expresamente
+  **no** para incorporarlo a productos o servicios vendidos a terceros, *Change Date* **cuatro años
+  por versión**, *Change License* Apache-2.0, y remite a `seldon.io/pricing`. El propio texto dice:
+  *«The Business Source License … **is not an Open Source license**»*. **Último commit
+  2025-10-10.** → **La ruta permisiva existe y hay que nombrarla: `shap` (MIT, 25 899 ★),
+  `interpret` (MIT, 6 991 ★), `captum` (BSD-3-Clause).** El hallazgo es la trampa, no la ausencia.
+- **[`workforce-data-initiative/skills-ml`](https://github.com/workforce-data-initiative/skills-ml) tiene licencia y prohíbe exactamente lo que hace
+  Globant.** 178 ★, es **la única** biblioteca de ML de taxonomía de competencias de la capa, y su
+  `LICENSE.md` (1 976 B) no es una licencia conocida: empieza con **«BY DOWNLOADING skills-ml
+  PROGRAM YOU AGREE TO THE FOLLOWING TERMS OF USE»**, el permiso es sólo *«for educational and
+  not-for-profit research purposes»* y aclara que eso **«excludes any service or part of selling a
+  service that uses the Program»**, con licencia comercial a negociar con el Polsky Center de la
+  Universidad de Chicago. **Último commit 2023-05-05.** Es un **cuarto mecanismo de puerta
+  comercial** que se suma a los tres del pase 26: (1) licencia no-OSS de todo el repo, (2) permisiva
+  salvo directorios nombrados, (3) clave de licencia en tiempo de ejecución dentro de código
+  permisivo, **(4) un documento de condiciones de uso propio ocupando la ranura `LICENSE`** —y éste
+  **sí** lo detecta leer el fichero, a diferencia del (3).
+
+### Dos piezas de regulador, y una es de APAC
+
+| Repo | Licencia (leída) | ★ | Último commit | Nota |
+|---|---|---|---|---|
+| [aiverify-foundation/aiverify](https://github.com/aiverify-foundation/aiverify) | **Apache-2.0** (11 350 B) | 112 | **2026-03-20** | **El único artefacto del plano respaldado por un regulador** (AI Verify Foundation, IMDA de Singapur): prueba equidad y robustez con plugins. `pushed_at` dice 2026-11-03 y el último commit de `main` es de marzo: **7,5 meses de diferencia** |
+| [aiverify-foundation/aiverify-evals-toolkit](https://github.com/aiverify-foundation/aiverify-evals-toolkit) | **Apache-2.0** (11 357 B) | 15 | **2026-11-23** | **Aquí está la actividad.** El proyecto está vivo; el repo principal está quieto. No es lo mismo que «el proyecto está muerto» |
+| [MinBZK/algoritmeregister](https://github.com/MinBZK/algoritmeregister) | **EUPL-1.2** (`LICENSE.md`, 13 829 B) | 22 | **2025-09-03** | El **registro público de algoritmos del Estado neerlandés**, como software. **EUPL-1.2 ya estaba en esta KB** (reglas de facturación electrónica, 13 871 B): 42 B de diferencia sobre el mismo texto canónico. 15 meses sin commit |
+
+### Refutación medida: **el tamaño del fichero NO sirve de huella para Apache-2.0**
+
+Esta KB usa con éxito el rango **1 059-1 176 B** como huella de MIT; este pase lo **reconfirma por
+tercera vez** (**17 ficheros MIT** medidos, rango **1 065-1 168 B**, incluidos los de un solo autor
+y los de proyectos de 25 000 ★). **Con Apache-2.0 no funciona:** **11 ficheros Apache** medidos aquí
+dan **10 758-14 103 B**, un rango de **3 345 B** para el mismo texto, y los tres que se inspeccionaron
+**terminan idénticos** (el apéndice *«How to apply»* está en los tres), así que la diferencia **no
+es el apéndice**. Peor: el detector de GitHub declaró `NOASSERTION` sobre uno de **11 078 B**
+(`agentic-recruitment-protocol`) y aceptó como `Apache-2.0` uno de **10 758 B** (`Workday`), de modo
+que **el tamaño no predice ni la licencia ni el veredicto del detector**. Regla práctica: para MIT la
+huella de tamaño es un buen pre-filtro; para Apache **hay que leer la primera línea y el
+encabezado**.
+
+### Recalibración de `NOASSERTION`, y corrige la lectura del pase 27 sin contradecirla
+
+El pase 27 midió `NOASSERTION` **falso 3 de 4** (eran MIT y Apache canónicos con la línea de
+copyright envuelta). **Este pase lo midió correcto 4 de 4**: `SeldonIO/alibi` (BSL 1.1 real),
+`skills-ml` (condiciones de uso propias), `Sami123d/agent-recruiter` (**fichero de 1 byte**) y
+`opencats/OpenCATS` (**doble licencia**). No es contradicción, es la regla verdadera y más pequeña:
+**`NOASSERTION` significa «el fichero no es una licencia estándar reconocible», y eso es una orden
+de leer, no un veredicto en ninguna dirección** (T108).

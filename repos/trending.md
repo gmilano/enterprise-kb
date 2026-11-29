@@ -1,14 +1,117 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 📈 Repos trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-11-28 — vigesimoséptimo pase (latest) — el plano del cambio: 29 términos medidos en cero, 4 trampas de subcadena cazadas, 30 direcciones verificadas y 4 nuevas formas de equivocarse
+## 2026-11-29 — vigesimoctavo pase (latest) — el plano del empleado: 36 términos en cero, **6 trampas (una en mi propia consulta)**, 43 direcciones probadas una a una y 5 formas nuevas de equivocarse
+
+> **Plano:** qué mide si una decisión sobre una persona es defendible — equidad, explicabilidad y el
+> artefacto que una norma obliga a publicar. **Virgen medido:** 36 términos en cero sobre 24.040
+> líneas (lista completa en `agents/trending.md` de este mismo pase).
+> **Instrumentación (sin carril nuevo, el del pase 26 sigue completo):** `git ls-remote --symref`
+> (existencia + rama por defecto), `raw.githubusercontent.com` con **escalera de 13 nombres incluidas
+> minúsculas** (licencia byte a byte), `git clone --bare --depth 1 --filter=blob:none` +
+> `git log -1 --format=%cI` (fecha real de commit), `gh api search/repositories` con `repo:… fork:true`
+> (estrellas + SPDX + `pushed_at`) y `gh api search/code` para medir ausencias **dentro** de un repo.
+
+### Las dos sub-capas que todas las listas de «herramientas de fairness» mezclan
+
+**(1) Bibliotecas generales, maduras y permisivas** — `fairlearn` (**MIT**, 2 313 ★, 2026-11-26) ·
+`Trusted-AI/AIF360` (**Apache-2.0**, 2 886 ★, **2026-06-12**) · `dssg/aequitas` (**MIT**, 780 ★,
+rama `master`) · `holistic-ai/holisticai` (**Apache-2.0**, 114 ★) · `interpretml/interpret`
+(**MIT**, 6 991 ★) · `shap/shap` (**MIT**, 25 899 ★) · `meta-pytorch/captum` (**BSD-3-Clause**,
+5 727 ★) · `Trusted-AI/AIX360` (**Apache-2.0**, 1 810 ★) · `tensorflow/fairness-indicators`
+(**Apache-2.0**, 358 ★) · `microsoft/responsible-ai-toolbox` (**MIT**, 1 862 ★) ·
+`evidentlyai/evidently` (**Apache-2.0**, 8 089 ★) · `linkedin/LiFT` (**BSD-2-Clause**, 174 ★,
+**2025-12-19**, publicada por la empresa **cuyo producto es la contratación**).
+
+**(2) Artefactos regulatorios, diminutos y de este trimestre** — `aedt-audit` (**Apache-2.0**, 3 ★,
+en PyPI) · `avs-framework` (**MIT**, 1 ★) · `libra-check` (**Apache-2.0**, 0 ★) · `complylens`
+(**MIT**, 0 ★). **La separación no es pedantería: el README de la mejor del grupo (2) la enuncia** —
+*«Use fairlearn to improve a model; use `aedt-audit` to produce the specific artifacts U.S. hiring
+regulation asks you to publish»*.
+
+**De regulador:** `aiverify-foundation/aiverify` (**Apache-2.0**, IMDA de Singapur) y su
+`aiverify-evals-toolkit`; **de Estado:** `MinBZK/algoritmeregister` (**EUPL-1.2**, el registro
+público de algoritmos neerlandés, **15 meses sin commit**).
+
+### Las trampas de licencia, y las dos peores están en la pieza que uno querría usar
+
+- **`SeldonIO/alibi` (2 648 ★) no es código abierto:** `LICENSE` de **4 435 B** = **BSL 1.1**,
+  *Additional Use Grant* **sólo** para instituciones educativas sin ánimo de lucro y **expresamente
+  no** para incorporarlo a productos o servicios vendidos a terceros; *Change Date* **cuatro años
+  por versión**; *Change License* Apache-2.0; el propio texto dice **«is not an Open Source
+  license»**. Último commit **2025-10-10**. **Ruta permisiva equivalente: `shap`, `interpret`,
+  `captum`.**
+- **`workforce-data-initiative/skills-ml` (178 ★)** sirve en la ranura `LICENSE` un **clickwrap
+  académico de la Universidad de Chicago** —*«BY DOWNLOADING… YOU AGREE»*— que permite uso
+  educativo y de investigación sin ánimo de lucro y **excluye expresamente «any service or part of
+  selling a service»**. **Cuarto mecanismo de puerta comercial** tras los tres del pase 26.
+- **`opencats/OpenCATS` (789 ★) tiene DOS licencias**: código propio en **MPL-2.0** y el código
+  original de 2007 en **CATS Public License 1.1a** (*«a modified Mozilla Public License»*, dicho por
+  el fichero). **`CATS Public License` daba 0 apariciones: clase de licencia nueva, la 23ª.**
+
+### Cinco formas nuevas de equivocarse (T106-T110)
+
+- **T106 — un 200 en la escalera de licencias no es una concesión: mida los bytes.**
+  `Sami123d/agent-recruiter` sirve un `LICENSE` de **1 byte** con un badge MIT apuntándole.
+- **T107 — `git ls-remote` honra en silencio un nombre muerto; la API de búsqueda grita.** Dos de
+  las direcciones candidatas de este pase eran nombres antiguos: `pytorch/captum` → **`meta-pytorch/captum`**
+  y `horilla-opensource/horilla` → **`horilla/horilla-hr`** (cambió **organización y nombre**). En el
+  nombre viejo `ls-remote --symref` devuelve **éxito y rama por defecto** (sigue la redirección),
+  mientras `search/repositories` con `repo:` devuelve **422 Validation Failed**. **Espejo exacto de
+  T94:** allí la búsqueda callaba y git sabía; aquí **git calla y la búsqueda avisa**. Regla: un
+  **422** no significa «no existe», significa **«ese nombre ya no es el canónico»** → buscar por
+  palabra y leer `full_name`.
+- **T108 — `NOASSERTION` no es un falso negativo, es una orden de leer.** Este pase lo midió
+  **correcto 4 de 4** (BSL real, clickwrap académico, fichero vacío, doble licencia) donde el pase 27
+  lo midió **falso 3 de 4** (MIT/Apache canónicos con la línea de copyright envuelta). La regla
+  verdadera y más pequeña: significa **«el fichero no es una licencia estándar reconocible»**.
+- **T109 — un metacarácter en la propia consulta fabrica la medición.** `grep -i 'O*NET'` dio **360**
+  apariciones (`O{0,}NET` = `net`: `netbox`, `Internet`, `.NET`); con `-F`: **0**. Las tres trampas
+  anteriores de esta KB (subcadena, homónimo, idioma) **están en el corpus**; ésta **está en el
+  instrumento**, y por eso ninguna regla previa la detecta. Todo término con `*`, `+`, `?`, `.`,
+  `[`, `(` se mide con **`grep -F`**.
+- **T110 — la primera línea de un fichero de licencia puede venir decorada en Markdown.**
+  `frappe/hrms` sirve `license.txt` (**minúscula**, T105) cuya línea 1 es
+  `### GNU GENERAL PUBLIC LICENSE`. Un clasificador que compare la primera línea con la cadena
+  canónica falla; **quitar la decoración antes de clasificar** (refina T93).
+
+### Notas de instrumento medidas (no inferidas)
+
+- **Ramas por defecto: 13 de 43 no son `main`.** `frappe/hrms` = **`develop`**,
+  `horilla/horilla-hr` = **`2.0`**, y **`master` en once**: `aequitas`, `alibi`,
+  `fairness-indicators`, `AIX360`, `captum`, `OpenCATS`, `agent-recruiter`, `ResumeScreening`,
+  `ai-hiring-bias-detector`, `activitywatch` y `skills-ml`. Una petición ciega a
+  `raw…/main/LICENSE` habría registrado **trece repos vivos como «sin licencia»**.
+- **Conteo de evidencia, con sus dos niveles separados (regla de los pases 24, 25 y 27):**
+  **43 direcciones probadas una a una** (ls-remote + escalera de licencia + fecha real de commit),
+  **43/43 vivas**; **+5 inventariadas sólo por API de búsqueda** (los cinco prototipos de esta
+  semana), que **no se suman**; **+1 conjetura propia que 404**: `dssg/skills-ml`, deducido por
+  analogía con `dssg/aequitas` —el repositorio real es `workforce-data-initiative/skills-ml`— y se
+  registra en vez de borrarse, como en los pases 25, 26 y 27.
+- **`pushed_at` sobreestimó la vida tres veces más:** `aiverify` (pushed 2026-11-03, último commit
+  en `main` **2026-03-20** → **7,5 meses**), `Workday/ai-conversation-bridge` (pushed 2026-11-27,
+  commit 2026-08-31 → **3 meses**), `skills-ml` (pushed 2024-12-02, commit 2023-05-05 → **19
+  meses**). **Y el matiz que evita descartar un proyecto vivo:** en `aiverify` la actividad está en
+  **otro repo de la misma organización** (`aiverify-evals-toolkit`, commit 2026-11-23).
+- **Refutación: el tamaño del fichero no sirve de huella para Apache-2.0.** **17 ficheros MIT**
+  medidos aquí dan **1 065-1 168 B** (tercera confirmación del rango conocido de esta KB), pero
+  **11 ficheros Apache** dan **10 758-14 103 B** —**3 345 B de rango**— y los tres inspeccionados
+  **terminan idénticos**, así que no es el apéndice; además el detector marcó `NOASSERTION` en uno de
+  **11 078 B** y aceptó uno de **10 758 B**. **Para Apache hay que leer la cabecera.**
+- **Ausencia medida DENTRO de los repos, no supuesta:** `search/code` sobre `frappe/hrms`,
+  `horilla/horilla-hr`, `orangehrm/orangehrm` y `opencats/OpenCATS` con `"adverse impact"`,
+  `"impact ratio"` y `"selection rate"` → **12 ceros sobre 12 consultas**. **El ATS guarda la etapa;
+  no guarda por qué.**
+
+
+## 2026-11-28 — vigesimoséptimo pase — el plano del cambio: 29 términos medidos en cero, 4 trampas de subcadena cazadas, 30 direcciones verificadas y 4 nuevas formas de equivocarse
 
 > **Plano:** la fuente de verdad (qué existe), el registro de aprobación (quién autorizó el cambio) y
 > la prueba de deriva (que nada más se movió). **Virgen medido:** 29 términos en cero sobre 23.154

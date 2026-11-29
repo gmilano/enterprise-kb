@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 📡 Tendencias — Enterprise
@@ -3405,3 +3405,52 @@ su `pushed_at` dice 2026-04-26 y su último commit es de **2025-10-03**, siete m
 > que pone la aprobación en el *pull request*); **lo que no existe es el expediente ni una prueba de
 > deriva mantenida** — `snyk/driftctl` (2.663 ★) está **en modo mantenimiento por declaración de su
 > propio README** aunque su metadato diga lo contrario (**T104**).
+
+## Vigesimoctavo pase — 2026-11-29 — el límite del empleado: el año en que el deber sobre las personas dejó de esperar al calendario de la IA
+
+### 49. El aplazamiento del AI Act **no aplazó el deber de empleo**, y eso rompe el plan de cuatro clientes de cada cinco
+
+El Omnibus Digital —**Reglamento (UE) 2026/1744**, en vigor **2026-07-27**— movió el **Anexo III** a
+**2027-12-02** y el Anexo I a agosto de 2028. Como el **punto 4 del Anexo III es empleo**, la lectura
+natural del cliente es *«tengo dos años»*. **Es falsa, y se puede refutar con cuatro fechas
+anteriores**: el **RD 723/2026** español obliga desde el **2026-10-05** a informar **por escrito a
+cada empleado** de los algoritmos que deciden sobre él; la **Directiva (UE) 2024/2831** debe estar
+transpuesta el **2026-12-02** y la Comisión ha dicho que **no cabe prórroga**; **Illinois HB 3773**
+rige desde el **2026-01-01**; y la **Ley Marco de IA de Corea** desde el **2026-01-22** con la
+contratación dentro de «alto impacto». **Tendencia estructural, no coyuntural: en empleo el deber
+llega por derecho laboral y por norma local, que son más rápidos y más numerosos que la norma de
+IA.** Para un integrador global esto invierte la secuencia habitual del proyecto: **el inventario de
+jurisdicciones va antes que la arquitectura**, porque el mismo agente de cribado es legal en México,
+notificable en Illinois, auditable y publicable en Nueva York, consultable con el comité en Alemania
+y comunicado por escrito a cada persona en España.
+
+### 50. La energía abierta de este plano está **del lado del candidato**, y es la primera inversión en 28 planos
+
+`career-ops-hq/career-ops` —**MIT, 85 395 ★, 15 618 forks**, creado el 2026-04-04 y con push el
+2026-11-28— existe para **puntuar ofertas contra el CV y adaptar el CV para pasar el ATS**. La mejor
+herramienta de auditoría de sesgo del mismo plano, `aedt-audit`, tiene **3 ★**. **28 000 a 1.** En
+los veintisiete planos anteriores de esta KB el repo grande estaba del lado de la empresa (NetBox
+21 963 ★, Unleash 14,3k ★, snipe-it 15 278 ★); **aquí el artefacto grande ataca el sistema que el
+cliente compró, y los artefactos que lo defienden son prototipos de semanas**. Dos consecuencias
+operativas: (1) **cualquier medición de «calidad del candidato» de 2026 en adelante está contaminada
+por herramientas de optimización masivas** —el CV que llega ya pasó por un agente—, así que un
+cribado que premie forma sobre contenido está midiendo el agente del candidato; (2) la asimetría es
+**el argumento de venta del expediente**: lo que el cliente no puede comprar hecho es la prueba de
+que decidió bien.
+
+### 51. El cuello de botella del plano no es la métrica, es **el permiso para el dato con que se mide**
+
+Todas las bibliotecas de equidad necesitan el **atributo protegido** (sexo, raza/etnia) para calcular
+cualquier cosa, y es exactamente el dato que el RGPD sella. El **art. 10(5) del AI Act** abre una
+excepción *estricta* para **detectar y corregir sesgos**, con condiciones **cumulativas**: que no
+baste con datos sintéticos o anonimizados, pseudonimización y seguridad, **sin transferencia a
+terceros**, supresión al corregir y **documentación de las razones**. Y la objeción académica está
+publicada: Engelfriet (*«Permitted by Design? Article 10(5) AIA, Sensitive Data, and the Legal
+Illusion of Bias Correction»*) sostiene que **el 10(5) no es base jurídica autónoma** y hay que
+leerlo como derogación dependiente que activa el **art. 9(2)(g) del RGPD**. **El espejo invertido
+está en APAC: la guía del PDPC de Singapur permite expresamente usar datos personales para evaluar
+sesgo.** Tendencia, y es de arquitectura: **lo que decide si una auditoría de sesgo es legal no es la
+métrica elegida sino dónde se computa** —`aedt-audit` corre el cálculo **dentro del navegador** sin
+subir el fichero, que es la forma técnica de cumplir «sin transferencia a terceros»—. El entregable
+no es un cuadro de mando: es **un expediente de necesidad, un cómputo local y un registro de
+supresión**.
