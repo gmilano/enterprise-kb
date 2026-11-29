@@ -3934,3 +3934,68 @@ copyright envuelta). **Este pase lo midió correcto 4 de 4**: `SeldonIO/alibi` (
 `opencats/OpenCATS` (**doble licencia**). No es contradicción, es la regla verdadera y más pequeña:
 **`NOASSERTION` significa «el fichero no es una licencia estándar reconocible», y eso es una orden
 de leer, no un veredicto en ninguna dirección** (T108).
+
+## Vigesimonoveno pase — 2026-11-29 — el motor de la decisión de dinero: **«permisivo Y mantenido» tiene UNA sola respuesta en todo el tier**
+
+> Todas las licencias **leídas byte a byte** del fichero (no del badge, no del README, no del
+> veredicto SPDX de la API). Toda fecha es **el último commit real con su autor** (`git clone --bare
+> --depth 1 --filter=blob:none` + `git log -1 --format='%cI %an'`), **no `pushed_at`** — ver T111.
+> 26/26 direcciones re-resueltas por `git ls-remote` **después** de escribirlas: **0 muertas.**
+
+### El tier de motor de tarificación y facturación, ordenado por lo único que decide si se puede usar
+
+| Repo | Licencia LEÍDA | Bytes | ★ | Último commit real (autor) | Rama | Veredicto |
+|---|---|---|---|---|---|---|
+| [killbill/killbill](https://github.com/killbill/killbill) | **Apache-2.0** | 11.357 | 5.873 | **2026-11-25 · Stéphane B. (HUMANO)** | `master` | 🟢 **LA ÚNICA RESPUESTA PERMISIVA Y VIVA DEL TIER.** Suscripción + pagos, Java, arquitectura de plugins |
+| [devaccuracy/ledgerforge](https://github.com/devaccuracy/ledgerforge) | **Apache-2.0** | 10.749 | 212 | 2026-10-10 · humano | `main` | 🟢 **Libro mayor de partida doble para «movimiento de dinero AI-native».** El sustrato contable, permisivo |
+| [uselotus/lotus](https://github.com/uselotus/lotus) | **MIT** | 1.071 | 1.843 | **2026-08-12 · `renovate[bot]`** | `main` | 🔴 **ABANDONADO. VER ABAJO — ES LA TRAMPA DEL PASE** |
+| [getlago/lago](https://github.com/getlago/lago) | **AGPL-3.0** | 34.523 | **10.937** | 2026-11-29 | `main` | ⛔ El #1 del tier por estrellas y **copyleft de RED** |
+| [flexprice/flexprice](https://github.com/flexprice/flexprice) | **AGPL-3.0** | 34.590 | 6.875 | 2026-11-29 | `main` | ⛔ Origen **India**; 67 B de copyright **antepuestos** al título de la licencia |
+| [meteroid-oss/meteroid](https://github.com/meteroid-oss/meteroid) | **AGPL-3.0** | 34.523 | 1.372 | 2026-11-29 | `main` | ⛔ Copyleft de red |
+| [billabear/billabear](https://github.com/billabear/billabear) | 🔴 **Fair Core License 1.0 (FCL-1.0-ALv2)** | 4.236 | 760 | 2026-09-13 | `main` | ⛔ **NO ES OPEN SOURCE.** Clase de licencia **nueva, la 24ª de esta KB** |
+| [tabloy/keygate](https://github.com/tabloy/keygate) | **AGPL-3.0** | 35.507 | 282 | 2026-11-23 | `main` | ⛔ Gestión de licencias y suscripciones |
+| [dodopayments/billingsdk](https://github.com/dodopayments/billingsdk) | **GPL-3.0** | 35.149 | 513 | 2026-10-26 | `main` | ⛔ Componentes de UI de facturación |
+
+🔴 **EL VEREDICTO DEL TIER, Y ES DECISIVO PARA UNA PROPUESTA: «PERMISIVO **Y** MANTENIDO» TIENE
+EXACTAMENTE UNA RESPUESTA, Y ES KILL BILL.** Todo lo demás es **copyleft y vivo** (lago 10.937 ★,
+flexprice 6.875 ★, meteroid 1.372 ★, los tres con commits del día del pase) **o permisivo y muerto**
+(lotus). No es una preferencia de arquitectura: es **la única celda no vacía de la matriz
+licencia × mantenimiento.**
+
+### 🔴 LA TRAMPA DEL PASE: `uselotus/lotus` — el único motor de precios MIT a escala, y está MUERTO desde **febrero de 2024**
+
+Tres oráculos independientes decían que estaba vivo y **los tres se equivocan en la misma dirección**:
+
+| Oráculo | Dice | Realidad |
+|---|---|---|
+| `pushed_at` (API de búsqueda) | **2026-11-20** | Es actividad de **bot de dependencias** |
+| `archived` / `disabled` | **`false` / `false`** | Nadie lo archivó; simplemente se abandonó |
+| README | Sin aviso de cierre, *«PRs welcome»* | El README no se actualizó al morir |
+| **`git log` con AUTOR** | **último commit 2026-08-12 `renovate[bot]`** | **Último commit HUMANO: un *drive-by* de un contribuidor externo el 2026-07-27** |
+| **`git log -25`** | — | 🔴 **HUECO DE 29 MESES: el desarrollo real TERMINÓ EL 2024-02-19.** Antes de esa fecha, decenas de commits de los mantenedores (`mnida`, `Diego Escobedo`…); después, **nada durante 29 meses** y dos commits sueltos |
+
+**El `LICENSE` lo delataba y no es prueba suficiente por sí solo:** *«Copyright (c) **2023** Lotus
+Tech Co.»*. **La fecha del copyright es una PISTA de edad, nunca un veredicto de abandono** — un
+proyecto vivo puede no actualizar su línea de copyright jamás.
+
+### Medición del coste del modelo: estaba cubierto en FinOps y **no en la dirección del ingreso**
+
+Permisivos y nuevos para esta KB (el coste del *token* como unidad económica):
+[`AgentOps-AI/agentops`](https://github.com/AgentOps-AI/agentops) (**MIT** 1.068 B, 5.977 ★, último
+commit **2026-06-25**) · [`ENTERPILOT/GoModel`](https://github.com/ENTERPILOT/GoModel) (**MIT**
+1.067 B, 1.336 ★) · [`go-taas/go-taas`](https://github.com/go-taas/go-taas) (**Apache-2.0**, 108 ★)
+· [`Han-1413141/dsh-cost-meter`](https://github.com/Han-1413141/dsh-cost-meter) (**MIT** 1.084 B,
+769 ★, rama `master`) · [`zh667/TokenLedger`](https://github.com/zh667/TokenLedger) (**MIT** 1.081 B,
+207 ★).
+**Ya held y NO se re-tabulan:** `openmeterio/openmeter` (Apache-2.0, el medidor), `BerriAI/litellm`
+(**MIT con carve-out de `litellm/enterprise/`** — ya correctamente registrado así en esta KB, con
+*spend tracking* y presupuestos), `authzed/spicedb`, `openfga/openfga`, `cerbos/cerbos`.
+**Excluido:** `QuantumNous/new-api` (**AGPL-3.0**, 52.708 ★ — el gateway de IA más estrellado del
+barrido y copyleft de red).
+
+**Corpus de conocimiento, con una clase de licencia poco vista:**
+[`kdeldycke/awesome-billing`](https://github.com/kdeldycke/awesome-billing) — **CC0-1.0** (7.048 B),
+1.388 ★, dominio público. ⚠️ **Y su fichero se llama `license` en MINÚSCULA SIN EXTENSIÓN**: mi
+primera escalera de nombres (`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `license.txt`, `COPYING`,
+`LICENCE`) **lo declaró «sin fichero de licencia» mientras la API respondía CC0** — refinamiento de
+T105: **`license` a secas tiene que estar en la escalera.**

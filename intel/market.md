@@ -1172,6 +1172,48 @@ de eficiencia y **sólo una de cada cinco** ve aumento de ingresos; Gartner: **2
 a varias unidades de negocio. **Sobre esa base, un proyecto cuyo entregable es un expediente
 defendible compite bien: no promete ingresos, elimina una pérdida.**
 
+
+#### Quote-to-cash y el precio del agente — North America
+
+> **Eje de la región: la CONTABILIDAD, y es el primer plano de esta KB donde la norma que manda no
+> es una norma de IA sino una NORMA DE RECONOCIMIENTO DE INGRESOS.** Si el cliente cobra su agente
+> *por resultado*, la pregunta que le bloquea el lanzamiento no es del AI Act: es de su auditor.
+
+- **Deloitte publicó un *technology spotlight* específico: «Accounting for Outcome-Based Pricing in
+  an Agentic AI Software Product»** (DART). El nudo técnico que plantea: si un acuerdo de SaaS con
+  IA agéntica califica como **«serie de servicios distintos» bajo ASC 606-10-25-14(b)**, la entidad
+  *puede* aplicar la **excepción de asignación de contraprestación variable**. Es la diferencia
+  entre reconocer por periodo y tener que reasignar el precio de transacción a cada obligación de
+  desempeño.
+- 🔴 **`ASC 606` NO TIENE UN CAPÍTULO DE PRECIO POR RESULTADO** (fuente práctica, 2026, etiquetada):
+  se aplican los cinco pasos **contrato por contrato**, y el tratamiento se confirma con el auditor.
+  **Consecuencia de arquitectura: el entregable no es un modelo de precios, es la TRAZA por contrato
+  que permite a un auditor rehacer los cinco pasos.**
+- **El punto de dolor está datado y nombrado:** el precio por resultado ligado a un hecho como
+  *resolver un ticket* abre la cuestión de **CUÁNDO** se reconoce el ingreso. Tanto ASC 606 como
+  IFRS 15 obligan a **estimar la contraprestación variable** al determinar el precio de transacción.
+- **PRECIOS REALES, CON FECHA — el dato más citable del plano:** en **abril de 2026 HubSpot pasó su
+  *Customer Agent* y su *Prospecting Agent* a precio por resultado: `0,50 USD` por conversación
+  resuelta y `1,00 USD` por lead cualificado recomendado para contacto.** Un precio por resultado
+  publicado es, al mismo tiempo, **una obligación de medir ese resultado de forma auditable**.
+- Gartner (jul-2026) plantea mover las aplicaciones agénticas a **contratos por actividad o por
+  resultado**. ⚠️ Y el contrapeso, que es lo honesto: **BCG dice que el modelo sigue entre los MENOS
+  usados** pese a encajar con la expectativa del cliente sobre el papel. *Reportado:* OpenAI probó
+  cobrar **sólo cuando el agente acierta**; SAP aún **sin disponibilidad comercial general** de
+  precio por resultado.
+- 🔴 **LA FRASE QUE VENDE ESTE PLANO, Y ES DE UN PROVEEDOR DEL SECTOR (Zuora):** el precio por
+  resultado **exige una infraestructura de medición EN LA QUE EL COMPRADOR CONFÍE Y QUE EL VENDEDOR
+  PUEDA AUDITAR.** Eso no es un motor de facturación: es **un expediente**. Es exactamente la forma
+  de entregable que esta KB ya sabe construir en otros planos (P13/P14).
+- Adopción, con las dos cifras en conflicto declarado: Gartner (1.303 empresas de ≥50 M USD de
+  ingresos) → **sólo 22% escaló IA en varias unidades de negocio**; otra encuesta (>120.000
+  respuestas, mar-2025→ene-2026) → **8,6% con agentes en producción y 14% en piloto**.
+- Regulación: **federalmente fragmentada**, requisitos que varían por agencia y sector. Dentons
+  (encuesta a líderes legales y de negocio de NA): ante la falta de regulación universal las
+  empresas **se diseñan su propio marco de governance**, y **pocas tienen un sistema de gestión de
+  IA integrado y AUDITABLE** — que es, otra vez, la ranura del expediente.
+- ⚠️ Tamaño de mercado **no adoptado**: MarketsandMarkets da 254.860 M USD (2026) → 1.359.550 M USD
+  (2031) para IA en NA. Pronóstico de proveedor; se registra, no se cita como hecho.
 ### EMEA
 
 - **Regulatory shape: one regime, and the deadline moved.** The **Digital Omnibus on AI,
@@ -2471,6 +2513,43 @@ competencias como barrera principal, por delante de la regulación. **Y el dato 
 venía repitiendo con la fecha vieja queda corregido aquí: quien vendía «alto riesgo en agosto de
 2026» ahora vende una fecha equivocada — y quien venda «ya no corre prisa» vende otra.**
 
+
+#### Quote-to-cash y el precio del agente — EMEA
+
+> **Eje de la región: IFRS 15 es el gemelo global de ASC 606, y la conducta de facturación de IA NO
+> tiene instrumento europeo propio. Hueco DECLARADO, no silencio.**
+
+- **IFRS 15 impone la misma obligación sustantiva que ASC 606**: estimar la contraprestación
+  variable al fijar el precio de transacción. Para un cliente con reporte dual (US GAAP + IFRS) el
+  expediente de trazas **sirve a los dos marcos con un solo artefacto** — argumento comercial
+  directo y poco usado.
+- 🔴 **BÚSQUEDA MANDADA Y SIN RESULTADO, SE ESCRIBE COMO HUECO:** no se encontró instrumento UE
+  datado sobre **conducta de precios, facturación o cobranza algorítmica**. Lo que existe es
+  transversal y ya está en esta KB: AI Act, y el **Omnibus Digital (Reg. (UE) 2026/1744, en vigor
+  2026-07-27) que movió el Anexo III a 2027-12-02** (pase 28). **No re-ejecutar esperando salida.**
+  Verdantix lo resume: *«el Omnibus puede haber aparcado el AI Act por ahora»* — y la lectura
+  correcta para un cliente es que **el deber contable NO se movió con él**.
+- **El envoltorio fiscal europeo YA ESTÁ EN ESTA KB y es la pieza que conecta** (`Peppol` 36,
+  `EN 16931` 13, `XRechnung` 12, `Factur-X` 10, `PINT` 8, `ViDA` 7): Europa resolvió **el formato**
+  de la factura y no la **decisión** que la origina.
+- Adopción, con el detalle que desmonta el agregado: la adopción empresarial de IA en la UE subió
+  **~6 puntos en un año**, pero el agregado **esconde diferencias enormes entre países** —
+  **Dinamarca ya supera la media empresarial de EE. UU.** (referencia Stanford), **Alemania tiene la
+  mayor proporción de empresas con dos o más herramientas de IA NO APROBADAS** (shadow AI, que en
+  este plano significa **gasto de modelo sin imputar a ningún cliente**) y **Francia lidera la
+  inversión planificada**. FR/DE/UK declaran **87% de confianza** en IA de grado empresarial frente
+  a **78%** general.
+- Players y posición institucional: **BSA publicó en abr-2026 una «EU Enterprise AI Adoption
+  Agenda»** con tres pilares; **HSBC se alió con Mistral AI** para despliegue empresarial **con
+  propiedad total del dato**; IBM argumenta que Europa puede liderar en IA empresarial *industrializada
+  y de confianza*. El Plan de Acción «AI Continent» de la Comisión sigue siendo el marco de ambición.
+- ⚠️ Causalidad **en disputa declarada**: un analista sostiene que la regulación **no** es el freno
+  principal de la adopción europea; un académico de ESCP sostiene que **ya** está frenando. Ocho de
+  cada diez CEOs declararon preocupación por que el AI Act ralentice su organización. **No hay
+  consenso; se registran las dos posiciones.** Restricción material adicional: **cómputo**.
+- **Licencia y región se cruzan aquí:** el motor de facturación #1 y el #3 del mundo por estrellas
+  (`lago`, `meteroid`) son **AGPL-3.0 y de origen europeo**. En un cliente europeo la conversación
+  de copyleft de red **no es teórica, es con el proveedor del pueblo de al lado**.
 ### APAC
 
 - **Regulatory shape: diverging, and binding in several markets.** South Korea's **AI Basic
@@ -3653,6 +3732,46 @@ KPMG: la mayoría de las empresas de Asia-Pacífico sigue en fases iniciales. **
 engagement: la región compra velocidad, y el expediente de empleo se vende como habilitador de
 velocidad —permite desplegar el agente de contratación sin parar el programa—, no como freno.**
 
+
+#### Quote-to-cash y el precio del agente — APAC
+
+> 🔴 **Eje de la región: APAC ES, POR PRIMERA VEZ EN ESTE PLANO, EL ORIGEN DE LA OFERTA PERMISIVA —
+> y la oferta se formó alrededor de UN SOLO *harness*, no alrededor de un estándar.**
+
+- **EL HALLAZGO DE OFERTA REGIONAL, MEDIDO: una micro-economía de medidores de coste creció alrededor
+  de DeepSeek Harness (DSH), toda MIT y toda de 2026** —
+  [`Han-1413141/dsh-cost-meter`](https://github.com/Han-1413141/dsh-cost-meter) (**MIT** 1.084 B,
+  769 ★, rama `master`), [`zh667/TokenLedger`](https://github.com/zh667/TokenLedger) (**MIT**
+  1.081 B, 207 ★, *«uso de tokens atribuido por sitio de relay»*) y
+  `SuLiuCanYing/dsh-billing-statistics` (**MIT**, 101 ★, panel de facturación local multi-proveedor).
+  **TRES repos distintos midiendo el coste del MISMO harness, y ninguno midiendo un estándar.**
+  Contexto que lo explica: una fuente de tendencias le atribuye a DSH **+152,1 K estrellas ganadas
+  en un mes** (⚠️ cifra de agregador, etiquetada).
+- 🔴 **LA REGLA QUE SE DEDUCE Y ES NUEVA PARA LA FLOTA: EL MEDIDOR SIGUE AL *HARNESS*, NO AL
+  PROTOCOLO.** Donde se concentra la adopción de un runtime aparece, en semanas, su capa de
+  medición de coste — permisiva, pequeña y local. **Predicción falsable:** si el liderazgo de
+  *harness* cambia, aparecerá una camada equivalente de medidores para el nuevo y estos quedarán
+  huérfanos; si en cambio estos medidores se generalizan a varios proveedores, la regla es falsa y
+  lo que manda es el proveedor de modelo.
+- **India entrega el motor #2 del mundo y es COPYLEFT:**
+  [`flexprice/flexprice`](https://github.com/flexprice/flexprice) — **AGPL-3.0** (34.590 B, 6.875 ★),
+  cuyo fichero de licencia está firmado por **SQUIRRELLY TECHNOLOGIES PRIVATE LIMITED**. La mejor
+  oferta de precios por uso con origen APAC **no es proponible como base cerrada**.
+- Adopción, y **APAC va por delante de NA y Europa en este plano**: Forrester mide **63% de uso de
+  IA generativa** y **53% de IA predictiva en operaciones de TI**, ambas **por encima** de las tasas
+  norteamericana y europea, con **Singapur, Australia, Nueva Zelanda y Corea del Sur** como líderes.
+  Encuesta de CIOs de Lenovo: **96% de las organizaciones APAC planea subir el gasto en IA, +15% de
+  media en 2026**.
+- Governance: **IDC (ene-2026) sitúa la governance unificada de IA pasando de opcional a
+  OBLIGATORIA** a medida que la IA entra en la decisión empresarial. Regulación **fragmentada**: hay
+  jurisdicciones avanzadas y otras incipientes.
+- Reglas con nombre: **India** planea **estándares obligatorios para centros de datos de IA** y un
+  **«digital duty of care»** para empresas de IA — **BSA advierte que podría frenar la adopción
+  allí**; **Singapur** abrió consultas sobre uso de IA en **instituciones financieras** (el sector
+  que en este plano factura por uso desde antes que existiera la IA). **Soberanía del dato** y
+  reglas de transferencia transfronteriza están decidiendo arquitectura.
+- ⚠️ **Hueco declarado:** no se encontró en APAC ningún instrumento específico sobre **precio o
+  facturación por resultado** de IA; lo que hay es governance general y reglas de dato.
 ### LATAM
 
 - **Regulatory shape: fragmented, privacy law is the real gate.** **Peru enacted the
@@ -5063,6 +5182,46 @@ instrumento latinoamericano que exija auditoría de sesgo en contratación — e
 consecutivo** con un cero medido en la región (supervisión humana en el 26, expediente de cambio en
 el 27, auditoría de sesgo en el 28), y se dice como cero.**
 
+
+#### Quote-to-cash y el precio del agente — LATAM
+
+> 🔴 **LA INVERSIÓN REGIONAL DEL PLANO, Y ES EL ESPEJO EXACTO DE NORTH AMERICA: LATAM ES LÍDER
+> MUNDIAL EN EL ENVOLTORIO OBLIGATORIO Y TIENE CERO OFERTA ABIERTA PARA LA DECISIÓN DISCRECIONAL.**
+
+- **El envoltorio ya está en esta KB y es LATAM**: `CFDI` 10 · `NF-e` 6 · `SUNAT` 5 · `DIAN` 4, más
+  la librería chilena de facturación electrónica y **AFIP/ARCA (`yafipws`, LGPL-3.0, 366 ★)**. En
+  Brasil y México **el Estado ya resolvió —y obliga— el formato, el clearance y el timbrado**.
+- 🔴 **Y LA DECISIÓN QUE ORIGINA ESA FACTURA NO TIENE NINGUNA BASE ABIERTA REGIONAL. MEDIDO EN DOS
+  IDIOMAS, Y EL CERO SOBREVIVE AL CAMBIO DE IDIOMA** (T88 aplicado): `facturacion suscripciones
+  cobranza` → **CERO repos**; `faturamento assinaturas cobranca` → **CERO repos**; `cobranza
+  morosidad` → tope en **1 ★** (`Solcito22/-An-lisis-de-Morosidad-y-Flujo-de-Caja-`, Unlicense, un
+  análisis de cartera, no un motor) y el resto **0 ★ y SIN FICHERO DE LICENCIA**.
+  **No es «poco»: es ausencia, y es una ausencia de OFERTA, no de necesidad.**
+- **La consecuencia comercial, y es la más limpia del pase:** en LATAM la parte **obligatoria** del
+  order-to-cash está cubierta por el Estado y la parte **discrecional** (precio, cotización,
+  tarificación, cobranza, reconocimiento) **no tiene punto de partida abierto de origen regional**.
+  En NA pasa lo contrario: existe la herramienta de decisión y el envoltorio es voluntario.
+  **Un engagement LATAM empieza, por tanto, en el motor —y el único permisivo y VIVO es Kill Bill.**
+- Adopción, con la brecha de governance como gancho: **RSM «AI Readiness in Latin America 2026»**
+  (>400 líderes) → **~40% ya implementa IA**, **68% de los adoptantes planea escalar en 12 meses**,
+  **67% cita eficiencia** como motivo, y 🔴 **MENOS DE 1 DE CADA 5 declara tener un marco FORMAL de
+  governance de IA**. Esa brecha —adopción que corre, governance que no— **es literalmente el
+  expediente que este plano produce**.
+- **WEF (ene-2026): LATAM va por detrás en CAPTURAR valor de la IA**; estima que la IA podría elevar
+  la productividad **1,9–2,3% anual**, y observa que la adopción está **concentrada en el sector
+  financiero** — que es, justamente, el sector que ya factura por uso.
+- ⚠️ **CONFLICTO DE CIFRAS DECLARADO, NO RESUELTO:** una fuente da a la región **8.200 M USD de los
+  190.000 M USD** globales de inversión privada en IA en 2025 (**≈4,3%**) y otra estima la cuota
+  latinoamericana del mercado global de aplicaciones de IA en **15–20%**. **Las dos no pueden ser
+  ciertas a la vez; se registran ambas y NO se cita ninguna como dato.**
+- Regulación, siguiendo el modelo UE (IBA, jun-2026) y **sin régimen maduro en ningún país**:
+  **Perú** publicó el **reglamento de la Ley 31814 (sep-2025)**; **Uruguay** fue el **primero de
+  LATAM en firmar el Convenio Marco del Consejo de Europa sobre IA y derechos humanos**; Baker
+  McKenzie describe **etapas desiguales** entre países. Players: **Chile** impulsó **Latam-GPT**
+  (modelo abierto entrenado con datos regionales, lanzado en febrero).
+- ⚠️ **Hueco declarado, coherente con el pase 28:** **ningún instrumento LATAM 2026 sobre precio o
+  facturación algorítmica**. El derecho que sí aplica es el de **dato personal y consumidor** (LGPD,
+  y la revisión de decisiones automatizadas del art. 20), no uno de precios.
 ## Posicionamiento Globant
 
 - **Assets in hand.** Multi-year **Anthropic alliance (30 Jun 2026)** with Claude-powered

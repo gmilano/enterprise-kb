@@ -3454,3 +3454,75 @@ métrica elegida sino dónde se computa** —`aedt-audit` corre el cálculo **de
 subir el fichero, que es la forma técnica de cumplir «sin transferencia a terceros»—. El entregable
 no es un cuadro de mando: es **un expediente de necesidad, un cómputo local y un registro de
 supresión**.
+
+## Vigesimonoveno pase — 2026-11-29 — tendencias 52-54: el precio del agente deja de ser comercial y pasa a ser **contable**
+
+### Tendencia 52 — El precio por resultado ya está PUBLICADO, y convierte una decisión comercial en una obligación de medir
+
+**Lo que cambió, con fecha y cifra:** en **abril de 2026 HubSpot** pasó su *Customer Agent* y su
+*Prospecting Agent* a **precio por resultado — `0,50 USD` por conversación resuelta y `1,00 USD` por
+lead cualificado**. *Reportado:* **OpenAI** probó cobrar **sólo cuando el agente acierta**.
+**Gartner (jul-2026)** recomienda mover las aplicaciones agénticas a contratos por **actividad o
+resultado**.
+
+🔴 **Por qué es una tendencia de INGENIERÍA y no de pricing:** un precio por resultado publicado es
+**un compromiso de medir ese resultado de forma que el cliente lo acepte y un auditor lo pueda
+rehacer**. La frase más útil del plano la dice un proveedor del sector (**Zuora**): el modelo
+**exige una infraestructura de medición en la que el COMPRADOR confíe y que el VENDEDOR pueda
+AUDITAR**. Eso no es un motor de facturación: **es un expediente**, el tipo de entregable que esta
+KB ya sabe producir (P13/P14).
+
+⚠️ **El contrapeso, que se escribe al lado y no se esconde: BCG dice que el precio por resultado
+sigue entre los modelos MENOS adoptados** pese a encajar con la expectativa del cliente sobre el
+papel, y **SAP no tiene disponibilidad comercial general** de ese modelo. **La tendencia es real y
+su adopción es minoritaria; las dos cosas a la vez.**
+
+### Tendencia 53 — La pregunta que bloquea el lanzamiento no la hace el regulador de IA: la hace el AUDITOR
+
+**Es el primer plano de esta KB donde la norma que manda no es una norma de IA.** **Deloitte**
+publicó un *technology spotlight* específico —**«Accounting for Outcome-Based Pricing in an Agentic
+AI Software Product»**— cuyo nudo es si un acuerdo de SaaS agéntico califica como **«serie de
+servicios distintos» bajo ASC 606-10-25-14(b)**, lo que permitiría la **excepción de asignación de
+contraprestación variable**. Tanto **ASC 606** como **IFRS 15** obligan a **estimar la
+contraprestación variable** al fijar el precio de transacción, y el precio atado a un hecho
+(*resolver un ticket*) abre la cuestión de **CUÁNDO** se reconoce el ingreso.
+
+🔴 **Y el dato que fija la forma del entregable: `ASC 606` NO TIENE UN CAPÍTULO DE PRECIO POR
+RESULTADO** (fuente práctica 2026, etiquetada). Se aplican **los cinco pasos, contrato por
+contrato**, y el tratamiento **se confirma con el auditor**. **Por tanto el producto no es un modelo
+de precios: es la traza por contrato que permite rehacer los cinco pasos.**
+**El contraste con el AI Act importa para el calendario del cliente:** el Omnibus Digital movió el
+Anexo III a **2027-12-02** y un cliente concluye *«tengo dos años»* — **pero el deber contable no se
+movió con él, porque nunca dependió de él.** Es la misma lección del pase 28 por otra vía: **en los
+planos de dinero y de empleo el deber llega por derecho ordinario, que es más rápido que la norma de IA.**
+
+### Tendencia 54 — El medidor sigue al *harness*, no al estándar — y es oferta de origen APAC
+
+Alrededor de **un solo runtime** (DeepSeek Harness) creció en 2026 **una camada de medidores de
+coste, toda MIT**: [`Han-1413141/dsh-cost-meter`](https://github.com/Han-1413141/dsh-cost-meter)
+(769 ★), [`zh667/TokenLedger`](https://github.com/zh667/TokenLedger) (207 ★, *uso de tokens
+atribuido por relay*) y `SuLiuCanYing/dsh-billing-statistics` (101 ★). **Tres repos distintos
+midiendo el coste del MISMO harness, ninguno midiendo un estándar.** ⚠️ Contexto de agregador, no
+adoptado: a DSH se le atribuyen **+152,1 K estrellas en un mes**.
+
+**La regla y su falsador, pre-registrado:** si el liderazgo de *harness* cambia, aparecerá una
+camada equivalente para el nuevo y **estos quedarán huérfanos** (la medición es un derivado del
+runtime); si en cambio estos medidores **se generalizan a varios proveedores**, la regla es falsa y
+lo que manda es el proveedor de modelo. **Importa comercialmente porque decide dónde se instrumenta:
+atar la medición de ingresos al harness de turno es deuda técnica con fecha de caducidad.**
+**Y es, además, la primera oferta permisiva de ORIGEN APAC de este plano** — mientras el motor de
+facturación indio (`flexprice`, 6.875 ★) es **AGPL-3.0**.
+
+### Contexto global, con las cifras en conflicto declarado
+
+**Adopción:** Gartner (1.303 empresas de ≥50 M USD) → **22% escaló IA en varias unidades de
+negocio**; otra encuesta (>120.000 respuestas, mar-2025→ene-2026) → **8,6% con agentes en producción,
+14% en piloto**. **Un experto de AWS llama a 2026 «un año de transición»**, y Deloitte sitúa el
+cuello de botella en **rediseñar el trabajo, no en desplegar la herramienta** (*«desplegar un copiloto
+es la parte fácil»*). **IDC:** la governance unificada de IA pasa de **opcional a obligatoria**.
+**Dentons:** ante regulación no universal las empresas se hacen su propio marco y **pocas tienen un
+sistema de gestión de IA integrado y AUDITABLE**. **Vertical AI** y **soberanía** siguen subiendo.
+⚠️ **No adoptado:** tamaños de mercado de proveedor (NA 254.860 M USD en 2026 → 1.359.550 M USD en
+2031) y la pareja incompatible de cifras de inversión LATAM (**8.200 de 190.000 M USD ≈ 4,3%** frente
+a una cuota estimada de **15–20%** del mercado de aplicaciones) — **se registran ambas, no se cita
+ninguna.**

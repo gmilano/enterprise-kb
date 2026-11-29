@@ -8,7 +8,67 @@ updated: 2026-11-29
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-11-29 — vigesimoctavo pase (latest) — el límite del empleado: la capa de auditoría **se está escribiendo esta semana, en público, a 0 estrellas**
+## 2026-11-29 — vigesimonoveno pase (latest) — el precio del agente: **el tier contable abierto es UNA SKILL DE 31 ★**, y la capa de cobranza es un homónimo
+
+> Tema: **la decisión de dinero.** Lo que el cliente paga por un agente — precio, cotización,
+> tarificación, factura, cobranza y reconocimiento del ingreso.
+
+> 🔴 **LA NOTICIA DEL PASE ES UN PAR ROTO QUE LA KB YA TENÍA ESCRITO A MEDIAS:** esta KB ya había
+> anotado que *«el **coste** del agente sí estaba cubierto»* (`openmeter`, `opencost`, `finops`,
+> presupuestos de `litellm`). Lo que no se vio es que **eso es el medidor apuntando a NUESTRO gasto**
+> y que **el sentido contrario del dinero —lo que el cliente nos paga— estaba en CERO**:
+> `CPQ` 0 · `quote-to-cash` 0 · `price book` 0 · `revenue recognition` 0 · `subscription billing` 0
+> · `ASC 606` 0 · `IFRS 15` 0 · `dunning` 0 · `proration` 0 · `usage-based` 0 · `killbill` 0 ·
+> `lago` 0 · `chargebee` 0 · `zuora` 0 · `recurly` 0 — **mientras** `Peppol` 36 · `EN 16931` 13 ·
+> `XRechnung` 12 · `CFDI` 10 · `Factur-X` 10 · `PINT` 8 · `ViDA` 7 · `NF-e` 6 · `SUNAT` 5 · `DIAN` 4.
+> **Los dos EXTREMOS del order-to-cash estaban cubiertos y el MEDIO estaba vacío.**
+
+### Lo que es nuevo esta semana: la capa agéntica de cobro, y está naciendo a 1–24 ★
+
+| Repo | Licencia (leída) | ★ | Último commit REAL (autor) | Qué intenta |
+|---|---|---|---|---|
+| [ethanplusai/billr](https://github.com/ethanplusai/billr) | **Apache-2.0** | 24 | 2026-10-27 `dependabot[bot]` | Facturación **MCP-nativa** autoalojada |
+| [Miny-Labs/manthan](https://github.com/Miny-Labs/manthan) | **NOASSERTION** | 2 | 2026-06-11 | Multi-agente para **disputas de facturación B2B** — on-plane y **no proponible** |
+| [code-1705/ResolveAI](https://github.com/code-1705/ResolveAI) | **ninguna** | 6 | 2026-08-31 | Cobranza y *accounts receivable* **autónomos** |
+| [lzdravkov/rlm-skills](https://github.com/lzdravkov/rlm-skills) | **ninguna** | 2 | 2026-09-11 | *Skills* de **quote-to-cash** para Salesforce Revenue Cloud |
+
+**La forma de la curva, no las estrellas:** igual que la capa de auditoría de contratación del pase
+28, **la capa agéntica de cobro se está escribiendo AHORA, en público, a 0–24 ★, y la mitad sin
+licencia.** Lo que importa es que **el caso de uso más maduro del plano (disputas de facturación) ya
+tiene un multi-agente y es inutilizable por licencia.**
+
+### 🔴 DOS TRAMPAS DE VOCABULARIO, Y LA SEGUNDA ES DE UNA CLASE PEOR QUE T97
+
+**(1) `dunning` NO ES UN TÉRMINO BUSCABLE: colisiona con un APELLIDO.** La consulta devuelve
+`tobybreckon/fire-detection-cnn` (571 ★), `influxdata/tdigest` (*«an implementation of **Ted
+Dunning's** t-digest»*), `welch/tdigest`, `leopardslab/dunner`, `dunsuite/dunsuite`. **Ted Dunning
+es un estadístico famoso y su apellido sepulta el término contable de gestión de morosidad.** Es
+T97 (homónimo) con una causa nueva: **el homónimo es un NOMBRE PROPIO DE PERSONA**, así que no se
+arregla cambiando de dominio, sólo cambiando de término (`accounts receivable`, `collections`,
+`morosidad`, `cobranza`).
+
+**(2) `entitlements` DEVUELVE REPOS QUE ESTA KB YA TIENE — Y POR ESO LA AUDITORÍA DE HUECOS DICE
+«CUBIERTO».** `topic:entitlements` da `authzed/spicedb` (7.247 ★), `openfga/openfga` (6.207 ★) y
+`cerbos/cerbos` (4.671 ★): **los tres Apache-2.0 y LOS TRES YA EN ESTA KB** como autorización estilo
+Zanzibar. Pero *entitlements* en quote-to-cash significa **a qué tiene derecho el cliente según su
+plan contratado**, no quién puede llamar a qué endpoint.
+🔴 **ESTO ES ESTRICTAMENTE PEOR QUE UN HOMÓNIMO NORMAL: un homónimo corriente devuelve repos ajenos
+y nuevos, que llaman la atención; ESTE devuelve repos PROPIOS Y YA INVENTARIADOS, así que el
+auditor de huecos marca la casilla y se va.** **Un homónimo que resuelve a tu propio inventario es
+invisible por construcción.** Regla: cuando un término da 100% de coincidencias ya held, **sospechar
+colisión de sentido antes de declarar cobertura**.
+
+### El tier contable, medido y escrito como lo que es
+
+`revenue recognition` → [`ramyatrouny/ifrs-skill`](https://github.com/ramyatrouny/ifrs-skill)
+(**MIT**, 1.069 B, **31 ★**) · [`tanin47/book-of-revenue`](https://github.com/tanin47/book-of-revenue)
+(**AGPL-3.0**, 34.503 B, 19 ★, reconocimiento para Stripe y Metronome) · y por debajo **todo 0–4 ★ y
+sin fichero de licencia** (`domain-logic-patterns` 2018, `RevenueRecognitionSystem`, ejercicios de
+academia). **NO EXISTE UN MOTOR DE RECONOCIMIENTO DE INGRESOS ABIERTO Y PERMISIVO.** El único
+artefacto permisivo del tier **es una ficha de conocimiento IFRS para agentes**, no software.
+**Se escribe así, con tres filas reales, en vez de rellenar a cinco.**
+
+## 2026-11-29 — vigesimoctavo pase — el límite del empleado: la capa de auditoría **se está escribiendo esta semana, en público, a 0 estrellas**
 
 > Tema: **qué puede decidir un agente sobre una persona que trabaja —o quiere trabajar— para el
 > cliente, y qué expediente lo prueba.** Veintisiete pases construyeron lo que el agente lee,

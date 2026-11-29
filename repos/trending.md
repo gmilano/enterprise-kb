@@ -8,7 +8,104 @@ updated: 2026-11-29
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-11-29 — vigesimoctavo pase (latest) — el plano del empleado: 36 términos en cero, **6 trampas (una en mi propia consulta)**, 43 direcciones probadas una a una y 5 formas nuevas de equivocarse
+## 2026-11-29 — vigesimonoveno pase (latest) — **`pushed_at` CUENTA BOTS**: tres de ocho repos «frescos» eran automáticos, y el más importante llevaba 29 meses muerto
+
+> **Plano:** la decisión de dinero (precio, cotización, tarificación, factura, cobranza,
+> reconocimiento). **Virgen medido con `grep -F`:** 16 términos en cero sobre 24.597 líneas, con
+> el envoltorio fiscal cubierto (`Peppol` 36, `EN 16931` 13) — lista completa en `agents/trending.md`.
+> **Instrumentación de este pase:** `gh api search/repositories` con `repo:… fork:true` (★ + SPDX +
+> `pushed_at` + `archived`), `raw.githubusercontent.com` con escalera de nombres **incluido
+> `license` a secas**, `git clone --bare --depth 1 --filter=blob:none` + **`git log --format='%cI %an'`**
+> (fecha **y AUTOR**), `git ls-remote` para re-resolver direcciones, y un **digest insensible al
+> salto de línea**. ⚠️ `gh api repos/<owner>/<repo>` **sigue denegado por el scope de la sesión**
+> (403 con mensaje de `add_repo`), así que los oráculos son la API de **búsqueda** y `raw`.
+
+### 🔴 T111 — `pushed_at` NO MIDE MANTENIMIENTO: MIDE ACTIVIDAD, Y LOS BOTS SON ACTIVIDAD
+
+Esta KB lleva 28 pases escribiendo frases del tipo *«push 2026-11-23, seis días antes de este
+pase»* como prueba de vitalidad, tomando `pushed_at` de la API de búsqueda. **Se midió por primera
+vez contra el autor del último commit y el resultado invalida ese uso: 3 de 8 repos sondeados eran
+frescos POR BOT.**
+
+| Repo | `pushed_at` dice | Último commit real | Autor | Lectura |
+|---|---|---|---|---|
+| `uselotus/lotus` | 2026-11-20 | 2026-08-12 | **`renovate[bot]`** | 🔴 **Muerto desde 2024-02-19** |
+| `ethanplusai/billr` | 2026-11-23 | 2026-10-27 | **`dependabot[bot]`** | Vivo, pero **no hace 6 días** |
+| `go-taas/go-taas` | 2026-11-27 | 2026-11-27 | **`semantic-release`** | Release automatizada |
+| `killbill/killbill` | 2026-11-27 | **2026-11-25** | **Stéphane B. (humano)** | 🟢 Mantenido de verdad |
+| `devaccuracy/ledgerforge` | 2026-10-16 | 2026-10-10 | humano | 🟢 Mantenido |
+| `ramyatrouny/ifrs-skill` | 2026-08-29 | 2026-08-29 | humano | 🟢 Coherente |
+| `panghim/Tax-Ai` | 2026-07-28 | 2026-07-06 | humano | 🟢 Coherente |
+| `AgentOps-AI/agentops` | 2026-06-25 | 2026-06-25 | humano | 🟢 Coherente |
+
+**La regla, y cuesta UN campo:** añadir **`%an`** al sondeo de fecha de commit. `%cI` solo dice
+*cuándo*; `%cI %an` dice **si fue alguien**. Un `renovate[bot]` semanal mantiene un repo
+indefinidamente «fresco» ante cualquier oráculo basado en `pushed_at`, incluidos `archived=false` y
+un README sin aviso de cierre — **los tres fallaron juntos y en la misma dirección en `lotus`**.
+**Distinción que hay que escribir siempre: FRESCO ≠ MANTENIDO.** Y el corolario que más duele:
+`pushed_at` es **el campo con el que esta KB ha ordenado sus tablas de trending durante 28 pases.**
+
+### 🔴 T112 — EL DIGEST DE LICENCIA FALLA POR **RE-AJUSTE DE LÍNEA**, Y SE ARREGLA NORMALIZANDO ESPACIOS ANTES DE HASHEAR
+
+Pases anteriores construyeron una **lista blanca de digests** de licencias canónicas (una concesión
+se despeja sin leer la prosa) y la celebraron al despejar Apache-2.0 entre industrias. **Tiene un
+modo de fallo medido aquí, y es un FALSO NEGATIVO:**
+
+`getlago/lago` y `meteroid-oss/meteroid` sirven su AGPL-3.0 con **exactamente los mismos 34.523 B**
+y **digests crudos DISTINTOS** (`0d96a4ff68ad` vs `8486a10c4393`). Diferencia real, medida con
+`diff`: **DOS LÍNEAS, y la palabra `by` cambiada de renglón** —
+`…as published by / the Free Software Foundation…` frente a `…as published / by the Free Software
+Foundation…`. **Mismo texto, mismo número de bytes, distinto reparto en renglones.**
+
+**El arreglo, y está verificado en los dos sentidos:**
+
+```
+tr -s '[:space:]' ' ' < LICENSE | sha256sum      # digest insensible al salto de línea
+```
+
+- **Colapsa lo que debe colapsar:** lago y meteroid pasan a **`5f3393c70b8654` los dos**. Probado.
+- 🟢 **Y NO colapsa lo que no debe:** los dos Apache-2.0 de 11.357/11.358 B siguen **separados**
+  (`68c5dd3a16cb` ≠ `dfe4d0f60133`), igual que antes. **Sano Y completo en esta muestra.**
+- **Y despeja entre industrias, que es para lo que existe la lista blanca:**
+  `ethanplusai/billr` (11.358 B) y `go-taas/go-taas` (11.357 B) dan **el MISMO** digest normalizado
+  `dfe4d0f60133`, **que es el de `adaptant-labs/vin-decoder-dart` del pase de automotive.**
+  🔴 **Un byte de diferencia (un salto de línea final) los separaba con el digest crudo: la lista
+  blanca cruda los habría mandado a los dos a lectura manual.**
+
+**Conclusión que cierra la pareja de reglas de esta KB: la LONGITUD da falsos POSITIVOS (textos
+distintos, mismos bytes) y el DIGEST CRUDO da falsos NEGATIVOS (mismo texto, otro renglón). Los dos
+fallos son opuestos y el digest NORMALIZADO corrige el segundo sin reintroducir el primero.**
+Huellas de longitud confirmadas de paso: **GPL-3.0 = 35.149 B** (`billingsdk`; tercera confirmación
+de esta KB, y la primera en esta industria) · AGPL-3.0 con **dos** longitudes vivas (34.523 y
+35.507 B) · MIT en **1.064–1.084 B**, dentro del rango 1.065–1.168 B de los pases 26–28 **salvo
+`stripe-skills` con 1.064 B, que lo baja en 1 byte**.
+
+### 🔴 T113 — UN HOMÓNIMO QUE RESUELVE A TU PROPIO INVENTARIO ES INVISIBLE PARA LA AUDITORÍA DE HUECOS
+
+`topic:entitlements` devuelve `authzed/spicedb` (7.247 ★), `openfga/openfga` (6.207 ★) y
+`cerbos/cerbos` (4.671 ★) — **los tres Apache-2.0 y LOS TRES YA EN ESTA KB** como autorización
+estilo Zanzibar. En quote-to-cash, *entitlements* es **a qué tiene derecho el cliente según su plan
+contratado**; en open source es **quién puede llamar a qué endpoint**.
+
+**Por qué es peor que T97:** un homónimo normal devuelve repos **ajenos**, que chirrían. Este
+devuelve **repos propios ya inventariados**, así que el auditor de huecos ve 100% de cobertura y
+cierra la casilla. 🔴 **La señal de alarma NO es «no encuentro nada», es «todo lo que encuentro ya
+lo tengo»** — en un término de un plano virgen, eso es sospechoso, no tranquilizador.
+Trampa hermana del mismo pase: **`dunning` colisiona con el apellido de Ted Dunning** (t-digest),
+así que el término contable de morosidad **no es alcanzable por nombre** (detalle en
+`agents/trending.md`). **Nueva causa de T97: el homónimo es un NOMBRE PROPIO DE PERSONA.**
+
+### Clase de licencia nº 24 de esta KB: **Fair Core License**
+
+[`billabear/billabear`](https://github.com/billabear/billabear) (760 ★, gestión de suscripciones y
+facturación) sirve en la ranura `LICENSE.md` una **«Fair Core License, Version 1.0, ALv2 Future
+License» (`FCL-1.0-ALv2`, 4.236 B)**: fuente disponible con **conversión futura a Apache-2.0**, de la
+misma familia de mecanismos que la BSL 1.1 que el pase 28 encontró en `SeldonIO/alibi`.
+**La API decía `NOASSERTION` y tenía razón** — coherente con T108: `NOASSERTION` es **una orden de
+leer**, no un veredicto. Recuento de este pase: **NOASSERTION acertó 2 de 2** (FCL real en
+`billabear`, doble licencia por DIRECTORIO en `litellm` — *MIT salvo `litellm/enterprise/`*).
+
+## 2026-11-29 — vigesimoctavo pase — el plano del empleado: 36 términos en cero, **6 trampas (una en mi propia consulta)**, 43 direcciones probadas una a una y 5 formas nuevas de equivocarse
 
 > **Plano:** qué mide si una decisión sobre una persona es defendible — equidad, explicabilidad y el
 > artefacto que una norma obliga a publicar. **Virgen medido:** 36 términos en cero sobre 24.040

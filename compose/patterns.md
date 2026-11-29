@@ -4445,3 +4445,121 @@ de ATS, 102 ★) **no tiene fichero de licencia** y `crane-in-clear-sky/WorkWit-
 **sólo afirma MIT en su README**; ninguno de los dos entra en un entregable. Y
 `workforce-data-initiative/skills-ml` **no se puede usar para cotejar competencias en un servicio
 vendido**: su propia licencia excluye *«any service or part of selling a service»*.
+
+## Receta 63 — El expediente de ingreso por resultado: la traza que un auditor puede rehacer (added twenty-ninth pass, 2026-11-29)
+
+**Problema real:** el cliente quiere cobrar su agente **por resultado** (el precio que HubSpot ya
+publicó: `0,50 USD` por conversación resuelta). Su bloqueo **no es técnico ni es el AI Act: es su
+auditor**, que necesita rehacer los cinco pasos de **ASC 606 / IFRS 15** sobre cada contrato, y
+`ASC 606` **no tiene capítulo de precio por resultado**.
+
+**Qué se cablea, con los repos exactos y la licencia leída:**
+
+| Capa | Artefacto | Licencia | Por qué ese y no otro |
+|---|---|---|---|
+| 1. Medición del hecho facturable | [`openmeterio/openmeter`](https://github.com/openmeterio/openmeter) | **Apache-2.0** | **Ya held en esta KB** (estaba en recetas de FinOps). Aquí se usa **en la dirección del ingreso**, no del coste |
+| 2. Tarificación y suscripción | [`killbill/killbill`](https://github.com/killbill/killbill) | **Apache-2.0** | **La única opción permisiva Y mantenida del tier** (commit humano 2026-11-25). Rama `master` |
+| 3. Libro mayor | [`devaccuracy/ledgerforge`](https://github.com/devaccuracy/ledgerforge) | **Apache-2.0** | Partida doble para movimiento de dinero AI-native |
+| 4. Conocimiento contable del agente | [`ramyatrouny/ifrs-skill`](https://github.com/ramyatrouny/ifrs-skill) | **MIT** | **Es una *skill*, no un motor** — y es correcto que lo sea (ver la compuerta) |
+| 5. Envoltorio fiscal | lo que esta KB ya tiene: `Peppol`/`EN 16931`/`Factur-X`; `CFDI`/`NF-e`/`DIAN`/`SUNAT` en LATAM | varias | El formato **ya está resuelto**: no se reimplementa |
+
+**El cableado, y el orden NO es negociable:**
+
+```
+evento de resultado (ticket resuelto)
+   -> openmeter: lo cuenta UNA vez, con idempotencia y marca de tiempo inmutable
+   -> ledgerforge: asiento de partida doble  [LA FUENTE DE VERDAD DEL DINERO]
+   -> killbill: aplica el plan y emite la factura
+   -> capa fiscal nacional: timbrado / clearance / Peppol
+   -> expediente por contrato: los 5 pasos de ASC 606 con enlace a los eventos que los sostienen
+```
+
+🔴 **LA COMPUERTA DETERMINISTA, Y ES LA QUE HACE QUE EL EXPEDIENTE VALGA: ninguna cifra del
+expediente puede existir si no se resuelve a un evento concreto de `openmeter` y a un asiento de
+`ledgerforge`. Si una cifra no tiene las dos referencias, el expediente NO COMPILA.** Es la misma
+forma que la compuerta de esquema de la Receta 65 de energy y la de SHACL de la Receta 49: **el LLM
+redacta la justificación, no produce el número.**
+
+**TRES RECHAZOS ESCRITOS, que es lo que distingue un entregable de una demo:**
+1. **El agente NO estima la contraprestación variable.** Esa estimación es **un juicio contable** que
+   firma el cliente; el sistema aporta la **serie histórica de resultados** que la sustenta. Un
+   proveedor del sector (gosign) mantiene la IA generativa **fuera de todo resultado contable**, y
+   `panghim/Tax-Ai` nombra la **colaboración humano-IA** en su propia descripción.
+2. **El agente NO decide si el acuerdo es una «serie de servicios distintos» del
+   ASC 606-10-25-14(b).** Eso lo confirma el auditor. El sistema **parametriza** el tratamiento y
+   registra **quién lo eligió y cuándo**.
+3. **No se emite ninguna factura que el libro mayor no pueda explicar.** Si `openmeter` y
+   `ledgerforge` discrepan, **se para la facturación**, no se concilia después.
+
+⚠️ **RIESGO A RESOLVER EN LA PRIMERA SEMANA, NO DESPUÉS:** una comparativa de un **competidor**
+afirma que el núcleo de Kill Bill consume uso **pre-agregado** y necesita plugin (o el añadido de
+pago *Aviate*) para eventos crudos. **No verificado contra la documentación de Kill Bill.** Si es
+cierto, el puente `openmeter -> killbill` es **trabajo de plugin y hay que cotizarlo**; por eso la
+capa 1 es `openmeter` y no la ingesta nativa del motor.
+
+## Receta 64 — Elegir el motor cuando la cabeza del mercado es copyleft de red (added twenty-ninth pass, 2026-11-29)
+
+**Problema real:** el cliente ve que **Lago tiene 10.937 ★** y pregunta por qué la propuesta lleva un
+motor de 5.873 ★. **La respuesta es de licencia y de mantenimiento, y se demuestra con una matriz de
+dos ejes que se construye en una tarde.**
+
+| | **Mantenido (commit HUMANO reciente)** | **No mantenido** |
+|---|---|---|
+| **Permisivo** | 🟢 **`killbill` (Apache-2.0, 5.873 ★)** — y nada más | `uselotus/lotus` (MIT, 1.843 ★) — **muerto desde 2024-02-19** |
+| **Copyleft / fuente disponible** | `lago` AGPL **10.937 ★** · `flexprice` AGPL 6.875 ★ · `meteroid` AGPL 1.372 ★ · `billabear` **FCL** 760 ★ | — |
+
+**Los tres pasos, en orden, y el segundo es el que casi nadie hace:**
+
+1. **Leer el fichero de licencia, no el badge ni el README.** En este tier la lectura cambió el
+   veredicto **dos veces**: `billabear` es **Fair Core License** (fuente disponible, no open source)
+   donde la API decía `NOASSERTION`, y `litellm` es **MIT con carve-out del directorio
+   `litellm/enterprise/`**. Despeje barato: **digest normalizado** (`tr -s '[:space:]' ' ' | sha256sum`,
+   T112), que despeja un Apache-2.0 canónico **sin leer la prosa** y es insensible al re-ajuste de línea.
+2. 🔴 **Comprobar el AUTOR del último commit, no `pushed_at`** (T111). `lotus` parecía vivo para
+   **tres** oráculos (`pushed_at` 2026-11-20, `archived=false`, README sin aviso) y su último commit
+   es de **`renovate[bot]`**, con **29 meses** sin desarrollo real detrás.
+   Coste: un campo. `git log -1 --format='%cI %an'`.
+3. **Decidir por el modo de despliegue, no por la etiqueta.** La AGPL importa **especialmente** aquí
+   porque un motor de facturación **se despliega como servicio en red**: el art. 13 se dispara en el
+   caso de uso **normal**. Caminos honestos si el cliente quiere Lago: **(a)** operarlo él mismo y
+   publicar el *corresponding source* de sus modificaciones; **(b)** licencia comercial con el autor;
+   **(c)** Kill Bill. **Lo que NO es un camino: entregar un derivado de Lago como producto cerrado.**
+
+**Y el argumento que convence al CFO, que no es técnico:** la cabeza copyleft de este tier existe
+porque **el motor de facturación es donde el dinero cambia de manos**, así que su autor tiene el
+máximo incentivo en impedir la reventa. **Esa misma lógica es la razón por la que el cliente querrá
+ser dueño de su medición** — y por la que la capa 1 y el expediente (Receta 63) son el entregable
+defendible, no el motor.
+
+## Receta 65 — Cotización configurada cuando el tier de CPQ no existe (added twenty-ninth pass, 2026-11-29)
+
+**Problema real:** el cliente pide «un CPQ con IA». **No hay plataforma de CPQ open source que
+personalizar** (medido: tope **8 ★ sin licencia y de 2021**, y es un *conector* a un CPQ
+propietario; «Sculptor CPQ» no tiene repo verificable; los repos de «Configure-to-Win» son hojas de
+cálculo). **Así que la pregunta correcta no es «cuál adoptamos» sino «qué parte NO construimos».**
+
+**Lo que no se construye, porque ya existe y es permisivo:** el **catálogo y el plan** viven en
+`killbill` (Apache-2.0); el **evento de uso** en `openmeter` (Apache-2.0); el **asiento** en
+`ledgerforge` (Apache-2.0); la **factura legal** en la capa fiscal nacional que esta KB ya tiene.
+**Lo que sí se construye y es el verdadero alcance del proyecto:** las **reglas de configuración y
+de precio** (qué se puede combinar con qué, y a qué precio) y el **flujo de aprobación de descuento**.
+
+**Dónde entra el agente, y con el verbo acotado de T102** (no basta quitar el verbo: se acota el
+**alcance del token**):
+
+```
+el agente PROPONE una configuración y un precio a partir del catálogo de killbill
+   -> valida contra las reglas deterministas  [SI NO VALIDA, NO SE MUESTRA]
+   -> si el descuento supera el umbral del price book -> PASA A HUMANO, no decide
+   -> al aceptarse: la cotización se vuelve suscripción en killbill y queda el expediente
+```
+
+**Compuerta y estado seguro, en unidades de este plano:** el agente **nunca** emite un precio que
+las reglas deterministas no puedan reproducir, y **si el margen de la cotización cae por debajo del
+umbral del *price book*, el agente deja de COTIZAR y pasa a RECOMENDAR** — la misma forma de estado
+seguro que la Receta 62 definió para el impact ratio.
+**Dos rechazos escritos:** el agente **no aprueba descuentos** (es la única decisión del flujo con
+efecto directo en el ingreso reconocido) y **no inventa artículos de catálogo** — si el SKU no está
+en `killbill`, no existe. **Y el aviso de reutilización:** `appeeky/stripe-skills` y
+`lzdravkov/rlm-skills` muestran la **forma** de empaquetar este conocimiento como *skill*; el segundo
+**no tiene fichero de licencia**, así que se mira y no se importa.

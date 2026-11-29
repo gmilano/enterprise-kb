@@ -27,24 +27,25 @@ enterprise-kb/
 2. **Proponer solución AI**: `agents/top.md` + `compose/patterns.md`
 3. **Mantenerse al día**: correr `ingest/update.sh` semanalmente
 
-## Estado de la KB — medido, no estimado (vigesimoctavo pase, 2026-11-29)
+## Estado de la KB — medido, no estimado (vigesimonoveno pase, 2026-11-29)
 
 | Medida | Valor |
 |---|---|
 | Archivos de contenido | 9 (8 + README) |
-| Líneas de contenido | **24.964** (+924) |
-| Direcciones de repositorio distintas | **873** (+46) |
-| …en `github.com` | 852 |
-| …en `gitlab.com` | 21 |
-| Direcciones **probadas** este pase | **43 una a una** — **43/43 vivas**, rama por defecto y licencia **leída byte a byte** · **+5 inventariadas** sólo por API de búsqueda (los prototipos de esta semana) · **+1 conjetura propia que 404** |
-| …de ellas **nuevas** para la KB | **46 direcciones distintas**, medidas por diferencia de conjuntos con **el mismo regex** contra `HEAD` (827 → 873), **0 direcciones perdidas** |
-| Recetas numeradas en `compose/patterns.md` | **62** (+60 a 62) |
-| Tendencias numeradas en `intel/trends.md` | **51** (+49 a 51) |
-| Clases de licencia registradas | **23** (**+1: `CATS Public License 1.1a`**, medida en **0** apariciones antes de este pase) |
-| Formas registradas de equivocarse | **70** (+T106 a T110) |
-| Proyectos parados-o-archivados pero recomendados | **27** (+`SeldonIO/alibi`, +`linkedin/LiFT`, +`workforce-data-initiative/skills-ml`, +`MinBZK/algoritmeregister`, +`jinzaix/agentic-recruitment-protocol`) |
-| Filas de tabla / cabeceras / **cabeceras compiladas como dato** | 2.794 / 391 / **0** (detector: toda fila con pinta de cabecera debe ir seguida de separador; se ejecutó sobre los nueve ficheros) |
-| Preguntas registradas como **sin resolver** | **32** (+4: el acuerdo de $125 000 del DCWP, si el deber de informar del art. 26(7) se movió con el Anexo III, el texto del RD 723/2026 español y el resultado del Tema 1.291 del STF) |
+| Líneas de contenido | **25.684** (+720) |
+| Direcciones de repositorio distintas | **903** (+26) |
+| …en `github.com` | **881** (+26) |
+| …en `gitlab.com` | 22 (este plano **no añadió ninguna**: es 100% GitHub, medido) |
+| Direcciones **probadas** este pase | **27 una a una** — **27/27 vivas** por `git ls-remote` **después** de escribirlas, rama por defecto registrada y licencia **leída byte a byte** del fichero |
+| …de ellas **nuevas** para la KB | **26**, por diferencia de conjuntos con **el mismo regex** contra `HEAD` (855 → 881), **0 direcciones perdidas** |
+| Recetas numeradas en `compose/patterns.md` | **65** (+63 a 65) |
+| Tendencias numeradas en `intel/trends.md` | **54** (+52 a 54) |
+| Clases de licencia registradas | **24** (**+1: `Fair Core License 1.0 (FCL-1.0-ALv2)`**, medida en **0** apariciones antes de este pase) |
+| Formas registradas de equivocarse | **73** (+T111 a T113) |
+| Proyectos parados-o-archivados pero recomendados por terceros | **28** (+`uselotus/lotus`, **que ningún oráculo de la API declara parado**) |
+| Tablas / cabeceras+separador / **tablas sin filas de datos** / **cabeceras compiladas como dato** | **398 / 398 / 0 / 0** (recorrido estricto: toda cabecera exige separador, y toda tabla exige ≥1 fila con alguna celda no vacía; ejecutado sobre los 8 ficheros de contenido) |
+| Filas de datos de tabla | **2.042** ⚠️ **con el método declarado al lado** (recorrido estricto). El bloque del pase 28 declaraba **2.794 filas / 391 cabeceras** con **otro** detector: **4ª vez que esta KB registra una brecha de método en un contador propio.** **El número sin el método no es un dato.** |
+| Preguntas registradas como **sin resolver** | **35** (+3: si el núcleo de Kill Bill exige uso **pre-agregado** y si *Aviate* es la única salida —afirmado por un **competidor**, no corroborado—; si existe sucesor mantenido de `uselotus/lotus` o si el tier permisivo de precios se queda sin motor; y cuál de las dos cifras de inversión LATAM (**4,3%** vs **15–20%**) es la buena) |
 
 > **Nota de instrumentación: este pase tampoco añadió carril, y usa uno más de los existentes para
 > medir ausencias DENTRO de un repositorio.** Los cuatro de siempre —`git ls-remote --symref`

@@ -1579,3 +1579,81 @@ la auditoría**, y **se midió en el código, no en la intuición**: `search/cod
 (índice de la rama por defecto; ninguno de los cuatro es un fork, así que el límite de T94 no
 aplica). Es la misma ausencia que en la capa de agentes. **El ATS guarda la etapa; no guarda por qué.** Ese es el hueco del expediente (Receta
 60), y es el que hace que un ATS abierto sea un punto de partida y no una solución.
+
+## Vigesimonoveno pase — 2026-11-29 — quote-to-cash: **el tier de CPQ NO EXISTE en open source**, y el de cobranza tampoco
+
+> Regla de este fichero: una plataforma entra si es **real, instalable y personalizable con IA
+> encima**. Lo que no existe **se declara vacío con la medición al lado**, nunca se rellena.
+
+### 🟢 La plataforma del plano, y es la única permisiva y viva: **Kill Bill**
+
+[`killbill/killbill`](https://github.com/killbill/killbill) — **Apache-2.0** (11.357 B leídos),
+**5.873 ★**, rama **`master`** (N66: la rama por defecto no es `main`), último commit **2026-11-25
+por un humano**. Plataforma de **suscripción y pagos** con arquitectura de **plugins**, en Java,
+con más de una década de operación. Es el **Odoo de este plano**: se adopta y se le construye encima.
+
+⚠️ **Y una advertencia que hay que verificar antes de prometer, porque la fuente es un competidor:**
+una comparativa de **Flexprice** (competidor directo) afirma que **el núcleo de Kill Bill consume
+uso PRE-AGREGADO y necesita un plugin —o el añadido de pago *Aviate*— para eventos crudos.**
+**No se pudo corroborar contra la documentación de Kill Bill: se registra como NO VERIFICADO.** Si
+el engagement depende de ingesta de eventos crudos, **esa es la primera pregunta técnica del
+proyecto**, no un detalle de implementación. (Y el medidor de eventos crudos que esta KB **ya
+tiene** es `openmeterio/openmeter`, Apache-2.0 — ver la Receta de este pase.)
+
+### Las plataformas reales que NO son proponibles como base cerrada, con el motivo exacto
+
+| Plataforma | Licencia LEÍDA | ★ | Por qué queda fuera |
+|---|---|---|---|
+| [getlago/lago](https://github.com/getlago/lago) | **AGPL-3.0** (34.523 B) | 10.937 | 🔴 **La #1 del tier.** Copyleft de **RED**, y un motor de facturación se despliega **exactamente** como servicio en red: el art. 13 de la AGPL se dispara en el caso de uso normal, no en uno exótico |
+| [flexprice/flexprice](https://github.com/flexprice/flexprice) | **AGPL-3.0** (34.590 B) | 6.875 | Igual. Origen **India** (SQUIRRELLY TECHNOLOGIES PVT LTD) |
+| [meteroid-oss/meteroid](https://github.com/meteroid-oss/meteroid) | **AGPL-3.0** (34.523 B) | 1.372 | Igual |
+| [billabear/billabear](https://github.com/billabear/billabear) | **FCL-1.0-ALv2** (4.236 B) | 760 | 🔴 **Fuente disponible, NO open source** |
+| [ever-co/ever-gauzy](https://github.com/ever-co/ever-gauzy) | **AGPL-3.0** | 8.909 | Suite ERP/CRM/HRM con facturación. Copyleft de red |
+
+🔴 **EL DATO ESTRUCTURAL DEL TIER, Y ES EL INVERSO DEL RESTO DE ESTA KB: aquí la cabeza del mercado
+es COPYLEFT y lo permisivo es la minoría.** Suma de estrellas del tier: **~20.000 ★ en AGPL/GPL/FCL
+frente a 5.873 ★ en Apache-2.0.** En los planos de CMDB, observabilidad o gateway de esta KB la
+proporción va al revés. **Y el motivo es económico, no ideológico: un motor de facturación es el
+sitio donde el dinero cambia de manos, así que su autor tiene el máximo incentivo para impedir que
+un hiperescalador lo revenda** — la propia Lago lo dice en su blog.
+
+### 🔴 TIER CONFIRMADO VACÍO (1): **CPQ — configure, price, quote**
+
+**No existe un CPQ open source.** Medido con dos instrumentos independientes:
+
+- **Registro (`gh api search/repositories`, orden por estrellas):** el tope es
+  [`SalesforceLabs/CPQB2BConnector`](https://github.com/SalesforceLabs/CPQB2BConnector) con **8 ★,
+  SIN fichero de licencia y último push en 2021** — y es un **conector** a un CPQ propietario, no un
+  CPQ. Debajo: `CriverCPQ` 2 ★ sin licencia · `washmoredevelopment/erpnext_cpq` **1 ★ AGPL-3.0** ·
+  `Komatsu-CPQ` 1 ★ sin licencia · `metalwork-cpq-dms` 1 ★ · `bcortesb/CPQ-Project` **0 ★** ·
+  `lens_cpq` 0 ★ sin licencia. **Ninguno pasa de 8 ★ y ninguno de los útiles tiene licencia.**
+- **Directorios de producto:** listan «Sculptor CPQ» como open source **y no hay repositorio ni
+  licencia que lo confirme** (⚠️ no adoptado); **Odoo CPQ** aparece como open source en un sitio y
+  como *«no estrictamente open source»* en otro — y Odoo Community es **LGPL-3**, ya en esta KB. Los
+  repos de «Configure-to-Win» son **hojas de cálculo y plantillas** (una calculadora de *price
+  waterfall*, un diccionario de KPIs de CPQ), **no configuradores**.
+
+**Se escribe como tier vacío: la cotización configurada es, hoy, construcción a medida sobre un
+motor de facturación — no personalización de una plataforma.** **No volver a sondear buscando una
+plataforma de CPQ.**
+
+### 🔴 TIER CONFIRMADO VACÍO (2): **cobranza y cuentas por cobrar (AR / collections)**
+
+`accounts receivable collections` → tope en **11 ★** y es una **colección de consultas SQL de
+Navision de 2019** (`thedatacrew/Navision-SQL-Queries`, MIT). Después: `ResolveAI` 6 ★ **sin
+licencia** · `billing-ai` 3 ★ **sin licencia** · y **cuadros de mando de prácticas de analítica
+financiera a 1–2 ★**. En español/portugués el cero **sobrevive al cambio de idioma** (T88):
+`facturacion suscripciones cobranza` → **0 repos** · `faturamento assinaturas cobranca` → **0 repos**
+· `cobranza morosidad` → tope **1 ★** con `Unlicense` y es un análisis de cartera.
+**Y el término inglés del oficio (`dunning`) no es ni buscable** porque colisiona con el apellido de
+**Ted Dunning** (T113). **Ausencia de oferta, no de necesidad** — con el agravante de que
+`ResolveAI` y `billing-ai`, los dos únicos agentes de cobranza, **son inutilizables por licencia**.
+
+### Lo que SÍ se puede poner encima, y ya está en esta KB
+
+El sustrato contable permisivo existe y es nuevo para este fichero:
+[`devaccuracy/ledgerforge`](https://github.com/devaccuracy/ledgerforge) (**Apache-2.0**, 212 ★,
+libro mayor de **partida doble** para movimiento de dinero AI-native) y, para el envoltorio fiscal,
+**todo lo que esta KB ya tiene** (`Peppol`, `EN 16931`, `Factur-X`, `XRechnung`, y en LATAM `CFDI`,
+`NF-e`, `DIAN`, `SUNAT`, `yafipws`). **La pila completa existe por tramos; lo que no existe es el
+tramo del medio en una sola plataforma permisiva.**

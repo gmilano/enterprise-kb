@@ -1716,3 +1716,74 @@ opt-in Blind Recruitment mode»*— **y es el del fichero de licencia vacío**. 
 bibliotecas separadas (`repos/foundations.md`), **ninguna de ellas con superficie de agente**. Se
 declara como hueco con punto de partida permisivo (`aedt-audit`, Apache-2.0) en vez de rellenarse
 con una fila plausible.
+
+## Vigesimonoveno pase — 2026-11-29 — el límite del precio: la KB medía lo que el agente **CUESTA** y no tenía nada para lo que el agente **COBRA**
+
+> **Plano: la DECISIÓN DE DINERO.** Qué se le cobra al cliente por un agente, con qué se mide, qué
+> factura sale de ahí y cómo se reconoce ese ingreso. Veintiocho pases cubrieron lo que el agente
+> lee, escribe, firma, envía, apaga, registra y a quién afecta. **Ninguno preguntó cuánto vale.**
+
+> 🔴 **EL HALLAZGO ES UNA ASIMETRÍA QUE ESTA KB YA HABÍA ESCRITO SIN VERLA.** `agents/top.md:1484`
+> de un pase anterior dice, literalmente: *«la noticia: el **coste** del agente sí estaba cubierto
+> (`openmeter` 7, `opencost` 10, `finops` 12…)»*. Es cierto — y es **la mitad de un par**. La KB
+> tenía el medidor apuntando **a su propio gasto** (lo que le pagamos al proveedor de modelo:
+> `litellm` con *virtual keys*, *spend tracking* y presupuestos; `openmeter`; `opencost`) y **cero
+> artefactos para el sentido contrario del dinero** (lo que el cliente nos paga).
+> **Es el MISMO acto de medición leído en la dirección opuesta, y sólo una dirección estaba en la KB.**
+
+> **Hueco medido ANTES de buscar, sobre 24.597 líneas y 28 pases, con `grep -F`** (T109):
+> `CPQ` 0 · `quote-to-cash` 0 · `price book` 0 · `revenue recognition` 0 · `subscription billing` 0
+> · `killbill` 0 · `Kill Bill` 0 · `lago` 0 · `ASC 606` 0 · `IFRS 15` 0 · `dunning` 0 ·
+> `proration` 0 · `usage-based` 0 · `chargebee` 0 · `zuora` 0 · `recurly` 0.
+> **Y EL CONTRASTE, QUE ES LO QUE CONVIERTE EL HUECO EN NOTICIA:** el **envoltorio fiscal** de la
+> factura estaba ampliamente cubierto — `Peppol` **36** · `e-invoic*` **14** · `EN 16931` **13** ·
+> `XRechnung` **12** · `Factur-X` **10** · `CFDI` **10** · `PINT` **8** · `ViDA` **7** · `NF-e` **6**
+> · `SUNAT` **5** · `DIAN` **4** — y `metering` **22** (todo `openmeter`, en recetas de FinOps).
+> 🔴 **LA KB TENÍA LOS DOS EXTREMOS DEL ORDER-TO-CASH Y NO EL MEDIO: el medidor de un lado, el sobre
+> fiscal del otro, y entre ellos —precio, cotización, tarificación, factura, cobranza,
+> reconocimiento— NADA.**
+
+> ⚠️ **CORRECCIÓN A LA LISTA DE PLANOS VÍRGENES DEL PASE 28, medida este pase:** aquel pase anotó
+> «facturación electrónica» como terreno disponible. **Es FALSO** — con 36 apariciones de `Peppol` y
+> 13 de `EN 16931`, el envoltorio estaba cubierto. **Lo virgen era la DECISIÓN, no el FORMATO.** Un
+> plano virgen declarado sin `grep` se publica como hueco y degrada datos correctos (T88).
+
+### La capa agéntica del plano: existe, es FRESCA, y es minúscula
+
+Todo verificado por lectura del fichero de licencia (bytes + digest insensible al salto de línea) y
+`git ls-remote` **después** de escribir. Fecha = **último commit real**, con autor, no `pushed_at`
+(ver T111 en `repos/trending.md` de este pase).
+
+| Agente / artefacto | Repo | Licencia (leída) | ★ | Último commit real | Qué hace, y el límite |
+|---|---|---|---|---|---|
+| **billr** | [ethanplusai/billr](https://github.com/ethanplusai/billr) | **Apache-2.0** (11.358 B, norm `dfe4d0f60133`) | 24 | **2026-10-27** · `dependabot[bot]` | **Facturación MCP-nativa** autoalojada: clientes, facturas, presupuestos, tiempo. **El mejor artefacto permisivo ON-PLANE de la capa agéntica.** ⚠️ Su `pushed_at` decía 2026-11-23: la frescura es del bot |
+| **Tax-Ai** | [panghim/Tax-Ai](https://github.com/panghim/Tax-Ai) | **MIT** (1.076 B) | 58 | **2026-07-06** · humano | *«Framework abierto para colaboración HUMANO-IA enfocada en impuestos»*. **Nombra el humano en el bucle en su propia descripción** — la forma que esta KB exige, declarada por el upstream |
+| **ifrs-skill** | [ramyatrouny/ifrs-skill](https://github.com/ramyatrouny/ifrs-skill) | **MIT** (1.069 B) | 31 | **2026-08-29** · humano | Conocimiento contable **IFRS como *skill*** para agentes de código. **No es un motor: es una ficha de conocimiento** |
+| **stripe-skills** | [appeeky/stripe-skills](https://github.com/appeeky/stripe-skills) | **MIT** (1.064 B) | 5 | 2026-07-19 | *Skills* que hacen al asistente experto en Stripe, incluida facturación recurrente |
+| **go-taas** | [go-taas/go-taas](https://github.com/go-taas/go-taas) | **Apache-2.0** (11.357 B, norm `dfe4d0f60133`) | 108 | **2026-11-27** · `semantic-release` | *Token as a Service* sobre Kubernetes: **el token como unidad facturable**. ⚠️ Frescura de bot de release |
+| **vella-ops** | [Atnabon/vella-ops](https://github.com/Atnabon/vella-ops) | **Apache-2.0** | 1 | 2026-05-13 | Agentes de finanzas autónomos: procesan facturas y reconcilian. **Una FORMA, no una dependencia** |
+
+**Lo que NO entra, y el motivo, para que nadie lo vuelva a proponer:**
+`Miny-Labs/manthan` (**NOASSERTION** — investigador multi-agente autónomo de **disputas de
+facturación B2B**, el caso de uso más on-plane que encontré y **no proponible**) ·
+`code-1705/ResolveAI` (**sin fichero de licencia** — cobranza y *accounts receivable* autónomos) ·
+`BryanTheLai/billing-ai` (**sin licencia** — agente de AR por WhatsApp, un canal que importa en
+LATAM) · `lzdravkov/rlm-skills` (**sin licencia** — *skills* de quote-to-cash para Salesforce
+Revenue Cloud) · `inite-ai/inite-billing-service` (**AGPL-3.0**).
+
+### La observación que ordena la capa: **en este plano lo permisivo llega como CONOCIMIENTO, no como MOTOR**
+
+De los artefactos permisivos on-plane, **tres de los más útiles son ficheros de conocimiento o
+*skills*** (`ifrs-skill` MIT, `stripe-skills` MIT, y del lado no proponible `rlm-skills`), no
+software ejecutable. **El tier contable es el caso extremo: su ÚNICO artefacto permisivo es una
+*skill* de IFRS de 31 ★.** Un motor de reconocimiento de ingresos abierto y permisivo **no existe**
+(medido: `revenue recognition` tope en `ifrs-skill` 31 ★ MIT, luego
+[`tanin47/book-of-revenue`](https://github.com/tanin47/book-of-revenue) **AGPL-3.0** 19 ★, y por
+debajo **todo 0–4 ★ y sin licencia**).
+
+🔴 **CONSECUENCIA DIRECTA PARA GLOBANT, Y ES LA FRASE QUE SE LLEVA A UNA REUNIÓN:** cuando el
+cliente cobra su agente **por resultado**, el entregable que le desbloquea el lanzamiento **no es un
+motor de facturación** —hay cuatro, y el único permisivo y vivo es Kill Bill— **es la TRAZA POR
+CONTRATO que permite a un auditor rehacer los cinco pasos de ASC 606 / IFRS 15.** Y eso coincide
+exactamente con lo que un proveedor del propio sector (Zuora) dice que el modelo exige:
+**una infraestructura de medición en la que el comprador confíe y que el vendedor pueda auditar.**
