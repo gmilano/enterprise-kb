@@ -1931,3 +1931,34 @@ y pierde la sesión a mitad. Es la palabra cara del **art. 14(4)(e)** del AI Act
 «parada», que el pase 26 dejó resuelta en unidades de orquestación y **explícitamente sin resolver
 para planta física**— aterrizando por primera vez en **un actuador**. La Receta 71 la cierra en
 unidades de este plano.
+
+## 🧾 Trigesimosegundo pase (2026-11-30) — el límite del siniestro: **la capa de agente de este plano tiene TRES servidores MCP en todo GitHub, y el más grande trata de otra cosa**
+
+> **Plano:** *quién paga cuando el agente falla, y qué expediente lo prueba.* Trigésimo segundo
+> límite. Los 31 anteriores terminaban en un registro, un documento, una persona o una máquina;
+> **éste termina en un pagador.**
+>
+> **Declaración de alcance, por delante de la tabla, porque el mínimo de cinco filas de este encargo
+> no se cumple con agentes de verdad en este plano.** Lo buscado y lo encontrado:
+> `mcp server insurance in:name,description` → **161 resultados y la cabeza tiene 67 ★**;
+> `insurance LLM agent in:name,description stars:>30` → **0**;
+> `ai risk register compliance evidence in:name,description stars:>30` → **0**;
+> `insurance claims management in:name,description stars:>50` → **1, y es un informe del W3C
+> mal etiquetado**. **Hay tres servidores MCP reales y dos fuentes de datos reales: cinco filas, y se
+> declaran como lo que son.** No se rellena con frameworks genéricos que esta KB ya tiene en otras
+> 950 direcciones.
+
+| Agente / componente | Repo | Licencia **leída del fichero** | ★ | Última escritura | Qué hace en este plano, y su límite |
+|---|---|---|---|---|---|
+| **AI Incident Database (AIID)** | [responsible-ai-collaborative/aiid](https://github.com/responsible-ai-collaborative/aiid) | **Apache-2.0 por referencia** (668 B) | 282 | 2026-11-30 | Identifica, define y cataloga incidentes de IA. **Es lo más parecido que existe a un historial de siniestros de IA, y es permisiva** — dato que la búsqueda negaba y el fichero confirmó (T120). Límite: es un catálogo público de incidentes **de terceros**; no es el expediente de los tuyos |
+| **AIID por MCP** | [pipeworx-io/mcp-ai-incident-db](https://github.com/pipeworx-io/mcp-ai-incident-db) | **MIT** (1.069 B) | **0** | 2026-11-09 | Expone la AIID como herramienta MCP: deja que el agente **consulte precedentes de siniestro** durante el diseño o la suscripción. **0 ★ y escrito este mes** — tercera vez (pases 28, 30, 32) que la capa que el plano necesita se está escribiendo en público a cero estrellas |
+| **AI Vulnerability Database** | [avidml/avid-db](https://github.com/avidml/avid-db) | **MIT** (1.109 B) | 17 | 2026-03-26 | Taxonomía de fallos y vulnerabilidades de IA: la rejilla con la que se clasifica **qué** falló. Límite: **17 ★ y ocho meses sin escritura** — es vocabulario, no producto |
+| **MCP de derecho laboral y seguro social (Japón)** | [kentaroajisaka/labor-law-mcp](https://github.com/kentaroajisaka/labor-law-mcp) | **MIT** (1.071 B) | **67** | 2026-09-14 | Consulta la normativa japonesa de trabajo y **seguro social** sobre e-Gov. **Es el servidor MCP de seguros más estrellado que existe —67 ★— y no trata de siniestros: trata de derecho laboral.** Esa frase es, por sí sola, la medida de madurez del plano |
+| **Asistente de tramitación de reclamaciones (MCP)** | [chbhargavareddy/ClaimsProcessingAssistant-MCP](https://github.com/chbhargavareddy/ClaimsProcessingAssistant-MCP) | **MIT** (1.071 B) | **5** | 2026-08-22 | Tramitación de reclamaciones expuesta por MCP: validación y seguimiento de una *claim*. **5 ★, y es medida la cabeza de su categoría en todo GitHub** |
+
+**Lo que esta tabla dice de verdad:** el plano del siniestro **no tiene capa de agente**. Tiene dos
+diccionarios (AIID, AVID), un adaptador recién nacido (el MCP de la AIID) y **un único intento real
+de agente de reclamaciones, a 5 ★**. Compárese con la capa de matemática actuarial del mismo plano
+—14 repos por encima de 50 ★, mantenidos— y con las **951 direcciones** que esta KB ya tiene en otros
+planos. **No es que falte el agente: falta el sistema sobre el que el agente actuaría**, y eso es
+exactamente lo que `repos/foundations.md` mide en este mismo pase.

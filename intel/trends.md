@@ -3628,3 +3628,109 @@ integrador**, porque la discusión sobre si el agente sirve se zanja con una cif
 proveedor —hay competición pública en Codabench con **881+ trayectorias**— **y lo que queda por
 vender es el expediente, que es justo lo que no se compra hecho.** El patrón de los tres planos
 seguidos (26, 28, 31) se puede decir en una línea: **la capacidad se regala, la prueba se factura.**
+
+## Trigesimosegundo pase — 2026-11-30 — tendencias 61-63: el año en que la pregunta dejó de ser **«¿me obligó mi agente?»** y pasó a ser **«¿quién paga, y con qué expediente lo discuto?»**
+
+### Tendencia 61 — **El deber que SÍ llegó aterriza en NUEVE DÍAS, y el cliente cree que se aplazó**
+
+Es la tercera vez en cinco pases que el aplazamiento del AI Act no mueve el deber real —en el 28 lo
+adelantaba el derecho laboral, en el 31 el derecho de seguridad del producto, **aquí el derecho de
+responsabilidad por producto**— y es la primera en que el plazo cae **dentro de la misma semana del
+pase**.
+
+- La **Directiva (UE) 2024/2853** de responsabilidad por los daños causados por productos
+  defectuosos sustituye a la **85/374/CEE** y debe estar **transpuesta por los Estados miembros el
+  2026-12-09**. Este pase corre el **2026-11-30**: **faltan nueve días.**
+- **Su artículo 4(1) incluye el *software* en la definición de producto**, y las fuentes secundarias
+  coinciden en que eso abarca sistemas operativos, firmware, aplicaciones **y sistemas de IA**.
+- **Es responsabilidad SIN CULPA.** El reclamante no tiene que probar que alguien fue negligente:
+  prueba **defecto, daño y nexo causal**.
+- **El artículo 7(2)(c) convierte la capacidad de seguir aprendiendo en un factor de defectuosidad.**
+  Para un agente que se reentrena, el propio mecanismo que se vende como virtud es un elemento de
+  juicio en contra.
+- **⚠️ Conflicto de fecha, y es de la misma clase que el del pase 31.** La mayoría de fuentes dice que
+  el régimen se aplica a los productos puestos en el mercado **después del 2026-12-09**; una
+  **corrección de errores publicada el 2026-05-07** cambió el artículo 2(1) a **«después del
+  2026-12-08»**. **Segundo pase consecutivo en que una CORRECCIÓN DE ERRORES mueve una fecha por
+  días** (en el 31 fue el 14 vs. el 20 de enero del Reg. 2023/1230). La regla operativa que se
+  deriva: **para este plano, la fecha se cita del DOUE y de su corrección, nunca de un blog
+  comercial.**
+- **Y la Directiva de responsabilidad por IA (AILD) ESTÁ RETIRADA**: anunciada en el programa de
+  trabajo de la Comisión adoptado el **2025-02-11** por «falta de acuerdo previsible» y retirada
+  formalmente en **octubre de 2025** (aviso del DOUE **C/2025/5423**, 2025-10-06). **El motivo
+  declarado por la Comisión es que la PLD revisada ya cubre el software y la IA.** De modo que la
+  frase que circula —«la UE retiró la responsabilidad de la IA»— **es exactamente del revés**: lo que
+  se retiró fue el instrumento *específico*, porque el *general* ya alcanza.
+- Transposición desigual, según recuento de despacho: **Hungría, Croacia y Lituania** completadas; el
+  **Bundestag alemán** aprobó su ley de transposición el **2026-10-08**; **Austria** sin borrador
+  ministerial publicado a octubre de 2026.
+
+**LA INVERSIÓN, Y ES EL HALLAZGO DEL PASE.** Los treinta y un límites anteriores pedían un registro
+**porque alguien podía preguntar**: un regulador, un auditor, un inspector, un comité. Este es el
+primero en que **la AUSENCIA del registro decide el caso**, sin regulador de por medio: las fuentes
+coinciden en que **la no revelación de la documentación del fabricante en el proceso genera una
+presunción de defectuosidad**. El registro del agente deja de ser observabilidad y **pasa a ser
+defensa procesal**. Un log que no se puede producir ante un juez no es un log incompleto: **es una
+presunción en contra.**
+
+### Tendencia 62 — **En Norteamérica nadie movió la ley: movieron la PÓLIZA** — y el expediente que esta KB lleva 31 pases construyendo ya es un insumo de suscripción
+
+El contraste regional de este plano no es «una región regula y otra no». Es que **EMEA crea el deber
+por ley y Norteamérica crea la exposición por CONTRATO**, retirando la cobertura:
+
+- **Formularios ISO (Verisk), disponibles desde enero de 2026:** tres endosos **opcionales** de
+  exclusión de IA generativa para responsabilidad civil general comercial — **CG 40 47, CG 40 48 y
+  CG 35 08**. Como los formularios ISO sustentan la mayoría de las pólizas estadounidenses, varias
+  aseguradoras ya los incorporaron en las renovaciones de 2026.
+- **Y «tenemos exclusión de IA» no dice QUÉ cobertura se excluyó: CG 40 48 es el más estrecho y toca
+  sólo la Cobertura B** (*personal and advertising injury*); **no añade exclusión a la Cobertura A**,
+  que es daño corporal y daño material. Por ser opcionales, **una póliza renovada antes de que su
+  aseguradora adoptara el formulario no lleva la exclusión.** La pregunta correcta al cliente no es
+  «¿estás cubierto?» sino **«enséñame el *schedule* de endosos y la redacción literal»**.
+- **Redacción de aseguradora, más amplia que la del formulario:** **W. R. Berkley** presentó una
+  exclusión **«absoluta»** para sus líneas de **D&O, E&O y fiduciaria**, alcanzando cualquier
+  reclamación ligada al *«uso, despliegue o desarrollo, real o alegado, de Inteligencia Artificial»*.
+  **«O desarrollo» alcanza al integrador, no sólo al usuario.**
+- **Cifras, y las dos son secundarias — se citan con su cadena:** CSIS, citando a *The Information*
+  (**2026-04-23**), dice que los comisionados estatales aprobaron **más del 80 %** de las solicitudes
+  de las aseguradoras para excluir daños relacionados con IA. Y elDiario.es, citando un informe, dice
+  que de **112 combinaciones** (14 riesgos de IA × 8 pólizas tradicionales) **el 80 % —90— quedan
+  excluidas**. ⚠️ **Ninguna de las dos se verificó en fuente primaria regulatoria.**
+- **El mercado afirmativo existe y es pequeño:** **Armilla** (*coverholder* de Lloyd's, suscrita por
+  sindicatos de Lloyd's; límites reportados hasta **25 M USD**, cubriendo alucinación, degradación de
+  modelo y fallo de agente autónomo, y además **garantías de rendimiento** con disparo ligado a
+  infrarrendimiento, deriva o error de predicción medibles); **AIUC**, con ruta de **certificación
+  primero** sobre su estándar **AIUC-1** para sistemas agénticos que han pasado evaluación
+  adversarial (límites no divulgados); **aiSure** de **Munich Re**, basado en rendimiento;
+  **Counterpart**, con cobertura afirmativa de IA desde **noviembre de 2025**.
+- **Y aquí está el gancho comercial, porque la lista la escribió el suscriptor, no el regulador.**
+  Antes de emitir, los suscriptores piden: **descripción técnica del sistema, registro de gobierno y
+  supervisión, historial de incidentes y una declaración ESCRITA de los límites de alcance en que el
+  agente opera.** Esos cuatro artefactos son, uno a uno, **lo que los pases 26, 27, 28, 30 y 31 de
+  esta KB ya saben construir** (el sobre de autoridad, el expediente de cambio, el registro de
+  obligaciones, el estado seguro). **Dejan de venderse como cumplimiento y empiezan a venderse como
+  PRIMA: el mismo entregable, con un comprador nuevo que tiene presupuesto propio.**
+
+### Tendencia 63 — **La carga de la prueba se invierte en EMEA y NO se invierte en APAC**, y eso obliga a fijar la política global en el nivel europeo
+
+Mismo agente, mismo proveedor, dos continentes, **posturas de evidencia opuestas**:
+
+| | EMEA | APAC (Japón y Corea) |
+|---|---|---|
+| ¿El *software* es «producto»? | **Sí** — art. 4(1) de la Dir. (UE) 2024/2853, IA incluida | **Contestado.** La Ley de Responsabilidad por Producto **japonesa** no trata el software —IA incluida— como producto cubierto: el desarrollador responde sólo **en vía extracontractual por el Código Civil**. En **Corea**, la PLA define producto como **bien mueble fabricado o procesado**, lo que deja el software puro en disputa |
+| Régimen | **Sin culpa**: defecto + daño + nexo | **Por culpa**, salvo que el software vaya **embebido en un producto físico**: entonces el fabricante del producto terminado **sí** responde bajo la ley japonesa de PL |
+| Presunción | **Sí**, y la no revelación de documentación **presume el defecto** | **No hay presunción causal específica de IA.** La Ley Marco de IA coreana está **en vigor desde el 2026-01-22** y crea deberes para IA de «alto impacto», **pero no una inversión de la carga** |
+| Postura política del Estado | El deber llega por derecho de producto | **METI (Japón), guía del 2026-04-09: la responsabilidad por culpa y los deberes de diligencia existentes son «en muchos casos ya suficientes»** |
+
+**La consecuencia operativa, y es contraintuitiva:** en EMEA el expediente es un **escudo que hay que
+poder producir**; en APAC el expediente es **carga del reclamante**, y el silencio del proveedor no
+cuesta nada *jurídicamente*. **Es el primer límite de los 32 en que «registrar menos» es la respuesta
+localmente racional.** Por eso una política global de retención y producción de evidencia **debe
+fijarse al nivel de EMEA**: si se fija por mayoría de regiones o por coste, se fija de hecho al nivel
+de APAC, y entonces **la operación europea entra en diciembre con la presunción en contra**.
+
+⚠️ **Señal preliminar, no un deber:** Japón está redactando reglas para **extender la potestad de
+retirada (*recall*) a los desarrolladores de software de IA**, en contexto de vehículos autónomos;
+la fuente es una nota de prensa y **el ministerio no ha publicado a quién alcanzaría ni cómo se
+repartiría la responsabilidad** entre fabricante y proveedor de software. **No citarlo a un cliente
+como obligación vigente.**

@@ -4141,3 +4141,229 @@ texto.** `NOASSERTION` acertó.
   vivo como sin licencia. **5 de 20 ramas por defecto no son `main`.**
 - **El verificador se validó con control negativo deliberado**: un repo inexistente devolvió `DEAD`, y
   fue el único `DEAD` del conjunto.
+
+## 🧾 Trigesimosegundo pase (2026-11-30) — los cimientos del siniestro: **la matemática de la pérdida es permisiva y real; el sistema de registro de la reclamación NO EXISTE**
+
+> **Plano:** el límite del siniestro — *quién paga cuando el agente falla, y qué expediente lo prueba.*
+> Trigésimo segundo límite de la serie. Los treinta y uno anteriores terminaban en un registro, un
+> documento, una persona o una máquina. **Este es el primero que termina en un PAGADOR.**
+>
+> **Virgen medido ANTES de buscar**, sobre los 8 ficheros de contenido y **26.573 líneas**:
+> `underwrit` **0**, `siniestro` **0**, `póliza`/`poliza` **0**, `indemniz` **0**, `actuari` **0**,
+> `reinsur` **0**, `captive` **0**, `Solvency` **0**, `loss ratio` **0**, `E&O` **0**, `D&O` **0**,
+> `NAIC` **0**, `cyber insurance` **0**, `escrow` **0**, `insolven` **0**, `perito` **0**,
+> `2024/2853` **0**, `product liability` **0**, `responsabilidad del producto` **0**, `AILD` **0**,
+> `liability directive` **0**, `openIMIS` **0**, `chainladder` **0**, `OpenQuake` **0**,
+> `incident database` **0**, `AIID` **0**, `AVID` **0**, `chain of custody` **0**,
+> `cadena de custodia` **0**, `burden of proof` **0**, `prueba judicial` **0**, `trillian` **0**.
+>
+> **Y EL CONTRASTE ES LA NOTICIA, porque está en el propio corpus:** `warranty` aparecía **4 veces y
+> las cuatro son el *descargo* de la licencia** («no express patent grant and no warranty
+> disclaimer»); `liability` **6 veces y ninguna es un régimen de responsabilidad** (son prosa de
+> ingeniería: *liability* como riesgo operativo, *reliability engineering*). `in-toto` aparecía **47
+> veces** y `sigstore` **49**. **Esta KB leyó 24 clases de licencia byte a byte para saber con
+> exactitud cómo el proveedor SE EXIME de responder, y en 951 direcciones no preguntó NI UNA VEZ
+> quién PAGA.** Sabía firmar el registro —47 menciones de atestación— y no sabía quién está obligado
+> a **producirlo ante un juez**: `chain of custody` 0, `burden of proof` 0.
+>
+> **Cuatro trampas de subcadena cazadas antes de elegir**, y las cuatro vuelven a estar **en el
+> instrumento, no en el corpus**: `seguro` 41 = *asegurar/aseguramiento*; `OMB` 323 aparentes → **0
+> reales** porque `-i` lo encuentra dentro de **n-OMB-re**; `EAR` 816 → **0** (*y-EAR*, *s-EAR-ch*,
+> *cl-EAR*); `ITAR` 67 → **0** (*ev-ITAR*, *lim-ITAR*, *mil-ITAR*). Las tres últimas sólo se
+> desmontan con `-w`, y ésa es la lección reusable: **en un corpus bilingüe, un acrónimo de tres o
+> cuatro letras NO se mide sin frontera de palabra.**
+
+### Las 23 direcciones de este pase — probadas una a una, licencia leída del fichero
+
+Método: `git ls-remote --symref` para existencia y rama por defecto; `LICENSE`/`LICENCE`/`COPYING`
+descargado y clasificado **por la línea de título**, no por subcadena (ver T119); estrellas y última
+escritura por `gh api search/repositories -f q=repo:<slug>`. **Más un control negativo deliberado**
+(`gmilano/this-repo-does-not-exist-negative-control` → **DEAD**, el único del conjunto).
+**23/23 vivas.**
+
+#### Capa 1 — la matemática de la pérdida (existe, es real, y es casi toda copyleft)
+
+| Repo | Licencia **leída del fichero** | Bytes | ★ | Última escritura | Qué resuelve de este plano |
+|---|---|---|---|---|---|
+| [casact/chainladder-python](https://github.com/casact/chainladder-python) | **MPL-2.0** | 16.724 | 293 | 2026-11-30 | Reserva actuarial, triángulos, *link ratios*, modelos IBNR. **La pieza que convierte un historial de incidentes en una cifra de provisión.** GitHub decía `MPL-2.0`; mi primer detector dijo AGPL-3.0 — ver **T119** |
+| [lifelib-dev/lifelib](https://github.com/lifelib-dev/lifelib) | **MIT** | 1.074 | 230 | 2026-11-30 | Modelos actuariales listos. **La única cima permisiva de la capa.** Ojo: el *slug* canónico es `lifelib-dev/lifelib`; `fumitoh/lifelib` responde por redirección de GitHub |
+| [fumitoh/modelx](https://github.com/fumitoh/modelx) | **LGPL-3.0** | 7.651 | 138 | 2026-10-29 | El motor bajo `lifelib`. **La cabeza es MIT y su motor es LGPL**: el reparto de licencias por capas, otra vez |
+| [franciscogarate/pyliferisk](https://github.com/franciscogarate/pyliferisk) | **GPL-3.0** | 35.120 | 127 | 2026-11-11 | Cálculo actuarial de vida |
+| [spedygiorgio/lifecontingencies](https://github.com/spedygiorgio/lifecontingencies) | **MIT** — y sólo se sabe leyendo DOS ficheros | 54 | 75 | 2026-11-29 | Matemática financiera y actuarial. **`LICENSE` tiene 54 BYTES** y no concede nada: dice `YEAR: 2021` y `COPYRIGHT HOLDER: …`. La concesión está en `DESCRIPTION`: `License: MIT + file LICENSE`. GitHub reporta `NOASSERTION`. **T118-a** |
+| [MHaringa/insurancerating](https://github.com/MHaringa/insurancerating) | **GPL (≥ 2)** — y **NO HAY FICHERO DE LICENCIA** | 0 | 98 | 2026-11-25 | Tarificación y refinamiento de tarifa. `DESCRIPTION` dice `License: GPL (>= 2)`. **Un lector de ficheros la habría descartado como «sin licencia»: el error en la dirección contraria.** **T118-b** |
+| [casact/cascsim](https://github.com/casact/cascsim) | **MPL-2.0** | 16.724 | 5 | **2022-11-09** | Simulador de siniestros individuales (R): abiertos, reabiertos, IBNR, futuros. **Cuatro años sin escritura — el único abandonado del conjunto.** Su `DESCRIPTION` dice `License: LICENSE`, **un puntero circular** que no nombra nada. **T118-c** |
+| [casact/FASLR](https://github.com/casact/FASLR) | **GPL-3.0** | 35.130 | 60 | 2026-10-16 | *Free Actuarial System for Loss Reserving*: la interfaz sobre `chainladder` |
+| [genedan/actuarial-foss](https://github.com/genedan/actuarial-foss) | **sin fichero de licencia** | — | 126 | **2025-03-21** | Lista curada de software actuarial libre. Útil como mapa, **no redistribuible**: una lista sin licencia es una lista que no se puede incorporar a un entregable |
+| [actuarial-data-science/Tutorials](https://github.com/actuarial-data-science/Tutorials) | **sin licencia** | — | 217 | **2025-08-30** | Código de los tutoriales de *Actuarial Data Science*. **217 ★ y quince meses sin escritura** |
+
+#### Capa 2 — la cuantificación del daño agregado (permisiva en la cabeza, por primera vez en el plano)
+
+| Repo | Licencia **leída del fichero** | Bytes | ★ | Última escritura | Qué resuelve de este plano |
+|---|---|---|---|---|---|
+| [OasisLMF/OasisLMF](https://github.com/OasisLMF/OasisLMF) | **BSD-3-Clause** (sin línea de título) | 1.529 | 174 | 2026-11-30 | *Loss modelling framework* de catástrofe. **La única cabeza permisiva real de todo el plano**, y es la que agrega pérdidas, no la que registra la reclamación. **Homónimo declarado: `Oasis` ya aparecía 8 veces en esta KB y las 8 son OASIS el organismo de normas (UBL), no OasisLMF** |
+| [gem/oq-engine](https://github.com/gem/oq-engine) | **AGPL-3.0** | 34.519 | 473 | 2026-11-30 | OpenQuake: peligrosidad y riesgo sísmico. El repo más estrellado de la capa de riesgo **y es copyleft de red** |
+
+#### Capa 3 — el expediente del incidente (lo que el aseguramiento pide, y es lo más pequeño del plano)
+
+| Repo | Licencia **leída del fichero** | Bytes | ★ | Última escritura | Qué resuelve de este plano |
+|---|---|---|---|---|---|
+| [responsible-ai-collaborative/aiid](https://github.com/responsible-ai-collaborative/aiid) | **Apache-2.0 POR REFERENCIA** | **668** | 282 | 2026-11-30 | La *AI Incident Database*: identifica, define y cataloga incidentes de IA. **La pieza más cercana que existe a un historial de siniestros de IA.** GitHub reporta `NOASSERTION`; el catálogo de **OECD.AI decía «Apache 2.0» y TENÍA RAZÓN** — ver T120 |
+| [responsible-ai-collaborative/labs](https://github.com/responsible-ai-collaborative/labs) | **AGPL-3.0** (texto completo) | 34.522 | 0 | 2026-06-21 | Proyectos en desarrollo de la misma organización. **Y es la prueba de T120: el hermano NO comparte licencia con `aiid`** |
+| [avidml/avid-db](https://github.com/avidml/avid-db) | **MIT** | 1.109 | 17 | 2026-03-26 | *AI Vulnerability Database*. **17 ★**: la taxonomía del fallo de IA, permisiva y diminuta |
+| [pipeworx-io/mcp-ai-incident-db](https://github.com/pipeworx-io/mcp-ai-incident-db) | **MIT** | 1.069 | 0 | 2026-11-09 | La AIID expuesta por MCP. **0 ★ y escrito este mes**: el patrón de los pases 28 y 30 otra vez — *la capa que el plano necesita se está escribiendo en público a cero estrellas* |
+
+#### Capa 4 — el registro que hay que PRODUCIR (y la cima es BSL, tercera vez en dos pases)
+
+| Repo | Licencia **leída del fichero** | Bytes | ★ | Última escritura | Qué resuelve de este plano |
+|---|---|---|---|---|---|
+| [codenotary/immudb](https://github.com/codenotary/immudb) | **BSL 1.1** | 4.787 | **9.056** | 2026-11-28 | Base de datos inmutable, *zero trust*, SQL/KV. **El componente al que cualquiera iría a buscar el expediente inalterable — y no es permisivo.** GitHub reporta `NOASSERTION`. Ver **T121**: el suelo de versión aquí **no es semver** |
+| [google/trillian](https://github.com/google/trillian) | **Apache-2.0** (texto completo) | 11.357 | **3.766** | 2026-11-18 | Log verificable, transparente y escalable. **La ruta limpia, y es la más estrellada de las permisivas** |
+| [transparency-dev/tessera](https://github.com/transparency-dev/tessera) | **Apache-2.0** (texto completo) | 11.356 | 265 | 2026-11-26 | Librería Go para logs de transparencia por *tiles*. El sucesor operativo de la familia Trillian |
+| [sigstore/rekor](https://github.com/sigstore/rekor) | **Apache-2.0** (texto completo) | 11.357 | 1.240 | 2026-11-27 | Log de transparencia de cadena de suministro. **Ya estaba en esta KB (8 menciones) y se re-verifica aquí porque en este plano cambia de papel: deja de ser procedencia de artefacto y pasa a ser PRUEBA PRODUCIBLE** |
+
+#### Capa 5 — el sistema de registro del seguro (un solo proyecto, y su licencia nombra un TRIBUNAL)
+
+| Repo | Licencia **leída del fichero** | Bytes | ★ | Última escritura | Qué resuelve de este plano |
+|---|---|---|---|---|---|
+| [openimis/openimis-be_py](https://github.com/openimis/openimis-be_py) | **AGPL-3.0 por referencia + descargo + limitación de responsabilidad + CLÁUSULA DE FORO** | 1.852 | 13 | 2026-11-30 | openIMIS: gestión de seguro de salud. **Rama por defecto `develop`, no `main` ni `master`.** El único sistema de registro de seguro abierto y creíble del conjunto, **a 13 ★**. Ver **T122** |
+
+#### Capa 6 — la capa de agente, que en este plano es casi inexistente
+
+| Repo | Licencia **leída del fichero** | Bytes | ★ | Última escritura | Qué resuelve de este plano |
+|---|---|---|---|---|---|
+| [kentaroajisaka/labor-law-mcp](https://github.com/kentaroajisaka/labor-law-mcp) | **MIT** | 1.071 | 67 | 2026-09-14 | MCP de derecho laboral y **seguro social japonés** sobre e-Gov. **El servidor MCP de seguros más estrellado que existe tiene 67 ★ y no trata de siniestros: trata de derecho laboral** |
+| [chbhargavareddy/ClaimsProcessingAssistant-MCP](https://github.com/chbhargavareddy/ClaimsProcessingAssistant-MCP) | **MIT** | 1.071 | 5 | 2026-08-22 | MCP de tramitación de reclamaciones. **5 ★. Es, medido, la cabeza de su categoría** |
+
+### La medida que decide la propuesta: **la oferta de este plano es un HOMÓNIMO**
+
+No es una impresión, son dos consultas a la API de GitHub:
+
+| Consulta (`search/repositories`) | Resultados | Qué son en realidad |
+|---|---|---|
+| `insurance in:name stars:>300` | **2 en todo GitHub** | `chatopera/insuranceqa-corpus-zh` (1.072 ★, 2025-05-26) y `shuzi/insuranceQA` (467 ★, **2017-01-16**): **dos CORPUS de preguntas y respuestas en chino, no dos sistemas** |
+| `claims in:name stars:>100` | **4 en todo GitHub** | `supabase-community/supabase-custom-claims` (678 ★, *claims* de JWT), `alno/kaggle-allstate-claims-severity` (131 ★, una competición de 2016), `thexaero/open-parties-and-claims` (131 ★, **un mod de Minecraft** de parcelas), `dase/CLAIMS` (114 ★, una base de datos en memoria de 2017). **Ninguno es una reclamación de seguro** |
+| `actuarial in:name,description stars:>50` | **14** | Matemática de reserva, tarificación y vida — **real, mantenida y casi toda copyleft** |
+
+**A escala, en GitHub, «claims» significa *claims* de JWT, parcelas de Minecraft y reivindicaciones
+de patente — nunca un siniestro.** El gradiente resultante, y es el que hay que decir en una
+propuesta: **la matemática de la pérdida es permisiva, viva y medible; el sistema de registro de la
+reclamación no existe.** Es la **cuarta confirmación consecutiva** de la estructura de los pases 26,
+28 y 31 —*la capacidad se regala, la prueba se factura*— y la primera en que **lo que falta no es el
+expediente de un regulador: es el expediente de un PAGADOR.**
+
+### Cuatro defectos de instrumento, y todos cambian la respuesta comercial
+
+- **T118 — la familia CRAN, tres formas y tres direcciones de error.** En el ecosistema R la
+  concesión vive en `DESCRIPTION`, no en `LICENSE`, y hay tres variantes: **(a)** `License: MIT +
+  file LICENSE` con un `LICENSE` de **54 bytes** que sólo aporta `YEAR` y `COPYRIGHT HOLDER`
+  (`lifecontingencies`) — la licencia real es **MIT** y **ningún fichero por separado lo dice**:
+  `DESCRIPTION` nombra la licencia y `LICENSE` nombra a las partes; **(b)** **sin fichero ninguno** y
+  `License: GPL (>= 2)` en `DESCRIPTION` (`insurancerating`) — un lector de ficheros descarta un
+  repo de 98 ★ como «sin licencia», **error en la dirección contraria al de T119**; **(c)**
+  `License: LICENSE`, **un puntero circular** (`cascsim`). **Distinta de la licencia-por-convención
+  REUSE del pase 31: allí la convención AÑADE metadatos; aquí la convención PARTE la concesión en dos
+  ficheros, y leer uno solo da una respuesta falsa en cualquiera de los dos sentidos.**
+- **T119 — «GNU Affero» NO es discriminante, y este pase se equivocó con ella antes de corregirse.**
+  El texto de **MPL-2.0** define «Secondary License» nombrando literalmente *GNU Affero General
+  Public License, Version 3.0*, y **GPL-3.0 tiene una sección 13 titulada «Use with the GNU Affero
+  General Public License»**. Un detector por subcadena clasifica por tanto **MPL-2.0 → AGPL-3.0** y
+  **GPL-3.0 → AGPL-3.0**. Pasó aquí con `chainladder-python` (MPL-2.0, 16.724 B) y con `FASLR`
+  (GPL-3.0, 35.130 B) y **habría excluido comercialmente un repo de 293 ★ que sí es utilizable**:
+  MPL-2.0 es copyleft **por fichero**, AGPL-3.0 es copyleft **de red**. El discriminante correcto es
+  **la línea de título**, y el orden de las comprobaciones debe ir de la más específica a la más
+  general. Duodécima forma registrada de equivocarse al detectar una licencia.
+- **T120 — la licencia inferida del repo HERMANO, y el catálogo que acertó.** La búsqueda sostenía
+  que `aiid` es AGPL-3.0 «de forma coherente con» `labs` y `bibliography` de la misma organización, y
+  que el catálogo de **OECD.AI** se equivocaba al decir Apache 2.0. **El fichero dice lo contrario:**
+  `aiid/LICENSE.txt` son **668 bytes** de *boilerplate* **Apache-2.0**, mientras `labs/LICENSE` son
+  **34.522 bytes** de **AGPL-3.0** completo. **La organización NO tiene una licencia; tiene una por
+  repo.** Y el resultado importa: Apache-2.0 hace de la AIID una pieza utilizable por Globant y
+  AGPL-3.0 la habría excluido. **El catálogo le ganó al detector de GitHub y a la inferencia por
+  hermandad.**
+- **Y eso RESUELVE, en cuanto a detección, la pregunta que el pase 31 dejó abierta** sobre el
+  *boilerplate* Apache de 738 B de `mcp-scada`: **el mecanismo es que GitHub devuelve `NOASSERTION`
+  exactamente para la forma POR REFERENCIA.** Dos especímenes más, medidos aquí: `aiid` (668 B,
+  Apache-2.0 por referencia → `NOASSERTION`) y `openimis-be_py` (1.852 B, AGPL-3.0 por referencia →
+  `NOASSERTION`). Ya no es una conjetura sobre un repo: es una **clase con tres especímenes**.
+  **Sigue abierto lo jurídico** —si la concesión por referencia es eficaz—, que es otra pregunta.
+
+### T121 — el suelo de versión del pase 31 reaparece, y aquí **no es comparable**
+
+`immudb` (**9.056 ★**) es **BSL 1.1**. El pase 31 registró en T114 que la línea `Licensed Work`
+nombra un suelo de versión (`4.4.0 or later`, `5.9.0 or later`). Aquí dice:
+
+```
+Licensed Work:  immudb Version 1.9DOM.2 or later.
+Change Date:    Four years from the date the Licensed Work is published.
+Change License: Apache 2.0
+```
+
+**`1.9DOM.2` no es una versión semántica**, así que **ningún comparador puede responder
+mecánicamente «¿estoy por debajo del suelo?»**: hay que resolverlo a mano, proyecto por proyecto.
+Eso es peor que T114, donde el suelo al menos se podía ordenar.
+
+**Pero la lectura completa invierte la conclusión del pase 31, y es la corrección más útil de este
+pase.** El `Additional Use Grant` de `immudb` **sí permite el uso en producción**, y excluye sólo
+ofrecer la obra a terceros de forma alojada o embebida **en competencia con la versión de pago de
+Codenotary**; dice además que *hospedar o usar la obra para fines internos* está permitido, y que un
+producto que no es competitivo cuando se publica **no se vuelve competitivo** porque Codenotary saque
+después una versión con más capacidades. Es decir:
+
+| Escenario de entrega | `immudb` BSL 1.1 | Comparar con `thingsboard`/`emqx` (pase 31) |
+|---|---|---|
+| Expediente interno del cliente, desplegado en su infraestructura | **Permitido por el *Additional Use Grant*** | Limitado a ≤100 dispositivos y **un solo nodo** |
+| Producto multi-inquilino alojado por Globant que compite con el de pago | **No permitido** | No permitido |
+| Horizonte | **Change Date a cuatro años → Apache 2.0** | Igual estructura, suelo ordenable |
+
+**No todo BSL 1.1 es el mismo BSL 1.1**, y el pase 31 generalizó de dos especímenes. La clase de
+licencia se mantiene (24 registradas, BSL ya estaba); lo que se corrige es la **regla de decisión**:
+**en BSL hay que leer el `Additional Use Grant`, no sólo la clase** — porque decide entre «no se
+puede desplegar» y «se puede desplegar si no lo revendes».
+
+### T122 — la 25ª clase de licencia, y es la primera en 950 direcciones que **nombra un tribunal**
+
+`openimis/openimis-be_py` → `LICENSE.md`, **1.852 bytes**. No es el texto de la AGPL: es AGPL-3.0
+**por referencia**, y además lleva escritos tres bloques que una licencia OSI no suele llevar en el
+mismo fichero:
+
+1. **`Disclaimer of Warranty`** — «no hay garantía … el riesgo íntegro en cuanto a calidad y
+   rendimiento es SUYO; si el programa resulta defectuoso, usted asume el coste de todo
+   mantenimiento, reparación o corrección».
+2. **`Limitation of Liability`** — ningún titular responderá por daños «generales, especiales,
+   incidentales o consecuentes», **incluida la pérdida de datos**, ni aunque se le hubiera advertido.
+3. **Y la novedad: una CLÁUSULA DE FORO.** *«In case of dispute arising out or in relation to the use
+   of the program, it is subject to the public law of Switzerland. The place of jurisdiction is
+   Berne.»*
+
+**En un plano sobre quién paga el siniestro, el único sistema de registro de seguro abierto del
+conjunto se exime de la pérdida Y ELIGE EL TRIBUNAL donde se discutirá.** Ninguna de las 24 clases
+anteriores de esta KB fijaba jurisdicción. Para una propuesta importa dos veces: (a) no es una
+licencia que el departamento legal de un cliente apruebe como «AGPL estándar» sin leerla; (b) **es la
+confirmación más literal posible de la ley de los pases 26, 28 y 31** — la capacidad se regala, y
+quien la regala se reserva dónde se litiga.
+
+### T123 — **`curl -sI` sobre github.com NO VERIFICA NADA en este entorno**, y el encargo lo pide
+
+Nota de instrumento **reusable por toda la flota de KBs**, porque afecta al método que la propia
+tarea prescribe («verify every URL before writing it (`curl -sI`)»). Medido en este pase, dos veces,
+por el mismo canal:
+
+| Comprobación | `curl -sI` sobre `github.com` | `git ls-remote --symref` | `raw.githubusercontent.com` |
+|---|---|---|---|
+| Repo vivo (`google/trillian`) | **403** | **LIVE** (devuelve `ref: refs/heads/master`) | **200** |
+| Control negativo inexistente (`gmilano/this-repo-does-not-exist-negative-control`) | **403** | **DEAD** | — |
+
+**Las 23 direcciones de este pase devuelven `403` con `curl -sI`, y también lo devuelve un repo que no
+existe.** El 403 lo pone el proxy de salida del entorno, no GitHub: **`curl -sI` tiene poder
+discriminante CERO aquí**, y aplicar el método de la tarea al pie de la letra habría producido
+**23 «enlaces muertos» falsos** — o, peor, habría validado un 404 real como «igual que los demás».
+
+**Los dos carriles que sí discriminan, y son los que se usaron:** `git ls-remote --symref` (existencia
+**y** rama por defecto en una sola llamada, con el control negativo demostrando que separa vivo de
+muerto) y `raw.githubusercontent.com` (**200** y el contenido del fichero de licencia, que es lo que
+permite leerla byte a byte). **Regla: en este entorno la existencia de un repo se prueba por el
+protocolo git, nunca por un HEAD de HTTP a la página.** Es la misma clase de error que T107 del pase
+31 —*un oráculo que responde con éxito o con fallo por razones ajenas a la pregunta*— pero aquí el
+oráculo falla en **todos** los casos, lo que es más seguro de detectar y más fácil de no notar si no
+se ejecuta un control negativo. **Decimotercera forma registrada de equivocarse al verificar una
+dirección, y la única que invalida una instrucción explícita del encargo.**

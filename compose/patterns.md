@@ -4774,3 +4774,121 @@ ningún proyecto de la capa de interruptores define uno; lo resolvió en unidade
 descargue el deber legal. **La guía de proveedor coreana de sep-2026 lo dice en su propio texto: no lo
 descarga.** El entregable es la prueba de que un humano identificable pudo dirigir y supervisar — no
 el ahorro de tiempo.
+
+## Receta 72 — **El expediente PRODUCIBLE**: el log deja de ser observabilidad y pasa a ser defensa procesal (added thirty-second pass, 2026-11-30)
+
+**Cuándo.** Cualquier entrega que opere en la UE después del **2026-12-08/09**. La Dir. (UE)
+2024/2853 hace del *software* un producto y, según las fuentes de este pase, **la no revelación de la
+documentación del fabricante en el proceso presume el defecto**. Es decir: **un registro que no se
+puede producir ante un juez no es un registro incompleto, es una presunción en contra.**
+
+**El error que evita.** Las 31 recetas anteriores de esta KB construyen registros para que *alguien
+pregunte*. Un *backend* de observabilidad con retención de 30 días, muestreo por coste y campos
+redactados **cumple para operar y falla para litigar**: no prueba integridad, no prueba completitud y
+no sobrevive al plazo de prescripción.
+
+**Cómo se cablea** (todas las piezas verificadas en este pase, licencia leída del fichero):
+
+1. **Log verificable como raíz de confianza** — [`google/trillian`](https://github.com/google/trillian)
+   (**Apache-2.0**, 11.357 B, 3.766 ★) o, para despliegue nuevo por *tiles*,
+   [`transparency-dev/tessera`](https://github.com/transparency-dev/tessera) (**Apache-2.0**, 265 ★).
+   Se le entrega **el hash** de cada decisión del agente, no el contenido: el log prueba *cuándo* y
+   *que no cambió*, y el contenido vive donde el cliente mande (residencia del dato intacta).
+2. **Atestación del artefacto que decidió** — `in-toto` + `sigstore`/[`sigstore/rekor`](https://github.com/sigstore/rekor)
+   (**Apache-2.0**, 1.240 ★), **que esta KB ya tenía en 47 y 49 menciones**. Aquí cambian de papel:
+   dejan de probar la procedencia de la *build* y pasan a probar **qué versión del agente, con qué
+   prompt y qué modelo, produjo el acto reclamado**. Eso es lo que el art. 7(2)(c) convierte en
+   relevante cuando el sistema sigue aprendiendo.
+3. **Almacén inmutable, con la decisión de licencia hecha** —
+   [`codenotary/immudb`](https://github.com/codenotary/immudb) (**BSL 1.1**, 4.787 B, 9.056 ★).
+   **Se puede usar**: su *Additional Use Grant* permite producción y uso interno, y excluye sólo
+   ofrecerlo a terceros alojado o embebido **en competencia con la versión de pago de Codenotary**.
+   → **Despliegue en la infraestructura del cliente: permitido. Producto multi-inquilino alojado por
+   Globant: NO.** Si el encargo es lo segundo, la ruta es `trillian`/`tessera` sola, que es
+   Apache-2.0. *(Y el suelo de versión `1.9DOM.2 or later` no es semver: se resuelve a mano — T121.)*
+4. **Política de producción, escrita antes del incidente.** Un documento de una página que diga
+   **qué se conserva, cuánto, quién puede exportarlo y en qué formato se entrega a un tribunal**.
+   Sin esto, los tres puntos anteriores son infraestructura sin destinatario.
+
+**Prueba de que la receta funciona:** exportar un expediente de un acto concreto elegido al azar,
+**con su prueba de inclusión en el log**, y que un tercero que no sea el equipo que lo construyó lo
+verifique sin acceso a producción. Si hace falta una consola, no es producible.
+
+**Límite declarado.** Lo normativo de esta receta es **de fuente secundaria**: no se leyó en el DOUE
+ni la Dir. (UE) 2024/2853 ni su corrección de errores del 2026-05-07. **La fecha y el mecanismo de
+presunción se confirman con el texto oficial antes de ponerlos en una propuesta.**
+
+## Receta 73 — **El dossier de suscripción**: el mismo expediente, vendido a un comprador que sí tiene presupuesto (added thirty-second pass, 2026-11-30)
+
+**Cuándo.** Cuando el cliente norteamericano descubre, en la renovación de 2026, que su póliza lleva
+un endoso **CG 40 47 / CG 40 48 / CG 35 08** o una exclusión «absoluta» de aseguradora, y necesita
+**cobertura afirmativa** (Armilla, AIUC, aiSure de Munich Re, Counterpart) para poder desplegar.
+
+**La observación que la hace rentable.** Lo que el suscriptor pide antes de emitir es: **(1)**
+descripción técnica del sistema, **(2)** registro de gobierno y supervisión, **(3)** historial de
+incidentes y **(4)** declaración escrita de los límites de alcance en que el agente opera. **Son,
+uno a uno, artefactos que esta KB ya sabe construir** — y dejan de ser coste de cumplimiento para
+pasar a ser **reductor de prima**.
+
+| Lo que pide el suscriptor | De dónde sale, en esta KB | Licencia de la pieza |
+|---|---|---|
+| Descripción técnica del sistema | Inventario del pase 27 + el *harness* y el modelo atestados por la Receta 72 | Apache-2.0 |
+| Registro de gobierno y supervisión | **Receta 67, el sobre de autoridad** (pase 30) + el expediente de cambio del pase 27 | Apache-2.0 |
+| Historial de incidentes | Expediente propio (Receta 72) **+ precedente externo**: [`responsible-ai-collaborative/aiid`](https://github.com/responsible-ai-collaborative/aiid) (**Apache-2.0**, 282 ★), consultable por el agente vía [`pipeworx-io/mcp-ai-incident-db`](https://github.com/pipeworx-io/mcp-ai-incident-db) (**MIT**), clasificado con la taxonomía de [`avidml/avid-db`](https://github.com/avidml/avid-db) (**MIT**) | Apache-2.0 / MIT |
+| Límites de alcance por escrito | **Receta 71, el estado seguro** (pase 31) + el interruptor del pase 26 | Apache-2.0 |
+
+**Cómo se entrega.** Un único paquete versionado, con la raíz del log de la Receta 72 como anexo, y
+**la taxonomía AVID como vocabulario común** para que «qué puede fallar» signifique lo mismo para el
+ingeniero y para el suscriptor. **AIID aporta el precedente de la industria; el log aporta el
+historial propio. El suscriptor necesita los dos: uno fija la frecuencia esperada, el otro fija la
+tuya.**
+
+**Las tres preguntas que hay que hacer al bróker del cliente, y ninguna es técnica:** *(a)* ¿qué
+endosos figuran en el *schedule*, con su redacción literal?; *(b)* la exclusión, ¿toca **Cobertura
+A** (daño corporal y material) o sólo **Cobertura B**? —**CG 40 48 sólo toca la B**—; *(c)* la
+redacción, ¿alcanza el **«desarrollo»** además del uso? Si alcanza el desarrollo, **el integrador
+está dentro del alcance de la exclusión**, y eso es una cláusula del contrato de Globant, no del
+cliente.
+
+⚠️ **Las cifras de mercado de esta receta (el >80 % de aprobaciones estatales; las 90 de 112
+combinaciones excluidas) son SECUNDARIAS y no se verificaron en fuente regulatoria primaria.** Sirven
+para abrir la conversación, **no para cuantificar una exposición en un entregable.**
+
+## Receta 74 — **De historial de incidentes a cifra de provisión**, con la frontera de licencia resuelta (added thirty-second pass, 2026-11-30)
+
+**Cuándo.** Cuando el cliente —o el suscriptor— deja de preguntar *«¿falla?»* y pregunta
+**«¿cuánto me va a costar el año que viene?»**. Es la pregunta que cierra el plano, y la única capa
+del plano que está madura es justo ésta.
+
+**Cómo se cablea.**
+
+1. **Entrada:** el historial propio de la Receta 72, clasificado con **AVID**, más el precedente de
+   **AIID**. Cada incidente necesita tres campos y sólo tres: **fecha de ocurrencia, fecha de
+   conocimiento y coste incurrido a la fecha**. Esa terna es lo que hace un triángulo.
+2. **Motor de reserva:** [`casact/chainladder-python`](https://github.com/casact/chainladder-python)
+   (**MPL-2.0**, 293 ★, escrito el 2026-11-30) — triángulos, *link ratios* y modelos **IBNR**.
+   **IBNR es el concepto que le falta a todo cuadro de mando de agentes**: el daño ya ocurrido y aún
+   no reportado. Un panel de incidentes muestra lo conocido; la provisión exige estimar lo que
+   todavía no apareció.
+3. **Si el cliente es asegurador y quiere interfaz:** [`casact/FASLR`](https://github.com/casact/FASLR)
+   (**GPL-3.0**, 60 ★) encima del mismo motor. **GPL-3.0: se entrega como herramienta interna, no
+   embebida en producto.**
+4. **Si hace falta simular siniestros individuales** (abiertos, reabiertos, IBNR, futuros):
+   [`casact/cascsim`](https://github.com/casact/cascsim) (**MPL-2.0**, R) — ⚠️ **5 ★ y sin escritura
+   desde el 2022-11-09**: se usa como referencia de método, no como dependencia viva.
+5. **Agregado catastrófico**, si la exposición es de cola: [`OasisLMF/OasisLMF`](https://github.com/OasisLMF/OasisLMF)
+   (**BSD-3-Clause**, 174 ★), **la única cabeza permisiva del plano**.
+
+**La frontera de licencia, que aquí decide la arquitectura.** `chainladder-python` es **MPL-2.0**:
+copyleft **por fichero**, no de red ni de programa. En la práctica: **se puede llamar desde código
+propietario de Globant sin contagio, pero cualquier modificación a SUS ficheros debe publicarse.**
+→ **Regla:** extender por composición en ficheros nuevos; **no parchear los suyos**. Es la diferencia
+exacta que T119 estuvo a punto de borrar: un detector por subcadena lo clasifica como **AGPL-3.0** y
+entonces el proyecto se descarta por copyleft de red — **293 ★ perdidas por un `grep`.**
+
+**El límite honesto de la receta.** Los métodos de triángulo asumen un patrón de desarrollo estable
+estimado sobre muchos períodos. **Un agente desplegado hace seis meses no tiene con qué llenar un
+triángulo**, y un paper académico de este mismo plano ya advierte que **la experiencia empírica de
+siniestralidad en IA sigue siendo escasa**. Por eso el orden correcto es el de estas tres recetas:
+**primero el expediente (72), luego el dossier (73), y la provisión (74) cuando haya historia que
+poner en el triángulo.** Vender la 74 el primer día es vender una cifra inventada.

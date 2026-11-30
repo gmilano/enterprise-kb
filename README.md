@@ -27,6 +27,101 @@ enterprise-kb/
 2. **Proponer solución AI**: `agents/top.md` + `compose/patterns.md`
 3. **Mantenerse al día**: correr `ingest/update.sh` semanalmente
 
+## Estado de la KB — medido, no estimado (trigesimosegundo pase, 2026-11-30)
+
+| Medida | Valor |
+|---|---|
+| Archivos de contenido | 9 (8 + README) |
+| Líneas de contenido | **27.343** (+770 sobre el árbol real del pase 31) |
+| Direcciones de repositorio distintas | **972** (+22) |
+| …en `github.com` | **951** (+22) |
+| …en `gitlab.com` | 21 (este plano **no añadió ninguna**: es 100 % GitHub, medido) |
+| Direcciones **probadas** este pase | **23 una a una** — **23/23 vivas** por `git ls-remote --symref`, rama por defecto registrada y licencia **leída byte a byte** del fichero, **más un control negativo deliberado** (`gmilano/this-repo-does-not-exist-negative-control` → **DEAD**, el único del conjunto) |
+| …de ellas **nuevas** para la KB | **22**, por **diferencia de conjuntos** con el mismo regex contra `HEAD` (950 → 972), **0 direcciones perdidas**. La 23ª es `sigstore/rekor`, que ya estaba y se re-verifica porque **en este plano cambia de papel** |
+| Recetas numeradas en `compose/patterns.md` | **74** (+72 a 74) |
+| Tendencias numeradas en `intel/trends.md` | **63** (+61 a 63) |
+| Clases de licencia registradas | **25** (**+1: AGPL-3.0 por referencia CON descargo de garantía, limitación de responsabilidad y CLÁUSULA DE FORO** — `openIMIS`, 1.852 B, derecho público suizo, tribunal de **Berna**: **la primera licencia en 972 direcciones que nombra un TRIBUNAL**) |
+| Formas registradas de equivocarse | **83** (+T118 con tres variantes, T119, T120, T121, T122, T123) |
+| Tablas / cabeceras+separador / **tablas sin filas de datos** / **cabeceras compiladas como dato** / **descuadres de celda** | **430 / 430 / 0 / 0 / 0** sobre los 8 ficheros de contenido (recorrido estricto, **consciente de bloques de código**, con `re.split(r'(?<!\\)\|', row)` para no partir por pipes escapados) |
+| Filas de datos de tabla | **2.188** (+65). **Y por primera vez en cinco pases NO hay brecha de método:** el mismo detector contra el árbol del pase 31 da **415 tablas / 2.123 filas**, que es **exactamente** lo que declara su bloque. El contador de tablas quedó reconciliado |
+| Preguntas registradas como **sin resolver** | **41** (+3: si las **aseguradoras europeas** están excluyendo la IA en paralelo a los endosos ISO norteamericanos —**no se halló ni una fuente**—; si la fecha que gobierna la Dir. (UE) 2024/2853 es **«después del 8»** o **«después del 9»** de diciembre de 2026, pendiente de leer la corrección de errores en el DOUE; y si la responsabilidad del `PL 2338/2023` brasileño vive en el **art. 27 §1** o en los **arts. 32-33**, y si el texto está en el Núcleo de Redacción del Senado o ya en la Cámara —**las fuentes se contradicen en ambas cosas**) |
+
+> **Nota de contabilidad, y es honesta en los dos sentidos.** Las **líneas** cuadran al byte: el bloque
+> del pase 31 declaraba **26.573** y este detector mide **26.573** para ese mismo árbol. Las
+> **tablas** cuadran por primera vez (415 / 2.123, declarado e igual a lo medido). **Pero las
+> direcciones no:** el bloque del pase 31 declaraba **951** y el mismo regex con el que se midió este
+> bloque da **950** para ese `HEAD` — **una dirección de diferencia, y es de MÉTODO de recuento, no de
+> contenido** (este regex normaliza a minúsculas y recorta el punto final). **Sexta brecha de método
+> registrada**, y la razón de que los deltas se calculen siempre **por diferencia de conjuntos** y no
+> restando las cifras declaradas.
+
+> **Lea esto antes de prometer que un agente puede operar sin seguro.** Treinta y un pases
+> construyeron treinta y un límites —lectura, escritura, procedencia, contención, borrado, pesos,
+> accesibilidad, consumo, idioma, documento fiscal, calendario, sistema heredado, ciclo de vida, voz,
+> tenencia, remitente, firma, contraparte, interruptor, cambio, empleado, precio, acuerdo y activo
+> físico— **y los treinta y uno terminan en un registro, un documento, una persona o una máquina.
+> Ninguno terminaba en un PAGADOR.** Medido antes de buscar sobre **26.573 líneas**: **32 términos en
+> cero** (`underwrit`, `siniestro`, `póliza`, `indemniz`, `actuari`, `reinsur`, `Solvency`,
+> `loss ratio`, `E&O`, `D&O`, `NAIC`, `escrow`, `insolven`, `2024/2853`, `product liability`, `AILD`,
+> `openIMIS`, `chainladder`, `OpenQuake`, `AIID`, `AVID`, `trillian`, `chain of custody`,
+> `burden of proof`, `prueba judicial`…).
+> **EL CONTRASTE ESTÁ EN EL PROPIO CORPUS:** `warranty` aparecía **4 veces y las cuatro son el
+> *descargo* de una licencia**; `liability` **6 y ninguna es un régimen de responsabilidad**;
+> `in-toto` **47** y `sigstore` **49**. **Esta KB leyó 24 clases de licencia byte a byte para saber
+> exactamente cómo el proveedor SE EXIME de responder, y en 950 direcciones no preguntó ni una vez
+> quién PAGA. Sabía firmar el registro y no sabía quién está obligado a producirlo ante un juez.**
+>
+> **EL HALLAZGO: ES EL PRIMER LÍMITE EN QUE LA AUSENCIA DEL REGISTRO DECIDE EL CASO.** Los 31
+> anteriores pedían un expediente **porque alguien podía preguntar** —un regulador, un auditor, un
+> inspector—. La **Dir. (UE) 2024/2853** debe estar transpuesta el **2026-12-09** —**nueve días
+> después de este pase**—, su **art. 4(1) hace del *software*, IA incluida, un producto**, el régimen
+> es **sin culpa** (defecto + daño + nexo), el **art. 7(2)(c) convierte «seguir aprendiendo» en factor
+> de defectuosidad** y **la no revelación de la documentación en el proceso PRESUME el defecto.**
+> **El log del agente deja de ser observabilidad y pasa a ser defensa procesal: un registro que no se
+> puede producir ante un juez no es un registro incompleto, es una presunción en contra.** Y la
+> **AILD está RETIRADA** (DOUE **C/2025/5423**, 2025-10-06) **porque la PLD revisada ya cubre software
+> e IA**: «la UE retiró la responsabilidad de la IA» es **exactamente del revés**. Tercera vez en
+> cinco pases que el aplazamiento del AI Act no mueve el deber real (28: derecho laboral; 31:
+> seguridad del producto; 32: responsabilidad por producto).
+>
+> **Y LA OFERTA ES UN HOMÓNIMO, medido en la API, no intuido.** `insurance in:name stars:>300` →
+> **2 repos en todo GitHub**, y los dos son **corpus de preguntas y respuestas en chino** (uno sin
+> escribir desde **2017-01-16**). `claims in:name stars:>100` → **4**: *claims* de **JWT**, una
+> competición de Kaggle de 2016, **un mod de Minecraft** de parcelas y una base de datos en memoria de
+> 2017. **Ninguno es un siniestro.** Frente a eso, `actuarial` devuelve **14 repos vivos por encima de
+> 50 ★**. **El gradiente que decide la propuesta: la matemática de la pérdida es permisiva, viva y
+> medible (`chainladder-python` MPL-2.0 293 ★, `lifelib` MIT 230 ★, `OasisLMF` BSD-3 174 ★); el
+> registro producible es permisivo y grande (`trillian` Apache-2.0 3.766 ★); el almacén inmutable
+> favorito es BSL (`immudb` 9.056 ★); y el sistema de registro de la reclamación NO EXISTE — el único
+> creíble, `openIMIS`, tiene 13 ★ y su licencia elige el tribunal de Berna.** Cuarta confirmación
+> seguida de la ley de los pases 26, 28 y 31 —**la capacidad se regala, la prueba se factura**— y la
+> primera en que lo que falta **no es el expediente de un regulador, sino el de un pagador**.
+>
+> **LAS CUATRO VERTIENTES SON DISTINTAS, Y DOS SON OPUESTAS. EMEA:** la única con fecha, y cae en
+> nueve días; **hueco declarado: nadie publica si las aseguradoras europeas excluyen en paralelo.**
+> **NA:** nadie movió la ley, **movieron la póliza** — endosos ISO **CG 40 47 / CG 40 48 / CG 35 08**
+> desde enero de 2026 (**y `CG 40 48` toca sólo la Cobertura B, no el daño corporal**), exclusión
+> **«absoluta»** de W. R. Berkley en D&O/E&O/fiduciaria que alcanza el **«desarrollo»** —o sea, al
+> integrador—, y un mercado afirmativo pequeño (Armilla/Lloyd's, AIUC-1, aiSure de Munich Re,
+> Counterpart). **APAC:** la carga de la prueba **NO se invierte** —el *software* no es «producto» en
+> la ley japonesa de PL y es disputado en la coreana, y la Ley Marco coreana (en vigor 2026-01-22)
+> **no crea presunción causal**—, de modo que **es el primer límite de los 32 en que «registrar menos»
+> es la respuesta localmente racional**, y por eso **la política global de evidencia debe fijarse al
+> nivel de EMEA o quedará fijada de hecho al de APAC**. **LATAM:** el hallazgo es que **el artículo de
+> responsabilidad objetiva fue BORRADO** del `PL 2338/2023` y sustituido por una remisión al **CDC**,
+> **así que en relación de consumo el deber ya existe hoy y no espera a la ley**; y la oferta local es
+> **cero** — ni un proyecto con domicilio LATAM ni un huso LATAM en las 23 direcciones verificadas.
+>
+> **Límite declarado.** Licencias, bytes, ramas por defecto, estrellas y fechas de escritura son
+> **byte a byte o carril de API**. **Todo lo normativo y todo lo de mercado asegurador es de fuente
+> secundaria:** no se leyeron en primario el DOUE de la Dir. (UE) 2024/2853 **ni su corrección de
+> errores del 2026-05-07**, ni el aviso C/2025/5423, ni los formularios ISO de Verisk, ni la
+> presentación tarifaria de W. R. Berkley, ni el estatuto japonés de PL o la guía de METI del
+> 2026-04-09, ni la PLA coreana, ni el texto consolidado del `PL 2338/2023`. **Las dos cifras de
+> mercado que circulan —el «>80 % de solicitudes de exclusión aprobadas» (CSIS citando a *The
+> Information*, 2026-04-23) y las «90 de 112 combinaciones excluidas»— son de segunda mano y NO se
+> verificaron: no cuantificar una exposición de cliente con ellas.**
+
 ## Estado de la KB — medido, no estimado (trigesimoprimer pase, 2026-11-30)
 
 | Medida | Valor |

@@ -8,7 +8,64 @@ updated: 2026-11-30
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-11-30 — trigesimoprimer pase (latest) — **la cima del plano es BSL, y la relicencia tiene SUELO DE VERSIÓN**: 39.711 ★ que no se despliegan sin comprar
+## 2026-11-30 — trigesimosegundo pase (latest) — **la matemática de la pérdida es permisiva y real; el sistema de registro de la reclamación NO EXISTE** — y «claims» en GitHub significa JWT, parcelas de Minecraft y patentes
+
+> **Plano:** el límite del siniestro (quién paga, y qué expediente lo prueba).
+> **Virgen medido ANTES de buscar:** **32 términos en cero** sobre **26.573 líneas** — `underwrit`,
+> `siniestro`, `póliza`, `indemniz`, `actuari`, `reinsur`, `Solvency`, `loss ratio`, `E&O`, `D&O`,
+> `NAIC`, `escrow`, `insolven`, `2024/2853`, `product liability`, `AILD`, `openIMIS`, `chainladder`,
+> `OpenQuake`, `AIID`, `AVID`, `trillian`, `chain of custody`, `burden of proof`… **El contraste:**
+> `warranty` aparecía **4 veces y las cuatro son el descargo de una licencia**; `in-toto` **47** y
+> `sigstore` **49**. **Esta KB sabía con precisión cómo el proveedor SE EXIME, y nunca preguntó quién
+> PAGA; sabía firmar el registro y no quién debe producirlo ante un juez.**
+> **Cuatro trampas de subcadena, las cuatro en el instrumento:** `OMB` 323→**0** (n-**omb**-re),
+> `EAR` 816→**0** (y-**ear**), `ITAR` 67→**0** (ev-**itar**, mil-**itar**), `seguro` 41 = *asegurar*.
+> **Un acrónimo de 3-4 letras no se mide sin `-w` en un corpus bilingüe.**
+
+**23 direcciones probadas una a una, 23 vivas, + 1 control negativo deliberado (DEAD).** Licencia
+leída del fichero y clasificada **por línea de título** (ver T119).
+
+| Repo | Licencia (fichero) | Bytes | ★ | Última escritura | Capa |
+|---|---|---|---|---|---|
+| [codenotary/immudb](https://github.com/codenotary/immudb) | **BSL 1.1** | 4.787 | **9.056** | 2026-11-28 | El almacén inmutable al que cualquiera iría — **y no es permisivo.** Suelo de versión `1.9DOM.2 or later`, **que no es semver** |
+| [google/trillian](https://github.com/google/trillian) | **Apache-2.0** | 11.357 | **3.766** | 2026-11-18 | La ruta limpia del registro producible |
+| [gem/oq-engine](https://github.com/gem/oq-engine) | **AGPL-3.0** | 34.519 | 473 | 2026-11-30 | OpenQuake: riesgo sísmico |
+| [casact/chainladder-python](https://github.com/casact/chainladder-python) | **MPL-2.0** | 16.724 | 293 | 2026-11-30 | Reserva, triángulos, **IBNR** |
+| [responsible-ai-collaborative/aiid](https://github.com/responsible-ai-collaborative/aiid) | **Apache-2.0 por referencia** | **668** | 282 | 2026-11-30 | AI Incident Database |
+| [transparency-dev/tessera](https://github.com/transparency-dev/tessera) | **Apache-2.0** | 11.356 | 265 | 2026-11-26 | Log de transparencia por *tiles* |
+| [lifelib-dev/lifelib](https://github.com/lifelib-dev/lifelib) | **MIT** | 1.074 | 230 | 2026-11-30 | **La única cima permisiva de la capa actuarial** |
+| [OasisLMF/OasisLMF](https://github.com/OasisLMF/OasisLMF) | **BSD-3-Clause** | 1.529 | 174 | 2026-11-30 | Pérdida agregada de catástrofe |
+| [fumitoh/modelx](https://github.com/fumitoh/modelx) | **LGPL-3.0** | 7.651 | 138 | 2026-10-29 | El motor bajo `lifelib` |
+| [franciscogarate/pyliferisk](https://github.com/franciscogarate/pyliferisk) | **GPL-3.0** | 35.120 | 127 | 2026-11-11 | Actuarial de vida |
+| [MHaringa/insurancerating](https://github.com/MHaringa/insurancerating) | **GPL (≥2)** — **SIN fichero de licencia**, la concesión está en `DESCRIPTION` | 0 | 98 | 2026-11-25 | Tarificación. **T118-b** |
+| [spedygiorgio/lifecontingencies](https://github.com/spedygiorgio/lifecontingencies) | **MIT** — `LICENSE` de **54 B** sólo aporta `YEAR` y `COPYRIGHT HOLDER` | 54 | 75 | 2026-11-29 | **T118-a** |
+| [casact/FASLR](https://github.com/casact/FASLR) | **GPL-3.0** | 35.130 | 60 | 2026-10-16 | Interfaz de reserva |
+| [openimis/openimis-be_py](https://github.com/openimis/openimis-be_py) | **AGPL-3.0 por referencia + descargo + limitación de responsabilidad + CLÁUSULA DE FORO (Berna)** | 1.852 | **13** | 2026-11-30 | **El único sistema de registro de seguro abierto del conjunto. T122** |
+| [casact/cascsim](https://github.com/casact/cascsim) | **MPL-2.0**; `DESCRIPTION` dice `License: LICENSE` (**puntero circular**) | 16.724 | 5 | **2022-11-09** | **El único abandonado. T118-c** |
+
+*(Las 8 direcciones restantes del pase —`sigstore/rekor`, `responsible-ai-collaborative/labs`,
+`avidml/avid-db`, `pipeworx-io/mcp-ai-incident-db`, `kentaroajisaka/labor-law-mcp`,
+`ClaimsProcessingAssistant-MCP`, `genedan/actuarial-foss`, `actuarial-data-science/Tutorials`— están
+en `repos/foundations.md` y `agents/top.md` de este mismo pase, con la misma verificación.)*
+
+**LA MEDIDA QUE DECIDE LA PROPUESTA — la oferta de este plano es un HOMÓNIMO.**
+`insurance in:name stars:>300` → **2 repos en todo GitHub**, y los dos son **corpus de preguntas y
+respuestas en chino** (uno sin escribir desde **2017-01-16**). `claims in:name stars:>100` → **4**:
+*claims* de **JWT** (Supabase, 678 ★), una **competición de Kaggle** de 2016, **un mod de Minecraft**
+de parcelas (131 ★) y una base de datos en memoria de 2017. **Ninguno es un siniestro.** Frente a
+eso, `actuarial` devuelve **14 repos por encima de 50 ★**, vivos.
+→ **La matemática de la pérdida es permisiva, viva y medible; el sistema de registro de la
+reclamación no existe.** **Cuarta confirmación seguida** de la ley de los pases 26, 28 y 31 —*la
+capacidad se regala, la prueba se factura*— **y la primera en que lo que falta no es el expediente de
+un regulador, sino el de un PAGADOR.**
+
+**Corrección al pase 31, y es la más útil del pase: NO TODO BSL 1.1 ES EL MISMO BSL 1.1.** El
+`Additional Use Grant` de `immudb` **permite producción y uso interno** y excluye sólo ofrecerlo
+alojado o embebido **en competencia con la versión de pago** — al contrario de `thingsboard`/`emqx`
+(≤100 dispositivos, **un solo nodo**). **Change Date: cuatro años → Apache 2.0.** Regla nueva: **en
+BSL se lee el `Additional Use Grant`, no la clase.**
+
+## 2026-11-30 — trigesimoprimer pase — **la cima del plano es BSL, y la relicencia tiene SUELO DE VERSIÓN**: 39.711 ★ que no se despliegan sin comprar
 
 > **Plano:** el activo físico (máquina, orden de trabajo, expediente de seguridad).
 > **Virgen medido:** **40 términos en cero** sobre **26.378 líneas**, con cuatro trampas de subcadena

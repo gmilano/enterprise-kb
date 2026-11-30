@@ -1296,6 +1296,50 @@ responsable de prevención**, y el argumento es **responsabilidad civil y contin
 Entrada más barata: el **inventario de activos con función de seguridad** y su clasificación —cuáles
 llevan modelo y cuáles no—, que es el insumo de cualquier cosa posterior y no requiere tocar el PLC.
 
+
+#### Trigesimosegundo pase (2026-11-30) — el límite del siniestro: **aquí nadie movió la ley, movieron la PÓLIZA**
+
+La oportunidad norteamericana de este plano **no nace de una norma**. Nace de que el seguro se está
+retirando, y la retirada deja al cliente con una exposición que su registro de riesgos sigue
+marcando como «asegurada».
+
+- **Lo que cambió, con nombre de formulario:** los **endosos ISO de Verisk disponibles desde enero de
+  2026** permiten excluir reclamaciones por IA generativa en responsabilidad civil general comercial
+  — **CG 40 47, CG 40 48 y CG 35 08**. Son **opcionales**: cada aseguradora decide si los adjunta, y
+  una póliza renovada antes de que la suya los adoptara **no los lleva**.
+- **Y el alcance no es uniforme: `CG 40 48` es el más estrecho y toca sólo la Cobertura B** (*personal
+  and advertising injury*), **no** la Cobertura A de daño corporal y daño material. **«Tenemos
+  exclusión de IA» no es un dato: el dato es la redacción literal del *schedule*.**
+- **Redacción de aseguradora, más amplia:** **W. R. Berkley** presentó una exclusión **«absoluta»**
+  para **D&O, E&O y fiduciaria**, alcanzando cualquier reclamación ligada al *«uso, despliegue o
+  desarrollo, real o alegado, de Inteligencia Artificial»*. **«Desarrollo» alcanza al integrador** —
+  esto es una cláusula del contrato de Globant, no sólo del cliente.
+- **Mercado afirmativo:** **Armilla** (*coverholder* de Lloyd's, suscrito por sindicatos de Lloyd's,
+  límites reportados hasta **25 M USD**, con garantías de rendimiento ligadas a infrarrendimiento,
+  deriva o error medibles), **AIUC** (ruta de certificación **AIUC-1** primero, límites no
+  divulgados), **aiSure** de **Munich Re** (basado en rendimiento) y **Counterpart** (cobertura
+  afirmativa desde **noviembre de 2025**).
+- **Marco federal:** sin estatuto de responsabilidad de IA. El *America's AI Action Plan* (julio de
+  2025) favorece la habilitación sobre la restricción, y **las legislaturas estatales son el
+  arquitecto principal** de la regulación de IA en EE. UU.
+- ⚠️ **Dos cifras que circulan y que NO se verificaron en fuente primaria:** CSIS, citando a *The
+  Information* (**2026-04-23**), reporta que los comisionados estatales aprobaron **más del 80 %** de
+  las solicitudes de exclusión; y un informe citado por prensa dice que **90 de 112** combinaciones
+  de riesgo × póliza quedan excluidas. **Úsense para abrir la conversación, nunca para cuantificar
+  una exposición en un entregable.**
+
+**La oportunidad, concreta:** el **dossier de suscripción** (Receta 73). El suscriptor pide
+descripción técnica, registro de gobierno, historial de incidentes y límites de alcance por escrito
+— **los cuatro artefactos que los pases 26-31 de esta KB ya producen**. En NA ese paquete deja de
+venderse como cumplimiento y se vende como **reductor de prima o como condición de desplegabilidad**,
+con un comprador —el área de riesgos y el bróker— **que tiene presupuesto distinto del de IT**.
+**Dentons encuentra que pocas organizaciones tienen un sistema de gestión de IA integrado y
+auditable, y que los huecos persisten precisamente en uso de datos de terceros, responsabilidad y
+propiedad de la PI**: ése es el hueco que este paquete llena.
+
+**Hueco declarado de esta región:** no se encontró material sobre **Canadá ni México** en este plano
+—la AIDA canadiense no está en vigor y no se buscó norma provincial—, de modo que **lo de arriba es
+EE. UU.**, y así debe citarse.
 ### EMEA
 
 - **Regulatory shape: one regime, and the deadline moved.** The **Digital Omnibus on AI,
@@ -2715,6 +2759,38 @@ qué funciones de seguridad llevan modelo. Y hay una decisión de arquitectura q
 escribir código: **si el expediente no está cerrado, la función de seguridad no lleva modelo** —
 lógica fija y el modelo en recomendación.
 
+
+#### Trigesimosegundo pase (2026-11-30) — el límite del siniestro: **la única región con fecha, y cae en NUEVE DÍAS**
+
+- **Dir. (UE) 2024/2853** (responsabilidad por productos defectuosos, sustituye a la 85/374/CEE):
+  **transposición el 2026-12-09**. Este pase corre el **2026-11-30**.
+- **Art. 4(1): el *software* es producto**, y las fuentes coinciden en que abarca sistemas
+  operativos, firmware, aplicaciones **y sistemas de IA**. **Responsabilidad sin culpa**: defecto,
+  daño y nexo. **Art. 7(2)(c): seguir aprendiendo es un factor de defectuosidad.**
+- **La no revelación de la documentación del fabricante en el proceso PRESUME el defecto.** Es el
+  mecanismo que convierte el log del agente en defensa procesal (Receta 72).
+- ⚠️ **Conflicto de fecha por corrección de errores:** la mayoría de fuentes dice «puestos en el
+  mercado después del **2026-12-09**»; una **corrección publicada el 2026-05-07** cambió el art. 2(1)
+  a **«después del 2026-12-08»**. **Segundo pase seguido en que una corrección mueve una fecha por
+  días.** Se cita del DOUE, no de un blog.
+- **La AILD está RETIRADA** (programa de trabajo adoptado el 2025-02-11, retirada formal en octubre
+  de 2025, aviso **C/2025/5423** del 2025-10-06), **y el motivo declarado es que la PLD revisada ya
+  cubre software e IA**. «La UE retiró la responsabilidad de la IA» es del revés.
+- **Transposición desigual**, por recuento de despacho: **Hungría, Croacia, Lituania** completadas;
+  **Bundestag alemán** aprobó su ley el **2026-10-08**; **Austria** sin borrador ministerial
+  publicado a octubre de 2026.
+- **Contexto de adopción que hace vendible el plano:** IDC reporta que **sólo el 9 %** de las
+  organizaciones EMEA logró resultados medibles de la mayoría de sus proyectos de IA en dos años, y
+  sitúa la próxima fase en **controles financieros, gobierno, infraestructura de datos y supervisión
+  humana**. Veeam reporta **88 %** operando ya agentes y **sólo 7 %** sintiéndose preparado para
+  gestionarlos. **Ese delta 88/7 es exactamente la superficie de este plano.**
+
+**Oportunidad:** el **expediente producible** (Receta 72) con la pregunta de entrada *«si mañana un
+reclamante pide tu documentación y no la produces, ¿sabes que eso presume el defecto?»*. Y una
+**revisión de nueve días** para clientes que pongan producto en el mercado en diciembre.
+**Hueco declarado:** no se halló fuente que publique **cómo tratan las aseguradoras europeas las
+exclusiones de IA** —los endosos ISO son norteamericanos—, de modo que **no se sabe si el mercado
+europeo está excluyendo en paralelo**. Es la pregunta abierta más valiosa de la región.
 ### APAC
 
 - **Regulatory shape: diverging, and binding in several markets.** South Korea's **AI Basic
@@ -4027,6 +4103,49 @@ pudo dirigir y supervisar** — exactamente la estructura «capacidad probatoria
 (P66 del KB legal), aquí con **la contraparte siendo el fiscal**. Es la tercera aparición de esa
 estructura en la flota y **la primera donde la sanción es la cárcel**.
 
+
+#### Trigesimosegundo pase (2026-11-30) — el límite del siniestro: **la carga de la prueba NO se invierte, y es la región donde «registrar menos» es localmente racional**
+
+- **Japón.** La **Ley de Responsabilidad por Producto no trata el *software* —IA incluida— como
+  producto cubierto**: el desarrollador **no** responde bajo la PL Act, sólo **en vía
+  extracontractual por el Código Civil**. **Pero si el software va embebido en un producto físico y
+  un defecto suyo provoca el accidente, el fabricante del producto terminado SÍ responde** bajo la PL
+  Act — y hay jurisprudencia sobre productos con software incorporado (conducción autónoma, IA
+  asistencial).
+- **Postura del Estado japonés, con fecha:** la guía de **METI del 2026-04-09** sostiene que la
+  responsabilidad por culpa y los deberes de diligencia existentes son **«en muchos casos ya
+  suficientes»**. El **segundo Plan Básico de IA** fue aprobado el **14 de julio** y es un documento
+  de estrategia, no una ley; la **Ley de Promoción de la IA** sigue siendo flexible y
+  pro-innovación.
+- **Corea.** La **PLA define «producto» como bien mueble fabricado o procesado**, lo que deja el
+  software puro y la IA **en disputa** (análisis atribuido a Kim & Chang, vía fuente secundaria).
+  **La Ley Marco de IA está en vigor desde el 2026-01-22** y crea deberes para IA de «alto impacto»,
+  **pero no establece una presunción causal específica de IA**: la responsabilidad se evalúa con las
+  doctrinas civiles existentes.
+- **Consecuencia:** mismo agente, mismo proveedor — **en EMEA el reclamante recibe una presunción; en
+  APAC debe probar la culpa.** Primer límite de los 32 en que **la respuesta localmente racional es
+  registrar menos**, y por eso la política global de evidencia **debe fijarse al nivel de EMEA**: si
+  se fija por coste o por mayoría de regiones, queda fijada de hecho al nivel de APAC y **la
+  operación europea entra en diciembre con la presunción en contra**.
+- **Y es la región que además fabrica la oferta de este plano:** el **servidor MCP de seguros más
+  estrellado que existe es japonés** — [`kentaroajisaka/labor-law-mcp`](https://github.com/kentaroajisaka/labor-law-mcp)
+  (**MIT**, **67 ★**, 2026-09-14), derecho laboral y **seguro social** sobre e-Gov. **67 ★ es la cima
+  mundial de la categoría**, y ni siquiera trata de siniestros. Repite el patrón del pase 29: **la
+  oferta instrumental de medida tiene origen APAC.**
+- **Adopción:** Forrester sitúa a APAC por delante en adopción (Singapur, Australia, Nueva Zelanda,
+  Corea del Sur por encima de la mayoría de NA y Europa); **Japón destaca por desconfianza en
+  herramientas de grado empresarial (58 % de confianza frente a 78 % global)** — relevante aquí,
+  porque la desconfianza se compra con expediente.
+- ⚠️ **Señal preliminar, no un deber:** Japón redacta reglas para **extender la potestad de retirada a
+  los desarrolladores de software de IA** (contexto de vehículos autónomos); **el ministerio no ha
+  publicado el alcance ni el reparto de responsabilidad**. No citarlo como obligación vigente.
+
+**Oportunidad:** vender el expediente **como confianza comercial y requisito de exportación**, no
+como cumplimiento local — porque localmente no se exige. El argumento que funciona: **el cliente
+japonés o coreano que exporta a la UE queda alcanzado por la Dir. 2024/2853 a través del importador o
+representante autorizado en la UE**, que las fuentes de este pase señalan como exigencia para
+proveedores de fuera de la UE. **El deber duro entra por el contrato de exportación, igual que en el
+pase 31.**
 ### LATAM
 
 - **Regulatory shape: fragmented, privacy law is the real gate.** **Peru enacted the
@@ -5582,6 +5701,55 @@ idéntico a EMEA, **comprador distinto** — director de exportación y gerente 
 prevención. Y una advertencia de proyecto: **reducir el alcance a NR-12 no cubre el Anexo I Parte A**,
 porque son deberes de naturaleza distinta.
 
+
+#### Trigesimosegundo pase (2026-11-30) — el límite del siniestro: **el artículo de responsabilidad objetiva fue BORRADO del proyecto, y por eso el deber ya existe hoy**
+
+**Hallazgo principal, y corrige la lectura que esta KB tenía.** El `PL 2338/2023` aparecía **4 veces**
+en esta KB, siempre como «el proyecto más avanzado de la región, pendiente». Ninguna de las cuatro
+abría **sus artículos de responsabilidad civil**, y ahí está lo relevante:
+
+- **Texto original (Senado, 2023):** preveía **responsabilidad OBJETIVA** del proveedor u operador
+  para sistemas de **alto riesgo y de riesgo excesivo**, con **culpa presumida** en los demás casos
+  (art. 27 §1 y §2, según las fuentes secundarias).
+- **Texto sustitutivo aprobado en el Senado (diciembre de 2024):** **ese artículo fue sustituido por
+  una REMISIÓN a los regímenes ya existentes** — arts. 32 y 33 remiten al ordenamiento brasileño:
+  **responsabilidad objetiva del Código de Defensa del Consumidor en relaciones de consumo**, y
+  reglas del **Código Civil** en las demás.
+- **La consecuencia es lo contrario de lo que suena.** «Quitaron la responsabilidad objetiva de la
+  IA» **no significa que no haya exposición: significa que ya la hay, hoy, sin esperar al proyecto**,
+  porque en relación de consumo el CDC **ya** impone responsabilidad objetiva. **El cliente
+  brasileño que está esperando la ley para preparar su expediente está esperando algo que, para
+  consumo, ya ocurrió.**
+- ⚠️ **Fuentes en conflicto declarado, y en dos planos:** *(a)* **la numeración** — unas fuentes citan
+  el art. 27 §1/§2 del texto original y otras los arts. 32-33 del sustitutivo; *(b)* **el trámite** —
+  una fuente lo sitúa en el Núcleo de Redacción Legislativa del Senado a la espera de envío a la
+  Cámara, otra lo describe ya en tramitación en la Cámara. La KB ya registraba (2026-09-02) que sigue
+  **pendiente en la Cámara**. **Todo es secundario: no se leyó el texto consolidado del Senado ni de
+  la Cámara.** **No citar numeración de artículo a un cliente sin abrir el texto oficial.**
+- **Marco regional:** Baker McKenzie describe el régimen como fragmentado — **ningún país
+  latinoamericano tiene hoy un régimen de IA plenamente maduro y armonizado**. **Uruguay** fue el
+  primero de la región en firmar el convenio marco del Consejo de Europa (2025); **Perú** publicó el
+  reglamento de su **Ley 31814** en septiembre de 2025. El IBA observa que la región **sigue el
+  modelo europeo**, lo que —en este plano— apunta a que **la PLD revisada es el texto a vigilar**.
+- **Y el dato de gobierno que hace vendible el plano:** RSM (más de 400 líderes empresariales)
+  reporta que **~40 %** ya implementa IA y **68 % de esos** planea escalar en 12 meses, pero
+  **menos de 1 de cada 5 organizaciones tiene un marco formal de gobierno de IA**. **Escalado sin
+  expediente es exactamente la combinación que este plano factura.**
+
+### Huecos declarados de LATAM en este plano — buscados en español y no encontrados
+
+1. **No se halló NINGUNA fuente sobre cómo tratan las aseguradoras o los reguladores
+   latinoamericanos las exclusiones de IA.** La búsqueda en español devolvió sólo cobertura del
+   mercado **estadounidense** (endosos ISO, exclusión «absoluta», Armilla/Lloyd's). **La noticia que
+   llega a LATAM sobre este plano es noticia de EE. UU.** Para un engagement real hay que ir a la
+   superintendencia de seguros del país y a las condiciones de la póliza vigente.
+2. **Ni un solo proyecto con domicilio LATAM en las 23 direcciones verificadas de este pase**, y
+   **ningún huso horario LATAM** en sus commits. La oferta abierta del siniestro es
+   norteamericana (CAS), europea (openIMIS/Suiza, OasisLMF, GEM) y japonesa (el MCP de seguro
+   social).
+3. **No se buscó** norma sectorial de seguros de Brasil (SUSEP), México (CNSF) ni Chile (CMF): **eso
+   es un hueco de esta pasada, no una ausencia del mundo**, y es el primer sitio donde debería ir el
+   próximo pase que vuelva a este plano.
 ## Posicionamiento Globant
 
 - **Assets in hand.** Multi-year **Anthropic alliance (30 Jun 2026)** with Claude-powered

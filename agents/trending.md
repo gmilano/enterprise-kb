@@ -8,7 +8,40 @@ updated: 2026-11-30
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-11-30 — trigesimoprimer pase (latest) — **el actuador: cinco MCP permisivos ya escriben en la planta y ninguno define un estado seguro**
+## 2026-11-30 — trigesimosegundo pase (latest) — **el límite del siniestro: la capa de agente del plano son TRES servidores MCP, y el mayor tiene 67 ★ y habla de otra cosa**
+
+> Tema: **el límite del siniestro** — quién paga cuando el agente falla y qué expediente lo prueba.
+> Trigésimo segundo límite. Los 31 anteriores terminaban en un registro, un documento, una persona o
+> una máquina; **éste termina en un PAGADOR.**
+
+**Nuevo esta semana en la capa de agente de este plano (3 de 3 verificados, licencia leída del fichero):**
+
+| Agente / componente | Repo | Licencia (fichero) | ★ | Última escritura | Nota |
+|---|---|---|---|---|---|
+| AIID por MCP | [pipeworx-io/mcp-ai-incident-db](https://github.com/pipeworx-io/mcp-ai-incident-db) | **MIT** (1.069 B) | **0** | **2026-11-09** | La *AI Incident Database* expuesta como herramienta MCP. **Escrito este mes, a cero estrellas** — tercera vez (pases 28, 30, 32) que la capa que el plano necesita se escribe en público antes de existir el mercado |
+| MCP de derecho laboral y seguro social (JP) | [kentaroajisaka/labor-law-mcp](https://github.com/kentaroajisaka/labor-law-mcp) | **MIT** (1.071 B) | **67** | 2026-09-14 | **La cima mundial medida de «MCP de seguros» — y no trata de siniestros.** Esa frase es la medida de madurez del plano |
+| Asistente de reclamaciones (MCP) | [chbhargavareddy/ClaimsProcessingAssistant-MCP](https://github.com/chbhargavareddy/ClaimsProcessingAssistant-MCP) | **MIT** (1.071 B) | **5** | 2026-08-22 | Único intento real de agente de reclamaciones. **5 ★, y es la cabeza de su categoría en todo GitHub** |
+
+**Y las dos fuentes de datos que esos agentes leen:**
+[`responsible-ai-collaborative/aiid`](https://github.com/responsible-ai-collaborative/aiid)
+(**Apache-2.0 por referencia**, 668 B, **282 ★**, 2026-11-30) y
+[`avidml/avid-db`](https://github.com/avidml/avid-db) (**MIT**, 1.109 B, 17 ★, 2026-03-26).
+
+**La medida del pase, y es una medida de la OFERTA, no del corpus:** `insurance LLM agent …
+stars:>30` → **0**; `ai risk register compliance evidence … stars:>30` → **0**;
+`mcp server insurance` → **161 resultados y la cabeza tiene 67 ★**. **El plano del siniestro no tiene
+capa de agente: tiene dos diccionarios, un adaptador recién nacido y un intento a 5 ★.**
+
+**Lo que cambió de verdad esta semana no es un repo: es una fecha.** La **Dir. (UE) 2024/2853** hace
+del *software* un producto y debe estar transpuesta el **2026-12-09** —**nueve días después de este
+pase**—, con **responsabilidad sin culpa** y, lo decisivo para una capa de agentes, **presunción de
+defectuosidad si no se revela la documentación en el proceso**. **El log del agente deja de ser
+observabilidad y pasa a ser defensa procesal.** Y la **AILD está retirada** (DOUE **C/2025/5423**,
+2025-10-06) **porque la PLD revisada ya cubre software e IA**: la frase «la UE retiró la
+responsabilidad de la IA» es exactamente del revés. ⚠️ Todo lo normativo de esta sección es de
+**fuente secundaria**.
+
+## 2026-11-30 — trigesimoprimer pase — **el actuador: cinco MCP permisivos ya escriben en la planta y ninguno define un estado seguro**
 
 > Tema: **el límite del activo físico** — qué puede decidir un agente sobre **una máquina** y qué
 > expediente prueba que la máquina quedó segura. Primer plano de esta KB que termina en **materia**.

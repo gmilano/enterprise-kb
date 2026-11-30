@@ -1763,3 +1763,34 @@ agentes.
 **El ruido de `ESG` es `sesgo`, que es la palabra del plano del pase anterior**: el corpus no sólo
 contamina la medición con el idioma, **la contamina con su propia historia**. Octavo pase consecutivo
 de la flota con trampa de subcadena.
+
+## 🧾 Trigesimosegundo pase (2026-11-30) — las plataformas del siniestro: **una sola, a 13 ★, y su licencia elige el tribunal de Berna**
+
+> **Plano:** el límite del siniestro. La pregunta de esta carpeta es siempre la misma: *¿qué sistema
+> que el cliente ya reconoce se puede customizar con una capa agéntica encima?* **En este plano la
+> respuesta es casi vacía, y es un hallazgo, no un hueco de búsqueda.**
+
+| Plataforma | Repo | Licencia **leída del fichero** | ★ | Última escritura | Qué es, y qué encaja encima |
+|---|---|---|---|---|---|
+| **openIMIS** | [openimis/openimis-be_py](https://github.com/openimis/openimis-be_py) | **AGPL-3.0 por referencia + descargo de garantía + limitación de responsabilidad + CLÁUSULA DE FORO (Berna, derecho público suizo)** — 1.852 B | **13** | 2026-11-30 | Gestión de seguro de salud (afiliación, pólizas, prestaciones, reclamaciones). Usado en esquemas de aseguramiento público. **Rama por defecto `develop`.** Encima encaja: triaje de reclamaciones, detección de duplicados, extracción documental. **Pero es AGPL-3.0: una capa agéntica acoplada en red arrastra la obligación de fuente, y la cláusula de foro significa que el pleito se discute en Berna** |
+| **Oasis Loss Modelling Framework** | [OasisLMF/OasisLMF](https://github.com/OasisLMF/OasisLMF) | **BSD-3-Clause** (1.529 B) | 174 | 2026-11-30 | Plataforma de modelización de pérdidas de catástrofe. **La única plataforma permisiva del plano.** Encima encaja: agentes que parametrizan escenarios y explican el resultado de una corrida. **Límite: modela la pérdida AGREGADA, no la reclamación individual** |
+| **OpenQuake Engine** | [gem/oq-engine](https://github.com/gem/oq-engine) | **AGPL-3.0** (34.519 B) | 473 | 2026-11-30 | Motor de peligrosidad y riesgo sísmico de la Global Earthquake Model Foundation. El sistema de referencia del riesgo físico catastrófico. **Copyleft de red, y es el más estrellado de la capa** |
+
+### El hueco, declarado y medido — no es que no se buscara
+
+`policy administration insurance core system in:name,description` devuelve **4 repos y el mayor tiene
+2 ★** (`anuskagithub/Smart-Health-Insurance-Management-System`, 2 ★;
+`vishnu11032000/Policy-Administration-System`, 0 ★; `NorrieF/b2b-life-insurance-manager`, 0 ★;
+`saedabaid/SmartTrust`, 0 ★): **cuatro proyectos de portafolio personal, ninguno un sistema.**
+`insurance in:name stars:>300` devuelve **dos repos en todo GitHub** y los dos son **corpus de
+preguntas y respuestas en chino** (`chatopera/insuranceqa-corpus-zh` 1.072 ★;
+`shuzi/insuranceQA` 467 ★, **última escritura 2017-01-16**).
+
+**Conclusión para esta carpeta, y es una regla:** donde los pases anteriores encontraron un Odoo, un
+ERPNext, un NetBox o un Grashjs/cmms —algo que el cliente ya reconoce— **aquí no hay un «Odoo del
+seguro» abierto.** La consecuencia de arquitectura es directa: **en un engagement de siniestros, el
+sistema de registro será propietario (Guidewire, Duck Creek, Sapiens, el core del asegurador) y la
+aportación abierta de Globant va encima, en la capa de expediente y de medida** —`trillian`/`tessera`
+(Apache-2.0) para el registro producible, `chainladder-python` (MPL-2.0) para la provisión, la AIID
+(Apache-2.0) para el precedente. **El patrón no es «empezar de algo que ya funciona»: es «envolver lo
+que no se puede tocar».** Es la primera vez en 32 pases que esta carpeta no puede ofrecer una base.
