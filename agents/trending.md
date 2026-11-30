@@ -1,14 +1,77 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 📈 Agentes trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-11-29 — vigesimonoveno pase (latest) — el precio del agente: **el tier contable abierto es UNA SKILL DE 31 ★**, y la capa de cobranza es un homónimo
+## 2026-11-30 — trigésimo pase (latest) — **nueve repos de contrato nacidos en 49 días**, y los cuatro que no se pueden usar no es por calidad
+
+> Tema: **el acuerdo firmado como sistema operativo** — la obligación, el aviso, la renovación y el
+> crédito por SLA que **nacen de un contrato entre dos empresas**. Virgen medido con `grep -oiwF`
+> sobre 25.685 líneas: `contract lifecycle` 0 · `CLM` 0 · `clause library` 0 · `redline` 0 ·
+> `CUAD` 0 · `accordproject` 0 · `renewals` 0 · `SLA credit` 0 — **mientras** `obligation(s)` **102**,
+> `entitlement(s)` **52** y `SLA` **16**, y **ninguna de esas 170 apariciones es contractual**
+> (son de licencia, de regulador, de autorización o del medidor de facturación). Lista completa y
+> contexto en `agents/top.md`.
+
+### 🔴 La curva, que es el hallazgo: un tier que se está formando **ahora mismo**
+
+Medido por **fecha del primer commit** (`git log --reverse`), no por `pushed_at` — el pase 29 ya
+registró que `pushed_at` cuenta bots:
+
+| Repo | Creado | Último commit | Commits | Licencia (leída) |
+|---|---|---|---|---|
+| [mdakram2002/contract-obligation-assistant](https://github.com/mdakram2002/contract-obligation-assistant) | **2026-10-03** | 2026-10-03 | 9 | 🔴 **sin fichero** |
+| [devilmango/contract_renewal_radar](https://github.com/devilmango/contract_renewal_radar) | **2026-10-04** | 2026-11-11 | **28** | **MIT** |
+| [2300040100/contract-obligation-renewal-assistant](https://github.com/2300040100/contract-obligation-renewal-assistant) | **2026-10-12** | 2026-10-13 | 8 | 🔴 **sin fichero** |
+| [Gaya3inGithub/ContractIQ](https://github.com/Gaya3inGithub/ContractIQ) | **2026-10-14** | 2026-10-14 | 6 | 🔴 **sin fichero** |
+| [S-Ananth7/cuad-contract-intelligence](https://github.com/S-Ananth7/cuad-contract-intelligence) | **2026-10-22** | **2026-11-26** | **67** | **MIT** |
+| [0xyz-exe/contractflow](https://github.com/0xyz-exe/contractflow) | **2026-10-28** | 2026-11-01 | 5 | **MIT** |
+| [Sarath-peddireddy/obligo](https://github.com/Sarath-peddireddy/obligo) | **2026-11-10** | 2026-11-10 | 2 | 🔴 **sin fichero** |
+| [pg2342-hub/contract-obligation-tracker](https://github.com/pg2342-hub/contract-obligation-tracker) | **2026-11-19** | 2026-11-24 | 5 | **MIT** (API: `NOASSERTION`) |
+| [amirator/contract-vendor-tracker](https://github.com/amirator/contract-vendor-tracker) | **2026-11-21** | 2026-11-21 | **1** | **MIT** |
+
+**Nueve repos en 49 días (2026-10-03 → 2026-11-21). Ninguno pasa de 1 ★. Cuatro no tienen fichero
+de licencia, o sea «todos los derechos reservados»: se miran y no se importan.** Igual que los cinco
+prototipos de auditoría del pase 28, **lo adoptable no es el código: es la forma de la curva.**
+Alguien, en todas partes, descubrió el mismo problema el mismo trimestre.
+
+### 🟩 El consenso arquitectónico que esos nueve repos encontraron por separado — y vale más que cualquiera de ellos
+
+Cuatro proyectos **sin relación entre sí** implementaron **la misma guardia**, y es exactamente la
+que el plano necesita:
+
+- `pg2342-hub/contract-obligation-tracker`: *«una persona verifica cada campo contra la cláusula de
+  origen antes de que pueda disparar un aviso»*.
+- `devilmango/contract_renewal_radar`: extrae plazos de PDF y **exige confirmación humana** antes de
+  crear el recordatorio.
+- `S-Ananth7/cuad-contract-intelligence`: **cita la frase exacta y verifica que la cita existe
+  literalmente** en el contrato; se puntúa contra la clave anotada por abogados de CUAD.
+- `Jo-llama/clause-harness` (creado 2026-07-20, 23 commits): segunda pasada **reformulada y
+  reordenada** para cazar respuestas seguras pero falsas, y **manda a revisión humana lo que no puede
+  verificar**.
+
+**La regla que se extrae:** en este plano **la cita literal verificada es la unidad de verdad, y la
+acción (el aviso, la renovación, la factura) se separa de la extracción por una compuerta humana.**
+Ninguno de los nueve repos es adoptable; **el patrón sí**, y está en `compose/patterns.md` (receta 66).
+
+### 🟧 Dos trampas de instrumento de este pase
+
+- **`LICENSE` existe y está VACÍO.** `Jo-llama/clause-harness` tiene un fichero `LICENSE` en el
+  árbol de **0 bytes**. Un detector que pregunte «¿existe `LICENSE`?» lo marca como licenciado; al
+  leerlo no dice nada, y **sin texto no hay concesión**: inusable. **Hay que medir el tamaño, no la
+  presencia.**
+- **`NOASSERTION` no es un estado de licencia.** Tres repos de este plano lo devuelven por **tres
+  causas distintas** (retardo del detector sobre MIT llano · una línea de copyright antepuesta al
+  texto Apache · una licencia realmente compuesta). Tabla completa en `agents/top.md`. **Filtrar por
+  `license.spdx_id` habría descartado una plataforma Apache-2.0 usable y no habría descartado nada
+  que debiera descartarse.**
+
+## 2026-11-29 — vigesimonoveno pase — el precio del agente: **el tier contable abierto es UNA SKILL DE 31 ★**, y la capa de cobranza es un homónimo
 
 > Tema: **la decisión de dinero.** Lo que el cliente paga por un agente — precio, cotización,
 > tarificación, factura, cobranza y reconocimiento del ingreso.

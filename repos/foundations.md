@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 🏗️ Repos fundacionales — Enterprise
@@ -3999,3 +3999,66 @@ barrido y copyleft de red).
 primera escalera de nombres (`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `license.txt`, `COPYING`,
 `LICENCE`) **lo declaró «sin fichero de licencia» mientras la API respondía CC0** — refinamiento de
 T105: **`license` a secas tiene que estar en la escalera.**
+
+## Trigésimo pase — 2026-11-30 — el acuerdo como dato: **se puede construir permisivamente sobre la REPRESENTACIÓN del contrato y nada permisivamente sobre su EJECUCIÓN**
+
+**La ley de este plano, medida y no supuesta.** Separé las piezas en dos capas y leí la licencia de
+cada una byte a byte. El resultado es limpio y va en contra de lo que un estudio supondría:
+
+- **Capa de MODELADO del acuerdo** (representar el contrato como dato tipado): **8 de 8 permisivas**,
+  todas **Apache-2.0**, todas bajo la **Linux Foundation** (Accord Project), más **MIT** en
+  OpenContracts y docassemble.
+- **Capa de EJECUCIÓN del acuerdo** (firmar, redlinear, sellar): **0 de 6 permisivas.** Cinco
+  **AGPL-3.0** y la más permisiva de todas es **LGPL-2.1 — y es de la propia Comisión Europea.**
+
+**La asimetría en estrellas, que es la noticia comercial:** la capa de ejecución suma
+**≈ 43.400 ★** (`docuseal` 19.198 + `documenso` 15.956 + `OpenSign` 7.364 + `libresign` 852) y
+**ninguna es permisiva**; la capa de modelado permisiva suma **887 ★** (22 + 228 + 86 + 88 + 81 + 382).
+**≈ 49 a 1 entre la herramienta que EJECUTA un contrato y la que lo MODELA como dato** — y la
+que tiene el mercado es justamente la que Globant **no** puede convertir en producto alojado.
+
+### Capa de modelado — el Accord Project, y **cuál de sus piezas está viva**
+
+> ⚠️ **Leer esta columna antes de componer.** El consejo que circula («usa Cicero + Ergo») apunta a
+> **dos nombres que ya no son el camino**: `cicero` fue **renombrado** a `template-archive` y `ergo`
+> está **archivado desde 2023-04-09**. Las piezas vivas son las otras cinco.
+
+| Repo | Licencia (leída) | ★ | Forks | Último commit | Estado | Qué aporta |
+|---|---|---|---|---|---|---|
+| [accordproject/concerto](https://github.com/accordproject/concerto) | **Apache-2.0** | 228 | 282 | **2026-11-15** | **Vivo** | Lenguaje de esquema y runtime para modelar conceptos de negocio: serialización JSON, validación y generación a JSON Schema y **TypeScript**. **La base del plano.** |
+| [accordproject/template-engine](https://github.com/accordproject/template-engine) | **Apache-2.0** | 22 | **80** | **2026-11-14** | **Vivo** | El motor **actual**. Transformación JSON→JSON: TemplateMark JSON + datos del acuerdo → **AgreementMark JSON**, con expresiones **TypeScript** en la plantilla. |
+| [accordproject/cicero-template-library](https://github.com/accordproject/cicero-template-library) | **Apache-2.0** | 88 | 137 | **2026-11-25** | **Vivo** | Corpus de plantillas de cláusula y contrato por dominio (cadena de suministro, préstamos, propiedad intelectual). **El único corpus libre de cláusulas del plano.** |
+| [accordproject/template-playground](https://github.com/accordproject/template-playground) | **Apache-2.0** | 81 | **316** | **2026-11-22** | **Vivo** | Autoría y prueba de plantillas en el navegador: editar el texto y **ejecutar la lógica**. Más forks que estrellas ×4 → se usa como andamio. |
+| [accordproject/markdown-transform](https://github.com/accordproject/markdown-transform) | **Apache-2.0** | 86 | 73 | 2026-10-11 | **Vivo** | Convierte plantillas markdown a TemplateMark JSON y AgreementMark JSON a **HTML, PDF y DOCX**. **El tramo de salida: sin esto el acuerdo no vuelve a ser documento.** |
+| [accordproject/template-archive](https://github.com/accordproject/template-archive) | **Apache-2.0** | **382** | 199 | 2026-10-20 | **Vivo, renombrado** | Era `accordproject/cicero`. Maneja el **archivo de plantilla `.cta`**. El repo más estrellado del stack y el que la documentación de terceros sigue llamando «Cicero». |
+| [accordproject/ergo](https://github.com/accordproject/ergo) | **Apache-2.0** | 171 | 56 | **2023-04-09** | 🔴 **ARCHIVADO** | DSL para la lógica ejecutable de las plantillas. **`archived=true`.** La lógica se expresa hoy en **TypeScript dentro de `template-engine`**. |
+| [accordproject/concerto-ui](https://github.com/accordproject/concerto-ui) | **Apache-2.0** | — | — | — | Vivo | Generación de formularios desde un modelo Concerto. Útil para capturar los datos del acuerdo. |
+
+### Capa de análisis y ensamblado — permisiva y **sustancial**
+
+| Repo | Licencia (leída) | ★ | Último commit | Qué aporta |
+|---|---|---|---|---|
+| [JSv4/OpenContracts](https://github.com/JSv4/OpenContracts) | **MIT** | **1.6 k** | — (13.180 commits) | Plataforma documental con **grafos de citación**, anotación humana, extracción estructurada, agentes y **servidor MCP**. **La pieza central permisiva del plano.** ⚠️ *No está indexada por `gh api search/repositories`* — ver nota de instrumento. |
+| [jhpyle/docassemble](https://github.com/jhpyle/docassemble) | **MIT** | **1.019** | **2026-11-25** | Entrevistas guiadas que **ensamblan documentos**. Vivo, 324 forks. **El único generador de documentos permisivo y mantenido del tier.** |
+| [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | **Apache-2.0** | 1.150 | **2026-11-28** | ERP de la ASF que **ya modela `Agreement`, sus términos y sus ítems** como entidades de primera clase. **El sistema de registro permisivo que el plano necesita** (ver `verticals/solutions.md`). |
+
+### Capa de ejecución — **ninguna permisiva**, y conviene saberlo antes de prometer un producto
+
+| Repo | Licencia (leída) | ★ | Último commit | Por qué importa el matiz |
+|---|---|---|---|---|
+| [docusealco/docuseal](https://github.com/docusealco/docuseal) | **AGPL-3.0** | **19.198** | 2026-11-23 | El más estrellado del plano. ⚠️ **Una lista «awesome» muy citada lo etiqueta MIT: es falso.** El fichero dice AGPL-3.0. |
+| [documenso/documenso](https://github.com/documenso/documenso) | **AGPL-3.0** | **15.956** | **2026-11-30** | «The Open Source DocuSign Alternative». 3.557 forks. Vivísimo y copyleft de red. |
+| [OpenSignLabs/OpenSign](https://github.com/OpenSignLabs/OpenSign) | **AGPL-3.0 + excepción** (API: `NOASSERTION`) | 7.364 | 2026-11-28 | Licencia **compuesta**: un directorio con licencia propia, terceros con la suya, el resto AGPL. **Hay que leerla, no inferirla.** |
+| [LibreSign/libresign](https://github.com/LibreSign/libresign) | **AGPL-3.0** | 852 | **2026-11-29** | Firma dentro de Nextcloud. Relevante donde el cliente ya tiene Nextcloud. |
+| [esig/dss](https://github.com/esig/dss) | **LGPL-2.1** | **1.052** | 2026-11-04 | **Digital Signature Service de la Comisión Europea**, el building block oficial de eIDAS. **Lo más permisivo que existe en esta capa, y lo publica el propio regulador.** Crear *y validar* AdES. |
+| [bytecrunch-io/openclm](https://github.com/bytecrunch-io/openclm) | **AGPL-3.0** | **4** | 2026-11-03 | CLM autoalojado con redlining y firma. **4 estrellas:** el único CLM «completo» libre es también casi inexistente. |
+
+### Nota de instrumento — **la API de búsqueda tiene agujeros, y uno mide 1.600 estrellas**
+
+`gh api -X GET search/repositories -f q='repo:JSv4/OpenContracts fork:true'` devuelve
+**`total_count: 0`** para un repo que **existe** (`ls-remote` da SHA `f20e25ea`), es **MIT** y tiene
+**1.6 k ★**. Los nombres alternativos (`JSv4/open-contracts`, `OpenContracts/OpenContracts`) son
+**404**, así que no es un renombrado: es un **fallo de indexación**. El pase 29 ya había registrado
+que `gh api repos/<owner>/<repo>` está **denegado por el scope de la sesión**; este pase añade que
+**el oráculo de reemplazo tampoco es completo**. Con dos oráculos incompletos, la dirección sólo
+queda firme cuando **`ls-remote` da SHA** y **`raw.githubusercontent.com` devuelve el fichero**.

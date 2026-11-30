@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 🎯 Agentes AI — Enterprise
@@ -1787,3 +1787,84 @@ motor de facturación** —hay cuatro, y el único permisivo y vivo es Kill Bill
 CONTRATO que permite a un auditor rehacer los cinco pasos de ASC 606 / IFRS 15.** Y eso coincide
 exactamente con lo que un proveedor del propio sector (Zuora) dice que el modelo exige:
 **una infraestructura de medición en la que el comprador confíe y que el vendedor pueda auditar.**
+
+## Trigésimo pase — 2026-11-30 — el límite del acuerdo: la KB nombra la *obligación* 102 veces y **ninguna la debe a un cliente**
+
+> **Plano:** el **acuerdo firmado como sistema operativo** — la obligación, la fecha de aviso, la
+> renovación, el crédito por SLA y la titularidad que **nace de un contrato entre dos empresas**, y
+> si un agente puede crearla o extinguirla. **No es el plano de la firma** (pase 24, que cubrió
+> ICP-Brasil, CAdES/XAdES/PAdES y la validez del *sobre criptográfico*): aquí empieza **después** de
+> la firma, en el **contenido del documento como dato ejecutable**.
+
+> 🔴 **EL CONTRASTE QUE DEFINE EL PASE, medido con `grep -oiwF` sobre los 9 ficheros vivos ANTES de
+> buscar en la web:** `obligation` **58** + `obligations` **44** = **102 apariciones**, y al leer el
+> contexto **ninguna es contractual**: son obligaciones **de licencia** (la AUP de Llama, la cláusula
+> de denominación, los 700 M de MAU, «Apache-2.0 obligations») y **regulatorias** (el deber de borrar,
+> y el que *prohíbe* borrar). Igual `entitlement` **37** + `entitlements` **15** = **52**, y todas son
+> de **autorización** (SpiceDB como grafo de relaciones) o de **facturación** (el medidor del pase 29);
+> ninguna la **concede un contrato**. Igual `SLA` **16**, y todas describen la **disponibilidad
+> operativa de un repo o sistema** («sin SLA», «un sistema con SLA»), **nunca un SLA contractual con
+> créditos** — `SLA credit` **0**.
+>
+> **Y la capa de herramienta está en cero limpio:** `contract lifecycle` 0 · `CLM` 0 ·
+> `contract management` 0 · `clause library` 0 · `redline` 0 · `docassemble` 0 · `accordproject` 0 ·
+> `CUAD` 0 · `cicero` 0 · `concerto` 0 · `opencontracts` 0 · `contraxsuite` 0 · `renewals` 0 ·
+> `purchase order` 0 · `tender` 0.
+>
+> **Dicho de una vez: esta KB sabe qué le debe a un *licenciante* y qué le debe a un *regulador*, y
+> no tiene una sola pieza para lo que le debe a un *cliente*.**
+
+### 🟥 La corrección que invalida la recomendación del pase 28
+
+El pase 28 dejó escrito que el próximo pase de enterprise tomara **CPQ / quote-to-cash** por estar en
+«cero limpio». **Volví a medir antes de elegir y ya no lo está:** `CPQ` **19** · `killbill` **23** ·
+`openmeter` **31** · `metering` **27** · `lago` **15** · `quote-to-cash` **11** · `dunning` **9**.
+El **pase 29 consumió exactamente ese plano**. La lección es de método y es la razón por la que la
+sonda se repite: **una lista de planos vírgenes caduca en un pase**, porque el pase siguiente la usa.
+La nota de rotación la escribe quien no sabe qué hará el pase intermedio.
+
+### Las filas reales de este plano — **6 filas, todas con repo y licencia leída byte a byte**
+
+> ⚠️ **Honestidad sobre la madurez, declarada antes de la tabla:** de estas 6, **una sola es
+> adoptable** (OpenContracts). Las otras cinco son **prototipos de 1 a 67 commits creados en las
+> últimas 8 semanas**. Se listan porque **la forma de la curva es el hallazgo** (ver
+> `agents/trending.md`), no porque se puedan instalar.
+
+| Agente / repo | Licencia (leída del fichero) | ★ | Creado | Último commit | Commits | Qué hace, y el veredicto |
+|---|---|---|---|---|---|---|
+| [JSv4/OpenContracts](https://github.com/JSv4/OpenContracts) | **MIT** | **1.6 k** | — | — | 13.180 | Plataforma documental autoalojada que construye **grafos de citación**, con anotación humana, extracción estructurada, agentes y **servidor MCP**. **La única pieza adoptable del plano, y es permisiva.** |
+| [devilmango/contract_renewal_radar](https://github.com/devilmango/contract_renewal_radar) | **MIT** | 0 | 2026-10-04 | 2026-11-11 | 28 | Servicio Python autoalojado para compras y legal: extrae plazos de PDF, **exige confirmación humana**, y crea recordatorios con responsable, escalado, export de calendario y traza. **El más sustancial del tier embrionario.** |
+| [S-Ananth7/cuad-contract-intelligence](https://github.com/S-Ananth7/cuad-contract-intelligence) | **MIT** | 0 | 2026-10-22 | 2026-11-26 | 67 | Localiza cláusulas, **cita la frase exacta y verifica que la cita existe literalmente** en el contrato; se puntúa contra la clave anotada por abogados de **CUAD**. **El más activo, y el que trae el patrón de verificación.** |
+| [pg2342-hub/contract-obligation-tracker](https://github.com/pg2342-hub/contract-obligation-tracker) | **MIT** en el fichero · **la API dice `NOASSERTION`** | 0 | 2026-11-19 | 2026-11-24 | 5 | Extrae obligaciones y fechas de aviso/renovación a un tracker; **una persona verifica cada campo contra la cláusula de origen antes de que pueda disparar un aviso.** Ver T-NOASSERTION abajo. |
+| [0xyz-exe/contractflow](https://github.com/0xyz-exe/contractflow) | **MIT** | 1 | 2026-10-28 | 2026-11-01 | 5 | Máquina de estados de CLM (borrador→activo→aprobación→renovación→archivo) con aprobación multinivel, FastAPI + React 19. **Datos de demostración** (6 contratos, 1.090.000 USD): es una vitrina, no un producto. |
+| [amirator/contract-vendor-tracker](https://github.com/amirator/contract-vendor-tracker) | **MIT** | 0 | 2026-11-21 | 2026-11-21 | **1** | Avisos de renovación a 90/60/30 días, antigüedad de facturas de proveedor, registro de auditoría. **Un único commit y datos ficticios declarados por el propio autor.** Se cita por la curva, no para usar. |
+
+### 🟧 T-NOASSERTION — `license.spdx_id` **no es un estado de licencia, es un estado del detector**, y este pase lo prueba con tres causas distintas
+
+Tres repos de este plano devuelven **`NOASSERTION`** en `gh api search/repositories`, y al leer el
+fichero resultan ser **tres cosas diferentes**:
+
+| Repo | La API dice | El fichero dice | La causa real |
+|---|---|---|---|
+| `pg2342-hub/contract-obligation-tracker` | `NOASSERTION` | **MIT estándar, verbatim** («MIT License / Copyright (c) 2026 Pranav Gudise / Permission is hereby granted, free of charge…») | **Retardo del detector** en un repo creado el 2026-11-19. Es MIT. |
+| `mayan-edms/Mayan-EDMS` | `NOASSERTION` | **Apache-2.0 íntegro** | El fichero **empieza con `Copyright 2011 Roberto Rosario` ANTES del texto Apache**, y eso rompe el hash del detector. Es Apache-2.0. |
+| `OpenSignLabs/OpenSign` | `NOASSERTION` | **AGPL-3.0 con excepción** | Causa **real y material**: el fichero es **compuesto** — un directorio (`apps/OpenSignServer/cloud/customRoute`) bajo otra licencia, los componentes de terceros bajo la suya, y **el resto AGPL-3.0**. |
+
+**La regla operativa, y es nueva respecto de la lista saturada de trampas de licencia:** un pase que
+**filtre** por `license.spdx_id` permisivo habría **descartado una plataforma documental Apache-2.0
+perfectamente usable y un tracker MIT llano**, y **no habría descartado nada que debiera descartar**.
+`NOASSERTION` obliga a **leer el fichero**; no permite ni aceptar ni rechazar.
+
+### 🟧 T-RENAME — `git ls-remote` **sigue el redirect de renombrado de GitHub**, así que el portal de existencia de esta KB no ve un repo superseded
+
+`git ls-remote https://github.com/accordproject/cicero HEAD` devuelve **exit 0** y el SHA
+**`93de74ee`**. `accordproject/template-archive` devuelve **el mismo SHA `93de74ee`**: es el **mismo
+repo renombrado**. Las 46/46 direcciones que el pase 28 declaró «re-verificadas por `ls-remote`» se
+verificaron con un instrumento que **no distingue un nombre vivo de un nombre histórico**.
+
+**El guardia concreto:** cuando se escriba una dirección, **comparar su SHA con el del nombre
+canónico sospechado**; si coinciden, el nombre que se escribe es el **nuevo**. Y el matiz que evita
+el error inverso: `template-archive` **no está archivado** (`archived=false`, commit 2026-10-20,
+382 ★) — el nombre alude al **formato `.cta` (Cicero Template Archive)**, no a una baja. **Lo que
+está realmente archivado es otra pieza: `accordproject/ergo`** (`archived=true`, último commit
+**2023-04-09**, 171 ★), el DSL de lógica — **3 años y 7 meses muerto**.

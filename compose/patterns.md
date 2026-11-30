@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 🧩 Patrones de composición — Enterprise
@@ -4563,3 +4563,139 @@ efecto directo en el ingreso reconocido) y **no inventa artículos de catálogo*
 en `killbill`, no existe. **Y el aviso de reutilización:** `appeeky/stripe-skills` y
 `lzdravkov/rlm-skills` muestran la **forma** de empaquetar este conocimiento como *skill*; el segundo
 **no tiene fichero de licencia**, así que se mira y no se importa.
+
+## Receta 66 — El registro de obligaciones con **cita literal verificada**: la unidad de verdad es el fragmento, no la respuesta del modelo (added thirtieth pass, 2026-11-30)
+
+**Problema.** El cliente tiene miles de contratos firmados y archivados, y **no sabe qué debe ni
+cuándo**: `renewals` 0, `SLA credit` 0, `retention schedule` 0 en esta KB. El impulso natural —pasar
+los PDF por un LLM y volcar obligaciones a una tabla— **produce un registro que nadie puede defender**,
+porque una fecha alucinada dispara un aviso real o, peor, **no** dispara el que tocaba.
+
+**Lo que hacen los nueve prototipos del tier nuevo, y por qué se copia el patrón y no el código.**
+Cuatro proyectos sin relación entre sí convergieron en la misma guardia, así que es doctrina y no
+preferencia: **la obligación sólo entra en el registro acompañada de la cita literal de su cláusula,
+y la cita se verifica carácter a carácter contra el documento de origen.**
+
+**El cableado, todo permisivo:**
+
+1. **Ingesta y anclaje — [JSv4/OpenContracts](https://github.com/JSv4/OpenContracts) (MIT, 1.6 k ★).**
+   Carga el PDF firmado y construye el **grafo de citación** con anotación humana y **servidor MCP**,
+   de modo que cada fragmento tiene dirección estable. Es el único componente adoptable del plano, y
+   su MCP lo deja hablar con el agente sin pegamento propio.
+2. **Tipado de la obligación — [accordproject/concerto](https://github.com/accordproject/concerto)
+   (Apache-2.0, 228 ★, commit 2026-11-15).** Define `Obligation` como entidad: deudor, acreedor,
+   objeto, fecha de vencimiento, fecha de **aviso previo**, condición de incumplimiento, y
+   **puntero al fragmento**. Genera los tipos **TypeScript** desde el modelo, así que el esquema del
+   registro y el del agente no pueden divergir. ⚠️ **No uses `accordproject/ergo` para la lógica:
+   está `archived=true` desde 2023-04-09.** La lógica va en TypeScript dentro de
+   [template-engine](https://github.com/accordproject/template-engine).
+3. **Extracción con doble pasada.** Primera pasada por categoría de cláusula; **segunda pasada
+   reformulada y reordenada** sobre las mismas cláusulas, al modo de `Jo-llama/clause-harness`, para
+   cazar respuestas **seguras pero falsas**. Discrepancia entre pasadas → a revisión humana, no a
+   promedio.
+4. **🔴 La compuerta que define la receta.** Antes de escribir una fila: **la cita tiene que existir
+   literalmente en el fragmento citado.** Implementación barata y determinista: normalizar espacios y
+   comprobar que la cita es **subcadena exacta** del texto del *span*; si no lo es, **la fila se
+   rechaza**, no se corrige. `S-Ananth7/cuad-contract-intelligence` hace exactamente esto y se puntúa
+   contra la clave anotada por abogados de **CUAD**. Úsese CUAD para **medir** el extractor —
+   ⚠️ pero no se redistribuya como si fuera código: **el repo `TheAtticusProject/cuad` no tiene
+   fichero de licencia en la raíz**, así que el dataset se trata como material de evaluación con
+   procedencia a verificar, no como dependencia.
+5. **Compuerta humana antes de la acción, no antes del dato.** El registro puede llenarse
+   automáticamente; **el aviso, la renovación y la reclamación de crédito por SLA exigen que una
+   persona haya confirmado ese campo** (patrón de `pg2342-hub/contract-obligation-tracker` y
+   `devilmango/contract_renewal_radar`). Extracción y acción se separan por una firma humana.
+6. **Sistema de registro — [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework)
+   (Apache-2.0, 1.150 ★, commit 2026-11-28).** **Ya modela `Agreement`, sus términos y sus ítems**, y
+   los une al pedido y a la factura. Es el destino correcto de la obligación confirmada y evita
+   construir un CLM desde cero. Rama por defecto **`trunk`**.
+7. **Archivo — [nuxeo/nuxeo](https://github.com/nuxeo/nuxeo) (Apache-2.0, commit 2026-11-30, rama
+   `2025`)** o **[Mayan EDMS](https://github.com/mayan-edms/Mayan-EDMS)** (Apache-2.0 **leído del
+   fichero**, ⚠️ 6 meses sin commit). Nuxeo si el volumen manda; Mayan si ya está desplegado.
+
+**La métrica que se entrega al cliente** no es exactitud del modelo: es **porcentaje de filas del
+registro con cita verificada** y **número de obligaciones con aviso previo vencido**. La primera mide
+el instrumento; la segunda es la que paga el proyecto.
+
+## Receta 67 — El **sobre de autoridad**: el único artefacto que actúa sobre la autoridad *aparente* (added thirtieth pass, 2026-11-30)
+
+**Problema, dicho sin rodeos.** Esta KB ha construido durante nueve pases una capa de autorización
+excelente **hacia dentro** (SpiceDB, *write boundary* del pase 8, interruptor del pase 26, límites de
+token). La doctrina de **autoridad aparente** la deja **sin efecto frente a un tercero**: los límites
+internos **no protegen si la contraparte nunca los conoció**, y el **E-SIGN Act / UETA** ya impiden
+negar validez a un contrato **sólo** porque lo formó un agente electrónico. **El `deny` interno es
+una defensa contra el propio agente, no contra el demandante.**
+
+**Lo que sí mueve la aguja** según el análisis disponible: una **limitación clara y visible,
+comunicada a la contraparte ANTES de la transacción**. Eso convierte el entregable en **divulgación
+con expediente**, y no existe en ninguna capa de esta base.
+
+**El cableado:**
+
+1. **Modelo del sobre — `concerto` (Apache-2.0).** `AuthorityEnvelope`: importe máximo, moneda,
+   objeto admitido, plazo máximo, jurisdicción, **fecha de caducidad del propio sobre**, y la
+   identidad del agente del pase 20 (ciclo de vida de identidad del agente).
+2. **Presentación y prueba.** El sobre se **sirve a la contraparte** (pie de la propuesta, cabecera
+   del canal de negociación, o campo del propio documento generado con
+   [markdown-transform](https://github.com/accordproject/markdown-transform), Apache-2.0, que
+   produce HTML/PDF/DOCX). **Y se registra la presentación**: hash del sobre, destinatario, marca de
+   tiempo. **Sin ese registro el sobre no sirve para nada**, porque lo que se discute en juicio es si
+   la contraparte podía razonablemente creer otra cosa.
+3. **Sellado de tiempo — [esig/dss](https://github.com/esig/dss) (LGPL-2.1, 1.052 ★).** El
+   *building block* de la Comisión Europea sella y **valida** la presentación. **Copyleft débil: se
+   enlaza sin contaminar el producto**, y es la única pieza de la capa de ejecución que lo permite.
+4. **Enlace con el permiso real.** El sobre es la cara externa; **SpiceDB sigue siendo la interna**, y
+   los dos se generan del **mismo** modelo Concerto para que no puedan contradecirse. Un sobre que
+   promete menos de lo que el permiso permite es inconsistente y debe fallar el *build*.
+5. **🔴 El estado seguro, en unidades de este plano.** Si el compromiso propuesto **excede el sobre**
+   —importe, plazo, objeto o jurisdicción—, **el agente deja de decidir y pasa a recomendar**: redacta
+   y escala, no acepta. Es el mismo estado seguro que el pase 26 declaró sin resolver y que el pase 28
+   definió para empleo; **aquí la unidad es el sobre y no el *impact ratio***.
+6. **Lo que NO se promete.** **Ningún tribunal de apelación estadounidense ha resuelto** si un agente
+   que excede sus límites configurados obliga a la empresa. El entregable se vende como **reducción de
+   exposición y expediente de diligencia**, nunca como inmunidad. Y en California conviene recordar
+   al cliente que el **Civil Code § 1714.46** (en vigor **2026-01-01**) **le cierra la defensa de
+   «la IA actuó sola»**: el sobre es lo que queda cuando esa puerta está cerrada.
+
+## Receta 68 — La **compuerta de ejecutabilidad**: antes de firmar, preguntar si ese documento podía firmarse así en ese país (added thirtieth pass, 2026-11-30)
+
+**Problema.** Los nueve prototipos del tier nuevo extraen obligaciones y **ninguno pregunta si el
+documento era ejecutable electrónicamente en esa jurisdicción**. En APAC eso invalida el acto por
+**exclusión legal**; en LATAM, por **derecho de la contraparte a elegir el canal**.
+
+**El cableado — una matriz, tipada, consultada antes de ejecutar y que falla cerrada:**
+
+1. **La matriz.** Entidad Concerto por **(jurisdicción × tipo de documento × método admitido)**, con
+   un campo obligatorio **`fuente`** y otro **`confianza`**. Poblada con lo verificado en este pase:
+   **Singapur** ETA 2010 — forma de firma libre por acuerdo de las partes, **pero** fuera de ámbito
+   para testamentos, mayoría de *trusts* y poderes, y **transferencia de inmuebles**, que desde la
+   reforma de finales de 2025 pasa por el **sistema estatal prescrito (Parte 2B)**; **India** IT Act
+   2000 — técnicas del **Segundo Anexo** (p. ej. **Aadhaar eSign**), con las **exclusiones marcadas
+   `confianza=baja`** porque las fuentes se contradicen; **China** — ley reformada en **2019** y
+   exigencia judicial de firma **«fiable»** (identidad verificada, sellado de tiempo, tecnología a
+   prueba de manipulación); **Brasil** — **art. 104, III** del Código Civil (libertad de forma) **y el
+   límite duro de que nadie puede ser obligado a contratar electrónicamente**.
+2. **🔴 La regla de diseño que LATAM impone y que se programa, no se documenta:** **el canal
+   manuscrito tiene que seguir ofrecido**. Un agente que presente **únicamente** la vía electrónica
+   es inválido como diseño en Brasil, y los organismos públicos **pueden imponer su propio
+   procedimiento**. La compuerta por tanto no sólo bloquea: **ofrece alternativa**.
+3. **Enrutado del método, con las piezas ya verificadas por esta KB:**
+   - **EMEA** → **QES** con **[esig/dss](https://github.com/esig/dss)** (LGPL-2.1) para crear y
+     validar AdES, y archivo por la vía del **archivo electrónico cualificado** de eIDAS 2.
+   - **Brasil** → las piezas que el **pase 24** verificó byte a byte:
+     **[demoiselle/signer](https://github.com/demoiselle/signer)** (LGPL-3.0, del **SERPRO**,
+     CAdES/XAdES/PAdES según políticas del ITI, vivo) o
+     **[junior9283/assinador-icp-brasil](https://github.com/junior9283/assinador-icp-brasil)**
+     (**MIT**, el único firmador ICP-Brasil permisivo y vivo, **un solo mantenedor** — riesgo de bus
+     factor a declarar). **No** usar el corpus `OpenICP-BR`: 8 años sin commit y una pieza sin licencia.
+   - **Resto** → integración con el proveedor que el cliente ya paga. **No hay opción permisiva para
+     *crear* la firma**: DocuSeal, Documenso, OpenSign y LibreSign son **AGPL-3.0**, y una lista
+     «awesome» muy citada **etiqueta DocuSeal como MIT, que es falso**.
+4. **Falla cerrada y deja traza.** Tipo de documento no presente en la matriz → **no se ejecuta**, se
+   escala. La matriz es **el entregable**: se revisa con el despacho del cliente y se versiona, y
+   cada celda lleva su fuente para que el abogado corrija el dato y no el código.
+5. **Lo que se declara como no cubierto.** La interacción de la **DPDP Act** india con la validez
+   contractual **no está tratada en las fuentes disponibles** (la DPDP es protección de datos, no
+   norma de validez), y el **texto exacto de las exclusiones del Anexo del IT Act** no pudo
+   confirmarse. Esas celdas van con **`confianza=baja`** y se cierran con asesoría local, no con otra
+   búsqueda.

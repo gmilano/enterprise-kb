@@ -1,14 +1,68 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 📈 Repos trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-11-29 — vigesimonoveno pase (latest) — **`pushed_at` CUENTA BOTS**: tres de ocho repos «frescos» eran automáticos, y el más importante llevaba 29 meses muerto
+## 2026-11-30 — trigésimo pase (latest) — **`ls-remote` sigue el redirect de renombrado**: el portal de existencia de esta KB no distingue un nombre vivo de un nombre histórico
+
+> **Plano:** el acuerdo firmado como dato ejecutable (obligación, aviso, renovación, crédito por SLA).
+> **Virgen medido con `grep -oiwF`:** 15 términos en cero sobre 25.685 líneas, con `obligation(s)` 102
+> / `entitlement(s)` 52 / `SLA` 16 **todas no contractuales** — detalle en `agents/top.md`.
+> **Instrumentación de este pase:** `git ls-remote --symref` (existencia **y rama por defecto**),
+> `raw.githubusercontent.com` con escalera de nombres para leer la licencia **del fichero**,
+> `git clone --bare --filter=blob:none` + `git log --reverse` (**fecha de creación real**, no
+> `pushed_at`), `gh api search/repositories` con `repo:… fork:true` (★ + SPDX + `archived`), y
+> **comparación de SHA entre nombres** para detectar renombrados. ⚠️ `gh api repos/<owner>/<repo>`
+> **sigue denegado** por el scope de la sesión, y este pase añade que **la API de búsqueda tampoco
+> es completa**: no indexa `JSv4/OpenContracts`, que existe y tiene 1.6 k ★.
+
+### 🔴 El defecto de instrumento, y afecta hacia atrás a varios pases
+
+`git ls-remote https://github.com/accordproject/cicero HEAD` → **exit 0**, SHA **`93de74ee`**.
+`git ls-remote https://github.com/accordproject/template-archive HEAD` → **el mismo SHA `93de74ee`**.
+**Es el mismo repo renombrado**, y `ls-remote` no lo dice: devuelve éxito para el nombre viejo porque
+GitHub resuelve el redirect. Las **«46/46 direcciones re-verificadas por `ls-remote`»** que el pase 28
+anotó como control de calidad se verificaron con un instrumento que **confirma que una dirección
+responde, no que sea la dirección actual**.
+
+**El guardia:** comparar el SHA del nombre escrito con el del canónico sospechado. Si coinciden,
+escribir el **nuevo**. Y el error inverso que hay que evitar: **el nombre `template-archive` no
+significa «archivado»** — `archived=false`, commit 2026-10-20, 382 ★; alude al formato **`.cta`
+(Cicero Template Archive)**. La pieza **realmente** archivada del stack es otra:
+
+| Repo | Señal | Lectura correcta |
+|---|---|---|
+| [accordproject/cicero](https://github.com/accordproject/cicero) | SHA idéntico a `template-archive` | **Nombre histórico.** Escribir `accordproject/template-archive`. |
+| [accordproject/template-archive](https://github.com/accordproject/template-archive) | `archived=false` · 2026-10-20 · 382 ★ | **Vivo** pese al nombre. |
+| [accordproject/ergo](https://github.com/accordproject/ergo) | **`archived=true`** · **2023-04-09** · 171 ★ | 🔴 **Muerto hace 3 años y 7 meses.** El consejo «Cicero + Ergo» que circula apunta aquí. |
+
+### Lo fresco de verdad esta semana en el plano (último commit, verificado)
+
+| Repo | Licencia (leída) | ★ | Último commit | Nota |
+|---|---|---|---|---|
+| [documenso/documenso](https://github.com/documenso/documenso) | **AGPL-3.0** | **15.956** | **2026-11-30** | Commit **hoy**. 3.557 forks. La cabeza del mercado libre de firma, y copyleft de red. |
+| [nuxeo/nuxeo](https://github.com/nuxeo/nuxeo) | **Apache-2.0** | 709 | **2026-11-30** | ECM permisivo con commit hoy. ⚠️ **Rama por defecto `2025`**, no `main` — la escalera de nombres falla si se asume `main`. |
+| [LibreSign/libresign](https://github.com/LibreSign/libresign) | **AGPL-3.0** | 852 | **2026-11-29** | Firma dentro de Nextcloud. |
+| [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | **Apache-2.0** | 1.150 | **2026-11-28** | ERP de la ASF que **ya modela `Agreement`**. Rama por defecto **`trunk`**. |
+| [jhpyle/docassemble](https://github.com/jhpyle/docassemble) | **MIT** | 1.019 | **2026-11-25** | Rama por defecto **`master`**. El ensamblador de documentos permisivo y vivo. |
+| [accordproject/cicero-template-library](https://github.com/accordproject/cicero-template-library) | **Apache-2.0** | 88 | **2026-11-25** | El corpus de cláusulas se mueve. |
+| [S-Ananth7/cuad-contract-intelligence](https://github.com/S-Ananth7/cuad-contract-intelligence) | **MIT** | 0 | **2026-11-26** | 67 commits en 5 semanas: el prototipo más activo del tier nuevo. |
+
+### 🟧 Tercera rama por defecto distinta en una sola tabla
+
+De los repos de este pase: `nuxeo` → **`2025`**, `ofbiz-framework` → **`trunk`**, `docassemble` y
+`docuseal` → **`master`**, `OpenSign` → **`staging`**, `digidoc4j` → **`develop`**, el resto → `main`.
+**Seis valores distintos.** Cualquier lectura de `raw.githubusercontent.com` que asuma `main`
+devuelve 404 y **se registra como «sin fichero de licencia»** — que es exactamente cómo un repo
+permisivo acaba anotado como inusable. `git ls-remote --symref HEAD` da la rama **antes** de leer, y
+cuesta la misma llamada que `ls-remote` a secas.
+
+## 2026-11-29 — vigesimonoveno pase — **`pushed_at` CUENTA BOTS**: tres de ocho repos «frescos» eran automáticos, y el más importante llevaba 29 meses muerto
 
 > **Plano:** la decisión de dinero (precio, cotización, tarificación, factura, cobranza,
 > reconocimiento). **Virgen medido con `grep -F`:** 16 términos en cero sobre 24.597 líneas, con

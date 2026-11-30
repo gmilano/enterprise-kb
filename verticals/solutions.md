@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 🏭 Verticales de partida — Enterprise
@@ -1657,3 +1657,42 @@ libro mayor de **partida doble** para movimiento de dinero AI-native) y, para el
 **todo lo que esta KB ya tiene** (`Peppol`, `EN 16931`, `Factur-X`, `XRechnung`, y en LATAM `CFDI`,
 `NF-e`, `DIAN`, `SUNAT`, `yafipws`). **La pila completa existe por tramos; lo que no existe es el
 tramo del medio en una sola plataforma permisiva.**
+
+## Trigésimo pase — 2026-11-30 — las plataformas del acuerdo: **el sistema de registro permisivo ya existe y nadie lo vende como CLM**
+
+**El hallazgo de plataforma del pase, y es el inverso del pase 29.** En quote-to-cash el tier de CPQ
+simplemente **no existía** en open source. Aquí sí existe, pero **está escondido dentro de un ERP**:
+**Apache OFBiz modela `Agreement` como entidad de primera clase** —con sus términos, sus ítems y su
+relación con partes, productos y pedidos— bajo **Apache-2.0**, con commit del **2026-11-28** y
+**1.150 ★**. Ningún artículo de «CLM open source» lo menciona, porque OFBiz se cataloga como ERP.
+**Para un cliente que necesita el expediente contractual unido al pedido y a la factura, el sistema
+de registro permisivo ya está comprado.**
+
+### El mapa real, por lo que la licencia permite hacer
+
+| Plataforma | Licencia (leída) | ★ | Último commit | Qué es, y qué permite la licencia |
+|---|---|---|---|---|
+| [Apache OFBiz](https://github.com/apache/ofbiz-framework) | **Apache-2.0** | 1.150 | **2026-11-28** | ERP/CRM de la ASF con **`Agreement`, términos e ítems ya modelados**, más pedidos, facturación e inventario. **Permisiva: se puede empaquetar, alojar y revender.** Rama `trunk`. Plugins en [ofbiz-plugins](https://github.com/apache/ofbiz-plugins). |
+| [Mayan EDMS](https://github.com/mayan-edms/Mayan-EDMS) | **Apache-2.0** (API: `NOASSERTION`) | 851 | ⚠️ **2026-05-23** | Repositorio documental con metadatos, **estados de workflow** y OCR: el archivo del contrato firmado. **Permisiva** — el `NOASSERTION` es un fallo del detector (copyright antepuesto al texto Apache). ⚠️ **6 meses sin commit.** |
+| [Nuxeo](https://github.com/nuxeo/nuxeo) | **Apache-2.0** | 709 | **2026-11-30** | ECM de nivel empresarial, **permisivo y con commit hoy**. Rama por defecto **`2025`**. La alternativa viva a Mayan cuando el volumen documental es grande. |
+| [docassemble](https://github.com/jhpyle/docassemble) | **MIT** | 1.019 | **2026-11-25** | Entrevistas guiadas que **ensamblan el documento**: el tramo de *redacción asistida* del ciclo, y el único permisivo y mantenido. |
+| [OpenContracts](https://github.com/JSv4/OpenContracts) | **MIT** | **1.6 k** | — | Análisis documental con **grafos de citación**, anotación, extracción y **servidor MCP**: el tramo de *lectura* del ciclo, permisivo. |
+| [EU DSS](https://github.com/esig/dss) | **LGPL-2.1** | 1.052 | 2026-11-04 | **Building block oficial de la Comisión Europea** para crear y **validar** AdES. Copyleft débil: se enlaza sin contaminar el producto. **La única pieza de la capa de ejecución que un producto propietario puede usar.** |
+| [Documenso](https://github.com/documenso/documenso) | **AGPL-3.0** | **15.956** | **2026-11-30** | La cabeza del mercado libre de firma. **Copyleft de red: alojarlo como servicio obliga a liberar.** Se despliega *para* el cliente, no se revende. |
+| [DocuSeal](https://github.com/docusealco/docuseal) | **AGPL-3.0** | **19.198** | 2026-11-23 | Ídem, y el más estrellado. ⚠️ **Listas «awesome» muy citadas lo etiquetan MIT: es falso.** |
+| [OpenSign](https://github.com/OpenSignLabs/OpenSign) | **AGPL-3.0 + excepción** | 7.364 | 2026-11-28 | Licencia **compuesta** (un directorio aparte, terceros con la suya, el resto AGPL). Hay que leerla entera antes de prometer nada. |
+| [LibreSign](https://github.com/LibreSign/libresign) | **AGPL-3.0** | 852 | **2026-11-29** | Firma **dentro de Nextcloud**: la vía natural donde el cliente ya tiene Nextcloud desplegado. |
+| [OpenCLM](https://github.com/bytecrunch-io/openclm) | **AGPL-3.0** | **4** | 2026-11-03 | El único CLM «completo» libre (redlining, aprobaciones, firma, PDF sellado) — **y tiene 4 estrellas.** No es una base, es una referencia de alcance. |
+| [ContraxSuite](https://github.com/LexPredict/lexpredict-contraxsuite) | **AGPL-3.0** | — | — | Análisis contractual veterano. Copyleft de red; se mira el modelo de datos, no se integra en producto. |
+
+### La conclusión de plataforma, dicha como la necesita una propuesta
+
+**El ciclo completo existe por tramos permisivos, salvo uno.** Lectura (**OpenContracts**, MIT),
+modelado (**Accord Project**, Apache-2.0), redacción (**docassemble**, MIT), registro
+(**OFBiz**, Apache-2.0), archivo (**Nuxeo**/**Mayan**, Apache-2.0) y **validación** de firma
+(**EU DSS**, LGPL-2.1) se pueden combinar en un producto alojado. **El único tramo sin salida
+permisiva es la creación de la firma**: ahí las cuatro opciones con mercado son AGPL-3.0. La
+consecuencia para una propuesta es concreta y no es una objeción: **la firma se integra con el
+proveedor que el cliente ya paga** (DocuSign, Adobe, Clicksign, eMudhra, Yousign…) **o se despliega
+AGPL en la infraestructura del cliente**, y el valor que Globant construye y conserva está en los
+otros cinco tramos — que son justamente donde está la obligación, y donde no hay nadie.

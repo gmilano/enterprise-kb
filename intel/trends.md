@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 📡 Tendencias — Enterprise
@@ -3526,3 +3526,69 @@ sistema de gestión de IA integrado y AUDITABLE**. **Vertical AI** y **soberaní
 2031) y la pareja incompatible de cifras de inversión LATAM (**8.200 de 190.000 M USD ≈ 4,3%** frente
 a una cuota estimada de **15–20%** del mercado de aplicaciones) — **se registran ambas, no se cita
 ninguna.**
+
+## Trigésimo pase — 2026-11-30 — tendencias 55-57: el año en que la pregunta dejó de ser **«¿vale la firma?»** y pasó a ser **«¿me obligó mi agente?»**
+
+### Tendencia 55 — La formación del contrato por agente **ya es válida por ley**, y el sistema de permisos de la empresa **no acota la responsabilidad**
+
+El debate público de 2026 sobre agentes se ha ocupado de la **capacidad** (¿sabe hacerlo?) y del
+**permiso** (¿le dejamos?). **La novedad del año es que el eje jurídico es otro: la atribución.** El
+**E-SIGN Act** y el **UETA** ya establecen que un contrato **no puede ser privado de efecto jurídico
+sólo porque intervinieron agentes electrónicos**; la figura es de 1999 y aplica por sus términos, sin
+exigir intención humana por transacción. **Lo que queda abierto es si la actuación se atribuye a la
+empresa** — y la doctrina de **autoridad aparente** responde que **la creencia razonable de la
+contraparte puede bastar, aunque la política interna lo prohibiera**.
+
+**La consecuencia es estructural y contradice cómo se está construyendo la capa agéntica**, incluida
+la que esta KB ha documentado durante nueve pases: un grafo de autorización (SpiceDB), un *write
+boundary*, un interruptor de funciones y un presupuesto de tokens son **defensas hacia dentro**.
+Frente a un tercero que nunca los vio, **no son defensa**. En 2026 aparecen además dos piezas que
+estrechan el cerco: **California Civil Code § 1714.46** (en vigor **2026-01-01**) **prohíbe alegar
+que el sistema de IA causó el daño por sí solo**, y la **AI AGENT Act of 2026** regula **quién puede
+autorizar** a un agente **sin** decir **quién paga** cuando lo excede. **Ningún tribunal de apelación
+estadounidense lo ha resuelto todavía**, y eso se declara como hueco.
+
+**El artefacto que la tendencia exige no existe en ninguna capa de esta KB:** una declaración de
+autoridad **orientada a la contraparte**, legible por máquina, **presentada antes de la transacción**
+y con expediente de esa presentación. Es la única palanca que actúa sobre la autoridad *aparente*.
+
+### Tendencia 56 — La capa de obligación **se está escribiendo esta semana, en público, a 0 ★** — y el patrón ya convergió antes que el código
+
+**Nueve repositorios de contrato creados en 49 días** (2026-10-03 → 2026-11-21), medidos por **primer
+commit** y no por `pushed_at`: ninguno pasa de **1 ★** y **cuatro no tienen fichero de licencia**.
+Es la **tercera vez** que esta KB observa esta forma —cinco auditores de sesgo en 14 días (pase 28),
+la capa de cobro naciendo a 1-24 ★ (pase 29)— y la lectura se repite: **lo adoptable no es el código,
+es que el problema se volvió evidente para mucha gente a la vez.**
+
+**Lo nuevo y más valioso es que el consenso de arquitectura llegó antes que la madurez.** Cuatro
+proyectos sin relación entre sí implementaron **la misma guardia**: `contract-obligation-tracker`
+(una persona verifica **cada campo** contra la cláusula de origen antes de que dispare un aviso),
+`contract_renewal_radar` (**confirmación humana** antes de crear el recordatorio),
+`cuad-contract-intelligence` (**cita la frase exacta y verifica que existe literalmente**, puntuado
+contra la clave de abogados de **CUAD**) y `clause-harness` (**segunda pasada reformulada** para cazar
+respuestas seguras pero falsas, y **revisión humana** de lo no verificable). **La unidad de verdad del
+plano es la cita literal verificada, y la acción se separa de la extracción por una compuerta
+humana.** Eso es doctrina utilizable hoy, con repos que no se pueden instalar.
+
+### Tendencia 57 — **El regulador se volvió el proveedor más permisivo de la capa que ejecuta**, y la opción permisiva se retira donde hay que probar
+
+Dos movimientos opuestos en el mismo año, y juntos cambian a quién se mira como proveedor:
+
+- **El regulador publica permisivo.** El **EU DSS** de la Comisión Europea —**LGPL-2.1**, 1.052 ★,
+  commit 2026-11-04— es **la licencia más permisiva de toda la capa de ejecución de contratos**,
+  frente a **≈ 43.400 ★ íntegramente AGPL-3.0** (DocuSeal 19.198, Documenso 15.956, OpenSign 7.364,
+  LibreSign 852). **El único componente que un producto propietario puede enlazar lo mantiene el
+  propio legislador.** Y **eIDAS 2 (Reg. (UE) 2024/1183)** va más allá: crea servicios cualificados
+  de **archivo electrónico** y de **libros de registro electrónicos** — **el regulador definió el
+  archivo del contrato antes de que el mercado libre lo construyera.**
+- **El proveedor se retira de permisivo.** **immudb** —la base inmutable a la que cualquiera acudiría
+  para un registro WORM de contratos, **9.053 ★**— **ya no es Apache-2.0: su `LICENSE` es la
+  Business Source License** de MariaDB, con *Additional Use Grant* que **excluye expresamente
+  ofrecerlo alojado a terceros en competencia con la versión paga de Codenotary**. Quien lo dé por
+  permisivo de memoria **planifica sobre una licencia que cambió**.
+
+**La regla que se extrae para 2027: en las capas donde el artefacto sirve para PROBAR algo —firmar,
+sellar, archivar, demostrar integridad— la oferta permisiva es escasa y decreciente, y el suministro
+más fiable viene del regulador o de un estándar público.** El corolario comercial es que el valor
+defendible de un estudio **no está en ejecutar el contrato, está en modelarlo** (Accord Project,
+Apache-2.0) **y en leerlo** (OpenContracts, MIT) — donde la licencia sí permite construir producto.

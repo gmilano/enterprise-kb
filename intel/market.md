@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 🗺️ Mapa de mercado — Enterprise
@@ -1214,6 +1214,53 @@ defendible compite bien: no promete ingresos, elimina una pérdida.**
   IA integrado y AUDITABLE** — que es, otra vez, la ranura del expediente.
 - ⚠️ Tamaño de mercado **no adoptado**: MarketsandMarkets da 254.860 M USD (2026) → 1.359.550 M USD
   (2031) para IA en NA. Pronóstico de proveedor; se registra, no se cita como hecho.
+#### El límite del acuerdo en North America — **la ley ya decidió que el agente te obliga, y el sistema de permisos que esta KB tiene no te protege** (trigésimo pase, 2026-11-30)
+
+**La pregunta de este plano no es «¿vale la firma?» (eso es el pase 24), sino «¿me acaba de obligar
+mi agente?». Y en EE. UU. la respuesta de partida es sí.** El **E-SIGN Act** y el **UETA** establecen
+que un contrato **no puede ser privado de efecto jurídico, validez ni exigibilidad *sólo* porque su
+formación involucró la actuación de uno o más agentes electrónicos**. La figura del *electronic
+agent* es de 1999 y **no se escribió pensando en un LLM**, pero aplica por sus términos: la norma no
+pide intención humana en cada transacción. Lo que la norma **deja a los tribunales** es la
+**atribución** — si la actuación del agente se atribuye a la empresa.
+
+**🔴 La inversión que afecta directamente a lo que esta KB ya construyó.** Esta base tiene una capa
+de autorización madura (`entitlement` 52 apariciones, SpiceDB como grafo de relaciones, el *write
+boundary* del pase 8, el interruptor del pase 26). Esa capa decide **qué puede hacer el agente por
+dentro**. La doctrina de **autoridad aparente** dice que **la creencia razonable de la contraparte
+puede obligar a la empresa aunque la política interna lo prohibiera**: los límites internos
+**generalmente no protegen si la contraparte nunca los conoció**. **Conclusión operativa y es
+incómoda: el sistema de permisos interno no acota la responsabilidad externa.** Un `deny` de SpiceDB
+es una defensa contra el propio agente, no contra el demandante.
+
+**Lo que sí mueve la aguja, según el análisis disponible:** una **limitación clara y visible,
+comunicada a la contraparte ANTES de la transacción**, puede afectar sustancialmente a si la
+confianza en la autoridad aparente del agente era razonable. **Eso convierte el entregable en un
+artefacto de divulgación, no sólo de control.**
+
+**El calendario regulatorio de 2026, con su asimetría:**
+
+| Norma | Fecha | Qué hace |
+|---|---|---|
+| **California Civil Code § 1714.46** | **en vigor 2026-01-01** | **Prohíbe a una empresa alegar que su sistema de IA causó el daño por sí solo.** Cierra la defensa del «se descontroló». |
+| **AI AGENT Act of 2026** (federal, en trámite) | 2026 | Aborda **quién puede autorizar** a un agente — y **no** aborda **quién paga** cuando el agente excede esa autorización. |
+| **E-SIGN § 7001(h) / UETA § 14** | 1999–2000 | Los contratos por agente electrónico son válidos. La **atribución** queda al tribunal. |
+
+**El hueco jurisprudencial, declarado como hueco:** **ningún tribunal de apelación estadounidense ha
+resuelto** si un agente que excede sus límites configurados obliga a la empresa en un contrato
+comercial firmado. Quien venda certeza aquí está vendiendo una opinión.
+
+**La oportunidad, y es nueva en esta KB:** **el sobre de autoridad** (*authority envelope*) — una
+declaración **legible por máquina y orientada a la contraparte** de qué puede comprometer el agente
+(importe, plazo, objeto, jurisdicción), **más el expediente que prueba que se presentó antes de la
+transacción**. Es el único artefacto que actúa sobre la autoridad *aparente* en vez de sobre la
+*real*, y no existe: `clause library` 0, `SLA credit` 0, y la capa de obligación de esta KB es toda
+de licencia y de regulador.
+
+*(Nivel de fuente: comentario de despachos — Debevoise «Your AI Agent Can Bind You», 2026-11-04;
+Baker McKenzie, junio 2026; análisis sobre apariencia de autoridad. **No hay sentencia de apelación
+citable**, y eso se dice en la propuesta.)*
+
 ### EMEA
 
 - **Regulatory shape: one regime, and the deadline moved.** The **Digital Omnibus on AI,
@@ -2550,6 +2597,49 @@ venía repitiendo con la fecha vieja queda corregido aquí: quien vendía «alto
 - **Licencia y región se cruzan aquí:** el motor de facturación #1 y el #3 del mundo por estrellas
   (`lago`, `meteroid`) son **AGPL-3.0 y de origen europeo**. En un cliente europeo la conversación
   de copyleft de red **no es teórica, es con el proveedor del pueblo de al lado**.
+#### El límite del acuerdo en EMEA — **el regulador creó un servicio cualificado para el archivo del contrato, y esta KB tenía el archivo en cero** (trigésimo pase, 2026-11-30)
+
+**eIDAS 2 — Reglamento (UE) 2024/1183 — no sólo tocó la firma: creó servicios de confianza
+cualificados NUEVOS, y dos son exactamente este plano:** el **archivo electrónico cualificado**
+(*electronic archiving*) y los **libros de registro electrónicos cualificados** (*electronic
+ledgers*), además de la **atestación de atributos**. **El contraste con la base:**
+`records management` **1** · `legal hold` **2** · `WORM` **2** · `immudb` **0** ·
+`retention schedule` **0**. **Europa convirtió en servicio regulado y cualificado precisamente la
+capa que esta KB no tenía**, y lo hizo mientras la KB catalogaba obligaciones de licencia.
+
+**La pieza de oferta que lo acompaña, y es la excepción del plano:** **[EU DSS](https://github.com/esig/dss)**,
+**LGPL-2.1**, **1.052 ★**, commit **2026-11-04**, es el *building block* **oficial de la Comisión
+Europea** para crear y **validar** firmas AdES. En una capa donde las cuatro opciones con mercado
+son **AGPL-3.0** (DocuSeal 19.198 ★, Documenso 15.956 ★, OpenSign 7.364 ★, LibreSign 852 ★),
+**la única licencia que un producto propietario puede enlazar la publica el propio regulador.**
+Eso es una ventaja competitiva concreta para un encargo EMEA y no para ningún otro.
+
+**La firma cualificada (QES)** es firma avanzada creada con un **QSCD** sobre **certificado
+cualificado**, emitida por un **QTSP**, y tiene **el mismo efecto jurídico que la manuscrita en todos
+los Estados miembros**. Los **actos de ejecución de 2025** fijaron normas de referencia vinculantes
+para certificados cualificados, validación, **preservación**, gestión remota de QSCD y sellos de
+tiempo — o sea, **el detalle técnico del archivo ya está normalizado**.
+
+**⚠️ Conflicto de fechas declarado, no resuelto.** Las fuentes disponibles son casi todas blogs de
+proveedores y **no coinciden**: una da **noviembre de 2026** como plazo para que los prestadores
+cumplan los nuevos requisitos; otra da **diciembre de 2026** para las carteras; otra sitúa la cartera
+estatal alemana a principios de **enero de 2027** y la obligación de que las **EUDI Wallet** permitan
+crear **QES gratis para uso no profesional** desde **diciembre de 2027**. **Se registran las cuatro
+y no se cita ninguna en un plan de proyecto sin verificarla contra el Diario Oficial.** La asimetría
+útil sí es robusta: **el deber del prestador llega antes que el derecho del ciudadano.**
+
+**La oportunidad EMEA:** el **expediente de archivo cualificado** — tomar el contrato firmado y
+colocarlo en una cadena que un QTSP pueda atestiguar: preservación conforme a los actos de 2025,
+sellado de tiempo, validación con **DSS**, y el registro de retención que falta
+(`retention schedule` 0). Combinable con **Nuxeo** (Apache-2.0, commit 2026-11-30) como repositorio
+permisivo. **Es la única región donde el archivo del contrato es un servicio con nombre jurídico, y
+por tanto la única donde se puede vender como cumplimiento y no como buena práctica.**
+
+*(Contexto de demanda, IDC: sólo el **9 %** de las organizaciones EMEA ha obtenido resultados de
+negocio medibles de la mayoría de sus proyectos de IA en dos años, y el bloqueo «casi nunca es la
+ambición, es la capacidad de ejecutar»; WWT: sólo el **12 %** tiene estructuras de gobierno
+dedicadas. **Un entregable con fecha normativa es más vendible que uno con promesa de productividad.**)*
+
 ### APAC
 
 - **Regulatory shape: diverging, and binding in several markets.** South Korea's **AI Basic
@@ -3772,6 +3862,49 @@ velocidad —permite desplegar el agente de contratación sin parar el programa�
   reglas de transferencia transfronteriza están decidiendo arquitectura.
 - ⚠️ **Hueco declarado:** no se encontró en APAC ningún instrumento específico sobre **precio o
   facturación por resultado** de IA; lo que hay es governance general y reglas de dato.
+#### El límite del acuerdo en APAC — **el riesgo no es si se puede firmar electrónicamente, es QUÉ documento y CON QUÉ método** (trigésimo pase, 2026-11-30)
+
+**La región invierte la pregunta.** En North America el problema es la **autoridad** del agente; en
+EMEA, el **archivo cualificado**; en APAC el problema es que **hay tipos de documento excluidos del
+canal electrónico, y la lista cambia por país**. Un agente que ejecute acuerdos en varios mercados
+APAC necesita una **compuerta por tipo de documento y jurisdicción** antes de la firma, no después.
+
+| Jurisdicción | Marco | Lo que delimita el plano |
+|---|---|---|
+| **Singapur** | **Electronic Transactions Act 2010** | **Sin requisito tecnológico obligatorio: las partes pueden acordar la forma de firma.** Pero sus reglas **no aplican** a testamentos, la mayoría de *trusts* y poderes, ni a **contratos de venta o transferencia de inmuebles**. Una reforma de finales de 2025 añadió la **Parte 2B**: la transmisión inmobiliaria pasa por un **sistema electrónico estatal prescrito**. |
+| **India** | **IT Act 2000** | Reconoce firma **digital** y **electrónica** cuando usa una técnica listada en el **Segundo Anexo** (p. ej. **Aadhaar eSign**). Una firma cualificada tiene el mismo estatus que la manuscrita. ⚠️ **Las exclusiones NO quedaron confirmadas** (ver hueco declarado). |
+| **China** | **Ley de Firma Electrónica, reformada en 2019** | La distinción que decide los pleitos es **firma «fiable» frente a ordinaria**: los tribunales exigen **autenticación de identidad verificada, sellado de tiempo y tecnología a prueba de manipulación**. La **Ley de Comercio Electrónico** puede restringir métodos. ⚠️ El año de la norma original aparece como **2004** y como **2005** según la fuente. |
+| **China · India · Vietnam** | — | Agrupados por las guías transfronterizas como los marcos **más restrictivos**: pueden exigir **métodos de autenticación específicos** o **firma manuscrita** para ciertas transacciones. |
+
+**🟧 Hueco declarado, porque un hueco dicho vale más que una lista inventada.** Busqué expresamente
+la interacción entre la **DPDP Act** india y la validez contractual, y **las fuentes no la tratan**:
+la DPDP es protección de datos personales, **no** una norma de validez de contratos, y ninguna fuente
+disponible la conecta con la ejecución electrónica. Igualmente, **no pude confirmar el texto exacto
+de las exclusiones del Anexo del IT Act**: una fuente lista inmuebles, títulos negociables, poderes y
+*trusts*; otra dice testamentos, *trusts* y poderes, y títulos negociables **salvo cheques**.
+**Se registra la discrepancia y no se cita ninguna de las dos listas como si fuera la ley.**
+
+**Oferta medida en la región para ESTE plano: no medida, y se dice así.** El pase 28 estableció que
+**la vertical de RR.HH. abierta la escribe APAC** (Frappe, Horilla, husos +05:30) y el pase 27 lo
+mismo con el CMDB chino. **Para el plano del acuerdo no repetí esa medición de origen**: varios de
+los nueve prototipos del tier nuevo tienen nombres de autor que *sugieren* origen indio, **pero el
+nombre de un autor no es evidencia de jurisdicción** y no lo trato como dato. **Queda como la
+medición pendiente más obvia del próximo pase de enterprise** (ver nota de rotación).
+
+**La oportunidad APAC:** la **matriz de ejecutabilidad** — una tabla por (jurisdicción × tipo de
+documento × método admitido) que el agente consulta **antes** de ejecutar, y que **se niega a firmar**
+lo excluido derivándolo al canal manuscrito o al sistema estatal. Es barata, es verificable, y es
+exactamente lo que la capa de nueve prototipos **no** hace: todos extraen obligaciones y **ninguno
+pregunta si ese documento podía firmarse así en ese país**. Singapur, además, es **el sitio donde
+construir y validar el método**: su marco deja la forma de firma al acuerdo de las partes, y el
+pase 28 ya documentó que la guía del **PDPC** permite expresamente tratar datos personales para
+evaluar sesgo — **la misma lógica de «laboratorio legal» aplica a este plano**.
+
+*(Contexto de demanda: Forrester sitúa a **Singapur, Australia, Nueva Zelanda y Corea del Sur por
+delante de la mayoría de países norteamericanos y europeos** en adopción empresarial de IA; Lenovo
+reporta **96 %** de organizaciones aumentando inversión, **+15 %** de media en 2026. La demanda no es
+el problema en APAC; la **heterogeneidad normativa** sí.)*
+
 ### LATAM
 
 - **Regulatory shape: fragmented, privacy law is the real gate.** **Peru enacted the
@@ -5222,6 +5355,64 @@ el 27, auditoría de sesgo en el 28), y se dice como cero.**
 - ⚠️ **Hueco declarado, coherente con el pase 28:** **ningún instrumento LATAM 2026 sobre precio o
   facturación algorítmica**. El derecho que sí aplica es el de **dato personal y consumidor** (LGPD,
   y la revisión de decisiones automatizadas del art. 20), no uno de precios.
+
+#### El límite del acuerdo en LATAM — **cero medido de oferta en DOS idiomas, un marco jurídico maduro, y un límite que prohíbe al agente imponer el canal** (trigésimo pase, 2026-11-30)
+
+**El cero, medido y resistente al cambio de idioma (regla T97).** Busqué oferta libre de gestión de
+contratos y obligaciones en **portugués** (`gestão de contratos open source código aberto Brasil
+assinatura eletrônica obrigações github`) y en **español** (`gestión de contratos open source
+software libre LATAM firma electrónica obligaciones github`). **Ambas devolvieron cero proyectos
+libres de CLM u obligaciones de origen latinoamericano.** Lo que devolvieron fue proveedores
+comerciales: Docusign, Sovos, Projuris, Contraktor, Omie, Odoo Sign. **El cero resiste el cambio de
+idioma**, al contrario de lo que pasó en el plano de la firma (pase 24), donde el portugués
+**sí** reveló un corpus nacional entero alrededor de ICP-Brasil.
+
+**🟥 Y aquí hay un falso no-cero de la clase que nombró el pase 25, esta vez explícito.** Varios de
+los primeros resultados en español se **titulan** «Software De Gestión De Contratos De **Código
+Abierto**» y son **páginas de marketing de signNow que describen software propietario**. Un pase que
+contara titulares habría anotado oferta LATAM donde no hay ninguna. **La regla: en este plano el
+titular «código abierto» es una palabra clave de SEO comercial, no una señal de licencia.**
+
+**El marco jurídico — lo que YA tiene esta KB y no se repite.** El pase 24 estableció, verificado:
+**MP 2.200-2/2001** (crea **ICP-Brasil**, con el **ITI** como raíz), **Lei 14.063/2020** (tres
+niveles: **simple, avanzada y cualificada**, sólo la cualificada con certificado ICP-Brasil),
+la **presunción del art. 10 §1**, la apertura del **art. 10 §2** a otros medios cuando las partes los
+aceptan, y la línea del **STJ** de que la falta de certificado no invalida por sí sola. **Eso ya está
+escrito; aquí sólo se confirma y se añade lo que el plano del acuerdo necesita.**
+
+**Lo nuevo de este plano, y es un límite duro al diseño agéntico:**
+
+- **Código Civil brasileño, art. 104, III — libertad de forma.** La regla por defecto es que el
+  acuerdo **no requiere forma especial** salvo que la ley la prescriba. Para el plano eso es una
+  buena noticia: **la obligación existe sin ceremonia**, y por tanto el registro de obligaciones no
+  depende de que la firma sea cualificada.
+- **🔴 Pero nadie puede ser obligado a contratar electrónicamente**, y **la opción de firma
+  manuscrita debe permanecer disponible**. Los organismos públicos, además, **pueden imponer su
+  propio procedimiento de firma**. **Consecuencia de arquitectura, no de cumplimiento: un agente que
+  ofrezca únicamente el canal electrónico es inválido como diseño en Brasil.** La compuerta por tipo
+  de documento que APAC necesita por **exclusión legal**, LATAM la necesita por **derecho de la
+  contraparte a elegir el canal**.
+- **Gov.br** ofrece **firma electrónica avanzada gratuita** a los ciudadanos: en una negociación
+  B2C o con proveedores pequeños, **el canal avanzado no cuesta nada**, lo que debilita el argumento
+  de vender firma y refuerza el de vender **el registro de la obligación**.
+- **México:** la **Ley de Firma Electrónica Avanzada** da a la firma electrónica **los mismos efectos
+  jurídicos que la autógrafa** *(fuente comercial — verificar contra el texto vigente antes de
+  citarla en una propuesta; es la **5.ª vez** que esta KB registra que México no tiene ley general
+  de IA, y esto es materia distinta)*.
+- **Perú y Chile:** la validez depende del **prestador certificado localmente**. Sovos aparece como
+  prestador de servicios de certificación en **Perú** y como **uno de los dos** proveedores
+  certificados de **firma electrónica avanzada móvil** en **Chile**. **El proveedor es parte del
+  cumplimiento, no un detalle de compra.**
+
+**La oportunidad LATAM, y por primera vez en varios pases no es sólo un juzgado.** Con **oferta cero
+y marco maduro**, el entregable natural es **el registro de obligaciones** —no la firma, que ya está
+resuelta y en parte es gratis—: tomar el contrato firmado (ICP-Brasil o avanzado) y producir el
+**expediente de obligaciones, avisos y renovaciones** con cita literal verificada, sobre
+**OFBiz** (Apache-2.0, que ya modela `Agreement`) y **OpenContracts** (MIT). **Y la segunda puerta
+sigue siendo la del pase 28: el contrato de exportación** — la empresa LATAM que vende a la UE
+hereda por contrato el archivo cualificado de eIDAS 2 **sin que ninguna norma local se lo pida**.
+
+
 ## Posicionamiento Globant
 
 - **Assets in hand.** Multi-year **Anthropic alliance (30 Jun 2026)** with Claude-powered
