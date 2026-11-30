@@ -4699,3 +4699,78 @@ documento era ejecutable electrónicamente en esa jurisdicción**. En APAC eso i
    norma de validez), y el **texto exacto de las exclusiones del Anexo del IT Act** no pudo
    confirmarse. Esas celdas van con **`confianza=baja`** y se cierran con asesoría local, no con otra
    búsqueda.
+
+---
+
+## Receta 69 — **El expediente de máquina segura**: el entregable es el archivo de conformidad, no el *uptime* (added thirty-first pass, 2026-11-30)
+
+**Problema.** El cliente pide «mantenimiento predictivo con agentes». Lo que le va a hacer falta el
+**2027-01-20** es demostrar, máquina por máquina, que la función de seguridad sigue siendo conforme
+cuando hay un modelo dentro.
+
+**Piezas, todas verificadas en este pase.**
+
+1. **Registro:** `Grashjs/cmms` (**AGPL-3.0**, 881 ★) como sistema de órdenes de trabajo y activos.
+   **Se despliega en la infraestructura del cliente y se integra por API**; la AGPL se queda del lado
+   del servidor y no contamina lo que Globant empaqueta alrededor.
+2. **Matemática de fiabilidad:** `ReliaQualAssociates/ramstk` (**BSD-3-Clause**, 58 ★) para FMEA/FMECA
+   y RAMS. Es permisiva, así que **el análisis sí se puede empaquetar** — y hay que presupuestar que
+   lleva **3,5 meses sin commit**.
+3. **Camino a la planta:** `node-opcua/node-opcua` (**MIT**) para leer, y **sólo leer** en la fase 1.
+4. **Generador evaluado:** el agente de **órdenes de trabajo** de `IBM/AssetOpsBench` (**Apache-2.0**),
+   con su propio banco como criterio de aceptación **antes** de conectarlo a nada real.
+
+**Dos compuertas, y son el producto.**
+
+- **(a) Ninguna escritura al actuador sin registro de bloqueo y etiquetado abierto o cerrado de forma
+  explícita.** El agente consulta el registro LOTO como precondición, no como aviso.
+- **(b) El archivo de organismo notificado se arma ANTES del 2027-01-20** para todo lo que caiga en la
+  clase autoevolutiva del Anexo I Parte A. Si no está cerrado, la función de seguridad **no lleva
+  modelo**: lleva lógica fija y el modelo queda en recomendación.
+
+**Lo que se declara no cubierto.** La capacidad real de los organismos notificados **no se pudo
+medir** (ninguna fuente dio rendimiento ni plazos de cola para máquinas) y la designación bajo AI Act
+tiene su propio plazo de solicitud, **2028-01-28**. Eso es **riesgo de calendario del cliente** y va
+en el plan como tal, no como detalle técnico.
+
+## Receta 70 — **La ruta permisiva cuando la cima del plano es BSL** (added thirty-first pass, 2026-11-30)
+
+**Disparador.** El cliente necesita más de **100 dispositivos** o más de **un nodo**. En ese momento
+`thingsboard` y `emqx` **son una compra, no código abierto**, y conviene decirlo en la primera
+reunión y no en la de arquitectura.
+
+**Cadena permisiva medida este pase:** transporte con **`nanomq`** (MIT) o plataforma completa con
+**`absmach/magistrala`** (Apache-2.0) → OPC UA con **`node-opcua`** (MIT) → serie temporal con
+**`questdb`** (Apache-2.0) → HMI con **`frangoteam/FUXA`** (MIT). Las cuatro con commit de noviembre
+de 2026 y licencia leída del fichero.
+
+**La salida por el suelo de versión, con su precio.** ThingsBoard **<4.4.0** y EMQX **<5.9.0** están
+bajo la licencia anterior. Es legítimo y a veces es la respuesta correcta, pero **se presupuesta como
+adopción de mantenimiento de un árbol congelado** —sin parches de seguridad de aguas arriba— y
+**nunca se presenta como reuso**. Si el cliente no acepta ese coste, la cadena de arriba es la
+respuesta.
+
+## Receta 71 — **El estado seguro del actuador**: el pase 26 lo dejó abierto para planta física y aquí se cierra (added thirty-first pass, 2026-11-30)
+
+El **art. 14(4)(e)** del AI Act exige detener **en un estado seguro**, y el pase 26 demostró que
+ningún proyecto de la capa de interruptores define uno; lo resolvió en unidades de orquestación y
+**declaró explícitamente sin resolver el caso de planta física**. En unidades de este plano:
+
+1. **El agente lee OPC UA sin restricción.** La lectura no tiene estado seguro que romper.
+2. **El agente escribe sólo *setpoints* dentro de una envolvente que el PLC recorta por su cuenta.**
+   La envolvente **no vive en el agente**: vive en el autómata. **Es la única capa que un fork no se
+   puede conceder a sí mismo** — T102 aplicado a un actuador físico, y la razón por la que esto es un
+   control y no un *default*.
+3. **El agente pierde el verbo de escritura por completo** cuando (i) hay un registro **LOTO abierto**,
+   (ii) la función de seguridad del activo cae en la clase autoevolutiva del **Anexo I Parte A** y el
+   expediente de organismo notificado **no está cerrado**, o (iii) no se puede señalar a **una persona
+   concreta en turno** que satisfaga el criterio coreano de poder **«dirigir y supervisar
+   concretamente»** las medidas de seguridad.
+4. **Falla cerrada y deja traza.** Activo que no está en la matriz de clasificación → **no se escribe**,
+   se escala. La matriz es el entregable: se revisa con el responsable de prevención del cliente, se
+   versiona, y cada celda lleva su fuente.
+
+**La negativa escrita, y es la del plano:** no se promete que adoptar un sistema de gestión con IA
+descargue el deber legal. **La guía de proveedor coreana de sep-2026 lo dice en su propio texto: no lo
+descarga.** El entregable es la prueba de que un humano identificable pudo dirigir y supervisar — no
+el ahorro de tiempo.

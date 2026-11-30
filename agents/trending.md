@@ -8,7 +8,34 @@ updated: 2026-11-30
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-11-30 — trigésimo pase (latest) — **nueve repos de contrato nacidos en 49 días**, y los cuatro que no se pueden usar no es por calidad
+## 2026-11-30 — trigesimoprimer pase (latest) — **el actuador: cinco MCP permisivos ya escriben en la planta y ninguno define un estado seguro**
+
+> Tema: **el límite del activo físico** — qué puede decidir un agente sobre **una máquina** y qué
+> expediente prueba que la máquina quedó segura. Primer plano de esta KB que termina en **materia**.
+> Virgen medido con `grep -oFi` + `grep -oEw`: **40 términos en cero** sobre 26.378 líneas.
+
+**Lo nuevo de la semana, por fecha de commit real y no por `pushed_at`:**
+
+| Repo | Licencia (leída) | ★ | Commit real | Qué aporta a la semana |
+|------|------------------|---|-------------|------------------------|
+| [IBM/AssetOpsBench](https://github.com/IBM/AssetOpsBench) | Apache-2.0 (11.357 B) | 2.539 | **2026-11-24** | El banco de pruebas de agentes industriales de IBM Research, con agente de **órdenes de trabajo** incluido. **El proveedor abre la medida y mantiene Maximo cerrado.** |
+| [node-opcua/node-opcua-modeler-mcp-server](https://github.com/node-opcua/node-opcua-modeler-mcp-server) | Apache-2.0 (11.358 B) | 2 | **2026-11-21** | El mantenedor de la pila OPC UA **publica su propio MCP**. 2 ★. |
+| [AnabasaSoft/MantPro](https://github.com/AnabasaSoft/MantPro) | AGPL-3.0 (34.523 B) | 10 | **2026-11-28** | CMMS **en español** activo esta semana — y huso **+01:00**, o sea **EMEA y no LATAM**. |
+| [liberusoftware/project-maintenance-laravel-filament](https://github.com/liberusoftware/project-maintenance-laravel-filament) | MIT (1.072 B) | 75 | **2026-11-29** | La opción **permisiva** más mantenida de la capa de registro. |
+| [2-Dude-Studios/factory-twin-starter](https://github.com/2-Dude-Studios/factory-twin-starter) | MIT (1.071 B) | 1 | **2026-11-14** | Gemelo digital de planta nacido este mes, licencia limpia, 1 ★. |
+
+**La forma de la curva, que es lo que importa en una capa que se está formando:** la capa de **ML de
+mantenimiento** tiene historia y está **decayendo** —`umbertogriffo/Predictive-Maintenance-using-LSTM`
+(MIT, **742 ★**) sin commit desde **2024-02**, `jiaxiang-cheng/PyTorch-Transformer-for-RUL-Prediction`
+(Apache-2.0, 315 ★) desde **2021**— **mientras la capa de MCP industrial nace ahora**: cuatro de los
+cinco MCP del plano tienen commit en los últimos cinco meses y **ninguno pasa de 31 ★**. La
+investigación llegó primero y la plomería está llegando después.
+
+**Y la advertencia de la semana:** el MCP de OPC UA **más estrellado** (`kukapay/opcua-mcp`, 31 ★)
+lleva **trece meses sin commit**, mientras uno de **7 ★** (`mwieczorkiewicz/opcua-mcp`) tiene commit
+del **2026-10-28**. En plano vacío **el orden por estrellas es inverso al orden por mantenimiento**.
+
+## 2026-11-30 — trigésimo pase — **nueve repos de contrato nacidos en 49 días**, y los cuatro que no se pueden usar no es por calidad
 
 > Tema: **el acuerdo firmado como sistema operativo** — la obligación, el aviso, la renovación y el
 > crédito por SLA que **nacen de un contrato entre dos empresas**. Virgen medido con `grep -oiwF`

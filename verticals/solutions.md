@@ -1696,3 +1696,70 @@ consecuencia para una propuesta es concreta y no es una objeción: **la firma se
 proveedor que el cliente ya paga** (DocuSign, Adobe, Clicksign, eMudhra, Yousign…) **o se despliega
 AGPL en la infraestructura del cliente**, y el valor que Globant construye y conserva está en los
 otros cinco tramos — que son justamente donde está la obligación, y donde no hay nadie.
+
+---
+
+## 🏭 Trigesimoprimer pase (2026-11-30) — el sistema de registro del activo físico: **un solo proyecto creíble y es AGPL-3.0**
+
+El gradiente de licencia de este plano **no va por función, va por DISTANCIA AL SENSOR**, y eso es
+nuevo respecto del gradiente por capa que midió el pase 11 del KB de retail:
+
+| Capa | Distancia a la máquina | Licencia dominante | Tamaño de la oferta | Veredicto |
+|------|------------------------|--------------------|---------------------|-----------|
+| Sensor y protocolo | **cero** | **Permisiva** (MIT / Apache-2.0) | Enorme: 1.436-17.561 ★, con commits de esta semana | Se puede construir |
+| Plataforma IIoT (cima) | una | 🔴 **BSL 1.1** | 39.711 ★ entre dos | **No se puede desplegar a escala sin comprar** |
+| Sistema de registro (CMMS, orden de trabajo) | dos | **Copyleft de red (AGPL-3.0)** | **Un** proyecto creíble, 881 ★ | Se despliega, no se empaqueta |
+| Fiabilidad y matemática RAMS | dos | **Permisiva (BSD-3)** | **58 ★**, y 3,5 meses sin commit | Se puede construir, hay que mantenerlo |
+| Seguridad de máquinas y conformidad legal | tres — **es donde está el deber** | **ninguna: sin fichero de licencia** | **0 ★** | **No existe** |
+
+### El sistema de registro, verificado
+
+| Plataforma | Repo | Licencia (leída del fichero) | ★ | Commit real | Qué es |
+|------------|------|------------------------------|---|-------------|--------|
+| Atlas CMMS | [Grashjs/cmms](https://github.com/Grashjs/cmms) | **AGPL-3.0** (34.522 B) | 881 | 2026-11-21 | **El único CMMS abierto creíble del registro**: órdenes de trabajo, activos, preventivos, inventario de repuestos, móvil. 259 forks. |
+| MantPro | [AnabasaSoft/MantPro](https://github.com/AnabasaSoft/MantPro) | **AGPL-3.0** (34.523 B) | 10 | 2026-11-28 | CMMS **en español**, activo esta semana. Huso **+01:00** → origen EMEA, no LATAM. |
+| project-maintenance (Laravel/Filament) | [liberusoftware/project-maintenance-laravel-filament](https://github.com/liberusoftware/project-maintenance-laravel-filament) | MIT (1.072 B, en `LICENSE.md`) | 75 | 2026-11-29 | **La opción permisiva más mantenida** — y es un módulo Filament, no una suite. |
+| Open-Source-CMMS | [SuperCMMS/Open-Source-CMMS](https://github.com/SuperCMMS/Open-Source-CMMS) | MIT (1.066 B) | 46 | **2026-05-31** | MIT llano pero **seis meses sin commit**. Huso +05:30 (APAC). |
+| trier-os | [DougTrier/trier-os](https://github.com/DougTrier/trier-os) | MIT (1.067 B) | 19 | 2026-09-18 | Sistema de operaciones de taller, MIT. Huso −05:00 (NA). |
+| odoo-eam | [codup/odoo-eam](https://github.com/codup/odoo-eam) | ⚠️ **sin fichero de licencia** (escalera de 13 nombres) | 94 | 2020-10-29 | Módulo EAM para Odoo, **muerto desde 2020** y **rama por defecto `12.0`**. 94 ★ que no se pueden usar. |
+
+**LA RESTRICCIÓN DE COMPRA, DICHA EN UNA FRASE:** lo que toca el sensor es permisivo y enorme; **lo
+único que guarda la orden de trabajo con calidad de producto es AGPL-3.0**; y lo que toca la ley no
+existe. **Se puede construir el camino al actuador y no se puede empaquetar el registro de lo que se
+hizo con él.** Es la misma forma que el pase 11 de retail encontró en la obligación laboral
+—«lo que podemos construir no puede almacenar nada»— **en un plano que no comparte ni un repositorio
+con aquél**: segunda industria independiente con el mismo gradiente.
+
+### La capa que la ley exige, y que está vacía
+
+| Artefacto | Repo | Licencia | ★ | Commit real | Por qué se tabula aun siendo inservible |
+|-----------|------|----------|---|-------------|------------------------------------------|
+| safemachine-ce | [albertolantaron/safemachine-ce](https://github.com/albertolantaron/safemachine-ce) | 🔴 **ninguna — 0 bytes, 13 nombres probados** | **0** | 2026-11-06 | **El único repositorio de marcado CE de máquinas que devuelve el registro entero.** Existe, es reciente, y **no concede nada**. Huso +01:00 (EMEA). |
+| Smart-LOTO-Safety-System | [AnandGuptaDev/Smart-LOTO-Safety-System](https://github.com/AnandGuptaDev/Smart-LOTO-Safety-System) | MIT (1.075 B) | 0 | 2026-05-25 | Bloqueo y etiquetado «inteligente» con licencia limpia: **punto de partida real, producto no**. |
+| factory-twin-starter | [2-Dude-Studios/factory-twin-starter](https://github.com/2-Dude-Studios/factory-twin-starter) | MIT (1.071 B) | 1 | 2026-11-14 | Andamiaje de gemelo digital de planta, MIT, nacido este mes. |
+
+**TERCERA CONFIRMACIÓN DE LA MISMA ESTRUCTURA EN TRES PLANOS SEGUIDOS, Y AHORA CON CONSECUENCIA
+FÍSICA.** Pase 26: la capacidad de apagar es gratis y el gobierno de quién apaga es el producto.
+Pase 28: el conector para decidir sobre una persona es permisivo y mantenido, y el artefacto que
+prueba que la decisión fue lícita tiene 3 ★. **Pase 31: el agente puede escribir en el PLC con
+cinco MCP permisivos, y el expediente que prueba que la máquina quedó segura no tiene ni fichero de
+licencia.** La diferencia es que aquí **el fallo no produce una reclamación, produce un lesionado**.
+
+### 🟧 T117 — «asset management» en GitHub significa **gestión de carteras**, y en plano vacío el orden por estrellas ordena lo ajeno
+
+La cabeza `work order management` devuelve en su top-5
+`chrisneagu/FTC-Skystone-Dark-Angels-Romania-2020` (**328 ★**, robótica escolar FTC),
+`jettbrains/-L-` (176 ★) y una tienda de joyería en PHP; y
+`Musonda2day/Asset-Portfolio-Management-usingDeep-Reinforcement-Learning-` (95 ★) es de activos
+**financieros**. **Quinta y sexta confirmación de la flota** de que en un plano vacío el orden por
+estrellas ordena lo ajeno (tras `redesigned-pancake` y `Major-project-list` en retail), y **riesgo de
+medición por deriva semántica** de la misma clase que el `workforce` que ya significa flota de
+agentes.
+
+**Y CUATRO TRAMPAS DE SUBCADENA EN UN SOLO PASE, CON LA PEOR AL FINAL:** `EAM` daba **237** con
+`grep -oFi` y **0** con `grep -oEw` (son `team`, `upstream`, `veeam`, `norteamérica`); `Infor` daba
+**101** y **0** (`informe`, `información`, `informar`); `LOTO` daba **14** y **0** (`piloto`); y
+**`ESG` daba 172 y sólo 5 son reales — 101 son `riesgo`, 29 son `sesgo` y 21 son `holmesgpt`.**
+**El ruido de `ESG` es `sesgo`, que es la palabra del plano del pase anterior**: el corpus no sólo
+contamina la medición con el idioma, **la contamina con su propia historia**. Octavo pase consecutivo
+de la flota con trampa de subcadena.

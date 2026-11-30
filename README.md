@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 🏢 Enterprise KB
@@ -27,7 +27,93 @@ enterprise-kb/
 2. **Proponer solución AI**: `agents/top.md` + `compose/patterns.md`
 3. **Mantenerse al día**: correr `ingest/update.sh` semanalmente
 
-## Estado de la KB — medido, no estimado (vigesimonoveno pase, 2026-11-29)
+## Estado de la KB — medido, no estimado (trigesimoprimer pase, 2026-11-30)
+
+| Medida | Valor |
+|---|---|
+| Archivos de contenido | 9 (8 + README) |
+| Líneas de contenido | **26.573** (+563 sobre el árbol real del pase 30) |
+| Direcciones de repositorio distintas | **951** (+25) |
+| …en `github.com` | **930** (+25) |
+| …en `gitlab.com` | 21 (este plano **no añadió ninguna**: es 100 % GitHub, medido) |
+| Direcciones **probadas** este pase | **20 una a una** — **20/20 vivas** por `git ls-remote --symref`, rama por defecto registrada y licencia **leída byte a byte** del fichero, **más un control negativo deliberado** (repo inexistente → `DEAD`, el único del conjunto) |
+| …de ellas **nuevas** para la KB | **25**, por **diferencia de conjuntos** con el mismo regex contra `HEAD` (926 → 951), **0 direcciones perdidas** |
+| Recetas numeradas en `compose/patterns.md` | **71** (+69 a 71) |
+| Tendencias numeradas en `intel/trends.md` | **60** (+58 a 60) |
+| Clases de licencia registradas | **24** (este pase **no añadió clase**: BSL 1.1 y BSD-3-Clause ya estaban; lo nuevo es el **suelo de versión** dentro de BSL, T114) |
+| Formas registradas de equivocarse | **77** (+T114 a T117) |
+| Tablas / cabeceras+separador / **tablas sin filas de datos** / **cabeceras compiladas como dato** / **descuadres de celda** | **415 / 415 / 0 / 0 / 0** sobre **los 8 ficheros de contenido** (recorrido estricto, **consciente de bloques de código**, con `re.split(r'(?<!\\)\|', row)` para no partir por pipes escapados) |
+| Filas de datos de tabla | **2.123** (+37). **Medido con el MISMO detector contra el árbol del pase 30, que da 407 tablas / 2.086 filas** — y no contra las 398 / 2.042 que declara el bloque rancio del pase 29: **frente al bloque del pase 29 la diferencia NO es brecha de método: es el contenido que el pase 30 añadió sin actualizar el bloque** (+9 tablas, +44 filas). **Pero el propio mensaje de commit del pase 30 declara 410 tablas / 2.941 filas, que este detector NO reproduce sobre ESE MISMO árbol: ahí sí hay brecha de método, y es la quinta registrada.** |
+| Preguntas registradas como **sin resolver** | **38** (+3: cuál es la **capacidad real de los organismos notificados** para máquinas antes del 2027-01-20; si el **Anexo I Parte A** o el **Anexo III** es la ubicación correcta de las categorías de IA —las fuentes de proveedor discrepan—; y si el *boilerplate* Apache de 738 B de `mcp-scada` constituye concesión eficaz por referencia) |
+
+> **Nota de contabilidad, y es la MISMA que el pase 26 registró del pase 25: el bloque anterior era del
+> PASE 29 porque EL PASE 30 EMPUJÓ CONTENIDO SIN ACTUALIZARLO.** Por eso los deltas de este bloque se
+> miden **contra el árbol real de `HEAD`** y no contra la tabla rancia. Y la **brecha de método** vuelve
+> a aparecer, **quinta vez**: el bloque del pase 29 declaraba **903** direcciones y **el mismo regex con
+> el que se midió este bloque da 926 para ese `HEAD`** — la diferencia es **de método de recuento, no de
+> contenido**, y es la razón de que el delta se calcule por diferencia de conjuntos.
+> `umbertogriffo/Predictive-Maintenance-using-LSTM` y
+> `jiaxiang-cheng/PyTorch-Transformer-for-RUL-Prediction` **se nombran en prosa y no como enlace, y por
+> eso no entran en el recuento** — misma regla de los pases 24, 25, 27 y 29.
+
+> **Lea esto antes de prometer que un agente puede operar una máquina.** Treinta pases construyeron
+> treinta límites —lectura, escritura, procedencia, contención, borrado, pesos, accesibilidad, consumo,
+> idioma, documento fiscal, calendario, sistema heredado, ciclo de vida, voz, tenencia, remitente,
+> firma, contraparte, interruptor, cambio, empleado, precio y acuerdo— **y los treinta terminan en un
+> registro, un documento o una persona. Ninguno terminaba en MATERIA.** Medido antes de buscar sobre
+> **26.378 líneas**: **40 términos en cero**, con `EAM` **0 real** de 237 aparentes, `CMMS` **0**,
+> `work order` **0**, `OPC UA` **0**, `FMEA` **0**, `MTBF`/`MTTR` **0**, `2023/1230` **0**,
+> `ISO 13849` **0**, `NR-12` **0**. **El contraste:** el pase 27 inventarió la red con **NetBox,
+> Apache-2.0, 21.963 ★**, y `failure mode` aparecía **23 veces** — las 23 de un agente o una licencia,
+> **ninguna de un equipo**. **Esta KB sabía inventariar un router antes de saber inventariar una bomba.**
+>
+> **EL HALLAZGO: LA FECHA DEL AI ACT SE MOVIÓ Y LA DE MÁQUINAS NO.** El **Omnibus Digital** —Reg. (UE)
+> **2026/1744**, 2026-07-08— modifica el AI Act, la seguridad aérea **y el Reglamento de máquinas**, y
+> lleva la IA de alto riesgo **en productos** al **2028-08-02**. Pero el **Reg. (UE) 2023/1230** se
+> aplica desde el **2027-01-20** —fecha que una corrección de errores fijó frente a un 14 de enero mal
+> impreso— y su **Anexo I Parte A** mete los componentes de seguridad con **comportamiento autoevolutivo
+> basado en aprendizaje automático** en la vía de **ORGANISMO NOTIFICADO**. El cliente que oyó
+> «aplazaron el AI Act» cree que tiene hasta 2028: **el deber de máquinas aterriza diecinueve meses
+> antes y exige un tercero.** Segunda vez en cuatro pases que el aplazamiento no mueve el deber real —
+> en el pase 28 lo adelantaba el derecho laboral; aquí, el **derecho de seguridad del producto**.
+>
+> **Y LA OFERTA SE REFUTÓ A SÍ MISMA EN LA CIMA.** Este pase empezó con «la telemetría es permisiva y
+> enorme» y **los ficheros de licencia lo desmintieron**: `thingsboard` (**22.745 ★**) y `emqx`
+> (**16.966 ★**) son **BSL 1.1** — **39.711 ★ que no se despliegan a escala sin comprar** (≤100
+> dispositivos y una instalación; **un solo nodo**). **T114: la línea `Licensed Work` nombra un SUELO DE
+> VERSIÓN** («4.4.0 or later», «5.9.0 or later») y por debajo gobierna la Apache-2.0 anterior, así que
+> la ruta permisiva **no es una ausencia, es un fork congelado con número de versión** — y se cotiza
+> como adopción de mantenimiento. La cadena limpia existe y está medida: `nanomq`/`magistrala`,
+> `node-opcua`, `questdb`, `FUXA`.
+>
+> **EL GRADIENTE QUE DECIDE LA PROPUESTA, Y VA POR DISTANCIA AL SENSOR:** sensor y protocolo =
+> **permisivo y enorme**; plataforma IIoT = **BSL**; sistema de registro de la orden de trabajo = **un
+> solo proyecto creíble y es AGPL-3.0** (`Grashjs/cmms`, 881 ★); matemática de fiabilidad = permisiva y
+> **58 ★** (`ramstk`, BSD-3); **seguridad de máquinas y conformidad = NO EXISTE** — el único repo de
+> marcado CE del registro, `safemachine-ce`, **no tiene fichero de licencia y tiene 0 ★**.
+> **Se puede construir el camino al actuador y no se puede empaquetar el registro de lo que se hizo con
+> él.** Tercera confirmación seguida de la estructura de los pases 26 y 28 —**la capacidad se regala, la
+> prueba se factura**— y la primera en que el fallo **no produce una reclamación, produce un lesionado**.
+>
+> **Y LAS CUATRO VERTIENTES COMERCIALES SON DISTINTAS. NA:** no hay ley nueva, hay una norma de **1989**
+> a punto de reabrirse —LOTO de OSHA, **RIN 1218-AD00**, propuesta prevista para **nov-2026**, con
+> **interruptores remotos, circuitos de control y robótica** en el alcance—, ⚠️ pero **una entrada de
+> agenda no es una norma publicada** y **OSHA no tiene estándar de robots**. **EMEA:** la única región
+> con fecha, y es la que no se movió; **hueco declarado: nadie publica la capacidad de los organismos
+> notificados**. **APAC:** la única donde el deber es **penal y personal** —ley coreana de accidentes
+> graves, **101 sentencias y 6 con prisión efectiva a mar-2026**, **15 años** al consejero delegado de
+> Aricell— y **la guía de proveedor coreana dice que adoptar un sistema con IA NO descarga la
+> obligación**. **LATAM:** el hallazgo es que **la actualización que todo el mundo vende no existe** —la
+> «NR-12 atualizada 2026» **no está en fuente oficial** y la última modificación real es la **Portaria
+> MTE nº 344 de 2024-03-21**—, la oferta local es **cero en dos idiomas** y **no hay un solo huso LATAM
+> en el conjunto verificado**; el deber duro entra **por el contrato de exportación**.
+>
+> **Límite declarado.** Licencias, ramas, fechas de commit y estrellas son **byte a byte o carril de
+> git**. **Todo lo normativo es de fuente secundaria:** no se leyeron en primario el DOUE de 2023/1230
+> ni su Anexo I, ni el Reg. 2026/1744, ni reginfo.gov / Federal Register para RIN 1218-AD00, ni el
+> estatuto coreano o los avisos del MOEL, ni la NR-12 en el **Diário Oficial da União**.
+> **No citar a un cliente** la «NR-12 2026» de los blogs comerciales.
+
 
 | Medida | Valor |
 |---|---|

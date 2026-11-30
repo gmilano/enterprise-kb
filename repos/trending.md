@@ -8,7 +8,54 @@ updated: 2026-11-30
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-11-30 — trigésimo pase (latest) — **`ls-remote` sigue el redirect de renombrado**: el portal de existencia de esta KB no distingue un nombre vivo de un nombre histórico
+## 2026-11-30 — trigesimoprimer pase (latest) — **la cima del plano es BSL, y la relicencia tiene SUELO DE VERSIÓN**: 39.711 ★ que no se despliegan sin comprar
+
+> **Plano:** el activo físico (máquina, orden de trabajo, expediente de seguridad).
+> **Virgen medido:** **40 términos en cero** sobre **26.378 líneas**, con cuatro trampas de subcadena
+> cazadas antes de buscar — `EAM` 237→**0**, `Infor` 101→**0**, `LOTO` 14→**0**, `ESG` 172→**5**.
+
+**LA HIPÓTESIS DE ESTE PASE SE REFUTÓ CON LOS FICHEROS Y SE ESCRIBE LA REFUTACIÓN.** Empezó con «la
+capa de telemetría es permisiva y enorme»; las dos plataformas IIoT más estrelladas del mundo son
+**Business Source License 1.1**, leída byte a byte:
+
+| Repo | ★ | Licencia leída del fichero | Lo que permite de verdad |
+|------|---|---------------------------|--------------------------|
+| [thingsboard/thingsboard](https://github.com/thingsboard/thingsboard) | 22.745 | 🔴 BSL 1.1 (**6.844 B**, texto (c) MariaDB Corporation Ab) | Producción gratis sólo con **≤100 dispositivos, UNA organización, UNA instalación**; *Change Date* 4 años. |
+| [emqx/emqx](https://github.com/emqx/emqx) | 16.966 | 🔴 BSL 1.1 (**3.557 B**) | Producción gratis sólo en **UN NODO**; *Change License* Apache-2.0 a los 4 años. |
+
+**T114 — una línea `Licensed Work` de BSL nombra un SUELO DE VERSIÓN.** «version 4.4.0 or later» y
+«Version 5.9.0 or later»: **por debajo del suelo gobierna la Apache-2.0 anterior**, así que
+«ThingsBoard es BSL» es tan falso como «ThingsBoard es Apache». **Leer el suelo, no el nombre** — y
+cotizar ese fork como **adopción de mantenimiento**, nunca como reuso.
+**Afina el detector de la flota:** el pase 11 de retail propuso «NOASSERTION a ~3,6 KB = BSL»;
+emqx cae exactamente ahí (3.557 B) y **thingsboard no** (6.844 B) → **es una familia de 3,5-6,9 KB.**
+
+**T115 — el apéndice de Apache servido como licencia.** `zavora-ai/mcp-scada` sirve **738 B** cuyas
+dos primeras líneas son **idénticas** a las del Apache-2.0 real, pero el cuerpo es sólo el
+*boilerplate* de «cómo aplicar» que incorpora la licencia **por referencia**. **Invierte exactamente
+la refutación del pase 29** («el tamaño no sirve de huella para Apache, lee la cabecera»): aquí la
+cabecera es idéntica y **sólo el tamaño delata**. Las dos reglas se necesitan juntas.
+
+**T116 — `pushed_at` sobreestimó la vida tres veces más:** `ramstk` 2,5 meses (real **2026-08-11**),
+`SuperCMMS` 6 meses, `mcp-scada` 3,5 meses.
+
+**T117 — «asset management» en GitHub es gestión de CARTERAS**, y la cabeza `work order management`
+devuelve robótica escolar FTC (328 ★) y una joyería en PHP en su top-5: **quinta y sexta confirmación
+de que en plano vacío el orden por estrellas ordena lo ajeno**.
+
+**Cadena permisiva que SÍ queda:** `questdb` (Apache-2.0, 17.561 ★) · `FUXA` (MIT, 5.335 ★) ·
+`nanomq` (MIT, 2.671 ★) · `magistrala` (Apache-2.0, 2.663 ★) · `node-opcua` (MIT, 1.676 ★) ·
+`shifu` (Apache-2.0, 1.436 ★) · `ramstk` (**BSD-3**, 58 ★, la única matemática RAMS permisiva).
+
+**Instrumento:** 20 direcciones probadas una a una, licencia leída del fichero en la **rama por
+defecto real** (escalera de 13 nombres), fecha por `git log -1` sobre clon *bare* sin blobs,
+**verificador validado con control negativo deliberado** (repo inexistente → `DEAD`, único del
+conjunto). **Banda MIT estirada a 1.064-1.188 B** (`node-opcua` 5 B por encima del rango confirmado
+tres veces: **se informa, no se recorta**). **AGPL-3.0 a un byte de distancia** desde dos dueños no
+relacionados (34.522 / 34.523). **Una rama por defecto que es un número de versión: `12.0`**
+(`codup/odoo-eam`); **5 de 20 no son `main`**.
+
+## 2026-11-30 — trigésimo pase — **`ls-remote` sigue el redirect de renombrado**: el portal de existencia de esta KB no distingue un nombre vivo de un nombre histórico
 
 > **Plano:** el acuerdo firmado como dato ejecutable (obligación, aviso, renovación, crédito por SLA).
 > **Virgen medido con `grep -oiwF`:** 15 términos en cero sobre 25.685 líneas, con `obligation(s)` 102

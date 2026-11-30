@@ -3592,3 +3592,39 @@ sellar, archivar, demostrar integridad— la oferta permisiva es escasa y decrec
 más fiable viene del regulador o de un estándar público.** El corolario comercial es que el valor
 defendible de un estudio **no está en ejecutar el contrato, está en modelarlo** (Accord Project,
 Apache-2.0) **y en leerlo** (OpenContracts, MIT) — donde la licencia sí permite construir producto.
+
+---
+
+### Tendencia 58 — **La fecha del AI Act se movió y la de máquinas no**, y para una planta la buena es diecinueve meses anterior
+
+El Omnibus Digital —Reglamento (UE) **2026/1744**, texto oficial del **2026-07-08**— modifica el AI
+Act, el Reglamento de seguridad aérea **y el Reglamento de máquinas**, y lleva la IA de alto riesgo
+**incorporada a productos** al **2028-08-02**. El titular que llega al cliente es «aplazaron el AI
+Act». **Pero el Reglamento (UE) 2023/1230 de máquinas se aplica desde el 2027-01-20 y esa fecha no se
+movió**, y su **Anexo I Parte A** mete los componentes de seguridad con **comportamiento total o
+parcialmente autoevolutivo basado en aprendizaje automático** en la vía de **organismo notificado**,
+no de autocertificación. Es la **segunda vez en cuatro pases** que el aplazamiento del AI Act no mueve
+el deber real: en el pase 28 el adelanto lo traía el **derecho laboral**; aquí lo trae el **derecho de
+seguridad del producto**, que además **exige un tercero**. ⚠️ Una fuente de proveedor coloca las
+categorías en el **Anexo III** y otra sigue dando **2027-08-02** (anterior a la modificación):
+conflictos **registrados sin promediar**, y **ninguna fuente primaria del DOUE fue leída**.
+
+### Tendencia 59 — La oferta más visible del plano **se fue a Business Source License**, y la relicencia tiene **suelo de versión**
+
+`thingsboard` (**22.745 ★**) y `emqx` (**16.966 ★**) son **BSL 1.1** leídas del fichero: **39.711 ★
+que no se despliegan a escala sin comprar** —≤100 dispositivos y una instalación en el primer caso,
+**un solo nodo** en el segundo—. Y el matiz que decide la arquitectura: las dos fichas dicen
+**«version 4.4.0 or later»** y **«Version 5.9.0 or later»**, así que **por debajo del suelo gobierna
+la Apache-2.0 anterior**. La oferta permisiva de esta capa **no es una ausencia, es un fork
+congelado con número de versión** — y se cotiza como adopción de mantenimiento. La ruta limpia
+existe y está medida: `nanomq` o `magistrala`, `node-opcua`, `questdb`, `FUXA`.
+
+### Tendencia 60 — **El proveedor abre la medida y se queda el registro**
+
+`IBM/AssetOpsBench` es **Apache-2.0 con 2.539 ★ y commit del 2026-11-24** mientras **Maximo**, el EAM
+de IBM, sigue cerrado. Segunda confirmación tras Workday en el pase 28, y con la misma consecuencia
+comercial invertida respecto de la intuición: **que la vara de medir sea abierta favorece al
+integrador**, porque la discusión sobre si el agente sirve se zanja con una cifra que no es del
+proveedor —hay competición pública en Codabench con **881+ trayectorias**— **y lo que queda por
+vender es el expediente, que es justo lo que no se compra hecho.** El patrón de los tres planos
+seguidos (26, 28, 31) se puede decir en una línea: **la capacidad se regala, la prueba se factura.**

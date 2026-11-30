@@ -4062,3 +4062,82 @@ que tiene el mercado es justamente la que Globant **no** puede convertir en prod
 que `gh api repos/<owner>/<repo>` está **denegado por el scope de la sesión**; este pase añade que
 **el oráculo de reemplazo tampoco es completo**. Con dos oráculos incompletos, la dirección sólo
 queda firme cuando **`ls-remote` da SHA** y **`raw.githubusercontent.com` devuelve el fichero**.
+
+---
+
+## 🏭 Trigesimoprimer pase (2026-11-30) — los cimientos del activo físico: **la cabeza del plano es Business Source License, y la relicencia tiene suelo de versión**
+
+**La hipótesis con la que empezó este pase era que la capa de telemetría es permisiva y enorme. LOS
+FICHEROS DE LICENCIA LA REFUTARON EN LA CIMA**, y se escribe la refutación en lugar de borrarla: las
+**dos plataformas IIoT más estrelladas del mundo son BSL 1.1**, que no es código abierto.
+
+| Repo | ★ | Licencia **leída del fichero** | Commit real | Rama | Lo que la licencia permite de verdad |
+|------|---|-------------------------------|-------------|------|--------------------------------------|
+| [thingsboard/thingsboard](https://github.com/thingsboard/thingsboard) | 22.745 | 🔴 **BSL 1.1** (6.844 B, *texto (c) MariaDB Corporation Ab*) | 2026-11-30 | `master` | *Licensed Work* = **«ThingsBoard platform, version 4.4.0 or later»**. El *Additional Use Grant* limita el uso gratuito en producción a **≤100 dispositivos, UNA organización y UNA instalación**. *Change Date* **cuatro años**. |
+| [emqx/emqx](https://github.com/emqx/emqx) | 16.966 | 🔴 **BSL 1.1** (3.557 B) | 2026-11-30 | `master` | *Licensed Work* = **«EMQX Version 5.9.0 or later»**. *Additional Use Grant* = **un solo nodo** en producción. *Change Date* cuatro años, *Change License* **Apache-2.0**. |
+
+**39.711 ★ de la oferta más visible del plano no se pueden poner a escala en la planta de un cliente
+sin licencia comercial.** Decirlo es el hallazgo: un pase que hubiera leído `topic:iiot` por
+estrellas y confiado en la insignia habría propuesto las dos.
+
+### 🟥 T114 — Una línea `Licensed Work` de BSL nombra un **SUELO DE VERSIÓN**, y por debajo del suelo gobierna la licencia anterior
+
+Las dos fichas dicen **«version 4.4.0 or later»** y **«Version 5.9.0 or later»**. Ambos proyectos
+fueron **Apache-2.0** antes de su suelo. Por tanto **«ThingsBoard es BSL» es tan incorrecto como
+«ThingsBoard es Apache»**: existe un **punto de fork permisivo y tiene número de versión**.
+**La regla: leer el SUELO, no el nombre.** Y el corolario honesto para una propuesta: ese fork es
+legítimo pero **se cotiza como adopción de mantenimiento de un árbol congelado**, nunca como reuso
+(misma disciplina que el fork de Dispatch del pase 26).
+
+**Y afina el detector de la flota.** El pase 11 del KB de retail propuso «NOASSERTION a ~3,6 KB =
+firma de BSL»: **emqx a 3.557 B cae exactamente ahí, pero thingsboard a 6.844 B no**. La firma es una
+**familia de 3,5 a 6,9 KB**, no una banda estrecha.
+
+### La cadena permisiva que SÍ queda, medida y con fecha
+
+| Repo | ★ | Licencia (bytes leídos) | Commit real | Papel en la cadena |
+|------|---|------------------------|-------------|--------------------|
+| [questdb/questdb](https://github.com/questdb/questdb) | 17.561 | Apache-2.0 (11.357 B) | 2026-11-30 | Serie temporal: el almacén donde cae la telemetría. |
+| [frangoteam/FUXA](https://github.com/frangoteam/FUXA) | 5.335 | MIT (1.092 B) | 2026-11-29 | **SCADA/HMI web completo bajo MIT** — la pieza que no se esperaba encontrar permisiva. Huso +01:00. |
+| [nanomq/nanomq](https://github.com/nanomq/nanomq) | 2.671 | MIT (1.091 B) | 2026-11-28 | Broker MQTT de borde, MIT llano. **La salida permisiva de EMQX, y es del mismo ecosistema.** Huso +08:00. |
+| [absmach/magistrala](https://github.com/absmach/magistrala) | 2.663 | Apache-2.0 (10.763 B) | 2026-11-09 | Plataforma IoT completa Apache-2.0: la alternativa estructural a ThingsBoard. |
+| [node-opcua/node-opcua](https://github.com/node-opcua/node-opcua) | 1.676 | MIT (**1.188 B**) | 2026-11-29 | Pila OPC UA en TypeScript; el camino de lectura y escritura a la planta. |
+| [Edgenesis/shifu](https://github.com/Edgenesis/shifu) | 1.436 | Apache-2.0 (11.357 B) | 2026-11-18 | Virtualización de dispositivos sobre Kubernetes. Huso +08:00. |
+| [ReliaQualAssociates/ramstk](https://github.com/ReliaQualAssociates/ramstk) | 58 | **BSD-3-Clause** (1.558 B) | **2026-08-11** | **La única matemática de fiabilidad permisiva del plano**: FMEA/FMECA, RAMS. 58 ★ frente a los 22.745 del tope. Huso −04:00. |
+
+### 🟧 T116 — `pushed_at` sobreestimó la vida por cuarta, quinta y sexta vez, y en este plano **el orden por estrellas es inverso al orden por mantenimiento**
+
+`ramstk` declara `pushed_at` **2026-10-26** y su último commit real es **2026-08-11** (**2,5 meses**);
+`SuperCMMS/Open-Source-CMMS` **2026-05-31** (6 meses); `zavora-ai/mcp-scada` **2026-08-13**
+(3,5 meses). Y el dato que cambia una recomendación: **el MCP de OPC UA más estrellado (31 ★) lleva
+trece meses parado mientras uno de 7 ★ tiene commit del mes pasado.**
+
+### 🟥 T115 — **El apéndice de Apache servido como licencia**: las dos primeras líneas son idénticas a las del texto real, y sólo el tamaño lo delata
+
+`zavora-ai/mcp-scada` sirve **738 B** en la ranura `LICENSE`. Sus dos primeras líneas son
+**byte a byte las del Apache-2.0 auténtico** (`Apache License` / `Version 2.0, January 2004`), pero el
+cuerpo es sólo el *boilerplate* de **«cómo aplicar la licencia»** —el que incorpora el texto **por
+referencia** a `apache.org/licenses/LICENSE-2.0`— más una línea de copyright. **No hay concesión, ni
+cláusula de patentes, ni términos.** Probablemente **sea** una concesión Apache-2.0 eficaz por
+referencia; lo que no es, es la licencia.
+
+**Y ESTO INVIERTE EXACTAMENTE LA REFUTACIÓN DEL PASE 29.** Allí se demostró que *el tamaño del
+fichero no sirve de huella para Apache-2.0, hay que leer la cabecera* (11 ficheros entre 10.758 y
+14.103 B). **Aquí la cabecera es idéntica y sólo el tamaño delata** (738 B frente a 10.758-14.103).
+**Las dos reglas se necesitan juntas: la cabecera clasifica la familia, el tamaño dice si tienes el
+texto.** `NOASSERTION` acertó.
+
+### Notas de instrumento del pase
+
+- **BANDA MIT, OCTAVA INDUSTRIA, Y SE ESTIRÓ 5 BYTES.** 14 ficheros MIT leídos: **1.064-1.188 B**.
+  **`node-opcua` a 1.188 B queda por encima del rango 1.048-1.183 que esta KB confirmó tres veces.**
+  La banda es empírica: **se informa el estiramiento en lugar de recortar el dato.**
+- **AGPL-3.0 a UN BYTE de distancia desde dos dueños no relacionados**: `Grashjs/cmms` **34.522 B** y
+  `AnabasaSoft/MantPro` **34.523 B**.
+- **Apache-2.0: 11.357 B tres veces** (AssetOpsBench, questdb, shifu), 11.358 una (node-opcua modeler)
+  y 10.763 una (magistrala).
+- **UNA RAMA POR DEFECTO QUE ES UN NÚMERO DE VERSIÓN**: la de `codup/odoo-eam` es **`12.0`** — ni
+  `main` ni `master`. Una petición ciega a `/main/LICENSE` habría devuelto 404 y registrado un repo
+  vivo como sin licencia. **5 de 20 ramas por defecto no son `main`.**
+- **El verificador se validó con control negativo deliberado**: un repo inexistente devolvió `DEAD`, y
+  fue el único `DEAD` del conjunto.

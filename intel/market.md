@@ -1261,6 +1261,41 @@ de licencia y de regulador.
 Baker McKenzie, junio 2026; análisis sobre apariencia de autoridad. **No hay sentencia de apelación
 citable**, y eso se dice en la propuesta.)*
 
+#### El límite del activo físico en North America — **el deber no es una ley nueva, es una norma de 1989 que está a punto de reabrirse** (trigesimoprimer pase, 2026-11-30)
+
+**La pieza normativa.** La actualización del estándar de **bloqueo y etiquetado (lockout/tagout)** de
+OSHA figura en la agenda regulatoria como **RIN 1218-AD00**, con **norma propuesta prevista para
+noviembre de 2026**, y su alcance declarado es exactamente el del plano: **interruptores remotos,
+dispositivos de tipo circuito de control y robótica** usados para controlar la energía peligrosa, más
+los **controles basados en computador** para aislarla. Es decir: **si el software puede aislar
+energía.** El estándar vigente es de **1989** y es anterior a la pregunta.
+
+⚠️ **Y aquí va la cautela que vale más que el dato: una entrada en la agenda regulatoria NO es una
+norma propuesta publicada.** Un medio sectorial predice además una versión **recortada y más
+favorable al empleador** — predicción única, no postura oficial. **No se leyeron reginfo.gov ni el
+Federal Register.**
+
+**Lo que hoy es exigible.** **OSHA no tiene estándar específico de robots industriales**: la
+aplicación va por la **cláusula de deber general**, con **ANSI/RIA R15.06-2012** tratada como práctica
+reconocida, y por **29 CFR 1910.147** para la celda robotizada. Para una propuesta eso significa que
+**el expediente se construye contra una práctica reconocida y no contra un texto legal**, que es más
+barato de empezar y más difícil de cerrar.
+
+**Adopción, con el método al lado.** Gartner, sobre **1.303 empresas de ≥50 M USD de ingresos**:
+sólo el **22 %** declara haber escalado IA a varias unidades de negocio. Una serie distinta con
+**más de 120.000 respuestas** (mar-2025 → ene-2026) da sólo **8,6 %** con agentes **en producción**.
+Las dos cifras miden cosas distintas y por eso no se promedian.
+
+**Autoría medida por huso de commit.** `IBM/AssetOpsBench` (−05:00), `ReliaQualAssociates/ramstk`
+(−04:00) y `DougTrier/trier-os` (−05:00): **el banco de pruebas de agentes industriales y la única
+matemática de fiabilidad permisiva del plano son norteamericanos.** La región que construye la vara de
+medir es la que no tiene la obligación datada.
+
+**Oportunidad concreta.** El comprador no es el de cumplimiento: es **el director de planta y el
+responsable de prevención**, y el argumento es **responsabilidad civil y continuidad**, no multa.
+Entrada más barata: el **inventario de activos con función de seguridad** y su clasificación —cuáles
+llevan modelo y cuáles no—, que es el insumo de cualquier cosa posterior y no requiere tocar el PLC.
+
 ### EMEA
 
 - **Regulatory shape: one regime, and the deadline moved.** The **Digital Omnibus on AI,
@@ -2640,6 +2675,46 @@ negocio medibles de la mayoría de sus proyectos de IA en dos años, y el bloque
 ambición, es la capacidad de ejecutar»; WWT: sólo el **12 %** tiene estructuras de gobierno
 dedicadas. **Un entregable con fecha normativa es más vendible que uno con promesa de productividad.**)*
 
+#### El límite del activo físico en EMEA — **la única región con fecha, y es la fecha que NO se movió** (trigesimoprimer pase, 2026-11-30)
+
+**El hallazgo del pase vive aquí.** El **Reglamento (UE) 2023/1230 de máquinas** se aplica desde el
+**2027-01-20** (en vigor desde 2023-07-19; una **corrección de errores** arregló un gazapo previo que
+decía 14 de enero). Su **Anexo I, Parte A** incluye los **componentes de seguridad con comportamiento
+total o parcialmente autoevolutivo basado en aprendizaje automático**, y las máquinas que los
+incorporan: **vía de organismo notificado, no autocertificación.**
+
+**Y la trampa de calendario, que es el dinero del plano.** El **Omnibus Digital** —Reglamento (UE)
+**2026/1744**, texto oficial del **2026-07-08**— modifica el AI Act, el Reglamento de seguridad aérea
+**y el Reglamento de máquinas**, y lleva la IA de alto riesgo **incorporada a productos** al
+**2028-08-02**. El cliente oye «aplazaron el AI Act» y concluye que tiene hasta 2028.
+**LA FECHA DE MÁQUINAS NO SE MOVIÓ: 2027-01-20, DIECINUEVE MESES ANTES, y es la que exige tercero.**
+Los organismos notificados, además, tienen hasta el **2028-01-28** para solicitar designación bajo el
+AI Act, y la guía de despacho recomienda **confirmar capacidad de evaluación con antelación**.
+
+⚠️ **Conflictos registrados sin promediar:** una fuente de proveedor coloca las categorías de IA en el
+**Anexo III** en lugar del Anexo I Parte A (el Anexo I Parte A es la referencia más repetida); otra
+sigue dando **2027-08-02** para maquinaria industrial, **fecha anterior a la modificación**.
+**HUECO DECLARADO Y NO DISIMULADO: ninguna fuente dio rendimiento ni plazos de cola de los organismos
+notificados para máquinas**, que es justo el número que decidiría un plan de proyecto.
+
+**Adopción.** Eurostat, vía nota de política del CESE: la adopción empresarial de IA va de
+**~5 % (Rumanía) a ~42 % (Dinamarca)**. La OCDE: **la mitad** de las pymes encuestadas señala la
+**escasez de competencias** como barrera principal — no la regulación. Verdantix: **65 %** de los
+compradores cita la **seguridad del dato** como freno relevante.
+
+**Autoría medida por huso.** `AnabasaSoft/MantPro` (+01:00, CMMS en español),
+`mwieczorkiewicz/opcua-mcp` (+01:00, Polonia), `albertolantaron/safemachine-ce` (+01:00),
+`frangoteam/FUXA` (+01:00, SCADA MIT) y `node-opcua`: **EMEA escribe el CMMS en español y el único
+intento de marcado CE de máquinas, y los dos son inservibles tal cual** — uno AGPL-3.0 a 10 ★, el otro
+**sin fichero de licencia a 0 ★**. La región con la obligación datada es la que tiene la oferta más
+pobre para cumplirla.
+
+**Oportunidad concreta.** Es la región donde **se vende el expediente, no la eficiencia**: el
+entregable es el **archivo de conformidad del Anexo I Parte A** (Receta 69) con la clasificación de
+qué funciones de seguridad llevan modelo. Y hay una decisión de arquitectura que se toma antes de
+escribir código: **si el expediente no está cerrado, la función de seguridad no lleva modelo** —
+lógica fija y el modelo en recomendación.
+
 ### APAC
 
 - **Regulatory shape: diverging, and binding in several markets.** South Korea's **AI Basic
@@ -3904,6 +3979,53 @@ evaluar sesgo — **la misma lógica de «laboratorio legal» aplica a este plan
 delante de la mayoría de países norteamericanos y europeos** en adopción empresarial de IA; Lenovo
 reporta **96 %** de organizaciones aumentando inversión, **+15 %** de media en 2026. La demanda no es
 el problema en APAC; la **heterogeneidad normativa** sí.)*
+
+#### El límite del activo físico en APAC — **la única región donde el deber es penal y personal** (trigesimoprimer pase, 2026-11-30)
+
+**La pieza normativa, y no tiene equivalente en ninguna otra región de esta KB.** La **Ley de Castigo
+de Accidentes Graves** de Corea (*Serious Accidents Punishment Act*) se aplica plenamente desde
+**ene-2024** a empresas de **≥5 empleados**. La muerte de un trabajador conlleva **≥1 año de prisión o
+multa de hasta 1.000 M KRW**, y la **persona jurídica hasta 5.000 M KRW**.
+
+**El registro de aplicación, que es lo que la vuelve real:** a **mar-2026**, **101 sentencias de
+primera instancia**, de las cuales **6 con prisión efectiva (5,94 %)**, y la más grave **15 años para
+el consejero delegado de Aricell**. En **may-2026** la Comisión de Sentencias del Tribunal Supremo
+**incorporó el delito a sus directrices**, con **penas 1,5 veces más duras por reincidencia en cinco
+años**. Y el criterio judicial de **quién** responde: si la persona **podía dirigir y supervisar
+concretamente** las medidas de seguridad — *recibir informes de seguridad no convierte por sí solo a
+alguien en responsable de la gestión*.
+
+**🔴 Y LA FRASE QUE DECIDE CÓMO SE VENDE ESTO, y viene de una guía de proveedor en coreano fechada en
+sep-2026: adoptar un sistema de gestión de seguridad con IA NO DESCARGA POR SÍ MISMO LA OBLIGACIÓN
+LEGAL.** Su papel tiene que quedar **definido dentro del sistema de gestión de seguridad**. Es la
+negativa escrita de la Receta 71, y la dice la propia capa que vende la herramienta.
+
+**El dato operativo que une la ley con el plano:** la automatización **ha aumentado** el riesgo de que
+el trabajador quede atrapado cuando **el personal de mantenimiento entra en zonas de equipo
+automatizado** — que es el problema de bloqueo y etiquetado **reformulado como problema de agente**.
+
+⚠️ **Conflicto registrado:** un artículo sectorial habla de una «ampliación de 2026» que choca con la
+aplicación plena de **ene-2024** de otras fuentes. **No reconciliado; no se leyeron el estatuto, sus
+decretos de desarrollo ni los avisos del MOEL.**
+
+**Adopción, y es la región que más invierte.** Lenovo (*CIO Playbook*): **96 %** de las
+organizaciones APAC prevé aumentar la inversión en IA, **+15 % de media en 2026**. Forrester: IA
+generativa al **63 %** e **IA predictiva en operaciones de TI al 53 %**, ambas por encima de
+Norteamérica y Europa. IBM sitúa **manufactura** entre sus cinco industrias prioritarias y señala el
+giro de los fabricantes a modelos **«como servicio», entre ellos el mantenimiento predictivo**.
+China: el MIIT publicó una **lista corta de 285 casos típicos de aplicación de IA**, con **fabricación
+automotriz y acero** dentro. Confluent: **49 %** cita **infraestructura insuficiente de datos en
+tiempo real** como barrera — que en este plano es **la** barrera, porque sin telemetría no hay plano.
+
+**Autoría medida por huso.** `nanomq` (+08:00), `Edgenesis/shifu` (+08:00), `kukapay/opcua-mcp`
+(+08:00), `zovo-one/mcp-maintenance-log` (+07:00), `SuperCMMS/Open-Source-CMMS` (+05:30): **el broker,
+el marco de borde y dos de los cinco MCP del plano son de APAC.** La región escribe la plomería.
+
+**Oportunidad concreta.** El comprador es **el consejero delegado y el consejo**, porque la
+responsabilidad es personal y penal, y el entregable es **la prueba de que una persona identificable
+pudo dirigir y supervisar** — exactamente la estructura «capacidad probatoria, no ahorro de tiempo»
+(P66 del KB legal), aquí con **la contraparte siendo el fiscal**. Es la tercera aparición de esa
+estructura en la flota y **la primera donde la sanción es la cárcel**.
 
 ### LATAM
 
@@ -5412,6 +5534,53 @@ resuelta y en parte es gratis—: tomar el contrato firmado (ICP-Brasil o avanza
 sigue siendo la del pase 28: el contrato de exportación** — la empresa LATAM que vende a la UE
 hereda por contrato el archivo cualificado de eIDAS 2 **sin que ninguna norma local se lo pida**.
 
+
+#### El límite del activo físico en LATAM — **el hallazgo medido es que la actualización que todo el mundo vende NO EXISTE** (trigesimoprimer pase, 2026-11-30)
+
+**La regla permanente de la flota disparó y cazó a la capa de proveedores inventando una norma.**
+La **NR-12** (seguridad en el trabajo en máquinas y equipos, Brasil) es la pieza de este plano en la
+región. Su **última modificación oficial es la Portaria MTE nº 344, de 2024-03-21**, y lo único que
+hizo fue **mover las definiciones de normas técnicas** del glosario de la NR-12 a la **NR-01**. Una
+guía que consultó la **página oficial del MTE el 2026-10-18** no encontró **ninguna portaría de 2025
+ni de 2026** que altere la NR-12, y un artículo independiente de **sep-2026** informa lo mismo.
+
+**🔴 Mientras tanto, varios blogs comerciales describen una «NR-12 atualizada 2026»** con distancias de
+seguridad del Anexo I alineadas a **ISO 13857**, **enclavamientos codificados por RFID** y
+**formación LOTO obligatoria** para mantenimiento. **Nada de eso es corroborable en fuente oficial y
+la propia página del MTE lo contradice. Queda registrado como CLAIM NO VERIFICADO y no como dato de la
+KB.** Cuarta vez que esta regla salva un dato: pase 8 (ANVISA y NOM-051), pase 10 (porcentajes de EPR
+en tres de cuatro regiones), pase 11 de retail (jornada laboral) y **ahora NR-12**.
+**No citar umbral, distancia ni fecha de vigencia sin leer el Diário Oficial da União.**
+
+**OFERTA MEDIDA: CERO, Y EN DOS IDIOMAS.** La cabeza `mantenimiento preventivo activos` tiene techo en
+**2 ★** (`MrGarcia6143/mantia-cmms`, **sin licencia**) y el resto son proyectos de estudiante a 0 ★;
+`manutenção ordem de serviço` tiene techo en **4 ★** y es de **2018**, también sin licencia. Y la
+cabeza **`GMAO`** —el término de registro hispano y francófono para CMMS, que esta KB no conocía—
+devuelve **sólo repos muertos o sin licencia** (2017-2024, 2-6 ★). **T97 aplicado y el cero resiste el
+cambio de idioma.**
+
+**Y el dato de autoría que cierra la medición: NO HAY UN SOLO HUSO LATAM EN TODO EL CONJUNTO
+VERIFICADO.** Veinte repositorios, husos de −05:00 a +08:00, y ninguno entre −03:00 y −06:00 con
+contenido de este plano. El CMMS **en español** del plano (`AnabasaSoft/MantPro`) commitea en
+**+01:00**: **es EMEA, no LATAM.** Decirlo es el hallazgo — un cero silencioso se lee igual que
+cobertura.
+
+**Adopción, que es lo contrario de la oferta.** RSM, sobre **más de 400 directivos**: **~40 %** ya está
+implantando IA y **68 % de quienes la adoptan prevé escalarla en 12 meses**, con la **eficiencia** como
+motor principal (**67 %**). Siemens y Latinometrics describen operaciones industriales de la región
+pasando **de pilotos a integración operativa sistémica**. McKinsey Brasil reporta, en **una** operación
+industrial compleja, **+45 % de productividad y −81 % de inventarios** — **caso único, no referencia**.
+**61 %** usa entornos híbridos para cargas de IA. **Globant aparece nombrada entre los proveedores
+activos de la región** en la cobertura revisada.
+
+**LA INVERSIÓN QUE HACE ACCIONABLE LA REGIÓN, y es la misma que el pase 26 encontró en el interruptor:**
+la demanda industrial va por delante de la oferta abierta local, y el deber duro llega **de fuera** —
+por el **contrato de exportación** y por el **Reglamento (UE) 2023/1230** cuando la máquina o el
+componente se vende a Europa a partir del **2027-01-20**. **En LATAM el expediente de máquina segura no
+se compra para obedecer a la ley local: se compra para no perder el contrato europeo.** Entregable
+idéntico a EMEA, **comprador distinto** — director de exportación y gerente industrial, no el de
+prevención. Y una advertencia de proyecto: **reducir el alcance a NR-12 no cubre el Anexo I Parte A**,
+porque son deberes de naturaleza distinta.
 
 ## Posicionamiento Globant
 

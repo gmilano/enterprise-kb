@@ -1868,3 +1868,66 @@ el error inverso: `template-archive` **no está archivado** (`archived=false`, c
 382 ★) — el nombre alude al **formato `.cta` (Cicero Template Archive)**, no a una baja. **Lo que
 está realmente archivado es otra pieza: `accordproject/ergo`** (`archived=true`, último commit
 **2023-04-09**, 171 ★), el DSL de lógica — **3 años y 7 meses muerto**.
+
+---
+
+## 🏭 Trigesimoprimer pase (2026-11-30) — el límite del activo físico: **el agente ya puede escribir en el actuador, y la capa que prueba que la máquina quedó segura no tiene ni licencia**
+
+> **Plano:** qué puede decidir un agente sobre **una máquina** y qué expediente prueba que la máquina
+> quedó segura. Es el primer plano de esta KB que termina en **materia**: los treinta anteriores
+> acaban en un registro, un documento o una persona.
+
+Medido **antes de buscar**, con `grep -oFi` para frases y `grep -oEw` sensible a mayúsculas para
+siglas, sobre **26.378 líneas**: **cuarenta términos en cero** — `EAM` **0 real**, `CMMS` **0**,
+`work order` **0**, `orden de trabajo` **0**, `preventive maintenance` **0**, `MTBF` **0**,
+`MTTR` **0**, `OPC UA` **0**, `FMEA` **0**, `condition monitoring` **0**, `openmaint` **0**,
+`maximo` **0**, `Infor` **0 real**, `machinery regulation` **0**, `2023/1230` **0**, `tagout` **0**,
+`LOTO` **0 real**, `ISO 13849` **0**, `IEC 61508` **0**, `permit to work` **0**,
+`NR-12` **0**, `NOM-004-STPS` **0**, `serious accident` **0** — con `predictive maintenance` **1** y
+`lockout` **1**, ambos prosa suelta.
+
+**EL CONTRASTE ES LA NOTICIA.** El pase 27 construyó el límite del cambio sobre el inventario de
+activos **de TI**, y su artefacto más estrellado fue **NetBox, Apache-2.0, 21.963 ★**. Treinta pases
+saben que existe un router, quién lo aprobó y qué prueba que nada más se movió. **Ninguno preguntó
+nunca por una bomba, un motor o una prensa.** Y hay una pista de que la ausencia es **del objeto y no
+de la palabra**: `failure mode` aparecía **23 veces** y las 23 son modos de fallo **de un agente o de
+una licencia**, ninguna de un equipo. **Esta KB sabía inventariar un router antes de saber
+inventariar una bomba.**
+
+### La capa agéntica del plano — verificada una a una
+
+Licencia **leída byte a byte** del fichero en la **rama por defecto real**; `Commit` es
+`git log -1 --format=%cI` sobre clon *bare* sin blobs (**no** `pushed_at`); estrellas por
+`search/repositories`.
+
+| Agente | Repo | Licencia (leída del fichero) | ★ | Commit real | Qué hace y por qué importa |
+|--------|------|------------------------------|---|-------------|-----------------------------|
+| AssetOpsBench | [IBM/AssetOpsBench](https://github.com/IBM/AssetOpsBench) | Apache-2.0 (11.357 B) | 2.539 | 2026-11-24 | **La pieza del pase.** Banco de pruebas y entorno para agentes de operación de activos industriales: **cuatro agentes de dominio** (IoT, FSMR, TSFM y **generación de órdenes de trabajo**), **140+ consultas en lenguaje natural escritas por humanos**, entorno IoT simulado sobre CouchDB, y comparación **Tool-As-Agent frente a Plan-Executor**. arXiv 2506.03828 (Patel et al., IBM Research). |
+| opcua-mcp (kukapay) | [kukapay/opcua-mcp](https://github.com/kukapay/opcua-mcp) | MIT (1.064 B) | 31 | 2025-10-30 | El MCP de OPC UA **más estrellado** del registro — y **trece meses sin commit**. Expone lectura **y escritura** de nodos. |
+| opcua-mcp (mwieczorkiewicz) | [mwieczorkiewicz/opcua-mcp](https://github.com/mwieczorkiewicz/opcua-mcp) | MIT (1.080 B) | 7 | 2026-10-28 | Cuarta parte de las estrellas del anterior y **un mes de antigüedad en lugar de trece**: en plano vacío el orden por estrellas es **inverso** al orden por mantenimiento. Huso **+01:00** (EMEA). |
+| node-opcua modeler MCP | [node-opcua/node-opcua-modeler-mcp-server](https://github.com/node-opcua/node-opcua-modeler-mcp-server) | Apache-2.0 (11.358 B) | 2 | 2026-11-21 | **Publicado por la propia organización `node-opcua`**, es decir el mantenedor de la pila OPC UA abriendo su propio MCP — misma forma que el conector Apache-2.0 de Workday del pase 28. |
+| mcp-maintenance-log | [zovo-one/mcp-maintenance-log](https://github.com/zovo-one/mcp-maintenance-log) | MIT (1.071 B) | 0 | 2026-10-25 | El **único** MCP del registro cuyo objeto es el **registro de mantenimiento** y no el protocolo. Huso **+07:00** (APAC). |
+| mcp-scada | [zavora-ai/mcp-scada](https://github.com/zavora-ai/mcp-scada) | ⚠️ Apache-2.0 **por referencia** (738 B, **no es el texto**) | 3 | 2026-08-13 | Ver **T115**: sirve el *boilerplate* de «cómo aplicar la licencia», no la licencia. |
+| predictive-maintenance | [kokikwbt/predictive-maintenance](https://github.com/kokikwbt/predictive-maintenance) | MIT (1.070 B) | 177 | 2026-11-10 | Conjuntos de datos y modelos de mantenimiento predictivo mantenidos al día; la capa de ML del plano es la única con historia. |
+
+### La asimetría del plano, y es la tercera confirmación de la misma estructura
+
+**IBM publica el BANCO DE PRUEBAS en Apache-2.0 con 2.539 ★ mientras Maximo, su producto de EAM,
+sigue cerrado.** Es exactamente la forma del pase 28 —Workday publica su conector en Apache-2.0 y el
+artefacto que prueba la licitud tiene 3 ★— y del pase 26 —la capacidad es gratis y el gobierno de la
+capacidad es el producto—. **EL PROVEEDOR ABRE LA MEDIDA Y SE QUEDA EL SISTEMA DE REGISTRO.**
+
+Y para un integrador **eso es buena noticia y hay que decirlo así en la reunión**: la **vara de medir
+es gratuita, pública y comparable** (hay competición abierta en Codabench con **881+ trayectorias** y
+el propio repo declara **250+ usuarios y 500+ agentes enviados**), así que la discusión sobre si el
+agente sirve **se puede zanjar con un número que no es del proveedor**. Lo que el cliente sigue
+teniendo que comprar es **el registro**, y lo que no puede comprar hecho es **el expediente**.
+
+### El modo de fallo de esta categoría, dicho antes de la receta
+
+**OPC UA es un protocolo de ESCRITURA.** Los cinco MCP de arriba ponen una planta al alcance de un
+agente y **ninguno define un estado seguro**: ninguno dice qué pasa si el agente escribe un *setpoint*
+y pierde la sesión a mitad. Es la palabra cara del **art. 14(4)(e)** del AI Act —«seguro», no
+«parada», que el pase 26 dejó resuelta en unidades de orquestación y **explícitamente sin resolver
+para planta física**— aterrizando por primera vez en **un actuador**. La Receta 71 la cierra en
+unidades de este plano.
