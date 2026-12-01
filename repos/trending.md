@@ -1,14 +1,30 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 📈 Repos trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-11-30 — trigesimosegundo pase (latest) — **la matemática de la pérdida es permisiva y real; el sistema de registro de la reclamación NO EXISTE** — y «claims» en GitHub significa JWT, parcelas de Minecraft y patentes
+## 2026-12-01 — trigesimotercer pase (latest) — **copyleft 6 de 6 y cero permisivos; y la etiqueta de la API falló en las DOS direcciones sobre un eje nuevo: no «¿es open source?» sino «¿qué exige la concesión?»**
+
+- **`freedomofpress/securedrop`** — 3.899 ★, API `NOASSERTION`, **fichero AGPL-3.0 corriente y usable** (34.629 B `f89cc87755a0`). Causa: un encabezado de copyright de dos líneas **antepuesto sobre la línea de título**, que cae en la línea 4.
+- **`onionshare/onionshare`** — 7.249 ★, API `NOASSERTION`, **fichero GPL-3.0** (35.285 B `00209f6e6b6e`). **Mismo mecanismo, segunda instancia independiente en la misma ventana**: título en la línea 6 tras una nota de terceros y `Copyright (C) 2014-2026 Micah Lee, et al.`.
+- **`globaleaks/globaleaks-whistleblowing-software`** — 1.530 ★, API **`AGPL-3.0` limpia**, y el fichero trae **117 líneas de términos adicionales §7(b)/§7(c)** (41.172 B `0492c2f65ef0`; 778 líneas vs 661 canónicas): atribución «Powered by GlobaLeaks» en **cada pantalla**, retirarla exige **consentimiento escrito**, y un **Modified Material Notice** que a los **6 meses sin actualizar** debe pasar a decir *«might include security vulnerabilities»*.
+
+→ **El repo de etiqueta alarmante es el entregable; el de etiqueta limpia es el que carga la obligación.** Y la dirección peligrosa es la limpia: nadie audita un `AGPL-3.0`.
+
+→ Por primera vez en esta flota el `NOASSERTION` queda **explicado y no solo registrado**: basta **antepone un encabezado de copyright sobre la línea de título canónica**. Dos instancias aquí. En automotive la misma etiqueta dio BSL-1.1, «all rights reserved» y propietaria de Quectel; en education, MIT y LGPL.
+
+**Cadena canónica, ahora en TRES industrias:** Apache-2.0 `11.358 B cfc7749b96f6` → `k-sandhu/vannor` (ya registrado en automotive para `driver-hours`, `traccar`, `nadir-core`, y en education para `traccar` y `timefold`): **3 industrias, 8 repos**. GPL-3.0 `35.149 B 3972dc9744f6` → `openwhistle/OpenWhistle`, **hash idéntico** al de `mbolaric/esm-parser` y `lfeabreu/cronotacografoAPI` en automotive: **3 industrias, 3 continentes**.
+
+**Un test de licencia que la regla del pase 19 NO pasa:** `crewAIInc/crewAI` (1.055 B `28868731966f`) **no tiene línea de título** — abre con el titular y pasa a `Permission is hereby granted`. La regla «título + titular» devuelve vacío. → **título, titular, O cláusula de permiso.**
+
+**AGPL-3.0 en cinco estados de bytes**, dos de ellos de **mismo tamaño y hash distinto** (34.520 `76a97c878c9c` vs 34.520 `57c8ff33c9c0`), y un tercero que comparte tamaño con el `OCA/fleet` de automotive (34.523) con hash distinto. Ni etiqueta ni bytes identifican una concesión.
+
+## 2026-11-30 — trigesimosegundo pase — **la matemática de la pérdida es permisiva y real; el sistema de registro de la reclamación NO EXISTE** — y «claims» en GitHub significa JWT, parcelas de Minecraft y patentes
 
 > **Plano:** el límite del siniestro (quién paga, y qué expediente lo prueba).
 > **Virgen medido ANTES de buscar:** **32 términos en cero** sobre **26.573 líneas** — `underwrit`,

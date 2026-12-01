@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 📡 Tendencias — Enterprise
@@ -3734,3 +3734,35 @@ retirada (*recall*) a los desarrolladores de software de IA**, en contexto de ve
 la fuente es una nota de prensa y **el ministerio no ha publicado a quién alcanzaría ni cómo se
 repartiría la responsabilidad** entre fabricante y proveedor de software. **No citarlo a un cliente
 como obligación vigente.**
+
+## Trigesimotercer pase — 2026-12-01 — tendencias 64-66: el año en que la pregunta dejó de ser **«¿quién paga cuando el agente falla?»** y pasó a ser **«¿por qué canal se entera la empresa, y quién tiene derecho a NO ser leído?»**
+
+### Tendencia 64 — **El canal de denuncia adelantó al deber que denuncia**
+
+El Digital Omnibus on AI, **Reglamento (UE) 2026/1744, en vigor el 27-jul-2026**, aplazó las obligaciones de alto riesgo autónomas del Anexo III del **2-ago-2026 al 2-dic-2027**, y las embarcadas del Anexo I del 2-ago-2027 al **2-ago-2028**. **No** se aplazaron: el art. 50 de transparencia (aplicable desde el **2-ago-2026**), las obligaciones de GPAI, ni las potestades de multa de la Comisión (desde el **2-ago-2026**). El periodo de gracia del marcado de agua legible por máquina para sistemas preexistentes **termina el 2-dic-2026** — es decir, **mañana**.
+
+Y según una fuente secundaria el Omnibus **no modificó el art. 87**.
+
+→ **Resultado estructural: el canal protegido por el que se denuncian las infracciones de alto riesgo está VIVO, mientras las obligaciones de alto riesgo que denuncia aún no son exigibles.** Un engagement que secuencie «montamos gobernanza cuando el deber muerda (dic-2027)» deja el canal recibiendo denuncias de IA durante **un año largo sin ruta de triaje**, y cada una de ellas con protección frente a represalias desde el primer día.
+
+→ **Discrepancia registrada, no resuelta:** varias piezas de tendencias de 2026 (incluidas las que esta KB encontró en la pasada general de este mismo pase) siguen afirmando que las obligaciones de alto riesgo **empiezan en agosto de 2026**. Esa lectura queda **superada** por el Omnibus. Se imprime el conflicto porque la fuente primaria no se pudo leer (ver defecto de red).
+
+### Tendencia 65 — **La confidencialidad invierte el instinto RAG: el valor está en los METADATOS, y el cuerpo es lo que NO se le da al modelo**
+
+El deber nuclear de la 2019/1937 es la **confidencialidad de la identidad del denunciante**. Eso coloca a este plano en contra del reflejo habitual de un estudio de IA, que es indexar el corpus y preguntarle.
+
+Lo que se midió: el único artefacto agéntico MIT del plano (`ethicsportal/plugins`) **declara por escrito que no expone contenido de denuncia** — ni descripciones, ni mensajes, ni notas, ni adjuntos, ni identidades. Y el trabajo de alto valor sobrevive entero a esa amputación: **la aritmética de plazos** (acuse ≤ 7 días, respuesta ≤ 3 meses), el encaminamiento por categoría, la detección de **conflicto de interés del gestor asignado**, el cómputo de la **ventana de presunción de represalia** (en Japón, un año) y el expediente de que el canal funcionó.
+
+→ **La frontera de este plano no es «el agente calcula, el humano emite»** (pase 19 de education, pase 19 de automotive). Es **«quién tiene derecho a NO ser leído»**: el agente opera sobre el sobre, nunca sobre la carta. Un LLM sobre cuerpos de denuncia es la única cosa que un engagement de este plano **no debe embarcar por defecto**.
+
+→ Y hay una presión nueva en la dirección contraria, medida y nombrada: fuentes de consultoría reportan **denuncias generadas con chatbots** — largas, vagas e inverosímiles — saturando las líneas, con la trampa de que cualquier paso que parezca represalia sigue siendo arriesgado **aunque la denuncia resulte infundada**. Es decir: el triaje automático se vuelve más necesario justo donde menos se le puede dar de leer.
+
+### Tendencia 66 — **Lo que el regulador publica decide si hay ecosistema; lo que el deber PROTEGE decide cómo se licencia**
+
+El pase 19 de automotive dejó la lección «**el formato publicado es el foso**»: la oferta open source sigue al artefacto que publica el regulador — un **formato de fichero** (.DDD) produjo 8 repos permisivos; un **registro** de dispositivos (NA) produjo nada; una **puerta de certificado** (India) produjo un SDK propietario.
+
+Este plano es el caso de control que a esa regla le faltaba: un regulador que **no publica ni formato ni registro, solo un PROCEDIMIENTO y una PROTECCIÓN** (canal, acuse, respuesta, confidencialidad, no represalia). Resultado medido: ecosistema **real pero poco profundo** — 4 implementaciones creíbles, más que el cero del registro de NA, muchísimo menos que los 8 permisivos del formato .DDD. Mecanismo: un procedimiento **cualquiera puede implementarlo**, así que los voluntarios lo implementan; pero un procedimiento **no tiene objetivo de conformidad**, así que nadie puede afirmar que su implementación es *correcta*, y los proyectos compiten en **confianza** en vez de en conformidad.
+
+→ **Y de ahí sale la mitad que automotive no podía ver: la confianza se defiende con copyleft y atribución, no con licencias permisivas.** Un deber de formato produce **librerías permisivas** (la corrección es demostrable, el valor está en el parser, regalarlo no cuesta reputación). Un deber de **confidencialidad** produce **AGPL + términos de atribución**, porque el activo del mantenedor es su reputación de no filtrar, y una licencia permisiva permitiría a cualquiera embarcar un fork indigno de confianza **bajo un nombre de confianza**. Los términos §7(b)/§7(c) de GlobaLeaks son exactamente esa defensa escrita: atribución obligatoria en cada pantalla, y un fork desatendido obligado a **autodenunciarse como potencialmente vulnerable**.
+
+→ **Refinamiento de la lección, enunciado para la flota:** *el artefacto que publica el regulador fija **si existe** oferta abierta; el bien que protege el deber fija **cómo se licencia** esa oferta.* Corolario operativo, y es el que cambia una propuesta: **en todo plano cuyo deber nuclear sea confidencialidad o integridad reputacional, «céntrate en MIT/Apache/BSD» es una instrucción insatisfacible, y hay que decirlo antes de prometer un entregable propietario.**

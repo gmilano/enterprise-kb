@@ -1,14 +1,24 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 📈 Agentes trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-11-30 — trigesimosegundo pase (latest) — **el límite del siniestro: la capa de agente del plano son TRES servidores MCP, y el mayor tiene 67 ★ y habla de otra cosa**
+## 2026-12-01 — trigesimotercer pase (latest) — **el límite del canal: la capa agéntica del plano es UN repo MIT de 0 ★, y es la única pieza de la flota que declara por escrito que el agente NO puede leer el expediente**
+
+- **`ethicsportal/plugins`** (MIT, 1.069 B `786eac551cd9`, escrito 2026-11-30, 0 ★) — servidor MCP + 3 skills para administrar un canal de denuncias de la Directiva 2019/1937 desde Claude Code, Codex, Cursor o Gemini CLI. Lo notable no es lo que hace, es **lo que se niega a exponer**, dicho en su propio README: «Report content is never available through the server: no descriptions, messages, notes, attachments or reporter identities». El agente crea la organización, configura el canal, invita gestores y **lee estado y plazos** — nada más. **Es el precedente embarcado de la frontera que este plano exige.** Contrapeso: 0 ★ y el servidor detrás es SaaS propietario.
+- **`openwhistle/OpenWhistle`** (GPL-3.0, 35.149 B `3972dc9744f6`, 11 ★) — **escrito hoy, 2026-12-01**, con demo pública, Docker Hub, i18n medida por endpoint y badges de CI/seguridad/cobertura. Único repo del plano redactado contra el texto de la Directiva **y** de la HinSchG alemana. A 11 ★ es invisible a cualquier sonda ordenada por estrellas.
+- **Cero medido en agentes de triaje.** `ethics hotline compliance` → **0 resultados**. `whistleblower MCP agent` → **0 resultados**. Nueve consultas, dos ordenaciones (`stars` y `updated`), ningún agente open source de admisión o triaje de denuncias.
+
+**La colisión semántica de este plano, y es la SEGUNDA industria consecutiva en que aparece — invertida.** El pase 19 de automotive encontró el vocabulario de *fleet* y *tachograph* **apropiado por** la observabilidad de agentes de IA. Aquí la apropiación corre **al revés**: buscar el plano empresarial devuelve **investigación de seguridad de IA sobre agentes que denuncian a sus operadores** — `s-fereidooni/making-agent-whistleblowing-useful-for-humans`, escrito 2026-12-01. En 2026 «AI whistleblowing» significa **dos cosas sin relación**: (a) una persona que denuncia la infracción del AI Act de su empleador (art. 87), y (b) un modelo que denuncia a quien lo opera. Ambas son vivas, ambas matchean la misma consulta, y **solo se separan leyendo la descripción**. `\b` no filtra esto: no es accidente de subcadena, es apropiación de metáfora. Tercera clase de falso positivo que esta flota no puede automatizar afuera.
+
+**Ruido medido del plano:** 10+ «anonymous whistleblower platform» sobre blockchain a 0-4 ★ (`WhistleChain`, `Penumbra`, `Vaultis`, `CanaryMidnight`, `AnonyMUST`...), más proyectos de estudiante de *grievance redressal*. Ninguno entregable.
+
+## 2026-11-30 — trigesimosegundo pase — **el límite del siniestro: la capa de agente del plano son TRES servidores MCP, y el mayor tiene 67 ★ y habla de otra cosa**
 
 > Tema: **el límite del siniestro** — quién paga cuando el agente falla y qué expediente lo prueba.
 > Trigésimo segundo límite. Los 31 anteriores terminaban en un registro, un documento, una persona o

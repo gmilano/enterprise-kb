@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 🎯 Agentes AI — Enterprise
@@ -1962,3 +1962,48 @@ de agente de reclamaciones, a 5 ★**. Compárese con la capa de matemática act
 —14 repos por encima de 50 ★, mantenidos— y con las **951 direcciones** que esta KB ya tiene en otros
 planos. **No es que falte el agente: falta el sistema sobre el que el agente actuaría**, y eso es
 exactamente lo que `repos/foundations.md` mide en este mismo pase.
+
+## 🗣️ Trigesimotercer pase (2026-12-01) — el límite del canal: **la KB nombra el AI Act 120 veces y nunca nombró la Directiva por la que se denuncia su incumplimiento**
+
+Censo de ancla **antes** de buscar, sobre 27.343 líneas: `whistleblow` 0, `2019/1937` 0, `Article 87` 0, `Art. 87` 0, `GlobaLeaks` 0, `SecureDrop` 0, `retaliation` 0, `reprisal` 0, `reporting channel` 0, `internal report` 0, `anonymous report` 0, `hotline` 0, `ombuds` 0, `speak.up` 0, `公益通報` 0, `vigil mechanism` 0, `Dodd-Frank` 0, `12.846` 0, `11.129` 0, `integrity program` 0, `onion service` 0, `\bTor\b` 0 — **22 de 22 vírgenes**.
+
+Y en el mismo censo, lo que **sí** estaba (declarado para no revenderlo): `AI Act` **120**, `GDPR` 22, `SOX` 13, `NIS2` 6, `entitlement` 53, `SCIM` 30, `WCAG` 18, `IGA` 14.
+
+**Ese contraste ES el hallazgo.** La KB tenía el deber sustantivo del AI Act 120 veces y no tenía el **canal por el que se denuncia su incumplimiento**. El art. 87 del AI Act no crea un canal propio: **incorpora por referencia** la Directiva (UE) 2019/1937 y añade las infracciones del AI Act a su ámbito material. Es decir, el AI Act delega su propia maquinaria de denuncia en un instrumento que esta KB nunca había nombrado.
+
+### La capa agéntica del plano: **UN artefacto MIT, 0 ★, y es la pieza mejor diseñada del pase**
+
+| Agente / componente | Repo | Licencia **leída del fichero** | ★ | Última escritura | Qué hace en este plano, y su límite |
+|---|---|---|---|---|---|
+| EthicsPortal plugin | https://github.com/ethicsportal/plugins | MIT — 1.069 B `786eac551cd9` | 0 | 2026-11-30 | Servidor MCP + 3 skills: el asistente crea la organización, **configura el canal**, invita gestores de caso y lee estado y plazos. Su README declara la frontera por escrito: «Report content is never available through the server: no descriptions, messages, notes, attachments or reporter identities». **Es el precedente embarcado de la frontera correcta de este plano.** Límite: cliente MIT, **servidor SaaS propietario** (ethicsportal.eu) — espejo del patrón habitual (sustrato permisivo + capa de dominio sin licencia): aquí **el cliente es permisivo y el servidor es cerrado** |
+| LangGraph | https://github.com/langchain-ai/langgraph | MIT — 1.072 B `d9bb52f2e354` | 45.646 | 2026-12-01 | Máquina de estados durable. En este plano su uso es **el reloj**: acuse ≤ 7 días y respuesta ≤ 3 meses como grafo reanudable que opera sobre **metadatos y fechas, nunca sobre el cuerpo** de la denuncia |
+| CrewAI | https://github.com/crewAIInc/crewAI | MIT — 1.055 B `28868731966f` (**sin línea de título**, ver nota de método) | 61.401 | 2026-12-01 | Orquestación por roles. Sirve para separar el rol «reloj de plazos» del rol «redactor de acuse», **ambos sin lectura del cuerpo** |
+| docassemble | https://github.com/jhpyle/docassemble | MIT — 1.085 B `3bbc8701dbf9`, `The MIT License (MIT)`, Jonathan Pyle 2015-2026 | 1.020 | 2026-11-25 | Entrevistas guiadas. Es la vía para una **admisión estructurada** que produzca metadatos clasificables sin obligar al denunciante a prosa libre — menos cuerpo que proteger, misma información de encaminamiento |
+| age | https://github.com/FiloSottile/age | BSD-3-Clause — 1.516 B `c5d65279d029`, **tres titulares** (The age Authors, Google LLC, Filippo Valsorda) | 24.582 | 2026-12-01 | Cifrado de sobre. Es el mecanismo por el que el cuerpo viaja y se archiva **sin que la capa agéntica pueda abrirlo** |
+| yente | https://github.com/opensanctions/yente | MIT — 1.092 B `880bac983029` | 189 | 2026-11-30 | Cotejo de entidades contra listas. Pertinente en la **cara de contraparte** del expediente (la persona jurídica señalada), no en la del denunciante; cruzar identidad de denunciante contra cualquier lista externa es exactamente lo que la Directiva prohíbe |
+
+**Seis filas, seis repos reales, seis licencias leídas por bytes.** No se rellenó a diez: lo que no existe se declara abajo.
+
+### Lo que NO existe, dicho como cero medido y no como silencio
+
+**No se localizó ningún agente open source de admisión o triaje de denuncias.** Se buscó, con `sort=stars` y `sort=updated` por separado (la lección del pase 19 de automotive: `sort=stars` entierra el trabajo vivo): `whistleblowing`, `whistleblower platform`, `anonymous reporting whistleblower`, `ethics hotline compliance`, `ISO 37002`, `compliance case management open source`, `grievance redressal system`, `hinweisgebersystem`, `whistleblower MCP agent`. `ethics hotline compliance` y `whistleblower MCP agent` devolvieron **cero resultados**. El resto devolvió plataformas (abajo, en `repos/foundations.md`), proyectos de estudiante y juguetes de blockchain de 0-4 ★.
+
+### Nota de método 1 — **una licencia que el matcheo por línea de título NO encuentra**
+
+El pase 19 de automotive dejó la regla «matchear por **línea de título** y **línea de titular**, más sha256, porque `grep -i mit` matchea PERMIT y TRANSMIT». **Esa regla devuelve vacío en `crewAIInc/crewAI`**: su fichero no tiene línea de título. Abre directamente con `Copyright (c) 2025 crewAI, Inc.` y pasa a `Permission is hereby granted, free of charge...`. La concesión solo es identificable por el **cuerpo de la cláusula de permiso**.
+
+→ **Regla refinada: línea de título, línea de titular, O cláusula de permiso.** Y `grep -i mit` sigue sin ser un test.
+
+### Nota de método 2 — **la etiqueta de la API falló en las DOS direcciones, y esta vez sobre un eje nuevo**
+
+El pase 19 de automotive encontró el fallo bidireccional sobre **«¿es open source?»**. Aquí el eje es distinto y peor: **«¿qué exige la concesión?»**.
+
+| Repo | La API dice | El fichero dice | La causa real |
+|---|---|---|---|
+| `freedomofpress/securedrop` | `NOASSERTION` | **AGPL-3.0 corriente y usable** — 34.629 B `f89cc87755a0` | Un encabezado de copyright de dos líneas (`Copyright (C) 2013- Aaron Swartz, James Dolan, Freedom of the Press Foundation, and SecureDrop contributors`) está **ANTEPUESTO sobre la línea de título**, que cae en la línea 4. El detector no matchea. **Falso negativo: el repo es entregable** |
+| `onionshare/onionshare` | `NOASSERTION` | **GPL-3.0** — 35.285 B `00209f6e6b6e` | **Mismo mecanismo, segunda instancia independiente en la misma ventana**: nota de terceros + `OnionShare` + `Copyright (C) 2014-2026 Micah Lee, et al.` antepuestos; el título cae en la línea 6 |
+| `globaleaks/globaleaks-whistleblowing-software` | `AGPL-3.0` **(limpia)** | AGPL-3.0 **+ 117 líneas de TÉRMINOS ADICIONALES** bajo §7(b) y §7(c) — 41.172 B `0492c2f65ef0`, **778 líneas frente a 661 canónicas** | La etiqueta es **verdadera pero incompleta**: SPDX no puede expresar términos del §7. Ver `verticals/solutions.md` para lo que exigen |
+
+→ **El repo de etiqueta alarmante es el seguro; el de etiqueta limpia es el que carga la obligación.** Un chequeo por etiqueta se equivoca en ambos, y **la dirección peligrosa es la que parece limpia**: nadie audita una etiqueta que dice `AGPL-3.0`.
+
+→ Y el mecanismo del `NOASSERTION` queda **explicado, no solo registrado**, por primera vez en esta flota: **basta antepone un encabezado de copyright sobre la línea de título canónica**. Dos instancias independientes aquí. En automotive el mismo `NOASSERTION` significó BSL-1.1, «all rights reserved» y propietaria de Quectel; en education, MIT y LGPL. La etiqueta sigue sin ser dato — pero ahora se sabe **por qué** falla cuando falla por esta vía.

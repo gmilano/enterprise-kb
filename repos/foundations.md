@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 🏗️ Repos fundacionales — Enterprise
@@ -4367,3 +4367,48 @@ protocolo git, nunca por un HEAD de HTTP a la página.** Es la misma clase de er
 oráculo falla en **todos** los casos, lo que es más seguro de detectar y más fácil de no notar si no
 se ejecuta un control negativo. **Decimotercera forma registrada de equivocarse al verificar una
 dirección, y la única que invalida una instrucción explícita del encargo.**
+
+## 🗣️ Trigesimotercer pase (2026-12-01) — los cimientos del canal: **copyleft 6 de 6, CERO permisivos, y la causa no es casualidad sino el deber que protegen**
+
+Siete repos reales del plano, **todas las licencias leídas del fichero con sha256**, todas las URLs resueltas con `git ls-remote`.
+
+| Repo | Licencia **leída del fichero** | ★ | Última escritura | Qué es, y qué aporta de cimiento |
+|---|---|---|---|---|
+| https://github.com/freedomofpress/securedrop | **AGPL-3.0** — 34.629 B `f89cc87755a0` (API: `NOASSERTION`, falso negativo) | 3.899 | 2026-11-28 | El más estrellado del plano. Sistema de buzón para fuentes, pensado para prensa y endurecido a lo largo de una década; su modelo de amenaza es **el único del plano que asume un adversario estatal**. Linaje Aaron Swartz / James Dolan / Freedom of the Press Foundation |
+| https://github.com/globaleaks/globaleaks-whistleblowing-software | **AGPL-3.0 + términos adicionales §7(b) y §7(c)** — 41.172 B `0492c2f65ef0`, 778 líneas vs 661 canónicas | 1.530 | 2026-11-27 | **La zona de aterrizaje creíble para una empresa**, y la única que se presenta explícitamente como instrumento de cumplimiento de la 2019/1937 e ISO 37002. Figura en el catálogo de OSS de la Comisión Europea. **Sus términos del §7 deciden la forma del engagement — ver `verticals/solutions.md`** |
+| https://github.com/freedomofpress/securedrop-workstation | **AGPL-3.0** — 34.520 B `57c8ff33c9c0` | 189 | 2026-11-30 | Entorno Qubes para el manejo de envíos por parte del receptor. Es la mitad que casi nadie presupuesta: **el puesto desde el que se LEE la denuncia** |
+| https://github.com/scidsg/hushline | **AGPL-3.0** — 34.523 B `8486a10c4393` | 140 | 2026-11-14 | Líneas de aviso cifradas extremo a extremo, multi-inquilino y de despliegue ligero. Es el escalón realista para una organización que no puede operar Qubes |
+| https://github.com/freedomofpress/securedrop-client | **AGPL-3.0** — 34.520 B `76a97c878c9c` | 59 | 2026-11-30 | GUI Electron para el periodista/gestor. **Mismo tamaño que `securedrop-workstation` y hash distinto** (ver nota de bytes) |
+| https://github.com/openwhistle/OpenWhistle | **GPL-3.0** — 35.149 B `3972dc9744f6` | 11 | **2026-12-01** | El único repo del plano **escrito explícitamente contra la Directiva 2019/1937 y la HinSchG alemana**, con demo pública, Docker, i18n medida por badge y CI/seguridad/cobertura. 11 ★ y **escrito hoy**: es la capa joven que `sort=stars` entierra |
+| https://github.com/onionshare/onionshare | **GPL-3.0** — 35.285 B `00209f6e6b6e` (API: `NOASSERTION`, falso negativo) | 7.249 | 2026-11-30 | No es software de denuncia, es **el transporte**: servicio onion efímero para entregar el adjunto sin infraestructura propia ni cuenta |
+
+### Adyacentes permisivos (sirven al expediente, no al canal)
+
+| Repo | Licencia leída | ★ | Última escritura | Nota |
+|---|---|---|---|---|
+| https://github.com/k-sandhu/vannor | **Apache-2.0** — 11.358 B `cfc7749b96f6` | 1 | 2026-07-24 | AML on-premise, cribado de sanciones con yente + OpenSanctions. Permisivo y joven |
+| https://github.com/guiIhermevieira/sentinel | **SIN FICHERO DE LICENCIA** (probado en 3 ramas × 9 nombres) | 11 | 2026-09-22 | Monitorización de transacciones AML con motor de reglas agnóstico. **No entregable mientras no tenga concesión** |
+
+### El hallazgo de licencia, dicho sin adornos
+
+**La capa de canal de este plano es copyleft 6 de 6: cinco AGPL-3.0 y dos GPL-3.0. CERO permisivos.** No hay una sola opción MIT / Apache-2.0 / BSD en la capa que importa. Los únicos MIT localizados en todo el plano son (a) `ethicsportal/plugins`, 0 ★, cliente de un SaaS propietario, y (b) juguetes de blockchain de 0-4 ★.
+
+**El mandato «centrarse en MIT / Apache 2.0 / BSD» es estructuralmente insatisfacible en este plano.** Se dice aquí explícitamente en vez de listar repos copyleft como si fueran *drop-in*, que es el modo en que una tabla de cimientos se convierte en una promesa falsa en una propuesta.
+
+### Nota de bytes — **AGPL-3.0 apareció en CUATRO estados distintos y dos comparten tamaño**
+
+| Estado | Bytes | sha256 (12) | Repo |
+|---|---|---|---|
+| Canónico | 34.520 | `76a97c878c9c` | `securedrop-client` |
+| Canónico, **mismo tamaño / hash distinto** | 34.520 | `57c8ff33c9c0` | `securedrop-workstation` |
+| Canónico con `https://fsf.org` | 34.523 | `8486a10c4393` | `hushline` |
+| Encabezado antepuesto | 34.629 | `f89cc87755a0` | `securedrop` |
+| **+117 líneas de términos §7** | 41.172 | `0492c2f65ef0` | `globaleaks` |
+
+Y el pase 19 de automotive registró `OCA/fleet` en **34.523 B `0d96a4ff68ad`** — **mismo tamaño que `hushline` aquí, hash distinto**. → Reconfirmado, ahora con cinco estados de una sola etiqueta: **ni la etiqueta ni el conteo de bytes identifican una concesión.**
+
+### Controles de cadena canónica — **la cadena cruza una TERCERA industria**
+
+- **Apache-2.0 `11.358 B cfc7749b96f6`** → `k-sandhu/vannor` aquí. Automotive lo registró para `rucinpk/driver-hours`, `traccar/traccar` y `nadirnet/nadir-core`; education para `traccar` y `timefold`. → **3 industrias, 8 repos.**
+- **GPL-3.0 `35.149 B 3972dc9744f6`** → `openwhistle/OpenWhistle` aquí. Automotive registró el **hash idéntico** para `mbolaric/esm-parser` (librería .DDD italiana) y `lfeabreu/cronotacografoAPI` (consulta INMETRO brasileña). → **3 industrias, 3 repos, 3 continentes.**
+- **GPL-3.0 NO idéntico**: `onionshare` 35.285 B `00209f6e6b6e` frente a esos 35.149 B — misma etiqueta, **136 bytes de diferencia**, y los 136 son el encabezado antepuesto.

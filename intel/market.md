@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 🗺️ Mapa de mercado — Enterprise
@@ -32,6 +32,21 @@ updated: 2026-11-30
 > automated-decision duties), and the EMEA finding that the region's only interface-layer
 > project is **archived**. Caveat strengthened: GitHub's `users/{org}` endpoint is refused from
 > this session, so no region-origin claim in this pass rests on repository metadata.
+
+
+> ### ⚠️ Advertencia de grado de fuente — pase 33 (2026-12-01), plano del canal de denuncia
+>
+> **NO SE LEYÓ NI UN TEXTO REGULATORIO PRIMARIO EN ESTE PASE. Sexto pase consecutivo con este defecto.**
+> `eur-lex.europa.eu`, `www.sec.gov`, `www.planalto.gov.br`, `www.caa.go.jp`, `www.mca.gov.in` y
+> `www.globaleaks.org` devuelven **HTTP 000** por el proxy (verificado con `curl` en este pase).
+> `github.com` y `raw.githubusercontent.com` **sí** resuelven, y por eso **licencias, bytes, sha256,
+> estrellas y fechas de escritura son de primera mano**, mientras **toda fecha, cifra y cita legal de
+> este plano es de GRADO SECUNDARIO**.
+>
+> Donde las fuentes discrepan **se imprime la discrepancia en vez de resolverla**: la fecha de entrada
+> en vigor japonesa, el conflicto de los premios de la SEC del Q1 FY2026, y las tres cifras operativas
+> europeas (7 días / 3 meses / 50 empleados) que **una búsqueda devolvió explícitamente como NO
+> encontradas** y que aquí van marcadas como secundarias, no como dato.
 
 ## The 2026 frame in one paragraph
 
@@ -1340,6 +1355,22 @@ propiedad de la PI**: ése es el hueco que este paquete llena.
 **Hueco declarado de esta región:** no se encontró material sobre **Canadá ni México** en este plano
 —la AIDA canadiense no está en vigor y no se buscó norma provincial—, de modo que **lo de arriba es
 EE. UU.**, y así debe citarse.
+
+#### El límite del canal en NORTH AMERICA — **no hay mandato de canal: hay un PROGRAMA DE RECOMPENSA, y por eso no hay nada que implementar** (trigesimotercer pase, 2026-12-01)
+
+**El diseño regulatorio de NA en este plano es incentivo, no procedimiento**, y eso explica por sí solo el cero de oferta abierta.
+
+- El instrumento es el **programa de denunciantes de la SEC bajo Dodd-Frank**: paga un porcentaje de lo recaudado. No obliga a la empresa a tener un canal interno con plazos; obliga a **nadie** a construir software.
+- Cifras 2026 (secundarias, orden de magnitud): **más de 2.200 M USD** adjudicados desde el inicio del programa; un premio de **más de 50 M USD el 7-abr-2026**; otro de **20 M USD** en jun-2026; el número de premios del **primer semestre de 2026 ya supera todo el año natural 2025**, pero **sin mega-premios** del tamaño de años anteriores.
+- **Conflicto de fuentes impreso y no resuelto:** una fuente afirma que la SEC **denegó las 24 solicitudes** del primer trimestre del año fiscal 2026 — lo que choca con los premios de abril y junio dentro del mismo año fiscal. Otra da **88 M USD** para el FY2026 en un post de agosto-2026, es decir **antes de que el año fiscal cerrara**: cifra probablemente parcial.
+- El informe anual FY2025 del programa documenta órdenes finales **denegando** premios a 275 individuos — el denominador que los titulares de premios nunca traen.
+
+**Oportunidad, y es de forma distinta a las otras tres regiones.** No se vende «monta el canal» porque la ley no lo pide. Se vende **la cara defensiva**: el expediente que una empresa necesita para demostrar que se enteró internamente **antes** de que la SEC la llamara, y que no tomó represalias. Fuentes de práctica legal de 2026 recomiendan exactamente eso — documentar las investigaciones internas **rápido**, reforzar la gobernanza de IA y formar a los mandos en protección al denunciante — porque la escalada a regulador se mitiga con registro, no con política.
+
+→ **Y aquí engancha con el plano del AI Act:** las mismas fuentes señalan que los reguladores siguen priorizando la conducta relacionada con IA **incluso con enforcement reducido de SEC y DOJ**, y que el despliegue de IA puede ser herramienta de cumplimiento **o** responsabilidad penal según cómo se gobierne. El entregable vendible en NA es el **expediente de conducta de IA**, no el buzón.
+
+**Huecos declarados de NA:** no se localizó enforcement de las disposiciones **antirrepresalia** de Dodd-Frank (se buscó explícitamente y la búsqueda no devolvió nada sobre ese punto); no se localizó instrumento federal que **obligue** a un canal interno; no se cubrió Canadá ni México en este plano.
+
 ### EMEA
 
 - **Regulatory shape: one regime, and the deadline moved.** The **Digital Omnibus on AI,
@@ -2791,6 +2822,21 @@ reclamante pide tu documentación y no la produces, ¿sabes que eso presume el d
 **Hueco declarado:** no se halló fuente que publique **cómo tratan las aseguradoras europeas las
 exclusiones de IA** —los endosos ISO son norteamericanos—, de modo que **no se sabe si el mercado
 europeo está excluyendo en paralelo**. Es la pregunta abierta más valiosa de la región.
+
+#### El límite del canal en EMEA — **27 de 27 transpuesta, 0 de 27 plenamente conforme, y el art. 87 del AI Act entra por esta puerta** (trigesimotercer pase, 2026-12-01)
+
+**EMEA es la única región del plano con un deber de procedimiento, y de ahí sale toda la oferta open source que existe.**
+
+- La Directiva **(UE) 2019/1937** fija canal interno, acuse y respuesta con plazo, confidencialidad de la identidad y prohibición de represalia. **Cifras operativas citadas por fuente secundaria y marcadas como tales: acuse ≤ 7 días, respuesta ≤ 3 meses, umbral de 50 empleados.** No se pudieron confirmar contra EUR-Lex (ver defecto de red); una de las búsquedas devolvió explícitamente que no encontró esas cifras, así que **se imprimen como secundarias y no como dato**.
+- Estado 2026: **los 27 Estados miembros han legislado** la transposición, unos cuatro años después del plazo, y **ninguno puede considerarse plenamente conforme**. La Comisión abrió procedimientos de infracción pronto y **contra la mayoría** de los Estados miembros, pero **no ha seguido ninguna acción de enforcement sobre incumplimientos sustantivos**.
+- La **evaluación de la Directiva está en marcha** en 2026. El informe de implementación **COM(2024) 269** (3-jul-2024) anunciaba que la Comisión presentaría, **a más tardar en 2026**, un informe sobre el funcionamiento de la Directiva incluyendo si hacen falta más medidas. **Ese informe de 2026 NO se localizó** — hueco declarado, no cobertura.
+- Informes de sociedad civil de 2026: Transparency International, y Government Accountability Project con Whistleblowing International Network, publicaron evaluaciones país por país («universal pero desigual»).
+- **La conexión con el AI Act, que es la razón por la que este plano entra en esta KB:** el **art. 87** del AI Act no construye un canal paralelo — **incorpora por referencia** la 2019/1937 y le añade las infracciones del AI Act. El **considerando 172** da el motivo. Hay desacuerdo entre comentaristas sobre si el art. 87 crea un canal específico; **la lectura que mejor encaja con el texto es que no lo crea**. Una fuente secundaria afirma que el Digital Omnibus **no lo modificó**.
+
+**Oportunidad, y es la más grande de las cuatro regiones.** Toda la oferta abierta del plano es europea o de pretensión europea: GlobaLeaks (en el catálogo de OSS de la Comisión, con pretensión explícita de 2019/1937 + ISO 37002; **7.000 agencias públicas solo en Italia** y más de **30.000 organizaciones** según el propio proyecto), OpenWhistle (contra el texto de la Directiva **y** la HinSchG alemana), Hush Line. **Pero ninguna determina el deber**, y ninguna es permisiva. El trabajo vendible es: encaje de ámbito contra **la transposición nacional concreta** (porque es ahí, y no en la Directiva, donde están los umbrales y los plazos que vinculan), operación del canal, y la **capa de plazos y triaje por fuera del programa** — que es también la única forma de no caer en los términos §7 de GlobaLeaks (ver `verticals/solutions.md`).
+
+**Huecos declarados de EMEA:** no se localizó el informe de la Comisión de 2026; no se verificó contra fuente primaria **ninguna** de las tres cifras operativas (7 días / 3 meses / 50 empleados); no se cubrieron Reino Unido (PIDA), Suiza, Turquía, Israel, Golfo ni África subsahariana en este plano.
+
 ### APAC
 
 - **Regulatory shape: diverging, and binding in several markets.** South Korea's **AI Basic
@@ -4146,6 +4192,32 @@ japonés o coreano que exporta a la UE queda alcanzado por la Dir. 2024/2853 a t
 representante autorizado en la UE**, que las fuentes de este pase señalan como exigencia para
 proveedores de fuera de la UE. **El deber duro entra por el contrato de exportación, igual que en el
 pase 31.**
+
+#### El límite del canal en APAC — *** LA SANCIÓN MÁS DURA DEL PLANO ENTRÓ EN VIGOR **HOY**, Y LA OFERTA ABIERTA DE LA REGIÓN ES CERO MEDIDO *** (trigesimotercer pase, 2026-12-01)
+
+**JAPÓN — la reforma de 2025 del 公益通報者保護法 (Ley de Protección del Denunciante de Interés Público), y su fecha es la de hoy.**
+
+- **Entrada en vigor: 1-dic-2026.** Promulgada el **11-jun-2025**, con entrada en vigor en fecha fijada por Orden del Gabinete **dentro de los 18 meses** siguientes. **Discrepancia menor registrada:** una fuente la describe como «entra en vigor el 1-dic-2026» y otra, fechada hoy, como «entró en vigor el 1 de diciembre». No se localizó la Orden del Gabinete oficial. En cualquiera de las dos lecturas, **la fecha es hoy**.
+- **Primeras sanciones PENALES de la historia de esta ley:** hasta **6 meses de prisión o multa de hasta 300.000 JPY** para quien despida o imponga medida disciplinaria **por causa de la denuncia**; para personas jurídicas, multa de hasta **30.000.000 JPY**.
+- **Inversión de la carga, y es lo más explotable del bloque:** toda acción adversa **dentro de un año** desde la denuncia **se presume represalia**.
+- Empresas de **más de 300 empleados**: deben designar un **responsable de respuesta** a denuncias.
+- Ámbito ampliado a **autónomos y contratistas**, hasta **un año después** de terminar el contrato.
+- **Límite del propio régimen, dicho porque cambia el diseño del producto:** las penas **no** alcanzan las medidas de personal que no son disciplina formal — **degradaciones y reasignaciones quedan fuera**. Es decir: la conducta que el sistema debe detectar es precisamente la que la pena **no** castiga, y por tanto la que un expediente tiene que poder reconstruir.
+- **Y no se localizó NINGÚN formato de dato ni esquema publicado** para este deber japonés, ni oferta open source japonesa. Cero medido, no silencio.
+
+**INDIA — el deber existe desde 2013, y el instrumento dedicado sigue sin entrar en vigor.**
+
+- **Companies Act art. 177(9)**: mecanismo de vigilancia (*vigil mechanism*) obligatorio para **toda sociedad cotizada** y las clases prescritas — las que aceptan depósitos del público o tienen endeudamiento bancario/de instituciones financieras **superior a 50 crore**.
+- **SEBI LODR reg. 22**: mismo deber para entidades cotizadas.
+- Salvaguardas: **protección frente a victimización** y **acceso directo al presidente del Comité de Auditoría** en casos apropiados o excepcionales (art. 177(10) + reg. 22). Publicación de la política **en la web** (art. 177(10)); revisión del funcionamiento por el Comité de Auditoría (Schedule II).
+- **El hueco del diseño indio:** **ni** el art. 177 **ni** el reg. 22 prescriben procedimiento de investigación **ni plazo** de cierre. Hay deber de tener canal y ninguno de resolver en tiempo.
+- **La Whistle Blower Protection Act de 2014 sigue SIN entrar en vigor.**
+- No se localizó reforma de 2026 ni circular SEBI nueva sobre este punto: **se buscó y salió vacío**.
+
+**Oportunidad por región.** En Japón, lo vendible **hoy** es la **ventana de presunción de un año**: un registro inmutable y fechado que relacione cada denuncia con toda acción de personal posterior sobre el denunciante, incluidas las que la pena no alcanza (degradación, reasignación), porque es la empresa la que tendrá que desmontar la presunción. En India, lo vendible es el **plazo que la norma no da**: la norma obliga al canal y no al cierre, así que el diferenciador es un reloj de servicio propio y la traza de acceso directo al presidente del Comité de Auditoría.
+
+**Huecos declarados de APAC:** no se localizó Orden del Gabinete japonesa oficial; no se localizó oferta open source japonesa, coreana, china, india ni del sudeste asiático en este plano (**cero medido**); **conflicto no resuelto** en si las clases prescritas indias se aplican uniformemente o por fases; no se cubrieron Australia (Corporations Act / PID Act), Corea, Singapur ni China.
+
 ### LATAM
 
 - **Regulatory shape: fragmented, privacy law is the real gate.** **Peru enacted the
@@ -5735,6 +5807,24 @@ abría **sus artículos de responsabilidad civil**, y ahí está lo relevante:
   reporta que **~40 %** ya implementa IA y **68 % de esos** planea escalar en 12 meses, pero
   **menos de 1 de cada 5 organizaciones tiene un marco formal de gobierno de IA**. **Escalado sin
   expediente es exactamente la combinación que este plano factura.**
+
+
+#### El límite del canal en LATAM — **el canal NO es un deber: es un ATENUANTE de sanción, y eso cambia a quién se le vende** (trigesimotercer pase, 2026-12-01)
+
+**BRASIL — el diseño es de premio en la dosimetría, no de obligación.**
+
+- **Lei 12.846/2013** (Lei Anticorrupção): responsabilidad administrativa y civil de personas jurídicas por actos contra la administración pública, nacional o extranjera. Exige que la existencia de **mecanismos y procedimientos de integridad** se **considere al aplicar sanciones**, con **efecto atenuante**.
+- **Decreto 11.129/2022**, que regula esa ley y **sustituyó al Decreto 8.420/2015** (el que introdujo por primera vez el término «Programa de Integridade»): el programa se define en el **art. 56** y los **parámetros de evaluación** están en el **art. 57**. Parámetros citados: compromiso de la alta dirección, formación, gestión de riesgos, controles internos, diligencias basadas en riesgo y monitorización continua.
+- **El canal de denuncias aparece COMO MEDIDA del programa**, junto a la formación, y las guías de estatales hablan de «canales adecuados y suficientes» con **política de incentivo a la denuncia y protección al denunciante**.
+- **Y el punto que decide la venta:** una de las fuentes señala que **no hay ley general que obligue a tener canal de denuncias** en Brasil; lo tienen por regla propia la CIPA, las empresas estatales y las instituciones supervisadas por el Banco Central.
+- **No citable / marcado:** una fuente de consultoría menciona **Decreto 12.304** y **Portaria 226** en contexto 2026, sobre grandes valores y evaluación por la CGU. **No se verificó** su relación con el 11.129 ni si altera las reglas del programa de integridad. Queda señalado para re-chequear: si es real, es un deber fechado.
+- **No se pudo extraer el texto literal de los incisos** sobre el canal; la fuente primaria del Planalto no se leyó (ver defecto de red).
+
+**Oportunidad, y es la inversión de la venta habitual en la región.** Donde el canal es **deber** (EMEA) se le vende al área de Compliance como obligación. Donde es **atenuante** (Brasil) el comprador cambia: se le vende a quien **negocia la sanción** — porque el entregable no es el buzón, es **la prueba, con fecha, de que el programa existía y operaba ANTES del hecho**. Un canal montado después de la investigación no atenúa nada. Eso convierte la **inmutabilidad y el sellado temporal del expediente** en el núcleo del producto, no en un extra: exactamente el mismo artefacto que el pase 19 de automotive identificó para el reconciliador del registro de dispositivos de NA, y por la misma razón (el hecho que se discute es «esto ya estaba así EN ESTA FECHA»).
+
+→ Y encaja con el art. 57: si la ley puntúa **parámetros** del programa, el entregable natural es un **informe de parámetros con evidencia por parámetro**, no un dashboard.
+
+**Huecos declarados de LATAM — buscados y no encontrados:** no se localizó instrumento de canal de denuncias para **México, Argentina, Chile, Colombia, Perú ni Uruguay** en este plano; **no se localizó NI UN SOLO repo open source latinoamericano** de canal de denuncias (**cero medido en oferta**, buscado en inglés y en español); no se verificó el Decreto 12.304; no se leyó el texto primario del Decreto 11.129. **Huecos declarados, no cobertura.**
 
 ### Huecos declarados de LATAM en este plano — buscados en español y no encontrados
 

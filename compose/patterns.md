@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 🧩 Patrones de composición — Enterprise
@@ -4892,3 +4892,75 @@ triángulo**, y un paper académico de este mismo plano ya advierte que **la exp
 siniestralidad en IA sigue siendo escasa**. Por eso el orden correcto es el de estas tres recetas:
 **primero el expediente (72), luego el dossier (73), y la provisión (74) cuando haya historia que
 poner en el triángulo.** Vender la 74 el primer día es vender una cifra inventada.
+
+## Receta 75 — **El reloj del canal, que corre sin leer la carta** (added thirty-third pass, 2026-12-01)
+
+**Región: EMEA.** Deber: Directiva (UE) 2019/1937 + art. 87 del AI Act. Es la receta base del plano y las otras tres se montan encima.
+
+**Piezas, con licencia leída del fichero:**
+- `globaleaks/globaleaks-whistleblowing-software` — AGPL-3.0 **+ términos §7(b)/§7(c)**, 41.172 B `0492c2f65ef0` — **se despliega SIN MODIFICAR**
+- `langchain-ai/langgraph` — MIT, 1.072 B `d9bb52f2e354` — el reloj
+- `FiloSottile/age` — BSD-3-Clause, 1.516 B `c5d65279d029` — el sobre
+- `jhpyle/docassemble` — MIT, 1.085 B `3bbc8701dbf9` — la admisión estructurada
+- `ethicsportal/plugins` — MIT, 1.069 B `786eac551cd9` — **como referencia de diseño de la frontera**, no necesariamente como dependencia
+
+**Cableado:**
+1. **GlobaLeaks sin tocar, en su propio proceso y su propio contenedor.** Ni un commit encima. Esto no es pulcritud: es lo que evita el Modified Material Notice del §7(c) y su cláusula de caducidad a 6 meses, y lo que evita tener que pedir consentimiento escrito a Whistleblowing Solutions I.S. SRL para quitar el «Powered by GlobaLeaks» del §7(b).
+2. **La admisión por `docassemble`**, delante del buzón: una entrevista guiada que produce **metadatos de encaminamiento** (categoría, unidad, país, si hay implicación de alta dirección, si el relato toca un sistema de IA) y deja el relato libre como **un solo campo cifrado con `age`** cuya clave la tiene el gestor, **no el servicio**.
+3. **El reloj en LangGraph, y es el entregable.** Un grafo durable por expediente cuyo estado contiene **solo**: id, fecha de recepción, categoría, unidad, gestor asignado, fecha de acuse, fecha límite de respuesta, y banderas. Calcula acuse ≤ 7 días y respuesta ≤ 3 meses **contra la transposición nacional concreta**, no contra la Directiva — porque los umbrales y plazos que vinculan están en la ley nacional.
+4. **La compuerta dura, y es de lectura, no de escritura:** el proceso del reloj **no tiene** la clave `age` y **no tiene** ruta de red al almacén de cuerpos. Se prueba con un test que falla si el servicio del reloj puede resolver el host del almacén. La frontera se **prueba**, no se documenta.
+5. **El art. 87 como etiqueta, no como juicio.** Si la admisión marcó «toca un sistema de IA», el expediente se **encamina** a un gestor con competencia en AI Act. El agente **no decide** si hay infracción del AI Act.
+
+**Lo que esta receta NO hace, dicho por escrito en el SOW:** no clasifica veracidad, no puntúa credibilidad, no identifica al denunciante, no resume el cuerpo. El modelo nunca ve la carta.
+
+---
+
+## Receta 76 — **El libro de la ventana de un año: el expediente que desmonta una presunción de represalia** (added thirty-third pass, 2026-12-01)
+
+**Región: APAC (Japón).** Deber: 公益通報者保護法 reformada, **en vigor 1-dic-2026**. Es la receta más urgente del pase porque la fecha es **hoy**.
+
+**El hecho jurídico que fija el diseño:** toda acción adversa **dentro de un año** desde la denuncia **se presume represalia**, con pena de hasta 6 meses de prisión o 300.000 JPY para la persona y hasta 30.000.000 JPY para la empresa. La presunción la desmonta **la empresa**, no el denunciante. Y las penas **no** alcanzan degradaciones ni reasignaciones — así que la conducta que hay que poder reconstruir es precisamente la que la pena no castiga.
+
+**Piezas:** el reloj de la Receta 75 (`langgraph`, MIT) + el almacén de eventos de personal, que es un sistema del cliente (HRIS) y **no** se vendoriza.
+
+**Cableado:**
+1. **Un libro de dos columnas, append-only y sellado temporalmente:** a la izquierda, el evento «denuncia recibida» (solo id y fecha, nunca contenido); a la derecha, **todo** evento de personal sobre el denunciante durante 365 días — incluidos los que la ley no penaliza: cambio de puesto, de reporte, de retribución, de turno, de ubicación, evaluación, y **no renovación de contrato** (el ámbito nuevo cubre autónomos hasta un año después de terminar el contrato).
+2. **La unión se hace por pseudónimo estable, no por identidad.** El libro liga `id_denuncia` ↔ `id_persona_seudonimizada`; la tabla que resuelve el pseudónimo vive bajo el control del responsable de respuesta designado (obligatorio **a partir de 300 empleados**), no en el servicio.
+3. **La salida es un REPORTE DE EXCEPCIONES, no un dashboard:** «estas N acciones de personal cayeron dentro de la ventana de presunción y no tienen justificación documentada **anterior** a la fecha de la denuncia». La frase operativa es *anterior a*: una justificación escrita después de la denuncia no desmonta nada.
+4. **El agente redacta la solicitud de justificación al mando, y el responsable designado la emite.** La frontera del pase 19 de education sigue valiendo en su mitad de emisión: el agente calcula y arma; el humano responsable emite.
+
+**Hueco honesto:** no existe formato ni esquema publicado japonés para esto, ni oferta open source japonesa. Esta receta se construye entera; no hay nada que adoptar.
+
+---
+
+## Receta 77 — **El expediente de «nos enteramos antes»: la cara defensiva donde no hay deber de canal** (added thirty-third pass, 2026-12-01)
+
+**Región: North America.** No hay mandato de canal interno: hay un **programa de recompensa** de la SEC bajo Dodd-Frank. Así que no se vende el buzón — se vende la prueba de orden temporal.
+
+**El hecho que se discute en una escalada:** si la empresa conoció internamente el hecho **antes** de que lo conociera el regulador, y si lo que hizo después **no** fue represalia.
+
+**Piezas:** el reloj de la Receta 75 (`langgraph`, MIT) + `opensanctions/yente` (MIT, 1.092 B `880bac983029`) en la cara de contraparte + el libro sellado de la Receta 76.
+
+**Cableado:**
+1. **Instantáneas inmutables y fechadas de tres hechos**, y solo tres: cuándo entró el reporte, cuándo se asignó, cuándo se cerró con qué disposición. Nada de contenido. Es el mismo artefacto que el pase 19 de automotive diseñó para el registro de dispositivos de NA, y por idéntica razón: lo que se afirma en una auditoría es **«esto estaba así EN ESTA FECHA»**.
+2. **El cruce de contraparte con `yente`** sobre la **persona jurídica señalada** — nunca sobre el denunciante. Cruzar la identidad del denunciante contra una lista externa es la violación exacta que la Directiva prohíbe, y es un reflejo técnico que hay que prohibir en el diseño, no en la formación.
+3. **El enganche con el AI Act, que es lo diferencial en 2026:** etiquetar los reportes que tocan sistemas de IA y mantener su propio contador. La razón está en la tendencia 64: **el canal está vivo y las obligaciones de alto riesgo del Anexo III no son exigibles hasta el 2-dic-2027**. Una empresa que reciba denuncias de IA durante ese año y no tenga contador ni ruta llega a dic-2027 con un pasivo que no sabe medir.
+4. **Nada de scoring de credibilidad.** Las fuentes de práctica de 2026 advierten que los pasos que puedan caracterizarse como represalia siguen siendo arriesgados **aunque la denuncia resulte infundada**. Un score de credibilidad es, en un litigio, la prueba documental de que la empresa prejuzgó.
+
+---
+
+## Receta 78 — **El informe de parámetros del art. 57: evidencia por parámetro, con fecha anterior al hecho** (added thirty-third pass, 2026-12-01)
+
+**Región: LATAM (Brasil).** Deber: ninguno — **atenuante**. Lei 12.846/2013 obliga a que los mecanismos de integridad se **consideren al dosificar la sanción**; el Decreto 11.129/2022 define el programa en el **art. 56** y sus **parámetros de evaluación en el art. 57**.
+
+**Quién compra, y es la inversión de la venta habitual:** no Compliance como obligación, sino quien **negocia la sanción**. El entregable no es el canal: es la prueba fechada de que el programa **existía y operaba antes del hecho**. Un canal montado después de la investigación no atenúa nada.
+
+**Piezas:** el libro sellado de la Receta 76 + el reloj de la Receta 75 + `docassemble` (MIT) para la captura de evidencia por parámetro.
+
+**Cableado:**
+1. **La unidad de salida es el PARÁMETRO del art. 57, no el expediente.** Un bloque por parámetro — compromiso de la alta dirección, formación, gestión de riesgos, controles internos, diligencias basadas en riesgo, monitorización continua, canal con política de incentivo y protección — y en cada uno, **evidencia con fecha**: actas, listas de asistencia con fecha, versiones de política con su commit, estadísticas del canal por trimestre.
+2. **Toda evidencia se ancla a una fecha verificable y anterior**, con sellado temporal. La pregunta que responde el documento es «¿qué había el día del hecho?», no «¿qué hay hoy?».
+3. **Estadísticas del canal sin contenido del canal:** volumen por categoría, tiempos de acuse y cierre, tasa de anonimato, tasa de represalia alegada. Todo del reloj, nada del cuerpo.
+4. **Compuerta de alcance, por escrito en el SOW:** esto **no** es un programa de integridad ni una opinión de que el programa sea adecuado. Es el expediente con el que el cliente y su abogado argumentan el atenuante. **El agente calcula, arma y recomienda; el humano responsable emite** — y en este plano se añade una segunda frontera, la del pase 33: **quién tiene derecho a NO ser leído.**
+
+**Marcado:** si el **Decreto 12.304** y la **Portaria 226** de 2026 resultan reales y tocan la evaluación por la CGU, esta receta cambia de deber atenuante a deber fechado. **Re-chequear antes de proponerla.**

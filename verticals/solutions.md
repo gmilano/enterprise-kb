@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 🏭 Verticales de partida — Enterprise
@@ -1794,3 +1794,56 @@ aportación abierta de Globant va encima, en la capa de expediente y de medida**
 (Apache-2.0) para el registro producible, `chainladder-python` (MPL-2.0) para la provisión, la AIID
 (Apache-2.0) para el precedente. **El patrón no es «empezar de algo que ya funciona»: es «envolver lo
 que no se puede tocar».** Es la primera vez en 32 pases que esta carpeta no puede ofrecer una base.
+
+## 🗣️ Trigesimotercer pase (2026-12-01) — las plataformas del canal: **la licencia de la plataforma líder PROHÍBE el entregable que un cliente pediría, y castiga el fork desatendido en la pantalla del denunciante**
+
+### Las plataformas reales del plano
+
+| Plataforma | Repo | Licencia leída del fichero | ★ | Personalizable con IA encima | Límite duro |
+|---|---|---|---|---|---|
+| **GlobaLeaks** | https://github.com/globaleaks/globaleaks-whistleblowing-software | **AGPL-3.0 + términos §7(b) y §7(c)** — 41.172 B `0492c2f65ef0` | 1.530 | Sí, **por fuera del programa** | Los términos §7, abajo. Es el único con pretensión explícita de 2019/1937 + ISO 37002 y figura en el catálogo de OSS de la Comisión |
+| **SecureDrop** | https://github.com/freedomofpress/securedrop | **AGPL-3.0** — 34.629 B `f89cc87755a0` | 3.899 | Sí, por RPC | Modelo de amenaza de prensa, no de empresa: el coste operativo (Qubes, aire separado) no lo absorbe un cliente corporativo medio |
+| **Hush Line** | https://github.com/scidsg/hushline | **AGPL-3.0** — 34.523 B `8486a10c4393` | 140 | Sí | Multi-inquilino y ligero; cubre la admisión, **no** el expediente de investigación |
+| **OpenWhistle** | https://github.com/openwhistle/OpenWhistle | **GPL-3.0** — 35.149 B `3972dc9744f6` | 11 | Sí | 11 ★ y un solo mantenedor visible — riesgo de proveedor único, pero **es el único escrito contra el texto de la Directiva y la HinSchG** |
+
+### *** EL HALLAZGO CENTRAL DEL PASE: LOS TÉRMINOS §7 DE GLOBALEAKS, LEÍDOS LÍNEA A LÍNEA ***
+
+El fichero `LICENSE` de GlobaLeaks tiene **778 líneas frente a las 661 del AGPL-3.0 canónico**. Las **117 líneas extra** son `ADDITIONAL TERMS PURSUANT TO SECTION 7 OF AGPLv3`, otorgados por Hermes Center for Transparency and Digital Human Rights y Whistleblowing Solutions I.S. SRL. La etiqueta de la API dice `AGPL-3.0` y **es verdadera pero incompleta**: SPDX no tiene forma de expresar esto.
+
+**§7(b) — atribución en CADA pantalla, y el *white-label* no es una opción de configuración:**
+- el programa muestra atribución de autor en cada pantalla de interfaz, con **«Powered by GlobaLeaks»**;
+- toda obra que lo contenga debe incluir un acceso **prominente y conveniente** a los Appropriate Legal Notices, en forma separada y distinta de los textos de licencia, y **de prominencia equiparable** a otras atribuciones;
+- la forma gráfica (el logo «Powered by GlobaLeaks») debe preservarse mientras sea **técnicamente factible y no obstructiva**; al hacer clic debe **dirigir a globaleaks.org**;
+- tamaños de fuente e iconos **proporcionados** a la interfaz;
+- **quitar la atribución exige consentimiento ESCRITO de Whistleblowing Solutions I.S. SRL.**
+
+→ **Consecuencia comercial directa: marcar el portal con la identidad del cliente no es una tarea de CSS, es una negociación con un tercero italiano.** Un SOW que prometa «portal de denuncias con la marca del cliente» sobre GlobaLeaks modificado se firma en falso.
+
+**§7(c) — el aviso de material modificado, y la CLÁUSULA DE CADUCIDAD A 6 MESES:**
+- toda versión modificada redistribuida debe mostrar, **en cada pantalla**, el Modified Material Notice: *«This server is running a modified version of the GlobaLeaks software version VERSION_NUMBER released on RELEASE_DATE. Download the modified version of the source code.»*, con hipervínculo visible al código fuente modificado;
+- `VERSION_NUMBER` y `RELEASE_DATE` deben ser los de la versión **oficial** sobre la que se basa la modificación;
+- **y aquí está el filo:** si el material modificado **no se mantiene al día dentro de los 6 meses** siguientes a la primera release oficial posterior, el aviso **debe cambiar** y leer *«...which has not been updated for more than 6 months and might include security vulnerabilities. Download the modified version of the source code.»*;
+- el aviso debe estar **claramente visible**, proporcionado, y **en el idioma de la interfaz**.
+
+### Por qué esto muerde a una consultora más que a cualquier otro licenciatario
+
+En un canal de denuncias **la interfaz ES el producto**, porque lo único que el denunciante puede evaluar antes de hablar es si confía en la pantalla. La licencia convierte un fork desatendido en **una advertencia de seguridad impresa a los propios denunciantes a los que el canal existe para proteger** — en su idioma, con tamaño proporcionado, en cada pantalla.
+
+Eso tiene tres consecuencias que no son jurídicas sino de diseño de engagement:
+
+1. **El mantenimiento deja de ser una línea de SLA y pasa a ser una obligación de licencia cuyo incumplimiento es VISIBLE AL USUARIO FINAL.** Ningún otro límite de licencia de esta KB se manifiesta en la pantalla del beneficiario; los demás se discuten entre abogados.
+2. **Choca con el propio deber.** La Directiva exige canales que las personas puedan usar con confianza; un banner de «might include security vulnerabilities» deprime la denuncia. Es decir: **incumplir la licencia y degradar el cumplimiento del deber son el mismo acto.**
+3. **La forma correcta del engagement se invierte respecto del instinto habitual.** No se *forkea* y se personaliza: **se despliega GlobaLeaks SIN MODIFICAR** y se factura configuración, hospedaje, operación, proceso, formación y **la capa de triaje por fuera del programa**. El código del cliente vive en otro proceso y habla por RPC/API; así no hay «material modificado», no hay Modified Material Notice y no hay cláusula de 6 meses.
+
+→ Regla para la propuesta: **sobre este plano no se vende producto personalizado, se vende operación y la capa de alrededor.** Y el límite AGPL es **más fuerte** que el LGPL-3 que esta flota aceptó para `openeducat`: el límite HTTP/RPC de Odoo no salva aquí; integrar **desde un servicio separado**, nunca vendorizando fuente en un entregable propietario.
+
+### Lo que NINGUNA plataforma del plano cubre — y es la mitad facturable
+
+Las cuatro gestionan **la admisión y el expediente**. Ninguna determina:
+- si la organización **está en ámbito** (umbral de 50 empleados, con las variaciones de cada transposición nacional);
+- si el **plazo** corre y dónde está (acuse ≤ 7 días, respuesta ≤ 3 meses — cifras citadas por fuente secundaria, ver advertencia en `intel/market.md`);
+- si un hecho relatado es **infracción del AI Act** y por tanto entra por el art. 87;
+- si una acción de personal posterior es **represalia** — que en Japón desde hoy es materia **penal**, y donde toda acción adversa dentro de un año **se presume** represalia;
+- y la **aritmética de registro** que un inspector pediría.
+
+Mercado propietario a desplazar, nombrado y no tabulado: NAVEX, Case IQ, Ethico, Whispli, EQS Integrity Line, Convercent. Todos venden exactamente el triaje que el open source no tiene.
