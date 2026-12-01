@@ -4412,3 +4412,43 @@ Y el pase 19 de automotive registró `OCA/fleet` en **34.523 B `0d96a4ff68ad`** 
 - **Apache-2.0 `11.358 B cfc7749b96f6`** → `k-sandhu/vannor` aquí. Automotive lo registró para `rucinpk/driver-hours`, `traccar/traccar` y `nadirnet/nadir-core`; education para `traccar` y `timefold`. → **3 industrias, 8 repos.**
 - **GPL-3.0 `35.149 B 3972dc9744f6`** → `openwhistle/OpenWhistle` aquí. Automotive registró el **hash idéntico** para `mbolaric/esm-parser` (librería .DDD italiana) y `lfeabreu/cronotacografoAPI` (consulta INMETRO brasileña). → **3 industrias, 3 repos, 3 continentes.**
 - **GPL-3.0 NO idéntico**: `onionshare` 35.285 B `00209f6e6b6e` frente a esos 35.149 B — misma etiqueta, **136 bytes de diferencia**, y los 136 son el encabezado antepuesto.
+
+## Trigesimocuarto pase, 2026-12-01 — **el plano de la auditoría del fabricante: el formato es permisivo y de juguete, el descubrimiento es enorme y copyleft, y la reconciliación NO EXISTE**
+
+Las tres capas del plano, medidas. La asimetría **es** el hallazgo:
+
+### Capa 1 — EL FORMATO (ISO/IEC 19770-2 / SWID). Permisivo, real, y diminuto.
+
+| Repo | Licencia | ★ | f | Escrito | Qué es |
+|---|---|---|---|---|---|
+| [usnistgov/swid-tools](https://github.com/usnistgov/swid-tools) | **Dominio público EEUU (17 USC §105) + CC0 1.0** — `main/LICENSE.md` 3.541 B `a92b54b42c44` (API: `NOASSERTION`) | 21 | 11 | 2026-11-30 | Constructor XML/CBOR, **validador `swidval`** contra 19770-2:2015 + NISTIR 8060, plugin Maven. La referencia del formato. |
+| [veraison/swid](https://github.com/veraison/swid) | Apache-2.0 — 11.357 B `c71d239df917` | 10 | 4 | 2026-11-03 | Librería **Go** de manipulación SWID **y CoSWID**. La opción moderna y embebible. |
+| [Labs64/swid-generator](https://github.com/Labs64/swid-generator) | Apache-2.0 — 11.327 B `995a9cf1b33a` | 19 | 11 | 2025-07-12 | Generación de tags XML 19770-2:2015 en **Java**. Sin CoSWID. |
+| [Labs64/swid-maven-plugin](https://github.com/Labs64/swid-maven-plugin) | Apache-2.0 | 7 | 5 | 2023-08-15 | El mismo generador como paso de build Maven. **Latente desde 2023.** |
+| [pgodowski/swidgen](https://github.com/pgodowski/swidgen) | Apache-2.0 | 3 | 2 | 2019-12-10 | Generador online. **Abandonado; se tabula por completitud del censo, no como opción.** |
+
+→ **Cinco repos, cuatro Apache-2.0 + uno en dominio público, y el mayor tiene 21 ★.** Un sondeo `sort=updated` confirmó que **no hay capa viva por debajo** (0 resultados): no es que las estrellas la escondieran, es que no existe.
+
+### Capa 2 — EL DESCUBRIMIENTO. Enorme, maduro… y ninguno permisivo-limpio.
+
+| Repo | Licencia (verificada por bytes) | ★ | f | Escrito | Límite que hay que presupuestar |
+|---|---|---|---|---|---|
+| [osquery/osquery](https://github.com/osquery/osquery) | **Apache-2.0 O GPL-2.0-only, a elección del LICENCIATARIO** — raíz 373 B es un *puntero*; textos en `LICENSE-Apache-2.0` 11.358 B `c6596eb7be85` y `LICENSE-GPL-2.0` 18.093 B `640d90f6ee40` (API: `NOASSERTION`) | 23.818 | 2.659 | 2026-11-29 | **Se elige Apache-2.0 y se documenta la elección.** Es el único de la capa que admite entregable propietario. |
+| [grokability/snipe-it](https://github.com/grokability/snipe-it) | **AGPL-3.0** (etiqueta API limpia) | 15.305 | 4.091 | 2026-12-01 | Copyleft de red. **Integrar por RPC, servicio separado.** ⚠️ Vive en `grokability/`, **no** en `snipe/`. |
+| [fleetdm/fleet](https://github.com/fleetdm/fleet) | **MIT Expat EXCEPTO por directorio** — raíz 1.966 B `c52bf3a138a8`; `docs/` CC BY-SA 4.0; **`ee/` requiere suscripción EE** (`ee/LICENSE` 2.769 B `d9db62396fbf`) (API: `NOASSERTION`) | 7.292 | 1.181 | 2026-12-01 | **Vendorizar el árbol completo embarca un directorio de pago.** Excluir `ee/` explícitamente. |
+| [glpi-project/glpi](https://github.com/glpi-project/glpi) | GPL-3.0 | 6.699 | 1.945 | 2026-12-01 | Activos + ITIL + **licencias y auditoría de software**. Fuerte implantación en LATAM/EMEA. |
+| [Combodo/iTop](https://github.com/Combodo/iTop) | AGPL-3.0 | 1.228 | 308 | 2026-12-01 | CMDB/ITSM con repositorio de licencias. |
+| [OCSInventory-NG/OCSInventory-Server](https://github.com/OCSInventory-NG/OCSInventory-Server) | GPL-2.0 | 406 | — | 2026-08-25 | Servidor de inventario; pareja histórica de GLPI. Consola: [OCSInventory-ocsreports](https://github.com/OCSInventory-NG/OCSInventory-ocsreports) (GPL-2.0, 256 ★). |
+
+### Capa 3 — LA RECONCILIACIÓN (lo instalado → lo debido). **El vacío.**
+
+| Repo | Licencia | ★ | Escrito | Estado real |
+|---|---|---|---|---|
+| [vamsipenmetsa9/sam-license-reconciler](https://github.com/vamsipenmetsa9/sam-license-reconciler) | MIT | 0 | 2026-10-07 | Posición por dispositivo/usuario/core, *shortfall* y gasto no usado — **sobre DATOS SINTÉTICOS**. Vale como lógica de referencia, **no** como herramienta. |
+| [sherry-dolma/SAM-Data-Reconciliation-Model](https://github.com/sherry-dolma/SAM-Data-Reconciliation-Model) | NONE (sin fichero) | 0 | — | Clasificador compliant/no-compliant, también sintético. **Sin licencia = no entregable.** |
+
+→ **`license entitlement reconciliation audit` ordenado por `updated` devuelve CERO repos.** Y `ISO/IEC 19770-3` —la parte del estándar que define el esquema de *entitlement*— aparecía **0 veces** en las 27.706 líneas de esta KB **y no tiene ecosistema desde 2016**, porque su diseño **delega el relleno al fabricante que cobra la factura**.
+
+### Adyacente, y es el contraste que da sentido al plano
+
+[aboutcode-org/scancode-toolkit](https://github.com/aboutcode-org/scancode-toolkit) (`NOASSERTION`, 2.686 ★, 2026-12-01) y [fossology/fossology](https://github.com/fossology/fossology) (GPL-2.0, 1.060 ★, 711 f, 2026-12-01) son maduros y vivos — **pero resuelven el problema inverso**: las licencias *del código propio del cliente*, no los *entitlements de software comercial que el cliente compró*. Esta KB tenía esa mitad saturada (`SPDX` 143, `SBOM` 92, `CycloneDX` 56) y esta otra en cero. **Son dos planos con el mismo vocabulario**, y confundirlos es el error de alcance más caro de este dominio. ⚠️ `nexB/scancode-toolkit` **ya no es la dirección vigente** (ver el defecto de `ls-remote` en `repos/trending.md`).

@@ -4964,3 +4964,74 @@ poner en el triángulo.** Vender la 74 el primer día es vender una cifra invent
 4. **Compuerta de alcance, por escrito en el SOW:** esto **no** es un programa de integridad ni una opinión de que el programa sea adecuado. Es el expediente con el que el cliente y su abogado argumentan el atenuante. **El agente calcula, arma y recomienda; el humano responsable emite** — y en este plano se añade una segunda frontera, la del pase 33: **quién tiene derecho a NO ser leído.**
 
 **Marcado:** si el **Decreto 12.304** y la **Portaria 226** de 2026 resultan reales y tocan la evaluación por la CGU, esta receta cambia de deber atenuante a deber fechado. **Re-chequear antes de proponerla.**
+
+## Receta 79 — **Una recolección, dos emisores**: el SBOM del CRA y la posición de licencia salen del mismo barrido (added thirty-fourth pass, 2026-12-01 · EMEA)
+
+**El problema que resuelve, y es de presupuesto, no técnico.** El cliente recoge su inventario de software **dos veces**: una para el **SBOM** que el Cyber Resilience Act le exige como fabricante (obligaciones de reporte **desde el 11-sep-2026**, secundario), y otra para responder a una **notificación de auditoría** de Oracle, SAP, IBM o Microsoft. Dos equipos, dos herramientas, dos presupuestos, **un solo acto de recolección**. Y el detalle que lo hace no trivial: **SWID, el formato que ISO publicó justamente para el lado de las licencias, fue DESCARTADO de los elementos mínimos de SBOM de CISA** — así que **no se puede servir a los dos deberes con un artefacto; se sirven con una recolección y dos emisores.**
+
+**El cableado:**
+
+1. **Recolección** — [`osquery/osquery`](https://github.com/osquery/osquery) (23.818 ★). **Se elige Apache-2.0** de su dual `Apache-2.0 OR GPL-2.0-only` y **la elección se documenta en el SOW** (su `LICENSE` raíz de 373 B es solo un puntero; los textos están en `LICENSE-Apache-2.0` y `LICENSE-GPL-2.0`). Es la **única** pieza de la capa de descubrimiento que admite entregable propietario.
+2. **Normalización** — tabla de hechos propia: `(host, producto, versión, editor, ruta, fecha_de_observación)`. Es código del cliente, sin herencia de licencia.
+3. **Emisor A, expediente CRA** — SPDX/CycloneDX, con [`protobom/protobom`](https://github.com/protobom/protobom) (Apache-2.0, ya en esta KB) para convertir entre ambos y absorber el desacuerdo de formatos.
+4. **Emisor B, posición de licencia** — SWID/19770-2 con [`veraison/swid`](https://github.com/veraison/swid) (Apache-2.0, Go) si el stack es Go, o [`Labs64/swid-generator`](https://github.com/Labs64/swid-generator) (Apache-2.0, Java) si es JVM. **Validar siempre** con [`usnistgov/swid-tools`](https://github.com/usnistgov/swid-tools) (`swidval`, **dominio público + CC0**) — un tag que no valida contra 19770-2:2015 + NISTIR 8060 no es un tag débil, **no es un tag**.
+5. **Lo que NO se promete** — el paso 4 produce *qué hay instalado*, **no la posición de licencia**. Eso es la Receta 80 y es trabajo contractual.
+
+**Frontera de licencia:** todo Apache-2.0 o dominio público. **Es la única receta de este plano sin copyleft en la ruta crítica**, y por eso es la primera que se propone.
+
+**Lo que se vende:** la convergencia de dos presupuestos en uno, no la herramienta.
+
+---
+
+## Receta 80 — **El traductor de métrica de fabricante**: el hueco real del plano, y por qué el agente no firma (added thirty-fourth pass, 2026-12-01 · North America)
+
+**El hueco, medido.** `license entitlement reconciliation audit` ordenado por `updated` devuelve **CERO repos**. Lo único que existe es [`vamsipenmetsa9/sam-license-reconciler`](https://github.com/vamsipenmetsa9/sam-license-reconciler) (MIT, **0 ★**, posición por dispositivo/usuario/core y coste de *shortfall*) y **corre sobre datos sintéticos**: sirve de **lógica de referencia**, no de herramienta. Mientras tanto la capa de descubrimiento tiene 23.818 ★. **Nadie open source traduce inventario a la métrica del contrato**, que es exactamente donde está el dinero.
+
+**Por qué nadie lo hace: la métrica no es contable desde el equipo.**
+
+- **Oracle Java SE Universal Subscription** → el divisor es **la plantilla**, no la instalación: incluiría empleados a tiempo completo y parcial, agentes, contratistas y consultores, **usen Java o no** (secundario, consultoras). El input no sale del CMDB, **sale de RRHH**.
+- **SAP Digital Access** → se cuentan **nueve tipos de documento** creados en el núcleo digital. El input **sale de los logs de integración**, no del inventario de software.
+
+**El cableado:**
+
+1. **Hechos de instalación** — la tabla normalizada de la Receta 79.
+2. **Hechos de plantilla** — *feed* de RRHH con **definición explícita y fechada** de qué cuenta como «empleado» bajo el contrato de ESE cliente. Es el campo que decide la factura de Java.
+3. **Hechos de documento** — contadores por tipo de documento desde los logs de integración (storefront, EDI, RPA, interfaces). Para el eje SAP.
+4. **El mapeo, que es el entregable de verdad** — un fichero **versionado en git, por cliente**, que traduce `(producto, edición, métrica contractual) → fórmula de cálculo`, **con cita literal de la cláusula y la fecha del contrato del que se leyó**. Sin cita, la línea no entra.
+5. **Reporte de EXCEPCIONES, no dashboard** — tres cubos y nada más: **déficit** (hay que comprar), **shelfware** (hay que reclamar), y **NO DETERMINABLE** (falta cláusula, definición o dato). El tercero es el más valioso y el que ningún producto comercial muestra.
+6. **La frontera, por escrito en el SOW** — el agente **normaliza, propone el mapeo y marca lo que no sabe**. **La cifra que se declara al fabricante la firma una persona con mandato.** No es una frontera ética como la del pase 33: es que **una posición de licencia es una afirmación frente a una contraparte que puede litigarla**, y el documento que decide no es el inventario sino **el contrato del cliente**, que no es público ni uniforme ni legible por esquema.
+
+**Lo que NO se dice nunca:** que el resultado es «conformidad». No hay norma contra la que conformar — hay un contrato privado. Se entrega **una posición defendible y su trazabilidad**, y se dice así.
+
+---
+
+## Receta 81 — **El expediente de autoevaluación defendible**: fechado, inmutable, reproducible (added thirty-fourth pass, 2026-12-01 · LATAM)
+
+**Por qué LATAM y por qué esta forma.** Es la **única región del plano con una magnitud de exposición publicada** — **52% de software no licenciado**, Brasil 5.º y México 17.º del ranking global, atribuido a la BSA Global Software Survey (⚠️ **leído en la web de un despacho de PI, no en la fuente**: `www.bsa.org` da HTTP 000 por el proxy; año de edición no confirmable). Y la ruta que el propio régimen ofrece es la **autoevaluación voluntaria** (campaña de License Compliance Services de BSA en Brasil — ⚠️ con **~1.238 días de antigüedad** en su propia página: programa histórico, no actividad corriente). **Si la ruta es la autoevaluación, el producto no es el dashboard: es el expediente.**
+
+**El cableado:**
+
+1. **Sustrato, con larga implantación local** — [`OCSInventory-NG/OCSInventory-Server`](https://github.com/OCSInventory-NG/OCSInventory-Server) (GPL-2.0) + [`glpi-project/glpi`](https://github.com/glpi-project/glpi) (GPL-3.0, 6.699 ★). Pareja histórica y muy desplegada en Brasil. **Ambas GPL: se integran por API desde un servicio separado y NO se vendoriza fuente** en un entregable propietario.
+2. **La capa que no existe y es el entregable: EVIDENCIA.** Instantáneas **inmutables y fechadas** del parque, con hash de contenido, versión del recolector y versión de las reglas de normalización. Porque **el hecho que se discute después es «esta instalación existía en esta fecha»** — la misma forma de prueba que el pase 19 de automotive identificó para el registro de dispositivos de NA y que el pase 33 pedía para el expediente del canal.
+3. **Reproducibilidad** — el expediente debe poder **re-generarse y dar el mismo resultado**: método, versión y fecha dentro del propio artefacto. Un número sin método no es defendible.
+4. **Política de retención declarada**, decidida antes de recolectar y escrita en el SOW.
+5. **Qué NO se tabula, y se dice al cliente** — [`vaamonde/ocsinventory`](https://github.com/vaamonde/ocsinventory) (73 ★, GPL-3.0) aparece alto en las búsquedas en portugués y es **material docente con el repositorio CONGELADO por su propio autor** (último push **2021-12-08**). Se nombra para que nadie lo confunda con una herramienta.
+
+**⚠️ No trasladable:** las cifras de daños de **750–150.000 USD por título** que circulan son el **rango estatutario de copyright de EEUU**, no brasileño, y vienen de una anécdota de foro. **No citar como riesgo local.**
+
+---
+
+## Receta 82 — **El inventario portable**: lo único que sobrevive donde no hay esquema (added thirty-fourth pass, 2026-12-01 · APAC)
+
+**Por eliminación, y se dice por qué.** Se buscó APAC contra este plano y **ninguna fuente abordó términos de licencia de software ni cumplimiento de licencias**: no hubo respuestas débiles, **no hubo respuestas**. Japón va por *soft law* (estándares voluntarios **desde abril-2026/FY2026**, reporte obligatorio por fases **desde 2027**); India tiene fuentes que **se contradicen** entre enfoque no estatutario y **legislación de IA dedicada señalada en julio-2026**, más la **nueva Regla 3(3)** de las IT Rules para contenido generado por IA. **Nada de eso es el eje de licencias.** Es la misma forma que automotive c19 halló en Japón: **sin esquema publicado no hay contra qué escribir código.**
+
+**La consecuencia de diseño:** el deber de licencia en APAC **existe y es el mismo contrato global** de Oracle y SAP, pero **no hay artefacto local**. Entonces lo único portable es la **recolección**, y se vende como cimiento — no como conformidad.
+
+**El cableado:**
+
+1. **Recolector único y jurisdiccionalmente neutro** — [`osquery/osquery`](https://github.com/osquery/osquery), Apache-2.0 **elegido** del dual. Corre igual en Tokio que en Pune y **no depende de ningún esquema regulatorio local**.
+2. **Identificación** — [`veraison/swid`](https://github.com/veraison/swid) (Apache-2.0). SWID es un estándar **ISO**, no una norma nacional: **es lo que viaja entre jurisdicciones** sin reescribirse.
+3. **Alcance POR PAÍS, no por región** — Japón e India no comparten instrumento ni calendario. Un engagement «APAC» que los trate como uno construye la integración dos veces. (Es el mismo error que automotive c19 documentó para India: tratar el deber de telemática y el de aptitud como dos proyectos cuando **se liquidan en la misma cola**.)
+4. **Fase 2 explícitamente contractual** — la posición de licencia se presupuesta **aparte** y se declara dependiente de la lectura del contrato del cliente (Receta 80). **No se promete conformidad contra una norma que en esta región no existe.**
+
+**La trampa de plataforma que hay que evitar aquí:** si el stack elegido es [`fleetdm/fleet`](https://github.com/fleetdm/fleet) (7.292 ★) por su gestión de dispositivos, **excluir `ee/` explícitamente del árbol entregado**: su `LICENSE` raíz parece MIT y lo es **salvo por directorio** — `docs/` es CC BY-SA 4.0 y **`ee/` exige suscripción Enterprise Edition vigente para uso en producción** (`ee/LICENSE`, 2.769 B `d9db62396fbf`, leído en este pase). **Vendorizar el árbol completo embarca un directorio de pago.**

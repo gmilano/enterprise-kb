@@ -1847,3 +1847,26 @@ Las cuatro gestionan **la admisión y el expediente**. Ninguna determina:
 - y la **aritmética de registro** que un inspector pediría.
 
 Mercado propietario a desplazar, nombrado y no tabulado: NAVEX, Case IQ, Ethico, Whispli, EQS Integrity Line, Convercent. Todos venden exactamente el triaje que el open source no tiene.
+
+## Trigesimocuarto pase, 2026-12-01 — **la vertical de ITAM: cuatro sistemas reales, larga implantación, y los cuatro paran en la misma frontera**
+
+Cuarta vez que esta KB mira una vertical operativa y **primera para el deber de licencia de software comercial**. Son sistemas reales, con años de despliegue empresarial, personalizables y con API — el equivalente de Odoo/OpenMRS/Moodle para este plano:
+
+| Plataforma | Repo | Licencia | ★ | Escrito | Qué cubre de serie |
+|---|---|---|---|---|---|
+| **Snipe-IT** | [grokability/snipe-it](https://github.com/grokability/snipe-it) | **AGPL-3.0** | 15.305 | 2026-12-01 | Activos, asignación a personas, **licencias por asiento**, vencimientos. API REST madura; **dos servidores MCP ya existentes** (ver `agents/top.md`). ⚠️ Vive en `grokability/`, no en `snipe/`. |
+| **GLPI** | [glpi-project/glpi](https://github.com/glpi-project/glpi) | **GPL-3.0** | 6.699 | 2026-12-01 | Activos + CMDB + ITIL service desk + **tracking de licencias y auditoría de software**. Pareja histórica de OCS Inventory. Muy implantado en **Brasil y EMEA**. |
+| **iTop** | [Combodo/iTop](https://github.com/Combodo/iTop) | **AGPL-3.0** | 1.228 | 2026-12-01 | CMDB/ITSM con repositorio de licencias; fuerte en modelado de relaciones. |
+| **OCS Inventory NG** | [OCSInventory-NG/OCSInventory-Server](https://github.com/OCSInventory-NG/OCSInventory-Server) | **GPL-2.0** | 406 | 2026-08-25 | Inventario automático de hardware/software por agente. Consola: [ocsreports](https://github.com/OCSInventory-NG/OCSInventory-ocsreports) (GPL-2.0, 256 ★). |
+
+> **⚠️ EL LÍMITE DE LICENCIA DE ESTA VERTICAL ES MÁS DURO QUE EL DE CUALQUIER OTRA DE LA FLOTA, Y HAY QUE DECIRLO EN EL SOW.** Las cuatro son **copyleft**, dos de ellas **de red (AGPL-3.0)**. No hay **ni una** opción permisiva en toda la capa de plataforma — un patrón que esta flota ya vio en openeducat (LGPL-3) y en OCA/fleet (AGPL-3.0), y aquí es **4 de 4**. El límite HTTP/RPC que salva a los módulos de Odoo **no salva aquí**: se integra **por API desde un servicio separado** y **no se vendoriza fuente en un entregable propietario**. La única pieza de la capa de descubrimiento que admite entregable propietario es `osquery` (dual, se elige Apache-2.0).
+
+**LA MITAD FACTURABLE ES LA QUE NINGUNA CUBRE, y es la misma división que education y automotive encontraron.** Las cuatro gestionan **el activo y el asiento**: qué hay instalado, en qué máquina, asignado a quién, con qué fecha de vencimiento. **Ninguna de las cuatro determina:**
+
+- si la instalación detectada **está dentro del derecho de uso que el cliente compró** — porque eso depende del contrato, no del equipo;
+- la **métrica del fabricante**, que no es contable desde el inventario: **Oracle Java SE se mide por EMPLEADO** (incluidos, según fuentes secundarias concordantes, contratistas y consultores que nunca tocan Java) y **SAP Digital Access cuenta NUEVE TIPOS DE DOCUMENTO** creados en el núcleo, no usuarios;
+- el **uso indirecto**: qué integración, storefront, EDI o robot creó un documento licenciable;
+- qué parte del parque es **shelfware** reclamable frente a qué parte es **déficit** que hay que comprar;
+- y la **aritmética de posición** que un fabricante aceptaría como respuesta a una notificación de auditoría.
+
+**El mercado propietario a desplazar, nombrado y NO tabulado** (sin dirección git verificable): Flexera, Snow Software, ServiceNow SAM, Eracent, OpenLM, Licenseware, Sassafras. Y **la asimetría comercial del plano**: la práctica de auditoría de Oracle/SAP **solo está documentada por consultoras que viven de defenderla** — no hay contrapeso independiente, lo que hace de este un dominio donde **el cliente paga por asesoría cuyo único proveedor de información es la parte interesada**. Ahí hay sitio para un entregable auditable y reproducible.

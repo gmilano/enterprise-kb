@@ -48,6 +48,27 @@ updated: 2026-12-01
 > europeas (7 días / 3 meses / 50 empleados) que **una búsqueda devolvió explícitamente como NO
 > encontradas** y que aquí van marcadas como secundarias, no como dato.
 
+
+> ### ⚠️ Advertencia de grado de fuente — pase 34 (2026-12-01), plano del derecho de auditoría del fabricante
+>
+> **NO SE LEYÓ NI UN TEXTO PRIMARIO EN ESTE PASE. SÉPTIMO PASE CONSECUTIVO CON ESTE DEFECTO.**
+> Verificado con `curl` en este pase: `csrc.nist.gov`, `nvlpubs.nist.gov`, `pages.nist.gov`,
+> `www.iso.org`, `eur-lex.europa.eu` y `www.bsa.org` devuelven **HTTP 000** por el proxy. `github.com`
+> y `raw.githubusercontent.com` **sí** resuelven, y por eso **licencias, bytes, sha256, estrellas,
+> forks y fechas de escritura de este pase son de PRIMERA MANO**.
+>
+> **TODO lo legal, normativo y estadístico de este plano es de GRADO SECUNDARIO, y en un grado peor
+> que de costumbre:** la práctica de auditoría de Oracle y SAP **solo está documentada por consultoras
+> de defensa de auditoría**, que viven de vender esa defensa. No hay contrapeso. Donde discrepan entre
+> sí —y discrepan mucho— **se imprime la discrepancia**: ventana de revisión Oracle de 3 años vs
+> descargas de 6; preaviso de auditoría de 45 días vs 10 días hábiles; preaviso SAP de 10 vs 30 días.
+>
+> **Dos ítems marcados para re-verificación prioritaria con red**, porque si son correctos cambian
+> calendarios que esta KB repite: (1) el **Reg (UE) 2026/1744 «Digital Omnibus on AI»** que movería el
+> alto riesgo del Anexo III a **2-dic-2027** y del Anexo I a **2-ago-2028** — de **fuente única**, y
+> contradice los blogs que siguen diciendo agosto-2026; (2) el **52% de software no licenciado en
+> LATAM** atribuido a la BSA Global Software Survey pero **leído en la web de un despacho**, sin año
+> de edición confirmable.
 ## The 2026 frame in one paragraph
 
 Enterprise AI spend is real and large — Menlo Ventures puts enterprise AI deployment
@@ -1371,6 +1392,31 @@ EE. UU.**, y así debe citarse.
 
 **Huecos declarados de NA:** no se localizó enforcement de las disposiciones **antirrepresalia** de Dodd-Frank (se buscó explícitamente y la búsqueda no devolvió nada sobre ese punto); no se localizó instrumento federal que **obligue** a un canal interno; no se cubrió Canadá ni México en este plano.
 
+
+#### El límite del derecho de auditoría del fabricante en NORTH AMERICA — **el regulador publicó el formato, lo puso en dominio público, y la oferta abierta murió en 21 estrellas** (trigesimocuarto pase, 2026-12-01)
+
+Este es el caso de control que la flota necesitaba. En automotive (pase 19) la lección fue «el formato publicado es el foso, y solo un formato invita al open source»: donde EMEA publicó un fichero (`.DDD`) aparecieron 8 repos permisivos, y donde NA publicó un *registro de dispositivos* no apareció nada entregable. **Norteamérica aquí publica un formato, y la predicción falla a medias — por un motivo que refina la regla en vez de confirmarla.**
+
+Lo publicado, y es todo gratis e implementable:
+
+- **ISO/IEC 19770-2:2015** define la estructura del SWID tag (etiqueta de identificación de software) con un **esquema XML**.
+- **NISTIR 8060** (NIST con DHS y NSA, publicado **abril 2016** — secundario) da las guías de creación de tags interoperables.
+- **`usnistgov/swid-tools`** — constructor XML/CBOR, validador `swidval`, plugin Maven y app de validación. Y su licencia **no es MIT ni Apache: es DOMINIO PÚBLICO de EEUU** (17 USC §105) **más una dedicación CC0 1.0 mundial**, leída por bytes (`main/LICENSE.md`, 3.541 B, sha256 `a92b54b42c44`). Es *más* permisivo que MIT.
+
+Y la oferta abierta resultante, medida: **21 ★** (`usnistgov/swid-tools`), **19 ★** (`Labs64/swid-generator`), **10 ★** (`veraison/swid`), **7 ★** (`Labs64/swid-maven-plugin`), **3 ★** (`pgodowski/swidgen`). Cinco repos, cuatro de ellos Apache-2.0, **y el mayor tiene 21 estrellas.** Un sondeo `sort=updated` sobre `SWID CoSWID software identification` devolvió **CERO resultados**: no hay una capa viva por debajo que las estrellas estuvieran enterrando (el defecto de instrumento del pase 19 se comprobó aquí y esta vez no aplicaba).
+
+**POR QUÉ, Y ES LA LECCIÓN:** el SWID tag responde **«qué hay instalado»**. La factura de una auditoría se calcula sobre **«qué se debe»**, y eso no es un formato: es una cláusula contractual, distinta por cliente.
+
+- **Oracle Java SE Universal Subscription** (2023 en adelante) se mide **por empleado** — definido, según fuentes secundarias concordantes, para incluir empleados a tiempo completo y parcial, agentes, contratistas y consultores, **usen Java o no**. Ningún esquema puede publicar eso: es la plantilla del cliente.
+- **SAP Digital Access** licencia el uso indirecto **contando nueve tipos de documento** creados en el núcleo digital, no usuarios.
+
+Ninguna de las dos magnitudes es descubrible desde el equipo. Por eso **`ISO/IEC 19770-3:2016` — la parte del estándar que SÍ define un esquema de *entitlement* (lo debido) — está publicada desde 2016 y no tiene ecosistema**: su diseño asume que **los fabricantes emitirán voluntariamente los ficheros de entitlement**, y un documento temprano del grupo de trabajo admite que «any number of software vendors are unable or unwilling to participate» (secundario). El censo de esta KB lo confirma desde el otro lado: `19770-3` aparecía **0 veces** en 27.706 líneas, y una búsqueda `license entitlement reconciliation audit` ordenada por `updated` devuelve **CERO repos**.
+
+> **REFINAMIENTO DE LA REGLA DE automotive c19:** publicar un formato es **necesario pero no suficiente**. El formato tiene que cubrir **el lado de la pregunta del que depende el dinero**. ISO 19770-2 publica el inventario y obtiene cinco implementaciones de juguete; ISO 19770-3 publica lo debido pero **delega su relleno al fabricante que cobra la factura**, y obtiene cero. Donde la variable decisiva es contractual y no formateada, el open source se detiene en la frontera del inventario y el fabricante se queda el margen.
+
+**NO LOCALIZADO, declarado:** no se encontró evidencia de **mandato federal de procurement** que exija SWID tags, ni vínculo entre SP 800-161 y SWID. Se buscó y no apareció; es hueco, no cobertura. Las cifras de auditoría Oracle (ventana de revisión de 3 años vs descargas de 6 años; preaviso de 45 días vs 10 días hábiles; lista 2026 de 5,25–15,00 USD por empleado/mes; «1 de cada 5 usuarios de Java auditado en 2026» atribuido a Gartner) **se contradicen entre sí y proceden en su totalidad de consultoras de defensa de auditoría con interés comercial directo**. Se imprimen como discrepancia, no como dato.
+
+**OPORTUNIDAD (NA):** el reconciliador de entitlements que nadie publica. Lo único hallado son **`vamsipenmetsa9/sam-license-reconciler`** (MIT, **0 ★**, posición por dispositivo/usuario/core y coste de shortfall — **sobre datos sintéticos**) y `sherry-dolma/SAM-Data-Reconciliation-Model` (clasificador compliant/no-compliant, también sintético). La capa de descubrimiento, en cambio, es enorme y madura (osquery 23.818 ★, Snipe-IT 15.305 ★, Fleet 7.292 ★). **El hueco facturable no es descubrir: es traducir el inventario a la métrica del contrato**, y esa traducción es trabajo humano de lectura de contrato que un agente puede *preparar* y no *firmar*.
 ### EMEA
 
 - **Regulatory shape: one regime, and the deadline moved.** The **Digital Omnibus on AI,
@@ -2837,6 +2883,21 @@ europeo está excluyendo en paralelo**. Es la pregunta abierta más valiosa de l
 
 **Huecos declarados de EMEA:** no se localizó el informe de la Comisión de 2026; no se verificó contra fuente primaria **ninguna** de las tres cifras operativas (7 días / 3 meses / 50 empleados); no se cubrieron Reino Unido (PIDA), Suiza, Turquía, Israel, Golfo ni África subsahariana en este plano.
 
+
+#### El límite del derecho de auditoría del fabricante en EMEA — **el mismo inventario se recoge dos veces y se paga dos veces, porque un deber es regulatorio y el otro contractual** (trigesimocuarto pase, 2026-12-01)
+
+**HUECO DECLARADO PRIMERO, porque es el hallazgo:** se buscó específicamente derecho de auditoría de software en la UE (`software license audit clause Europe EU enterprise Oracle SAP audit rights 2026 ITAM`) y **no se localizó NINGUNA norma europea ni nacional que regule las auditorías de licencias de software**, ni límites del RGPD sobre los datos que una auditoría puede recolectar, ni cambios 2026 en los términos de SAP Digital Access. Todo lo hallado es práctica contractual de consultoras. **En EMEA, la auditoría de fabricante no es un régimen regulatorio: es una cláusula privada, y por eso no hay nada que implementar contra un esquema público.** Eso contrasta en forma directa con el pase 33 de esta KB (el límite del canal), donde EMEA sí publicaba un deber.
+
+Lo que EMEA **sí** publica, y es lo que convierte este plano en facturable aquí:
+
+- **Cyber Resilience Act** — obligaciones de reporte **aplicables desde el 11-sep-2026** (secundario). Es la fecha dura más cercana para quien *fabrica* software.
+- **Reg (UE) 2026/1744, «Digital Omnibus on AI»** — adoptado **8-jul-2026**, en vigor **27-jul-2026** (secundario, de una sola fuente): mueve las obligaciones de alto riesgo del **Anexo III a 2-dic-2027** y del **Anexo I a 2-ago-2028**. **Varios blogs de proveedor siguen describiendo agosto-2026 como la fecha de alto riesgo y estarían desactualizados bajo esta enmienda.** La KB nombra el AI Act 120 veces; **esta discrepancia de fecha debe re-verificarse contra EUR-Lex en el próximo pase con red**, porque si es correcta invalida el calendario que la KB viene repitiendo.
+
+**LA UNIÓN QUE NADIE HACE, Y ES LA OPORTUNIDAD:** el CRA obliga a producir un **SBOM** del producto con elementos digitales. La auditoría de fabricante obliga a producir un **inventario de software instalado**. **Son el mismo acto de recolección, con dos destinatarios y dos formatos**, y en la práctica del cliente los ejecutan dos equipos distintos con dos herramientas distintas y dos presupuestos. Esta KB tiene la mitad regulatoria saturada (`SPDX` 143 menciones, `SBOM` 92, `CycloneDX` 56) y la mitad contractual **vacía** (`19770-3` 0, `Oracle LMS` 0, `SAP LAW` 0, `true-up` 0, `license audit` 0).
+
+Y aquí aparece el detalle que lo hace técnicamente no trivial: **SWID — el formato que ISO publicó precisamente para el lado del inventario — fue DESCARTADO de los elementos mínimos de SBOM de CISA** (la KB ya lo registraba, pero archivado como «formato muerto de SBOM», sus 6 únicas menciones). Es decir: **el formato correcto para la auditoría de licencias es exactamente el que el régimen de SBOM tiró por la borda.** No se puede servir a los dos deberes con un solo artefacto; se puede servirlos con **una sola recolección y dos emisores**, y eso es un entregable.
+
+**OPORTUNIDAD (EMEA):** la recolección única con doble emisión — un inventario, emitido como SPDX/CycloneDX para el expediente CRA y como SWID/19770-2 para la posición de licencia. La pieza de formato existe y es permisiva (`veraison/swid`, Apache-2.0, Go; `Labs64/swid-generator`, Apache-2.0, Java), la pieza de conversión SPDX↔CycloneDX ya está en esta KB (`protobom/protobom`, Apache-2.0), y **la pieza que falta sigue siendo la del contrato**. Vender la convergencia, no la herramienta.
 ### APAC
 
 - **Regulatory shape: diverging, and binding in several markets.** South Korea's **AI Basic
@@ -4218,6 +4279,20 @@ pase 31.**
 
 **Huecos declarados de APAC:** no se localizó Orden del Gabinete japonesa oficial; no se localizó oferta open source japonesa, coreana, china, india ni del sudeste asiático en este plano (**cero medido**); **conflicto no resuelto** en si las clases prescritas indias se aplican uniformemente o por fases; no se cubrieron Australia (Corporations Act / PID Act), Corea, Singapur ni China.
 
+
+#### El límite del derecho de auditoría del fabricante en APAC — **cuatro jurisdicciones, cero instrumentos de licencia, y el inventario es el único activo portable** (trigesimocuarto pase, 2026-12-01)
+
+**HUECO DECLARADO, y es casi total.** Se buscó APAC contra este plano (`AI enterprise APAC 2026 adoption regulation players software licensing compliance Japan India`) y **ninguna fuente abordó términos de licencia de software ni cumplimiento específico de licencias**. No es que las respuestas fueran débiles: no hubo respuestas. Se declara como vacío buscado, no como cobertura.
+
+Lo que sí se ubicó, todo de grado secundario y **todo del eje de IA, no del eje de licencias**:
+
+- **Japón** — régimen de *soft law*: adopción de estándares alineados **de forma voluntaria desde abril-2026 (FY2026)**, con **reporte obligatorio por fases desde 2027**. Japón ha favorecido consistentemente la guía sobre la norma vinculante. En materia de datos de entrenamiento, BSA sostiene que la excepción de copyright japonesa ya trata el entrenamiento de IA como análisis no infractor.
+- **India** — las fuentes **se contradicen sobre la dirección**: una describe un enfoque de principios no estatutario; BSA reporta que en **julio-2026** el gobierno señaló que podría perseguir **legislación de IA dedicada** con modelo basado en riesgo. Las IT Rules enmendadas añaden una **nueva Regla 3(3)** de diligencia debida para contenido de audio y/o visual generado o modificado por IA. La DPDP Act gobierna el uso de datos personales para entrenar modelos.
+- **Adopción regional** — la IA generativa en empresa APAC habría pasado de **18% (2024) a 42% (2025)**, con **despliegues escalados por debajo del 12%** (fuente única, secundaria).
+
+**LA CONSECUENCIA OPERATIVA, y conecta con la lección del pase:** en APAC no hay **ni** un formato público de inventario con tracción **ni** un régimen de auditoría regulado. El deber de licencia existe —es contractual y global, el mismo contrato de Oracle y de SAP— pero **no hay artefacto local contra el que escribir código**. Esto reproduce exactamente la forma que automotive c19 halló en Japón: los límites más duros del plano y **cero** oferta abierta, porque no hay esquema publicado.
+
+**OPORTUNIDAD (APAC):** por eliminación, lo único portable es la **recolección**. `osquery` (Apache-2.0 **O** GPL-2.0, a elección del licenciatario — 23.818 ★) corre igual en Tokio que en Pune y no depende de ningún esquema regulatorio local, y la capa de identificación (`veraison/swid`, Apache-2.0) tampoco. **Vender el inventario normalizado y multi-jurisdicción como cimiento, y dejar la posición de licencia como fase 2 explícitamente contractual**, en lugar de prometer conformidad contra una norma que en esta región no existe. Y el alcance se presupuesta **por país**, no por región: Japón e India no comparten ni instrumento ni calendario.
 ### LATAM
 
 - **Regulatory shape: fragmented, privacy law is the real gate.** **Peru enacted the
@@ -5826,6 +5901,19 @@ abría **sus artículos de responsabilidad civil**, y ahí está lo relevante:
 
 **Huecos declarados de LATAM — buscados y no encontrados:** no se localizó instrumento de canal de denuncias para **México, Argentina, Chile, Colombia, Perú ni Uruguay** en este plano; **no se localizó NI UN SOLO repo open source latinoamericano** de canal de denuncias (**cero medido en oferta**, buscado en inglés y en español); no se verificó el Decreto 12.304; no se leyó el texto primario del Decreto 11.129. **Huecos declarados, no cobertura.**
 
+
+#### El límite del derecho de auditoría del fabricante en LATAM — **la única región donde la exposición está cuantificada, y la cifra tiene nueve años de antigüedad efectiva** (trigesimocuarto pase, 2026-12-01)
+
+LATAM es, de las cuatro, **la única región donde este plano tiene una magnitud publicada** — y conviene decir de inmediato de qué grado es.
+
+- **52% del software usado en Latinoamérica sería no licenciado**, con **Brasil en 5.º y México en 17.º** puesto del ranking global de concentración de software no licenciado. La cifra se atribuye a la **BSA Global Software Survey**, pero **se leyó en la página de marketing de un despacho de PI**, no en la fuente: `www.bsa.org` da **HTTP 000** por el proxy. Es dato de segunda mano sobre un estudio cuya edición y año no se pudieron confirmar.
+- La **campaña de License Compliance Services de BSA en Brasil** —ruta de **autoevaluación voluntaria** de activos de software— existe, pero su propia página declara **~1.238 días de antigüedad**: es un programa histórico, no actividad corriente. **No se localizó NINGÚN reporte de 2026 sobre actividad de enforcement de BSA en Brasil o LATAM.** Buscado y vacío.
+- Las cifras de daños que circulan (**750–150.000 USD por título**, más honorarios) son **el rango estatutario de copyright de EEUU**, no brasileño, y aparecen en una anécdota de foro. **No son trasladables a LATAM y no deben citarse como riesgo local.**
+- Contexto regulatorio de IA, para no mezclarlo con este plano: Brasil **aún no tiene ley integral de IA**; el **PL 6.237/2025** fue presentado por el ejecutivo federal y **anexado al PL 2.338/2023 en marzo-2026**, proponiendo un Sistema Nacional de Desarrollo, Regulación y Gobernanza de IA. México sigue sin legislación específica de IA.
+
+**EL CONTRASTE QUE IMPORTA, Y ES EL INVERSO DEL DE EMEA:** en EMEA la exposición de auditoría es contractual y **silenciosa** (no hay norma, no hay estadística, solo cláusulas). En LATAM la exposición es **pública y numerada** —el 52%— y aun así **no hay un solo repositorio open source de la región dedicado a medirla**. La región con la cifra de riesgo más alta del mundo no tiene herramienta propia; lo que hay es `vaamonde/ocsinventory` (**73 ★**, GPL-3.0), un **curso en portugués** de OCS Inventory + GLPI, **con el repositorio explícitamente CONGELADO por su autor** (`REPOSITÓRIO CONGELADO` en su propia descripción, último push **2021-12-08**). Es material docente abandonado, no una herramienta: se tabula precisamente para que nadie lo tome por una.
+
+**OPORTUNIDAD (LATAM):** la **autoevaluación defendible** como entregable, no el dashboard. Si la ruta que el propio régimen ofrece es la autoevaluación voluntaria, el artefacto valioso es un expediente **fechado, inmutable y reproducible** que acredite *qué se midió, cuándo y con qué método* — porque el hecho que se discute después es «esta instalación existía en esta fecha», y esa es la misma forma de prueba que el pase 19 de automotive identificó para el registro de dispositivos de NA. El sustrato existe y es GPL (OCS Inventory 406 ★ / GLPI 6.699 ★, ambos con larga implantación en Brasil), **lo que no existe es la capa de evidencia**. Y el límite de licencia hay que presupuestarlo: GPL-2.0/GPL-3.0 **no** permiten vendorizar fuente en un entregable propietario — se integra por servicio separado, igual que la flota resolvió OCA/fleet en automotive.
 ### Huecos declarados de LATAM en este plano — buscados en español y no encontrados
 
 1. **No se halló NINGUNA fuente sobre cómo tratan las aseguradoras o los reguladores

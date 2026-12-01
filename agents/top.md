@@ -2007,3 +2007,18 @@ El pase 19 de automotive encontró el fallo bidireccional sobre **«¿es open so
 → **El repo de etiqueta alarmante es el seguro; el de etiqueta limpia es el que carga la obligación.** Un chequeo por etiqueta se equivoca en ambos, y **la dirección peligrosa es la que parece limpia**: nadie audita una etiqueta que dice `AGPL-3.0`.
 
 → Y el mecanismo del `NOASSERTION` queda **explicado, no solo registrado**, por primera vez en esta flota: **basta antepone un encabezado de copyright sobre la línea de título canónica**. Dos instancias independientes aquí. En automotive el mismo `NOASSERTION` significó BSL-1.1, «all rights reserved» y propietaria de Quectel; en education, MIT y LGPL. La etiqueta sigue sin ser dato — pero ahora se sabe **por qué** falla cuando falla por esta vía.
+
+## Trigesimocuarto pase, 2026-12-01 — **el límite de la auditoría del fabricante: DOS agentes reales, y se escriben DOS filas**
+
+> **Honestidad de conteo primero.** Este plano tiene **exactamente dos** repos agénticos reales. Se escriben **dos filas**, no cinco. El mínimo de 5 de la guía aplica **cuando existen**; aquí no existen, y rellenar con proyectos de estudiante de 0 ★ sin licencia convertiría un hueco medido en cobertura falsa. El resto del fichero ya supera el mínimo con creces.
+
+| Agente | Repo | Licencia (leída por bytes) | ★ | Escrito | Qué hace, y el límite |
+|---|---|---|---|---|---|
+| Snipe-IT MCP (first-party) | [WYRE-AI/snipe-it-mcp](https://github.com/WYRE-AI/snipe-it-mcp) | Apache-2.0 — 11.345 B `c6c8e5d2dc8a` | 0 | 2026-11-09 | Servidor MCP sobre Snipe-IT, «scoped for the EOSL lifecycle». Expone **inventario y ciclo de vida**, no posición de licencia. |
+| Snipe-IT Copilot MCP | [karlattard23/snipeit-copilot-mcp](https://github.com/karlattard23/snipeit-copilot-mcp) | MIT — 1.090 B `4ef4e3e1b301`, `Copyright (c) 2026 Snipe-IT Copilot MCP contributors` | 0 | 2026-10-05 | **29 herramientas** para activos, inventario y licencias, vía Microsoft Copilot Studio. La pieza más concreta del plano. |
+
+**EL DATO ESTRUCTURAL:** los dos envuelven **el mismo sustrato**, y ese sustrato es **AGPL-3.0** (`grokability/snipe-it`, 15.305 ★). La capa agéntica es permisiva colgada de un núcleo copyleft fuerte → **la frontera de licencia no está en el agente, está un piso por debajo**: se integra por RPC contra un servicio separado y **no se vendoriza**.
+
+**CEROS MEDIDOS (buscado y vacío, con dos ordenaciones):** `software license optimization agent LLM` → **0**. `snipe-it MCP agent` → **0**. `SWID CoSWID software identification` por `updated` → **0**. **No existe agente open source que traduzca inventario a la métrica del contrato**, que es justamente el trabajo facturable de este plano.
+
+**LA FRONTERA DEL AGENTE, heredada y reafirmada.** El pase 33 de esta KB embarcó el precedente escrito (`ethicsportal/plugins`: el agente administra el canal y **no puede leer el expediente**) y el pase 19 de automotive/education lo enunció como *el agente calcula, arma y recomienda; el humano responsable emite*. Aquí la frontera es más dura todavía, y por un motivo **contractual, no ético**: una posición de licencia es **una afirmación frente a un fabricante que puede litigarla**. El agente puede normalizar inventario, proponer el mapeo a la métrica y **marcar lo que no sabe**; **la cifra que se le declara a Oracle o a SAP la firma una persona con mandato**, porque el documento que decide no es el inventario sino **el contrato del cliente**, y ese contrato no es público ni uniforme ni legible por esquema.

@@ -8,7 +8,30 @@ updated: 2026-12-01
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-01 — trigesimotercer pase (latest) — **copyleft 6 de 6 y cero permisivos; y la etiqueta de la API falló en las DOS direcciones sobre un eje nuevo: no «¿es open source?» sino «¿qué exige la concesión?»**
+## 2026-12-01 — trigesimocuarto pase (latest) — **la cadena canónica Apache-2.0 de esta KB tiene un GEMELO DE MISMO TAMAÑO Y CONTENIDO DISTINTO, verificado con `cmp`; y `git ls-remote` aprueba un repo que ya se mudó**
+
+**EL GOLPE AL FINGERPRINT QUE ESTA KB USA EN TRES INDUSTRIAS.** El pase 33 registró la cadena canónica Apache-2.0 como **`11.358 B cfc7749b96f6`**, en 3 industrias y 8 repos. Este pase encuentra, **en el mismo tamaño exacto**, un texto distinto:
+
+| Repo | Fichero | Bytes | sha256 (12) |
+|---|---|---|---|
+| [traccar/traccar](https://github.com/traccar/traccar) | `master/LICENSE.txt` | 11.358 | `cfc7749b96f6` ← canónico |
+| [osquery/osquery](https://github.com/osquery/osquery) | `master/LICENSE-Apache-2.0` | **11.358** | **`c6596eb7be85`** |
+| [veraison/swid](https://github.com/veraison/swid) | `main/LICENSE` | 11.357 | `c71d239df917` |
+| [WYRE-AI/snipe-it-mcp](https://github.com/WYRE-AI/snipe-it-mcp) | `main/LICENSE` | 11.345 | `c6c8e5d2dc8a` |
+| [Labs64/swid-generator](https://github.com/Labs64/swid-generator) | `master/LICENSE` | 11.327 | `995a9cf1b33a` |
+
+**Se bajaron los dos ficheros de 11.358 B y se compararon con `cmp` y `diff` en este pase.** No son iguales. Las diferencias están en el **apéndice de aplicación**, no en la concesión: traccar lleva una línea en blanco inicial que osquery no tiene, y en la plantilla de boilerplate traccar dice `"[]"` donde osquery dice `"{}"`. **Cinco textos Apache-2.0, cuatro tamaños, cinco hashes, y una colisión EXACTA en el número que esta KB venía usando como huella.** → Un pipeline que indexe por **hash** declara dos licencias distintas donde la concesión es la misma; uno que indexe por **bytes** declara idénticos dos ficheros distintos. **Los dos fallan, en direcciones opuestas, sobre el mismo par.** La conclusión del pase 19 («ni la etiqueta ni el conteo de bytes identifican una concesión») queda confirmada en su forma más fuerte: **ni el hash tampoco, si lo que se quiere saber es qué exige la concesión.**
+
+**`NOASSERTION` DIO TRES RESPUESTAS MÁS, Y LAS TRES SON USABLES CON CONDICIONES DISTINTAS** — ninguna coincide con las de automotive (BSL-1.1, «all rights reserved», propietaria) ni con las de education (MIT, LGPL). Van ya **≥8 significados** de la misma etiqueta en la flota:
+
+- **`usnistgov/swid-tools`** (21 ★) — `main/LICENSE.md`, 3.541 B `a92b54b42c44`: **DOMINIO PÚBLICO de EEUU** (17 USC §105, obra de empleados del NIST) **+ dedicación CC0 1.0 mundial**. Es **más permisivo que MIT** y un escáner lo reporta como sin licencia. **Trampa para engagements fuera de EEUU:** el propio texto advierte que «this software may be subject to foreign copyright» — la condición de dominio público es *estadounidense*; **lo que viaja a EMEA o LATAM es la CC0**, y eso hay que decirlo en el SOW.
+- **`osquery/osquery`** (23.818 ★) — su `LICENSE` de **373 B no es una licencia: es un puntero**. Declara `SPDX-License-Identifier: Apache-2.0 OR GPL-2.0-only` y remite a `LICENSE-Apache-2.0` (11.358 B) y `LICENSE-GPL-2.0` (18.093 B `640d90f6ee40`), **ambos verificados presentes en este pase**. Es **dual con elección del LICENCIATARIO**: para un entregable propietario **se elige Apache-2.0 y se documenta la elección**. Un chequeo de fichero-en-raíz lee 373 bytes y no aprende nada.
+- **`fleetdm/fleet`** (7.292 ★) — `main/LICENSE` (1.966 B `c52bf3a138a8`) **está presente, es honesto, parece MIT… y engaña igual**, porque la concesión está **troceada por directorio**: `docs/` es **CC BY-SA 4.0**, el JS de cliente y el resto son **MIT Expat**, y **`ee/` se rige por `ee/LICENSE`** — leído aquí (2.769 B `d9db62396fbf`): **uso en producción SOLO con suscripción Fleet Enterprise Edition vigente**. **Vendorizar el árbol completo embarca un directorio de pago.**
+
+→ **TERCERA DIRECCIÓN DE FALLO DEL CHEQUEO DE RAÍZ.** El pase 19 de automotive lo halló bidireccional (repo sin fichero = entregable; repo con fichero = BSL no entregable). Aquí hay una tercera: **fichero presente, texto honesto, etiqueta plausible, y aun así incorrecto si se vendoriza**, porque el límite es *de ruta dentro del árbol* y no *de repositorio*. La pregunta correcta no es «¿tiene licencia?» ni «¿qué licencia?», es **«¿la misma licencia en todo el árbol?»**.
+
+**DEFECTO DE INSTRUMENTO NUEVO, Y CORRIGE EL MÉTODO DE VERIFICACIÓN DE URLS DE ESTA FLOTA.** `git ls-remote https://github.com/nexB/scancode-toolkit` **devuelve 0 y pasa la verificación** — pero ese repo **ya se mudó a `aboutcode-org/scancode-toolkit`** (2.686 ★, `NOASSERTION`, escrito 2026-12-01). `ls-remote` **sigue la redirección de GitHub en silencio**, así que **aprueba direcciones obsoletas**; la API de búsqueda, en cambio, devolvió `NOTFOUND` para `repo:nexB/scancode-toolkit` y encontró el nuevo hogar. → **`ls-remote` prueba que algo responde, NO que la dirección sea la vigente.** Una URL así entra en la KB verificada, funciona hoy por redirección, y se rompe el día que el propietario la libera. **Desde este pase: `ls-remote` para vida, `search/repositories` para identidad.**
+## 2026-12-01 — trigesimotercer pase — **copyleft 6 de 6 y cero permisivos; y la etiqueta de la API falló en las DOS direcciones sobre un eje nuevo: no «¿es open source?» sino «¿qué exige la concesión?»**
 
 - **`freedomofpress/securedrop`** — 3.899 ★, API `NOASSERTION`, **fichero AGPL-3.0 corriente y usable** (34.629 B `f89cc87755a0`). Causa: un encabezado de copyright de dos líneas **antepuesto sobre la línea de título**, que cae en la línea 4.
 - **`onionshare/onionshare`** — 7.249 ★, API `NOASSERTION`, **fichero GPL-3.0** (35.285 B `00209f6e6b6e`). **Mismo mecanismo, segunda instancia independiente en la misma ventana**: título en la línea 6 tras una nota de terceros y `Copyright (C) 2014-2026 Micah Lee, et al.`.

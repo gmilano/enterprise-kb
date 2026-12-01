@@ -3766,3 +3766,30 @@ Este plano es el caso de control que a esa regla le faltaba: un regulador que **
 → **Y de ahí sale la mitad que automotive no podía ver: la confianza se defiende con copyleft y atribución, no con licencias permisivas.** Un deber de formato produce **librerías permisivas** (la corrección es demostrable, el valor está en el parser, regalarlo no cuesta reputación). Un deber de **confidencialidad** produce **AGPL + términos de atribución**, porque el activo del mantenedor es su reputación de no filtrar, y una licencia permisiva permitiría a cualquiera embarcar un fork indigno de confianza **bajo un nombre de confianza**. Los términos §7(b)/§7(c) de GlobaLeaks son exactamente esa defensa escrita: atribución obligatoria en cada pantalla, y un fork desatendido obligado a **autodenunciarse como potencialmente vulnerable**.
 
 → **Refinamiento de la lección, enunciado para la flota:** *el artefacto que publica el regulador fija **si existe** oferta abierta; el bien que protege el deber fija **cómo se licencia** esa oferta.* Corolario operativo, y es el que cambia una propuesta: **en todo plano cuyo deber nuclear sea confidencialidad o integridad reputacional, «céntrate en MIT/Apache/BSD» es una instrucción insatisfacible, y hay que decirlo antes de prometer un entregable propietario.**
+
+## Trigesimocuarto pase, 2026-12-01 — **el refinamiento que le faltaba a «el formato publicado es el foso»: el formato tiene que cubrir el lado del que depende el dinero**
+
+El pase 19 de automotive dejó la regla: *la oferta open source sigue al artefacto que publica el regulador — un formato de fichero produce ecosistema, un registro o una puerta de certificado no.* El pase 33 de esta KB la refinó por el lado de **qué licencia** aparece. **Este plano la rompe por el lado de CUÁNTA oferta aparece, y la reparación es la lección.**
+
+Porque aquí **el formato SÍ se publicó**, y en las mejores condiciones imaginables:
+
+- **ISO/IEC 19770-2:2015** define el SWID tag con un **esquema XML** implementable.
+- **NISTIR 8060** (NIST + DHS + NSA, **abril-2016**) publica las guías de interoperabilidad **gratis**.
+- Y la **implementación de referencia del propio regulador** está en **DOMINIO PÚBLICO + CC0** (`usnistgov/swid-tools`), con validador incluido. Más permisivo que MIT.
+
+Formato abierto, guía gratis, validador oficial, licencia máximamente permisiva. **La regla de automotive predice un ecosistema.** Lo que hay es: **21 ★, 19 ★, 10 ★, 7 ★, 3 ★** — cinco repos de juguete, el mayor con 21 estrellas, y **cero** capa viva por debajo (verificado con `sort=updated`).
+
+**POR QUÉ FALLÓ, Y ES GENERALIZABLE:** el SWID tag responde **«qué hay instalado»**. La factura se calcula sobre **«qué se debe»**. Y lo debido **no es un formato**:
+
+- **Oracle Java SE Universal Subscription** se mide **por empleado** — definición contractual que incluiría a tiempo completo, parcial, agentes, contratistas y consultores, **usen Java o no**.
+- **SAP Digital Access** licencia el uso indirecto **contando nueve tipos de documento**.
+
+Ninguna de las dos es descubrible desde el equipo: **son cláusulas, distintas por cliente, y no públicas.** La prueba está en el propio estándar: **ISO/IEC 19770-3:2016 publica un esquema de *entitlement*** —exactamente el lado que falta— **y lleva una década sin ecosistema**, porque su diseño asume que **los fabricantes emitirán voluntariamente los ficheros**, y un documento temprano del grupo de trabajo admite que «any number of software vendors are unable or unwilling to participate» (secundario). El fabricante que cobraría menos si el entitlement fuera legible por máquina **es el que tendría que publicarlo**.
+
+> **ENUNCIADO PARA LA FLOTA:** *publicar un formato es **necesario pero no suficiente**. El formato tiene que cubrir **el lado de la pregunta del que depende el dinero**. Si el regulador o el normalizador publica el lado del inventario y deja el lado de la obligación en manos de la parte que factura, la oferta abierta llega hasta la frontera del inventario y **se detiene ahí** — no por falta de permisividad, de madurez o de interés, sino porque **el otro lado no es publicable**.*
+
+Esto distingue por fin dos cosas que automotive c19 mezclaba. Allí **Japón producía cero** porque **no había esquema ninguno**. Aquí hay esquema, gratis y en dominio público, **y también produce casi cero** — por una causa distinta: **el esquema cubre la mitad equivocada**. → La pregunta de diagnóstico para un plano nuevo no es «¿el regulador publica un formato?», es **«¿el formato publicado describe la obligación, o solo el hecho?»**. Un formato del hecho produce herramientas de juguete; un formato de la obligación produce ecosistema.
+
+**Y de ahí sale la forma comercial del plano, que es la inversa de la de los planos regulatorios.** Donde el deber es público (el canal del pase 33, el tacógrafo de automotive) el entregable es **conformidad**: calcular bien contra una norma legible. Donde el deber es contractual y privado —este plano— **no hay conformidad que calcular**, y lo facturable es la **traducción**: leer el contrato del cliente, mapearlo a la métrica, y producir una posición defendible. **Eso no se automatiza; se instrumenta.** El inventario lo hace una máquina (osquery, 23.818 ★); el mapeo lo prepara un agente y **lo firma una persona**, porque la contraparte puede litigarlo.
+
+**CONTRASTE REGIONAL, que refuerza el punto:** de las cuatro regiones, **tres devolvieron CERO sobre el eje de licencias** (EMEA: ninguna norma europea que regule auditorías de software; APAC: ninguna fuente sobre términos de licencia; LATAM: ningún reporte de enforcement en 2026). La única cifra de exposición publicada del plano es **el 52% de software no licenciado de LATAM** — y es de segunda mano sobre un estudio cuyo año no se pudo confirmar. **Un deber global y uniforme, cuatro regiones, y casi ninguna evidencia pública: eso es exactamente lo que se espera de una obligación contractual y no regulatoria.** Ver `intel/market.md` para los huecos declarados por región.
