@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 🧩 Patrones de composición — Enterprise
@@ -5035,3 +5035,69 @@ poner en el triángulo.** Vender la 74 el primer día es vender una cifra invent
 4. **Fase 2 explícitamente contractual** — la posición de licencia se presupuesta **aparte** y se declara dependiente de la lectura del contrato del cliente (Receta 80). **No se promete conformidad contra una norma que en esta región no existe.**
 
 **La trampa de plataforma que hay que evitar aquí:** si el stack elegido es [`fleetdm/fleet`](https://github.com/fleetdm/fleet) (7.292 ★) por su gestión de dispositivos, **excluir `ee/` explícitamente del árbol entregado**: su `LICENSE` raíz parece MIT y lo es **salvo por directorio** — `docs/` es CC BY-SA 4.0 y **`ee/` exige suscripción Enterprise Edition vigente para uso en producción** (`ee/LICENSE`, 2.769 B `d9db62396fbf`, leído en este pase). **Vendorizar el árbol completo embarca un directorio de pago.**
+
+## Receta 83 — **El ensayo de salida con cifra** (el entregable que APRA, MAS, DORA y ESMA piden «probado», y que no existe en open source)
+
+**Para quién:** entidad regulada por **APRA CPS 230** (deber **en vigor desde 1-jul-2025**, transición de contratos vencida el **1-jul-2026**, y el propio regulador ha dicho que **pocas entidades tenían estrategias de salida probadas**), por **DORA art. 28(8)**, o que responde al borrador **MAS P004-2026** (que pide **múltiples escenarios de terminación**).
+
+**El punto:** ninguno de esos textos pide un *documento*. Piden un **ensayo**. Un plan de salida no probado es exactamente el hallazgo que el supervisor ya ha publicado.
+
+**Cómo se arma, con lo verificado en este pase:**
+
+1. **Inventario de acuerdos TIC** en el formato del registro de información (DORA art. 28(3)) / registro de proveedores materiales (APRA, primer envío **1-oct-2025**, anual). **No hay repo que lo genere** — las cuatro consultas de `DORA register of information ICT third party` devuelven repos de **0-1 ★, tres de ellos creados en noviembre de 2026**. Se arma a mano o con plantilla propia; **se declara así y no se vende como automatizado.**
+2. **Esquema y riesgo de migración SIN tocar producción** — [`boringSQL/dryrun`](https://github.com/boringSQL/dryrun) (BSD-2-Clause, 1.305 B `9530aa5683e9`, 37 ★): conciencia completa de esquema **desde snapshot offline**, sin que las credenciales salgan de la máquina del DBA. Y [`FROWNINGdev/orm-lens`](https://github.com/FROWNINGdev/orm-lens) (MIT, 1.068 B `6a0c572c4ae7`, 114 ★): grafo de modelos y chequeo de riesgo de migración **por parsing estático** para Django/SQLAlchemy, servido al agente por MCP. **Las dos piezas permiten ensayar sin ventana de mantenimiento, que es lo que hace el ensayo repetible.**
+3. **Movimiento real de los bytes** — [`rclone/rclone`](https://github.com/rclone/rclone) (MIT por texto, raíz `COPYING` 1.095 B `8cd2e9e750b9`, **61.456 ★**). Se cronometra. **La cifra que se entrega es el tiempo medido y el coste medido, no una estimación.**
+4. **Reproducibilidad del plano de control** — [`crossplane/crossplane`](https://github.com/crossplane/crossplane) (Apache-2.0, 11.374 B `f2f9d4a90cfa`).
+5. **El acta.** Fecha, alcance, qué falló, cuánto tardó, **quién lo firma.**
+
+**La frontera, y es el motivo de ser de la receta:** el agente ejecuta el ensayo y produce la evidencia. **«Probado» es una aserción ante un regulador y la firma una persona con mandato**, porque si la salida no funciona el día que importe, responde esa persona. Ver `agents/top.md`.
+
+---
+
+## Receta 84 — **La salida del agente** (el hueco que ninguna región cubre, y el único que se arregla gratis)
+
+**El problema, medido:** el deber de conmutación habla de **datos**. Prompts, evaluaciones, ajustes finos, índices vectoriales y memoria **caen en un hueco definicional**. Y aunque se entregaran, **los embeddings son específicos del modelo**: cambiar de proveedor obliga a re-embeber el corpus completo. No hay formato de intercambio: `vector database migration export embeddings` → **0 repos**. La única propuesta, [`Vektor-Memory/Vex`](https://github.com/Vektor-Memory/Vex) y su `.vmig.jsonl` (Apache-2.0, **11.357 B** `c71d239df917`), tiene **8 ★ y ningún push desde el 15-jun-2026**. **No se recomienda como dependencia; se cita como señal de que el hueco está reconocido y vacío.**
+
+**La receta, y se ejecuta en fase 0 o no se ejecuta:**
+
+1. **Embeddings en base propia del cliente** — [`pgvector/pgvector`](https://github.com/pgvector/pgvector), **PostgreSQL License**, 1.104 B `6bba9ebeb73e`, 23.901 ★. ⚠️ **La API dice `NOASSERTION`; es permisiva, verificado por bytes.** Los vectores viven como filas junto a los datos de negocio, en una instancia que el cliente ya posee.
+2. **Estado conversacional y memoria en almacén propio**, nunca solo en el servicio del proveedor del modelo.
+3. **Corpus fuente conservado y versionado**, porque **re-embeber es la única salida real** de un cambio de modelo: si el corpus no está, los vectores no se pueden regenerar y la pérdida es definitiva.
+4. **Suite de evaluaciones como artefacto del repositorio del cliente**, no del proveedor: es lo que permite demostrar que el agente sustituto hace el mismo trabajo — **la equivalencia funcional del art. 30 aplicada al agente**, que es justamente lo que `functional equivalence cloud` → **0** dice que nadie ha instrumentado.
+5. **Formato de tabla abierto por debajo** — [`apache/iceberg`](https://github.com/apache/iceberg) (Apache-2.0). ⚠️ Al leer su licencia, **anclar en el texto hasta `END OF TERMS AND CONDITIONS`**: su raíz `LICENSE` tiene **16.961 B** porque le añaden **145 líneas de atribuciones de dependencias**.
+
+**Por qué esto es una receta y no una opinión:** el coste de los cinco puntos **en fase 0 es cero** — son decisiones de diseño. Después del build, **cada uno es un proyecto de migración.** El valor que se vende es el momento, no la tecnología.
+
+---
+
+## Receta 85 — **La diligencia de licencia de la plataforma de destino** (tres de nueve plataformas no tienen la licencia que dice la etiqueta)
+
+**Cuándo se aplica:** siempre que se elija el ERP/CRM/plataforma al que se va a migrar, o sobre el que se va a construir. **Medido en este pase sobre nueve plataformas reales** (ver `verticals/solutions.md`).
+
+**Los cuatro chequeos, en este orden:**
+
+1. **Leer la concesión por BYTES, no la etiqueta.** `odoo/odoo` → la API dice `NOASSERTION` y el fichero dice **LGPL-3.0** (43.529 B `abc09dad5f84`). `pgvector` → `NOASSERTION` y es **PostgreSQL License**. `hcengineering/platform` (Huly) → **EPL-2.0** (14.197 B `8c349f80764d`) **mientras los roundups de 2026 dicen «Apache 2.0»**.
+2. **Escalera de ficheros que incluya `COPYRIGHT*`, no solo `COPYING*`.** La raíz de Odoo es **un puntero** (`For copyright information, please see the COPYRIGHT file.`) y **`COPYRIGHT` no es `COPYING`**: son dos palabras distintas. Una escalera sin ese término deja sin resolver el ERP más estrellado del mundo. Buscar **a cualquier profundidad**, pero **anclar el veredicto en la raíz** — y descartar `deps/`, `vendor/`, `node_modules/`.
+3. **`grep` de marcadores POR FICHERO.** `twentyhq/twenty` (61.795 ★) dice «**mostly** AGPLv3… with two qualifications»: **934 de 47.917 ficheros** llevan `/* @license Enterprise */` y **no** están bajo AGPLv3, e incluyen el **sistema de permisos** y la **facturación**. **Los derechos no se pueden determinar desde la raíz.** Quien vendorice el árbol embarca código comercial.
+4. **Buscar condiciones FUERA de la concesión, sobre todo si la etiqueta es permisiva.** `nocobase/nocobase`: `LICENSE.txt` 13.764 B `b6a4a492ae94`, primera línea **`Updated Date: November 16, 2026`**; incorpora **Apache-2.0 por referencia** (cl. 4.2) y añade términos suplementarios — cl. **5.2** prohíbe quitar la marca «AI + NocoBase» y su enlace **de la esquina inferior izquierda de la interfaz**, y cl. **6.6** exige **licencia comercial** para quitarla. En la versión china los suplementos **prevalecen sobre Apache-2.0**.
+
+→ **El criterio de parada, y es la lección del pase: la etiqueta permisiva es la que menos se audita y por eso la que más cuesta.** Un despliegue **marca blanca para un cliente** —el producto típico de este negocio— **incumple la cláusula 5.2 de NocoBase por defecto**. Y la licencia **se modifica por anuncio con efecto automático** y está **versionada** (NocoBase 3 y 2 son «productos independientes»). **Hay que guardar la fecha y el sha del fichero, no la etiqueta.**
+
+---
+
+## Receta 86 — **Vender la salida en la entrada** (el error de alcance que invalida las tres recetas anteriores)
+
+**El error, dicho primero:** presentar el plan de salida como un **servicio de terminación**. No se vende, y el motivo es estructural: **el cliente lo compra en el momento en que menos palanca tiene** —después de decidir irse, con el proveedor saliente sin incentivo de cooperar y el presupuesto ya comprometido en el destino. Y Globant cobra habitualmente del lado al que se **entra**.
+
+**El encuadre que sí funciona, y cambia por región:**
+
+| Región | Qué se invoca | Quién firma el cheque |
+|---|---|---|
+| **EMEA** | **Conformidad con fecha.** Data Act art. 29(1) **12-ene-2027**; DORA art. 28(8) estrategia de salida **probada**; ESMA exige planes **probados**. El Digital Omnibus **no la aplazó**. | Compliance / CISO |
+| **APAC** | **Hallazgo de supervisión ya publicado.** APRA CPS 230 en vigor desde **1-jul-2025**, enmiendas **1-jul-2026**, y el regulador dice que **pocas entidades lo tenían probado**. MAS P004-2026 pide **múltiples escenarios**. | Riesgo operacional |
+| **Norteamérica** | **Dinero, porque no hay norma.** El egreso gratuito de AWS/Google es un **programa de créditos**: exige solicitud, salida **completa en 180 días** y se devuelve en créditos. **Para cobrarlo hay que poder salir dentro del plazo** — y eso no se sabe sin ensayarlo. | CFO / FinOps |
+| **LATAM** | **Preparación, no conformidad.** La LGPD art. 18(V) condiciona la portabilidad a un reglamento de la ANPD **que no se ha emitido** y que **salió de la agenda 2026**. No se promete cumplimiento de un estándar inexistente. | CTO / Arquitectura |
+
+**Y la regla de alcance que evita el proyecto equivocado:** lo que se vende **no** es una herramienta de scoring de riesgo de proveedor ni un dashboard de concentración. Es **tres artefactos**: (a) el **inventario** de acuerdos en el formato del registro, (b) el **ensayo fechado con tiempo y coste medidos** (Receta 83), y (c) las **cuatro decisiones de arquitectura** que hacen la salida posible (Receta 84) — tomadas en fase 0, donde cuestan cero.
+
+**El argumento de una línea para el comité:** *el derecho a irse ya está escrito en EMEA y en APAC, y el 88 % de las empresas que ya opera agentes no puede llevárselos* — porque el deber cubre los datos y **los embeddings sin su modelo no son datos útiles**. **Quien diseña la salida el día uno la tiene gratis; quien la diseña el día de la salida la paga dos veces.**

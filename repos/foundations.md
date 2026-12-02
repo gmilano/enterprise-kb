@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 🏗️ Repos fundacionales — Enterprise
@@ -4452,3 +4452,46 @@ Las tres capas del plano, medidas. La asimetría **es** el hallazgo:
 ### Adyacente, y es el contraste que da sentido al plano
 
 [aboutcode-org/scancode-toolkit](https://github.com/aboutcode-org/scancode-toolkit) (`NOASSERTION`, 2.686 ★, 2026-12-01) y [fossology/fossology](https://github.com/fossology/fossology) (GPL-2.0, 1.060 ★, 711 f, 2026-12-01) son maduros y vivos — **pero resuelven el problema inverso**: las licencias *del código propio del cliente*, no los *entitlements de software comercial que el cliente compró*. Esta KB tenía esa mitad saturada (`SPDX` 143, `SBOM` 92, `CycloneDX` 56) y esta otra en cero. **Son dos planos con el mismo vocabulario**, y confundirlos es el error de alcance más caro de este dominio. ⚠️ `nexB/scancode-toolkit` **ya no es la dirección vigente** (ver el defecto de `ls-remote` en `repos/trending.md`).
+
+## Trigesimoquinto pase, 2026-12-02 — **el sustrato de la salida: SIETE repos, y es la capa MEJOR LICENCIADA que ha catalogado esta KB**
+
+> **El contraste que define el pase.** En `agents/top.md` el instrumento de la obligación da **cuatro ceros**. Aquí abajo, el sustrato para *ejecutar* una salida es maduro, permisivo y masivo: 61.456 ★ en el primer repo, MIT. **Lo que falta no es capacidad técnica de mover datos; es el artefacto que acredita que se puede.**
+
+| Repo | Para qué sirve en una salida | Licencia (leída por bytes) | ★ | Escrito |
+|---|---|---|---|---|
+| [rclone/rclone](https://github.com/rclone/rclone) | **El instrumento real del egreso.** Mueve objetos entre ~70 backends de almacenamiento. Es lo que de verdad ejecuta una salida de nube. | MIT **por texto** — raíz `COPYING`, 1.095 B `8cd2e9e750b9` | 61.456 | 2026-12-01 |
+| [dtinit/data-transfer-project](https://github.com/dtinit/data-transfer-project) | Portabilidad **servicio a servicio** (no volcado a fichero): el único proyecto del plano que modela la transferencia como relación entre dos proveedores. | Apache-2.0 — 11.358 B `cfc7749b96f6` | 3.624 | 2026-11-30 |
+| [apache/iceberg](https://github.com/apache/iceberg) | **Formato de tabla abierto = salida del almacén.** Los datos dejan de vivir dentro del motor de consulta; el motor se vuelve reemplazable. | Apache-2.0 — raíz `LICENSE` 16.961 B `59b547d9d916` (⚠️ ver abajo) | 9.462 | 2026-12-02 |
+| [valkey-io/valkey](https://github.com/valkey-io/valkey) | **La salida ya ejecutada**, y esta KB no la tenía: el fork permisivo de Redis tras su relicencia. Prueba de que la bifurcación es un mecanismo de salida real y no teórico. | BSD-3-Clause — raíz `COPYING` 1.571 B `9a67d40ae907` | 27.955 | 2026-12-02 |
+| [pgvector/pgvector](https://github.com/pgvector/pgvector) | **La salida del agente**: mantiene los embeddings como filas en una base que el cliente ya posee, en vez de en un almacén vectorial gestionado sin exportación masiva. | **PostgreSQL License** — 1.104 B `6bba9ebeb73e`. ⚠️ **La API dice `NOASSERTION`** | 23.901 | 2026-12-02 |
+| [crossplane/crossplane](https://github.com/crossplane/crossplane) | Plano de control declarativo: la definición de la infraestructura sobrevive al proveedor que la ejecuta. | Apache-2.0 — 11.374 B `f2f9d4a90cfa` | 12.292 | 2026-12-02 |
+| [opensearch-project/OpenSearch](https://github.com/opensearch-project/OpenSearch) | Segunda salida ya ejecutada del mismo mecanismo que Valkey, en búsqueda. | Apache-2.0 | 14.101 | 2026-12-02 |
+
+### ⚠️ Defecto nuevo y es el MÁS CARO del pase: **el fichero `LICENSE` DE LA RAÍZ también está contaminado con licencias de dependencias**
+
+Esta KB ya aprendió a **ignorar `deps/`** y a anclar en la raíz (`rclone` tiene cinco ficheros de licencia, cuatro en subdirectorios: Boost, Apache, los autores de Go; `valkey` tiene seis, cinco en `deps/`). **Esa mitigación FALLA en `apache/iceberg`**, y falla en el proyecto más canónicamente Apache que existe:
+
+- Raíz `LICENSE` de `apache/iceberg` = **16.961 B / 346 líneas**, frente a **11.358 B / 202 líneas** del Apache-2.0 canónico.
+- La línea 177 es `END OF TERMS AND CONDITIONS`; el apéndice acaba en la 202; **y en la 204 arranca una regla `---` seguida de 145 líneas de atribuciones de terceros embarcados** — el wrapper de Gradle, Apache Avro, Apache Parquet, Cloudera Kite…
+- `aws-bundle/LICENSE` llega a **43.524 B**.
+
+→ **La concesión es el texto ANTES de la regla `---`; todo lo posterior es atribución, no concesión.** Un verificador que compare el sha256 de la raíz contra una tabla de licencias canónicas **declara desconocido el repo Apache más canónico del ecosistema.** El ancla correcta no es «el fichero de la raíz», es **«el texto hasta `END OF TERMS AND CONDITIONS` más el apéndice»**.
+
+### Apache-2.0 tiene CUATRO formas de bytes en este pase, y **dos difieren en UN BYTE**
+
+| Repo | Bytes | sha256[0:12] | Líneas | Por qué difiere |
+|---|---|---|---|---|
+| [Vektor-Memory/Vex](https://github.com/Vektor-Memory/Vex) | **11.357** | `c71d239df917` | 201 | Canónico **sin** línea en blanco inicial |
+| `dtinit/data-transfer-project` · `addlayer-io/dbine` | **11.358** | `cfc7749b96f6` | 202 | Canónico **con** línea en blanco inicial |
+| `crossplane/crossplane` | **11.374** | `f2f9d4a90cfa` | 201 | Apéndice **rellenado** (`Copyright 2016 The Crossplane Authors`) y llaves `{}` en vez de `[]` |
+| `apache/iceberg` | **16.961** | `59b547d9d916` | 346 | Canónico **+ 145 líneas de atribuciones embarcadas** |
+
+**`cmp` entre Vex y DTP: `differ: char 1, line 1`. `diff`: `0a1 >` — una única línea vacía inicial.** Texto legal idéntico, sha256 distinto, **un byte de diferencia**. El pase 34 registró un «gemelo de mismo tamaño y contenido distinto»; **este pase da el caso inverso y extremo: contenido legalmente idéntico y tamaño distinto en un byte.** Queda reconfirmado por los dos lados: **el sha256 identifica el FICHERO, nunca la CONCESIÓN.** Quien deduplique por `(etiqueta, tamaño)` fusiona ficheros distintos; quien verifique por sha contra una tabla canónica produce falsos desconocidos.
+
+### `NOASSERTION` falla hacia el lado PERMISIVO, y es la dirección peligrosa
+
+`pgvector/pgvector` (23.901 ★) devuelve `NOASSERTION` y su fichero es **PostgreSQL License**, permisiva aprobada por la OSI — 1.104 B, primera línea `Portions Copyright (c) 1996-2026, PostgreSQL Global Development Group`, o sea **un encabezado de copyright antepuesto al título**, exactamente el mecanismo que el pase 33 de esta KB explicó para `securedrop` y `onionshare`. **Tercera instancia independiente del mismo defecto, ahora sobre una pieza de infraestructura de IA de primera línea.** En `energy` el mismo `NOASSERTION` escondía **BUSL-1.1, que no es open source**; aquí esconde una permisiva. **La etiqueta no es dato en ninguna de las dos direcciones, y el falso negativo cuesta el activo más valioso.**
+
+### Y el instrumento de verificación, dicho para la flota
+
+`curl -sI` **es inutilizable aquí y la tarea lo ordena**: devuelve **HTTP 403 para github.com tanto en direcciones reales como inventadas** (probado en el mismo turno sobre `rclone/rclone` → 403 y sobre `this-does-not-exist-zzz/nope` → 403). Un verificador que lea el código marcaría toda la KB como muerta; uno que trate 403 como «existe» aprobaría cualquier 404. **El instrumento que discrimina es `git ls-remote`:** aprobó las direcciones reales y rechazó la inventada, en la misma ejecución.

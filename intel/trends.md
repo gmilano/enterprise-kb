@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 📡 Tendencias — Enterprise
@@ -3793,3 +3793,36 @@ Esto distingue por fin dos cosas que automotive c19 mezclaba. Allí **Japón pro
 **Y de ahí sale la forma comercial del plano, que es la inversa de la de los planos regulatorios.** Donde el deber es público (el canal del pase 33, el tacógrafo de automotive) el entregable es **conformidad**: calcular bien contra una norma legible. Donde el deber es contractual y privado —este plano— **no hay conformidad que calcular**, y lo facturable es la **traducción**: leer el contrato del cliente, mapearlo a la métrica, y producir una posición defendible. **Eso no se automatiza; se instrumenta.** El inventario lo hace una máquina (osquery, 23.818 ★); el mapeo lo prepara un agente y **lo firma una persona**, porque la contraparte puede litigarlo.
 
 **CONTRASTE REGIONAL, que refuerza el punto:** de las cuatro regiones, **tres devolvieron CERO sobre el eje de licencias** (EMEA: ninguna norma europea que regule auditorías de software; APAC: ninguna fuente sobre términos de licencia; LATAM: ningún reporte de enforcement en 2026). La única cifra de exposición publicada del plano es **el 52% de software no licenciado de LATAM** — y es de segunda mano sobre un estudio cuyo año no se pudo confirmar. **Un deber global y uniforme, cuatro regiones, y casi ninguna evidencia pública: eso es exactamente lo que se espera de una obligación contractual y no regulatoria.** Ver `intel/market.md` para los huecos declarados por región.
+
+## Trigesimoquinto pase — 2026-12-02 — tendencias 67-69: el año en que la pregunta dejó de ser **«¿quién tiene derecho a NO ser leído?»** y pasó a ser **«¿qué me puedo LLEVAR cuando me vaya, y por qué el agente no está en la lista?»**
+
+### Tendencia 67 — **El deber de dejar salir tiene fecha y el instrumento no existe: cuatro ceros contra un 12 de enero de 2027**
+
+El capítulo VI del Data Act prohíbe las tarifas de conmutación **desde el 12-ene-2027**, y su art. 2(36) mete las **tarifas de egreso** dentro de la definición. Es una de las pocas obligaciones de esta KB que es **auto-ejecutable**: no necesita acto delegado, no necesita autoridad que la active, vence sola. El **Digital Omnibus** (propuesto 19-nov-2025, proc. 2025/0360(COD)) intentó matizarla y **sigue sin ser ley**; su texto de compromiso **deja el art. 29 dentro del ámbito.**
+
+Frente a eso, lo medido en GitHub: `exit strategy cloud provider` → **0**. `functional equivalence cloud` → **0**. `cloud exit strategy vendor lock-in` → **0**. `vector database migration export embeddings` → **0**. `termination assistance` → **2**, y son una plataforma de marketing de 2021 y **un script de voltaje de batería para Raspberry Pi**. `escrow source code` → **32**, y son **todas de criptomonedas o basura**; el único con nombre del dominio, `escrowlondon/Source-Code-Software-Escrow`, tiene **1 ★ y ninguna licencia**.
+
+**Y la asimetría que hace esto interesante no es «falta tooling».** Es que **el sustrato está espléndido**: `rclone` MIT con **61.456 ★**, `apache/iceberg` Apache-2.0, `valkey-io/valkey` BSD-3, `pgvector`, `crossplane`, `dtinit/data-transfer-project`. **La capa que MUEVE los bytes es la mejor licenciada que ha catalogado esta KB. La capa que ACREDITA que se pueden mover no existe.** El deber no pide capacidad; pide **prueba**. Y la prueba es un documento fechado con un firmante, que es precisamente lo que ningún repo produce.
+
+### Tendencia 68 — **La dirección del viaje decide si un agente sirve a la salida o a la captura, y no es un campo de metadatos**
+
+De los seis agentes reales del plano, **cinco apuntan hacia dentro de un destino concreto**: `Qovery/qovery-migration-ai-agent` migra **a Qovery**; `microsoft/Container-Migration-Solution-Accelerator` migra **a Azure AKS** — y su README encabeza con «**This repository is no longer maintained**». La única excepción es `ankaboot-source/supabase-selfhost-ops`, que va **hacia el auto-hospedaje**.
+
+**La causa es económica y está escrita en el campo `owner` de GitHub: el que financia un agente de migración es el que GANA un cliente, no el que lo pierde.** Nadie subvenciona la puerta de salida de su propio producto.
+
+**Y la consecuencia metodológica es la que hay que embarcar: «licencia permisiva» no implica «sirve para salir».** El acelerador de Microsoft es MIT, legible, reutilizable — y su lógica entera está especializada en que el destino sea Azure. Un filtro por licencia lo **aprueba**. Un filtro por estrellas lo descarta por ruido (3 ★). **Solo el README revela que empuja en dirección contraria al encargo.** Esta KB ha medido durante 34 pases licencia, estrellas, `pushed_at` y bytes del fichero de concesión; **ninguno de esos cuatro instrumentos detecta esto.** Se incorpora **dirección del viaje** como propiedad a registrar.
+
+### Tendencia 69 — **El agente es el activo menos portable del stack, y el deber de portabilidad no lo menciona** — la frontera del pase
+
+Aquí está el hueco que ninguna de las cuatro regiones cubre, y es el que más vale:
+
+1. **El deber habla de DATOS.** El Data Act obliga sobre datos y servicios de tratamiento. **Los prompts, las suites de evaluación, los ajustes finos, los índices vectoriales y la memoria del agente caen en un hueco definicional** — no son obviamente «datos del cliente» ni obviamente parte del servicio.
+2. **Y aunque los entregaran, no servirían.** Los embeddings son **específicos del modelo que los produjo**: cambiar de proveedor los vuelve inútiles sin **re-embeber todo el corpus**. La portabilidad formal no da portabilidad efectiva.
+3. **No hay formato de intercambio.** Cada almacén vectorial expone su propia API y su propia forma; los servicios gestionados **a menudo no ofrecen exportación masiva de los vectores**. La única propuesta de formato que existe es **`.vmig.jsonl`** de [Vektor-Memory/Vex](https://github.com/Vektor-Memory/Vex) — Apache-2.0, **8 ★, sin push desde el 15-jun-2026**, creado el 2026-05-01. **Una propuesta dormida, no un estándar.**
+4. **Y lo que de verdad ata no es ni el dato ni el vector**: es el contexto acumulado sobre cómo trabaja la organización, que ninguna función de exportación captura.
+
+→ **El enunciado, y es el entregable del plano: una empresa puede ejercer un derecho de salida PERFECTO y PUNTUAL y perder su agente de todas formas.** El 88 % de las organizaciones EMEA que ya opera agentes (Veeam), de las que solo el **7 %** se siente preparada para gestionarlos, tiene esa fecha encima. **El deber se cumplirá sobre los datos y se incumplirá sobre la capacidad.**
+
+→ **Y la mitigación es arquitectónica, no contractual, lo que la hace vendible en fase 0 y casi invendible después:** embeddings en una base que el cliente ya posee (`pgvector`, 23.901 ★), estado conversacional en almacén propio, formato de tabla abierto (`apache/iceberg`), definición de infraestructura declarativa (`crossplane`). **Todo permisivo, todo disponible hoy, y todo gratis si se decide ANTES del build.** Después del build es una migración.
+
+**Y la asimetría de poder del plano, dicha explícitamente porque decide cómo se vende:** Globant cobra normalmente del lado al que se **entra**, no del lado que **sale**. El artefacto de salida lo compra el cliente **en el momento en que menos palanca tiene**: después de decidir irse. **Por eso se vende en la fase 0, como condición del build y no como servicio de terminación** — ver Receta 86. Es el mismo patrón que `energy` registró para el hogar protegido: **el que paga el proyecto y el que soporta el error no son el mismo**, y aquí el que soporta el error es el cliente dentro de tres años.

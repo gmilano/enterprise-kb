@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 🏭 Verticales de partida — Enterprise
@@ -1870,3 +1870,52 @@ Cuarta vez que esta KB mira una vertical operativa y **primera para el deber de 
 - y la **aritmética de posición** que un fabricante aceptaría como respuesta a una notificación de auditoría.
 
 **El mercado propietario a desplazar, nombrado y NO tabulado** (sin dirección git verificable): Flexera, Snow Software, ServiceNow SAM, Eracent, OpenLM, Licenseware, Sassafras. Y **la asimetría comercial del plano**: la práctica de auditoría de Oracle/SAP **solo está documentada por consultoras que viven de defenderla** — no hay contrapeso independiente, lo que hace de este un dominio donde **el cliente paga por asesoría cuyo único proveedor de información es la parte interesada**. Ahí hay sitio para un entregable auditable y reproducible.
+
+## Trigesimoquinto pase, 2026-12-02 — **la plataforma a la que se migra puede CAMBIAR SU CONCESIÓN POR ANUNCIO, y la versión en la que estás decide qué concesión te aplica**
+
+> El plano de este pase es **la salida** (ver `intel/market.md`). Y la pregunta que lo aterriza aquí es la que ningún comparador de ERP responde: **si migro a esta plataforma, ¿qué me ataría a ella?** La respuesta está en el fichero de licencia, y en tres de nueve casos **no es la que dice la etiqueta.**
+
+| Plataforma | Repo | Licencia REAL (leída por bytes) | ★ | Lo que la etiqueta no dice |
+|---|---|---|---|---|
+| Odoo (Community) | [odoo/odoo](https://github.com/odoo/odoo) | **LGPL-3.0** — raíz `LICENSE` 43.529 B `abc09dad5f84` | 56.261 | **La API dice `NOASSERTION`.** Ver el defecto de escalera abajo. |
+| ERPNext | [frappe/erpnext](https://github.com/frappe/erpnext) | GPL-3.0 | 41.791 | Copyleft fuerte; el ERP permisivo de escala **no existe**. |
+| Dolibarr | [Dolibarr/dolibarr](https://github.com/Dolibarr/dolibarr) | GPL-3.0 | 7.917 | — |
+| Krayin CRM | [krayin/laravel-crm](https://github.com/krayin/laravel-crm) | **MIT** — 1.078 B `a76aa4a4405c` | 24.246 | **El CRM permisivo del plano, y la etiqueta es verdadera.** |
+| Twenty CRM | [twentyhq/twenty](https://github.com/twentyhq/twenty) | **TRES concesiones en un fichero** — 39.965 B `caece25ff05e` | 61.795 | ⚠️ Ver abajo: `NOASSERTION` **correcto por una vez**. |
+| NocoBase | [nocobase/nocobase](https://github.com/nocobase/nocobase) | **Apache-2.0 incorporado por referencia + términos suplementarios** — `LICENSE.txt` 13.764 B `b6a4a492ae94` | 25.100 | ⚠️ **El hallazgo del pase.** Ver abajo. |
+| Huly | [hcengineering/platform](https://github.com/hcengineering/platform) | **EPL-2.0** — 14.197 B `8c349f80764d` | 28.244 | ⚠️ **Los roundups de 2026 dicen «Apache License 2.0». Es FALSO**, verificado por bytes. |
+| Supabase | [supabase/supabase](https://github.com/supabase/supabase) | Apache-2.0 | 115.750 | Y tiene **ruta de auto-hospedaje agéntica** (ver `agents/top.md`). |
+| Apache OFBiz | [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | Apache-2.0 | 1.155 | ERP+CRM permisivo de verdad, **y con 1.155 ★**: el precio de la permisividad en este nicho es la masa crítica. |
+
+### ⚠️ NocoBase — **la relicencia fue HACIA la permisividad y aun así reduce la libertad práctica**
+
+Esta KB lleva varios pases registrando el movimiento contrario (pase 31: «la oferta más visible del plano se fue a Business Source License»). **Aquí el vector apunta al revés y el resultado sigue siendo una atadura.** Medido por bytes y corroborado por el propio proveedor:
+
+1. **El cambio ocurrió y fue hacia permisiva:** NocoBase pasó de **AGPL-3.0 a Apache-2.0**, embarcado en **v2.0.3 (febrero 2026)** según su propio blog.
+2. **La palabra `AGPL` aparece CERO veces** en el `LICENSE.txt` actual. Cualquier cita de «NocoBase es AGPL-3.0» está obsoleta — **incluida la propia FAQ comercial de NocoBase**, que a fecha de este pase sigue diciéndolo. *El proveedor se contradice a sí mismo.*
+3. **La concesión es Apache-2.0 por referencia, no por texto:** cláusula 4.2 — «The Community Edition is open source software. This Agreement **incorporates and references the full text of the Apache License, Version 2.0**». Cláusula 4.3: lo que añade la Commercial Edition **no** está bajo Apache-2.0.
+4. **Y encima hay términos suplementarios que Apache-2.0 no impone:** cláusula **5.2** — «It is not allowed to remove or change the NocoBase statement "AI + NocoBase" and "Build reliable business systems", or its link to nocobase.com, **at the bottom left of the interface**»; **5.3** y **7.1** — no se permite quitar ni alterar ninguna declaración de propiedad intelectual en el código; **6.6** — quitar esa marca **requiere licencia comercial**. En la versión china, los términos suplementarios **prevalecen sobre Apache-2.0 donde haya conflicto**.
+5. **El agravante estructural:** «The Company reserves the right to formulate and modify this Agreement from time to time… The changed Agreement **will automatically take effect once it is announced, without further individual notification**.» Y es **versionado**: «applies to NocoBase 3 and later versions. NocoBase 2 and earlier versions are **independent products**».
+6. **La primera línea del fichero es una FECHA:** `Updated Date: November 16, 2026`. La web del proveedor dice que el acuerdo se actualizó el **7 de noviembre de 2026**; **el fichero del repo es NUEVE DÍAS más nuevo que la fecha que declara la web.** Cuando las dos no concuerdan, **el artefacto que obliga es el que viene con el código.**
+
+→ **Consecuencia directa para un encargo de Globant, y es inmediata:** un despliegue **marca blanca para un cliente** —exactamente lo que se construye en este negocio— **incumple la cláusula 5.2 por defecto**, porque lo primero que se hace es quitar la marca del proveedor. La etiqueta `Apache-2.0` es **verdadera e insuficiente**, y es la dirección peligrosa precisamente porque **nadie audita una etiqueta permisiva.** Es el mecanismo que el pase 33 documentó en `globaleaks` (AGPL + términos del §7: *etiqueta verdadera pero incompleta*) **trasladado al lado permisivo del espectro, donde no hay sospecha que lo active.**
+
+→ Y es la **segunda licencia con fecha** del inventario de la flota, tras la BUSL-1.1 de `energy`. Pero la asimetría importa: **la BUSL tiene fecha de CONVERSIÓN** (vence hacia Apache y el calendario juega a favor); esta tiene **fecha de ACTUALIZACIÓN** (la revisa el licenciante y el calendario juega en contra). **Hay que guardar la fecha y el sha, no la etiqueta.**
+
+### ⚠️ Twenty CRM — un fichero, tres concesiones, y los derechos **no se pueden determinar desde la raíz**
+
+El `LICENSE` raíz (39.965 B) empieza: «This project is **mostly** licensed under the GNU Affero General Public License v3.0 (AGPLv3)… **with two qualifications**»:
+
+1. Ficheros marcados `/* @license Enterprise */` **no** están bajo AGPLv3, sino bajo términos comerciales definidos **al final del mismo fichero**.
+2. Paquetes nombrados (`twenty` CLI, `twenty-sdk`, `twenty-client-sdk`, `create-twenty-app`, `twenty-shared`, `twenty-ui`, `packages/twenty-apps`) están bajo **MIT**.
+3. Al resto se le aplica AGPLv3 **más una ADDITIONAL PERMISSION UNDER AGPLv3 SECTION 7 (Twenty Application Exception)**.
+
+**Medido en el clon, no asertado: 934 de 47.917 ficheros rastreados llevan el marcador `@license Enterprise`** — un 1,9 %. Y no son periféricos: están ahí `engine/permissions/record-event-permissions-read.service.ts` y los comandos de migración de facturación. **El sistema de permisos y la facturación son la parte comercial de un repo que se presenta como AGPLv3.**
+
+→ **Aquí `NOASSERTION` es la respuesta CORRECTA**: SPDX no puede expresar esta concesión, y por primera vez en esta KB la etiqueta ausente no es un defecto del detector sino una descripción fiel. **El instrumento operativo no es el fichero de licencia: es un `grep` de 934 ficheros.** Quien vendorice el árbol embarca código comercial sin saberlo.
+
+### ⚠️ El defecto de escalera: **`COPYRIGHT` no es `COPYING`**
+
+La raíz de `odoo/odoo` empieza con **un puntero, no con una concesión**: `For copyright information, please see the COPYRIGHT file.` La concesión está en la línea 3 (`Odoo is published under the GNU LESSER GENERAL PUBLIC LICENSE, Version 3`), y los 43.529 B se explican porque incluye LGPL **y** GPL completas. Por eso la API dice `NOASSERTION`: la línea 1 es una frase de prosa.
+
+**Y el destino del puntero existe: `COPYRIGHT`, 433 B `86e49232d216`.** Pero **mi propia escalera de búsqueda no lo encontró**, porque cubría `LICEN[CS]E|COPYING|NOTICE` — y **`COPYRIGHT` no es `COPYING`: son dos palabras distintas que comparten siete letras.** Me corregí en el mismo pase al no encontrar el fichero que la línea 1 nombraba. **Regla para la flota: la escalera debe incluir `COPYRIGHT*` además de `COPYING*`.** No es la referencia colgante de `p988` (aquí el destino existe y dice la verdad); es un **hueco del glob** que deja sin resolver el ERP más estrellado del mundo.

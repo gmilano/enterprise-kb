@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 🗺️ Mapa de mercado — Enterprise
@@ -1417,6 +1417,22 @@ Ninguna de las dos magnitudes es descubrible desde el equipo. Por eso **`ISO/IEC
 **NO LOCALIZADO, declarado:** no se encontró evidencia de **mandato federal de procurement** que exija SWID tags, ni vínculo entre SP 800-161 y SWID. Se buscó y no apareció; es hueco, no cobertura. Las cifras de auditoría Oracle (ventana de revisión de 3 años vs descargas de 6 años; preaviso de 45 días vs 10 días hábiles; lista 2026 de 5,25–15,00 USD por empleado/mes; «1 de cada 5 usuarios de Java auditado en 2026» atribuido a Gartner) **se contradicen entre sí y proceden en su totalidad de consultoras de defensa de auditoría con interés comercial directo**. Se imprimen como discrepancia, no como dato.
 
 **OPORTUNIDAD (NA):** el reconciliador de entitlements que nadie publica. Lo único hallado son **`vamsipenmetsa9/sam-license-reconciler`** (MIT, **0 ★**, posición por dispositivo/usuario/core y coste de shortfall — **sobre datos sintéticos**) y `sherry-dolma/SAM-Data-Reconciliation-Model` (clasificador compliant/no-compliant, también sintético). La capa de descubrimiento, en cambio, es enorme y madura (osquery 23.818 ★, Snipe-IT 15.305 ★, Fleet 7.292 ★). **El hueco facturable no es descubrir: es traducir el inventario a la métrica del contrato**, y esa traducción es trabajo humano de lectura de contrato que un agente puede *preparar* y no *firmar*.
+
+#### El límite de la salida en Norteamérica — **el derecho existe COMERCIALMENTE y no JURÍDICAMENTE: lo escribió Bruselas y lo concedió un departamento de precios** (trigesimoquinto pase, 2026-12-02)
+
+**No hay ley de conmutación de nube en EE.UU.** Buscado y vacío: ninguna norma federal ni estatal que obligue a un proveedor a facilitar la salida o a no cobrarla. Lo que hay es **política voluntaria de proveedor**, y llegó por un motivo europeo:
+
+- **Google Cloud (enero 2024)** y después **AWS (marzo 2024)** eliminaron las tarifas de egreso para clientes que se van. **AWS lo vincula explícitamente al EU Data Act y lo aplica globalmente**, aunque el Data Act solo obligue en Europa.
+- **Y las condiciones son las que una ley no permitiría:** AWS exige **solicitarlo por soporte**, mover **todos** los datos fuera y **terminar en 180 días**, y lo devuelve **como créditos**, no como dinero. Google exige **cerrar la cuenta por completo** para calificar. Las tarifas ordinarias de transferencia entre nubes **siguen vigentes** (2026).
+
+→ **La asimetría de la región, dicha sin rodeos: en Norteamérica el derecho a irse es una concesión comercial revocable, condicionada y con plazo.** Una política de precios se retira por anuncio; el artículo 29 del Data Act, no. **Un cliente norteamericano que cree tener el derecho tiene en realidad un programa de créditos** — y esa distinción es exactamente lo que un plan de salida tiene que documentar.
+
+**El marco de IA de la región, como contexto y no como plano:** sigue sin ley federal integral. **California SB 53 en vigor el 1-ene-2026**; el Colorado AI Act fue **sustituido por el Colorado ADMT Act**; una **orden ejecutiva de diciembre de 2025** instruye desafiar leyes estatales presuntamente desplazadas; y el **Great American AI Act of 2026** (Obernolte/Trahan, junio 2026) está pendiente. **Para una salida, el patchwork importa poco: lo que ata no es la ley de IA, es el contrato y el formato.**
+
+**Dimensión del mercado:** EE.UU. captó **159.000 M USD, el 79 % de la inversión global en IA de 2025**, y aloja a los tres hiperescalares. **La concentración que crea el problema de salida y la jurisdicción que no lo regula son la misma.**
+
+**Oportunidad concreta y vendible aquí:** el **ensayo de salida con cifra** — ejecutar la migración de verdad contra `rclone` + `apache/iceberg`, cronometrarla, y entregar el coste real y el tiempo real. En esta región **no hay regulador que lo exija, así que el comprador es el CFO y el argumento es el programa de créditos de 180 días**: para cobrarlo hay que ser capaz de salir *dentro* del plazo, y nadie sabe si puede hasta que lo prueba.
+
 ### EMEA
 
 - **Regulatory shape: one regime, and the deadline moved.** The **Digital Omnibus on AI,
@@ -2898,6 +2914,28 @@ Lo que EMEA **sí** publica, y es lo que convierte este plano en facturable aqu�
 Y aquí aparece el detalle que lo hace técnicamente no trivial: **SWID — el formato que ISO publicó precisamente para el lado del inventario — fue DESCARTADO de los elementos mínimos de SBOM de CISA** (la KB ya lo registraba, pero archivado como «formato muerto de SBOM», sus 6 únicas menciones). Es decir: **el formato correcto para la auditoría de licencias es exactamente el que el régimen de SBOM tiró por la borda.** No se puede servir a los dos deberes con un solo artefacto; se puede servirlos con **una sola recolección y dos emisores**, y eso es un entregable.
 
 **OPORTUNIDAD (EMEA):** la recolección única con doble emisión — un inventario, emitido como SPDX/CycloneDX para el expediente CRA y como SWID/19770-2 para la posición de licencia. La pieza de formato existe y es permisiva (`veraison/swid`, Apache-2.0, Go; `Labs64/swid-generator`, Apache-2.0, Java), la pieza de conversión SPDX↔CycloneDX ya está en esta KB (`protobom/protobom`, Apache-2.0), y **la pieza que falta sigue siendo la del contrato**. Vender la convergencia, no la herramienta.
+
+#### El límite de la salida en EMEA — **la única región con una FECHA y un derecho auto-ejecutable: 12 de enero de 2027** (trigesimoquinto pase, 2026-12-02)
+
+> ⚠️ **Advertencia de instrumento, y vale para las cuatro regiones de este pase.** Los dominios de todos los reguladores (`eur-lex.europa.eu`, `esma.europa.eu`, `apra.gov.au`, `mas.gov.sg`, `bcb.gov.br`, `commission.europa.eu`, `digital-strategy.ec.europa.eu`) **están bloqueados por la política de red de esta sesión** — comprobado por resolución DNS, los siete. **Todas las referencias jurídicas de este pase son de comentario secundario convergente, NO del texto oficial.** La evidencia de *código* de este pase sí es primaria y leída por bytes; la de *derecho*, no. **Antes de que estas fechas y números de artículo vayan delante de un cliente, hay que reverificarlas en el Diario Oficial.** Se dice aquí y no en una nota al pie porque es la diferencia entre una KB y un riesgo.
+
+**Reglamento (UE) 2023/2854 (Data Act), capítulo VI — conmutación entre servicios de tratamiento de datos:**
+
+- **Art. 29(1): las tarifas de conmutación quedan PROHIBIDAS desde el 12 de enero de 2027.**
+- **Art. 29(2)-(3):** desde el **11 de enero de 2024** y hasta esa fecha solo caben tarifas reducidas **que no excedan los costes directamente vinculados al proceso de conmutación**.
+- **Art. 2(36): la definición de «tarifa de conmutación» INCLUYE las tarifas de egreso de datos.** Es la bisagra del plano: convierte una partida de *facturación de red* en un *obstáculo jurídico*.
+- Lo que **no** se prohíbe: el precio ordinario del servicio hasta que acabe el contrato, y penalizaciones razonables de terminación anticipada según contrato. Una FAQ de la Comisión permitiría seguir facturando egreso en **uso en paralelo** incluso después del 12-ene-2027 — **no verificado contra el documento de la Comisión.**
+
+**Y el intento de moverlo, que NO ha prosperado:** el **Digital Omnibus**, propuesto el **19-nov-2025** (procedimiento **2025/0360(COD)**), **sigue sin ser ley** a noviembre de 2026. Añadiría exenciones para servicios **hechos a medida** y para proveedores **PYME/small mid-cap** de servicios no-infraestructura **en contratos celebrados el 12-sep-2025 o antes**, y permitiría penalizaciones proporcionadas de terminación anticipada que no constituyan obstáculo. **El régimen de tarifas del art. 29 se mantiene en el ámbito.** → **La fecha aguanta. Quien esté esperando que se aplace, está esperando algo que el propio texto de compromiso no toca.**
+
+**DORA, Reglamento (UE) 2022/2554 — el plano financiero del mismo deber:** art. **28(3)** registro de información de todos los acuerdos contractuales TIC; art. **28(8)** **estrategia de salida PROBADA** para proveedores que soportan funciones críticas o importantes. Ventanas nacionales de envío del registro en **marzo de 2026** (Banco Central de Irlanda 2-31 mar; DNB 2-20 mar). El comentario del sector sostiene que **solo ~40 % presentó antes del plazo** y que hay **19 CTPP designados** (primera lista, nov-2025) — **ambas cifras sin verificar contra publicación de las ESAs.** Y las **Guidelines revisadas de ESMA sobre externalización a proveedores de nube (2025)** exigen planes de salida **completos, documentados y suficientemente probados**.
+
+**Contexto de adopción, que explica por qué esto llega mal preparado:** IDC — **solo el 9 % de las organizaciones EMEA** obtuvo resultados medibles de la mayoría de sus proyectos de IA en dos años (*Future Enterprise and Resiliency Survey*, Wave 1, marzo 2026). Veeam — **88 % ya opera agentes de IA y solo el 7 % se considera plenamente preparado para gestionarlos.** Y el **AI Act** aterriza en alto riesgo el **2-ago-2026**, con sanciones hasta **35 M EUR o 7 %**.
+
+→ **El cruce que nadie está mirando, y es la oportunidad de la región: el 88 % que ya opera agentes tiene que poder irse el 12 de enero de 2027, y el deber de conmutación habla de DATOS.** Los prompts, las evaluaciones, los ajustes finos y los índices vectoriales caen en un hueco definicional. Ver la frontera en `intel/trends.md`.
+
+**Oportunidad concreta:** el **expediente de conmutación** — inventario de acuerdos TIC en el formato del registro, mapa de equivalencia funcional, y **ensayo fechado con resultado medido**. Es lo que DORA 28(8) y ESMA exigen *probado*, y lo que **no existe en open source** (ver los cuatro ceros en `agents/top.md`). Sustrato permisivo listo: `rclone` (MIT), `apache/iceberg` (Apache-2.0), `crossplane` (Apache-2.0).
+
 ### APAC
 
 - **Regulatory shape: diverging, and binding in several markets.** South Korea's **AI Basic
@@ -4293,6 +4331,32 @@ Lo que sí se ubicó, todo de grado secundario y **todo del eje de IA, no del ej
 **LA CONSECUENCIA OPERATIVA, y conecta con la lección del pase:** en APAC no hay **ni** un formato público de inventario con tracción **ni** un régimen de auditoría regulado. El deber de licencia existe —es contractual y global, el mismo contrato de Oracle y de SAP— pero **no hay artefacto local contra el que escribir código**. Esto reproduce exactamente la forma que automotive c19 halló en Japón: los límites más duros del plano y **cero** oferta abierta, porque no hay esquema publicado.
 
 **OPORTUNIDAD (APAC):** por eliminación, lo único portable es la **recolección**. `osquery` (Apache-2.0 **O** GPL-2.0, a elección del licenciatario — 23.818 ★) corre igual en Tokio que en Pune y no depende de ningún esquema regulatorio local, y la capa de identificación (`veraison/swid`, Apache-2.0) tampoco. **Vender el inventario normalizado y multi-jurisdicción como cimiento, y dejar la posición de licencia como fase 2 explícitamente contractual**, en lugar de prometer conformidad contra una norma que en esta región no existe. Y el alcance se presupuesta **por país**, no por región: Japón e India no comparten ni instrumento ni calendario.
+
+#### El límite de la salida en APAC — **la región que ya tiene el deber EN VIGOR, y su propio regulador dice que casi nadie lo ha PROBADO** (trigesimoquinto pase, 2026-12-02)
+
+*(Advertencia de instrumento: ver el bloque de EMEA. `apra.gov.au` y `mas.gov.sg` están bloqueados en esta sesión; todo lo que sigue es comentario secundario convergente.)*
+
+**Australia — APRA CPS 230, y es el ancla más dura del plano en cualquier región:**
+
+- **En vigor el 1-jul-2025.** Sustituyó a CPS/SPS 231 (externalización) y 232 (continuidad de negocio).
+- Los contratos **preexistentes** entraron en ámbito en su siguiente renovación o el **1-jul-2026**, lo que ocurriera primero.
+- Primer **registro de proveedores de servicios materiales** ante APRA: **1-oct-2025**, y anual desde entonces.
+- Exige, para cada acuerdo material, poder **ejecutar una salida ordenada**, gestionar **riesgo de concentración y de step-in**, y acuerdo vinculante con niveles de servicio y derechos de acceso de APRA.
+- **Enmiendas específicas finalizadas el 30-abr-2026, en vigor el 1-jul-2026**, que **aclaran la documentación de la estrategia de salida**.
+- **Y el dato que define la oportunidad, y lo dice el regulador:** una carta de APRA señala que **muy pocas entidades tenían estrategias de salida y de sustitución PROBADAS.**
+
+→ **Es la inversa de EMEA y de Norteamérica.** En EMEA el deber llega con fecha futura; en Norteamérica no llega. **Aquí ya llegó, el plazo de transición venció hace cinco meses, y el supervisor ha dicho por escrito que el entregable falta.** Es la región donde el trabajo es **inmediato y no especulativo**.
+
+**Singapur — MAS:** el **Consultation Paper P004-2026 (6-mar-2026)** propone unas **Third-Party Risk Management Guidelines** que sustituirían ambos conjuntos de guías de externalización; **a mediados de noviembre de 2026 siguen siendo propuesta**, con transición esperada de 6 meses desde su emisión. El borrador exige planes de salida **actualizados y probados con regularidad, cubriendo MÚLTIPLES escenarios plausibles de terminación** — exigencia más fuerte que la de un plan único. El **Notice 658** está en vigor desde el **11-dic-2024**, y el Anexo 4 del borrador trata como externalización la nube operada por el proveedor. MAS **recomienda portabilidad y estándares abiertos**.
+
+**India:** el **DPDP Act** impone gobierno de datos basado en consentimiento y localización en sectores sensibles. **HUECO DECLARADO: buscado material del RBI sobre externalización de servicios TI y salida de nube y NO ENCONTRADO en este pase.** No se afirma que no exista — se afirma que **este pase no lo localizó**, y queda como primera tarea de la próxima pasada sobre APAC.
+
+**Adopción, que es la más alta de la flota y agrava el problema:** Forrester — **Singapur, Australia, Nueva Zelanda y Corea del Sur superan a la mayoría de países de Norteamérica y Europa** en adopción empresarial de IA. Lenovo (*CIO Playbook 2026*) — **96 % planea aumentar la inversión en IA, un 15 % de media en 2026.** AlphaSense sitúa la **seguridad** como principal barrera de la región. Australia trabaja además en un **«digital duty of care»**.
+
+→ **La combinación es explosiva y es el argumento comercial: la región que adopta más rápido es la que ya tiene el deber en vigor y la que su regulador señala como no probada.**
+
+**Oportunidad concreta:** **el ensayo de salida como entregable auditable** para entidades reguladas por APRA — y el paquete es directamente reutilizable para el borrador de MAS, que pide lo mismo con *múltiples escenarios*. Se instrumenta con `boringSQL/dryrun` (BSD-2, ensayo **sin credenciales de producción**) y `FROWNINGdev/orm-lens` (MIT, riesgo de migración por parsing estático) sobre `rclone` + `crossplane`. **Pero la aserción de que el ensayo se hizo y funcionó la firma una persona con mandato** — ver la frontera en `agents/top.md`.
+
 ### LATAM
 
 - **Regulatory shape: fragmented, privacy law is the real gate.** **Peru enacted the
@@ -5914,6 +5978,30 @@ LATAM es, de las cuatro, **la única región donde este plano tiene una magnitud
 **EL CONTRASTE QUE IMPORTA, Y ES EL INVERSO DEL DE EMEA:** en EMEA la exposición de auditoría es contractual y **silenciosa** (no hay norma, no hay estadística, solo cláusulas). En LATAM la exposición es **pública y numerada** —el 52%— y aun así **no hay un solo repositorio open source de la región dedicado a medirla**. La región con la cifra de riesgo más alta del mundo no tiene herramienta propia; lo que hay es `vaamonde/ocsinventory` (**73 ★**, GPL-3.0), un **curso en portugués** de OCS Inventory + GLPI, **con el repositorio explícitamente CONGELADO por su autor** (`REPOSITÓRIO CONGELADO` en su propia descripción, último push **2021-12-08**). Es material docente abandonado, no una herramienta: se tabula precisamente para que nadie lo tome por una.
 
 **OPORTUNIDAD (LATAM):** la **autoevaluación defendible** como entregable, no el dashboard. Si la ruta que el propio régimen ofrece es la autoevaluación voluntaria, el artefacto valioso es un expediente **fechado, inmutable y reproducible** que acredite *qué se midió, cuándo y con qué método* — porque el hecho que se discute después es «esta instalación existía en esta fecha», y esa es la misma forma de prueba que el pase 19 de automotive identificó para el registro de dispositivos de NA. El sustrato existe y es GPL (OCS Inventory 406 ★ / GLPI 6.699 ★, ambos con larga implantación en Brasil), **lo que no existe es la capa de evidencia**. Y el límite de licencia hay que presupuestarlo: GPL-2.0/GPL-3.0 **no** permiten vendorizar fuente en un entregable propietario — se integra por servicio separado, igual que la flota resolvió OCA/fleet en automotive.
+
+#### El límite de la salida en LATAM — **el derecho está CONCEDIDO POR LEY y SUSPENDIDO EN LA PRÁCTICA: espera un reglamento que la autoridad lleva dos agendas sin emitir** (trigesimoquinto pase, 2026-12-02)
+
+*(Advertencia de instrumento: ver el bloque de EMEA. `bcb.gov.br` está bloqueado en esta sesión.)*
+
+**Brasil — LGPD art. 18, inciso V**, el hallazgo de la región y es una asimetría jurídica limpia: el titular tiene derecho a la **portabilidad a otro proveedor de servicio o producto**, previa solicitud expresa — **«de acuerdo con la reglamentación de la autoridad nacional»**, excluyendo datos ya anonimizados y a salvo de secretos comercial e industrial.
+
+**Ese reglamento NO se ha emitido.**
+
+- En **diciembre de 2024** la ANPD publicó una agenda regulatoria **2025-2026** con 16 prioridades en cuatro fases, y **«clarificar las obligaciones de portabilidad del art. 18» figuraba en la Fase 1.**
+- La **agenda de 2026** (según resumen de Linklaters) cubre **datos biométricos, agregadores de datos personales, datos de salud y verificación de edad** — **y no menciona la portabilidad.**
+
+→ **La asimetría exacta, y es la inversa de EMEA: en Europa el derecho de salida es auto-ejecutable y tiene fecha (12-ene-2027); en Brasil el derecho está en la ley desde 2018 y es INEJERCITABLE, porque el legislador lo condicionó a un reglamento que la autoridad ha ido desplazando de agenda.** Un derecho con condición suspensiva no es un derecho operativo. **Y esto es información vendible: a un cliente brasileño no se le puede ofrecer cumplimiento de portabilidad contra un estándar que no existe; se le ofrece estar preparado para cuando se emita.**
+
+**Brasil financiero, que sí tiene norma vigente:** **Res. CMN 4.893 (26-feb-2021)** para instituciones financieras y **Res. BCB 85 (8-abr-2021)** para instituciones de pago, aplicables a la contratación de nube; **modificadas por la Res. CMN 5.274 del 18-dic-2025** (retención de registros de auditoría, remediación de vulnerabilidades y **MFA para acceso remoto**). ⚠️ **No se localizó en este pase el texto de las cláusulas de salida/contingencia de 4.893** — las fuentes disponibles resumen seguridad, auditoría y localización, no la salida. **Se marca como no verificado en vez de afirmarlo.**
+
+**Resto de la región, declarado como está:** **Perú** publicó el **Reglamento de la Ley 31814 en septiembre de 2025**, con estructura basada en riesgo. **Uruguay** fue el primer país de LATAM en firmar el **Convenio Marco del Consejo de Europa sobre IA y derechos humanos (2025)**. **HUECO DECLARADO: buscadas las reglas de la CNBV de México sobre nube y externalización y NO ENCONTRADAS en este pase.** Ningún país de la región tiene un régimen de IA maduro y armonizado por sectores. **Y ninguno tiene nada equivalente al capítulo VI del Data Act: la conmutación de nube no está regulada en LATAM.**
+
+**Adopción:** RSM (>400 líderes empresariales) — **~40 % ya implementa IA** y **68 % de los adoptantes planea escalar en 12 meses**, con la **eficiencia** como motivo principal (67 %). WEF/McKinsey estiman que la IA podría elevar la productividad regional **1,9-2,3 % anual**. **México y Brasil** lideran en volumen de proyectos y financiación, seguidos de Chile, Colombia y Argentina. **Latam-GPT** es el esfuerzo regional liderado por **CENIA (Chile)**. RSM señala que **la gobernanza y las políticas de uso NO acompañan el ritmo de adopción.**
+
+**Oportunidad concreta, y es la más barata de ejecutar de las cuatro regiones:** no hay deber que calcular, así que **el entregable es la POSICIÓN DE SALIDA, no la conformidad**: inventario de dependencias, formato de datos abierto por defecto (`apache/iceberg`), y embeddings en base propia (`pgvector`) **desde el día uno del build**. En una región sin obligación de conmutación, **el único momento con poder de negociación es la firma del contrato de entrada** — ver el error de alcance en `compose/patterns.md`, Receta 86.
+
+**Y el hueco de oferta, medido:** ninguno de los seis agentes de migración del plano (`agents/top.md`) es de origen LATAM, y ninguno de los siete repos de sustrato (`repos/foundations.md`) tampoco. **El plano entero es de origen norteamericano y europeo.**
+
 ### Huecos declarados de LATAM en este plano — buscados en español y no encontrados
 
 1. **No se halló NINGUNA fuente sobre cómo tratan las aseguradoras o los reguladores

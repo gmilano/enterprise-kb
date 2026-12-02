@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 🎯 Agentes AI — Enterprise
@@ -2022,3 +2022,41 @@ El pase 19 de automotive encontró el fallo bidireccional sobre **«¿es open so
 **CEROS MEDIDOS (buscado y vacío, con dos ordenaciones):** `software license optimization agent LLM` → **0**. `snipe-it MCP agent` → **0**. `SWID CoSWID software identification` por `updated` → **0**. **No existe agente open source que traduzca inventario a la métrica del contrato**, que es justamente el trabajo facturable de este plano.
 
 **LA FRONTERA DEL AGENTE, heredada y reafirmada.** El pase 33 de esta KB embarcó el precedente escrito (`ethicsportal/plugins`: el agente administra el canal y **no puede leer el expediente**) y el pase 19 de automotive/education lo enunció como *el agente calcula, arma y recomienda; el humano responsable emite*. Aquí la frontera es más dura todavía, y por un motivo **contractual, no ético**: una posición de licencia es **una afirmación frente a un fabricante que puede litigarla**. El agente puede normalizar inventario, proponer el mapeo a la métrica y **marcar lo que no sabe**; **la cifra que se le declara a Oracle o a SAP la firma una persona con mandato**, porque el documento que decide no es el inventario sino **el contrato del cliente**, y ese contrato no es público ni uniforme ni legible por esquema.
+
+## Trigesimoquinto pase, 2026-12-02 — **el límite de la salida: SEIS filas reales, y la propiedad que decide si un agente sirve a la salida NO ESTÁ EN NINGÚN CAMPO DE METADATOS**
+
+> **Honestidad de conteo primero.** Este plano tiene **seis** repos agénticos reales y se escriben **seis filas**. Pero el hallazgo no es el conteo: es que **las seis están orientadas, y cinco de las seis apuntan HACIA DENTRO de un destino concreto.** La dirección del viaje no es la licencia, no son las estrellas y no es un campo de la API. Hay que leer el README.
+
+### Las filas (6 verificadas — licencia leída por bytes, liveness por `git ls-remote`)
+
+| Agente | Repo | Licencia (leída por bytes) | ★ | Escrito | Dirección del viaje | Qué hace, y el límite |
+|---|---|---|---|---|---|---|
+| Qovery Migration AI Agent | [Qovery/qovery-migration-ai-agent](https://github.com/Qovery/qovery-migration-ai-agent) | MIT — 1.063 B `ad337ba4174d` | 25 | 2026-10-26 | **HACIA Qovery** | Genera Terraform + Dockerfiles para migrar apps de Heroku a AWS/GCP/Scaleway **vía Qovery**. La pieza más completa del plano y **la escribió el destino**. |
+| Supabase Self-Host Ops | [ankaboot-source/supabase-selfhost-ops](https://github.com/ankaboot-source/supabase-selfhost-ops) | MIT — 1.082 B `062f19831c9f`, primera línea `The MIT License (MIT)` | 25 | 2026-11-02 | **HACIA fuera (self-host)** | **La única excepción del plano.** Distribución de Supabase para auto-hospedaje en producción, con SSO, PITR y cifrado de disco. Es la salida *de* un SaaS, no la entrada *a* uno. |
+| ORM Lens | [FROWNINGdev/orm-lens](https://github.com/FROWNINGdev/orm-lens) | MIT — 1.068 B `6a0c572c4ae7` | 114 | 2026-12-02 | Neutral | Grafo de modelos, detección N+1 y **chequeo de riesgo de migración** para Django y SQLAlchemy por parsing estático, servido al agente por MCP. **No necesita base de datos ni venv.** |
+| DryRun PostgreSQL MCP | [boringSQL/dryrun](https://github.com/boringSQL/dryrun) | BSD-2-Clause — 1.305 B `9530aa5683e9` | 37 | 2026-11-28 | Neutral | Conciencia de esquema para agentes **desde un snapshot offline, sin conexión a producción**. Valida seguridad de migraciones sin que las credenciales salgan de la máquina del DBA. |
+| DBine | [addlayer-io/dbine](https://github.com/addlayer-io/dbine) | Apache-2.0 — 11.358 B `cfc7749b96f6` | 53 | 2026-12-01 | Neutral | Cliente/MCP de base de datos multi-motor con migraciones. 5.009 ficheros, vivo. |
+| Container Migration Solution Accelerator | [microsoft/Container-Migration-Solution-Accelerator](https://github.com/microsoft/Container-Migration-Solution-Accelerator) | MIT — 1.141 B `c2cfccb812fe` | 3 | 2026-09-15 | **HACIA AKS** | Orquestación multi-agente que migra configuraciones de Kubernetes **de otros proveedores a Azure AKS**. ⚠️ **Su propio README encabeza con «This repository is no longer maintained».** |
+
+### El hallazgo central del plano, y es una propiedad invisible
+
+**Cinco de seis agentes de migración open source tienen un destino propietario en el nombre del dueño del repo.** Qovery migra a Qovery. Microsoft migra a AKS — y abandonó el repo. Esto no es una coincidencia comercial: **el que paga un agente de migración es el que gana un cliente, no el que lo pierde.** La asimetría económica del plano está escrita en el campo `owner` de GitHub.
+
+Y la consecuencia operativa es dura: **«licencia permisiva» no implica «sirve para salir».** `microsoft/Container-Migration-Solution-Accelerator` es MIT, legible y reutilizable — y su lógica entera está especializada en que el destino sea Azure. Un filtro por licencia lo aprueba. Un filtro por estrellas lo descarta por ruido. **Solo leer el README revela que el artefacto empuja en la dirección contraria a la del encargo.** Esta KB no tiene ningún campo para esto; se propone registrarlo como **dirección del viaje** y se escribe arriba por primera vez.
+
+### El agente que haría el trabajo de la obligación: CUATRO CEROS MEDIDOS
+
+| Consulta (`search/repositories`, por estrellas) | Total | Qué devuelve de verdad |
+|---|---|---|
+| `exit strategy cloud provider` | **0** | — |
+| `functional equivalence cloud` | **0** | — |
+| `cloud exit strategy vendor lock-in` | **0** | — |
+| `vector database migration export embeddings` | **0** | — |
+| `termination assistance` | 2 | Una plataforma de marketing BSL-1.0 de 2021 y **un script de voltaje de batería para Raspberry Pi**. Cero del plano. |
+| `exit plan vendor` | 6 | Las dos primeras por estrellas son basura de 2021 sin licencia (284 ★ y 20 ★). `ReiSei0824/ai-vendor-exit-planner` tiene **0 ★**. |
+
+→ **No existe agente open source que produzca el artefacto que la norma exige** (un plan de salida probado, un registro de conmutación, una aserción de equivalencia funcional). Lo que existe es sustrato para *mover bytes* — ver `repos/foundations.md`, donde el plano está **bien licenciado y maduro**. **La capa que mueve existe; la capa que acredita no.**
+
+### La frontera del agente en este plano, y es de las más limpias de la serie
+
+Un plan de salida es **una aserción frente a un regulador** (APRA pide que esté *probado*; MAS pide *múltiples escenarios de terminación*; DORA pide *estrategia de salida probada* para funciones críticas). El agente puede inventariar dependencias, generar el runbook, **ejecutar el ensayo** y medir cuánto tardó y qué falló — eso es exactamente lo que `dryrun` y `orm-lens` hacen bien, y sin credenciales de producción. Pero **«probado» es una afirmación con firmante**: quien declara ante APRA que la salida se ensayó y funciona es una persona con mandato, porque si no funcionó el día que importe, respondió esa persona y no el repo. **El agente produce la evidencia del ensayo; el humano firma el ensayo.**

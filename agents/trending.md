@@ -1,14 +1,24 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 📈 Agentes trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-01 — trigesimocuarto pase (latest) — **el límite de la auditoría del fabricante: la capa agéntica son DOS wrappers MCP de 0 ★ sobre una plataforma AGPL, y la consulta por el agente que haría el trabajo devuelve CERO**
+## 2026-12-02 — trigesimoquinto pase (latest) — **el límite de la salida: CINCO de los SEIS agentes de migración del plano apuntan HACIA DENTRO de un destino propietario, y eso no está en ningún campo de metadatos**
+
+**Las seis filas reales están en `agents/top.md`.** Lo que se registra aquí es la propiedad que ninguna de las 34 pasadas anteriores había tenido que medir.
+
+- **La dirección del viaje.** `Qovery/qovery-migration-ai-agent` (MIT, 1.063 B `ad337ba4174d`, 25 ★) migra **a Qovery**. `microsoft/Container-Migration-Solution-Accelerator` (MIT, 1.141 B `c2cfccb812fe`, 3 ★) migra **a Azure AKS** — y su README encabeza con «**This repository is no longer maintained**». La **única** excepción del plano es `ankaboot-source/supabase-selfhost-ops` (MIT, 1.082 B `062f19831c9f`, 25 ★), que va **hacia el auto-hospedaje**.
+- **Y la causa está en el campo `owner`:** el que financia un agente de migración es el que **gana** un cliente, no el que lo pierde. Nadie subvenciona la puerta de salida de su propio producto.
+- **El defecto de método que esto expone:** «licencia permisiva» **no** implica «sirve para salir». El acelerador de Microsoft es MIT, legible y reutilizable, y su lógica entera está especializada en que el destino sea Azure. **Un filtro por licencia lo aprueba; un filtro por estrellas lo descarta; solo el README lo revela.** Los cuatro instrumentos que esta KB usa desde el pase 1 —licencia, estrellas, `pushed_at`, bytes del fichero de concesión— **no detectan ninguno de los dos casos.**
+- **CUATRO CEROS sobre el agente que haría el trabajo de la obligación:** `exit strategy cloud provider` → **0**; `functional equivalence cloud` → **0**; `cloud exit strategy vendor lock-in` → **0**; `vector database migration export embeddings` → **0**. Y dos colisiones que merecen quedar escritas: `termination assistance` → **2 repos**, y son **una plataforma de marketing BSL-1.0 de 2021 y un script de voltaje de batería para Raspberry Pi**; `escrow source code` → **32**, **todas de criptomonedas o basura**.
+- **Lo neutral y utilizable del plano, que sí existe:** `FROWNINGdev/orm-lens` (MIT, 114 ★, riesgo de migración por parsing estático, sin base de datos), `boringSQL/dryrun` (BSD-2-Clause, 37 ★, esquema **desde snapshot offline sin credenciales de producción**) y `addlayer-io/dbine` (Apache-2.0, 53 ★). **Son los tres que se pueden apuntar a cualquier destino.**
+
+## 2026-12-01 — trigesimocuarto pase — **el límite de la auditoría del fabricante: la capa agéntica son DOS wrappers MCP de 0 ★ sobre una plataforma AGPL, y la consulta por el agente que haría el trabajo devuelve CERO**
 
 - **`WYRE-AI/snipe-it-mcp`** (Apache-2.0, 11.345 B `c6c8e5d2dc8a` leído por bytes, escrito 2026-11-09, **0 ★**) — servidor MCP *first-party* sobre Snipe-IT, descrito por su autor como «WYRE asset-management wrapper, scoped for the EOSL lifecycle». Envuelve el inventario, no la posición de licencia.
 - **`karlattard23/snipeit-copilot-mcp`** (MIT, 1.090 B `4ef4e3e1b301`, `Copyright (c) 2026 Snipe-IT Copilot MCP contributors`, escrito 2026-10-05, **0 ★**) — servidor MCP de Snipe-IT para Microsoft Copilot Studio, **29 herramientas** de gestión de activos, inventario y licencias. Es la pieza más concreta del plano y nadie la ha mirado.
