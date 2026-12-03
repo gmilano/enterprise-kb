@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 🗺️ Mapa de mercado — Enterprise
@@ -1432,6 +1432,24 @@ Ninguna de las dos magnitudes es descubrible desde el equipo. Por eso **`ISO/IEC
 **Dimensión del mercado:** EE.UU. captó **159.000 M USD, el 79 % de la inversión global en IA de 2025**, y aloja a los tres hiperescalares. **La concentración que crea el problema de salida y la jurisdicción que no lo regula son la misma.**
 
 **Oportunidad concreta y vendible aquí:** el **ensayo de salida con cifra** — ejecutar la migración de verdad contra `rclone` + `apache/iceberg`, cronometrarla, y entregar el coste real y el tiempo real. En esta región **no hay regulador que lo exija, así que el comprador es el CFO y el argumento es el programa de créditos de 180 días**: para cobrarlo hay que ser capaz de salir *dentro* del plazo, y nadie sabe si puede hasta que lo prueba.
+
+
+#### El límite del impuesto mínimo global en Norteamérica — **la jurisdicción que concentra las matrices es la que se SALIÓ del régimen, y sigue debiendo los ejercicios 2024 y 2025** (trigesimosexto pase, 2026-12-03)
+
+**La situación jurídica, con la cronología exacta:** Estados Unidos **no ha adoptado** las reglas Pilar Dos en su forma estándar. En su lugar, el **28-jun-2025** el G7 anunció un entendimiento y el **5-ene-2026** la OCDE publicó el **paquete «side-by-side»**, que en la práctica **exime a los grupos de matriz estadounidense del ámbito de la mayoría de las reglas GloBE para ejercicios iniciados a partir del 1-ene-2026**. Estados Unidos aparece como **la única jurisdicción identificada en el *Central Record* con un régimen SbS cualificado**.
+
+**Las dos cosas que hay que decir y que casi todo resumen comercial omite:**
+
+1. **La exención es PROSPECTIVA. Las obligaciones de 2024 y 2025 SIGUEN EN PIE**, incluida la GIR del ejercicio 2024 que venció el **30-jun-2026** para grupos con cierre en diciembre. Es decir: para un grupo estadounidense, el trabajo de hoy es **remediación retrospectiva**, no implantación.
+2. **La elegibilidad es CONDICIONAL.** Varias fuentes señalan que la continuidad de EE. UU. en el régimen *side-by-side* se describe como dependiente de que el Congreso **mantenga el CAMT** (o un mínimo equivalente) y **no rebaje materialmente** el tipo del impuesto de sociedades. No es un estado permanente: es un estado revocable por vía legislativa interna.
+
+**La asimetría que define la oportunidad en esta región:** es la jurisdicción que **aloja la mayor concentración de matrices multinacionales** y la que **se ha colocado fuera del régimen que las grava**. Un grupo norteamericano que crea estar «fuera de Pilar Dos» tiene, a la vez, (a) ejercicios 2024-2025 plenamente obligados, (b) filiales en jurisdicciones con QDMTT que siguen calculando, y (c) una exención cuya vigencia depende de la política fiscal interna de su propio país.
+
+**Forma vendible en Norteamérica:** **remediación y defensa documental de 2024-2025**, más un *pipeline* de datos de entidades (Receta 89) que siga vivo por las filiales con QDMTT y que esté listo si la condicionalidad del CAMT se rompe. **No** un proyecto de implantación prospectiva.
+
+**Suministro de código medido en la región:** la capa abierta del lado del obligado es mayoritariamente estadounidense por alojamiento pero **no hay ni un repo permisivo, mantenido y con tracción** (ver `agents/top.md` de este pase: nueve de diez en ≤1★, cinco sin licencia). El único stack de producción permisivo del plano **no es norteamericano**: es británico (HMRC).
+
+**Contexto de IA empresarial en la región, para enmarcar la venta:** Norteamérica mantiene la mayor cuota regional del mercado de IA empresarial (una fuente la sitúa en el **38,5%**, anclada en EE. UU.) y alberga a los tres grandes proveedores de nube (AWS, Azure, Google Cloud). Pero la brecha de producción es el dato que importa: una encuesta citada en este pase da **sólo el 31% de iniciativas de IA en producción plena pese a un 88% de organizaciones usando IA**, y Gartner da **22%** de escalado exitoso entre unidades de negocio. La regulación federal sigue **fragmentada** y variando por agencia y sector, lo que empuja a las empresas a diseñar marcos de gobernanza propios — con la salvedad, recogida en una encuesta de Dentons, de que **pocas han implantado un sistema de gestión de IA integrado y auditable**. ⚠️ Varias de estas cifras provienen de informes patrocinados y sus definiciones de «producción» difieren; úsense para enmarcar, no como referencia citable.
 
 ### EMEA
 
@@ -2936,6 +2954,21 @@ Y aquí aparece el detalle que lo hace técnicamente no trivial: **SWID — el f
 
 **Oportunidad concreta:** el **expediente de conmutación** — inventario de acuerdos TIC en el formato del registro, mapa de equivalencia funcional, y **ensayo fechado con resultado medido**. Es lo que DORA 28(8) y ESMA exigen *probado*, y lo que **no existe en open source** (ver los cuatro ceros en `agents/top.md`). Sustrato permisivo listo: `rclone` (MIT), `apache/iceberg` (Apache-2.0), `crossplane` (Apache-2.0).
 
+
+#### El límite del impuesto mínimo global en EMEA — **la región que ESCRIBIÓ EL CÓDIGO: dos administraciones tributarias publican el stack y la especificación operativa** (trigesimosexto pase, 2026-12-03)
+
+**Es la única región de las cuatro cuyo sector público produjo software reutilizable en este plano**, y ése es el hallazgo regional del pase.
+
+**Reino Unido — el stack completo, Apache-2.0, mantenido esta semana.** HMRC publica **diez repositorios** `pillar2*`, todos Apache-2.0 (ver `repos/foundations.md`). `hmrc/pillar2` modela en `SubmissionType.scala` los tipos `GIR_CREATE`, `GIR_AMEND`, `GIR_DELETE`, `UKTR_CREATE/AMEND`, `ORN_CREATE/AMEND` y `BTN`, con rutas `POST /submit-uk-tax-return`, `POST /overseas-return-notification/submit` y `POST /below-threshold-notification/submit`. `hmrc/pillar2-frontend` se actualizó **el 3-dic-2026, el día de este pase**, y `hmrc/pillar2-external-test-stub` existe para que **terceros prueben contra el servicio**. Fechas del servicio británico: el portal GIR de HMRC **abrió el 19-may-2026**; para ejercicios cerrados el 31-dic-2024 la GIR o la *Overseas Return Notification* vencía el **30-jun-2026**; el registro es dentro de los **seis meses** siguientes al cierre del primer ejercicio en ámbito. HMRC adoptó el **enfoque transitorio de la OCDE el 19-may-2026**: si una GIR presentada centralmente le llega dentro de los seis meses del plazo, **no exige la presentación local británica y reduce a cero ciertas sanciones**; y se reporta que **no cobrará sanciones por presentación tardía antes del 1-ago-2026**. ⚠️ **Las fuentes DISCREPAN en las fechas de publicación de esa guía (29-jul-2026 frente a 26-jun-2026) y sus metadatos de antigüedad son inconsistentes: verificar en GOV.UK antes de poner una fecha delante de un cliente.**
+
+**Noruega — la especificación operativa que ningún proveedor publica.** `Skatteetaten/suppleringsskatt` (**sin licencia**, dos ficheros) aporta el `testfile_gir_v1.xml` de **54.589 B** y tres hechos: esquema XML obligatorio **desde el 15/01/2025**, **la validación XSD es condición previa para entregar**, y el rechazo **no devuelve código de error específico, sólo `'XSD validation failed'`** (ver Tendencia 72). Noruega **no está sujeta a la Directiva (UE) 2022/2523** —está fuera de la UE— y regula por su propia **Ley de Impuesto Complementario de 12-ene-2024**, alineada con las reglas modelo de la OCDE. El **4-jun-2026** su Ministerio de Finanzas abrió consulta para implantar el paquete *side-by-side* de enero de 2026 (nuevos safe harbours, cálculos simplificados), con comentarios hasta el **3-ago-2026** y aplicación desde el ejercicio 2026; **no se localizó el resultado final de la consulta — declarado como hueco.** Plazos noruegos: primera GIR y notificación **30-jun-2026**, declaración de impuesto complementario **31-jul-2026**.
+
+**La UE.** La Directiva (UE) 2022/2523 es la base del régimen en los Estados miembros. ⚠️ **No se pudo leer en forma primaria: `eur-lex.europa.eu` NO RESUELVE desde la red de esta sesión** (ya registrado por los pases 35 de esta KB y 23 de `retail`), y las búsquedas de este pase **no devolvieron material específico sobre la transposición ni sobre los acuerdos de intercambio**. Se declara como **hueco de cobertura, no como ausencia de actividad.**
+
+**Oportunidad, y es la más concreta de las cuatro regiones:** existe una implementación de referencia **permisiva y legible** del lado receptor (HMRC) y una **especificación de fallo** publicada (Noruega). Juntas permiten construir el validador de la Receta 87 **sin ingeniería inversa y sin un acuerdo con ningún proveedor**. Ninguna otra región ofrece esto.
+
+**Contexto de IA empresarial en EMEA:** el bloqueo declarado por IDC no es la ambición sino la **ejecución** — sólo el **9%** de las organizaciones EMEA ha logrado resultados de negocio medibles en la mayoría de sus proyectos de IA en los dos últimos años. El **AI Act** aplica a sistemas de alto riesgo desde **agosto de 2026**, con sanciones de hasta **35 M EUR o el 7%** de la facturación global. Veeam reporta **88%** de organizaciones ya operando agentes y sólo **7%** que se consideran preparadas para gestionarlos; la OCDE cita la **falta de competencias** como barrera principal para la mitad de las pymes encuestadas. ⚠️ Material mayoritariamente de IDC y de investigación patrocinada por proveedores (Lenovo, Veeam, IBM): sesgo comercial posible.
+
 ### APAC
 
 - **Regulatory shape: diverging, and binding in several markets.** South Korea's **AI Basic
@@ -4356,6 +4389,27 @@ Lo que sí se ubicó, todo de grado secundario y **todo del eje de IA, no del ej
 → **La combinación es explosiva y es el argumento comercial: la región que adopta más rápido es la que ya tiene el deber en vigor y la que su regulador señala como no probada.**
 
 **Oportunidad concreta:** **el ensayo de salida como entregable auditable** para entidades reguladas por APRA — y el paquete es directamente reutilizable para el borrador de MAS, que pide lo mismo con *múltiples escenarios*. Se instrumenta con `boringSQL/dryrun` (BSD-2, ensayo **sin credenciales de producción**) y `FROWNINGdev/orm-lens` (MIT, riesgo de migración por parsing estático) sobre `rclone` + `crossplane`. **Pero la aserción de que el ensayo se hizo y funcionó la firma una persona con mandato** — ver la frontera en `agents/top.md`.
+
+
+#### El límite del impuesto mínimo global en APAC — **la región con los PORTALES ABIERTOS y la mayor divergencia de formato por jurisdicción** (trigesimosexto pase, 2026-12-03)
+
+**Es la región donde el deber ya se está ejecutando operativamente**, con portales de presentación abiertos y formatos que **no coinciden entre jurisdicciones** — lo que convierte el alcance por país en una condición previa, no en un detalle.
+
+| Jurisdicción | Estado operativo medido en este pase | Lo que cambia para el código |
+|---|---|---|
+| **Australia** | La ATO anunció el **5-may-2026** que los grupos cubiertos pueden presentar **la GIR y las declaraciones de impuesto mínimo global y doméstico** por los portales en línea de la ATO. Primeras presentaciones **30-jun-2026** | Canal oficial abierto: integración contra portal, no contra intermediario |
+| **Hong Kong** | Declaración **TRES-EN-UNO** de *Top-Up Tax* que combina **GIR + QDMTT + IIR**; notificaciones de *top-up tax* vencen **antes** que la GIR (unos seis meses tras el cierre). Portal Pilar Dos lanzado el **19-ene-2026** | **Un solo artefacto con tres contenidos**: el modelo de datos no se puede trocear por regla |
+| **Japón** | La GIR se presenta por el *e-Tax Multinational Enterprise Information Reporting Corner*. **La presentación central en Japón sólo aplica a ejercicios iniciados a partir del 1-abr-2024**, por la fecha de arranque del QIIR | La elegibilidad de presentación central depende del **ejercicio**, no del grupo |
+| **Singapur** | Participa en la presentación central de la GIR bajo el **GloBE Information MCAA**. La *Finance (Income Taxes) Act 2026* promulga las modificaciones Pilar Dos con **fechas de entrada en vigor escalonadas**. Plazo de registro **30-jun-2026** | Fechas escalonadas ⇒ el calendario es por disposición, no por ley |
+| **Corea del Sur** | Guía emitida el **28-abr-2026** que resume la GIR, el informe de entidades constitutivas extranjeras y la declaración de *top-up tax*. ⚠️ Una fuente de proveedor afirma presentación en vivo desde **1-may-2026** con sanciones de hasta **KRW 100 M**: **NO VERIFICADO en fuente primaria — no citar** | Tres artefactos distintos, no uno |
+
+**El marco que ordena todo lo anterior:** la guía de la OCDE de **mayo de 2026** sobre **presentación central de la GIR** y ejercicios de 52-53 semanas, con la expectativa de que la jurisdicción de presentación central **transmita la información GIR a las demás jurisdicciones implantadoras antes del 31-dic-2026** bajo el GIR MCAA. **Ese intercambio está a cuatro semanas de este pase** y es el primero de la historia del régimen.
+
+**Oportunidad en APAC, y es distinta de la de EMEA:** aquí no hay código público del lado receptor, pero **sí hay canal oficial abierto en al menos tres jurisdicciones** (Australia, Hong Kong, Singapur). La venta es **integración y conciliación multi-formato**: un grupo con presencia en AU + HK + JP + SG tiene **cuatro artefactos distintos** derivados del mismo dato consolidado, y el riesgo está en que no cuadren entre sí. Esa conciliación es exactamente lo que el *pipeline* de la Receta 89 produce y lo que ningún portal nacional hace.
+
+**Suministro de código de origen APAC, medido:** es **la única región con repos propios del lado del obligado**, y los dos son de persona física, sin tracción: `GAN-jun-jpg/pillar-two-tool` (**MIT**, el único motor completo permisivo del plano, 0★, documentación en chino) y `keithwongcpahk-glitch/beps2-pillar-two` (**sin licencia**, proyección HKMTT + OCDE 15% para HK/SG/JP, 0★). Que el mejor activo técnico del plano entero sea un repositorio APAC de una sola persona y cero estrellas es el dato comercial de la región.
+
+**Contexto de IA empresarial en APAC:** Forrester sitúa el uso de genAI empresarial en el **63%**, por delante de Norteamérica y Europa; Lenovo reporta **96%** de organizaciones que planean aumentar inversión en IA, con un incremento medio del **15%** en 2026. La **soberanía del dato** es la restricción central y Forrester predice que condicionará las decisiones de infraestructura de IA de la mitad de las empresas. La divergencia regulatoria es explícita: algunas jurisdicciones avanzadas, otras incipientes; Japón descrito como cauteloso. ⚠️ Cifras de analistas y de investigación patrocinada; verificar antes de citar.
 
 ### LATAM
 
@@ -6002,6 +6056,27 @@ LATAM es, de las cuatro, **la única región donde este plano tiene una magnitud
 
 **Y el hueco de oferta, medido:** ninguno de los seis agentes de migración del plano (`agents/top.md`) es de origen LATAM, y ninguno de los siete repos de sustrato (`repos/foundations.md`) tampoco. **El plano entero es de origen norteamericano y europeo.**
 
+
+#### El límite del impuesto mínimo global en LATAM — **la región que DECIDIÓ ESPERAR, y el motivo declarado es el riesgo de represalia: Brasil es la excepción y Colombia calcula OTRA COSA** (trigesimosexto pase, 2026-12-03)
+
+**Este pase rompe el patrón que esta KB ha registrado seis veces en `retail` («LATAM por delante de su narrativa»): aquí LATAM está deliberadamente DETRÁS, y no por falta de capacidad sino por cálculo político.** La literatura lo dice en los propios títulos: un artículo de la IBA se titula *«The death of Pillar Two? Retaliation matters, efficacy and Latin America»*, y un trabajo académico del *Caribbean Tax Law Journal* (feb-2026) describe la postura regional como **«MIRRORING, TAILORING, AND WAITING»**.
+
+| País | Estado medido | Qué significa para un encargo |
+|---|---|---|
+| **Brasil** | **La excepción, y está en vigor.** Ley **15.079/2024** introduce un **QDMTT** como **adicional del CSLL**, con efecto reportado desde el **1-ene-2025**. Umbral de **750 M EUR** de ingresos consolidados en al menos dos de los cuatro ejercicios anteriores. El 15% se aplica sobre la **renta neta GloBE de cada entidad brasileña**, no sobre la base imponible ordinaria. Art. 37 permite al Ejecutivo, desde 2026, convertir incentivos **SUDAM/SUDENE** en crédito fiscal reembolsable cualificado (QRTC), reembolsable en efectivo al mes 48 | **El único encargo de implantación real de la región.** ⚠️ **Las fuentes DISCREPAN sobre el IIR:** una afirma que la Ley 15.079 introdujo QDMTT **e** IIR; otras, que sólo QDMTT y ni IIR ni UTPR. El peso de las fuentes favorece **sólo QDMTT** — **verificar en el texto primario antes de cotizar.** ⚠️ Y discrepan en el primer pago: **julio-2026** frente a **septiembre-2026** |
+| **Colombia** | **No usa mecánica Pilar Dos.** Aplica un **mínimo doméstico propio** que fija un suelo de ETR del **15% para todas las sociedades residentes**, sin la mecánica GloBE | **Un motor GloBE NO SIRVE.** El artefacto es otro cálculo. Venderlo como Pilar Dos sería un error de alcance |
+| **México** | **Sin implantación.** Un rastreador lo marca como «No implementation». Se ha limitado a IVA sobre plataformas digitales; se reporta que la adopción es improbable mientras persista la hostilidad estadounidense, con la experiencia francesa de represalia como referencia | Preparación de datos, no implantación |
+| **Chile** | **Implantación PAUSADA.** Un rastreador WTS de **10-may-2026** lo muestra como no implantado | Preparación de datos, no implantación |
+| **Argentina** | Se apoya en sus reglas antierosión existentes — se citan la **Sección 28** histórica y un **Artículo 196** nuevo — que **no alcanzan** una coordinación GloBE plena. Un rastreador antiguo lo listaba como «Planned for Budget package», con ~1.600 días de antigüedad: **obsoleto** | Vigilancia |
+
+**Lo que esto cambia en la conversación comercial, y es el hallazgo regional:** en LATAM, **dos de los cinco países revisados tienen hoy MENOS obligación de la que un cliente supondría**, y uno (Colombia) tiene una obligación **de otra forma matemática**. Un alcance de «cumplimiento Pilar Dos LATAM» uniforme es incorrecto de partida. **El encargo de implantación existe, y es brasileño.**
+
+**La capa de código, y aquí LATAM sí aporta:** `amarallr/oecd_p2` — *Open Pillar Two Framework* — es **el único repositorio del plano de origen LATAM**: **Apache-2.0** (`LICENSE` 11.357 B, sha256 `c71d239df917`, byte-idéntico al de HMRC), JavaScript, documentación en portugués, 102 ficheros, último commit 2026-10-23, 0★. ⚠️ **Y trae el defecto de licencia nº 13 de esta KB:** su `NOTICE` (836 B, `0c6679a57e16`) declara el material bajo Apache 2.0 **«salvo indicação própria»** y excluye expresamente de la concesión el cuaderno CO-STAR y sus transcripciones en `prompts/P*.txt` (existen: P00–P08) y `prompts/caderno-COSTAR-v0_3.txt`. **Se puede reutilizar el código; hay que excluir `prompts/` del fork.** Su propio `NOTICE` advierte además que la adopción de licencia **no constituye dictamen jurídico** ni aval de la OCDE.
+
+**Huecos declarados de este plano en LATAM, buscados y no encontrados:** no se localizó material sobre **Perú, Uruguay, Paraguay ni Centroamérica** en relación con Pilar Dos; no se leyó en forma primaria el texto de la **Ley 15.079/2024** ni su reglamento; y no se localizó ninguna **administración tributaria latinoamericana publicando código o esquema** del plano, al contrario de HMRC y Skatteetaten. El Banco Interamericano de Desarrollo publicó material sobre el mínimo global en América Latina y el Caribe tras el *side-by-side* que **no se leyó en este pase**: queda como lectura obligada para el próximo.
+
+**Contexto de IA empresarial en LATAM:** RSM (más de 400 líderes, 2026) da **~40%** de organizaciones ya implantando IA y **68%** de esos adoptantes preparando expansión, con el punto débil en gobernanza: **menos de una de cada cinco** declara marcos formales de gobernanza de IA. La inversión sigue siendo pequeña: **8,2 MM USD** de un total global de **190 MM USD** en 2025, y **1,12%** del gasto mundial en IA según Thomson Reuters. Regulación fragmentada y de modelo europeo: **Uruguay** primer firmante regional del Convenio Marco del Consejo de Europa (2025); **Perú** publicó el reglamento de su Ley 31814 en **septiembre de 2025**; ninguna jurisdicción con régimen plenamente maduro y armonizado según Baker McKenzie. Globant aparece citada por nombre entre los actores del mercado regional.
+
 ### Huecos declarados de LATAM en este plano — buscados en español y no encontrados
 
 1. **No se halló NINGUNA fuente sobre cómo tratan las aseguradoras o los reguladores
@@ -6055,3 +6130,23 @@ LATAM es, de las cuatro, **la única región donde este plano tiene una magnitud
   A **cost-and-usage control plane** touches no business logic, needs no model work, and produces
   the number that unlocks budget for the governance programme. Lead with it when a client says
   they have "already done AI".
+
+### Mapa de actores y dimensión del mercado del impuesto mínimo global — **el plano NO TIENE CIFRA PROPIA, y se dice en vez de rellenarla** (trigesimosexto pase, 2026-12-03)
+
+**Honestidad de dimensionamiento, primero:** se buscó una cifra de mercado específica de software de cumplimiento Pilar Dos / impuesto mínimo global y **NO EXISTE en las fuentes alcanzadas por este pase**. Lo que devuelven los buscadores es el mercado **genérico** de software de *compliance*, con tres firmas y tres definiciones de alcance para 2026: **39,3 MM USD** (Grand View), **40,82 MM USD** (Mordor) y **68,93 MM USD** (Business Research Insights) — un **diferencial de ~1,75x** que es puro efecto de alcance. Para GRC: **23,32 MM USD** (Mordor) frente a **57,10 MM USD** (Fortune Business Insights, vía ComplyJet).
+
+**=> NO SE PUEDE PRESENTAR NINGUNA DE ESAS CIFRAS COMO «EL MERCADO DE PILAR DOS».** Ni una de las tres aísla gasto en tecnología fiscal, y los proveedores que nombran (IBM, SAP, MetricStream, NAVEX, ServiceNow) **no son actores de Pilar Dos**. Esta KB ya fijó esta regla en los pases 8, 10 y 23 de `retail`: **publicar rango con el alcance nombrado, nunca cifra puntual** — y aquí se añade un caso más fuerte, **declarar la ausencia de cifra**. Si un cliente pide dimensión, se mide **su propio** universo: entidades en ámbito × jurisdicciones con QDMTT × ejercicios abiertos.
+
+**Mapa de actores, por capa y por lo que realmente cubren:**
+
+| Capa | Actores | Licencia / modelo | Qué cubre del plano |
+|---|---|---|---|
+| **Receptor (administraciones)** | **HMRC** (10 repos `pillar2*`), **Skatteetaten** (esquema + muestra), **ATO** (portales), **IRD Hong Kong** (portal 19-ene-2026), **NTA Japón** (e-Tax) | **Apache-2.0** / servicio público | **La única implementación completa, permisiva y en producción del plano** |
+| **Plataforma propietaria** | Oracle Cloud EPM (módulo Pillar Two), Lucanet (GIR + QDMTT), EY GloBE Engine | Propietaria | Recolección de datos, cálculo y presentación. Es donde está el gasto real |
+| **Big 4 / asesoría** | EY, PwC, BDO, A&M, Loyens & Loeff, KPMG (rastreadores y guías) | Servicio | **Los rastreadores por país son el mejor material público del plano** y son gratuitos |
+| **Abierto del lado del obligado** | 10 repos (ver `agents/top.md`) | 3 permisivos, 1 AGPL, 1 GPL, **5 sin licencia** | Cálculo y validación, **sin tracción: 9 de 10 en ≤1★** |
+| **Abierto del lado del dato** | Ningún ERP abierto (Odoo 0, ERPNext 0) | — | **Hueco total, medido** |
+
+**Dónde entra Globant, en una frase:** el gasto está en la capa propietaria de plataforma y el conocimiento está en los Big 4; **lo que no tiene dueño es el tramo entre el sistema de consolidación del cliente y el fichero que la administración acepta** — mapa de datos por entidad, versionado de esquema, validación con diagnóstico y conciliación multi-jurisdicción. Es trabajo de integración, es defendible con código permisivo (HMRC como contrato de aceptación, `GAN-jun-jpg/pillar-two-tool` como núcleo MIT) y **no compite con Oracle ni con EY: se vende delante de ellos.**
+
+**El gate que aplica aquí, para el catálogo de la flota.** Tras ACREDITACIÓN (DSA art. 40), INCORPORACIÓN/NACIONALIDAD (CAC), CERTIFICACIÓN/LISTA DE DISPOSITIVOS APROBADOS (DPP/AMWA) y el **INCUMBENTE A ÉXITO** (`retail` 23), este plano presenta un **quinto tipo: EL ARTEFACTO DE ESQUEMA CONTROLADO POR UN TERCERO.** No hay barrera legal de entrada, ni certificación, ni lista: cualquiera puede escribir un validador. La barrera es que **el formato lo fija un organismo que no es ni el cliente ni el proveedor (la OCDE), lo revisa a mitad de ciclo (11-sep-2026), publica erratas que obligan a emitir valores corregidos, y la fecha de corte del esquema nuevo la anuncia en una guía dirigida a administraciones, no al mercado.** Se dislodga con **vigilancia del esquema como servicio**, no con una licencia mejor — y es el único de los cinco gates donde **el regulador mismo publica la implementación de referencia que te permite competir.**

@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 📡 Tendencias — Enterprise
@@ -3826,3 +3826,41 @@ Aquí está el hueco que ninguna de las cuatro regiones cubre, y es el que más 
 → **Y la mitigación es arquitectónica, no contractual, lo que la hace vendible en fase 0 y casi invendible después:** embeddings en una base que el cliente ya posee (`pgvector`, 23.901 ★), estado conversacional en almacén propio, formato de tabla abierto (`apache/iceberg`), definición de infraestructura declarativa (`crossplane`). **Todo permisivo, todo disponible hoy, y todo gratis si se decide ANTES del build.** Después del build es una migración.
 
 **Y la asimetría de poder del plano, dicha explícitamente porque decide cómo se vende:** Globant cobra normalmente del lado al que se **entra**, no del lado que **sale**. El artefacto de salida lo compra el cliente **en el momento en que menos palanca tiene**: después de decidir irse. **Por eso se vende en la fase 0, como condición del build y no como servicio de terminación** — ver Receta 86. Es el mismo patrón que `energy` registró para el hogar protegido: **el que paga el proyecto y el que soporta el error no son el mismo**, y aquí el que soporta el error es el cliente dentro de tres años.
+
+## Trigesimosexto pase — 2026-12-03 — tendencias 70-72: el año en que la pregunta dejó de ser **«¿qué me puedo llevar cuando me vaya?»** y pasó a ser **«¿quién escribe el código cuando la obligación es universal, el plazo ya venció y el formato lo fija un tercero?»**
+
+### Tendencia 70 — **El artefacto obligatorio recluta a la parte que debe PROCESARLO, no a la parte que debe PRESENTARLO**
+
+`retail` pase 23 estableció que una *prohibición* no genera artefacto —nada que presentar, nada que automatizar— mientras que un deber que exige un **artefacto escrito** sí se automatiza, y predijo que el primer código aparecería donde la norma exige un documento. Pilar Dos es el caso límite de esa predicción: el artefacto no sólo es escrito, es **legible por máquina** (esquema XML de la GIR), el plazo **ya venció** (30-jun-2026) y el ámbito es **universal** por encima de 750 M EUR de ingresos consolidados.
+
+Resultado medido: **el artefacto produjo código pero no produjo adopción.** Diez implementaciones independientes del lado del obligado, **nueve en ≤1 estrella**, cinco **sin licencia**, en cinco lenguajes y con cinco licencias distintas. Un **enjambre de singletons**. Y en paralelo, del lado de quien **recibe** el artefacto, un stack completo, en producción, mantenido esta semana y **Apache-2.0**: los diez repos `pillar2*` de HMRC.
+
+El mecanismo es económico y se generaliza: quien presenta lo hace **una vez al año** y puede comprar el servicio; quien ingiere lo hace **para todos los obligados de su jurisdicción, bajo plazo legal y con rendición de cuentas pública**, así que tiene que construirlo — y si es una administración con política de *coding in the open*, lo construye **en abierto**. Tres administraciones aparecen en este plano publicando código o especificación: **Reino Unido (HMRC), Noruega (Skatteetaten)** y, como portales de presentación, **Australia (ATO) y Hong Kong**.
+
+**Consecuencia para Globant:** en un plano de cumplimiento con artefacto obligatorio, **la implementación de referencia que hay que leer antes de cotizar no es la del competidor, es la del regulador**. Está en GitHub, es permisiva y dice exactamente qué campos se aceptan.
+
+**Falsador:** un motor GloBE permisivo, mantenido, con más de 50 ★, que no provenga ni de una administración tributaria ni de un proveedor propietario. Si aparece, esta tendencia se cae y vuelve la del pase 23 de retail.
+
+### Tendencia 71 — **La norma que se automatiza es la que cambia de esquema, y el esquema cambió a mitad del primer ciclo de cumplimiento**
+
+El plano tiene una propiedad que esta KB no había visto en ningún otro: **el formato obligatorio se revisó mientras el primer ciclo estaba en curso.** Secuencia, con todas las fechas de 2026:
+
+| Fecha | Hecho | Efecto sobre el código |
+|---|---|---|
+| 15-ene-2025 | Esquema XML de la GIR obligatorio (según la administración noruega) | Línea base |
+| 5-ene-2026 | La OCDE publica el **paquete «side-by-side»**: safe harbour permanente y **test de ETR simplificado** | Cambia el cálculo, no sólo el formato |
+| 30-jun-2026 | **Primer plazo de la GIR** (ejercicios cerrados a 31-dic-2024) | El ciclo 1 se presenta con el formato viejo |
+| 11-sep-2026 | La OCDE publica la **GIR revisada de 2026** más guía administrativa | **Nuevo formato a mitad de partida** |
+| 31-dic-2026 | Primer **intercambio** de información entre administraciones | A cuatro semanas de este pase |
+
+La GIR revisada aplica a ejercicios que comienzan **a partir del 31-dic-2025** (los anteriores se quedan en el formulario viejo), incorpora el *side-by-side* y **elimina** la obligación de hacer cálculos GloBE para jurisdicciones sin QDMTT y de aportar cálculos de IIR/UTPR y la información de estructura societaria asociada. Hay además **un esquema XML actualizado** cuyo uso está atado a una **fecha de corte** que se fija en la guía de usuario para administraciones.
+
+**Lo que esto significa técnicamente, y es la tendencia:** un sistema de Pilar Dos tiene que soportar **dos formatos simultáneos** —el viejo para ejercicios anteriores y el nuevo a partir del corte— y una **fecha de activación que no controla**. Eso convierte el versionado del esquema en un requisito de primera clase, no en mantenimiento. Y explica el aviso recogido en una de las fuentes de este pase: los **nuevos campos de la GIR pueden no existir en los motores de cumplimiento Pilar Dos ya instalados**. Nota de honestidad: un cambio que *reduce* obligaciones de cálculo sigue siendo un cambio de esquema, y el coste de implantarlo no baja por ser una simplificación.
+
+### Tendencia 72 — **El rechazo sin diagnóstico es el generador de mercado, y lo documenta el regulador**
+
+La frase más valiosa que localizó este pase no está en un informe de analista: está en el `README.md` de la administración tributaria noruega. **La validación XSD es condición previa para entregar el fichero, y si falla, el fichero se rechaza sin ningún código de error específico, sólo `'XSD validation failed'`.**
+
+Ese es el patrón que esta KB debería buscar en todos los planos de cumplimiento, porque es donde nace el software: **una obligación con plazo + un artefacto grande y legible por máquina + un rechazo indiferenciado**. El obligado no puede iterar contra el canal oficial, así que necesita validar **antes** de enviar; y como el rechazo no dice qué falló, el valor está en el **diagnóstico**, no en el envío. Es exactamente el nicho que ocupan los tres validadores localizados — y **los tres son inutilizables para un entregable propietario**: `marchof/gir.tax` es GPL-3.0, `baxsm/globe` no tiene licencia, y `Adel-Alqallaf/GIR-XML-Validator` **no existe**.
+
+Súmese la tendencia 71: el fichero debe validar contra un esquema **versionado**, y contra **erratas publicadas** que obligan a emitir valores corregidos distintos de los calculados. **El entregable defendible del plano no es la calculadora: es el validador con diagnóstico por campo, consciente de versión y de errata.** Y en licencia permisiva, porque hoy no existe ninguno.

@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 🎯 Agentes AI — Enterprise
@@ -2060,3 +2060,65 @@ Y la consecuencia operativa es dura: **«licencia permisiva» no implica «sirve
 ### La frontera del agente en este plano, y es de las más limpias de la serie
 
 Un plan de salida es **una aserción frente a un regulador** (APRA pide que esté *probado*; MAS pide *múltiples escenarios de terminación*; DORA pide *estrategia de salida probada* para funciones críticas). El agente puede inventariar dependencias, generar el runbook, **ejecutar el ensayo** y medir cuánto tardó y qué falló — eso es exactamente lo que `dryrun` y `orm-lens` hacen bien, y sin credenciales de producción. Pero **«probado» es una afirmación con firmante**: quien declara ante APRA que la salida se ensayó y funciona es una persona con mandato, porque si no funcionó el día que importe, respondió esa persona y no el repo. **El agente produce la evidencia del ensayo; el humano firma el ensayo.**
+
+## Trigesimosexto pase, 2026-12-03 — **el límite del impuesto mínimo global: DIEZ filas reales, y el único motor MIT completo del plano tiene CERO estrellas**
+
+**Plano:** el impuesto mínimo global del Pilar Dos de la OCDE (GloBE) — quién calcula el *top-up tax* y quién presenta la **GloBE Information Return (GIR)**. Elegido tras un censo anclado sobre esta KB: `pillar two` 0, `GloBE` 0, `BEPS` 0, `minimum tax` 0, `QDMTT`/`UTPR`/`IIR` 0, `transfer pricing` 0, `effective tax rate` 0, `country-by-country` 1. **No se confundió con el pase 17** (`el documento de registro fiscal`), que cubrió el documento *transaccional* — CFDI, NF-e, Peppol, localizaciones fiscales de Odoo. Aquí el objeto es la **declaración anual consolidada del grupo**, no la factura.
+
+**Por qué importa ahora:** el primer plazo de la GIR —**30 de junio de 2026**— YA PASÓ, y el primer **intercambio** de información entre administraciones está fijado para el **31 de diciembre de 2026**, a cuatro semanas de este pase.
+
+### Las diez filas, todas verificadas con `git ls-remote` y licencia leída POR BYTES
+
+| Agente / herramienta | Repo | Licencia (bytes + sha256[0:12]) | ★ | Último commit (rama por defecto) | Qué hace, medido en el árbol |
+|---|---|---|---|---|---|
+| pillar-two-tool | https://github.com/GAN-jun-jpg/pillar-two-tool | **MIT** (1.068 B · `032712e69f86`) | 0 | 2026-11-20 | **El único motor GloBE completo y permisivo del plano.** `calculator.py` define `calc_etr`, `calc_topup_tax`, `substance_cap`, `check_safe_harbour`, `allocate_iir` (con `_allocate_iir_multi_parent`), `allocate_utpr` y `apply_qdmtt` — la cascada entera. Exporta GIR. Documentación en chino |
+| openaccountants | https://github.com/openaccountants/openaccountants | **AGPL-3.0** (34.523 B · `0d96a4ff68ad`) | 532 | 2026-12-03 | Capa de *agent-skills*: 231 skills, con `agent-skills/pillar-two-globe-minimum-tax/SKILL.md` y `agent-skills/je-pillar-two/SKILL.md` (Jersey). **Es conocimiento, no cálculo** — Markdown, no motor. AGPL contamina: no empotrable en entregable propietario |
+| globe (constructor de GIR) | https://github.com/baxsm/globe | **SIN FICHERO DE LICENCIA EN LA RAÍZ** (matcher tolerante a sufijos) | 0 | 2026-08-14 | TypeScript. Tiene un módulo real `engine/src/errata/` con `rules.test.ts`; 104 apariciones de `errata`, tipos `ErrataApplication`/`errataApplied`. Construye la GIR **aplicando las erratas publicadas del esquema de la OCDE** |
+| gir.tax | https://github.com/marchof/gir.tax | **GPL-3.0** (`LICENSE.md` 34.893 B · `cc5470feed66`) | 1 | 2026-10-27 | Visor y validador de ficheros GIR XML contra el esquema y las reglas semánticas de la OCDE; muestra ETR y top-up por jurisdicción. **El único validador GIR vivo, y es copyleft fuerte** |
+| dmttcheckae | https://github.com/manea/dmttcheckae | **MIT** (1.072 B · `558cd2f2034c`) | 0 | 2026-11-25 | Comprobador de DMTT para Emiratos Árabes Unidos. Único repo del plano con licencia permisiva y foco de una sola jurisdicción |
+| oecd_p2 (Open Pillar Two Framework) | https://github.com/amarallr/oecd_p2 | **Apache-2.0** (11.357 B · `c71d239df917`) **+ `NOTICE` con EXCLUSIÓN** | 0 | 2026-10-23 | JavaScript, en portugués. **El único repo del plano de origen LATAM.** Ver el defecto de licencia nº 13 más abajo: el `NOTICE` saca `prompts/P*.txt` de la concesión |
+| bank_tax_2026_public | https://github.com/DanNeidle/bank_tax_2026_public | **MIT** | 0 | 2026-10-21 | Python. `country_taxes/netherlands.py` modela QDMTT dentro de un cálculo de impuesto bancario por país. Uso del QDMTT como *dato de entrada*, no como obligación a presentar |
+| ai-pillar-two-global-minimum-tax | https://github.com/eakarsu/ai-pillar-two-global-minimum-tax | **SIN FICHERO DE LICENCIA EN LA RAÍZ** | 0 | 2026-10-23 | React/Node/PostgreSQL. ETR, top-up y flujos de safe harbour. Aplicación, no motor reutilizable |
+| GMT24 | https://github.com/classichot/GMT24 | **SIN FICHERO DE LICENCIA EN LA RAÍZ** | 0 | 2026-09-22 | TypeScript, 300 ficheros. Se describe como plataforma de cumplimiento; **su propio README dice que no es una calculadora** |
+| beps2-pillar-two | https://github.com/keithwongcpahk-glitch/beps2-pillar-two | **SIN FICHERO DE LICENCIA EN LA RAÍZ** | 0 | 2026-12-01 | TypeScript. Proyección HKMTT + OCDE 15% con cascada por jurisdicción, orientada a Hong Kong, Singapur y Japón |
+
+**SON DIEZ PORQUE HAY DIEZ.** No se rellenó a una cifra redonda y no se recortó a cinco. Nueve de las diez están en **0 o 1 estrella**; la única con tracción (532★) es la que **no calcula nada**.
+
+### El hallazgo central, y corrige una regla de la flota en vez de confirmarla
+
+El pase 23 de `retail` dejó escrita esta predicción: *una prohibición no produce artefacto, pero **un deber que exige un artefacto escrito sí se automatiza***. Este plano es el caso máximo posible de esa predicción —un artefacto **legible por máquina** (el esquema XML de la GIR), un plazo duro ya vencido, y todo grupo multinacional por encima de 750 M EUR en el ámbito— y el resultado la **parte a medias y la corrige en la mitad que importa**:
+
+- **La mitad que se confirma:** el artefacto SÍ produjo código. Hay diez implementaciones independientes donde el censo esperaba cero.
+- **La mitad que se refuta:** el artefacto **no produjo adopción**. Nueve de diez repos en ≤1★. El artefacto **recluta AUTORES, no USUARIOS**.
+- **La corrección, que es la parte vendible:** el código con calidad de producción no está del lado del **obligado** (la multinacional), sino del lado de **quien tiene que INGERIR el artefacto a escala** — la administración tributaria. Ver `repos/foundations.md` de este pase: HMRC publica **diez repos Apache-2.0** y uno de ellos se actualizó **hoy**.
+
+**Formulación nueva, para la flota entera:** *el artefacto obligatorio recluta a la parte que debe PROCESARLO, no a la parte que debe PRESENTARLO.* El obligado compra; el receptor construye. Y el receptor, cuando es una administración pública con política de *coding in the open*, construye **en abierto y con licencia permisiva**.
+
+**Falsador registrado:** encontrar una implementación GloBE del lado del obligado, con licencia permisiva, mantenida y con tracción real (>50★) que no provenga de una administración tributaria ni de un proveedor propietario. Si aparece, esta formulación se cae y se vuelve a la del pase 23 de retail.
+
+### Defecto de metadatos de licencia nº 13 para esta KB: **el `NOTICE` que EXCLUYE parte del árbol de la concesión**
+
+`amarallr/oecd_p2` presenta en GitHub un `Apache-2.0` limpio y su `LICENSE` es **canónico y byte-idéntico** al de HMRC (11.357 B, `c71d239df917`). Pero su `NOTICE` (836 B, `0c6679a57e16`) dice, literalmente, que el material original se publica bajo Apache 2.0 **«salvo indicação própria»**, y que *«O caderno CO-STAR recebido do proponente e suas transcrições em prompts/P*.txt ... são preservados como materiais fornecidos; esta licença não altera os direitos de seus titulares.»*
+
+Los ficheros existen: `prompts/P00.txt` … `prompts/P08.txt` (2.305–7.463 B) y `prompts/caderno-COSTAR-v0_3.txt`. **Es decir: parte del árbol NO está bajo la concesión Apache, y la etiqueta de la API dice `Apache-2.0` a secas.** Es el inverso del caso nº 11 de `retail` (un `NOTICE` que *añadía* una obligación de telemetría): aquí el `NOTICE` *resta* ámbito. Consecuencia operativa: **se puede reutilizar el código, hay que excluir `prompts/` del fork.**
+
+### Dos defectos de MI PROPIO instrumento, dichos porque cambian el método
+
+**(a) Mi detector de «ámbito añadido» dio 3 FALSOS POSITIVOS de 4.** Buscaba frases como `you may not use`, `customer`, `solely for`. Disparó en `amarallr/oecd_p2/LICENSE` y en los dos `LICENSE` de HMRC por la **línea 192 canónica de Apache-2.0** (*«you may not use this file except in compliance with the License»*) y en `marchof/gir.tax/LICENSE.md` por la **línea 262 canónica de GPL-3.0** (*«long as you offer spare parts or customer support for that product»*). **Un detector de ámbito tiene que EXCLUIR el corpus canónico antes de buscar**: hay que casar contra *texto añadido*, no contra frases que ya viven en la licencia estándar. El único hallazgo real (el `NOTICE` de arriba) se encontró **leyendo el fichero**, no por el detector.
+
+**(b) Dos GEMELOS MIT de MISMO TAMAÑO Y DISTINTO CONTENIDO, y esta vez con la CAUSA probada.** El pase 34 encontró un gemelo Apache de igual tamaño verificado con `cmp` y lo registró como curiosidad. Aquí salen dos de golpe, contra lo que esta KB ya tenía escrito:
+
+| Tamaño MIT | sha256 ya en esta KB | sha256 medido en este pase | Repo de este pase | Línea de copyright |
+|---|---|---|---|---|
+| 1.068 B | `6a0c572c4ae7` | `032712e69f86` | GAN-jun-jpg/pillar-two-tool | `Copyright (c) 2026 GAN-jun-jpg` |
+| 1.072 B | `d9bb52f2e354` | `558cd2f2034c` | manea/dmttcheckae | `Copyright (c) 2026 Manea Alblooshi` |
+
+La causa está probada y es trivial: **lo único variable en MIT es la línea de copyright**, así que el tamaño es función de la longitud del nombre del titular. Los gemelos de igual tamaño no son una rareza en MIT: **son lo esperado**. => **EL TAMAÑO NO DISCRIMINA NADA EN MIT. HASH O NADA.** Y al contrario, calibración positiva: `c71d239df917` (11.357 B, Apache-2.0 canónico) **ya aparece 13 veces en esta KB** y se volvió a derivar de forma independiente en tres repos de este pase. El método del hash aguanta; el del tamaño no.
+
+### Hueco de licencia, dicho como cifra porque es la decisión comercial del plano
+
+**CINCO de los ONCE repos del lado del obligado NO TIENEN NINGÚN FICHERO DE LICENCIA EN LA RAÍZ** (`baxsm/globe`, `classichot/GMT24`, `eakarsu/...`, `keithwongcpahk-glitch/beps2-pillar-two`, `Skatteetaten/suppleringsskatt`) — comprobado con el matcher corregido de `retail` (`^(licen[cs]e|copying|unlicense|notice)[^/]*$`, que admite sufijos e incluye `NOTICE`, para no repetir el falso negativo de `LICENSE-2.0.txt`). Sin licencia no hay concesión: **Globant no puede partir de ninguno de los cinco.** Lo utilizable del lado del obligado se reduce a **tres repos permisivos**: `GAN-jun-jpg/pillar-two-tool` (MIT, completo), `manea/dmttcheckae` (MIT, una jurisdicción) y `amarallr/oecd_p2` (Apache-2.0, menos `prompts/`).
+
+### Un slug muerto descrito con todo detalle por el buscador
+
+`Adel-Alqallaf/GIR-XML-Validator` fue descrito por el resumen de búsqueda **función por función** —validación en tres niveles: estructura y *namespaces*, tipos y enumeraciones, y reglas de negocio cruzadas, contra las *XML Schema Guidelines* de la OCDE de enero de 2025, y procesando en el navegador por privacidad— y **da 404 en `git ls-remote`**. Se publica aquí **como código en línea y nunca como enlace**. Control negativo deliberado (`this-does-not-exist-zzz/nope`) correctamente muerto.

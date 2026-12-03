@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 🏭 Verticales de partida — Enterprise
@@ -1919,3 +1919,37 @@ El `LICENSE` raíz (39.965 B) empieza: «This project is **mostly** licensed und
 La raíz de `odoo/odoo` empieza con **un puntero, no con una concesión**: `For copyright information, please see the COPYRIGHT file.` La concesión está en la línea 3 (`Odoo is published under the GNU LESSER GENERAL PUBLIC LICENSE, Version 3`), y los 43.529 B se explican porque incluye LGPL **y** GPL completas. Por eso la API dice `NOASSERTION`: la línea 1 es una frase de prosa.
 
 **Y el destino del puntero existe: `COPYRIGHT`, 433 B `86e49232d216`.** Pero **mi propia escalera de búsqueda no lo encontró**, porque cubría `LICEN[CS]E|COPYING|NOTICE` — y **`COPYRIGHT` no es `COPYING`: son dos palabras distintas que comparten siete letras.** Me corregí en el mismo pase al no encontrar el fichero que la línea 1 nombraba. **Regla para la flota: la escalera debe incluir `COPYRIGHT*` además de `COPYING*`.** No es la referencia colgante de `p988` (aquí el destino existe y dice la verdad); es un **hueco del glob** que deja sin resolver el ERP más estrellado del mundo.
+
+## Trigesimosexto pase, 2026-12-03 — **la capa de plataforma del impuesto mínimo global: el dato vive en el ERP y NINGÚN ERP ABIERTO lo produce**
+
+El cálculo GloBE no parte de la contabilidad fiscal ordinaria: parte de los **estados financieros consolidados** del grupo, jurisdicción por jurisdicción, y el consenso de las fuentes de este pase es que **el cuello de botella no es la norma, es el dato**. Una fuente lo dice sin rodeos: el mayor obstáculo de los departamentos fiscales en 2026 no es entender la legislación, sino **reunir el volumen de datos que exige la GIR**.
+
+### Lo que existe, y es propietario
+
+| Plataforma | Licencia | Qué cubre del plano, según su propia documentación |
+|---|---|---|
+| Oracle Cloud EPM — módulo Pillar Two | Propietaria | Recolección automatizada desde sistemas origen **más recolección manual** donde no llega. La propia ficha de producto admite las dos vías |
+| Lucanet — Pillar 2 | Propietaria | Sus notas de versión declaran la **GIR** como «standardized XML report under the OECD Pillar 2 rules», y una versión posterior añade **presentación de GIR y de informes QDMTT a las administraciones** |
+| EY GloBE Engine | Propietaria (servicio) | Solución en nube para *compliance*, *provision* y planificación Pilar Dos |
+
+### Lo que NO existe, y está medido, no supuesto
+
+| Plataforma abierta | Licencia | `pillar two` / `QDMTT` / `GloBE Information Return` en su árbol |
+|---|---|---|
+| Odoo (Community) | LGPL-3.0 | **0 / 0 / 0** (los 244 aciertos de `GloBE` son el icono y traducciones — ver `repos/foundations.md`) |
+| ERPNext | GPL-3.0 | **0** (`pillar two repo:frappe/erpnext` = 0) |
+| Apache OFBiz | Apache-2.0 | No se localizó módulo de consolidación multi-jurisdiccional GloBE — **declarado como hueco de mi cobertura**, no como ausencia probada |
+| Dolibarr | GPL-3.0 | Ídem — no buscado en profundidad en este pase |
+| Huly Platform | Apache-2.0 | Fuera de ámbito (gestión de trabajo, no consolidación financiera) |
+| Krayin CRM | MIT | Fuera de ámbito (CRM) |
+| NocoBase | AGPL-3.0 | Fuera de ámbito como ERP; útil como capa de formularios sobre datos ya calculados |
+
+**Censo de catálogo, por si quedaba duda:** `odoo pillar two` → 0 repos, `erpnext pillar two` → 0, `odoo globe minimum tax` → 0, `pillar 2 tax engine` → 0, `globe information return xml` → 0 repos (el término sólo encuentra homónimos: joyería, vacaciones urbanas y un repo de prácticas de informática con 232★), `suppleringsskatt` → 1 (el de la administración noruega).
+
+### La forma vendible, y es distinta de la de las verticales anteriores de esta KB
+
+La frontera es nítida y repite el patrón que esta KB ya encontró en ITAM (pase 34) y en la salida de nube (pase 35), pero con un hueco **más profundo**: aquí no hay ni plataforma abierta ni módulo de pago de terceros. En `retail` el rebate de proveedor al menos existía como *add-on* comercial sobre Odoo; aquí **no hay add-on**.
+
+Y la razón es la de siempre en esta KB: **no hay dataset público que envolver.** La GIR de un grupo es su mapa fiscal íntegro por jurisdicción — ETR, impuestos cubiertos, exclusión por sustancia, participaciones — y no se publica en ningún sitio. Lo único público del plano es **el esquema** (OCDE) y **un fichero de muestra** (Noruega, sin licencia).
+
+**Consecuencia de alcance para una propuesta:** el entregable no es «un módulo de Pilar Dos para el ERP del cliente». Es **un pipeline de datos de entidades** que se alimenta del sistema de consolidación que el cliente ya tiene, y cuya primera salida es la GIR. Una de las fuentes de este pase lo formula exactamente así: convertir la primera presentación en **el arranque de un pipeline permanente de datos de entidades**, no en un proyecto de una vez. Eso es lo que se vende, y además es lo que sobrevive al cambio de esquema de septiembre de 2026.

@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 🏗️ Repos fundacionales — Enterprise
@@ -4495,3 +4495,64 @@ Esta KB ya aprendió a **ignorar `deps/`** y a anclar en la raíz (`rclone` tien
 ### Y el instrumento de verificación, dicho para la flota
 
 `curl -sI` **es inutilizable aquí y la tarea lo ordena**: devuelve **HTTP 403 para github.com tanto en direcciones reales como inventadas** (probado en el mismo turno sobre `rclone/rclone` → 403 y sobre `this-does-not-exist-zzz/nope` → 403). Un verificador que lea el código marcaría toda la KB como muerta; uno que trate 403 como «existe» aprobaría cualquier 404. **El instrumento que discrimina es `git ls-remote`:** aprobó las direcciones reales y rechazó la inventada, en la misma ejecución.
+
+## Trigesimosexto pase, 2026-12-03 — **el sustrato del impuesto mínimo global: la implementación de referencia en abierto es la de la ADMINISTRACIÓN QUE COBRA, no la del grupo que paga**
+
+El pase 35 dejó una regla («el formato publicado es el foso, y tiene que cubrir el lado del que depende el dinero»). Este plano la pone a prueba con el caso más duro disponible y el resultado es inequívoco: **el formato está publicado por la OCDE, y el único stack completo, permisivo, en producción y mantenido que lo implementa pertenece a HMRC, la administración tributaria del Reino Unido.**
+
+### Once repos de sustrato, todos vivos por `git ls-remote`, licencia leída por bytes
+
+| Repo | Licencia (bytes + sha256[0:12]) | ★ | `pushed_at` | Papel medido en el árbol |
+|---|---|---|---|---|
+| https://github.com/hmrc/pillar2 | **Apache-2.0** (11.357 B · `c71d239df917`) | 2 | 2026-11-23 | **El backend de presentación.** `SubmissionType.scala` define `GIR_CREATE`, `GIR_AMEND`, `GIR_DELETE`, `UKTR_CREATE`, `UKTR_AMEND`, `ORN_CREATE`, `ORN_AMEND` y `BTN`. Rutas reales: `POST /submit-uk-tax-return`, `POST /overseas-return-notification/submit`, `POST /below-threshold-notification/submit`. Scala, 278 ficheros |
+| https://github.com/hmrc/pillar2-submission-api | **Apache-2.0** (11.357 B · `c71d239df917`) | 3 | 2026-11-26 | La API pública de presentación, 393 ficheros. El repo con más estrellas de los diez: **tres** |
+| https://github.com/hmrc/pillar2-frontend | **Apache-2.0** | 1 | **2026-12-03** | El frontend del servicio. **Actualizado el mismo día de este pase** |
+| https://github.com/hmrc/pillar2-stubs | **Apache-2.0** | 1 | 2026-11-12 | Stubs de dependencias para desarrollo local |
+| https://github.com/hmrc/pillar2-external-test-stub | **Apache-2.0** | 0 | 2026-11-06 | Stub para que **terceros** prueben contra el servicio sin tocar producción |
+| https://github.com/hmrc/pillar2-acceptance-tests | **Apache-2.0** | 1 | 2026-11-17 | Suite de aceptación |
+| https://github.com/hmrc/pillar2-api-tests | **Apache-2.0** | 0 | 2026-07-30 | Pruebas de la API |
+| https://github.com/hmrc/pillar2-service-guide | **Apache-2.0** | 2 | 2026-11-23 | Guía de servicio para integradores |
+| https://github.com/hmrc/pillar-two-service-guide | **Apache-2.0** | 0 | 2026-11-08 | Segunda guía, con slug distinto (`pillar-two` en vez de `pillar2`) |
+| https://github.com/hmrc/pillar2-roadmap | **Apache-2.0** | 1 | 2026-11-23 | Hoja de ruta pública del servicio |
+| https://github.com/Skatteetaten/suppleringsskatt | **SIN FICHERO DE LICENCIA EN LA RAÍZ** | 0 | 2025-10-30 | La administración tributaria **noruega**. Sólo DOS ficheros: `README.md` y `testfile_gir_v1.xml` (**54.589 B**, declara `GLOBEXML_V1.0.xsd`) |
+
+**Es la capa mejor licenciada que ha catalogado esta KB después de la del pase 35: diez de once Apache-2.0, y las dos muestras leídas son byte-idénticas al canónico `c71d239df917`.** Y la que no tiene licencia es la que contiene **el único fichero GIR de muestra de origen oficial** que localizó este pase.
+
+### El dato operativo más valioso del pase, y lo publica el regulador, no un proveedor
+
+El `README.md` de `Skatteetaten/suppleringsskatt` dice tres cosas que ningún resumen de mercado dice:
+
+1. **Desde el 15/01/2025 es obligatorio un esquema XML concreto**, y enlaza la página de materiales de soporte de la OCDE (`globe-information-return-pillar-two-xml-schema`).
+2. **«XSD validation is a prerequisite for delivering the file.»**
+3. Y el detalle que explica el plano entero: **si no pasa, el fichero se rechaza SIN NINGÚN CÓDIGO DE ERROR ESPECÍFICO, sólo `'XSD validation failed'`.**
+
+Ese punto 3 es la razón económica de que existan validadores y de que valgan dinero: **la administración rechaza con un único error indiferenciado, así que el obligado tiene que localizar el defecto por su cuenta, sobre un fichero de decenas de miles de bytes, contra un plazo.** Noruega además publica un servicio de validación propio (`validering.globalskatt.skatt.skatteetaten.no`). Y como el repo **no tiene licencia**, el fichero de muestra **no se puede redistribuir con seguridad**: se usa como referencia, no se empaqueta.
+
+### El esquema de la OCDE tiene ERRATAS, y hay un repo cuya tesis entera es aplicarlas
+
+`baxsm/globe` (ver `agents/top.md` de este pase) no es un validador más: su árbol contiene `engine/src/errata/rules.test.ts` y tipos `ErrataApplication` / `errataApplied` / `errataApplications`, con 104 apariciones de `errata`. Su README describe una vista de exportación XML en la que **«30 lines carry an errata correction rather than the filer's own value»**, con anotaciones al margen sobre elementos concretos (`globe:AdjCoveredTaxDifference`, `AdjustedIncomeTax Total`). **Consecuencia que hay que decir a un cliente: un fichero GIR conforme puede tener que llevar valores CORREGIDOS que NO son los que el obligado calculó.** Es un requisito de conformidad que no aparece en ningún resumen comercial del plano. El repo **no tiene licencia**, así que la *idea* es reutilizable y el *código* no.
+
+### Lección de censo, tercera consecutiva en la flota sobre el término clave del propio plano
+
+Una búsqueda de código `GloBE repo:odoo/odoo` devuelve **244 resultados**. **Las 244 son la palabra «globe»**: ficheros `addons/website_blog/i18n/*.po` (traducciones) y `addons/web/icons.py` (el icono). Comprobado por muestreo, no por confianza en el contador. Las consultas que importan, sobre el mismo repo:
+
+| Consulta sobre `odoo/odoo` | Resultados |
+|---|---|
+| `GloBE` (insensible a mayúsculas) | **244 — todas el icono o traducciones** |
+| `QDMTT` | **0** |
+| `"pillar two"` | **0** |
+| `"GloBE Information Return"` | **0** |
+| `"minimum tax"` | 4 |
+
+**Un censo ingenuo por `GloBE` habría declarado CUBIERTO el ERP de código abierto más implantado del mundo, estando en CERO.** Es la tercera vez consecutiva que la flota cae en esto sobre el término central del plano: `retail` pase 23 (`tenan` → 15 aciertos, todos «multi-tenant»), `enterprise` pase 35 (`egress` → 64 aciertos, todos egreso de **red**), y ahora `GloBE` → el icono del globo terráqueo. **YA NO ES UNA ANÉCDOTA: ES UNA PROPIEDAD DEL MÉTODO.** La misma cadena es dos dominios; hay que leer el contexto de los aciertos y usar el término *no ambiguo* del plano (`QDMTT` aquí) como sonda de control.
+
+### Divergencia `pushed_at` vs. último commit de la rama por defecto (regla del pase 8, reproducida)
+
+| Repo | `pushed_at` | Último commit de la rama por defecto | Divergencia |
+|---|---|---|---|
+| marchof/gir.tax | 2026-12-01 | 2026-10-27 | **~5 semanas** |
+| hmrc/pillar2 | 2026-11-23 | 2026-11-12 | ~11 días |
+| eakarsu/ai-pillar-two-global-minimum-tax | 2026-10-23 | 2026-10-23 | 0 |
+| amarallr/oecd_p2 | 2026-10-24 | 2026-10-23 | 1 día |
+
+`gir.tax` es el caso que importa: es **el único validador GIR vivo**, su `pushed_at` dice 1 de diciembre y su rama por defecto llevaba quieta desde el 27 de octubre. Si se vende como «mantenido esta semana», es falso. Cuarta reproducción de la regla en la flota y segunda en esta KB.

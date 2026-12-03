@@ -1,14 +1,25 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 📈 Agentes trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-02 — trigesimoquinto pase (latest) — **el límite de la salida: CINCO de los SEIS agentes de migración del plano apuntan HACIA DENTRO de un destino propietario, y eso no está en ningún campo de metadatos**
+## 2026-12-03 — trigesimosexto pase (latest) — **el límite del impuesto mínimo global: el artefacto obligatorio recluta a quien lo INGIERE, no a quien lo PRESENTA — DIEZ agentes reales y NUEVE con ≤1 estrella**
+
+- **El plano:** Pilar Dos / GloBE. Primer plazo de la **GloBE Information Return el 30-jun-2026, YA VENCIDO**; primer **intercambio entre administraciones el 31-dic-2026**, a cuatro semanas.
+- **Diez filas reales, no cinco ni quince.** El único **motor GloBE completo y MIT** es `GAN-jun-jpg/pillar-two-tool` (MIT 1.068 B `032712e69f86`, commit 2026-11-20): `calc_etr`, `calc_topup_tax`, `substance_cap`, `check_safe_harbour`, `allocate_iir` con `_allocate_iir_multi_parent`, `allocate_utpr`, `apply_qdmtt`. **Tiene 0 ★.**
+- **El único repo con tracción (532 ★, `openaccountants/openaccountants`, AGPL-3.0 34.523 B `0d96a4ff68ad`) NO CALCULA NADA**: son 231 *skills* en Markdown, con `agent-skills/pillar-two-globe-minimum-tax/SKILL.md`. Conocimiento, no motor — y AGPL, así que no se empotra en un entregable propietario.
+- **CORRECCIÓN A UNA REGLA DE LA FLOTA.** `retail` pase 23 predijo que *un deber que exige artefacto escrito se automatiza*. Aquí se cumple a medias y la otra mitad es el hallazgo: el artefacto **sí** produjo código (10 repos donde el censo esperaba 0) pero **no** produjo adopción (9 de 10 en ≤1★). El código de producción está del lado de **quien INGIERE** el artefacto: **HMRC publica DIEZ repos Apache-2.0** y `hmrc/pillar2-frontend` se actualizó **hoy**. Formulación nueva: **el artefacto obligatorio recluta a la parte que debe PROCESARLO, no a la que debe PRESENTARLO.** Falsador: un motor GloBE permisivo, mantenido, >50★ y que no venga ni de una administración ni de un proveedor propietario.
+- **CINCO de ONCE repos del lado del obligado NO TIENEN LICENCIA EN LA RAÍZ** (`baxsm/globe`, `classichot/GMT24`, `eakarsu/...`, `keithwongcpahk-glitch/beps2-pillar-two`, `Skatteetaten/suppleringsskatt`). Lo utilizable se reduce a **tres** permisivos: `GAN-jun-jpg/pillar-two-tool` (MIT), `manea/dmttcheckae` (MIT 1.072 B `558cd2f2034c`) y `amarallr/oecd_p2` (Apache-2.0 **menos `prompts/`**).
+- **Defecto de licencia nº 13: el `NOTICE` que RESTA ámbito.** `amarallr/oecd_p2` luce `Apache-2.0` limpio en la API y su `LICENSE` es canónico (11.357 B `c71d239df917`), pero su `NOTICE` (836 B `0c6679a57e16`) excluye de la concesión `prompts/P*.txt` (existen: P00–P08, 2.305–7.463 B) y `prompts/caderno-COSTAR-v0_3.txt`. Inverso del nº 11 de `retail`, que *añadía* una obligación de telemetría.
+- **MI DETECTOR FALLÓ Y SE DICE:** 3 de 4 «ámbitos añadidos» fueron **falsos positivos del corpus canónico** — línea 192 de Apache-2.0 (`you may not use this file except in compliance`) y línea 262 de GPL-3.0 (`customer support for that product`). **Un detector de ámbito debe excluir el texto canónico antes de buscar.** El único hallazgo real salió de LEER el fichero.
+- **Un slug muerto descrito función por función:** `Adel-Alqallaf/GIR-XML-Validator` (validación en tres niveles contra las *XML Schema Guidelines* de enero-2025, procesado en navegador) **404 en `ls-remote`**. Publicado como código en línea, nunca como enlace. Control negativo correctamente muerto.
+
+## 2026-12-02 — trigesimoquinto pase — **el límite de la salida: CINCO de los SEIS agentes de migración del plano apuntan HACIA DENTRO de un destino propietario, y eso no está en ningún campo de metadatos**
 
 **Las seis filas reales están en `agents/top.md`.** Lo que se registra aquí es la propiedad que ninguna de las 34 pasadas anteriores había tenido que medir.
 

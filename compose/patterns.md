@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 🧩 Patrones de composición — Enterprise
@@ -5101,3 +5101,66 @@ poner en el triángulo.** Vender la 74 el primer día es vender una cifra invent
 **Y la regla de alcance que evita el proyecto equivocado:** lo que se vende **no** es una herramienta de scoring de riesgo de proveedor ni un dashboard de concentración. Es **tres artefactos**: (a) el **inventario** de acuerdos en el formato del registro, (b) el **ensayo fechado con tiempo y coste medidos** (Receta 83), y (c) las **cuatro decisiones de arquitectura** que hacen la salida posible (Receta 84) — tomadas en fase 0, donde cuestan cero.
 
 **El argumento de una línea para el comité:** *el derecho a irse ya está escrito en EMEA y en APAC, y el 88 % de las empresas que ya opera agentes no puede llevárselos* — porque el deber cubre los datos y **los embeddings sin su modelo no son datos útiles**. **Quien diseña la salida el día uno la tiene gratis; quien la diseña el día de la salida la paga dos veces.**
+
+## Receta 87 — **El validador GIR con diagnóstico por campo** (el hueco permisivo del plano, y el único entregable que el regulador no cubre)
+
+**El problema, en palabras del propio regulador:** la administración noruega documenta que la validación XSD es condición previa para entregar la GIR y que, si falla, **el fichero se rechaza sin código de error específico, sólo `'XSD validation failed'`**. El obligado tiene un fichero de decenas de miles de bytes, un plazo, y ninguna pista.
+
+**Por qué es un hueco y no un mercado ocupado:** de los tres validadores localizados, `marchof/gir.tax` es **GPL-3.0** (copyleft fuerte, no empotrable en entregable propietario), `baxsm/globe` **no tiene fichero de licencia** y `Adel-Alqallaf/GIR-XML-Validator` **no existe** (404 en `ls-remote`, pese a estar descrito función por función por los buscadores). **No hay validador GIR permisivo.**
+
+**Cómo se monta, con piezas verificadas en este pase:**
+
+1. **Esquema y semántica** — partir del esquema XML de la GIR de la OCDE (la administración noruega enlaza los materiales de soporte oficiales desde `Skatteetaten/suppleringsskatt`) y del fichero de muestra `testfile_gir_v1.xml` (54.589 B, declara `GLOBEXML_V1.0.xsd`). **Usar la muestra como referencia de lectura, NO redistribuirla: el repo no tiene licencia.**
+2. **Reglas de errata** — replicar la *idea* de `baxsm/globe` (`engine/src/errata/rules.test.ts`): un conjunto de reglas que marque los campos donde un fichero conforme debe llevar un **valor corregido por errata distinto del calculado por el obligado**. Sin licencia ⇒ se reimplementa la idea, no se copia el código.
+3. **Contrato de aceptación real** — leer `hmrc/pillar2` (**Apache-2.0**, 11.357 B `c71d239df917`) para saber qué acepta de verdad una administración: `SubmissionType.scala` enumera `GIR_CREATE`, `GIR_AMEND`, `GIR_DELETE`, y las rutas `POST /submit-uk-tax-return`, `POST /overseas-return-notification/submit`, `POST /below-threshold-notification/submit`. **Es permisivo: aquí sí se puede partir del código.**
+4. **Pruebas contra un stub público** — `hmrc/pillar2-external-test-stub` (Apache-2.0) existe precisamente para que terceros prueben sin tocar producción. Y `hmrc/pillar2-stubs` para el desarrollo local.
+5. **Versionado como requisito de primera clase** — dos formatos simultáneos: el anterior para ejercicios cerrados antes del 31-dic-2025 y la **GIR revisada de 11-sep-2026** para los posteriores, con fecha de corte del esquema fijada por la OCDE en la guía para administraciones (ver Tendencia 71).
+
+**Lo que se entrega:** diagnóstico por campo con ruta XPath, versión de esquema detectada y errata aplicable. **Licencia del entregable: permisiva, porque el hueco es exactamente ése.**
+
+## Receta 88 — **El motor GloBE auditable sobre la única base MIT completa que existe**
+
+**Punto de partida, verificado por bytes y por árbol:** `GAN-jun-jpg/pillar-two-tool` — **MIT** (1.068 B, sha256 `032712e69f86`), commit 2026-11-20, Python. `calculator.py` implementa la cascada completa: `calc_etr`, `calc_topup_tax`, `substance_cap`, `check_safe_harbour`, `calc_etr`, `allocate_iir` (incluido `_allocate_iir_multi_parent` para estructuras de matriz múltiple), `allocate_utpr` y `apply_qdmtt`. **Es el único motor GloBE completo con licencia permisiva del plano y tiene 0 ★.**
+
+**Cómo se compone:**
+
+1. **Núcleo de cálculo** — `GAN-jun-jpg/pillar-two-tool` (MIT). Advertencia real: documentación en chino. Presupuestar traducción del dominio fiscal, no sólo de la interfaz.
+2. **Segundo motor para prueba diferencial** — `amarallr/oecd_p2` (**Apache-2.0**, 11.357 B `c71d239df917`, JavaScript, en portugués). Dos motores independientes sobre el mismo caso: donde discrepan está el riesgo. **Excluir `prompts/` del fork: el `NOTICE` lo saca de la concesión Apache.**
+3. **Prueba de jurisdicción única** — `manea/dmttcheckae` (**MIT**, 1.072 B `558cd2f2034c`) como caso de control para Emiratos; `keithwongcpahk-glitch/beps2-pillar-two` como referencia de lectura para HK/SG/JP (**sin licencia: leer, no empotrar**).
+4. **Capa de conocimiento para el agente** — `openaccountants/openaccountants` tiene `agent-skills/pillar-two-globe-minimum-tax/SKILL.md` y `agent-skills/je-pillar-two/SKILL.md` entre 231 skills. **AGPL-3.0: utilizable como referencia y en despliegue interno; NO empotrable en un producto propietario del cliente.** Si el cliente quiere el conocimiento dentro de su producto, se reescribe.
+5. **Herramienta determinista para el agente, no acceso libre** — exponer el motor al agente como función acotada (entradas: ingresos, impuestos cubiertos, nómina, activos materiales por jurisdicción; salidas: ETR, beneficio excedentario, top-up, asignación IIR/UTPR/QDMTT). Es la forma que esta KB ya adoptó en el pase 17 para el documento fiscal: **herramienta determinista y acotada en lugar de acceso libre**.
+
+**Regla de alcance que hay que decir en la propuesta:** el agente **no es el declarante**. Calcula, explica y prepara; firma y presenta el obligado. Misma frontera que el pase 17 fijó para el documento fiscal («el agente no puede ser el emisor»).
+
+## Receta 89 — **El pipeline permanente de datos de entidades** (el entregable que sobrevive al cambio de esquema)
+
+**Por qué esta receta y no un «módulo de Pilar Dos»:** medido en este pase, **ningún ERP abierto produce datos GloBE**. Odoo: `QDMTT` 0, `"pillar two"` 0, `"GloBE Information Return"` 0 (los 244 aciertos de `GloBE` son el icono y traducciones). ERPNext: 0. No hay módulo abierto y, a diferencia del rebate de proveedor en `retail`, **tampoco hay add-on comercial de terceros**. Lo que existe es propietario y de plataforma: Oracle Cloud EPM, Lucanet (que declara presentación de GIR y QDMTT), EY GloBE Engine.
+
+**La forma del entregable:** no un módulo, sino un **pipeline de datos de entidades** que se alimenta del sistema de consolidación que el cliente ya tiene y cuya primera salida es la GIR. Una de las fuentes de este pase lo formula igual: convertir la primera presentación en **el arranque de un pipeline permanente**, no en un proyecto de una vez.
+
+**Montaje:**
+
+1. **Origen** — el sistema de consolidación existente (no se sustituye). Oracle Cloud EPM admite por su propia ficha recolección automatizada **y manual**: la parte manual es el trabajo real y es donde se mide el alcance.
+2. **Mapa de datos por entidad y jurisdicción** — ETR, impuestos cubiertos, nómina y activos materiales (para la exclusión por sustancia), participaciones. La reducción de la GIR de septiembre de 2026 **elimina** los cálculos GloBE para jurisdicciones sin QDMTT y los cálculos IIR/UTPR con su información de estructura: **el mapa depende de la versión**, así que se versiona.
+3. **Cálculo** — Receta 88.
+4. **Validación antes de enviar** — Receta 87. Obligatorio por el rechazo sin diagnóstico.
+5. **Capa de formularios para los huecos manuales** — NocoBase (AGPL-3.0) o equivalente, **sobre datos ya calculados**, nunca como sistema de cálculo.
+
+**Lo que hace defendible la venta:** el pipeline no caduca con el esquema. El cálculo y el formato cambian (enero 2026, septiembre 2026, próxima fecha de corte por determinar); **el inventario de entidades y su linaje de datos, no.**
+
+## Receta 90 — **La due diligence de jurisdicción antes de prometer un alcance** (el error que invalida las tres recetas anteriores)
+
+**El error:** vender «cumplimiento Pilar Dos» como un alcance global uniforme. **No lo es, y en dos regiones el producto correcto es otro.**
+
+**La comprobación, por región, con lo medido en este pase:**
+
+| Si el cliente es… | Lo que NO se le puede vender | Lo que sí |
+|---|---|---|
+| Grupo con matriz en **EE. UU.** | Un motor GloBE completo para ejercicios **desde 1-ene-2026**: el paquete *side-by-side* de 5-ene-2026 exime a los grupos de matriz estadounidense del ámbito de la mayoría de las reglas GloBE | **Remediación de 2024 y 2025, que siguen plenamente obligados** (incluida la GIR de 2024 vencida el 30-jun-2026), más vigilancia de la condicionalidad: la elegibilidad de EE. UU. se describe como dependiente de mantener el CAMT y no rebajar materialmente el tipo del impuesto de sociedades |
+| Grupo en **Colombia** | Un motor GloBE: Colombia aplica **su propio** mínimo doméstico que fija un suelo de ETR del 15% **sin mecánica Pilar Dos** | Un cálculo de **tasa mínima doméstica**, que es otro artefacto |
+| Grupo en **México** o **Chile** | Un proyecto de implantación: México se ha limitado a IVA de plataformas digitales y Chile **pausó** la implantación | **Vigilancia y preparación de datos** (Receta 89), que es válida sin norma local |
+| Grupo en **Brasil** | Suponer IIR/UTPR | **QDMTT**: adicional de CSLL por la Ley 15.079/2024 sobre la renta neta GloBE de cada entidad brasileña. **Las fuentes DISCREPAN sobre si Brasil adoptó también el IIR** — verificar en el texto primario antes de cotizar |
+| Grupo en **Hong Kong** | Tres presentaciones separadas | La declaración **tres-en-uno** de *Top-Up Tax* que combina GIR, QDMTT e IIR, con notificaciones previas más tempranas |
+| Grupo en **Japón** | Presentación central para cualquier ejercicio | Presentación central en Japón **sólo para ejercicios iniciados a partir del 1-abr-2024**, por la fecha de arranque del QIIR |
+
+**Regla general del pase, y es la que se aplica antes de las Recetas 87-89:** en este plano la pregunta previa no es «¿qué construimos?» sino **«¿está este cliente dentro del ámbito, en qué ejercicio y bajo qué mecánica?»**. Dos de las cuatro regiones tienen hoy **menos** obligación que hace un año, no más. Un alcance que no verifique jurisdicción y ejercicio promete trabajo que el cliente no necesita — y en EE. UU. promete exactamente lo contrario de lo que necesita, que es **remediación retrospectiva**.
