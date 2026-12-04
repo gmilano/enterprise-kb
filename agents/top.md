@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 🎯 Agentes AI — Enterprise
@@ -2122,3 +2122,94 @@ La causa está probada y es trivial: **lo único variable en MIT es la línea de
 ### Un slug muerto descrito con todo detalle por el buscador
 
 `Adel-Alqallaf/GIR-XML-Validator` fue descrito por el resumen de búsqueda **función por función** —validación en tres niveles: estructura y *namespaces*, tipos y enumeraciones, y reglas de negocio cruzadas, contra las *XML Schema Guidelines* de la OCDE de enero de 2025, y procesando en el navegador por privacidad— y **da 404 en `git ls-remote`**. Se publica aquí **como código en línea y nunca como enlace**. Control negativo deliberado (`this-does-not-exist-zzz/nope`) correctamente muerto.
+
+## Trigesimoséptimo pase, 2026-12-04 — **el límite del arrendamiento: ONCE filas reales, y los TRES reguladores pidieron en 2025-2026 exactamente lo que el código abierto NO hace**
+
+**Plano:** la **contabilización de arrendamientos** por el arrendatario — el *activo por derecho de uso* (ROU) y el *pasivo por arrendamiento* bajo **IFRS 16 / ASC 842 / Ind AS 116 / AASB 16 / ASBJ nº 34 / CPC 06 (R2) / NIF D-5**. Elegido por censo anclado sobre esta KB **antes** de buscar en web, y el censo salió en cero absoluto sobre 28.713 líneas: `IFRS 16` **0**, `ASC 842` **0**, `right-of-use` **0**, `right of use` **0**, `lessee` **0**, `lessor` **0**, `lease account` **0**, `statutory audit` **0**.
+
+**FRONTERA DECLARADA CON EL PASE 36, QUE ES EL PLANO FISCAL HERMANO:** el pase 36 cubrió el **impuesto mínimo global (Pilar Dos / GloBE)** — una *declaración fiscal anual consolidada del grupo*. Este plano es **MEDICIÓN CONTABLE RECURRENTE EN CADA CIERRE**, no una declaración. Cero solape de vocabulario, comprobado. **Y SE DECLARA TAMBIÉN LA FRONTERA QUE *NO* ESTABA LIBRE:** el plano adyacente de **reconocimiento de ingresos** NO es virgen en esta KB (`ASC 606` **15** apariciones, `IFRS 15` **8**) y por eso NO se abre aquí. El pase 36 listó «arrendamientos» como tierra virgen y la medición lo confirma; listar `ASC 606` como virgen habría sido un error, y el censo lo evitó.
+
+### ★★★ La trampa de homónimo nº 4 de la flota, y es de un MECANISMO NUEVO: la SUBCADENA
+
+Las tres anteriores (`tenan`→*multi-tenant* en `retail` 23, `egress`→egreso de red en `enterprise` 35, `GloBE`→el icono de Odoo en `enterprise` 36) eran **palabras completas con un segundo significado**. Esta es distinta: `lease` **está contenida dentro de palabras corrientes que no tienen nada que ver**.
+
+| Medición sobre esta KB (28.713 líneas) | Resultado |
+|---|---|
+| `grep -oi "lease"` | **131** apariciones |
+| de ellas `release` / `please` / `released` / `releases` | **131 — EL 100%** |
+| `grep -oiwE "lease(s\|d)?"` (con frontera de palabra) | **0** |
+
+**Y LA TRAMPA ME MORDIÓ A MÍ MISMO EN ESTE PASE, DICHO PORQUE CAMBIA EL MÉTODO:** al listar los ficheros de arrendamiento de `crbnos/carbon` con un `grep -iE 'lease|lessor|lessee'` sobre 12.635 rutas, **ocho de los aciertos eran `release`** (`ChangeNoticeReleaseMerge.tsx`, `releaseDialog.store.ts`, `ReleaseLockAlert.tsx`, `BatchReleaseModal.tsx`, `useBatchRelease.ts`, `job-release-logic.ts`, `useJobRelease.ts`, `useJobPlanningRelease.ts`). **Conocer la trampa NO protege de ella: hay que mecanizar `-w` o el filtro de ruta en CADA consulta.** Nótese además que `-w` arregla la subcadena pero **NO** arregla el homónimo semántico (`GloBE` el icono *es* palabra completa): **son dos instrumentos distintos y hacen falta los dos.**
+
+### ★★★ EL HALLAZGO DE INSTRUMENTO DEL PASE, CON SEPARACIÓN PERFECTA: SE SONDEA POR LA **CITA DE LA NORMA**, NUNCA POR EL SUSTANTIVO DEL TEMA
+
+Medido sobre `search/repositories` ordenado por estrellas, contando el acierto en tema sobre la descripción:
+
+| Sonda | Tipo de sonda | Resultados | En tema | Tasa |
+|---|---|---|---|---|
+| `lease` | sustantivo del tema | 15 | **0** | **0 %** |
+| `leasing` | sustantivo del tema | 15 | **0** | **0 %** |
+| `ASC 842` | cita de norma | 15 | 15 | **100 %** |
+| `IFRS 16` | cita de norma | 15 | 15 | **100 %** |
+| `Ind AS 116` | cita de norma | 10 | 9 | **90 %** |
+| `AASB 16` | cita de norma | 3 | 3 | **100 %** |
+
+**0 % contra 100 %, con n=30 por lado.** No es una precaución: es un interruptor determinista. **Y EXPLICA RETROACTIVAMENTE EL INSTRUMENTO DEL PASE 36:** allí `QDMTT` funcionó (0 falsos) y `GloBE` falló (244 aciertos, los 244 el icono) — `QDMTT` es un token acuñado sin significado vernáculo y `GloBE` es un nombre. **El pase 36 acertó con la sonda sin saber POR QUÉ. La propiedad que discrimina es que LA CITA ESTATUTARIA ES UN TOKEN ACUÑADO SIN SENTIDO COLOQUIAL. => REGLA PARA LA FLOTA: EN TODO PLANO NORMATIVO, SONDAR POR EL NÚMERO DE LA NORMA.** *Falsador registrado:* un plano cuya cita sea a su vez vernácula; entonces la regla necesita respaldo.
+
+**Qué significan en realidad los 20 repos más estrellados de la consulta `lease`** (ninguno es contabilidad de arrendamientos): **9** son el *lease* de cerrojo distribuido / TTL de credencial (`mcp_agent_mail` 2.245★, `Puppetmaster` 489★, `tool-journal` 361★, `persistent-agent-runtime` 152★, `sublet` 141★…), **3** son concesiones DHCP (`python-isc-dhcp-leases` 130★, `netbox-kea` 122★, `uproot` 162★), **4** son gestión inmobiliaria operativa y no contable (`microrealestate` 1.248★, `online-rental-property-manager` 178★…), **2** son la subcadena o el modismo (`StradaOS` 640★, *«a new lease on life»*) y **1** es financiero ajeno (`lightninglabs/pool`, concesiones de canal Lightning). **Y 12 DE ESOS 20 SON MIT O APACHE-2.0: UN FILTRO DE LICENCIA PERMISIVA ADMITE EL 60 % DE LOS FALLOS.** El caso más peligroso medido: `jchapuis/leases4s` (12★, **Apache-2.0**, Scala, *«functional abstractions for Kubernetes leases»*) y `corvus-dotnet/Corvus.Leasing` (3★, **Apache-2.0**) aparecen como los primeros resultados de la consulta `lease abstraction`, que es literalmente el nombre de la capa de IA de este plano.
+
+### Las once filas, y son once porque hay once repos reales verificados en el árbol
+
+| Agente / herramienta | Repo | Licencia (bytes + sha256[0:12]) | ★ | Último commit (rama por defecto) | Qué hace, medido en el árbol |
+|---|---|---|---|---|---|
+| hanzili/asc842-ifrs16-lease-cli | [enlace](https://github.com/hanzili/asc842-ifrs16-lease-cli) | **MIT** 1.064 B `8266b890df11` | 0 | 2026-12-02 | **El único motor permisivo que emite la ESCALERA DE VENCIMIENTOS.** Verificado fichero a fichero: `classify.mjs` implementa el test de los **5 criterios de ASC 842-10-25-2** citando los apartados (a)–(e) uno por uno; `amortize.mjs` expone `computePresentValue(payments, rate, timing)` con `BEGINNING`/`END`, `buildMonthlyCashPayments`, `computeLeaseSchedule`; `disclosures.mjs` construye cubos **Año+1…Año+5 + «Thereafter»**, `undiscountedRemainingPayments`, menos interés imputado, conciliado al pasivo, **con una PUERTA de varianza de conciliación que falla si no da 0,00**. Cero dependencias, ESM + CLI. **No hace remedición.** |
+| sarvesh172000/lease-desk | [enlace](https://github.com/sarvesh172000/lease-desk) | **MIT** 1.080 B `53832da97b13` | 0 | 2026-10-25 | **EL ÚNICO REPO PERMISIVO DEL PLANO QUE HACE REMEDICIÓN POR MODIFICACIÓN, y es lo que los tres reguladores señalaron.** `backend/app/engine/remeasurement.py` tiene `ProposedAmendment`, `Proposal`, `liability_delta()`, `rou_delta()`, `expense_catchup`, `balanced()` y un *docstring* que explica el **alcance de gasto por renta** cuando el coste lineal se contabilizó al término antiguo; `engine/asc842.py` da `monthly_entry`, `split_liability` (corriente/no corriente), `balances`, `is_variable`. **119 ficheros de prueba** con nombres que prueban la economía, no la sintaxis: `test_lease_cost_is_straight_line_not_the_payment`, `test_the_liability_falls_by_payment_less_accretion`, `test_a_cent_of_difference_is_still_a_failure`, `test_a_subledger_that_does_not_tie_blocks_the_close`. Trae `ops/chaos/harness.py` (26.917 B). **Cero cobertura de vencimientos no descontados (0/0/0).** |
+| ramyatrouny/ifrs-skill | [enlace](https://github.com/ramyatrouny/ifrs-skill) | **MIT** 1.069 B `3b9a390fc426` | **32** | 2026-08-29 | **El repo permisivo MÁS ESTRELLADO del plano, y NO CALCULA NADA.** Censo de extensiones: **19 `.md` y 7 `.py`, y los 7 son `scripts/check_*.py`** (`check_journal_entries.py`, `check_citations.py`, `check_skill_structure.py`, `check_feature_review.py`) más un verificador de *fixture*: son **linters de su propia prosa**, no un motor. Es conocimiento IFRS para agentes de código. **Segunda confirmación independiente de la regla del pase 36** (allí `openaccountants`, 532★, «no calcula nada: es Markdown»). **Matiz que lo mejora sobre `openaccountants`: aquí la prosa SE VERIFICA en CI** — `check_journal_entries.py` comprueba los asientos del propio texto. |
+| Essa-Shakeel/ifrs16-lease-schedule | [enlace](https://github.com/Essa-Shakeel/ifrs16-lease-schedule) | **MIT** 1.099 B `8e7e1fc7a5af` | 0 | 2026-12-02 | Calendario de pasivo y ROU con asientos, IFRS 16, en navegador sin build: `js/fin.js` (6.604 B) y `js/calc.js` (4.148 B) separan la aritmética financiera de la de la norma, y trae `test/calc.test.mjs` (4.120 B) con CI. **15 ficheros, 2 de prueba.** Medición inicial; `remeasur` **0**, `undiscount` **0**. |
+| fernandoxavier02/ifrs16-lease-intelligence-showcase | [enlace](https://github.com/fernandoxavier02/ifrs16-lease-intelligence-showcase) | **MIT** 1.089 B `9ff5c63f110e` | 1 | 2026-08-31 | **EL ÚNICO REPO DE ORIGEN LATAM DEL PLANO** (activos en portugués: `01-dashboard-executivo.png`, `02-calculadora-lease.png`, `03-remensuracao-lancamentos.png`). **Y SE DICE LO QUE ES: un *showcase*.** De sus 9,7 MB, **4,9 MB son tres capturas de pantalla**; el motor es `prototype/engine.py` de **3.905 B** con `prototype/tests/test_engine.py` (2.545 B). `remeasur` 4 apariciones, `undiscount` **0**. Útil como referencia de presentación ejecutiva en portugués, **no como motor**. |
+| crbnos/carbon | [enlace](https://github.com/crbnos/carbon) | **AGPL-3.0 con reserva propietaria** 35.673 B `61b657112cf5` · la API dice **`NOASSERTION`** | **2.879** | 2026-12-04 (**hoy**) | **EL ÚNICO ERP ABIERTO CON CONTABILIDAD DE ARRENDAMIENTOS REAL, y está vivo hoy.** 12.635 ficheros. Arrendatario **y arrendador**: `packages/utils/src/lease-math.ts`, `packages/database/src/lease-months.ts`, `packages/database/src/lessor-lease.ts`, `apps/erp/app/modules/purchasing/ui/Leases/` (`LeaseAccounting.tsx`, `LeaseClassificationPreview.tsx`, `LeaseClassificationOverrideModal.tsx`, `LeaseCommencementPreview.tsx`, `LeaseJournalPreview.tsx`, `LeaseEvents.tsx`), pruebas `lease-liabilities.test.ts`, `purchasing.lease-lessee.test.ts`, `purchasing.lease-lifecycle.test.ts`, y rastro de desarrollo agéntico en `.ai/specs/2026-07-04-lease-accounting.md`, `.ai/research/2026-10-11-lessee-lease-accounting.md`, `.ai/plans/`, `.ai/runs/`. **Ver el defecto de licencia nº 14 abajo: el arrendamiento cae ÍNTEGRO en la zona AGPL.** |
+| openaccountants/openaccountants | [enlace](https://github.com/openaccountants/openaccountants) | **AGPL-3.0** | **533** | 2026-12-04 (**hoy**) | Ya estaba en esta KB por el pase 36 y **vuelve a salir en este plano**, con `skills/financial-reporting/leases/us-gaap-asc842-leases.md`. **Sigue sin calcular: es Markdown.** Subió de 532★ a 533★ entre pases. AGPL ⇒ no empotrable en entregable propietario. |
+| amila-nandasiri/ifrs16-lease-calculator | [enlace](https://github.com/amila-nandasiri/ifrs16-lease-calculator) | **NINGÚN FICHERO DE LICENCIA** | 0 | 2026-10-30 | **El fichero de motor individual más grande del plano: `src/lib/ifrs16.ts`, 19.636 B** — medición, calendarios, revelaciones y asientos, más `src/lib/excel.ts` (10.031 B) e `importer.ts` (8.132 B), UI React. `maturity` 3 apariciones y `Undiscounted` 1, pero `remeasur` 1 y **0 ficheros de prueba**. **SIN LICENCIA ⇒ REFERENCIA SÍ, REDISTRIBUCIÓN NO.** |
+| leaseaccounting/leaseaccounting | [enlace](https://github.com/leaseaccounting/leaseaccounting) | **NINGÚN FICHERO DE LICENCIA** | 1 | 2026-07-16 | **DEFECTO DE DESCRIPCIÓN, Y ES UN TIPO NUEVO: LA DESCRIPCIÓN DESCRIBE EL *TEMA DEL CONTENIDO* COMO SI FUERA LA *IMPLEMENTACIÓN*.** Se anuncia como *«ASC 842 & IFRS 16 — ROU & liability measurement, deterministic amortization schedules, disclosures, decimal-precise Python»* y el resumen de búsqueda lo repitió. Censo de extensiones **medido**: 54 `.md`, 10 `.njk` (Eleventy), 8 `.png`, 6 `.js`, 1 `.css` — **CERO ficheros `.py`**. Es el **sitio estático** de leaseaccounting.org; el «Python» vive en un artículo titulado `generating-a-lease-liability-rollforward-in-python/index.md`. **PROSA SOBRE PYTHON, NO PYTHON.** Paradójicamente es el corpus de prosa más completo del plano (`remeasur` 339, `undiscount` 165, `maturity` 94). |
+| Zombiesen/LeaseTransition | [enlace](https://github.com/Zombiesen/LeaseTransition) | **GPL-3.0** 35.149 B `3972dc9744f6` | 0 | **2021-01-18** | Transición a **Ind AS 116** (India) en Python + dos libros Excel (`Lease IndAS 116.xlsx`, `InputSheet.xlsx`). Seis ficheros. **GPL-3.0 ⇒ no empotrable en entregable propietario**, y **cinco años sin commit**: se cataloga por ser el único repo del plano atado a la norma india, no por ser utilizable. |
+| Yasiru-99/ifrs16-lease-calculator | [enlace](https://github.com/Yasiru-99/ifrs16-lease-calculator) | **NINGÚN FICHERO DE LICENCIA** | 0 | **2026-04-19** (⚠️ `pushed_at` dice 2026-07-04) | Automatiza pasivo y ROU en un `app.py` de 8.283 B; **tres ficheros en total**, 0 pruebas, 0 en remedición y en no descontados. **Única reproducción de la divergencia `pushed_at`/commit de este pase: ~11 semanas.** |
+
+**HONESTIDAD DE CONTEO: son once filas porque hay once repos reales verificados en el árbol, ni cinco ni quince.** De los once: **cinco MIT**, **dos AGPL-3.0**, **uno GPL-3.0** y **tres SIN NINGÚN FICHERO DE LICENCIA**. Sumando los seis repos adicionales medidos y no entablados (`Sorabh-Gupta-Finance/leaseflow-asc842`, `FinoSutra/FINOSUTRA_IFRS16`, `AllenIOW/lease-calculator`, `aacc1on/ASC_842`, `DHMNGYN/ASC-842-Lease-Accounting-Tool`, `BWCoops/CompliLease`), **todos sin licencia**, el recuento del plano queda en **nueve de diecisiete sin fichero de licencia**.
+
+### ★★★ LA INVERSIÓN QUE ES EL HALLAZGO CENTRAL: LA PROSA SABE DE REMEDICIÓN, EL CÓDIGO NO
+
+Censo léxico sobre los nueve árboles clonados y desempaquetados (no sobre descripciones):
+
+| Repo | ¿motor? | `remeasur` | `modificat` | `undiscount` | `maturity analys` | ficheros de prueba |
+|---|---|---|---|---|---|---|
+| leaseaccounting/leaseaccounting | **NO — sitio estático, 0 `.py`** | **339** | **228** | **165** | **94** | 0 |
+| ramyatrouny/ifrs-skill | **NO — Markdown + linters** | **124** | **82** | 21 | 20 | 0 |
+| sarvesh172000/lease-desk | **SÍ** | **219** | **375** | **0** | **0** | **119** |
+| hanzili/asc842-ifrs16-lease-cli | **SÍ** | 1 | 1 | **32** | 3 | 1 |
+| amila-nandasiri/ifrs16-lease-calculator | SÍ | 1 | 2 | 6 | 3 | 0 |
+| fernandoxavier02/…-showcase | prototipo | 4 | 0 | 0 | 0 | 1 |
+| Essa-Shakeel/ifrs16-lease-schedule | SÍ | 0 | 1 | 0 | 0 | 2 |
+| Zombiesen/LeaseTransition | SÍ | 0 | 9 | 0 | 0 | 0 |
+| Yasiru-99/ifrs16-lease-calculator | SÍ | 0 | 0 | 0 | 0 | 0 |
+
+**Los dos repos con MÁS vocabulario de remedición del plano NO CONTIENEN MOTOR ALGUNO.** Y entre los que sí calculan, la remedición está en **uno** y los vencimientos no descontados en **otro**, **y son disjuntos**: `sarvesh172000` puntúa 219/375 en remedición y **0/0** en no descontados; `hanzili` puntúa 32 en no descontados y **1/1** en remedición. **=> LA UNIÓN DE DOS REPOS MIT CUBRE EL PLANO Y NINGUNO LO CUBRE SOLO** (Receta 91). **FORMULACIÓN: LA DENSIDAD LÉXICA MIDE PROSA, NO EJECUTABILIDAD — Y EN UN PLANO DE NORMA CONGELADA LA PROSA SE ACUMULA DONDE ESTÁ EL COSTE MIENTRAS EL CÓDIGO SE ACUMULA DONDE LA ESPECIFICACIÓN ES MÁS FÁCIL.** *Falsador registrado:* un motor permisivo, mantenido, que haga remedición **y** escalera de vencimientos no descontados en el mismo árbol; si aparece, la disjunción cae y la Receta 91 deja de ser necesaria.
+
+### ★★★ DEFECTO DE METADATOS DE LICENCIA Nº 14: LA RESERVA PROPIETARIA EXPRESADA COMO **PREDICADO SOBRE EL NOMBRE DE FICHERO**
+
+`crbnos/carbon` (2.879★, empujado hoy) luce **`NOASSERTION`** en la API. Leído el fichero (35.673 B, `61b657112cf5`), el reparto es:
+
+1. todo el repositorio es **AGPLv3 *only***, salvo los puntos 2 y 3;
+2. los *Enterprise files* son **(a) todo `packages/ee/` y sus subdirectorios y (b) TODO FICHERO EN CUALQUIER LUGAR DEL REPOSITORIO CUYO NOMBRE CONTENGA `.ee.`** (el propio texto da el ejemplo `ApprovalRuleForm.ee.tsx`); esos están **solo** bajo la *Carbon Commercial License* de `packages/ee/LICENSE`;
+3. los componentes de terceros quedan bajo sus propias licencias; y 4. reserva de marca.
+
+**Por qué es un tipo nuevo y por qué importa operativamente:** el defecto nº 13 del pase 36 (`amarallr/oecd_p2`) era un `NOTICE` que **restaba** ámbito **nombrando carpetas** (`prompts/`), así que se excluía con una exclusión de directorio. **Aquí la reserva NO es una lista de rutas sino un PREDICADO SOBRE EL NOMBRE que puede aparecer en cualquier directorio del árbol, y por eso NO SE PUEDE EXCLUIR POR CARPETA.** Medido: **69 ficheros casan `.ee.`** y **644 están bajo `packages/ee/`**, de 12.635. Y `NOASSERTION` resulta **correcto pero inútil**: el repositorio genuinamente no tiene una licencia única.
+
+**LA PREGUNTA COMERCIAL, RESUELTA Y MEDIDA: la contabilidad de arrendamientos cae ÍNTEGRA en la zona AGPL.** Cruzando los ficheros de arrendamiento contra el predicado, los únicos aciertos dentro de la zona propietaria son `packages/ee/src/onshape/panel/releases.ts` y su prueba — **que son «releases», la trampa de subcadena otra vez.** **Cero ficheros de contabilidad de arrendamientos están reservados.** ⇒ **Operativo: `carbon` sirve como sistema autoalojado y como referencia de diseño; NO es empotrable en un entregable propietario, porque la base es AGPLv3, no por la reserva. Y cualquier paso de *fork* o *vendoring* debe correr `find . -name '*.ee.*'` COMO PUERTA, no una exclusión de directorio.**
+
+### Calibración positiva del tamaño MIT: la predicción del pase 36 se cumple
+
+El pase 36 explicó que en MIT lo único variable es la línea de copyright, luego **el tamaño es función de la longitud del nombre del titular** y los gemelos de igual tamaño son lo esperado. **Predicción directa: cinco titulares distintos ⇒ cinco tamaños distintos.** Medido en este pase: **1.064 / 1.069 / 1.080 / 1.089 / 1.099 B — cinco tamaños distintos, cinco hashes distintos, cero colisiones**, y ninguno choca con los 1.068 / 1.072 B del pase 36. **La regla se sostiene en su dirección positiva; sigue valiendo que EL TAMAÑO NO DISCRIMINA NADA EN MIT: HASH O NADA.**
+
+### Honestidad sobre una regla de la flota que en este plano se cumple MENOS de lo anunciado
+
+La divergencia `pushed_at` vs último commit (regla del pase 8) se verificó en los nueve árboles clonados: **coincide en ocho y diverge en uno** (`Yasiru-99`, ~11 semanas). El pase 36 la reprodujo por quinta vez y la presentó como frecuente; **en este plano es la excepción, y se dice.** Lo que sí se confirma es la utilidad de medirla: el único repo divergente es también uno de los tres sin licencia y sin pruebas.

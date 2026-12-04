@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 📡 Tendencias — Enterprise
@@ -3864,3 +3864,29 @@ La frase más valiosa que localizó este pase no está en un informe de analista
 Ese es el patrón que esta KB debería buscar en todos los planos de cumplimiento, porque es donde nace el software: **una obligación con plazo + un artefacto grande y legible por máquina + un rechazo indiferenciado**. El obligado no puede iterar contra el canal oficial, así que necesita validar **antes** de enviar; y como el rechazo no dice qué falló, el valor está en el **diagnóstico**, no en el envío. Es exactamente el nicho que ocupan los tres validadores localizados — y **los tres son inutilizables para un entregable propietario**: `marchof/gir.tax` es GPL-3.0, `baxsm/globe` no tiene licencia, y `Adel-Alqallaf/GIR-XML-Validator` **no existe**.
 
 Súmese la tendencia 71: el fichero debe validar contra un esquema **versionado**, y contra **erratas publicadas** que obligan a emitir valores corregidos distintos de los calculados. **El entregable defendible del plano no es la calculadora: es el validador con diagnóstico por campo, consciente de versión y de errata.** Y en licencia permisiva, porque hoy no existe ninguno.
+
+## Trigesimoséptimo pase — 2026-12-04 — tendencias 73-75: el año en que la pregunta dejó de ser **«¿qué formato me van a exigir?»** y pasó a ser **«¿cuánto me cuesta CADA CIERRE una norma que ya nadie va a cambiar?»**
+
+### Tendencia 73 — **TRES reguladores de tres continentes revisaron la misma norma y los tres aterrizaron en el COSTE RECURRENTE, no en el formato**
+
+2025-2026 es el trienio en que la contabilidad de arrendamientos pasó por revisión posimplantación **simultánea y por separado** en tres jurisdicciones, y el resultado convergió:
+
+| Regulador | Fecha | Veredicto | Lo que señaló |
+|---|---|---|---|
+| **IASB** (IFRS 16) | **noviembre 2026** | La norma «funciona como se pretendía»; los 12 miembros de acuerdo | **Los costes CONTINUOS de aplicar los requisitos de medición para el arrendatario son MÁS ALTOS DE LO QUE EL IASB ESPERABA al emitir la norma.** Abre proyecto de seguimiento para **reducir el coste continuo** sin perder utilidad, y para **aclarar ciertas concesiones de renta**. Aparte, en el proyecto de Estado de Flujos de Efectivo, decisión provisional de mejorar la transparencia de las salidas de caja por arrendamiento. |
+| **FASB** (ASC 842) | **noviembre 2025** | Cumple su objetivo principal; **ninguna cuestión que exija actuación inmediata** | Sin ninguna *ASU* que modifique el Tema 842 en 2024, 2025 ni 2026; su agenda técnica revisada a 1-jul-2026 no contiene proyecto de arrendamientos. |
+| **AASB** (AASB 16, Australia) | ITC 55; documento del personal **M220, 27-abr-2026** | Transparencia mejorada (ACAG, CPA Australia, HoTARAC) | **CPA Australia sostiene que para entidades SIN ÁNIMO DE LUCRO Y DEL SECTOR PÚBLICO LOS COSTES SUPERAN A LOS BENEFICIOS.** La revisión plantea expresamente la **guía de MODIFICACIÓN de arrendamientos** como cuestión a los interesados. |
+
+**La propiedad nueva de este plano frente a todo lo que esta KB tenía escrito: EL REGULADOR CERTIFICÓ FORMALMENTE UN COSTE PERMANENTE QUE NO VA A LEGISLAR PARA QUITAR.** Es el **inverso temporal exacto del pase 36**: allí el esquema obligatorio **se revisó a mitad del primer ciclo** (OCDE, 5-ene-2026 y 11-sep-2026) y el valor estaba en **vigilar el esquema**; aquí **la norma está CONGELADA y el coste está ADMITIDO**. ⇒ **Y ES LA MEJOR CONFIGURACIÓN COMERCIAL DE LAS DOS: SOBRE UNA NORMA CONGELADA LA AUTOMATIZACIÓN NO SE PUDRE.** Lo que en el plano fiscal era riesgo de obsolescencia aquí es vida útil del activo. ⚠️ `ifrs.org` y `esma.europa.eu` **no resuelven desde esta red**: la fecha de noviembre-2026 y el texto del IASB provienen de fuentes secundarias concordantes y **el comunicado primario NO SE LEYÓ — DUODÉCIMO PASE CONSECUTIVO DE LA FLOTA SIN TEXTO REGULATORIO PRIMARIO.**
+
+### Tendencia 74 — **El suministro abierto se concentró donde la especificación es FÁCIL, no donde el regulador dijo que está el coste**
+
+Los tres reguladores señalaron la **medición continua y la modificación**. El código abierto hizo lo contrario, y se puede contar: de los nueve árboles clonados y medidos en este pase, **la medición inicial la implementan siete y la remedición por modificación la implementa UNO** (`sarvesh172000/lease-desk`, MIT, 0★, 219 apariciones de `remeasur` y 375 de `modificat` contra 1/1, 1/2, 0/1, 0/0 y 4/0 de los demás motores).
+
+El mecanismo económico es el espejo del de los pases 23 de `retail` y 36 de `enterprise`, y conviene enunciarlo con precisión porque **esta vez no hay un «receptor obligado» que recluta**: la medición inicial es un **cálculo cerrado, de una vez, con enunciado de libro de texto** — es decir, una tarea de *hackathon* y de portafolio, y así se comporta (repos de un autor, 0★, muchos de diciembre de 2026). La remedición es un **proceso con estado, con historia del contrato, con alcance de gasto y con conciliación al mayor**: no se puede escribir sin un cierre real contra el que probarla. ⇒ **FORMULACIÓN: EL CÓDIGO ABIERTO ESPONTÁNEO CUBRE LO QUE SE PUEDE TERMINAR EN UNA SENTADA Y DEJA SIN CUBRIR LO QUE EXIGE ESTADO ACUMULADO. En un plano de norma congelada, eso deja el hueco EXACTAMENTE donde el regulador acaba de certificar el coste.** *Falsador:* que aparezcan dos o más motores permisivos mantenidos con remedición completa; entonces el factor limitante no era el estado acumulado.
+
+### Tendencia 75 — **La única adopción desde cero del mundo está en APAC y vence en abril de 2027, mientras el resto del planeta lleva siete años en régimen**
+
+Fuera de Japón, el plano es **mantenimiento**: IFRS 16 y ASC 842 rigen desde 2019, igual que Ind AS 116 (1-abr-2019), CPC 06 (R2) en Brasil y NIF D-5 en México (1-ene-2019). **Japón es la excepción y es un cambio de régimen completo:** el **ASBJ** emitió en **septiembre de 2024** su nueva norma de arrendamientos (**Statement nº 34 con Guidance nº 33** según la mayoría de las fuentes; ⚠️ **algunas dicen nº 33 y la numeración NO se pudo verificar contra el texto del ASBJ: no citar el número sin comprobarlo**), con aplicación **desde abril de 2027**: el arrendatario lleva los arrendamientos al balance, **DESAPARECE la distinción entre arrendamiento financiero y operativo para el arrendatario**, se mantiene el modelo del arrendador, los cargos por servicios (p. ej. gastos comunes) se separan del componente de arrendamiento, hay umbral de **bajo valor referenciado en 3 millones de yenes** y exención de corto plazo, y **la imputación del gasto en el tiempo DIFIERE de IFRS 16**.
+
+**Las dos consecuencias que cambian el trabajo:** (a) Japón es el único sitio donde la venta es **implantación con fecha**, a ~16 meses, y no remediación; y (b) **un motor IFRS 16 genérico NO sirve en Japón** por la imputación del gasto, igual que **no sirve en India** (Ind AS 116 **suprime** la opción de valor razonable para el ROU de inversión inmobiliaria porque Ind AS 40 no la permite) **ni en México** (NIF D-5 **permite elegir entre tasa incremental y tasa libre de riesgo** cuando la implícita no es fácilmente determinable, mientras IFRS 16 sólo admite la incremental, y **no permite revaluación**). ⇒ **TRES divergencias de CÁLCULO, no de calendario, en tres regiones distintas, y la del descuento mueve el pasivo entero.** Medido en el suministro: **ningún repo permisivo implementa una política de tasa de descuento por jurisdicción** (`risk.?free`: `hanzili` 4 apariciones, `sarvesh172000` **0**, el resto de motores **0**).

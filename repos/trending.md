@@ -1,14 +1,23 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 📈 Repos trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-03 — trigesimosexto pase (latest) — **el sustrato lo publica la ADMINISTRACIÓN QUE COBRA: HMRC, DIEZ repos Apache-2.0, uno actualizado HOY; y el censo por `GloBE` puntúa 244 en Odoo siendo CERO**
+## 2026-12-04 — trigesimoséptimo pase (latest) — **el único ERP abierto que contabiliza arrendamientos tiene commit de HOY y una reserva propietaria POR NOMBRE DE FICHERO; y Odoo puntúa 25 aciertos EN TEMA siendo CERO**
+
+**`crbnos/carbon`** (2.879★, TypeScript, **commit 2026-12-04**) es el primer ERP abierto que esta KB encuentra con contabilidad de arrendamientos real de arrendatario **y** arrendador: `packages/utils/src/lease-math.ts`, `packages/database/src/lease-months.ts`, `lessor-lease.ts`, diez componentes en `purchasing/ui/Leases/` y tres suites de prueba, más un rastro de desarrollo agéntico en `.ai/specs/`, `.ai/research/`, `.ai/plans/` y `.ai/runs/` fechado entre julio y octubre de 2026. **Rompe el patrón de cuatro industrias consecutivas en que ningún ERP abierto producía el artefacto del plano.**
+
+**DEFECTO DE LICENCIA Nº 14, Y ES UNA FORMA NUEVA: LA RESERVA COMO PREDICADO SOBRE EL NOMBRE DE FICHERO.** La API dice `NOASSERTION`. El fichero (35.673 B, `61b657112cf5`) dice AGPLv3 *only* **salvo** (a) todo `packages/ee/` y (b) **todo fichero en cualquier parte del árbol cuyo nombre contenga `.ee.`**. Medido: **69 ficheros casan el predicado**, 644 están bajo `packages/ee/`, de 12.635. El nº 13 del pase 36 restaba ámbito **nombrando carpetas** y se excluía por directorio; **esto no se puede excluir por carpeta.** Resuelto lo que decide la venta: **el arrendamiento cae ÍNTEGRO en la zona AGPL** — los únicos «lease» dentro de la zona propietaria son `packages/ee/src/onshape/panel/releases.ts`, que es la trampa de subcadena. ⇒ `find . -name '*.ee.*'` **como puerta de todo fork**, no una exclusión de directorio.
+
+**Y LA TRAMPA DE ÁMBITO DE LA SEMANA, QUE ES MÁS PELIGROSA QUE UN HOMÓNIMO:** `odoo/odoo` da `"IFRS 16"` **14** y `"right-of-use"` **11**, y **al muestrearlos los 25 son plantillas `l10n_*` de plan de cuentas** (`account.account-{sa,ae,eg,qa,kw,bh,iq,om,jo,bd,ge,uz,my,pe,sg,kz,hk,cn}.csv`). **Odoo envía la cuenta de mayor etiquetada «activo por derecho de uso» en dieciocho localizaciones y ninguna forma de calcular lo que va dentro: da el sitio, no el número.** Ninguna mitigación del pase 36 lo detecta —el término no es ambiguo y los aciertos no son falsos—: **sólo lo revela leer la RUTA.** ⇒ **todo censo debe clasificar los aciertos por CAPA DEL ÁRBOL, no sólo por término.** Cerrados en cero los dos huecos que el pase 36 declaró: `dolibarr` 0/0/0 y `apache/ofbiz-framework` 0/0/0; `frappe/erpnext` 0/0/1.
+
+
+## 2026-12-03 — trigesimosexto pase — **el sustrato lo publica la ADMINISTRACIÓN QUE COBRA: HMRC, DIEZ repos Apache-2.0, uno actualizado HOY; y el censo por `GloBE` puntúa 244 en Odoo siendo CERO**
 
 - **HMRC publica el stack completo de presentación del Pilar Dos británico bajo Apache-2.0: DIEZ repos.** `hmrc/pillar2` (2★, `LICENSE` 11.357 B `c71d239df917`, Scala, 278 ficheros) define en `SubmissionType.scala` los tipos **`GIR_CREATE`, `GIR_AMEND`, `GIR_DELETE`**, `UKTR_CREATE/AMEND`, `ORN_CREATE/AMEND` y `BTN`, con rutas reales `POST /submit-uk-tax-return`, `POST /overseas-return-notification/submit`, `POST /below-threshold-notification/submit`. Más `pillar2-submission-api` (3★, 393 ficheros), `pillar2-frontend` (**pushed 2026-12-03, el día de este pase**), `pillar2-stubs`, `pillar2-external-test-stub` (para que **terceros** prueben), `pillar2-acceptance-tests`, `pillar2-api-tests`, `pillar2-service-guide`, `pillar-two-service-guide` y `pillar2-roadmap`. **Diez de once repos de sustrato son Apache-2.0: la segunda capa mejor licenciada de esta KB.**
 - **El dato operativo del pase lo da un regulador, no un proveedor.** `Skatteetaten/suppleringsskatt` (administración noruega, **SIN LICENCIA**, 2 ficheros) publica `testfile_gir_v1.xml` (**54.589 B**, declara `GLOBEXML_V1.0.xsd`) y un README que dice: esquema XML obligatorio **desde el 15/01/2025**; **«XSD validation is a prerequisite for delivering the file»**; y si falla, **el fichero se rechaza SIN CÓDIGO DE ERROR ESPECÍFICO, sólo `'XSD validation failed'`**. Ahí está la razón económica de que un validador valga dinero. Sin licencia ⇒ **referencia sí, redistribución no.**

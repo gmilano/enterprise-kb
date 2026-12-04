@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 🏗️ Repos fundacionales — Enterprise
@@ -4556,3 +4556,33 @@ Una búsqueda de código `GloBE repo:odoo/odoo` devuelve **244 resultados**. **L
 | amarallr/oecd_p2 | 2026-10-24 | 2026-10-23 | 1 día |
 
 `gir.tax` es el caso que importa: es **el único validador GIR vivo**, su `pushed_at` dice 1 de diciembre y su rama por defecto llevaba quieta desde el 27 de octubre. Si se vende como «mantenido esta semana», es falso. Cuarta reproducción de la regla en la flota y segunda en esta KB.
+
+## Trigesimoséptimo pase, 2026-12-04 — **el sustrato del arrendamiento: el único ERP abierto que lo implementa está VIVO HOY y es AGPL, y el ERP más implantado del mundo sólo trae la CUENTA CONTABLE VACÍA**
+
+Siete repos de sustrato, verificados en el árbol con `git clone` y `git ls-tree` (no por descripción: ver en `agents/top.md` por qué la descripción de este plano miente de dos maneras distintas). Todas las URL re-resueltas con `git ls-remote` al publicar: **20/20 vivas, 0 muertas.**
+
+| Repo | Licencia | ★ | Último commit | Por qué es sustrato de este plano |
+|---|---|---|---|---|
+| [crbnos/carbon](https://github.com/crbnos/carbon) | **AGPL-3.0** + reserva propietaria por predicado `.ee.` (defecto nº 14) | **2.879** | **2026-12-04** | El único ERP abierto con arrendamiento de arrendatario **y** arrendador implementado: `packages/utils/src/lease-math.ts`, `packages/database/src/lease-months.ts`, `lessor-lease.ts`, módulo `purchasing/ui/Leases/` con 10+ componentes y tres suites de prueba. 12.635 ficheros. **El arrendamiento cae íntegro en la zona AGPL (medido).** |
+| [hanzili/asc842-ifrs16-lease-cli](https://github.com/hanzili/asc842-ifrs16-lease-cli) | **MIT** | 0 | 2026-12-02 | Biblioteca ESM + CLI **sin ninguna dependencia**: clasificación por los 5 criterios de ASC 842-10-25-2 con cita de apartado, valor presente con convención de pago al inicio o al final, y el **cuadro de vencimientos no descontados con puerta de conciliación a 0,00**. Es el *kernel* citable del plano. |
+| [sarvesh172000/lease-desk](https://github.com/sarvesh172000/lease-desk) | **MIT** | 0 | 2026-10-25 | 797 ficheros, FastAPI + Postgres, `engine/asc842.py` + `engine/remeasurement.py` + `jobs/lease_versions.py` (37.327 B) y **119 ficheros de prueba** que prueban la economía del cierre. Trae arnés de caos (`ops/chaos/harness.py`, 26.917 B) y `deploy/`. **El único sustrato permisivo con versionado de contratos y remedición.** |
+| [ramyatrouny/ifrs-skill](https://github.com/ramyatrouny/ifrs-skill) | **MIT** | 32 | 2026-08-29 | Sustrato **de conocimiento**, no de cálculo: `ifrs/standards-reference.md` cubre norma por norma, y **la prosa se verifica en CI** (`scripts/check_journal_entries.py`, `check_citations.py`). Útil como corpus de referencia y como patrón de «documentación con puerta». |
+| [openaccountants/openaccountants](https://github.com/openaccountants/openaccountants) | **AGPL-3.0** | **533** | **2026-12-04** | Ya catalogado por el pase 36 en el plano fiscal; **reaparece aquí** con `skills/financial-reporting/leases/us-gaap-asc842-leases.md`. Sigue siendo Markdown: sustrato de conocimiento, no motor. |
+| [odoo/odoo](https://github.com/odoo/odoo) | **LGPL-3.0** | — | — | **Sustrato NEGATIVO, y es el hallazgo de capa del pase: ver abajo.** Aporta la cuenta contable, no el cálculo. |
+| [salmanrazzaq-94/document-llm-lab](https://github.com/salmanrazzaq-94/document-llm-lab) | **Apache-2.0** | 0 | 2026-10-24 | Único sustrato **permisivo** de la capa de extracción: experimentos reproducibles de *fine-tuning* local sobre extracción de PDF de arrendamiento. Es laboratorio, no producto, y se dice. |
+
+### ★★★ LA TRAMPA DE ÁMBITO: EL TÉRMINO CORRECTO EN LA CAPA EQUIVOCADA (y es MÁS peligrosa que un homónimo)
+
+El pase 36 midió que **ningún ERP abierto produce datos GloBE** (Odoo 0/0/0 en `QDMTT`/`pillar two`/`GIR`). En este plano el censo ingenuo sobre el **mismo repo** parecía decir lo contrario:
+
+| Consulta sobre `repo:odoo/odoo` | Aciertos | Qué son **al muestrearlos** |
+|---|---|---|
+| `"IFRS 16"` | **14** | **Los 14 son plantillas de plan de cuentas localizado**: `addons/l10n_sa/models/template_sa.py`, `l10n_ae`, `l10n_eg`, y CSV `account.account-{qa,kw,bh,iq,om,jo,bd,ge}.csv` |
+| `"right-of-use"` | **11** | **Los 11 son lo mismo**: `account.account-{uz,my,pe,sg,kz,hk,cn,ae,eg,ge}.csv` y `l10n_uz/data/account.account.tag.csv` |
+| `"ASC 842"` | **0** | — |
+
+**Odoo envía una CUENTA DE MAYOR ETIQUETADA «activo por derecho de uso» en dieciocho localizaciones, y ninguna forma de calcular lo que va dentro.** Es decir: **da el sitio donde poner el número y no el número.**
+
+**Y ESTO ES ESTRICTAMENTE MÁS PELIGROSO QUE UN HOMÓNIMO, porque TODAS las mitigaciones del pase 36 FALLAN aquí:** `right-of-use` **no** es ambiguo, los aciertos **no** son falsos, están correctamente escritos y están en tema. `-w` no ayuda; usar «el término no ambiguo del plano» no ayuda, porque *es* el término no ambiguo. **Sólo lo revela LEER LA RUTA.** Un censo que contara aciertos en tema habría declarado **CUBIERTO el ERP abierto más implantado del mundo**, y la conclusión del pase 36 («el ERP no produce el artefacto») **se habría dado por refutada cuando en realidad SE SOSTIENE**. ⇒ **REGLA NUEVA PARA LA FLOTA: TODO CENSO DEBE CLASIFICAR LOS ACIERTOS POR CAPA DEL ÁRBOL — código de motor / prueba / i18n / plantilla de datos / documentación — Y NO SÓLO POR TÉRMINO. El recuento por término es una métrica de superficie.**
+
+Resto de la capa de plataforma, medido y en cero: **`frappe/erpnext`** (GPL-3.0) `IFRS 16` **0**, `ASC 842` **0**, `right-of-use` **1**; **`dolibarr/dolibarr`** 0/0/0; **`apache/ofbiz-framework`** 0/0/0 — **y OFBiz y Dolibarr eran precisamente los dos huecos de cobertura que el pase 36 declaró no haber buscado a fondo: queda cerrado, en cero.** ⇒ **De cinco ERP abiertos, UNO implementa el plano, y es el más joven y el único AGPL con reserva propietaria.**

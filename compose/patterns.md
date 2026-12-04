@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 🧩 Patrones de composición — Enterprise
@@ -5164,3 +5164,36 @@ poner en el triángulo.** Vender la 74 el primer día es vender una cifra invent
 | Grupo en **Japón** | Presentación central para cualquier ejercicio | Presentación central en Japón **sólo para ejercicios iniciados a partir del 1-abr-2024**, por la fecha de arranque del QIIR |
 
 **Regla general del pase, y es la que se aplica antes de las Recetas 87-89:** en este plano la pregunta previa no es «¿qué construimos?» sino **«¿está este cliente dentro del ámbito, en qué ejercicio y bajo qué mecánica?»**. Dos de las cuatro regiones tienen hoy **menos** obligación que hace un año, no más. Un alcance que no verifique jurisdicción y ejercicio promete trabajo que el cliente no necesita — y en EE. UU. promete exactamente lo contrario de lo que necesita, que es **remediación retrospectiva**.
+
+## Receta 91 — **La unión de DOS repos MIT, porque el plano está partido en dos y ninguno lo cubre solo**
+
+**El problema, medido, no supuesto:** los dos requisitos que los reguladores pidieron en 2026 viven en repos **disjuntos**. `sarvesh172000/lease-desk` hace remedición por modificación (219 `remeasur` / 375 `modificat`, 119 ficheros de prueba) y puntúa **0 y 0** en vencimientos no descontados y análisis de vencimientos. `hanzili/asc842-ifrs16-lease-cli` emite la escalera no descontada conciliada (32 `undiscount`) y puntúa **1 y 1** en remedición. **Ambos MIT. Ninguno sirve solo.**
+
+**El cableado concreto:**
+
+1. **`hanzili/asc842-ifrs16-lease-cli` como kernel citable de clasificación y revelación.** Se usa como biblioteca ESM (cero dependencias, así que entra en cualquier *runtime*). `evaluateClassificationTest()` devuelve los **5 criterios de ASC 842-10-25-2 con el apartado (a)–(e) citado** y un `auditRationale` en texto: eso es exactamente lo que un papel de trabajo necesita. `buildFootnoteDisclosurePack()` produce los cubos Año+1…Año+5 + *Thereafter*, el total no descontado, el interés imputado y **la varianza de conciliación con puerta a 0,00**.
+2. **`sarvesh172000/lease-desk` como motor de estado y de modificaciones.** `engine/remeasurement.py::propose()` toma `ProposedAmendment` y devuelve `liability_delta`, `rou_delta`, `expense_catchup` y `balanced()`; `jobs/lease_versions.py` (37.327 B) guarda la historia del contrato, que es lo que la remedición exige y lo que ningún otro repo del plano tiene.
+3. **La costura, y es el único trabajo real de integración:** `lease-desk` es la fuente de verdad del contrato versionado; tras cada enmienda se exporta la cartera vigente al JSON de cartera que espera `hanzili` (hay muestra en `samples/lease_portfolio.json`) y se regenera el paquete de revelación. **La puerta de aceptación de la costura es la varianza de conciliación de `hanzili` a 0,00 contra los saldos de `split_liability()` de `lease-desk`** — es decir, los dos repos se validan mutuamente sin escribir un oráculo nuevo.
+4. **Lo que hay que escribir, dicho como lo que falta y no como lo que sobra:** la política de tasa de descuento por jurisdicción (ninguno de los dos la tiene) y las bandas temporales configurables (ninguno de los dos las tiene; ver Receta 92).
+
+**Por qué esta receta y no «tomar `carbon`»:** `crbnos/carbon` cubre más superficie y está vivo hoy, pero es **AGPLv3** y la contabilidad de arrendamientos cae íntegra en esa zona (medido). Para un entregable propietario el camino es el kernel MIT; `carbon` es la opción cuando el cliente acepta autoalojar y liberar, y es **referencia de diseño gratuita** en todos los casos — en particular su rastro `.ai/specs/`, `.ai/research/`, `.ai/plans/`, `.ai/runs/`, que documenta cómo se construyó el módulo con agentes.
+
+## Receta 92 — **La escalera de vencimientos por bandas configurables: el hueco limpio de EMEA**
+
+**El requisito:** las prioridades europeas comunes de aplicación de **ESMA para 2026** piden un **análisis de vencimientos COMPLETO de los pasivos financieros, incluidos los pasivos por arrendamiento, sobre FLUJOS CONTRACTUALES NO DESCONTADOS**, con **bandas temporales más estrechas allí donde se concentran los reembolsos**.
+
+**El hueco, medido:** nadie lo implementa. `hanzili` emite la escalera no descontada pero en la **forma fija de US GAAP** (cinco años + *Thereafter*), no en bandas configurables. Y al censar `time band` en los nueve árboles, los únicos aciertos están en prosa: 7 en `ifrs-skill` y 3 en `leaseaccounting` — **y al MUESTREARLOS (nunca contarlos) resultan ser de IFRS 17 de seguros y de contratos de electricidad, NO de arrendamientos.** ⇒ **Cero implementaciones ejecutables de la exigencia europea, y cero incluso en la prosa.**
+
+**El cableado:** se parte de `disclosures.mjs` de `hanzili`, cuya función de reparto a cubos ya separa el flujo no descontado por periodo; el cambio es sustituir los seis cubos fijos por una **especificación de bandas en datos** (p. ej. `[0-1m, 1-3m, 3-12m, 1-2a, 2-5a, >5a]`, parametrizable por cliente) y **conservar la puerta de conciliación a 0,00 como invariante**: la suma de las bandas, menos el interés imputado, tiene que seguir cuadrando con el pasivo. Esa puerta es lo que convierte el entregable en auditable, y ya existe: no hay que inventarla, hay que no romperla. Se alimenta de los saldos versionados de `lease-desk` para que las bandas se recalculen tras cada modificación — que es precisamente el punto donde ESMA pide ver la concentración.
+
+## Receta 93 — **El banco de pruebas de extracción por tipo de cláusula, porque no existe ninguno público**
+
+**El hallazgo que la motiva:** la capa de IA de este plano (abstracción del contrato) es **íntegramente propietaria** entre lo que el mercado nombra (MRI Contract Intelligence, Yardi Smart Lease, Trullion), en abierto permisivo sólo hay tres repos de 0★, y **no se localizó NINGÚN banco de pruebas independiente de exactitud**. Las propias fuentes de proveedor admiten que hace falta revisión humana y que ningún sistema interpreta una cláusula ambigua. Las cifras de ahorro que circulan son de proveedor y no se verificaron.
+
+**El cableado concreto, todo con piezas permisivas:**
+
+1. **Corpus y protocolo:** `salmanrazzaq-94/document-llm-lab` (**Apache-2.0**) ya es un laboratorio reproducible de extracción sobre PDF de arrendamiento: sirve de armazón de experimento.
+2. **Línea base con citación obligatoria:** `darrshangovender/lease-abstract` (**MIT**) extrae **con cita por campo**; esa es la propiedad que hace puntuable un extractor, porque permite verificar que la cita existe literalmente en el documento en vez de puntuar la respuesta. Es el mismo patrón que esta KB ya catalogó en `S-Ananth7/cuad-contract-intelligence` para contratos en general.
+3. **Modelo de dominio abierto a comparar:** `regional-specter/LeaseGuard` (**MIT**, LLM de 8B *fine-tuned* para inmobiliario comercial) es la única línea base abierta específica de dominio.
+4. **El oráculo, y es la pieza que hace que esto valga dinero:** los campos a extraer no se inventan — son **exactamente las entradas que el motor necesita**, y el motor es público. Se toman del esquema de `samples/lease_portfolio.json` de `hanzili` y de `ProposedAmendment` de `lease-desk`: plazo, escalones de renta, opciones de prórroga y rescisión, incentivos, costes directos iniciales, tasa. ⇒ **La métrica no es «F1 sobre cláusulas» sino «¿cambia el PASIVO el error de extracción, y en cuánto?»**: se extrae, se calcula con el kernel MIT y se mide la **desviación en el pasivo y en el ROU** frente a la abstracción humana. Eso es un número que un director financiero compra y que ningún proveedor publica.
+5. **Puerta de honestidad:** publicar también la tasa de abstención — los campos que el extractor marca para revisión en vez de adivinar.

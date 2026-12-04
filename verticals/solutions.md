@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 🏭 Verticales de partida — Enterprise
@@ -1953,3 +1953,23 @@ La frontera es nítida y repite el patrón que esta KB ya encontró en ITAM (pas
 Y la razón es la de siempre en esta KB: **no hay dataset público que envolver.** La GIR de un grupo es su mapa fiscal íntegro por jurisdicción — ETR, impuestos cubiertos, exclusión por sustancia, participaciones — y no se publica en ningún sitio. Lo único público del plano es **el esquema** (OCDE) y **un fichero de muestra** (Noruega, sin licencia).
 
 **Consecuencia de alcance para una propuesta:** el entregable no es «un módulo de Pilar Dos para el ERP del cliente». Es **un pipeline de datos de entidades** que se alimenta del sistema de consolidación que el cliente ya tiene, y cuya primera salida es la GIR. Una de las fuentes de este pase lo formula exactamente así: convertir la primera presentación en **el arranque de un pipeline permanente de datos de entidades**, no en un proyecto de una vez. Eso es lo que se vende, y además es lo que sobrevive al cambio de esquema de septiembre de 2026.
+
+## Trigesimoséptimo pase, 2026-12-04 — **la capa de plataforma del arrendamiento: aquí SÍ hay un ERP abierto que lo hace, y por eso la pregunta cambia de «¿existe?» a «¿con qué licencia?»**
+
+El pase 36 cerró con que **ningún** ERP abierto produce el artefacto del plano fiscal, y añadió que la causa estructural (regla del pase 8) es que no hay conjunto de datos público que envolver. **Este plano ROMPE ese patrón por primera vez en cuatro industrias, y la causa es medible: el dato de un arrendamiento NO es confidencial de grupo como una GIR — vive en un contrato bilateral que el propio arrendatario posee, y el cálculo está íntegramente especificado en una norma pública.** Hay dataset que envolver: el propio contrato.
+
+| Plataforma | Licencia | ¿Produce el artefacto del plano? | Medido |
+|---|---|---|---|
+| **Carbon** ([crbnos/carbon](https://github.com/crbnos/carbon)) | **AGPL-3.0** + reserva propietaria `.ee.` / `packages/ee/` | **SÍ — arrendatario y arrendador** | Módulo completo en `purchasing/ui/Leases/` (clasificación, previsualización de comienzo, previsualización de asiento, anulación manual de clasificación, eventos), `lease-math.ts`, `lease-months.ts`, `lessor-lease.ts`, pruebas de ciclo de vida y de pasivos. 2.879★, commit **hoy**. |
+| **Odoo** ([odoo/odoo](https://github.com/odoo/odoo)) | LGPL-3.0 | **NO — sólo la cuenta de mayor** | `IFRS 16` 14 aciertos y `right-of-use` 11, **y al muestrearlos son TODOS plantillas `l10n_*` de plan de cuentas** (18 países). `ASC 842` 0. **Da el sitio, no el número.** |
+| **ERPNext** ([frappe/erpnext](https://github.com/frappe/erpnext)) | GPL-3.0 | **NO** | `IFRS 16` 0, `ASC 842` 0, `right-of-use` 1. |
+| **Dolibarr** ([dolibarr/dolibarr](https://github.com/dolibarr/dolibarr)) | GPL-3.0 | **NO** | 0 / 0 / 0. **Hueco declarado por el pase 36, ahora cerrado en cero.** |
+| **Apache OFBiz** ([apache/ofbiz-framework](https://github.com/apache/ofbiz-framework)) | Apache-2.0 | **NO** | 0 / 0 / 0. **Hueco declarado por el pase 36, ahora cerrado en cero.** |
+
+**Consecuencia para la venta, y es distinta de la del pase 36:** allí no existía ni *add-on* de terceros y todo lo utilizable era propietario. **Aquí existe una implementación abierta completa y el obstáculo NO es la ausencia sino la CONCESIÓN:** AGPLv3 obliga a liberar la fuente de un servicio derivado accesible en red. ⇒ **Carbon es la opción correcta para un cliente que acepta autoalojar y liberar, y es referencia de diseño gratuita para todos los demás; para un entregable propietario el camino es el kernel MIT (`hanzili` + `sarvesh172000`, Receta 91), no el ERP.**
+
+### La capa de IA del plano es la capa de extracción, y es donde el abierto está más flojo
+
+Las herramientas de *lease abstraction* (sacar partes, plazos, escalones de renta, opciones y fechas críticas del PDF del contrato) son **todas propietarias** entre las que el mercado nombra: MRI Contract Intelligence (orientada explícitamente a abstraer para ASC 842 / IFRS 16 con integración a ERP), Yardi Smart Lease (dentro de Voyager), Trullion. En abierto y **permisivo** sólo hay tres repos, los tres de 0★: [`regional-specter/LeaseGuard`](https://github.com/regional-specter/LeaseGuard) (**MIT**, 2026-09-15, LLM de 8B *fine-tuned* para inmobiliario comercial), [`darrshangovender/lease-abstract`](https://github.com/darrshangovender/lease-abstract) (**MIT**, 2026-10-30, arrendamiento residencial sudafricano **con cita por campo**) y [`salmanrazzaq-94/document-llm-lab`](https://github.com/salmanrazzaq-94/document-llm-lab) (**Apache-2.0**). Todo lo demás de esa consulta carece de licencia.
+
+⚠️ **CIFRAS DE PROVEEDOR QUE NO SE VERIFICARON Y POR TANTO NO SE CITAN COMO HECHO:** 90–300 USD por contrato y 1–4 semanas en externalización manual; 5–20 segundos frente a 2–4 horas por contrato de 30–120 páginas. Provienen de páginas comerciales. **Y EL HUECO QUE IMPORTA: no se localizó NINGÚN banco de pruebas independiente de exactitud de extracción de arrendamientos.** Las propias fuentes de proveedor coinciden en que hace falta revisión humana y que ningún sistema interpreta una cláusula ambigua. ⇒ **Un banco de pruebas público de exactitud por tipo de cláusula es un entregable vendible y no existe (Receta 93).**

@@ -1,14 +1,25 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 📈 Agentes trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-03 — trigesimosexto pase (latest) — **el límite del impuesto mínimo global: el artefacto obligatorio recluta a quien lo INGIERE, no a quien lo PRESENTA — DIEZ agentes reales y NUEVE con ≤1 estrella**
+## 2026-12-04 — trigesimoséptimo pase (latest) — **el límite del arrendamiento: los TRES reguladores pidieron la remedición y UN SOLO repo permisivo la hace — y la sonda `lease` acierta el 0 % mientras `ASC 842` acierta el 100 %**
+
+**Once agentes reales, verificados en el árbol con `git clone`.** Cinco MIT, dos AGPL-3.0, uno GPL-3.0 y **tres sin ningún fichero de licencia**; ampliando a los diecisiete repos medidos del plano, **nueve no tienen licencia**.
+
+**Lo nuevo de esta semana, y es un hallazgo de instrumento con separación perfecta:** sondear por el **sustantivo del tema** acierta **0 de 30** (`lease` 0/15, `leasing` 0/15) y sondear por la **cita de la norma** acierta **42 de 43** (`ASC 842` 15/15, `IFRS 16` 15/15, `AASB 16` 3/3, `Ind AS 116` 9/10). De los 20 repos más estrellados de la consulta `lease`, **ninguno es contabilidad de arrendamientos** y **12 son MIT o Apache-2.0**: un filtro de licencia permisiva admite el 60 % de los fallos. **EN TODO PLANO NORMATIVO SE SONDEA POR EL NÚMERO DE LA NORMA, NUNCA POR SU NOMBRE EN ESPAÑOL O INGLÉS.**
+
+**La inversión que define el plano:** los dos repos con **más** vocabulario de remedición (`leaseaccounting` 339, `ifrs-skill` 124) **no contienen motor alguno** — el primero se anuncia con «*decimal-precise Python*» y tiene **cero ficheros `.py`**. Entre los que sí calculan, remedición y vencimientos no descontados están en repos **disjuntos**: `sarvesh172000/lease-desk` (MIT, 219/375, 119 pruebas) tiene 0 en no descontados, y `hanzili/asc842-ifrs16-lease-cli` (MIT, 32 en no descontados, con puerta de conciliación a 0,00) tiene 1/1 en remedición. **La unión de dos repos MIT cubre el plano; ninguno lo cubre solo.**
+
+**Y la trampa de subcadena mordió a mi propio instrumento:** `lease` da 131 aciertos en esta KB y **los 131 son `release`/`please`**; con frontera de palabra, **0**. Al listar los ficheros de `carbon` con un `grep` sin `-w`, ocho aciertos eran `release`. Conocer la trampa no protege: hay que mecanizar el filtro en cada consulta.
+
+
+## 2026-12-03 — trigesimosexto pase — **el límite del impuesto mínimo global: el artefacto obligatorio recluta a quien lo INGIERE, no a quien lo PRESENTA — DIEZ agentes reales y NUEVE con ≤1 estrella**
 
 - **El plano:** Pilar Dos / GloBE. Primer plazo de la **GloBE Information Return el 30-jun-2026, YA VENCIDO**; primer **intercambio entre administraciones el 31-dic-2026**, a cuatro semanas.
 - **Diez filas reales, no cinco ni quince.** El único **motor GloBE completo y MIT** es `GAN-jun-jpg/pillar-two-tool` (MIT 1.068 B `032712e69f86`, commit 2026-11-20): `calc_etr`, `calc_topup_tax`, `substance_cap`, `check_safe_harbour`, `allocate_iir` con `_allocate_iir_multi_parent`, `allocate_utpr`, `apply_qdmtt`. **Tiene 0 ★.**
