@@ -8,7 +8,31 @@ updated: 2026-12-04
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-04 — trigesimoséptimo pase (latest) — **el único ERP abierto que contabiliza arrendamientos tiene commit de HOY y una reserva propietaria POR NOMBRE DE FICHERO; y Odoo puntúa 25 aciertos EN TEMA siendo CERO**
+## 2026-12-04 — trigesimoctavo pase (latest) — **TRES sistemas de RR. HH. abiertos con commit en las últimas 48 horas, 11.178 ★ entre los tres: todos conocen el sexo, todos conocen el salario, y `"pay gap"` devuelve CERO en los tres**
+
+**La medición, hecha con `search/code` repo a repo el 2026-12-04:**
+
+| Plataforma | ★ | Licencia | Último commit | `"pay gap"` | `gender` | Qué significa |
+|---|---|---|---|---|---|---|
+| `frappe/hrms` | **9.197** | GPL-3.0 | **2026-12-04** | **0** | 21 | El único artefacto agregado es `hr/dashboard_chart/gender_diversity_ratio` — **ratio de PLANTILLA, no de retribución** |
+| `horilla/horilla-hr` | **1.541** | LGPL-2.1 | **2026-12-04** | **0** | 122 | Los 122 aciertos son motor de informes, filtros y widgets: **el sexo es una DIMENSIÓN DE FILTRO, nunca un eje de cálculo salarial** |
+| `minthcm/minthcm` | **440** | AGPL-3.0 | 2026-12-03 | **0** | 41 | ⚠️ **Tiene el módulo `legacy/modules/SalaryRanges/`** — es decir, **implementa el artefacto del art. 5 (la banda salarial)** — y sus 41 aciertos de `gender` son **TODOS CSS de la fuente de iconos FontAwesome** (`_icons.scss`, `_variables.scss`, `_shims.scss`) |
+
+**El cierre del plano, y es exacto:** `minthcm` es la única de las tres que publica bandas salariales, se anuncia explícitamente «**with AI agents**», y **no tiene el sexo en su modelo de datos en absoluto** — lo único que su árbol llama `gender` es un glifo de tipografía vendorizada. **Las dos mitades de la obligación —la banda y el sexo— están en repositorios distintos y en ningún caso en el mismo.**
+
+**Contaminante nuevo, anótese en el catálogo de la flota: EL TÉRMINO DENTRO DE UNA FUENTE DE ICONOS VENDORIZADA.** 41 de 41 aciertos de `gender` en `minthcm` son FontAwesome. No es prosa (clase del pase 37), no es prueba técnica de empleo (`energy` 31 clase C), no es granja de nombres (`energy` 31 clase B): es **activo de terceros empaquetado en el árbol**, y puntúa 100 % de falsos positivos sobre un término de dominio. **Un censo de código que no excluya `*/fonts/*`, `*.scss` y `*/vendor/*` leerá «el HCM modela el sexo» exactamente al revés.**
+
+**Lo que sí es nuevo y está vivo:** `urbanodx/eu-pay-transparency-data` (**CC-BY-4.0**, commit de **HOY**, rama **`pro`**) publica un dataset semanal de divulgación salarial en ofertas de los 27; y `david-deji/oaxaca-blinder-rs` (**dual MIT OR Apache-2.0**, commit **2026-12-03**) es la primera descomposición Oaxaca-Blinder en un lenguaje de sistemas **con servidor MCP incluido**. Son las dos únicas piezas del plano con pulso de esta semana.
+
+### Tres correcciones de instrumento de este pase, y la primera es un AUTOFALLO que se corrigió antes de publicar
+
+**(1) LA SONDA DE LICENCIA DE 7 NOMBRES DA UN FALSO «SIN LICENCIA» SOBRE EL REPO MÁS GRANDE DEL PLANO.** `frappe/hrms` (9.197 ★) devolvió *sin fichero de licencia* con el juego de nombres heredado (`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `LICENCE`, `COPYING`, `LICENSE-MIT`, `LICENSE-APACHE`). **Su licencia existe y es `license.txt` EN MINÚSCULAS, 34.916 B, GPL-3.0, en la rama `develop`** — la convención de Frappe/ERPNext. ⇒ **El juego de nombres obligatorio pasa a 14 e incluye minúsculas: `LICENSE LICENSE.md LICENSE.txt license license.txt license.md LICENCE licence.txt COPYING copying COPYING.txt LICENSE-MIT MIT-LICENSE.txt NOTICE`.** Reprobados con ese juego **los doce repos que este pase declara sin concesión, los doce se confirman** — el único falso negativo era el grande. **Un «sin licencia» publicado sin minúsculas es una afirmación que no se sostiene.**
+
+**(2) LA RAMA POR DEFECTO, QUINTO PASE CONSECUTIVO DE LA FLOTA: 6 de 24 repos de este plano NO viven en `main`** — `sinanpl/OaxacaBlinder` → `master`, `cran/oaxaca` → `master`, `minthcm/minthcm` → `master`, **`frappe/hrms` → `develop`**, **`horilla/horilla-hr` → `2.0`** y **`urbanodx/eu-pay-transparency-data` → `pro`**. Las tres últimas son ramas por defecto que esta KB **no había visto nunca**, y `2.0` es especialmente hostil: ninguna heurística de nombre la adivina. **Una sonda fijada a `main` habría dado SEIS 404 falsos, entre ellos los DOS sistemas de RR. HH. más implantados del plano y el dataset más fresco.**
+
+**(3) LA CONSTANTE MIT DISTINGUE «GRANT MODIFICADO» DE «GRANT ANOTADO», QUE ES ALGO QUE `NOASSERTION` NO SABE HACER.** `Tanzil-Ali-Rizvi/pay-equity-audit` sale `NOASSERTION` en la API; su `LICENSE` son 1.283 B que normalizan a **1.229 B / `049ddf521c00`**, fuera de la constante. Pero el `diff` contra un MIT canónico del mismo pase muestra que **las 19 líneas del grant son IDÉNTICAS** y el delta son **cuatro líneas añadidas DESPUÉS del grant**, una nota de procedencia de un CSV. ⇒ **Es MIT íntegro con un apéndice documental, no un MIT recortado.** `NOASSERTION` no distingue los dos casos y **la constante sí**: si el grant normalizado coincide hasta la línea 19, lo que sobra es anotación. **Úsese el `diff`, no sólo el tamaño, antes de rechazar una pieza por `NOASSERTION`.**
+
+## 2026-12-04 — trigesimoséptimo pase — **el único ERP abierto que contabiliza arrendamientos tiene commit de HOY y una reserva propietaria POR NOMBRE DE FICHERO; y Odoo puntúa 25 aciertos EN TEMA siendo CERO**
 
 **`crbnos/carbon`** (2.879★, TypeScript, **commit 2026-12-04**) es el primer ERP abierto que esta KB encuentra con contabilidad de arrendamientos real de arrendatario **y** arrendador: `packages/utils/src/lease-math.ts`, `packages/database/src/lease-months.ts`, `lessor-lease.ts`, diez componentes en `purchasing/ui/Leases/` y tres suites de prueba, más un rastro de desarrollo agéntico en `.ai/specs/`, `.ai/research/`, `.ai/plans/` y `.ai/runs/` fechado entre julio y octubre de 2026. **Rompe el patrón de cuatro industrias consecutivas en que ningún ERP abierto producía el artefacto del plano.**
 

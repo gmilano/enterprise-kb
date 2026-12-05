@@ -2213,3 +2213,34 @@ El pase 36 explicó que en MIT lo único variable es la línea de copyright, lue
 ### Honestidad sobre una regla de la flota que en este plano se cumple MENOS de lo anunciado
 
 La divergencia `pushed_at` vs último commit (regla del pase 8) se verificó en los nueve árboles clonados: **coincide en ocho y diverge en uno** (`Yasiru-99`, ~11 semanas). El pase 36 la reprodujo por quinta vez y la presentó como frecuente; **en este plano es la excepción, y se dice.** Lo que sí se confirma es la utilidad de medirla: el único repo divergente es también uno de los tres sin licencia y sin pruebas.
+
+## Trigesimoctavo pase, 2026-12-04 — **el límite de la retribución: DOCE filas reales, TODAS a 0-3 ★, y el único puente entre el método y el sistema de RR. HH. tiene SEIS DÍAS**
+
+**El plano.** La Directiva (UE) 2023/970 de transparencia retributiva venció el **7 de junio de 2026**. El deber que crea no es publicar un número: es (art. 5) dar la banda salarial **antes** de la entrevista, (art. 7) dar a cada empleado el **salario medio de quien hace trabajo de igual valor, desagregado por sexo**, (art. 9) publicar indicadores de brecha, y (art. 10) **si la brecha injustificada supera el 5 % y no se corrige, abrir una evaluación retributiva conjunta con la representación de los trabajadores**. El verificador de este expediente **no es el regulador: es el empleado**, que tiene derecho subjetivo a pedir el comparador. Por eso este plano era la prueba limpia de la hipótesis T157 que trajo `energy` 31.
+
+**Censo.** Sonda `"2023/970"` = **16 repos, 15 con commits** (uno con `size>0` descartado por no ser del plano). **Las quince están a CERO ESTRELLAS. Las quince.** Sonda `topic:gender-pay-gap` = 33, `topic:pay-equity` = 31, `"gender pay gap"` = 514, `"pay transparency"` = 105. Verificación **por bytes** el 2026-12-04: rama real por `git ls-remote --symref`, licencia leída de `raw.githubusercontent.com`. `curl -sI github.com` **no se usó**: el pase 31 de `energy` demostró que aquí devuelve 403 del proxy para repos reales y para repos inventados por igual.
+
+### Capa de agente y de herramienta del plano (12 filas verificadas por bytes)
+
+| Agente / herramienta | Repo | ★ | Licencia **leída del árbol** | Último commit | Qué hace y qué NO |
+|---|---|---|---|---|---|
+| **oaxaca-blinder-rs** | `github.com/david-deji/oaxaca-blinder-rs` | 3 | **MIT OR Apache-2.0** (dual, convención Rust) | 2026-12-03 | Descomposición de Oaxaca-Blinder: biblioteca Rust + CLI + **servidor MCP**. **Es la única superficie de agente del plano.** La API de GitHub reporta sólo `Apache-2.0`: oculta el término MEJOR |
+| **payfaireu** | `github.com/manea/payfaireu` | 0 | MIT (1.072 B) | 2026-11-24 | «Readiness Studio» que nombra art. 9 (umbrales) y art. 5. Diagnóstico, no motor de cálculo |
+| **evenkeel** | `github.com/afkzonagroup/evenkeel` | 0 | ⚠️ **AGPL-3.0-only + términos adicionales del art. 7 + oferta de licencia comercial** (35.127 B) | 2026-11-22 | **Único repo que nombra art. 9 Y art. 10** (la evaluación conjunta). La API decía `NOASSERTION`: ocultaba algo **más restrictivo**, no menos |
+| **workforceguardai** | `github.com/SVamseekar/workforceguardai` | 1 | MIT (1.078 B) | 2026-11-30 | Plataforma de cumplimiento de transparencia retributiva anclada en Eurostat |
+| **pay-transparency-tool** | `github.com/ChickenOnBoard/pay-transparency-tool` | 0 | MIT (1.071 B) | 2026-03-06 | Asistente RAG + análisis de brecha para 2023/970. **El más antiguo del corpus: marzo de 2026, TRES MESES ANTES del vencimiento** |
+| **pt-directive-detectors** | `github.com/drzeynepacuner/pt-directive-detectors` | 0 | MIT (1.093 B) | 2026-05-21 | Detectores de cumplimiento del **anuncio de empleo** (art. 5) en Python. La pieza más reutilizable tal cual |
+| **GAMBA** | `github.com/mikolajkuna/GAMBA` | 1 | ⚠️ **sin fichero de licencia** | 2026-03-27 | Análisis de equidad retributiva con **modelos aditivos generalizados (REML frecuentista)**. Metodológicamente el más ambicioso del plano, y **no se puede usar** |
+| **slm-payequity** | `github.com/mikolajkuna/slm-payequity` | 0 | ⚠️ **sin fichero de licencia** | 2026-04-15 | QLoRA sobre Llama 3.1 8B, Mistral 7B y Phi-3.5 Mini para equidad retributiva UE. **SLM on-prem: la forma correcta para dato salarial**, sin concesión |
+| **FairHire** | `github.com/G10hdz/FairHire` | 1 | MIT (1.063 B) | 2026-10-21 | **México**: análisis de encaje laboral y brecha salarial con IA, BYOK. Una de las dos únicas piezas LATAM del plano |
+| **paytransparency.work** | `github.com/davidmreed/paytransparency.work` | 9 | MIT (1.067 B) | 2026-09-06 | Derechos de transparencia retributiva por estado de EE. UU. **El más estrellado CON licencia de todo el plano, y son 9 ★.** ⚠️ Su descripción dice «Repository moved» |
+| **gender-pay-gap-analysis** | `github.com/LidiaPokorska/gender-pay-gap-analysis` | 0 | ⚠️ **la API afirma `MIT`; NO HAY FICHERO DE LICENCIA** (8 variantes de nombre y caja; control `readme.md` = HTTP 200, 5.157 B, sin mención de licencia) | 2026-09-09 | Modelado, EDA y reporte según 2023/970 |
+| **eu-pay-transparency-tracker** | `github.com/manuelstepp-crypto/eu-pay-transparency-tracker` | 0 | ⚠️ **sin fichero de licencia** | 2026-07-06 | Panel de seguimiento de la transposición |
+
+**Recuento de concesión, y es el peor que ha catalogado esta KB en un plano con suministro abundante: de las 12 filas, SEIS son usables sin fricción** (cinco MIT + el dual MIT/Apache), **una exige leer términos adicionales del art. 7 de la AGPL antes de tocarla** y **CINCO NO TIENEN CONCESIÓN NINGUNA** (cuatro sin fichero y una con afirmación de la API sin respaldo en bytes). Ampliando a los 22 repos verificados por bytes en este pase, **diez no tienen fichero de licencia**.
+
+### Lo que NO existe, medido y dicho como cero
+
+- **`mcp server gender pay` = 0 repos.** Y no es que no haya ecosistema de agente en RR. HH.: `topic:mcp-server hr` = **84**, `MCP server HRIS` = **12** (`zavora-ai/mcp-hris`, `ag2-mcp-servers/hris-api`, `apideck-libraries/mcp`, `nikulk2992-jpg/prismhr-mcp`). **La capa de agente de RR. HH. existe, habla con el HRIS por API, y NINGUNA pieza de ella toca equidad retributiva.** El hueco está exactamente donde se posa la obligación.
+- **Ningún agente del plano escribe el expediente del art. 10.** `evenkeel` lo nombra; nadie lo **presenta** ante la representación de los trabajadores. Tercera instancia consecutiva de «hay lectores, no hay declarantes» (`automotive` 24 en el Part 573, `energy` 31 en el Eichrecht).
+- ⚠️ **FALSO POSITIVO DESCARTADO, y es polisemia nueva:** `launchforce/forensic-equity-audit` (MIT, 2026-12-01) aparece en la sonda `"mcp" pay equity` y **NO es del plano**: es auditoría forense de **cuentas anuales de la SEC**. **`equity` = capital social, no equidad.** Igual que `charger` = cargador de móvil en `energy` 31.

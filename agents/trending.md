@@ -8,7 +8,19 @@ updated: 2026-12-04
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-04 — trigesimoséptimo pase (latest) — **el límite del arrendamiento: los TRES reguladores pidieron la remedición y UN SOLO repo permisivo la hace — y la sonda `lease` acierta el 0 % mientras `ASC 842` acierta el 100 %**
+## 2026-12-04 — trigesimoctavo pase (latest) — **el límite de la retribución: el deber venció el 7-jun-2026, VEINTITRÉS de 27 Estados no tienen ley, y el código abierto llegó igual — QUINCE repos y las QUINCE a cero estrellas**
+
+**Doce agentes/herramientas reales, verificados por bytes en el árbol el 2026-12-04.** Cinco MIT, uno **dual MIT OR Apache-2.0**, uno **AGPL-3.0-only con términos adicionales del art. 7 y oferta comercial**, cuatro **sin ningún fichero de licencia** y uno con **licencia afirmada por la API y sin respaldo en bytes**. Sobre los 22 repos medidos del plano, **diez no tienen licencia**.
+
+**El hallazgo del pase, y es de suministro, no de regulación.** La sonda `"2023/970"` devuelve **15 repos con commits y las quince están a 0 ★**. No es que el suministro no exista: existe, es reciente y es en parte permisivo. **Es que nadie lo ha mirado.** El repo más estrellado **con** licencia de todo el plano tiene **9 ★** (`davidmreed/paytransparency.work`), y los dos más estrellados en términos absolutos —`ginatrapani/narrowthegap` (48 ★) y `alifensome/gender-pay-gap-bot` (41 ★)— **no tienen fichero de licencia** y no son herramientas de cumplimiento: son periodismo de datos y un bot que respondía a las empresas con su propia brecha. **Las estrellas viven en la pieza que DENUNCIA; la licencia vive en la pieza que CUMPLE; y los dos conjuntos no se solapan en ningún repo.**
+
+**El cero que importa.** `mcp server gender pay` = **0 repos**, mientras `topic:mcp-server hr` = **84** y `MCP server HRIS` = **12**. La capa de agente de RR. HH. está construida y habla con el HRIS por API; **ninguna pieza de ella toca equidad retributiva.** La única superficie de agente del plano es el **servidor MCP que viene dentro de `david-deji/oaxaca-blinder-rs`** (3 ★, dual MIT/Apache-2.0, commit del **2026-12-03**): es decir, **el único puente entre el método estadístico y un agente lo publica una biblioteca de estadística, no un sistema de RR. HH., y tiene seis días de vida.**
+
+**La hipótesis T157 de `energy` 31 se CONFIRMA, y con el signo correcto.** Esa regla dice: *el software abierto de un deber probatorio aparece donde el verificador es el cliente final, no donde es el regulador.* Aquí el verificador es **el empleado** (art. 7: derecho subjetivo a pedir el comparador desagregado por sexo) — y el suministro **existe**, 15 repos, frente a los **0 repos** que produjo el deber-número de EE. UU. en `energy`. **Primera predicción acertada de la regla en un plano distinto al que la generó.** Lo que la regla NO predice, y es el refinamiento: **que el suministro llegue a cero estrellas.** Un derecho individual produce CÓDIGO; no produce COMUNIDAD, porque el empleado no es quien instala el software — lo instala el obligado, que no quiere el resultado.
+
+**Verificado y descartado:** `launchforce/forensic-equity-audit` (MIT) **no es del plano** — `equity` = capital social, auditoría de cuentas SEC. Polisemia nueva, hermana de `charger` en `energy` 31.
+
+## 2026-12-04 — trigesimoséptimo pase — **el límite del arrendamiento: los TRES reguladores pidieron la remedición y UN SOLO repo permisivo la hace — y la sonda `lease` acierta el 0 % mientras `ASC 842` acierta el 100 %**
 
 **Once agentes reales, verificados en el árbol con `git clone`.** Cinco MIT, dos AGPL-3.0, uno GPL-3.0 y **tres sin ningún fichero de licencia**; ampliando a los diecisiete repos medidos del plano, **nueve no tienen licencia**.
 

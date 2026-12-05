@@ -4586,3 +4586,48 @@ El pase 36 midió que **ningún ERP abierto produce datos GloBE** (Odoo 0/0/0 en
 **Y ESTO ES ESTRICTAMENTE MÁS PELIGROSO QUE UN HOMÓNIMO, porque TODAS las mitigaciones del pase 36 FALLAN aquí:** `right-of-use` **no** es ambiguo, los aciertos **no** son falsos, están correctamente escritos y están en tema. `-w` no ayuda; usar «el término no ambiguo del plano» no ayuda, porque *es* el término no ambiguo. **Sólo lo revela LEER LA RUTA.** Un censo que contara aciertos en tema habría declarado **CUBIERTO el ERP abierto más implantado del mundo**, y la conclusión del pase 36 («el ERP no produce el artefacto») **se habría dado por refutada cuando en realidad SE SOSTIENE**. ⇒ **REGLA NUEVA PARA LA FLOTA: TODO CENSO DEBE CLASIFICAR LOS ACIERTOS POR CAPA DEL ÁRBOL — código de motor / prueba / i18n / plantilla de datos / documentación — Y NO SÓLO POR TÉRMINO. El recuento por término es una métrica de superficie.**
 
 Resto de la capa de plataforma, medido y en cero: **`frappe/erpnext`** (GPL-3.0) `IFRS 16` **0**, `ASC 842` **0**, `right-of-use` **1**; **`dolibarr/dolibarr`** 0/0/0; **`apache/ofbiz-framework`** 0/0/0 — **y OFBiz y Dolibarr eran precisamente los dos huecos de cobertura que el pase 36 declaró no haber buscado a fondo: queda cerrado, en cero.** ⇒ **De cinco ERP abiertos, UNO implementa el plano, y es el más joven y el único AGPL con reserva propietaria.**
+
+## Trigesimoctavo pase, 2026-12-04 — **el sustrato de la retribución: el método que la Directiva necesita existe, es permisivo y tiene cuarenta años — pero vive en la caja de herramientas del ECONOMISTA, no en la del sistema de RR. HH.**
+
+El art. 10 de la Directiva (UE) 2023/970 no pide una brecha: pide la parte **injustificada** de la brecha, y abre la evaluación conjunta si supera el 5 %. Separar «explicado» de «no explicado» es exactamente la **descomposición de Oaxaca-Blinder** (1973). El sustrato, por tanto, ya estaba escrito antes de que existiera la norma — y está en el idioma equivocado.
+
+### El método (6 filas verificadas por bytes el 2026-12-04)
+
+| Repo | ★ | Licencia **leída del árbol** | Rama real | Papel |
+|---|---|---|---|---|
+| `github.com/benjann/oaxaca` | 6 | **MIT** (1.065 B) | `main` | El módulo **Stata** canónico de la descomposición Blinder-Oaxaca. Es la referencia que citan los peritos |
+| `github.com/sinanpl/OaxacaBlinder` | 1 | **MIT** (1.072 B) | ⚠️ **`master`** | Implementación en **R**. Una sonda fijada a `main` lo habría dado por inexistente |
+| `github.com/david-deji/oaxaca-blinder-rs` | 3 | **MIT OR Apache-2.0** (dual; `LICENSE-MIT` 1.075 B + `LICENSE-APACHE` 9.723 B) | `main` | **Rust: biblioteca + CLI + servidor MCP.** El único puente entre el método y un agente. Commit del 2026-12-03 |
+| `github.com/cran/oaxaca` | 3 | ⚠️ **sin fichero de licencia** (espejo de sólo lectura de CRAN; ausencia confirmada con 14 variantes de nombre) | ⚠️ `master` | Espejo del paquete R. La concesión real está en los metadatos de CRAN, **no en el repo** |
+| `github.com/mikolajkuna/GAMBA` | 1 | ⚠️ **sin fichero de licencia** | `main` | Equidad retributiva con **modelos aditivos generalizados (REML)**: la alternativa moderna a Oaxaca-Blinder, y sin concesión |
+| `github.com/mikolajkuna/slm-payequity` | 0 | ⚠️ **sin fichero de licencia** | `main` | QLoRA sobre Llama 3.1 8B / Mistral 7B / Phi-3.5 Mini. **Es la arquitectura correcta** (SLM on-prem para nómina), sin concesión |
+
+### El registro y el dato (5 filas)
+
+| Repo | ★ | Licencia | Rama | Papel |
+|---|---|---|---|---|
+| `github.com/cabinetoffice/gender-pay-gap` | 5 | ⚠️ **SIN FICHERO DE LICENCIA** | `main` | **El servicio de brecha salarial del Gobierno del Reino Unido**, el registro público que realmente funciona en Europa — y **no está licenciado** |
+| `github.com/urbanodx/eu-pay-transparency-data` | 0 | **CC-BY-4.0** (18.659 B) | ⚠️ **`pro`** | Dataset semanal de divulgación salarial en ofertas de los 27. **Commit de HOY (2026-12-04).** Segunda rama no-`main` del pase |
+| `github.com/zenbuffy/irishGenderPayGap` | 9 | **CC0-1.0** (7.048 B) | `main` | Brecha irlandesa **tal como la reportan las empresas**, recopilada por la sociedad civil porque el Estado no centralizaba el registro. Commit 2026-11-30 |
+| `github.com/hiring-lab/pay-transparency` | 1 | **CC-BY-4.0** (18.658 B) | `main` | Indeed Hiring Lab: proporción de ofertas con salario explícito. La única serie temporal del art. 5 que existe |
+| `github.com/manuelstepp-crypto/eu-pay-transparency-tracker` | 0 | ⚠️ **sin licencia** | `main` | Panel de transposición. **El dato que mide el fallo del legislador lo mantiene un particular** |
+
+### La asimetría del sustrato, que es el hallazgo
+
+**El método está mejor licenciado que la aplicación: 3 de 3 implementaciones de Oaxaca-Blinder usables son MIT.** El registro está mejor licenciado que el método en los datos (CC-BY/CC0) **y peor en el código** (el servicio británico, que es la única implementación de registro con usuarios reales, no tiene concesión). Y **el órgano que publica la norma no publica implementación de referencia**: es la primera diferencia con el pase 36, donde HMRC publicó diez repos Apache-2.0 del impuesto mínimo, y con `energy` 31, donde el regulador alemán indujo una familia de siete. **Aquí la Comisión publicó la obligación y ningún código.**
+
+⚠️ **Lo que el sustrato NO tiene, dicho como cero:** no existe **ningún** esquema de intercambio para el expediente del art. 7 (el comparador desagregado por sexo que el empleado puede exigir). Censo `HR Open Standards` en esta KB = **0 menciones antes de este pase**; no se localizó ningún perfil abierto, ni XML ni JSON, para esa respuesta. **Es el hueco de formato más limpio del plano** y es exactamente donde el pase 34 situó el foso («el formato publicado es el foso»): aquí **no hay formato, ni publicado ni propietario**.
+
+### Constantes de licencia: la MIT replica a la primera en una TERCERA industria, y la APACHE queda RESUELTA — el misterio del pase 31 era la receta, no el texto
+
+**MIT — 1.020 B / `fe2a9817987f`, SIETE DE SIETE, desde SIETE tamaños crudos distintos** (1.063, 1.067, 1.071, 1.072, 1.075, 1.078 y 1.093 B: `G10hdz/FairHire`, `davidmreed/paytransparency.work`, `ChickenOnBoard/pay-transparency-tool`, `manea/payfaireu`, `david-deji/oaxaca-blinder-rs`, `SVamseekar/workforceguardai`, `drzeynepacuner/pt-directive-detectors`). La receta publicada por `energy` 31 —(a) quitar la línea `Copyright`; (b) **quitar también la línea de título `MIT License`**; (c) colapsar todo el espacio en blanco— **funcionó al primer intento, sin ajuste**. Tras `automotive` 24 y `energy` 31, **tercera industria consecutiva**. ⇒ **La moraleja de publicar la constante CON sus tres pasos queda validada: es lo que la hizo reproducible por otra sesión.**
+
+**APACHE-2.0 — 9.007 B / `f87b9863f290`, CUATRO DE CUATRO, y el pase 31 tenía razón en el fondo y se equivocaba en un paso.** `energy` 31 declaró que no pudo reproducir su constante «con tres recetas» y dejó el caso abierto. **Aquí se cierra.** Controles externos: `kubernetes/kubernetes` (crudo 11.358 B), `apache/kafka` (11.358 B) y `grpc/grpc` (**30.191 B**, el `LICENSE` de raíz contaminado con dependencias que describió el pase 35) → **los tres dan 9.007 B / `f87b9863f290`**. Y la pieza del plano, `david-deji/oaxaca-blinder-rs`, cuyo `LICENSE-APACHE` son 9.723 B, **daba 8.979 B / `4fc45b200587`: veintiocho bytes de menos.**
+
+**El diagnóstico, y es el instrumento que esta KB aporta a la flota:** el `LICENSE-APACHE` de la convención dual de Rust **NO CONTIENE LA SECCIÓN `APPENDIX`** (`grep -c APPENDIX` = 0). La receta dice «cortar en `APPENDIX`», y al no encontrar el ancla `sed -n '1,/APPENDIX/p'` devuelve **el fichero entero**, tras lo cual el `$d` de la receta **se come la última línea real, que es `END OF TERMS AND CONDITIONS`: exactamente 28 bytes.** Omitido ese paso, el mismo fichero da **9.007 B / `f87b9863f290`, idéntico a los tres controles.**
+
+⇒ **Receta APACHE-2.0 corregida, y es CONDICIONAL — publíquese siempre así:** (a) **si** el fichero contiene `APPENDIX`, cortar ahí y descartar esa línea; **si no, conservar el fichero íntegro**; (b) quitar las líneas `Copyright`; (c) colapsar el espacio en blanco. → **9.007 B / `f87b9863f290`**.
+
+⇒ **Y la constante se convierte en DETECTOR, que es un uso nuevo: `zavora-ai/mcp-hris` declara Apache-2.0 y su `LICENSE` son 738 B** — el aviso de encabezado («*Licensed under the Apache License… You may obtain a copy of the License at…*») más `Copyright 2026 Zavora AI`, **y nada más**. **El texto de la concesión no está en el repositorio: hay un PUNTERO a la licencia, no una licencia.** 738 B frente a 9.007 B lo dice sin ambigüedad. **Toda afirmación «Apache-2.0» cuyo cuerpo normalizado no sea 9.007 B / `f87b9863f290` es una licencia POR REFERENCIA, y debe tratarse como concesión no acreditada.**
+
+⚠️ **Y el tamaño NO distingue familias de copyleft:** en este pase, `afkzonagroup/evenkeel` (**AGPL-3.0-only** + términos adicionales + oferta comercial) = **35.127 B**, `sparkexp/app-hr-role-value` (**GPL-3.0**) = **35.149 B** y `minthcm/minthcm` (**AGPL-3.0**) = **35.182 B**: **tres ficheros, DOS familias de licencia distintas, 55 bytes de dispersión total.** `cmp` los separa en el carácter 1; el tamaño no los separa en absoluto. **Refina el hallazgo del gemelo de mismo tamaño del pase 34: no basta comparar tamaños ni siquiera para decidir si algo es GPL o AGPL, que es la diferencia que decide si un portal del art. 7 obliga a liberar el código.**
