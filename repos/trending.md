@@ -1,14 +1,74 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 📈 Repos trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-04 — trigesimoctavo pase (latest) — **TRES sistemas de RR. HH. abiertos con commit en las últimas 48 horas, 11.178 ★ entre los tres: todos conocen el sexo, todos conocen el salario, y `"pay gap"` devuelve CERO en los tres**
+## 2026-12-05 — trigesimonoveno pase (latest) — **el esquema OBLIGATORIO (eForms, 27 Estados desde el 25-oct-2023) se publica con CC-BY-4.0, que no es una licencia de software; el VOLUNTARIO (OCDS) publica QUINCE repos BSD-3-Clause/MIT con commit de HOY — y CUATRO ficheros BSD de 1.528 B EXACTOS dan CUATRO hashes distintos**
+
+**La medición, hecha por bytes el 2026-12-05 con control positivo canónico exacto** (`apache/.github` = **11.357 B `c71d239df917`**, clavado):
+
+| Repo | Licencia declarada por la API | Bytes leídos | Lo que dicen los bytes |
+|---|---|---|---|
+| [OP-TED/eForms-SDK](https://github.com/OP-TED/eForms-SDK) | `CC-BY-4.0` | **18.657 B `9ba9550ad484`** | `Attribution 4.0 International`. **El SDK del estándar de notificación OBLIGATORIO de la UE se publica con una licencia de CONTENIDO.** Creative Commons recomienda por escrito no usar sus licencias para software | 96 ★ |
+| [OP-TED/ted-xml-data-converter](https://github.com/OP-TED/ted-xml-data-converter) | `EUPL-1.2` | **13.826 B `469bc06528d4`** | `EUROPEAN UNION PUBLIC LICENCE v. 1.2`. **MISMA ORGANIZACIÓN, OTRA FAMILIA DE LICENCIA** |
+| [open-contracting/standard](https://github.com/open-contracting/standard) | `NOASSERTION` | **10.284 B `121f2d55df06`** | Apache-2.0 **con el `APPENDIX` SUPRIMIDO** (`grep -c APPENDIX` = **0**) **y una EXCLUSIÓN ANTEPUESTA**: «*this copyright statement and license doesn't apply to the org-id.guide logo*» |
+| [open-contracting/infrastructure](https://github.com/open-contracting/infrastructure) | `NOASSERTION` | **11.574 B `49ffa95b0660`** | Apache-2.0 con exclusión de logotipos anteponiéndose al grant (`cost.png`, `diagram-ppp.png`) |
+| [open-contracting/kingfisher-collect](https://github.com/open-contracting/kingfisher-collect) | `BSD-3-Clause` | **1.528 B `c5837dd2d033`** | `Copyright (c) 2018, Open Contracting Partnership` |
+| [open-contracting/ocdskit](https://github.com/open-contracting/ocdskit) | `BSD-3-Clause` | **1.528 B `1a205af4cd61`** | `Copyright (c) 2017` |
+| [open-contracting/ocds-merge](https://github.com/open-contracting/ocds-merge) | `BSD-3-Clause` | **1.528 B `8f7ef168fe2a`** | `Copyright (c) 2015` |
+| [open-contracting/spoonbill](https://github.com/open-contracting/spoonbill) | `BSD-3-Clause` | **1.528 B `6fbcd9d6c81a`** | `Copyright (c) 2021` |
+| [open-contracting/cardinal-rs](https://github.com/open-contracting/cardinal-rs) | `MIT` | 1.095 B `9c769eb3055f` → **1.020 B `fe2a9817987f`** | Dentro de la constante |
+| [open-contracting/software-development-handbook](https://github.com/open-contracting/software-development-handbook) | `NOASSERTION` | ⚠️ **190 B `42f79fe54287`** | **UN PUNTERO, NO UNA LICENCIA**: «*This work is licensed under a [Creative Commons Attribution 4.0 International License](URL)*». 190 B no pueden contener un grant |
+| [openprocurement/openprocurement.api](https://github.com/openprocurement/openprocurement.api) | `Apache-2.0` | **11.342 B `7ee68552cae5`** | `Copyright 2019 Quintagroup` **rellenado en la plantilla del APPENDIX** |
+| [ProzorroUKR/openprocurement.api](https://github.com/ProzorroUKR/openprocurement.api) | `Apache-2.0` | **11.358 B `cfc7749b96f6`** | `Copyright [yyyy] [name of copyright owner]` — **el fork de PRODUCCIÓN del Estado devolvió el titular a la plantilla VACÍA** |
+| [fontem-eu/eforms-parser](https://github.com/fontem-eu/eforms-parser) | `Apache-2.0` | **11.337 B `8fc73414754f`** | Cuarta talla cruda Apache del pase |
+| [OpenDataServices/cove](https://github.com/OpenDataServices/cove) | `NOASSERTION` | ⚠️ **SIN FICHERO** (17/17) | **46 ★. Es el validador con el que los gobiernos comprueban su OCDS, y no tiene concesión** |
+| [bidangel/a2a-procurement-spec](https://github.com/bidangel/a2a-procurement-spec) | `Apache-2.0` | ⚠️ **SIN FICHERO** (17/17) | Licencia **afirmada por la API y sin respaldo en bytes** |
+
+### **(1) ⚠️ LA CONSTANTE APACHE-2.0 DE ESTA KB NO ES REPRODUCIBLE DESDE SU PROPIA RECETA PUBLICADA — Y NO LA DECLARO REFUTADA, LA DECLARO NO REPRODUCIBLE**
+
+El pase 38 publicó **9.007 B / `f87b9863f290`** con receta condicional: *(a) si contiene `APPENDIX`, cortar ahí y descartar esa línea; si no, conservar íntegro; (b) quitar las líneas `Copyright`; (c) colapsar el espacio en blanco.* **La implementé literalmente y da 9.129 B / `59d8f0ba87ad` — sobre el control positivo canónico que esta misma KB cita.** Probé **OCHO lecturas** de esa receta y **ninguna** alcanza 9.007: `9.129` (literal), `9.101` (+quitar `END OF TERMS AND CONDITIONS`), `9.056` (+cortar antes de `TERMS AND CONDITIONS`), **`8.995`** (+empezar en `1. Definitions`), `9.056` (+quitar título/versión/URL), `9.129` (+quitar `>`), `10.178` (sin corte de `APPENDIX`), `9.129` (descartando la línea entera). **8.995 y 9.056 ENCIERRAN 9.007 SIN TOCARLO.**
+
+⇒ **La regla de `automotive` 25 y `energy` 32 se cumple y por eso la respeto: «PUBLÍQUESE EL FILTRO CON LA CONSTANTE O NO SE PUBLIQUE LA CONSTANTE.» Una receta en prosa con UNA condicional pierde información; la de MIT, cuatro pasos sin condicionales, sobrevive intacta entre industrias. Publico la mía COMO CÓDIGO para que el pase 40 pueda compararla:**
+
+```python
+def norm_apache(b):                       # -> 9.129 B / 59d8f0ba87ad sobre 11.357 B c71d239df917
+    t = b.decode('utf-8', 'replace')
+    if 'APPENDIX' in t: t = t.split('APPENDIX')[0]
+    out = [l for l in t.split('\n') if not l.strip().startswith('Copyright')]
+    return re.sub(r'\s+', ' ', ' '.join(out)).strip()
+```
+
+**APACHE-2.0, CUATRO TALLAS CRUDAS EN UN PASE —11.337 / 11.342 / 11.357 / 11.358 B— Y LAS CUATRO NORMALIZAN AL MISMO 9.129 B `59d8f0ba87ad`:** toda la dispersión cruda vive en la cabecera y en la línea de copyright, ninguna en el grant.
+
+### **(2) ✅ EL GEMELO DE UN BYTE QUEDA CERRADO CON UNA PRUEBA, TRAS TRES INDUSTRIAS DE SOLO OBSERVARLO**
+
+`automotive` 25 lo vio en `traccar/traccar`, `energy` 32 en `shahvatsalofficial/WattSutra-AI`, y las dos lo declararon «constante replicada, no accidente» **sin decir qué era**. Aquí aparece la cuarta vez, en `ProzorroUKR/openprocurement.api`, y **la hipótesis se verifica byte a byte en Python**:
+
+```
+pz == b"\n" + ctrl   ->  True      # 11.358 B cfc7749b96f6 == 11.357 B c71d239df917 + UN SALTO DE LÍNEA INICIAL
+op == pz.replace(b"Copyright [yyyy] [name of copyright owner]", b"Copyright 2019 Quintagroup")  ->  True
+len(placeholder)=42  len("Copyright 2019 Quintagroup")=26  delta=16   # y 11.358 - 11.342 = 16
+```
+
+⇒ **`11.358 B / cfc7749b96f6` ES EL TEXTO CANÓNICO DE APACHE-2.0 CON UN SALTO DE LÍNEA INICIAL Y NADA MÁS: LA FIRMA DE UN COPIAR-PEGAR SIN EDITAR.** Y `11.342 B` es ese mismo fichero con el titular rellenado. **La talla cruda de un Apache-2.0 no mide la licencia: mide CUÁNTO SE EDITÓ LA PLANTILLA.** Instrumento para la flota: `11.357` = plantilla limpia, `11.358` = plantilla pegada sin editar, **por debajo de 11.357 = alguien rellenó el titular** (y la resta dice con cuántos caracteres).
+
+### **(3) 🆕 CONSTANTE NUEVA PARA LA FLOTA — BSD-3-Clause = 1.479 B / `565e9cba2ddb`, Y CON ELLA LA DEMOSTRACIÓN DE POR QUÉ EL TAMAÑO FALLA**
+
+**Cuatro ficheros BSD-3-Clause de UNA sola organización, los cuatro de 1.528 B EXACTOS, cuatro SHA distintos.** Quitando **solo** la línea `Copyright`, los cuatro colapsan a **1.479 B / `565e9cba2ddb`, idéntico**. La causa está probada y no es casual: **lo único que varía es el año (2015 / 2017 / 2018 / 2021), un campo de ANCHURA FIJA de cuatro dígitos.**
+
+⇒ **Esto es más fuerte que «el tamaño no identifica una licencia» (pase 38, `energy` 32): dice CUÁNDO fallará con certeza. En una familia cuyo único campo variable tiene anchura fija, el tamaño crudo es ESTRUCTURALMENTE incapaz de distinguir dos ficheros.** No es ruido: es una propiedad del formato. **Cuarta replicación independiente del cierre «misma talla, bytes distintos», y la primera con mecanismo.**
+
+### **(4) EL PUNTERO-EN-VEZ-DE-LICENCIA SALTA DE FAMILIA: PRIMERA CONFIRMACIÓN CRUZADA DEL DETECTOR DEL PASE 38**
+
+El pase 38 inventó el detector sobre Apache: *`zavora-ai/mcp-hris` declara Apache-2.0 y su `LICENSE` son 738 B: hay un PUNTERO a la licencia, no una licencia.* **Aquí dispara sobre Creative Commons y en la talla más pequeña vista: 190 B.** `open-contracting/software-development-handbook` no contiene el grant de CC-BY-4.0, contiene su URL. ⇒ **El detector no era de Apache: es de cualquier familia. Generalícese así: si el cuerpo no cabe, no hay concesión acreditada, cualquiera que sea la etiqueta.**
+
+## 2026-12-04 — trigesimoctavo pase — **TRES sistemas de RR. HH. abiertos con commit en las últimas 48 horas, 11.178 ★ entre los tres: todos conocen el sexo, todos conocen el salario, y `"pay gap"` devuelve CERO en los tres**
 
 **La medición, hecha con `search/code` repo a repo el 2026-12-04:**
 

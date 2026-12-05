@@ -1,14 +1,37 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 📈 Agentes trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-04 — trigesimoctavo pase (latest) — **el límite de la retribución: el deber venció el 7-jun-2026, VEINTITRÉS de 27 Estados no tienen ley, y el código abierto llegó igual — QUINCE repos y las QUINCE a cero estrellas**
+## 2026-12-05 — trigesimonoveno pase (latest) — **el plano del aviso de licitación: la única capa agéntica con cobertura de las CUATRO regiones es UNA GRANJA DE UN SOLO DUEÑO —38 repos del plano, DIECISÉIS creados el mismo día— y la oferta genuina son SIETE repos de 0-1 ★ con CUATRO sin ningún fichero de licencia**
+
+**Ocho agentes/herramientas reales, verificados por bytes el 2026-12-05.** Cuatro MIT (los cuatro normalizan exacto), uno **ISC**, y **cuatro sin ningún fichero de licencia bajo ninguno de los 17 nombres de la sonda**. Sobre los 8 medidos, **la mitad no tiene concesión acreditada**.
+
+⚠️ **LA ADVERTENCIA PRIMERO, PORQUE CAMBIA LA LECTURA DE LA TABLA: la cobertura regional de este plano es FALSA.** Si se censa «¿hay un MCP para el registro de licitaciones de X país?» la respuesta es sí para Canadá, Nueva York, Moldavia, Ucrania, Australia, India, Portugal, Corea, Paraguay, Colombia, Hong Kong, Reino Unido, el BID y el propio TED. **Y son todos del mismo dueño**, `pipeworx-io`, que tiene **2.172 repositorios** y creó **16 de los de este plano el 2026-07-02**. Véase T80.
+
+| Agente / herramienta | Licencia (bytes leídos) | Qué hace de este plano | ★ |
+|---|---|---|---|
+| [nalyk/mtender-mcp-server](https://github.com/nalyk/mtender-mcp-server) | **ISC** (736 B `285bf6f0466e`) | **La pieza agéntica genuina mejor construida del plano:** MCP sobre MTender (Moldavia) hablando **OCDS 1.1.5**, 17 herramientas y 8 prompts. Es el único que se apoya en el estándar en vez de raspar un portal | 0 |
+| [AVIDS2/BidPilot](https://github.com/AVIDS2/BidPilot) | **MIT** (1.078 B `858f317c20df` → **1.020 B** `fe2a9817987f`) | Redacción de respuesta a licitación **con vínculo obligatorio a la evidencia** y revisión humana; LangGraph + RAG, salida DOCX/PDF. Su propio README se declara demo de entrevista y piloto controlado, **no producto** | 1 |
+| [joychin/tender-writing-suite](https://github.com/joychin/tender-writing-suite) | **MIT** (1.079 B `9e26b7423776` → **1.020 B** `fe2a9817987f`) | *Skill* en chino que parsea el pliego, planifica el índice, escribe sección a sección y **ensambla el Word entregable**. Commit de **hoy** (2026-12-05) y declara uso en licitaciones reales | 1 |
+| [leeheggan-droid/tender-response](https://github.com/leeheggan-droid/tender-response) | **MIT** (1.067 B `9f43d3a4963a` → **1.020 B** `fe2a9817987f`) | *Skill* portable que **busca la evidencia en los documentos de la empresa antes de redactar y marca los huecos en vez de inventar la afirmación**. 96 KB: es una política de redacción, no un sistema | 0 |
+| [kareemNagah/tender-response-agent](https://github.com/kareemNagah/tender-response-agent) | ⚠️ **SIN FICHERO DE LICENCIA** (17/17 ausentes) | Convierte el pliego en respuesta **citada** + **matriz de cumplimiento**; FastAPI, LangGraph, pgvector, recuperación híbrida y suite de evaluación. La pieza más completa del lado oferente **y no se puede incorporar** | 0 |
+| [j-mud/TenderPilot](https://github.com/j-mud/TenderPilot) | ⚠️ **SIN FICHERO DE LICENCIA** | El único que cubre el ciclo entero: **encuentra la licitación, decide puja/no-puja y redacta**. Es exactamente el producto que un cliente pediría, y su concesión no existe | 0 |
+| [ShahG-001/bidforge-ai](https://github.com/ShahG-001/bidforge-ai) | ⚠️ **SIN FICHERO DE LICENCIA** | Streamlit + CrewAI: ingesta del pliego, lista de verificación de cumplimiento y propuesta técnica, exporta MD/DOCX/PDF | 0 |
+| [pipeworx-io/mcp-ted-eu](https://github.com/pipeworx-io/mcp-ted-eu) | **MIT** (1.070 B **`42501667035e`** → 1.020 B `fe2a9817987f`) | MCP sobre TED. **SE LISTA AQUÍ COMO PIEZA DE LA GRANJA, NO COMO HALLAZGO** — su fichero de licencia es **byte a byte el mismo** que `energy` 32 midió en `pipeworx-io/mcp-uk-epc`, otro plano y otra industria | 1 |
+
+### Lo que NO existe, medido y dicho como cero
+
+- **La capa agéntica del lado OFERENTE no tiene estándar y no tiene estrellas.** Pares `total_count` / `stars:>=10`: `tender response agent` **23 / 0**, `RFP agent LLM` **51 / 0**, `bid writing AI tender` **3 / 0**, `bid no-bid decision AI` **14 / 0**. **Cuatro consultas, cuatro ceros por encima de 10 ★.** El único par con ceros por encima del umbral roto es `tender AI agent` 278 / 8, y los 8 son homónimos.
+- **Ningún agente del plano escribe en el registro.** Los ocho **leen** el aviso o **redactan** la respuesta; ninguno presenta la oferta por el canal oficial. **Cuarta instancia consecutiva de «hay lectores, no hay declarantes»** (`automotive` 24 en el Part 573, `energy` 31 en el Eichrecht, `enterprise` 38 en el art. 10 de la Directiva retributiva, y ahora el aviso de licitación).
+- ⚠️ **UN REPO DESCRITO POR EL CANAL DE BÚSQUEDA QUE NO EXISTE.** `Deimos2002/eu-tender-response-agents` llegó descrito con detalle técnico reproducible (LangGraph multiagente, servidores MCP, suite de inyección de prompts, **banco de 19 licitaciones de prueba**, comparación multiagente contra agente único). **`search/repositories` devuelve 422 y `git ls-remote` devuelve DEAD**, con dos controles negativos que fallaron correctamente en la misma tanda. **No se tabula.** Véase la nota de canal del pase.
+
+## 2026-12-04 — trigesimoctavo pase — **el límite de la retribución: el deber venció el 7-jun-2026, VEINTITRÉS de 27 Estados no tienen ley, y el código abierto llegó igual — QUINCE repos y las QUINCE a cero estrellas**
 
 **Doce agentes/herramientas reales, verificados por bytes en el árbol el 2026-12-04.** Cinco MIT, uno **dual MIT OR Apache-2.0**, uno **AGPL-3.0-only con términos adicionales del art. 7 y oferta comercial**, cuatro **sin ningún fichero de licencia** y uno con **licencia afirmada por la API y sin respaldo en bytes**. Sobre los 22 repos medidos del plano, **diez no tienen licencia**.
 

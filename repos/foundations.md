@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 🏗️ Repos fundacionales — Enterprise
@@ -4631,3 +4631,38 @@ El art. 10 de la Directiva (UE) 2023/970 no pide una brecha: pide la parte **inj
 ⇒ **Y la constante se convierte en DETECTOR, que es un uso nuevo: `zavora-ai/mcp-hris` declara Apache-2.0 y su `LICENSE` son 738 B** — el aviso de encabezado («*Licensed under the Apache License… You may obtain a copy of the License at…*») más `Copyright 2026 Zavora AI`, **y nada más**. **El texto de la concesión no está en el repositorio: hay un PUNTERO a la licencia, no una licencia.** 738 B frente a 9.007 B lo dice sin ambigüedad. **Toda afirmación «Apache-2.0» cuyo cuerpo normalizado no sea 9.007 B / `f87b9863f290` es una licencia POR REFERENCIA, y debe tratarse como concesión no acreditada.**
 
 ⚠️ **Y el tamaño NO distingue familias de copyleft:** en este pase, `afkzonagroup/evenkeel` (**AGPL-3.0-only** + términos adicionales + oferta comercial) = **35.127 B**, `sparkexp/app-hr-role-value` (**GPL-3.0**) = **35.149 B** y `minthcm/minthcm` (**AGPL-3.0**) = **35.182 B**: **tres ficheros, DOS familias de licencia distintas, 55 bytes de dispersión total.** `cmp` los separa en el carácter 1; el tamaño no los separa en absoluto. **Refina el hallazgo del gemelo de mismo tamaño del pase 34: no basta comparar tamaños ni siquiera para decidir si algo es GPL o AGPL, que es la diferencia que decide si un portal del art. 7 obliga a liberar el código.**
+
+## Trigesimonoveno pase, 2026-12-05 — **el sustrato del aviso de licitación: el estándar VOLUNTARIO tiene la cadena de herramientas entera y el OBLIGATORIO tiene un SDK con licencia de contenido**
+
+**El sustrato de este plano son dos esquemas competidores, y lo que los separa no es la calidad técnica: es la licencia y el número de repos vivos.** Diez de los quince repos de `open-contracting` son `BSD-3-Clause`, nueve tenían commit el propio **2026-12-05**, y la cadena cubre descarga → almacenamiento → fusión de *releases* → conversión tabular → indicadores. El lado obligatorio tiene **un** SDK de 96 ★ con `CC-BY-4.0` y una cola de parsers de 0 ★.
+
+| Repo | Licencia (leída por bytes) | Capa del sustrato | ★ |
+|---|---|---|---|
+| [OP-TED/eForms-SDK](https://github.com/OP-TED/eForms-SDK) | ⚠️ **`CC-BY-4.0`** (18.657 B `9ba9550ad484`) | **El esquema de notificación OBLIGATORIO en la UE** desde el 25-oct-2023. Licencia **de contenido sobre un SDK** | 96 |
+| [OP-TED/ted-xml-data-converter](https://github.com/OP-TED/ted-xml-data-converter) | **`EUPL-1.2`** (13.826 B `469bc06528d4`) | Conversión del XML histórico de TED a eForms. **Misma organización, OTRA familia de licencia** | 14 |
+| [open-contracting/standard](https://github.com/open-contracting/standard) | ⚠️ **Apache-2.0 modificado** (10.284 B `121f2d55df06`) | **El esquema OCDS.** `APPENDIX` **suprimido** y **exclusión antepuesta** del logotipo de `org-id.guide` | 159 |
+| [open-contracting/ocdskit](https://github.com/open-contracting/ocdskit) | **BSD-3-Clause** (1.528 B `1a205af4cd61` → **1.479 B** `565e9cba2ddb`) | La navaja suiza de línea de comandos del estándar. Commit del 2026-12-05 | 19 |
+| [open-contracting/kingfisher-collect](https://github.com/open-contracting/kingfisher-collect) | **BSD-3-Clause** (1.528 B `c5837dd2d033` → **1.479 B** `565e9cba2ddb`) | **La capa de ingesta**: descarga OCDS de los publicadores del mundo y lo deja en disco | 23 |
+| [open-contracting/kingfisher-process](https://github.com/open-contracting/kingfisher-process) | **BSD-3-Clause** | Almacena y pre-procesa OCDS en SQL. **Con `kingfisher-summarize`, el único pipeline abierto de serie histórica multi-país del plano** | 5 |
+| [open-contracting/ocds-merge](https://github.com/open-contracting/ocds-merge) | **BSD-3-Clause** (1.528 B `8f7ef168fe2a` → **1.479 B** `565e9cba2ddb`) | **Implementación de referencia de la FUSIÓN de *releases***: convierte el flujo de hechos en el estado actual del expediente. Pieza no sustituible | 9 |
+| [open-contracting/cardinal-rs](https://github.com/open-contracting/cardinal-rs) | **MIT** (1.095 B → **1.020 B** `fe2a9817987f`) | **Indicadores y banderas rojas sobre OCDS**, en Rust. **La única pieza analítica del plano, permisiva, y sin ninguna capa agéntica encima** | 14 |
+| [open-contracting/spoonbill](https://github.com/open-contracting/spoonbill) | **BSD-3-Clause** (1.528 B `6fbcd9d6c81a` → **1.479 B** `565e9cba2ddb`) | JSON → Excel/CSV. Es la pieza que hace el dato utilizable por el analista del cliente | 7 |
+| [open-contracting/european-union-support](https://github.com/open-contracting/european-union-support) | **BSD-3-Clause** | **El puente entre los dos esquemas**: scripts de mapeo TED→OCDS. Commit del 2026-12-05 | 10 |
+| [fontem-eu/eforms-parser](https://github.com/fontem-eu/eforms-parser) | **Apache-2.0** (11.337 B `8fc73414754f`) | Parser de XML eForms de TED. Cuarta talla cruda Apache del pase | 0 |
+| [OpenDataServices/cove](https://github.com/OpenDataServices/cove) | ⚠️ **SIN FICHERO** (17/17) | **El validador de conformidad.** 46 ★ y sin concesión acreditada | 46 |
+
+### El registro de licencias de este pase, y resuelve más de lo que añade
+
+**(1) ✅ MIT = 1.020 B / `fe2a9817987f`, CINCO DE CINCO, desde CINCO tallas crudas distintas** (1.067, 1.070, 1.078, 1.079 y 1.095 B: `leeheggan-droid/tender-response`, `pipeworx-io/mcp-ted-eu`, `AVIDS2/BidPilot`, `joychin/tender-writing-suite`, `open-contracting/cardinal-rs`). **Con las 7 del pase 38 y las 17 de `energy` 31-32, la constante va por VEINTINUEVE observaciones en dos KBs y tres industrias. Es el instrumento más sólido que tiene esta flota.**
+
+**(2) ⚠️ APACHE-2.0 = la constante de ESTA KB NO SE REPRODUCE DESDE SU RECETA PUBLICADA, y lo declaro NO REPRODUCIBLE, no refutado.** El pase 38 publicó **9.007 B / `f87b9863f290`**; su receta, implementada al pie de la letra y aplicada al control positivo canónico que la propia KB cita (**11.357 B `c71d239df917`**, que verifiqué exacto), da **9.129 B / `59d8f0ba87ad`**. **Ocho lecturas distintas de la receta y ninguna llega a 9.007; dos la encierran sin tocarla (8.995 y 9.056).** Publico mi filtro **como código** en `repos/trending.md` de este pase para que sea comparable. ⇒ **La lección es la de `automotive` 25 y `energy` 32 y aquí se cobra dentro de la MISMA KB: una receta en prosa con una condicional no es un instrumento. El filtro de MIT, cuatro pasos sin condicionales, cruzó dos industrias intacto; el de Apache no sobrevivió a un pase de distancia.**
+
+**(3) ✅ EL GEMELO DE UN BYTE, CERRADO CON PRUEBA TRAS TRES INDUSTRIAS DE OBSERVARLO.** `11.358 B / cfc7749b96f6` **es** `b"\n" + ` el canónico `11.357 B / c71d239df917`, verificado con una igualdad de bytes en Python (`True`). **Es la firma de un copiar-pegar sin editar.** Y `11.342 B` es ese mismo fichero con el titular rellenado, con el delta exacto de 16 B que predice la aritmética (42 − 26). ⇒ **Instrumento: `11.357` = plantilla limpia · `11.358` = pegada sin editar · `< 11.357` = alguien rellenó el titular, y la resta dice cuánto.**
+
+**(4) 🆕 CONSTANTE NUEVA: BSD-3-Clause = 1.479 B / `565e9cba2ddb`**, filtro de **un solo paso** (quitar la línea `Copyright`), **cuatro de cuatro**. Y con ella la demostración de por qué el tamaño crudo falla: **los cuatro ficheros pesan 1.528 B EXACTOS con cuatro SHA distintos, y lo único que varía es el año — un campo de anchura fija.** ⇒ **No es que el tamaño «no sea fiable»: en una familia cuyo único campo variable tiene anchura fija, el tamaño es ESTRUCTURALMENTE incapaz de distinguir. Eso predice CUÁNDO fallará, que es más de lo que decía la regla anterior.**
+
+**(5) ⚠️ DOS LICENCIAS CON EXCLUSIÓN ANTEPUESTA AL GRANT, forma que esta KB no tenía catalogada.** `open-contracting/standard` («*no se aplica al logotipo `org-id-logo-full.png`*») y `open-contracting/infrastructure` («*los logotipos de CoST y OCDS quedan excluidos: `cost.png`, `diagram-ppp.png`*»). **No es copyleft oculto, ni etiqueta falsa, ni puntero: es una concesión REAL con un recorte de objeto declarado antes del texto.** Para un entregable que reproduzca la documentación del estándar **con su identidad visual**, el recorte es exactamente lo que importa, y `NOASSERTION` no lo dice.
+
+**(6) EL PUNTERO SALTA DE FAMILIA — primera confirmación cruzada del detector del pase 38.** `open-contracting/software-development-handbook` tiene `LICENSE.md` de **190 B**: el título, el copyright y **la URL de CC-BY-4.0**. El detector que el pase 38 construyó sobre Apache (738 B frente a 9.007 B) **dispara igual sobre Creative Commons y en la talla más pequeña vista.** ⇒ **Generalícese: si el cuerpo no cabe, no hay concesión acreditada, cualquiera que sea la familia.**
+
+**(7) LA SONDA DE 17 NOMBRES, SIN CAMBIOS Y SUFICIENTE.** Este pase no necesitó ningún nombre nuevo: los cuatro «sin licencia» del lado oferente y los dos del lado comprador lo están **bajo los diecisiete**. `LICENSE.md` fue necesario una vez (el puntero de 190 B) y `LICENSE.txt` dos (los dos OpenProcurement) — **sin esos dos nombres, el toolkit de contratación más importante en abierto del mundo se publicaría aquí como «sin licencia».**

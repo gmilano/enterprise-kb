@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 🧩 Patrones de composición — Enterprise
@@ -5238,3 +5238,41 @@ El art. 5 (banda antes de la entrevista) y la SB 642 californiana (banda como **
 - **Exposición cuantificada, y es la única región donde el riesgo tiene fórmula cerrada:** multa de hasta el **3 % de la nómina, limitada a 100 salarios mínimos**, más la indemnización por discriminación acreditada, que es independiente.
 - **Piezas de diagnóstico disponibles, todas sin licencia y así hay que decirlo:** `Bbasilisco/Equipara` y `dafnirca/Painel-Mercado-Trabalho-Feminino` (⚠️ **sin fichero de licencia**) sirven como **referencia de visualización**, no como código a incorporar. Para México, `G10hdz/FairHire` (**MIT**, 1.063 B verificados) es la única pieza LATAM del plano que **sí** se puede incorporar.
 - ⚠️ **Antes de usar este argumento en una propuesta:** la validación de la ley por el **STF (ADI 7.612, ADI 7.631 y ADC 92, 14-mai-2026)** proviene de **una sola fuente** y las fuentes **discrepan sobre la fecha límite del sexto ciclo** (ventana del 3 al 31-ago-2026 del MTE frente a «hasta el 30-sep-2026» de un despacho). **Verifíquese en el Portal Emprega Brasil y en la decisión original.**
+
+## Receta 98 — **La due diligence del esquema y de su licencia, antes de prometer cualquier alcance de contratación pública** (el error que invalida las tres recetas siguientes)
+
+**El plano se decide con tres preguntas, y la medición de este pase demuestra por qué ninguna es retórica.**
+
+1. **¿Qué esquema publica el canal del cliente, y con qué licencia?** No es una pregunta académica: el esquema **obligatorio** de la UE (eForms) publica su SDK bajo **`CC-BY-4.0`** —una licencia de contenido— y el **voluntario** (OCDS) publica quince repos bajo **`BSD-3-Clause`/`MIT`**. **Un entregable que incorpore el SDK obligatorio hereda una concesión que no fue escrita para software.** Cítese en la propuesta y resuélvase con el jurídico del cliente **antes** de firmar, no después.
+2. **¿Hay un puente, o hay que escribirlo?** Si el cliente opera en la UE y quiere serie histórica, el puente ya existe y es permisivo: [`open-contracting/european-union-support`](https://github.com/open-contracting/european-union-support) (**BSD-3-Clause**, commit del 2026-12-05) mapea TED→OCDS. **Escribirlo de nuevo es el error de presupuesto más caro y más fácil de este plano.**
+3. **¿El censo de la capa agéntica que me han pasado es real?** **Antes de creerse la cobertura regional, cuéntense los repos del dueño.** En este plano la totalidad del mapa —Canadá, Nueva York, Moldavia, Ucrania, Australia, India, Corea, Portugal, Hong Kong, Reino Unido, Paraguay, Colombia, el BID y TED— **la cubre un solo propietario con 2.172 repositorios, 16 de ellos creados el 2026-07-02**. Sonda de un solo `curl`: **si el `LICENSE` da 1.070 B / `42501667035e`, es una pieza de granja.**
+
+⇒ **Nada de lo que sigue se promete antes de cerrar estos tres puntos.**
+
+## Receta 99 — **El expediente de la oferta: construir el lado que ninguna región publicó** (el hueco limpio del plano, y donde está el dinero)
+
+**El hallazgo que la motiva, y es T81:** las cuatro regiones construyeron el lado del **comprador** —esquema, portal, API, cadena de herramientas abierta— y **ninguna construyó el lado del oferente**. Pares medidos: `tender response agent` **23 / 0**, `RFP agent LLM` **51 / 0**, `bid writing AI tender` **3 / 0**, `bid no-bid decision AI` **14 / 0**. **Y ahí está el dinero: el comprador publica con presupuesto público, el oferente decide si invierte días de trabajo en una propuesta.**
+
+**El cableado concreto, todo con piezas verificadas por bytes este pase:**
+
+1. **Ingesta del aviso, sin escribir un raspador:** [`open-contracting/kingfisher-collect`](https://github.com/open-contracting/kingfisher-collect) (**BSD-3-Clause**) descarga OCDS de los publicadores registrados y [`kingfisher-process`](https://github.com/open-contracting/kingfisher-process) (**BSD-3-Clause**) lo normaliza en SQL. Para la UE, [`fontem-eu/eforms-parser`](https://github.com/fontem-eu/eforms-parser) (**Apache-2.0**) parsea el XML de TED.
+2. **Estado actual del expediente, no el flujo de hechos:** [`open-contracting/ocds-merge`](https://github.com/open-contracting/ocds-merge) (**BSD-3-Clause**) es la implementación de referencia de la fusión de *releases*. **Sin ella se construye un visor de anuncios; con ella se construye el estado de un procedimiento.** Es la pieza que separa las dos cosas.
+3. **La decisión puja/no-puja con una métrica defendible:** [`open-contracting/cardinal-rs`](https://github.com/open-contracting/cardinal-rs) (**MIT**) calcula indicadores sobre la serie histórica del comprador — concentración de adjudicatarios, licitaciones de oferta única, patrones de adjudicación. ⇒ **La pregunta deja de ser «¿encaja el pliego con nuestro catálogo?» y pasa a ser «¿qué probabilidad histórica tiene este comprador de adjudicar a un entrante?». Eso es un número, se calcula con un repo MIT, y ningún proveedor del mercado lo publica.**
+4. **Redacción con cita obligatoria, no generación libre:** [`AVIDS2/BidPilot`](https://github.com/AVIDS2/BidPilot) (**MIT**, 1.078 B verificados) ata cada respuesta al requisito y a la evidencia; [`leeheggan-droid/tender-response`](https://github.com/leeheggan-droid/tender-response) (**MIT**, 1.067 B) **marca el hueco en vez de inventar la afirmación**. **Esa es la propiedad que hace puntuable un redactor de ofertas** — el mismo patrón que esta KB ya catalogó en `darrshangovender/lease-abstract` (pase 37) y en `S-Ananth7/cuad-contract-intelligence`.
+5. **Puerta de honestidad y de plazo:** publíquese la tasa de abstención **y el calendario de plazos preclusivos**. En contratación pública un plazo vencido no se discute: **la oferta es inadmisible y no hay remedio técnico**. ⚠️ **No incorpórense** `kareemNagah/tender-response-agent` ni `j-mud/TenderPilot` —los dos más completos del lado oferente— **porque no tienen ningún fichero de licencia bajo los 17 nombres**. Sirven como referencia de arquitectura, no como código.
+
+## Receta 100 — **La capa agéntica sobre el motor de indicadores, que es el único hueco donde la pieza analítica ya existe y está sin usar**
+
+**El hallazgo:** `cardinal-rs` es **la única pieza analítica permisiva del plano** (MIT, Rust, commit del 2026-12-05) y **ningún agente del plano la usa**. Los ocho agentes medidos leen portales o redactan texto; **ninguno toca el motor que calcula.** Es exactamente el patrón que `energy` 32 describió con `OpenStudio-HPXML-Calibration` («la pieza no usada que es el producto»), y aquí se repite con el mismo signo.
+
+- **El cable:** servidor MCP sobre `cardinal-rs` + `kingfisher-process`, exponiendo **una** herramienta por indicador, con la serie del comprador cargada. El precedente de construcción correcta existe y es del plano: [`nalyk/mtender-mcp-server`](https://github.com/nalyk/mtender-mcp-server) (**ISC**, 736 B) ya demuestra la forma —**MCP sobre OCDS 1.1.5, no sobre un portal**— y es **el único agente del plano construido sobre el estándar**.
+- **Por qué el estándar y no el portal:** un MCP sobre OCDS **sirve a los más de 50 gobiernos publicadores con un solo desarrollo**; un MCP sobre un portal nacional sirve a uno y se rompe cuando el portal cambia. **La granja de T80 eligió lo segundo, 38 veces.** Esa es la diferencia entre cobertura real y cobertura aparente, y es defendible en una propuesta.
+- ⚠️ **La frontera del agente, que no se negocia:** el agente calcula el indicador y **no decide la exclusión de un licitador**. Un indicador de bandera roja es una hipótesis de auditoría, no una imputación; el pase 24 de esta KB ya estableció quién responde por lo que el agente produce.
+
+## Receta 101 — **La conciliación del canal en obras: el entregable norteamericano, y el único que es una defensa de fecha** (Norteamérica)
+
+**Norteamérica invierte el plano y por eso necesita otra receta.** No hay un esquema nacional obligatorio como eForms ni adopción OCDS federal; lo que hay es **un canal en reconstrucción**: el *Revolutionary FAR Overhaul* traslada los datos de adjudicación de **FPDS.gov**, retirado, a **SAM.gov**, y el *FAR Case 2026-001* propone eliminar FAR 52.204-8 y consolidar las cláusulas de identificación de entidad.
+
+- **El entregable no es un motor, es un inventario de dependencias con fecha:** para cada integración del cliente que lea datos federales de contratación, **qué endpoint usa, qué lo sustituye y cuándo**. Quien no sabe contra qué canal escribió su integración no puede planificar su migración.
+- ⚠️ **Antes de usar esto en una propuesta, y es la advertencia que más importa de la receta:** **no se logró confirmar en fuente autorizada la fecha de cese de FPDS ni el endpoint que lo sustituye.** La única fuente que daba una fecha concreta (24-feb-2026) **contiene marcadores `[VERIFY]` sin resolver en su propio texto, incluido el del endpoint**. **Verifíquese en los anuncios de SAM.gov y en acquisition.gov antes de comprometer un alcance.** Lo que sí se sostiene: *FAR Case 2026-001* es **propuesta, no norma final**, y el consejo de la FAR enmendó el texto de desviación de la Parte 9 el **17-nov-2026** para soportar el traslado de los registros de integridad desde FAPIIS/CPARS a SAM.gov.
+- **Y la pieza reutilizable que sí es permisiva y sí está viva:** `pipeworx-io` cubre el canal estadounidense con `mcp-gsa-elibrary` y `mcp-ny-procurement`, **pero son piezas de granja** (Receta 98, punto 3). **Para Norteamérica el entregable es la conciliación y el calendario, no un servidor MCP más.**

@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 🎯 Agentes AI — Enterprise
@@ -2244,3 +2244,27 @@ La divergencia `pushed_at` vs último commit (regla del pase 8) se verificó en 
 - **`mcp server gender pay` = 0 repos.** Y no es que no haya ecosistema de agente en RR. HH.: `topic:mcp-server hr` = **84**, `MCP server HRIS` = **12** (`zavora-ai/mcp-hris`, `ag2-mcp-servers/hris-api`, `apideck-libraries/mcp`, `nikulk2992-jpg/prismhr-mcp`). **La capa de agente de RR. HH. existe, habla con el HRIS por API, y NINGUNA pieza de ella toca equidad retributiva.** El hueco está exactamente donde se posa la obligación.
 - **Ningún agente del plano escribe el expediente del art. 10.** `evenkeel` lo nombra; nadie lo **presenta** ante la representación de los trabajadores. Tercera instancia consecutiva de «hay lectores, no hay declarantes» (`automotive` 24 en el Part 573, `energy` 31 en el Eichrecht).
 - ⚠️ **FALSO POSITIVO DESCARTADO, y es polisemia nueva:** `launchforce/forensic-equity-audit` (MIT, 2026-12-01) aparece en la sonda `"mcp" pay equity` y **NO es del plano**: es auditoría forense de **cuentas anuales de la SEC**. **`equity` = capital social, no equidad.** Igual que `charger` = cargador de móvil en `energy` 31.
+
+## Trigesimonoveno pase, 2026-12-05 — **el límite del aviso de licitación: OCHO filas reales, y la única capa agéntica que cubre las cuatro regiones es una GRANJA de un solo dueño**
+
+**El plano.** El anuncio de contratación pública como **acto administrativo publicado y legible por máquina**: quién lo publica, con qué esquema, bajo qué licencia, y quién puede construir encima. Virginidad del plano censada con `grep -rwF` sobre 29.277 líneas **antes** de buscar: `eForms` 0, `TED` 0, `OCDS` 0, `Open Contracting` 0, `contratación pública` 0, `Prozorro` 0, `OpenProcurement` 0, `SAM.gov` 0, `PNCP` 0, `Compranet` 0, `Mercado Público` 0, `GeM` 0, `CPV` 0, `ESPD` 0, `pre-award` 0, `contract notice` 0. **`procurement` daba 48 y los atribuí uno a uno antes de decidir: los 48 son «*procurement gate*», «*procurement language*», «*procurement teams*» — la contratación como MOTIVO DE COMPRA del software de esta KB, no el plano del aviso.** `licitación` 1 (una frase de `intel/market.md`) y `tender` 1 — **y ese 1 es el cero que esta misma KB ya había anotado**: `agents/top.md` del pase 28 registra `tender` 0 como cero medido. **Once meses después hay siete repos. El cero era correcto cuando se midió; el plano se ha poblado desde entonces.**
+
+| Agente / herramienta | Licencia (leída por bytes) | Función en el plano | ★ |
+|---|---|---|---|
+| [nalyk/mtender-mcp-server](https://github.com/nalyk/mtender-mcp-server) | **ISC** (736 B `285bf6f0466e`) | MCP sobre MTender (Moldavia) hablando **OCDS 1.1.5**, 17 herramientas, 8 prompts. **El único agente del plano construido sobre el ESTÁNDAR y no sobre un portal** | 0 |
+| [AVIDS2/BidPilot](https://github.com/AVIDS2/BidPilot) | **MIT** (1.078 B → **1.020 B** `fe2a9817987f`) | Respuesta a licitación con **vínculo obligatorio a evidencia**, revisión humana, LangGraph + RAG, salida DOCX/PDF | 1 |
+| [joychin/tender-writing-suite](https://github.com/joychin/tender-writing-suite) | **MIT** (1.079 B → **1.020 B** `fe2a9817987f`) | Parseo del pliego → índice → redacción por secciones → **ensamblado del Word entregable**. Commit del 2026-12-05 | 1 |
+| [leeheggan-droid/tender-response](https://github.com/leeheggan-droid/tender-response) | **MIT** (1.067 B → **1.020 B** `fe2a9817987f`) | *Skill* que busca la evidencia en los documentos de la empresa y **marca el hueco en vez de inventarlo** | 0 |
+| [kareemNagah/tender-response-agent](https://github.com/kareemNagah/tender-response-agent) | ⚠️ **SIN FICHERO** (17/17) | Pliego → respuesta **citada** + **matriz de cumplimiento**. FastAPI, LangGraph, pgvector, suite de evaluación | 0 |
+| [j-mud/TenderPilot](https://github.com/j-mud/TenderPilot) | ⚠️ **SIN FICHERO** (17/17) | Ciclo completo: **busca, decide puja/no-puja y redacta**. El producto que un cliente pediría, sin concesión | 0 |
+| [ShahG-001/bidforge-ai](https://github.com/ShahG-001/bidforge-ai) | ⚠️ **SIN FICHERO** (17/17) | Streamlit + CrewAI; lista de cumplimiento y propuesta técnica, exporta MD/DOCX/PDF | 0 |
+| [pipeworx-io/mcp-ted-eu](https://github.com/pipeworx-io/mcp-ted-eu) | **MIT** (1.070 B **`42501667035e`**) | MCP sobre TED. **Pieza de granja, no hallazgo:** licencia byte a byte idéntica a la que `energy` 32 midió en otra industria | 1 |
+
+**LA FRONTERA DEL AGENTE, heredada y confirmada por cuarta vez consecutiva.** Los ocho **leen** el aviso o **redactan** el borrador; **ninguno presenta la oferta por el canal oficial**. El patrón enunciado en `automotive`/`education` 19 —*el agente calcula, arma y recomienda; la persona declara*— se sostiene aquí **sin excepción**, y en este plano tiene una razón adicional y dura: **presentar una oferta es un acto con firma y con plazo preclusivo**, y el pase 24 de esta KB ya estableció que lo que el agente produce no vale por estar bien hecho, sino porque alguien responde por él.
+
+### Lo que NO existe, medido y dicho como cero
+
+- **Lado oferente, cuatro pares y cuatro ceros por encima de 10 ★:** `tender response agent` **23 / 0** · `RFP agent LLM` **51 / 0** · `bid writing AI tender` **3 / 0** · `bid no-bid decision AI` **14 / 0**.
+- **No hay esquema de la OFERTA.** Existe eForms para el anuncio y OCDS para el expediente del comprador; **no se localizó ningún formato publicado del documento que presenta la empresa**, y por eso ningún agente puede validar su admisibilidad antes de enviarlo. Es el hueco de T81.
+- **Ningún agente del plano usa `cardinal-rs`**, el motor de indicadores de banderas rojas de OCDS (MIT, commit de hoy). **La pieza analítica existe, es permisiva y no tiene capa agéntica encima** (Receta 100).
+- ⚠️ **Y un cero que es del CANAL, no del plano:** `Deimos2002/eu-tender-response-agents` llegó descrito con detalle reproducible (LangGraph multiagente, MCP, banco de **19 licitaciones**, suite de inyección de prompts) y **no existe**: `search/repositories` 422 y `git ls-remote` DEAD, con dos controles negativos correctos en la misma tanda. **No se tabula.**

@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 🏭 Verticales de partida — Enterprise
@@ -1989,3 +1989,30 @@ Tres sistemas de RR. HH. abiertos, reales, con implantación y con commit en las
 **Lo que esto significa para un engagement, y es la ventaja de este plano sobre los dos anteriores:** no hay que construir un sistema ni migrar uno. **Hay que escribir un informe sobre una base de datos que ya tiene las dos columnas.** En Frappe HR el trabajo es un *DocType* de informe + el motor de descomposición; en MintHCM hay que **añadir el campo de sexo antes de poder calcular nada**, y eso cambia el orden de magnitud del presupuesto. **La due diligence de la primera semana es exactamente esa: ¿la plataforma del cliente tiene el sexo, tiene el salario, y están en el mismo sistema?** (Receta 94.)
 
 ⚠️ **Nota de concesión, crítica aquí:** las tres son copyleft — **GPL-3.0, LGPL-2.1 y AGPL-3.0**. Para `minthcm` la AGPL alcanza el **uso en red**: un portal donde el empleado ejerce el derecho del art. 7 es precisamente uso en red, así que **la obligación de ofrecer la fuente se activa con el caso de uso central del plano.** De las tres, **LGPL-2.1 (Horilla) es la única que permite una capa agéntica propietaria encima sin discusión**; para las otras dos la capa de agente debe vivir en un proceso separado y hablar por API. Esto no es una nota a pie: **decide la arquitectura del entregable** y es la segunda vez en la KB (tras el pase 31) que el caso de uso del plano activa por sí mismo la cláusula de red.
+
+## Trigesimonoveno pase, 2026-12-05 — **la capa de plataforma del aviso de licitación: aquí SÍ existe un sistema nacional abierto de verdad, y su fork de PRODUCCIÓN devolvió el titular del copyright a la plantilla vacía**
+
+**La diferencia con los tres pases anteriores, dicha de entrada.** En el pase 36 (impuesto mínimo global) ningún ERP abierto producía el artefacto porque **no tenía el dato**. En el 37 (arrendamientos) uno sí lo producía. En el 38 (retribución) el dato estaba dentro y **el cruce no estaba escrito**. **Aquí ocurre algo que no había ocurrido: existe una plataforma abierta, completa, de escala nacional, en producción, que hace exactamente el trabajo del plano.** Y el problema no es de capacidad: es de concesión y de gobierno del código.
+
+| Plataforma | Licencia (leída por bytes) | Qué es realmente | ★ |
+|---|---|---|---|
+| [openprocurement/openprocurement.api](https://github.com/openprocurement/openprocurement.api) | **Apache-2.0** (11.342 B `7ee68552cae5`) | **El toolkit de contratación electrónica más completo en abierto**: API REST por procedimiento, subasta inversa, licitación multietapa. Base técnica de Prozorro. **Commit del 2026-12-05** | 117 |
+| [ProzorroUKR/openprocurement.api](https://github.com/ProzorroUKR/openprocurement.api) | **Apache-2.0** (11.358 B `cfc7749b96f6`) | **El fork que corre el sistema nacional ucraniano.** 121.350 KB frente a 6.154 KB del upstream: aquí está la realidad de producción | 27 |
+| [open-contracting/data-registry](https://github.com/open-contracting/data-registry) | **BSD-3-Clause** | Registro buscable de conjuntos de datos de contratos públicos: la pieza de «catálogo» que ningún portal nacional ofrece | 6 |
+| [OpenDataServices/cove](https://github.com/OpenDataServices/cove) | ⚠️ **SIN FICHERO DE LICENCIA** (17/17) | **El validador con el que se comprueba si un OCDS publicado es conforme.** 46 ★ y **sin concesión acreditada** | 46 |
+| [open-contracting/credere](https://github.com/open-contracting/credere) | **BSD-3-Clause** | Facilita la participación de **micro, pequeñas y medianas empresas** en la contratación: la única pieza abierta que mira al oferente pequeño | 5 |
+
+***!!! EL HALLAZGO DE GOBIERNO, Y ES DE LOS QUE DECIDEN UNA DUE DILIGENCE: EL UPSTREAM NOMBRA A SU TITULAR Y EL FORK DE PRODUCCIÓN DEL ESTADO LO BORRÓ. !!!***
+
+Los dos ficheros son Apache-2.0 y difieren en **16 bytes**, en la **línea 190**, dentro de la plantilla del `APPENDIX`:
+
+```
+openprocurement/openprocurement.api :   Copyright 2019 Quintagroup
+ProzorroUKR/openprocurement.api     :   Copyright [yyyy] [name of copyright owner]
+```
+
+**El upstream lo rellenó con el nombre del contratista privado que escribió el toolkit. El fork por el que pasa la contratación pública de un país entero lleva el marcador sin rellenar:** en la instancia **desplegada**, **nadie está nombrado como otorgante de la concesión**. ⇒ **Para un engagement esto no es cosmético. Si el cliente es una administración que quiere partir de Prozorro, la pregunta «¿de quién recibo el permiso?» no tiene respuesta en el repositorio que efectivamente va a clonar, y la tiene en el que no va a clonar.** Es la forma decimoctava del defecto de licencia de esta flota, y **refina T164 de `energy` 32** («*para componer dos repos de una organización, léanse ambos ficheros de licencia, no la organización*») con un caso peor: **aquí no son dos organizaciones distintas con dos textos distintos, es el MISMO texto en dos estados de relleno, y el estado vacío es el que está en producción.**
+
+**La frontera común de las cinco, y es la que vende.** Las cinco sirven **al comprador**. `credere` es la única que mira al oferente, y mira a su **financiación**, no a su oferta. **No hay ninguna plataforma abierta del lado de la empresa que licita**: ni gestión del expediente de oferta, ni biblioteca de respuestas reutilizables, ni control de admisibilidad antes del envío, ni calendario de plazos preclusivos. **El ERP no lo cubre:** se re-verificó este pase que Odoo cubre el ciclo **compra** (RFQ, pedido, aprobaciones multinivel) y que lo de licitación llega **por módulos de terceros** sobre Odoo 11/13, y que ERPNext se queda en solicitud de material + RFQ + cotización de proveedor, **sin módulo formal de licitación**. ⇒ **Decimoquinta confirmación consecutiva de que no hay ERP abierto que cubra el artefacto del plano** — y la primera en que el hueco no está en el ERP sino en que **todo el open source del plano se escribió para el lado que publica, no para el lado que responde**.
+
+⚠️ **Nota de concesión, y aquí es favorable por una vez:** el núcleo (OpenProcurement, Apache-2.0) y la cadena OCDS (BSD-3-Clause / MIT) **permiten una capa agéntica propietaria encima sin discusión alguna**. Es la capa de plataforma **mejor licenciada** que ha catalogado esta KB desde el pase 35. **El riesgo no está en la licencia del código: está en los dos ficheros que no la tienen** (`OpenDataServices/cove`, 46 ★, el validador) **y en el titular en blanco del fork de producción.**
