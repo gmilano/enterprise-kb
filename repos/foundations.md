@@ -4718,3 +4718,42 @@ El art. 10 de la Directiva (UE) 2023/970 no pide una brecha: pide la parte **inj
 - **`forestdatapartnership` = 6 repos → 3 MIT · 2 SIN LICENCIA · 1 Apache-2.0.**
 
 ⇒ **ESTO EXTIENDE T176 DE `energy` 33 A UN TERCER TIPO DE PATROCINADOR Y EL RESULTADO NO MEJORA.** Aquel pase midió un consorcio **Horizon** (59 % sin concesión usable) y concluyó que *«el código de un proyecto Horizon no es sustrato componible por defecto»*. Aquí los patrocinadores son **la FAO** (45 % sin concesión) y **la Linux Foundation** (58 % no permisivo). ⇒ **CORRÍJASE LA REGLA HACIA ARRIBA: EL PRESTIGIO DEL PATROCINADOR NO PREDICE LA HIGIENE DE LA CONCESIÓN, EN NINGÚN TIPO DE PATROCINADOR. MÍDASE LA ORGANIZACIÓN COMPLETA SIEMPRE QUE SE CITEN DOS REPOS DE LA MISMA CUENTA — cuesta una llamada con `user:ORG` y `--jq` sobre `license.spdx_id`, y OJO: hay que tratar el `null` explícitamente, porque un `// "SIN-LICENCIA"` ingenuo descarta en silencio justo las filas que importan** (error cometido y corregido en este pase: la primera suma dio 33 de 53).
+
+## Cuadragesimoprimer pase, 2026-12-06 — **el sustrato del ajuste en frontera por carbono: el esquema máquina-legible que la Comisión publica describe el artefacto SUPERADO, y por eso el sustrato del plano es un cálculo y no un canal**
+
+### La anatomía del canal, y es la causa de todo lo demás
+
+| Pieza del canal | Lo medido (fuente nombrada, **ningún texto primario descargado**) |
+|---|---|
+| **Artefacto del régimen definitivo** | **Declaración CBAM anual**, por año civil, presentada en el **registro CBAM**. Primera: **30-09-2027** por las importaciones de **2026** |
+| **Credencial** | **UUM&DS** (*Uniform User Management & Digital Signature*), fijado por la **Decisión C(2024)9104** de la Comisión. El importador puede delegar el acceso de declarante a un prestador de servicios, con los perfiles configurados por el Estado miembro |
+| **Interfaz humana** | **Portal del Declarante CBAM**, manual de usuario **v1.4.1.1** |
+| **Interfaz máquina** | **Subida de un ZIP/XML validado contra un XSD** — **y el XSD publicado es el del INFORME TRIMESTRAL del registro TRANSITORIO** (`stypes.xsd` dentro del ZIP), que la propia página de archivo de la Comisión declara **superado** |
+| **API sistema-a-sistema** | **NO LOCALIZADA.** Seis consultas y ningún resultado documenta una especificación de API para el portal del declarante. **Lo declaro como NO HALLADA, no como inexistente** |
+| **Certificados** | A la venta desde el **1-02-2027**; requisito de tenencia trimestral rebajado del **80 % al 50 %** por el paquete Ómnibus |
+
+⇒ ***!!! EL SUSTRATO QUE FALTA NO ES UN MOTOR DE CÁLCULO: ES UN CLIENTE DE PRESENTACIÓN, Y NO SE PUEDE ESCRIBIR PORQUE EL ESQUEMA DE LO QUE HAY QUE PRESENTAR NO ESTÁ PUBLICADO (o no es localizable) MIENTRAS EL ESQUEMA DE LO QUE YA NO EXISTE SÍ LO ESTÁ. ESO EXPLICA, SIN NECESIDAD DE NINGUNA TEORÍA SOBRE INCENTIVOS, POR QUÉ TRES DE LAS OCHO PIEZAS PERMISIVAS DEL PLANO IMPLEMENTAN EL INFORME TRIMESTRAL: ES EL ÚNICO ARTEFACTO CON ESPECIFICACIÓN MÁQUINA-LEGIBLE PÚBLICA !!!***
+
+### La capa fundacional realmente disponible, por función
+
+| Función | Pieza | Concesión | Estado |
+|---|---|---|---|
+| **Libro mayor por envío + línea de 50 t** | [kaimeter/kaimeter](https://github.com/kaimeter/kaimeter) | **Apache-2.0** 11.343 B `5f8fde5f1552` | **6 ★**, Rust, 1.192 KB, push 2026-09-29. **El único del lado obligado** |
+| **Fórmula de emisiones implícitas** | [greencalculus/greencalculus-calculator-demo](https://github.com/greencalculus/greencalculus-calculator-demo) | **MIT** 1.070 B `187aa8962b05` | 13 ★ / **10 forks**. Demo comercial, sin dependencias |
+| **Modelo de datos CBAM en código** | [jndunlap/cbam-api](https://github.com/jndunlap/cbam-api) | **MIT** 1.071 B `b8b907273523` | 38.212 KB de Go, **sin README**, push 2025-11-24 |
+| **Juego de datos de prueba** | [StanzaAPI/cbam-test-data](https://github.com/StanzaAPI/cbam-test-data) | **CC0-1.0** 7.088 B `897defc5cb80` | Filas sintéticas con código NC y emisiones implícitas |
+| **Calidad del dato (real vs. defecto)** | [Pchambet/clearborder-cbam](https://github.com/Pchambet/clearborder-cbam) | **SIN LICENCIA** (0/10 probado, `README` 200) | 576 KB, Python, push **2026-11-20**. **Su hallazgo es la especificación: el tope del 20 % de estimación se mide sobre EMISIONES, no sobre MASA** |
+| **Estimación de impacto** | [ilhanselahattin/stochastic-cbam-engine](https://github.com/ilhanselahattin/stochastic-cbam-engine) | **AGPL-3.0** 34.523 B | MRIO estocástico, push 2026-11-29 |
+| **Expediente del exportador** | [phahim1/CarbonPass](https://github.com/phahim1/CarbonPass) | **SIN LICENCIA** (0/10 probado, `README` 200) | 81 KB, Python; la aritmética es Python puro y el LLM no calcula. Lista de 20 puntos de preparación |
+
+### Lo que hay que construir, y por qué es un hueco limpio
+
+**Nadie en abierto lleva:** el expediente por **instalación** del proveedor extranjero (que es la unidad de la declaración, no el proveedor ni el envío), la cadena de custodia del dato verificado, el devengo del pasivo de certificados contra la tenencia trimestral del **50 %**, la decisión documentada entre **valor real y valor por defecto con recargo**, ni el cruce con el despacho aduanero. **Lo único permisivo que roza el primer punto es `kaimeter`, con 6 ★ y tres meses de vida.**
+
+🔵 **Y una consecuencia de licencia que decide la arquitectura:** el único motor que modela el impacto es **AGPL-3.0**, y el único libro mayor es **Apache-2.0**. **Un entregable que los enlace en un mismo proceso arrastra la AGPL al conjunto.** Se separan por proceso o se reimplementa la parte de estimación — **que es exactamente la parte pública (la fórmula y los valores por defecto están publicados), así que reimplementarla es barato.**
+
+### Las cuentas, medidas enteras (instrucción 8)
+
+- **`kaimeter` = 1 repo** (Apache-2.0 ×1; suma = `total_count`). **El libro mayor del obligado de todo el código abierto del mundo es una cuenta de un solo repositorio.**
+- **`greencalculus` = 17 repos** → **MIT ×8 · CC-BY-4.0 ×8 · SIN LICENCIA ×1** (suma = `total_count`). **Ocho de diecisiete bajo licencia de CONTENIDO.**
+- **`StanzaAPI` = 66 repos** → **SIN LICENCIA ×49 (74 %)** · CC0 ×12 · MIT ×4 · `NOASSERTION` ×1 (suma = `total_count`). ⇒ **El 74 % sin concesión es la peor higiene que esta KB ha medido; el pase 40 traía FAO 45 % y Linux Foundation 58 %.**

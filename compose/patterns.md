@@ -5340,3 +5340,74 @@ El art. 5 (banda antes de la entrevista) y la SB 642 californiana (banda como **
 - **Las dos normas hacen PREGUNTAS DISTINTAS sobre el MISMO registro.** **Lacey pregunta si la tala fue LEGAL. El EUDR pregunta si la tierra fue deforestada después del 31-dic-2020, y exige geolocalización para probarlo.** ⇒ **El expediente de parcela que satisface al EUDR contiene ya casi todo lo que Lacey necesita; el recíproco NO es cierto, porque Lacey no pide geometría.**
 - **El entregable es un expediente único con dos vistas** —una por norma— sobre un solo modelo de datos de origen, más el inventario de qué líneas HTS entran en Fase VII. **No es un motor nuevo: es consolidación de dos cumplimientos que el cliente está pagando dos veces.**
 - ⚠️ **Antes de usar esto en una propuesta:** la clase de riesgo de EE. UU. bajo 2025/1093 **está en conflicto entre fuentes** (una dice estándar para madera, otra bajo) y **no se resolvió en este pase**; las cifras de sanción Lacey divergen entre fuentes; y la fecha de Fase VII **no se verificó en APHIS**. **Verifíquese en el Anexo del reglamento y en APHIS antes de comprometer alcance.**
+
+## Receta 107 — **El libro mayor del declarante autorizado, montado SOBRE `kaimeter` en vez de desde cero** (EMEA, y es donde está el presupuesto)
+
+**Comprador:** el importador europeo que superó las **50 t** en 2026 y tiene que presentar su primera declaración anual el **30-09-2027** por mercancías que ya importó.
+
+**La pila, y todas las piezas están verificadas por bytes el 2026-12-06:**
+
+1. **Núcleo del expediente** — [`kaimeter/kaimeter`](https://github.com/kaimeter/kaimeter), **Apache-2.0** (11.343 B `5f8fde5f1552`, `APPENDIX=1`). Ya trae un registro por envío, la vigilancia de la masa acumulada contra la línea de 50 t y el cálculo real-o-por-defecto con recargos. **Es Rust, 1.192 KB, un repositorio de una cuenta de un repositorio: trátese como punto de partida auditado, no como dependencia mantenida.**
+2. **Entidad que hay que AÑADIR, y es el hueco limpio** — la **instalación de origen**. CBAM se declara por instalación, no por proveedor ni por envío. Ni Odoo ni ERPNext ni `kaimeter` traen esa entidad: hay que crearla, con su operador, su país, su método de cálculo y su verificador.
+3. **Fórmula** — [`greencalculus/greencalculus-calculator-demo`](https://github.com/greencalculus/greencalculus-calculator-demo), **MIT** (1.070 B `187aa8962b05`). **Reimpleméntese a partir de ella en vez de empotrarla**: es una demo comercial y cubre el informe trimestral, que es el artefacto superado.
+4. **Fixtures** — [`StanzaAPI/cbam-test-data`](https://github.com/StanzaAPI/cbam-test-data), **CC0-1.0** (7.088 B `897defc5cb80`): filas con id de declaración, código NC, cantidad, emisiones implícitas y país de origen.
+5. **Regla de calidad del dato** — la especificación está en el README de [`Pchambet/clearborder-cbam`](https://github.com/Pchambet/clearborder-cbam): **el tope del 20 % de estimación se mide sobre EMISIONES, no sobre MASA.** ⚠️ **Ese repo NO tiene licencia (ausencia probada 0/10 con `README` a 200): se toma la REGLA, no el código.**
+6. **Lo que NO se automatiza, y hay que decírselo al cliente en la primera reunión** — **la presentación.** El canal es el Portal del Declarante tras **UUM&DS**, no hay API sistema-a-sistema localizada, y el XSD público describe el informe trimestral del registro transitorio. **El entregable llega hasta el XML/ZIP y la carga la hace una persona.**
+
+⛔ **Aviso de licencia que decide la arquitectura:** no se enlace en el mismo proceso con [`ilhanselahattin/stochastic-cbam-engine`](https://github.com/ilhanselahattin/stochastic-cbam-engine), que es **AGPL-3.0** (34.523 B `8486a10c4393`). Si se quiere estimación de impacto, va en un proceso separado o se reimplementa — **y reimplementarla es barato porque la fórmula es pública.**
+
+## Receta 108 — **El expediente por instalación del exportador alcanzado por el deber de su cliente** (APAC y LATAM, y es el entregable de semanas)
+
+**Comprador:** el productor indio, brasileño, turco o sudafricano de acero o aluminio que **no puede declarar** —el declarante autorizado es una figura establecida en la UE— pero cuyo cliente europeo le exige el dato por instalación o deja de comprarle.
+
+**La asimetría que define el alcance:** el exportador no tiene deber legal propio de producir emisiones por instalación, y sin embargo es el único que tiene el dato. **Se le está pidiendo un artefacto que ninguna ley suya le obliga a fabricar.**
+
+1. **Punto de partida** — [`phahim1/CarbonPass`](https://github.com/phahim1/CarbonPass) (Python, 81 KB): aritmética en Python puro, el LLM no calcula, y trae una lista de 20 puntos de preparación. ⚠️ **SIN LICENCIA, ausencia probada (0/10, `README` a 200): se toma el DISEÑO y se reescribe.** Que el LLM no haga la aritmética es la decisión correcta y conviene conservarla.
+2. **Cálculo** — reimplementación de la fórmula a partir de la demo MIT de `greencalculus`, con los **valores por defecto** y su **recargo** como camino alternativo explícito, porque es el que el exportador usará mientras no tenga verificación.
+3. **La decisión documentada que vale dinero** — **valor real verificado frente a valor por defecto con recargo.** El entregable no es un número: es el expediente que justifica cuál de los dos se usó, instalación por instalación, porque es lo que el importador tendrá que sostener ante su autoridad nacional.
+4. **Salida** — el paquete de datos que el importador europeo puede cargar en su propio libro mayor (Receta 107). **El exportador no presenta: SUMINISTRA.**
+
+🔵 **Por qué este entregable existe y el de cumplimiento no:** véase **T87**. El código abierto que el propio exportador ha escrito (`cbam-india`, el simulador de vulnerabilidad, `South-Africa-EU-CBAM-Research`) **estima la pérdida, porque es lo único que le sirve políticamente.** El expediente de suministro es el hueco entre esa estimación y la factura de su cliente.
+
+## Receta 109 — **El auditor de la brecha entre valor por defecto y valor real, que es donde está literalmente el dinero** (Global)
+
+**La idea es correcta y la pieza que la implementa está en la cuenta equivocada:** `Alpha-Park/…cross-border-cbam-default-values-gap-auditor-skill` (7 KB, `NOASSERTION`) pertenece a una cuenta de **2.116 repositorios** con racimos de creación de 10/9/9/7 en días sueltos ⇒ **granja por el detector de tres propiedades.** **No se tome; se construya.**
+
+**Qué hace:** por cada instalación y cada código NC, calcula el pasivo de certificados con **valor real** y con **valor por defecto más recargo**, y ordena las instalaciones por la diferencia. **Eso dice exactamente en qué proveedores vale la pena pagar una verificación y en cuáles no.**
+
+**Con qué se monta:** el libro mayor de la Receta 107 como fuente, la fórmula reimplementada, y el precio de referencia del certificado como parámetro. ⚠️ **Las referencias trimestrales de 2026 que localicé —Q1 75,36 · Q2 75,28 · Q3 **82,32 EUR/tCO₂e**— vienen de FUENTE ÚNICA (comparadores sectoriales), no las verifiqué contra la Comisión, y además los certificados no se venden hasta el 1-02-2027: trátense como ORDEN DE MAGNITUD para dimensionar, nunca como precio de liquidación.**
+
+## Receta 110 — **Norteamérica: el inventario por instalación del productor estadounidense, vendido como acceso a mercado y no como cumplimiento** (Norteamérica)
+
+**EE. UU. no tiene el deber.** El **Foreign Pollution Fee Act** (**S.1325**, Cassidy y Graham, reintroducido el **8-04-2025**) seguía **sin acción de pleno en el Comité de Finanzas del Senado a 11-07-2026** —no localicé estado posterior y lo digo— y no hay precio federal del carbono.
+
+**Pero el productor estadounidense de acero, aluminio o fertilizante que vende a un importador europeo grande trabaja contra el 30-09-2027 igual que el indio**, y con una diferencia que conviene nombrar en la propuesta: **aquí el deber del cliente es una SALIDA DE CAJA con precio por tonelada, no un deber documental.** El pase 40 ya describió a Norteamérica como mercado de exportadores alcanzados por el deber de su cliente; **este plano no lo repite, lo encarece.**
+
+**Entregable:** inventario de emisiones por instalación (no corporativo — **y esta distinción es el hallazgo del pase, véase el repo mal rotulado de abajo**), con el expediente de método, montado sobre la pila de la Receta 108. **Opción barata que se incluye en el mismo modelo de datos:** si el FPFA avanza, la unidad de medida que pide es intensidad de contaminación por producto **a nivel de país**, así que el mismo inventario sirve para argumentar en los dos sentidos.
+
+⛔ **El error que hay que no cometer, medido:** [`KREA-MAK/cbam-reporting`](https://github.com/KREA-MAK/cbam-reporting) es el repositorio **más estrellado (3 ★)** que habla de CBAM por su nombre, y lo que implementa —según su propio README— es **«Scope 1, 2 and 3 emissions analysis»** con exportación a **PDF**. **Eso es contabilidad corporativa de GEI bajo el GHG Protocol, no CBAM.** CBAM pide emisiones **implícitas por instalación y por tonelada de mercancía importada**. **Si un cliente llega con un inventario corporativo creyendo que tiene el dato CBAM, no tiene nada; y hay al menos un repositorio con estrellas que alimenta esa confusión.**
+
+## Receta 111 — **El puente entre el precio doméstico del carbono y el artículo 9, construido ahora para cobrarse en 2029** (LATAM y APAC)
+
+**El artículo 9 del Reglamento permite deducir el precio del carbono efectivamente pagado en el país de origen. Hoy esa deducción vale cero en LATAM, y la razón es medible:**
+
+- **Brasil** aprobó el marco del **SBCE** por la **Ley nº 15.042/2024**, pero el mercado **no está operativo**; una fuente sitúa la **falta de adopción del reglamento de aplicación a 12-10-2026**, el precio no se espera hasta **2028/29** y las obligaciones empiezan en **2029**. ⇒ **Una ley sin precio no genera coste deducible: la deducción es un activo de 2029 y la factura es caja de 2027.**
+- **India**: el **CCTS** arranca, pero **la UE no lo reconoce como equivalente**, así que cumplir con el CCTS **no reduce automáticamente el pasivo CBAM**; y a principios de octubre de 2026 **no se había negociado ningún certificado**. ⚠️ **El alcance de la Fase 1 está EN CONFLICTO entre fuentes (aluminio y cemento solamente, frente a nueve sectores y ~490 entidades) y NO lo promedio.**
+
+**Entregable, y es de registro, no de cálculo:** el expediente que acredita, factura a factura e instalación a instalación, qué precio doméstico del carbono se pagó, cuándo y por qué tonelada — **empezado hoy, porque el año de importación 2026 ya devengó y la prueba de un pago de 2029 sobre producción de 2026 no se puede reconstruir después.** Se monta como una extensión del libro mayor de la Receta 107, del lado del exportador.
+
+## Receta 112 — **El cliente de presentación que hoy NO se puede escribir, y qué hacer en su lugar** (Global)
+
+**Esta receta existe para evitar que alguien venda lo que no se puede entregar.**
+
+### Lo que NO se debe proponer en este plano, medido
+
+- ⛔ **Un cliente de presentación automática al registro CBAM.** No hay API sistema-a-sistema localizada, la credencial es **UUM&DS** (Decisión **C(2024)9104**) y el único XSD público es el del **informe trimestral del registro transitorio**, declarado superado por la propia página de archivo de la Comisión. **Prométase el XML y la carga humana.**
+- ⛔ **Nada construido sobre el acrónimo como término de búsqueda.** `CBAM` devuelve **1.968 / 64** y los 64 son el *Convolutional Block Attention Module*. Cualquier descubrimiento automático de dependencias que use ese término traerá bloques de atención de visión por computador (**T88**).
+- ⛔ **Las tres «skills» de `Alpha-Park`**, ni la de `virbahu`: granjas por el detector de tres propiedades, y una de ellas lleva una **MIT truncada de 643 B sin párrafo de garantía ni de responsabilidad** (**T89**).
+- ⛔ **`virbahu/cbam-compliance-engine`**, que mide **0 KB** y cuyo árbol entero es un `README.md` de **103 B**; y `oluwaseguns993-boop/Logos-Intelligence-`, con **0 referencias** en `ls-remote`.
+- ⛔ **Una cifra de mercado.** Tres casas dan **4,18 Bn · 1,8 Bn · 115 M** para el mismo año y la más pequeña es la de alcance más ancho (**T92**). **Dimensiónese con denominadores administrativos** (50 t · ~90 % exentos · 30-09-2027 · tenencia 50 %), no con una proyección.
+
+### Lo que sí se entrega mientras el canal esté cerrado
+
+**El expediente completo, correcto y auditable, listo para cargar a mano** — más el **auditor de brecha** (Receta 109), que es el único componente del plano que produce ahorro medible y no depende del canal en absoluto. 🔵 **Y una vigilancia barata que conviene dejar contratada: el día que la Comisión publique el XSD de la declaración anual, el cliente de presentación pasa de imposible a trivial sobre un libro mayor que ya exista. Quien tenga el libro mayor montado ese día entrega el canal en semanas.**

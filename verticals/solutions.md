@@ -2048,3 +2048,27 @@ ProzorroUKR/openprocurement.api     :   Copyright [yyyy] [name of copyright owne
 ### La frontera común, y es la que vende
 
 **Las plataformas abiertas de este plano sirven al PRODUCTOR y al EXPORTADOR: captura de parcela, validación de geometría, cribado de riesgo, trazabilidad de lote.** Ninguna sirve al **obligado**: **no hay plataforma abierta que lleve el libro mayor de las declaraciones de un operador europeo** —el expediente por lote, el número de referencia recibido, su asociación al despacho aduanero (**C716**), la cadena de números de referencia heredados de los proveedores aguas arriba, ni el vencimiento de la obligación de conservar. **Ese registro es exactamente lo que los cinco módulos de Odoo venden, y lo venden propietario.** ⇒ **El hueco limpio no es el motor de riesgo (existe, es MIT, es de la FAO): es EL LIBRO MAYOR DEL OBLIGADO** (Receta 104).
+
+## Cuadragesimoprimer pase, 2026-12-06 — **la capa de plataforma del ajuste en frontera por carbono: DECIMOSÉPTIMA comprobación del ERP, y por SEGUNDA vez consecutiva no encuentra ausencia sino PROPIEDAD — el módulo existe, cubre la declaración anual y los certificados, y es OPL-1**
+
+### La comprobación, hecha con el método que cerró el pase 40 (T86)
+
+**La pregunta no es «¿hay ERP abierto que lo haga?» sino «¿hay módulo que lo haga, y bajo qué concesión?», y el catálogo de aplicaciones de la plataforma es una fuente DISTINTA de GitHub.** Aplicado aquí:
+
+| Plataforma | Módulo CBAM | Concesión | Lo que afirma cubrir |
+|---|---|---|---|
+| **Odoo** 17 / 18 / 19 | **EU CBAM Compliance Manager**, de **FlexigoTech** (`flexigo_cbam_compliance` en el catálogo de aplicaciones) | **OPL-1 (propietaria)** | Seguimiento de importaciones, cálculo de emisiones, **certificados** y **declaración anual**. El proveedor afirma que funciona sobre Community y sobre Enterprise |
+| **ERPNext** | **NO LOCALIZADO** | — | ⚠️ **HUECO DECLARADO, NO AUSENCIA PROBADA.** Las consultas no devolvieron ningún módulo CBAM para ERPNext ni para su mercado; eso no prueba que no exista |
+| **Odoo / ERPNext, núcleo abierto** | — | LGPL-3 / GPL-3 | **Ninguno de los dos trae el artefacto.** El núcleo conoce la factura de importación y el código de mercancía; **no conoce la instalación de origen ni las emisiones implícitas** |
+
+⇒ **SEGUNDA CONFIRMACIÓN CONSECUTIVA DE `T86`, Y EN UN PLANO DISTINTO:** el pase 40 encontró **cinco** módulos EUDR propietarios en el mismo catálogo; aquí encuentra **uno** de CBAM, y cubre precisamente las dos cosas que el código abierto del plano **no** cubre (la declaración anual y los certificados). **«No existe» y «existe propietario» siguen siendo hallazgos distintos, y la propuesta que exigen es distinta: aquí el entregable es la DECISIÓN —comprar, licenciar o construir contra el esquema publicado— y el argumento es la propiedad del dato de emisiones, que es dato de un TERCERO (el proveedor extranjero) y no del cliente.**
+
+⚠️ **INSTRUMENTO, PARA QUE EL PRÓXIMO PASE NO GASTE LA LLAMADA: `apps.odoo.com` NO RESUELVE desde esta red** (igual que `eur-lex.europa.eu`, ya constatado, y que `taxation-customs.ec.europa.eu`, constatado hoy). **El método de `T86` funciona sólo a través de BÚSQUEDA, no de descarga: la ficha del catálogo no se puede leer por bytes desde aquí, y por tanto la licencia OPL-1 y las versiones soportadas son AFIRMACIONES DEL PROVEEDOR tal como las devolvió la búsqueda, no medidas por mí.**
+
+### La frontera común, y es la que vende
+
+**Las plataformas y piezas abiertas de este plano sirven al que CALCULA. Ninguna sirve al que PRESENTA.** El cálculo es público —la fórmula de emisiones implícitas, los valores por defecto, el recargo, el precio de referencia del certificado— y por eso está implementado hasta en una granja de repositorios. **La presentación está detrás de UUM&DS, en un portal humano, y su esquema máquina-legible publicado describe el informe trimestral que el régimen definitivo ya sustituyó.**
+
+- **El hueco limpio es el EXPEDIENTE POR INSTALACIÓN:** CBAM se declara por instalación de origen, no por proveedor ni por envío. Ningún ERP abierto tiene esa entidad, y el módulo propietario la vende.
+- **El segundo hueco, y es el que tiene fecha:** el devengo del pasivo de certificados contra la tenencia trimestral del **50 %** a lo largo de 2026, para una factura que se paga en **2027**. **El año de importación ya está corriendo y se liquida con precios de referencia que ya existen.**
+- 🔵 **Lo que sí se puede tomar y adaptar:** [`kaimeter/kaimeter`](https://github.com/kaimeter/kaimeter) (**Apache-2.0**, auditable por diseño) para el libro mayor, y [`greencalculus/greencalculus-calculator-demo`](https://github.com/greencalculus/greencalculus-calculator-demo) (**MIT**) para la fórmula. **Las dos juntas son un punto de partida permisivo real — y es la primera vez en este plano que esta KB puede decir eso.**

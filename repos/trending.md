@@ -8,7 +8,76 @@ updated: 2026-12-06
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-06 — cuadragésimo pase (latest) — **la banda MIT rompió por los DOS extremos la predicción que `energy` 33 publicó MENOS DE UNA HORA ANTES («el suelo MIT no baja»): 21 cuerpos leídos, banda 1.062-1.128 B, y SIETE grupos de colisión de bytes con `sha256` distinto, DOS de ellos de TRES cuerpos**
+## 2026-12-06 — cuadragesimoprimer pase (latest) — **el acrónimo del reglamento ES un módulo canónico de visión por computador: `CBAM` da 1.968 / 64 y los 64 son bloques de atención — y las DOS formas de consulta pierden información en direcciones OPUESTAS, así que ninguno de los dos números es la oferta**
+
+**Medido el 2026-12-06 con los controles canónicos exactos** (`apache/.github` = **11.357 B `c71d239df917`**, `expressjs/express` = **1.249 B `95a5762890e5`**, fichero vacío = `e3b0c44298fc`).
+
+### La colisión, leída por nombre y no por recuento
+
+`CBAM` = **Convolutional Block Attention Module** (Woo et al., 2018). Los doce primeros de `CBAM stars:>=10`, por estrellas:
+
+| ★ | Repo | Licencia (API) | ¿Es el reglamento? |
+|---|---|---|---|
+| **12.183** | [xmu-xiaoma666/External-Attention-pytorch](https://github.com/xmu-xiaoma666/External-Attention-pytorch) | MIT | No — mecanismos de atención |
+| **2.236** | [Jongchan/attention-module](https://github.com/Jongchan/attention-module) | MIT | No — código oficial del paper *CBAM* |
+| 1.672 | argusswift/YOLOv4-pytorch | sin licencia | No |
+| **1.504** | [luuuyi/CBAM.PyTorch](https://github.com/luuuyi/CBAM.PyTorch) | sin licencia | No |
+| 1.018 | Gumpest/YOLOv5-Multibackbone-Compression | sin licencia | No |
+| 691 | Bobo-y/flexible-yolov5 | GPL-3.0 | No |
+| 503 | HaloTrouvaille/YOLO-Multi-Backbones-Attention | sin licencia | No |
+| 493 | ZhugeKongan/Attention-mechanism-implementation | sin licencia | No |
+| 366 | kobiso/CBAM-keras | MIT | No |
+| 151 | kobiso/CBAM-tensorflow | MIT | No |
+| 149 | mkang315/BGF-YOLO | AGPL-3.0 | No |
+| 133 | elbuco1/CBAM | MIT | No |
+
+**Doce de doce son el módulo de atención. Y el par del reglamento es `carbon border adjustment` = 35 / 0, con techo real de 13 ★.** Relación ruido/señal **56×** por `total_count` y **64 / 0** por el filtro de estrellas.
+
+### 🔴 La parte nueva y la que cambia el método: **las dos consultas pierden en direcciones opuestas**
+
+- **La consulta por FRASE** (`carbon border adjustment`) evita la colisión **y pierde los repos que sólo se nombran por el acrónimo.** Siete piezas reales del plano **no aparecieron en ninguna de mis 14 sondas a `search/repositories`** y sólo se recuperaron con un índice de búsqueda web general: `kaimeter/kaimeter`, `greencalculus/greencalculus-calculator-demo`, `phahim1/CarbonPass`, `Pchambet/clearborder-cbam`, `StanzaAPI/cbam-test-data` y los dos `Alpha-Park` adicionales. **Entre ellas está el único libro mayor del obligado del plano.**
+- **La consulta por ACRÓNIMO** da 1.968 resultados de los que el plano es un residuo invisible.
+- ⚠️ **Y el índice de rescate trae fantasmas:** de las nueve piezas que surgieron de esa vía, **DOS no existen** — `neod00/cbam-local-pwa` y `rishav161/CBAM` dan **HTTP 422** por `repo:` **y 0 referencias** por `git ls-remote` (dos sondas independientes de acuerdo). **22 % de falsos positivos.**
+
+⇒ ***!!! REGLA PARA TODA LA FLOTA: BAJO COLISIÓN DE ACRÓNIMO, LA BÚSQUEDA DE GITHUB NO PUEDE ENUMERAR EL PLANO EN NINGUNA DE LAS DOS FORMAS, Y UN ÍNDICE WEB GENERAL RECUPERA LO QUE GITHUB ENTIERRA PERO RETIENE LO QUE GITHUB YA BORRÓ. HAY QUE CRUZAR LOS DOS ÍNDICES Y RESOLVER CADA SLUG CON `ls-remote`. NINGUNO DE LOS DOS, POR SÍ SOLO, ES UN CENSO !!!***
+
+### Los cuerpos de licencia, y DOS resultados que corrigen reglas publicadas ayer
+
+| Repo | Bytes | sha256 | Veredicto |
+|---|---|---|---|
+| `Alpha-Park/…tariff-calculator-skill` | **1.138** | `22808a3fce50` | **TECHO MIT ROTO.** El pase 40 publicó 1.062-1.128 B sobre 21 cuerpos. **Banda nueva: 1.062-1.138 B.** Causa: el concedente es `GenPark Inc. (https://www.genpark.ai …` — **un nombre con URL dentro**, exactamente el mecanismo de **T85** |
+| `Alpha-Park/…embedded-carbon-accounting-skill` | **643** | `36caa28497d7` | **TRUNCADA.** 419 B por DEBAJO del suelo histórico. **Ningún nombre propio puede quitar 419 B: T85 no lo explica y no debe intentarlo** |
+| `jndunlap/cbam-api` | 1.071 | `b8b907273523` | MIT entera |
+| `heyramzi/cbam-data-plugin` | **1.071** | `28de605ac175` | **COLISIÓN DE BYTES con la anterior: mismo recuento, sha distinto, concedentes distintos** (`John N. Dunlap` 2024 vs `R SOCIETY SASU` 2026) |
+| `greencalculus/…-demo` | 1.070 | `187aa8962b05` | MIT entera |
+| `maxjvjohansson/carbon-border-tool` | 1.070 | `021c81c49e33` | MIT entera |
+| `DanceNitra/cbam-agent` | 1.067 | `f2c001dc594a` | MIT entera |
+| `virbahu/carbon-border-tax-calc` | 1.069 | `06f8a4586d0b` | MIT entera (celda de granja) |
+| `kaimeter/kaimeter` | **11.343** | `5f8fde5f1552` | Apache-2.0, `APPENDIX=1`, **−14 B** |
+| `ilhanselahattin/stochastic-cbam-engine` | 34.523 | `8486a10c4393` | AGPL-3.0 |
+| `raskolnikov1984/DocumentAnalyserAPI` | 18.092 | `8177f9751321` | GPL-2.0 |
+| `StanzaAPI/cbam-test-data` | 7.088 | `897defc5cb80` | CC0-1.0 (datos) |
+
+### 🟢 La excursión Apache, DIFFEADA en vez de supuesta — y sale UNA sola edición
+
+`kaimeter/kaimeter` mide **11.343 B** contra la constante de la flota **11.357 B**: **−14 B**. `diff` contra el control devuelve **una única línea cambiada** (la 189) y **el recuento de líneas es idéntico (201 = 201)**:
+
+```
+189c189
+<    Copyright [yyyy] [name of copyright owner]      (44 B)
+---
+>    Copyright 2026 Keldrion, LLC                    (30 B)
+```
+
+**11.357 − 44 + 30 = 11.343.** ⇒ **Cierra el paréntesis que abrió `T187` de `energy` 34 por el otro lado.** Allí un **−6 B** se descompuso en **DOS** ediciones de signo opuesto (+1 / −7) y la lección fue que *«el delta no acota ni siquiera el NÚMERO de ediciones»*. **Aquí un −14 B es exactamente UNA edición — y eso tampoco se sabía sin diffear.** La regla sobrevive intacta y ahora está acotada en los dos sentidos: **el delta no predice nada; el `diff` cuesta una llamada.** 🟢 Y es el **segundo control positivo consecutivo de `T175`**: el marcador de posición del concedente está RELLENO, con entidad y año, y el test lo clasifica bien.
+
+### La higiene de las cuentas citadas (instrucción 8: medir la organización entera, tratando `null` explícitamente y cuadrando la suma contra `total_count`)
+
+- **`kaimeter` = 1 repo** → Apache-2.0 ×1. **Suma 1 = `total_count` 1.** El libro mayor del obligado de todo el mundo abierto es **un repositorio de una cuenta de un repositorio**.
+- **`greencalculus` = 17 repos** → **MIT ×8 · CC-BY-4.0 ×8 · SIN LICENCIA ×1**. **Suma 17 = `total_count` 17.** ⇒ **Casi la mitad de la cuenta de un PROVEEDOR va bajo una licencia de CONTENIDO, no de software.** Es el hallazgo de `eForms` del pase 39 («el esquema obligatorio se licencia como contenido») **repetido dentro de una empresa privada y por elección propia**.
+- **`StanzaAPI` = 66 repos** → **SIN LICENCIA ×49 (74 %)** · CC0-1.0 ×12 · MIT ×4 · `NOASSERTION` ×1. **Suma 66 = `total_count` 66.** ⇒ **Peor higiene medida en toda la serie de patrocinadores de esta KB:** el pase 40 midió **FAO 45 %** y **Linux Foundation 58 %** sin concesión usable y concluyó que *«el prestigio del patrocinador no predice la higiene»*. **Esto lo extiende hacia abajo: sin patrocinador tampoco, y es peor.**
+
+## 2026-12-06 — cuadragésimo pase — **la banda MIT rompió por los DOS extremos la predicción que `energy` 33 publicó MENOS DE UNA HORA ANTES («el suelo MIT no baja»): 21 cuerpos leídos, banda 1.062-1.128 B, y SIETE grupos de colisión de bytes con `sha256` distinto, DOS de ellos de TRES cuerpos**
 
 **La medición, hecha por bytes el 2026-12-05 con dos controles positivos canónicos exactos** (`apache/.github` = **11.357 B `c71d239df917`**; `expressjs/express` = **1.249 B `95a5762890e5`**), más un **control de fichero vacío** (`printf '' | sha256sum` = `e3b0c44298fc…`).
 
