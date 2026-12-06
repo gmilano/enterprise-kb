@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 🏗️ Repos fundacionales — Enterprise
@@ -4666,3 +4666,55 @@ El art. 10 de la Directiva (UE) 2023/970 no pide una brecha: pide la parte **inj
 **(6) EL PUNTERO SALTA DE FAMILIA — primera confirmación cruzada del detector del pase 38.** `open-contracting/software-development-handbook` tiene `LICENSE.md` de **190 B**: el título, el copyright y **la URL de CC-BY-4.0**. El detector que el pase 38 construyó sobre Apache (738 B frente a 9.007 B) **dispara igual sobre Creative Commons y en la talla más pequeña vista.** ⇒ **Generalícese: si el cuerpo no cabe, no hay concesión acreditada, cualquiera que sea la familia.**
 
 **(7) LA SONDA DE 17 NOMBRES, SIN CAMBIOS Y SUFICIENTE.** Este pase no necesitó ningún nombre nuevo: los cuatro «sin licencia» del lado oferente y los dos del lado comprador lo están **bajo los diecisiete**. `LICENSE.md` fue necesario una vez (el puntero de 190 B) y `LICENSE.txt` dos (los dos OpenProcurement) — **sin esos dos nombres, el toolkit de contratación más importante en abierto del mundo se publicaría aquí como «sin licencia».**
+
+## Cuadragésimo pase, 2026-12-06 — **el sustrato de la declaración de deforestación: aquí SÍ hay un stack abierto maduro y permisivo, y por primera vez en esta KB el problema no es que falte código sino que el DATO está en otro continente que el DEBER**
+
+**Lo que cambia respecto de los treinta y nueve pases anteriores.** Esta KB ha cerrado pase tras pase con «no hay sustrato abierto del artefacto». **Aquí lo hay, y es grande**: la FAO, a través de `openforis`, publica una plataforma geoespacial de **238 ★** y una cadena de recolección de datos de campo de 22 a 60 ★, todo MIT; el **Forest Data Partnership** publica **Whisp**, el motor de cribado de riesgo por parcela, **MIT, 44 ★, 26 forks**; y **AgStack** (Linux Foundation) publica el par de captura y validación del lado exportador. **El hueco no está en el motor: está en el libro mayor del obligado y en la licencia de las piezas que acuñan identidad.**
+
+### Capa 1 — Motor de cribado por parcela (el núcleo del plano)
+
+| Repo | Licencia (bytes leídos) | Por qué está en el sustrato | ★ |
+|---|---|---|---|
+| [forestdatapartnership/whisp](https://github.com/forestdatapartnership/whisp) | **MIT** (1.064 B `466c206a8aa2`) | **La pieza central del plano.** Entra la geometría, sale el análisis por parcela contra las capas globales de bosque. ⚠️ **El concedente es `Copyright (c) 2023 lecrabe`** — un alias personal de GitHub, no la FAO ni el Partnership | 44 |
+| [forestdatapartnership/whisp-app](https://github.com/forestdatapartnership/whisp-app) | **MIT** (1.069 B `d53a76b7e8d9`) | La aplicación sobre el motor. **Concedente: *Open Foris*** — la institución, a diferencia del repo anterior | 10 |
+| [forestdatapartnership/whisp-plugin](https://github.com/forestdatapartnership/whisp-plugin) | **MIT** (1.064 B `7396efb10da1`) | Plugin de QGIS: envía las geometrías seleccionadas a la API. **Concedente: `jo-spek`** — un TERCER concedente dentro del mismo producto | 2 |
+| [forestdatapartnership/whisp-dashboards](https://github.com/forestdatapartnership/whisp-dashboards) | ⚠️ **SIN LICENCIA** en los 17 nombres | Los cuadros de mando del mismo producto, **sin concesión acreditada**, 25 MB de código | 8 |
+
+⇒ ⚠️ **CUATRO REPOS DE UN SOLO PRODUCTO, CUATRO ESTADOS DE CONCESIÓN: dos alias personales, una institución y nada.** Para un entregable que incorpore Whisp, la pregunta «¿a quién le pido permiso?» tiene **tres respuestas distintas y una laguna**, y el perfil del propietario lo confirma: **`forestdatapartnership` = 6 repos → 3 MIT, 1 Apache-2.0, 2 SIN LICENCIA (33 % sin concesión usable)**.
+
+### Capa 2 — Recolección de datos de campo (FAO / Open Foris)
+
+| Repo | Licencia (bytes leídos) | Por qué está en el sustrato | ★ |
+|---|---|---|---|
+| [openforis/sepal](https://github.com/openforis/sepal) | **MIT** (`license.txt`, 1.077 B `fabe2f4f9c9e`) | **El repo más estrellado de todo el plano.** Plataforma en la nube para procesar imagen satelital sin infraestructura propia: es donde se ejecuta el análisis que sostiene una DDS | 238 |
+| [openforis/collect-earth-online](https://github.com/openforis/collect-earth-online) | **MIT** (1.065 B `31f54c7b589b`, concedente **FAO**, 2016-2021) | Interpretación visual de imagen en navegador, multiusuario. La pieza de **verificación humana** del dato de parcela | 60 |
+| [openforis/collect-earth](https://github.com/openforis/collect-earth) | **MIT** (1.067 B `14682852b747`) | El equivalente de escritorio, para trabajo sin conectividad estable | 51 |
+| [openforis/arena](https://github.com/openforis/arena) | **MIT** (1.067 B `0d48b586a09f`) | Gestión de inventarios y cuestionarios de campo. **Commit del propio 2026-12-05** | 28 |
+| [openforis/collect-mobile](https://github.com/openforis/collect-mobile) | **MIT** (`LICENSE.txt`, 1.076 B `68399a5ec05c`) | Captura en Android **sin conexión**, que es la condición real de la parcela de pequeño productor | 22 |
+| [openforis/collect](https://github.com/openforis/collect) | 🔴 **LA API DICE `MIT`. NO HAY FICHERO.** | Véase **T84**: el *badge* de GitHub informa `spdx_id=MIT`, `key=mit`, y **ninguno de 27 nombres de fichero probados en la raíz de `master` devuelve 200**, mientras `README.md` sí resuelve. La **única** concesión escrita es una frase del README: *«Collect and the rest of the Open Foris tools follow the MIT License»* | 59 |
+
+### Capa 3 — Captura y validación del lado exportador (AgStack / TechnoServe / EFI)
+
+| Repo | Licencia (bytes leídos) | Por qué está en el sustrato | ★ |
+|---|---|---|---|
+| [agstack/inatrace-backend](https://github.com/agstack/inatrace-backend) | **MPL-2.0** (16.726 B `3f3d9e0024b1`) | Seguimiento y trazabilidad de cadenas agrícolas, el componente con licencia real de INATrace. **Commit del 2026-12-04.** MPL-2.0 es copyleft débil por fichero: **aísla bien, pero no es permisivo** | 12 |
+| [agstack/tracefoodchain](https://github.com/agstack/tracefoodchain) | **Apache-2.0 canónico** (11.357 B `c71d239df917`, **byte a byte igual al control**) | App/webapp Flutter para trazar bienes a lo largo de cadenas de producción alimentaria. **La pieza mejor licenciada de la capa** | 4 |
+| [EuropeanForestInstitute/whimo-backend](https://github.com/EuropeanForestInstitute/whimo-backend) | **MIT** (1.077 B `1ee16d03782f`, concedente **EFI**) | El backend de WHIMO, la app de seguimiento origen-destino del European Forest Institute. Acompañan [`whimo`](https://github.com/EuropeanForestInstitute/whimo) (**MIT**, `LICENCE`, 1.076 B `207e67110b13`) y [`whimo-android`](https://github.com/EuropeanForestInstitute/whimo-android) (**MIT**, 1.079 B `2d3881c935c6`) | 2 |
+| [GEOS-EUDR-RepoHub/Metadatabase-Geodata-EUDR](https://github.com/GEOS-EUDR-RepoHub/Metadatabase-Geodata-EUDR) | **MIT** (1.128 B `f91d6ba75f8e`, concedentes **Thünen-Institute**, Freitas Beyer, Köthke) | Catálogo con metadatos de los conjuntos geoespaciales de bosque y materias primas relevantes para el EUDR. **Es el índice de insumos del plano, y lo publica un instituto federal alemán** | 2 |
+
+### Los ceros del sustrato, medidos y dichos como ceros
+
+- 🔴 **`openforis/opensarkit` (55 ★): el fichero `LICENSE` existe, responde HTTP 200 y tiene CERO BYTES** — `sha256` = `e3b0c44298fc…`, que es **exactamente el hash de la cadena vacía**, comprobado contra `printf '' | sha256sum`. Véase **T84**.
+- 🔴 **`agstack/asset-registry` (10 ★): SIN LICENCIA.** Es el registro que, según su propia descripción, recibe un polígono y devuelve **un identificador único alfanumérico de 16 caracteres**. **Es la única pieza del mundo abierto que podría impedir que la misma parcela de pequeño productor se declare dos veces a dos clientes distintos** (Receta 105) — y no tiene concesión. Su frontal [`asset-registry-fe`](https://github.com/agstack/asset-registry-fe) tampoco.
+- 🔴 **`openforis/geoid` (2 ★) y `openforis/geoid-ui` (1 ★): el primero SIN LICENCIA** en los 17 nombres. ⚠️ **Conflicto resuelto por medición:** una fuente secundaria afirmaba que *«el código de `openforis/geoid` está bajo licencia Apache»*. **No hay fichero de licencia. La fuente estaba equivocada**, y el `geoid-ui` sí es MIT: **dos mitades, dos estados.**
+- 🔴 **`agstack/inatrace` (4 ★): el meta-repo que enlaza backend, frontend, móvil y blockchain NO tiene licencia**, mientras sus tres componentes (`-backend`, `-frontend`, `-mobile`) son **MPL-2.0**. **El índice del producto no está concedido; las partes sí.**
+- 🔴 **`initiative-online-print/eudr-iop-standard-exchange-format` (9 ★): SIN LICENCIA.** Es la especificación y los ejemplos del **formato de intercambio EUDR-X** que un sector industrial se dio a sí mismo. ⇒ **Replica T169 de `energy` 32 y T79 del pase 39 en una tercera variante: aquí el esquema no lo publica el regulador sin licencia, lo publica el SECTOR sin licencia.**
+- **`openforis/accuracy-assessment` (22 ★): SIN LICENCIA** en los 17 nombres — el módulo de evaluación de exactitud, que es justo lo que hace defendible una cifra ante un inspector.
+
+### El perfil de concesión de las tres organizaciones, medido entero (una llamada cada una)
+
+- **`openforis` = 53 repos → 26 MIT · 20 SIN LICENCIA · 4 `NOASSERTION` · 1 GPL-3.0 · 1 CC-BY-SA-4.0 · 1 Apache-2.0.** ⇒ **24 de 53 (45 %) sin concesión acreditada**, y entre ellos los de **55 ★ y 22 ★**.
+- **`agstack` = 45 repos → 15 Apache-2.0 · 11 SIN LICENCIA · 7 EUPL-1.2 · 4 MPL-2.0 · 4 MIT · 1 `NOASSERTION` · 1 GPL-3.0 · 1 CC-BY-SA-4.0 · 1 CC-BY-4.0.** ⇒ **sólo 19 de 45 (42 %) son permisivos**, 11 no tienen concesión y **7 son EUPL-1.2, copyleft europeo fuera del conjunto permisivo**.
+- **`forestdatapartnership` = 6 repos → 3 MIT · 2 SIN LICENCIA · 1 Apache-2.0.**
+
+⇒ **ESTO EXTIENDE T176 DE `energy` 33 A UN TERCER TIPO DE PATROCINADOR Y EL RESULTADO NO MEJORA.** Aquel pase midió un consorcio **Horizon** (59 % sin concesión usable) y concluyó que *«el código de un proyecto Horizon no es sustrato componible por defecto»*. Aquí los patrocinadores son **la FAO** (45 % sin concesión) y **la Linux Foundation** (58 % no permisivo). ⇒ **CORRÍJASE LA REGLA HACIA ARRIBA: EL PRESTIGIO DEL PATROCINADOR NO PREDICE LA HIGIENE DE LA CONCESIÓN, EN NINGÚN TIPO DE PATROCINADOR. MÍDASE LA ORGANIZACIÓN COMPLETA SIEMPRE QUE SE CITEN DOS REPOS DE LA MISMA CUENTA — cuesta una llamada con `user:ORG` y `--jq` sobre `license.spdx_id`, y OJO: hay que tratar el `null` explícitamente, porque un `// "SIN-LICENCIA"` ingenuo descarta en silencio justo las filas que importan** (error cometido y corregido en este pase: la primera suma dio 33 de 53).

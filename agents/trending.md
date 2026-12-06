@@ -1,14 +1,37 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 📈 Agentes trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-05 — trigesimonoveno pase (latest) — **el plano del aviso de licitación: la única capa agéntica con cobertura de las CUATRO regiones es UNA GRANJA DE UN SOLO DUEÑO —38 repos del plano, DIECISÉIS creados el mismo día— y la oferta genuina son SIETE repos de 0-1 ★ con CUATRO sin ningún fichero de licencia**
+## 2026-12-06 — cuadragésimo pase (latest) — **el plano de la declaración de deforestación: el deber aplica en VEINTICUATRO DÍAS, la única implementación completa del canal obligatorio es AGPL con puerta comercial de pago, y el stack del lado productor es MIT y suma UNA estrella entre sus dos mitades**
+
+**Doce agentes/herramientas reales, verificados por bytes el 2026-12-05.** Nueve MIT, uno Apache-2.0 **truncado**, uno **AGPL-3.0 + comercial**, uno sin licencia. Controles positivos clavados: `apache/.github` **11.357 B `c71d239df917`**, `expressjs/express` **1.249 B `95a5762890e5`**.
+
+⚠️ **LA ADVERTENCIA PRIMERO, PORQUE CAMBIA LA LECTURA DE LA TABLA: la asimetría de este plano no es de cobertura, es de CONCESIÓN Y DE LADO.** La herramienta del **obligado** (el importador europeo que presenta la DDS) es la más estrellada, la más completa y **la única con un negocio detrás**: `mfrntic/eudr-api-client`, 24 ★, **AGPL-3.0 con licencia comercial de pago**. Las herramientas del **productor** (el que tiene el dato de la parcela y **no tiene ninguna obligación legal**) son MIT, están completas como par —captura en campo sin conexión más portal de validación— y tienen **1 ★ y 0 ★**. Véase T82.
+
+| Agente / herramienta | Licencia (bytes leídos) | Qué hace de este plano | ★ |
+|---|---|---|---|
+| [mfrntic/eudr-api-client](https://github.com/mfrntic/eudr-api-client) | ⚠️ **AGPL-3.0 + comercial** (`LICENCE.md` 2.391 B `82501a4dd4c0`; API: `NOASSERTION`) | Librería Node.js contra el sistema de información EUDR/TRACES — **el canal obligatorio, completo** | 24 |
+| [bruno-portfolio/agrobr-mcp](https://github.com/bruno-portfolio/agrobr-mcp) | **MIT** (1.062 B `0ccbc03bb2d8`) | MCP de datos agrícolas brasileños con **deforestación e incendios de INPE**; CEPEA, CONAB, IBGE, B3 | 31 |
+| [4bdullatif/eudr-php-client](https://github.com/4bdullatif/eudr-php-client) | **MIT** (1.067 B `6ea847e75a77`) | Cliente PHP de la API EUDR **con WS-Security** | 13 |
+| [julio-collazos/EudrGisAuditor](https://github.com/julio-collazos/EudrGisAuditor) | **MIT** (1.071 B `a8fe6f0b470a`) | Valida y limpia la geometría **antes** de presentarla | 3 |
+| [joakimja/Eudr.Traces.ApiClient](https://github.com/joakimja/Eudr.Traces.ApiClient) | **MIT** (1.065 B `f355b447f057`) | Conector .NET para EUDR/TRACES con seguridad | 2 |
+| [agstack/TerraTrac-field-app](https://github.com/agstack/TerraTrac-field-app) | **MIT** (1.079 B `17748cd3c313`, *AgStack Foundation*) | Captura de parcela **sin conexión**: punto si <4 ha, polígono si >4 ha; csv y geojson | 1 |
+| [agstack/TerraTrac-validator-portal](https://github.com/agstack/TerraTrac-validator-portal) | **MIT** (1.070 B `dd89b9aa72e2`, *TechnoServe*) | Sube parcelas, **riesgo vía API de WHISP**, informe para el exportador | 0 |
+| [giovanninocera/eudr-plot-screening](https://github.com/giovanninocera/eudr-plot-screening) | **MIT** (1.072 B `f64b02471bf8`) | GeoJSON dentro, banderas de riesgo por parcela y materia prima fuera (Whisp + GEE) | 0 |
+| [danielberhane/forest-carbon-mcp](https://github.com/danielberhane/forest-carbon-mcp) | **Apache-2.0 truncado** (9.717 B `d540e20b2e56`, `APPENDIX`=0) | MCP sobre **24 años de Global Forest Watch**, 165+ países | 0 |
+| [albertolozada/deforestation-hotspots-colombia](https://github.com/albertolozada/deforestation-hotspots-colombia) | **MIT** (1.077 B `354ff1fc4c2a`) | Agrupamiento de deforestación en Amazonía y Chocó colombianos vía `gis-mcp` | 0 |
+| [Keremozdemirra/eudr-scope-mcp](https://github.com/Keremozdemirra/eudr-scope-mcp) | **MIT** (1.071 B `ef2479910217`) | ⚠️ **MARCADO POR EL DETECTOR.** Anexo I por código CN, fechas, riesgo de país como MCP y CLI | 0 |
+| [CaioEstrella/desmatamento-amazonia](https://github.com/CaioEstrella/desmatamento-amazonia) | ⚠️ **SIN LICENCIA** (17 nombres) | Riesgo de deforestación en la Amazonía Legal: LightGBM, I de Moran, HDBSCAN, SHAP | 1 |
+
+⛔ **Y LO QUE NO SE TABULA, QUE ES LA LECCIÓN DE MÉTODO DEL PASE:** el par `deforestation monitoring machine learning` da **34 / 2**, y **LAS DOS respuestas por encima de 10 ★ son celdas de una granja**: `Beckybams` tiene **57 repos, 50 creados el 2025-05-26, de 3 a 29 KB, ninguno con licencia, todos entre 35 y 54 ★**. **El detector de granjas de esta flota llevaba «0 ★» en su firma; esta granja lleva estrellas.** Véase **T83**.
+
+## 2026-12-05 — trigesimonoveno pase — **el plano del aviso de licitación: la única capa agéntica con cobertura de las CUATRO regiones es UNA GRANJA DE UN SOLO DUEÑO —38 repos del plano, DIECISÉIS creados el mismo día— y la oferta genuina son SIETE repos de 0-1 ★ con CUATRO sin ningún fichero de licencia**
 
 **Ocho agentes/herramientas reales, verificados por bytes el 2026-12-05.** Cuatro MIT (los cuatro normalizan exacto), uno **ISC**, y **cuatro sin ningún fichero de licencia bajo ninguno de los 17 nombres de la sonda**. Sobre los 8 medidos, **la mitad no tiene concesión acreditada**.
 

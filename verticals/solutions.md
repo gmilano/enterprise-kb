@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 🏭 Verticales de partida — Enterprise
@@ -2016,3 +2016,35 @@ ProzorroUKR/openprocurement.api     :   Copyright [yyyy] [name of copyright owne
 **La frontera común de las cinco, y es la que vende.** Las cinco sirven **al comprador**. `credere` es la única que mira al oferente, y mira a su **financiación**, no a su oferta. **No hay ninguna plataforma abierta del lado de la empresa que licita**: ni gestión del expediente de oferta, ni biblioteca de respuestas reutilizables, ni control de admisibilidad antes del envío, ni calendario de plazos preclusivos. **El ERP no lo cubre:** se re-verificó este pase que Odoo cubre el ciclo **compra** (RFQ, pedido, aprobaciones multinivel) y que lo de licitación llega **por módulos de terceros** sobre Odoo 11/13, y que ERPNext se queda en solicitud de material + RFQ + cotización de proveedor, **sin módulo formal de licitación**. ⇒ **Decimoquinta confirmación consecutiva de que no hay ERP abierto que cubra el artefacto del plano** — y la primera en que el hueco no está en el ERP sino en que **todo el open source del plano se escribió para el lado que publica, no para el lado que responde**.
 
 ⚠️ **Nota de concesión, y aquí es favorable por una vez:** el núcleo (OpenProcurement, Apache-2.0) y la cadena OCDS (BSD-3-Clause / MIT) **permiten una capa agéntica propietaria encima sin discusión alguna**. Es la capa de plataforma **mejor licenciada** que ha catalogado esta KB desde el pase 35. **El riesgo no está en la licencia del código: está en los dos ficheros que no la tienen** (`OpenDataServices/cove`, 46 ★, el validador) **y en el titular en blanco del fork de producción.**
+
+## Cuadragésimo pase, 2026-12-06 — **la capa de plataforma de la declaración de deforestación: la DECIMOSEXTA comprobación consecutiva NO encuentra ausencia, y eso es noticia — el ERP abierto SÍ cubre el artefacto de este plano, con CINCO módulos, y los cinco son PROPIETARIOS sobre el núcleo abierto**
+
+**Por qué este pase rompe una serie.** Quince pases consecutivos de esta KB han cerrado con la misma frase: *«no hay ERP abierto que cubra el artefacto del plano»*. **La decimosexta comprobación da un resultado distinto y más incómodo: la cobertura existe, es abundante, y está del otro lado de la licencia.** El catálogo de aplicaciones de Odoo ofrece **al menos cinco módulos EUDR** para las versiones 18, 19 y 20, y uno de ellos implementa el canal obligatorio completo.
+
+| Módulo / plataforma | Base | Concesión | Qué cubre del plano |
+|---|---|---|---|
+| `hoa_eudr_compliance` (Odoo 20) | Odoo | ⚠️ **Odoo Proprietary License (OPL-1)** | **El canal completo y la pieza más avanzada que se localizó en cualquier plataforma:** **TRACES API V4** — presentar, **enmendar dentro de 72 horas**, retirar y refrescar declaraciones, con los servicios web **SOAP oficiales firmados con WS-Security** |
+| `mn_eudr` (Odoo 19) | Odoo Community **y** Enterprise | ⚠️ **OPL-1** | Trazabilidad por productor, **cribado a través de Whisp y Global Forest Watch**, y API REST. Su ficha declara las fechas **30-dic-2026** y **30-jun-2027** |
+| `eudr_kvs` (Odoo 20) | Odoo | ⚠️ **OPL-1, 199 USD** (incluye un «EUDR Lite» gratuito) | Declaraciones de diligencia debida para importadores y comerciantes |
+| `sprintit_eudr` (Odoo 18) · `cerevantix_eudr_deforestation_due_diligence` (Odoo 18) | Odoo | ⚠️ **Catálogo propietario** | Diligencia debida de deforestación sobre el ciclo de compra |
+| [`francodesystems/sourevo-odoo`](https://github.com/francodesystems/sourevo-odoo) | Odoo 17-20 | 🔴 **SIN LICENCIA** en los 17 nombres | **El único que está en GitHub**, y es un *shim*: conecta Inventario y Compras de Odoo con **Sourevo**, un servicio comercial que es quien realmente posee las credenciales y presenta la DDS a TRACES por su API oficial. ⚠️ **Odoo Online no puede instalar módulos con código Python**, así que exige instancia propia |
+
+⇒ ***!!! LA LECTURA CORRECTA DE LA SERIE, Y CORRIGE CÓMO ESTA KB HA ESTADO CONTANDO: «no existe» y «existe pero no es componible» son hallazgos DISTINTOS y la KB los había estado fundiendo en el mismo renglón. Aquí el artefacto regulado SÍ está implementado sobre el ERP abierto más implantado del mundo, y la barrera no es técnica ni de madurez: es que el modelo OPEN-CORE de Odoo empuja justo este módulo al lado propietario del catálogo. Para un engagement, eso no cierra la puerta — la cambia de sitio: no hay que ESCRIBIR el conector, hay que decidir si se COMPRA uno a 199 USD, se licencia OPL-1, o se construye propio contra la API publicada. !!!***
+
+### Lo instalable y permisivo que SÍ existe, con su frontera dicha
+
+- **`agstack/tracefoodchain`** (**Apache-2.0 canónico**, 11.357 B `c71d239df917`, 4 ★, commit del 2026-12-01): app y webapp Flutter para trazar bienes a lo largo de la cadena alimentaria. **Es la plataforma mejor licenciada del plano y la que permite capa propietaria encima sin discusión.**
+- **INATrace** — el backend ([`agstack/inatrace-backend`](https://github.com/agstack/inatrace-backend), 12 ★, commit del 2026-12-04) es **MPL-2.0** (16.726 B `3f3d9e0024b1`): copyleft débil por fichero, **aísla bien pero no es permisivo**. ⚠️ **Y el meta-repo que lo presenta como producto ([`agstack/inatrace`](https://github.com/agstack/inatrace)) NO TIENE LICENCIA**, igual que una fuente lo describe como *«100 % open-source»*: **la descripción comercial y los bytes del índice no concuerdan.**
+- **WHIMO**, del European Forest Institute: [`whimo`](https://github.com/EuropeanForestInstitute/whimo) (**MIT**, `LICENCE` 1.076 B `207e67110b13`), [`whimo-backend`](https://github.com/EuropeanForestInstitute/whimo-backend) (**MIT** 1.077 B `1ee16d03782f`) y [`whimo-android`](https://github.com/EuropeanForestInstitute/whimo-android) (**MIT** 1.079 B `2d3881c935c6`). App de seguimiento origen-destino desplegable por cada organización.
+- **El par del lado exportador**, que es el entregable más barato del plano: [`agstack/TerraTrac-field-app`](https://github.com/agstack/TerraTrac-field-app) (**MIT**, captura **sin conexión**, punto si <4 ha y polígono si >4 ha) + [`agstack/TerraTrac-validator-portal`](https://github.com/agstack/TerraTrac-validator-portal) (**MIT**, riesgo vía **API de WHISP** e informe para el exportador). ⚠️ **Concedentes DISTINTOS en cada mitad** (*The AgStack Foundation* y *TechnoServe*): para componer el producto hay que pedir permiso **dos veces, a dos entidades**.
+
+### Los ceros de la capa de plataforma, medidos
+
+- **ERPNext: no se localizó ningún módulo EUDR.** La búsqueda dirigida devolvió exclusivamente material de Odoo. ⇒ **Hueco declarado, no ausencia probada.**
+- **Dolibarr** aparece sólo como ERP abierto genérico, **sin contenido EUDR**.
+- **No existe ningún módulo EUDR de código abierto para ningún ERP.** El único que está en una forja (`sourevo-odoo`) **no tiene licencia** y además delega el acto regulado en un SaaS de pago. ⇒ **Decimosexta confirmación de que el acto de cumplimiento no es componible desde abierto — pero por primera vez en esta KB el motivo es la LICENCIA DEL MÓDULO, no la inexistencia del módulo.**
+- ⚠️ **Conflicto de fuente resuelto por medición, y es contra una institución del propio plano:** el listado de herramientas del **European Forest Institute** describe **WHISP** como *«free … but proprietary (not open-source)»*. **Es falso:** [`forestdatapartnership/whisp`](https://github.com/forestdatapartnership/whisp) tiene `LICENSE` **MIT de 1.064 B `466c206a8aa2`**, leído hoy. El informe de geolocalización del propio EFI (dic-2025) **sí** lo describe como abierto. ⇒ **La misma institución se contradice entre dos de sus publicaciones, y la que está en su página de herramientas —la que un cliente leería primero— es la equivocada. NO SE CITE UN LISTADO DE HERRAMIENTAS COMO FUENTE DE LICENCIA: CUESTA UN `curl` COMPROBARLO.**
+
+### La frontera común, y es la que vende
+
+**Las plataformas abiertas de este plano sirven al PRODUCTOR y al EXPORTADOR: captura de parcela, validación de geometría, cribado de riesgo, trazabilidad de lote.** Ninguna sirve al **obligado**: **no hay plataforma abierta que lleve el libro mayor de las declaraciones de un operador europeo** —el expediente por lote, el número de referencia recibido, su asociación al despacho aduanero (**C716**), la cadena de números de referencia heredados de los proveedores aguas arriba, ni el vencimiento de la obligación de conservar. **Ese registro es exactamente lo que los cinco módulos de Odoo venden, y lo venden propietario.** ⇒ **El hueco limpio no es el motor de riesgo (existe, es MIT, es de la FAO): es EL LIBRO MAYOR DEL OBLIGADO** (Receta 104).

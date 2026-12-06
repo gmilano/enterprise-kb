@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 🧩 Patrones de composición — Enterprise
@@ -5276,3 +5276,67 @@ El art. 5 (banda antes de la entrevista) y la SB 642 californiana (banda como **
 - **El entregable no es un motor, es un inventario de dependencias con fecha:** para cada integración del cliente que lea datos federales de contratación, **qué endpoint usa, qué lo sustituye y cuándo**. Quien no sabe contra qué canal escribió su integración no puede planificar su migración.
 - ⚠️ **Antes de usar esto en una propuesta, y es la advertencia que más importa de la receta:** **no se logró confirmar en fuente autorizada la fecha de cese de FPDS ni el endpoint que lo sustituye.** La única fuente que daba una fecha concreta (24-feb-2026) **contiene marcadores `[VERIFY]` sin resolver en su propio texto, incluido el del endpoint**. **Verifíquese en los anuncios de SAM.gov y en acquisition.gov antes de comprometer un alcance.** Lo que sí se sostiene: *FAR Case 2026-001* es **propuesta, no norma final**, y el consejo de la FAR enmendó el texto de desviación de la Parte 9 el **17-nov-2026** para soportar el traslado de los registros de integridad desde FAPIIS/CPARS a SAM.gov.
 - **Y la pieza reutilizable que sí es permisiva y sí está viva:** `pipeworx-io` cubre el canal estadounidense con `mcp-gsa-elibrary` y `mcp-ny-procurement`, **pero son piezas de granja** (Receta 98, punto 3). **Para Norteamérica el entregable es la conciliación y el calendario, no un servidor MCP más.**
+
+## Receta 102 — **La due diligence de la concesión y del lado, antes de prometer cualquier alcance de deforestación** (el error que invalida las cuatro recetas siguientes)
+
+**Cuatro comprobaciones, media jornada, antes de escribir una sola línea de propuesta.** Este plano tiene dos trampas que no se ven desde la lista de repositorios.
+
+1. **¿De qué LADO está el cliente?** El obligado por el Reglamento (UE) 2023/1115 es **quien pone el producto en el mercado de la UE**, no quien lo produce. Si el cliente es un importador europeo, necesita el **libro mayor de declaraciones** y no existe en abierto. Si el cliente es un exportador o una cooperativa de Brasil, Indonesia, Costa de Marfil o Colombia, **no tiene obligación legal propia** —la tiene su comprador— y lo que necesita es **capacidad de producir el dato de parcela**, que sí existe en abierto y es MIT. **Son dos productos distintos y dos compradores distintos** (T82).
+2. **🔴 LA TRAMPA DE LICENCIA, Y ES LA CARA:** el único cliente completo del canal obligatorio, [`mfrntic/eudr-api-client`](https://github.com/mfrntic/eudr-api-client) (24 ★), es **AGPL-3.0 con licencia comercial alternativa de pago** (`LICENCE.md` 2.391 B `82501a4dd4c0`), y la API de GitHub lo informa como `NOASSERTION`. Sus «Additional Terms» activan el copyleft **por acceso en red**: *«whether via distribution or via network access (e.g., Software as a Service)»*. ⇒ **UN SaaS MULTICLIENTE DE PRESENTACIÓN DE DDS CONSTRUIDO SOBRE ESA LIBRERÍA OBLIGA A LIBERAR EL CÓDIGO DEL SERVICIO O A COMPRAR LA LICENCIA COMERCIAL. Decídase ANTES de estimar, no después** (Receta 104).
+3. **Compruébese la fecha que aplica al cliente, que no es una sola.** **30-dic-2026** para operadores grandes y medianos; **30-jun-2027** para micro y pequeños. **Y un operador aguas abajo, incluso microempresa, queda cubierto desde el 30-dic-2026** respecto de productos que su proveedor puso en el mercado tras la fecha de aquél.
+4. **Compruébese la clase de riesgo del país de origen, porque decide el esfuerzo.** Implementing Regulation (EU) **2025/1093** (adoptada 22-may-2025, publicada 23-may-2025): **sólo cuatro países de riesgo alto — Bielorrusia, Myanmar, Corea del Norte y Rusia**; todo país no listado es **riesgo estándar** con diligencia debida completa. **Brasil, Indonesia, Malasia y Costa de Marfil son estándar; Ghana es bajo.** ⚠️ **Hay fuentes en conflicto directo sobre EE. UU. (estándar frente a bajo): véase el bloque de Norteamérica en `intel/market.md`, y verifíquese en el Anexo antes de comprometer alcance.**
+
+⚠️ **Y NO SE CITE UN LISTADO DE HERRAMIENTAS COMO FUENTE DE LICENCIA.** El listado del European Forest Institute describe WHISP como *«proprietary (not open-source)»* y **es falso**: su `LICENSE` es MIT, 1.064 B `466c206a8aa2`, leído hoy. Comprobarlo cuesta un `curl`.
+
+## Receta 103 — **El expediente de parcela del lado productor: montar lo que ya es MIT, donde nadie tiene obligación de comprarlo** (LATAM y APAC, y es el entregable de días)
+
+**La tesis.** El stack del productor está completo, es permisivo y está sin usar: **1 ★ y 0 ★ entre las dos mitades**. No hay que construirlo, hay que **integrarlo, traducirlo y operarlo** — y eso es exactamente un servicio, no un producto.
+
+**El cableado concreto:**
+
+```
+[ agstack/TerraTrac-field-app  (MIT, 1.079 B 17748cd3c313) ]
+   captura SIN CONEXIÓN: punto si la parcela <4 ha, polígono si >4 ha; export csv/geojson
+                  ↓  geojson
+[ agstack/TerraTrac-validator-portal  (MIT, 1.070 B dd89b9aa72e2) ]
+   carga masiva + llamada a la API de WHISP + informe para el exportador
+                  ↓  llamada HTTP
+[ forestdatapartnership/whisp  (MIT, 1.064 B 466c206a8aa2, 44★/26 forks) ]
+   análisis por parcela contra capas globales de bosque
+                  ↑  limpieza previa de geometría
+[ julio-collazos/EudrGisAuditor (MIT 1.071 B) · giovanninocera/eudr-plot-screening (MIT 1.072 B) ]
+                  ↑  recolección de campo a escala de cooperativa
+[ openforis/collect-mobile (MIT 1.076 B) · openforis/arena (MIT 1.067 B) ]
+                  ↑  catálogo de capas de insumo
+[ GEOS-EUDR-RepoHub/Metadatabase-Geodata-EUDR (MIT 1.128 B, Thünen-Institute) ]
+```
+
+- **Lo que añade Globant y es defendible como IP:** la **capa de normalización y deduplicación de parcelas** (Receta 105), la traducción al idioma del productor, el flujo de consentimiento del titular del dato, y el empaquetado del informe en el formato que pide el comprador europeo.
+- ⚠️ **Dos concedentes distintos en el par TerraTrac** (*The AgStack Foundation* en la app de campo, *TechnoServe* en el portal): **pídase permiso dos veces**, y revísese que la composición de ambos en un servicio de pago es conforme (MIT lo permite; el punto es documentarlo).
+- ⚠️ **No se use `agstack/asset-registry` ni `openforis/geoid` como dependencia: NO TIENEN LICENCIA** (Receta 105 explica por qué duele).
+
+## Receta 104 — **El libro mayor del obligado, construido limpio contra la API publicada y NO sobre la librería AGPL** (el hueco limpio del plano, y donde está el presupuesto)
+
+**El hueco, medido:** no existe plataforma abierta que lleve la contabilidad de las declaraciones de un operador europeo. Los cinco módulos de Odoo que lo hacen son **propietarios (OPL-1)**; el único en forja pública **no tiene licencia** y delega el acto en un SaaS de pago (véase `verticals/solutions.md`). **Y el único cliente completo del canal es AGPL + comercial.**
+
+**El entregable, y su frontera de licencia es el diseño:**
+
+- **Constrúyase contra la referencia oficial de la API del operador del sistema de información EUDR**, no sobre `mfrntic/eudr-api-client`. La API publicada documenta la emisión del **número de referencia** y del **número de verificación**, y la consulta de estado **por UUID del sistema o por referencia interna propia**. ⚠️ **Dato que decide una arquitectura de sincronización: la recuperación del CONTENIDO completo de una DDS por API ya NO está soportada.** ⇒ **el libro mayor del cliente debe ser la fuente de verdad del contenido; el sistema europeo sólo confirma estado e identificadores. Quien diseñe asumiendo que puede releer sus propias declaraciones del sistema, se equivoca.**
+- **Lo que el libro mayor tiene que modelar, y ningún repo abierto modela:** el expediente por lote; el número de referencia **recibido de cada proveedor aguas arriba** y su encadenamiento; la asociación al despacho aduanero con el **código de documento C716** y el **EORI** registrado; la ventana de **enmienda de 72 horas**; la retirada; y el plazo de conservación.
+- **Para el lenguaje, úsense las piezas permisivas que sí hay:** [`4bdullatif/eudr-php-client`](https://github.com/4bdullatif/eudr-php-client) (**MIT**, 13 ★, **con WS-Security**, que es la parte costosa) o [`joakimja/Eudr.Traces.ApiClient`](https://github.com/joakimja/Eudr.Traces.ApiClient) (**MIT**, .NET). ⇒ **Hay DOS caminos MIT al canal. No hay ninguna necesidad de tocar el AGPL, y ésa es la decisión que más valor aporta en la primera semana del proyecto.**
+
+## Receta 105 — **La defensa contra la doble declaración de la misma parcela: el riesgo que las fuentes del propio sector nombran y que nadie ha implementado**
+
+**El riesgo, nombrado por un estudio de caso del sector de la palma:** la misma parcela de pequeño productor puede declararse **a varios compradores a la vez**, lo que produce **volumen conforme sobredeclarado** — más producto «libre de deforestación» del que la parcela puede físicamente rendir. **Es fraude por agregación, y no lo detecta ninguna de las partes por separado**, porque cada comprador ve su propia cadena.
+
+- **La pieza correcta existe y es la única del mundo abierto:** [`agstack/asset-registry`](https://github.com/agstack/asset-registry) (**10 ★**) recibe un polígono y devuelve **un identificador único alfanumérico de 16 caracteres**, estable para esa geometría; `openforis/geoid` (2 ★) persigue lo mismo con identificadores anónimos. 🔴 **NINGUNO DE LOS DOS TIENE FICHERO DE LICENCIA** bajo los 17 nombres de la sonda. **La defensa estructural del plano no está concedida.**
+- **El entregable, y tiene dos variantes según lo que el cliente acepte:** (a) **registro de identidad de parcela propio** —hash geométrico estable más resolución de solapamientos— operado por Globant como servicio neutral entre compradores; o (b) **colaboración de licencia con AgStack** para obtener una concesión escrita sobre `asset-registry` y construir encima. ⇒ **La variante (b) cuesta un correo y vale más que la (a). Hágase primero.**
+- **El indicador que delata el problema sin acceso a datos de terceros:** área declarada conforme por materia prima y municipio **frente al** área plantada conocida del mismo municipio. **Cuando el numerador supera al denominador, hay doble declaración en alguna parte**, y ése es un informe vendible a un comprador europeo con exposición reputacional.
+
+## Receta 106 — **El expediente único que sirve al EUDR y al Lacey Act a la vez: el entregable norteamericano, y es de consolidación, no de construcción** (Norteamérica)
+
+**Norteamérica no es un mercado de cumplimiento EUDR: es un mercado de EXPORTADORES alcanzados por el cumplimiento de su cliente.** Un exportador estadounidense de madera o pulpa que vende a un importador europeo grande **trabaja contra el 30-dic-2026 aunque él mismo sea pequeño y aunque no sea sujeto obligado.** A la vez, sus importaciones están sujetas al **Lacey Act**, con declaración de planta (**PPQ Form 505** o su equivalente electrónico vía **ACE**), cuya **Fase VI (oct-2024)** añadió líneas HTS de productos terminados y mobiliario antes exentos y cuya **Fase VII está prevista para 2026**.
+
+- **Las dos normas hacen PREGUNTAS DISTINTAS sobre el MISMO registro.** **Lacey pregunta si la tala fue LEGAL. El EUDR pregunta si la tierra fue deforestada después del 31-dic-2020, y exige geolocalización para probarlo.** ⇒ **El expediente de parcela que satisface al EUDR contiene ya casi todo lo que Lacey necesita; el recíproco NO es cierto, porque Lacey no pide geometría.**
+- **El entregable es un expediente único con dos vistas** —una por norma— sobre un solo modelo de datos de origen, más el inventario de qué líneas HTS entran en Fase VII. **No es un motor nuevo: es consolidación de dos cumplimientos que el cliente está pagando dos veces.**
+- ⚠️ **Antes de usar esto en una propuesta:** la clase de riesgo de EE. UU. bajo 2025/1093 **está en conflicto entre fuentes** (una dice estándar para madera, otra bajo) y **no se resolvió en este pase**; las cifras de sanción Lacey divergen entre fuentes; y la fecha de Fase VII **no se verificó en APHIS**. **Verifíquese en el Anexo del reglamento y en APHIS antes de comprometer alcance.**

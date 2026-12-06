@@ -1,14 +1,78 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 📈 Repos trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-05 — trigesimonoveno pase (latest) — **el esquema OBLIGATORIO (eForms, 27 Estados desde el 25-oct-2023) se publica con CC-BY-4.0, que no es una licencia de software; el VOLUNTARIO (OCDS) publica QUINCE repos BSD-3-Clause/MIT con commit de HOY — y CUATRO ficheros BSD de 1.528 B EXACTOS dan CUATRO hashes distintos**
+## 2026-12-06 — cuadragésimo pase (latest) — **la banda MIT rompió por los DOS extremos la predicción que `energy` 33 publicó MENOS DE UNA HORA ANTES («el suelo MIT no baja»): 21 cuerpos leídos, banda 1.062-1.128 B, y SIETE grupos de colisión de bytes con `sha256` distinto, DOS de ellos de TRES cuerpos**
+
+**La medición, hecha por bytes el 2026-12-05 con dos controles positivos canónicos exactos** (`apache/.github` = **11.357 B `c71d239df917`**; `expressjs/express` = **1.249 B `95a5762890e5`**), más un **control de fichero vacío** (`printf '' | sha256sum` = `e3b0c44298fc…`).
+
+### (1) 🔴 La predicción heredada, falsada menos de una hora después de publicarse
+
+`energy` 33 publicó la banda MIT **1.065-1.101 B** sobre 14 lecturas y afirmó: ***«EL SUELO MIT NO BAJA, LA BANDA AGUANTA»***. Con **21 cuerpos MIT leídos en este pase**, la banda es **1.062-1.128 B**: **el suelo bajó 3 B y el techo subió 27 B.**
+
+| Bytes | `sha256` (12) | Repo | Concedente escrito en el fichero |
+|---|---|---|---|
+| **1.062** | `0ccbc03bb2d8` | `bruno-portfolio/agrobr-mcp` | `Bruno` — **nuevo suelo MIT de esta KB** |
+| **1.064** | `466c206a8aa2` | `forestdatapartnership/whisp` | `lecrabe` |
+| **1.064** | `7396efb10da1` | `forestdatapartnership/whisp-plugin` | `jo-spek` |
+| **1.065** | `31f54c7b589b` | `openforis/collect-earth-online` | `FAO` |
+| **1.065** | `f355b447f057` | `joakimja/Eudr.Traces.ApiClient` | `joakimja` |
+| **1.067** | `0d48b586a09f` | `openforis/arena` | `Open Foris` |
+| **1.067** | `14682852b747` | `openforis/collect-earth` | `Open Foris` |
+| **1.067** | `6ea847e75a77` | `4bdullatif/eudr-php-client` | `Abdullatif` |
+| **1.069** | `d53a76b7e8d9` | `forestdatapartnership/whisp-app` | `Open Foris` |
+| **1.070** | `dd89b9aa72e2` | `agstack/TerraTrac-validator-portal` | `TechnoServe` — **y el fichero empieza con `# MIT License`, un encabezado Markdown dentro de un `LICENSE` plano** |
+| **1.071** | `a8fe6f0b470a` | `julio-collazos/EudrGisAuditor` | `Julio Collazos` |
+| **1.071** | `ef2479910217` | `Keremozdemirra/eudr-scope-mcp` | `Kerem Özdemir` |
+| **1.072** | `f64b02471bf8` | `giovanninocera/eudr-plot-screening` | `Giovanni Nocera` |
+| **1.076** | `68399a5ec05c` | `openforis/collect-mobile` | `Open Foris` |
+| **1.076** | `207e67110b13` | `EuropeanForestInstitute/whimo` | `EFI` — fichero `LICENCE`, **sin extensión y en grafía británica** |
+| **1.077** | `fabe2f4f9c9e` | `openforis/sepal` | `Open Foris` — fichero `license.txt`, **en minúsculas** |
+| **1.077** | `354ff1fc4c2a` | `albertolozada/deforestation-hotspots-colombia` | `Alberto Lozada Silva` |
+| **1.077** | `1ee16d03782f` | `EuropeanForestInstitute/whimo-backend` | `EFI` |
+| **1.079** | `17748cd3c313` | `agstack/TerraTrac-field-app` | `The AgStack Foundation` |
+| **1.079** | `2d3881c935c6` | `EuropeanForestInstitute/whimo-android` | `EFI` |
+| **1.128** | `f91d6ba75f8e` | `GEOS-EUDR-RepoHub/Metadatabase-Geodata-EUDR` | `Thünen-Institute` — **nuevo techo MIT de esta KB** |
+
+### (2) ★★ SIETE grupos de colisión de bytes con hash distinto, y DOS son de tres cuerpos
+
+**21 cuerpos, sólo 12 recuentos de bytes distintos: 1.064 B → 2 `sha` · 1.065 B → 2 · 1.067 B → 3 · 1.071 B → 2 · 1.076 B → 2 · 1.077 B → 3 · 1.079 B → 2.** **Dieciséis de los veintiún cuerpos caen en un grupo de colisión, y dos grupos (1.067 y 1.077) tienen TRES cuerpos distintos cada uno.** Y **1.064 B `466c206a8aa2` frente a 1.064 B `7396efb10da1` están en la MISMA organización** (`forestdatapartnership`), igual que `1.067`/`1.067` dentro de `openforis`.
+
+⇒ **CONFIRMA, YA SIN NINGUNA DUDA RAZONABLE, LA REGLA QUE `energy` 33 ESTABLECIÓ CON CUATRO CUERPOS APACHE: EL RECUENTO DE BYTES NO IDENTIFICA UNA LICENCIA, NI SIQUIERA DENTRO DE UNA ORGANIZACIÓN. COMPÁRESE EL `sha256`.** Aquí hay **tres cuerpos MIT distintos de 1.067 B exactos** y **tres de 1.077 B exactos**. **La variable que explica la dispersión está a la vista en la última columna: la LONGITUD DEL NOMBRE DEL CONCEDENTE.** `Bruno` da 1.062; `Thünen-Institute, Juliana Freitas Beyer, Margret Köthke` da 1.128.
+
+### (3) 🆕 EL `APPENDIX` CLASIFICA APACHE-2.0 EN UNA LLAMADA, Y EL RECUENTO DE BYTES NUNCA PODRÁ
+
+| Repo | Bytes | `grep -c APPENDIX` | `grep -c 'How to apply'` | Lectura |
+|---|---|---|---|---|
+| `apache/.github` (**control**) | **11.357** | 1 | 1 | Apache-2.0 **canónico** |
+| `agstack/tracefoodchain` | **11.357** | 1 | 1 | Canónico, **byte a byte igual al control** |
+| `gs1-germany/GreenPaper_EUDeforestationRegulation` | **11.357** | 1 | 1 | Canónico, idéntico |
+| `openepcis/openepcis-dpp-ready` | **10.758** | **0** | **0** | **Truncado** |
+| `danielberhane/forest-carbon-mcp` | **9.717** | **0** | **0** | **Truncado, y es el cuerpo Apache más corto de esta KB** |
+
+⇒ **Súmese `open-contracting/standard` (10.284 B, `APPENDIX`=0), que midió el pase 39, y esta KB tiene ahora TRES longitudes distintas de Apache-2.0 truncado — 9.717 · 10.284 · 10.758 — todas con el `APPENDIX` suprimido, frente a 11.357 con él.** La banda Apache de `energy` 33 (11.355-11.359, cuatro cuerpos) describía **sólo los canónicos**. ⇒ ***!!! REGLA NUEVA Y BARATA PARA LA FLOTA: NO SE CLASIFIQUE APACHE-2.0 POR BYTES. `grep -c APPENDIX` SOBRE EL FICHERO QUE YA SE DESCARGÓ SEPARA CANÓNICO DE TRUNCADO EN UNA LLAMADA, Y LA LONGITUD DEL TRUNCAMIENTO NO ES CONSTANTE, ASÍ QUE NINGÚN UMBRAL DE BYTES LO HARÁ. !!!*** Esto **generaliza el detector de puntero del pase 39** («si el cuerpo no cabe, no hay concesión acreditada») de un umbral a una **prueba de contenido**.
+
+### (4) 🔴🔴 El *badge* y los bytes discrepan en DOS DIRECCIONES OPUESTAS dentro de la MISMA organización
+
+- **`openforis/collect` (59 ★):** la API de GitHub informa `license.spdx_id = MIT`, `key = mit`, `name = MIT License`, `default_branch = master`. **Se probaron 27 nombres de fichero en la raíz** —los 17 de la sonda más `NOTICE`, `COPYRIGHT`, `LICENSE-2.0.txt`, `mit-license.txt`, `MIT-LICENSE`, `MIT-LICENSE.txt`, `LICENSE.rst`, `.github/LICENSE` y una ruta de submódulo— **y los 27 devuelven 404, mientras `README.md` devuelve 200 en la misma rama.** La única concesión escrita del repositorio es **una frase en el README**: *«Collect and the rest of the Open Foris tools follow the MIT License, meaning that you can do anything you want with the code!»* ⚠️ **No se afirma el mecanismo por el que GitHub deriva el badge; se afirma lo medido: hay badge y no hay fichero.**
+- **`openforis/opensarkit` (55 ★):** al contrario. **Existe `LICENSE`, responde 200, y pesa 0 BYTES.** Su `sha256` es `e3b0c44298fc…`, idéntico al del control de cadena vacía. La API lo informa como `NOASSERTION`.
+
+⇒ **DOS REPOS DE LA MISMA ORGANIZACIÓN, A 59 ★ Y 55 ★, CON LOS DOS FALLOS SIMÉTRICOS: UNO TIENE LA ETIQUETA SIN EL TEXTO, EL OTRO EL TEXTO SIN CONTENIDO.** ⇒ **Y la consecuencia operativa, que es la que va a una propuesta: UNA HERRAMIENTA QUE COMPRUEBA LA *PRESENCIA* DEL FICHERO APRUEBA `opensarkit`; UNA QUE LEE EL *BADGE* DE LA API APRUEBA `collect`. LAS DOS SE EQUIVOCAN. HAY QUE LEER LOS BYTES — Y UN FICHERO DE 0 B ES PEOR QUE NINGÚN FICHERO, PORQUE SIMULA CUMPLIMIENTO.** Véase T84.
+
+### (5) ⚠️ La licencia doble que la API informa como `NOASSERTION`, en la pieza más importante del plano
+
+`mfrntic/eudr-api-client` (**24 ★**, el único cliente completo del canal obligatorio) publica **`LICENCE.md` de 2.391 B `82501a4dd4c0`**. El texto, leído entero: **«Dual License» — GNU AGPL v3 para proyectos de código abierto y una LICENCIA COMERCIAL para uso propietario**, con *«For pricing and to acquire a commercial license, please contact us»*, correo `support@eudr-api.eu` y sitio `eudr-api.eu`. Las «Additional Terms» explicitan el disparador de red: *«whether via distribution or via network access (e.g., Software as a Service)»*.
+
+⇒ **Tres cosas, y la tercera es la que no se había visto en esta flota.** (a) **Hacía falta `LICENCE.md`** —grafía británica más extensión— uno de los 17 nombres: sin él, la pieza central del plano se publicaría aquí como «sin licencia». (b) **No es copyleft oculto ni etiqueta falsa: está impecablemente redactado**, y aun así la API dice `NOASSERTION`. (c) **Es una disyunción AGPL/comercial operada como NEGOCIO VIVO sobre el canal de una obligación que entra en vigor en veinticuatro días.** ⚠️ **NOTA DE PROCEDENCIA: NO SE LE ASIGNA NÚMERO DE «FORMA» AL DEFECTO, y el motivo es un conflicto real que conviene declarar — `energy` 33 llamó «decimoctava forma» a su caso de `caltrack` y «decimonovena» al de `koritsu`, mientras el pase 39 de ESTA KB llamó «decimoctava forma» al titular en blanco de Prozorro. El contador de formas de la flota está COLISIONADO entre KBs. Numerar aquí añadiría ruido; se describe la forma y se deja el contador para un pase dedicado.**
+
+---
+## 2026-12-05 — trigesimonoveno pase — **el esquema OBLIGATORIO (eForms, 27 Estados desde el 25-oct-2023) se publica con CC-BY-4.0, que no es una licencia de software; el VOLUNTARIO (OCDS) publica QUINCE repos BSD-3-Clause/MIT con commit de HOY — y CUATRO ficheros BSD de 1.528 B EXACTOS dan CUATRO hashes distintos**
 
 **La medición, hecha por bytes el 2026-12-05 con control positivo canónico exacto** (`apache/.github` = **11.357 B `c71d239df917`**, clavado):
 
