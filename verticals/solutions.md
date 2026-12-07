@@ -2107,3 +2107,31 @@ ProzorroUKR/openprocurement.api     :   Copyright [yyyy] [name of copyright owne
 ⚠️ **Y el aterrizaje en el ERP/HRIS, que es donde empieza el *leaver* de verdad:** la KB ya tiene [`frappe/hrms`](https://github.com/frappe/hrms), [`horilla/horilla-hr`](https://github.com/horilla/horilla-hr), [`orangehrm/orangehrm`](https://github.com/orangehrm/orangehrm) y [`odoo/odoo`](https://github.com/odoo/odoo). **El evento «esta persona se va» nace en el HRIS, no en el IdP** — y hoy viaja por SCIM (estado) en vez de por SSF (señal). **El patrón nuevo está cableado en `compose/patterns.md` de este pase.**
 
 ⚠️ **Trampa de nomenclatura que hay que registrar aquí:** censar `SSF` en una KB enterprise devuelve **`SuccessFactors`** (el HRIS de SAP). Es un homónimo **especialmente peligroso en esta vertical** porque SuccessFactors *sí* es el sistema donde nace el *leaver*: el ruido cae **dentro del tema correcto**. El censo válido es `shared signals` / `CAEP`.
+
+## Puerta 18 — las verticales del DEBER QUE OBLIGA AL PRODUCTOR (pase 44, 2026-12-07) — **el único plano de esta KB en el que personalizar un ERP ajeno CONVIERTE AL INTEGRADOR EN SUJETO OBLIGADO**
+
+**El giro que hace a esta vertical distinta de las 43 anteriores:** en todas ellas «partir de algo que ya funciona y poner agentes encima» era una decisión de **arquitectura**. Aquí es una decisión de **responsabilidad legal**. En España, la AEAT extiende la obligación de **declaración responsable al autodesarrollo**: si el sistema de facturación es propio o desarrollado a medida, **el usuario actúa como productor** — y quien lo escribió responde del encadenado, de la inalterabilidad y del registro de eventos. ⇒ 🔴 **Personalizar el módulo de facturación de un Odoo para un cliente español no es «añadir una vertical»: es ASUMIR UN DEBER REGULATORIO. Esto cambia el contrato, no sólo el diseño.**
+
+### Las plataformas reales de este plano, verificadas
+
+| Plataforma / módulo | Licencia (cuerpo leído) | ★ | Push | Rama | Qué es, y qué asume quien lo toca |
+|---|---|---|---|---|---|
+| [`Dolibarr/dolibarr`](https://github.com/Dolibarr/dolibarr) + [`garacil/verifactu`](https://github.com/garacil/verifactu) | 🔴 **GPL-3.0** (`COPYING` **33.587 B** / `121ec2ad8885`, cabecera leída: *«Version 3, 29 June 2007»*) | 23 | 2026-11-05 | `main` | **El módulo VERI\*FACTU para Dolibarr.** La ruta ERP más directa del deber español — y **copyleft fuerte**: el módulo contamina la distribución del conjunto. |
+| [`francodesystems/odoo-verifactu-mcp`](https://github.com/francodesystems/odoo-verifactu-mcp) | ✅ **MIT** (**1.098 B** / `8ac95886a0b5`) | 0 | 2026-11-14 | `main` | ★★★ **El ÚNICO puente agente↔ERP del plano: expone el estado Veri\*Factu y SII de un Odoo a un agente, en MIT.** Cero estrellas y es la pieza arquitectónicamente más valiosa de la vertical. |
+| [`Vorstieg/registrierkasse`](https://github.com/Vorstieg/registrierkasse) | ⚠️ **SIN LICENCIA** (GitHub `NONE`) | 9 | 2026-05-23 | ⚠️ **`18.0`** | Caja registradora **conforme a la RKSV austríaca construida sobre Odoo**. Vivo, útil, y **sin licencia** ⇒ no empotrable. Su rama por defecto es una versión de Odoo, no `main`. |
+| [`SMEWebify/WebErpMesv2`](https://github.com/SMEWebify/WebErpMesv2) | ⚠️ **LGPL-3.0** (`master/LICENSE` **7.652 B** / `e3a994d82e64`) | **229** | **2026-12-07** | ⚠️ **`WEM-2.0`** | ERP/MES abierto para chapa, mecanizado y moldes, de presupuesto a factura. **Empujado el día de este pase.** LGPL ⇒ enlazable, no empotrable sin ceder el módulo. |
+| [`A-Trust/RKSV`](https://github.com/A-Trust/RKSV) | ✅ **MIT** (**1.064 B** / `c72b11e254d9`) | 25 | 2026-11-04 | `main` | **El prestador ACREDITADO publica su interfaz en MIT.** Lo que publica es cómo HABLAR con el estatuto, nunca el estatuto. |
+| [`Odoo-Austria/odoo-addons`](https://github.com/Odoo-Austria/odoo-addons) | ⚠️ **SIN LICENCIA** (GitHub `NONE`) | 13 | ⛔ **2019-09-24** | ⚠️ **`10.0`** | Localización austríaca de Odoo. **Muerta desde 2019, sobre Odoo 10.** Se registra para que nadie la proponga: la RKSV cambió y esto no. |
+
+### 🔴 La conclusión de vertical, y es incómoda
+
+**No existe un ERP abierto que traiga el deber del productor resuelto en ninguna de las seis jurisdicciones medidas.** Lo que existe son **módulos de localización**, y su estado es el peor de los posibles para un integrador:
+
+- la ruta ERP más completa (`garacil/verifactu`, Dolibarr) es **GPL-3.0**;
+- la segunda (`Vorstieg/registrierkasse`, Odoo/RKSV) **no tiene licencia**;
+- la localización austríaca oficiosa está **muerta desde 2019**;
+- y la única pieza **MIT** que une agente y ERP tiene **cero estrellas**.
+
+⇒ 🟢 **Decimonovena confirmación consecutiva de que NO HAY ERP ABIERTO DE UTILITY/FISCAL completo** — y la primera vez que la causa es identificable con precisión: **el módulo que cumple el deber es exactamente el módulo que el fabricante del ERP comercializa como extensión de pago en cada país, porque es el único que exige mantenimiento normativo continuo.** Odoo, Dolibarr y sus pares venden la localización fiscal precisamente porque el deber **caduca y se renumera**, y eso no se regala.
+
+⚠️ **Trampa de nomenclatura que hay que registrar aquí, y es doble en este plano:** censar `SII` en una KB enterprise devuelve el **Servicio de Impuestos Internos de Chile** (y en `repos/foundations.md:2346` ya estaba, con el núcleo DTE chileno **AGPL-3.0**), no el *Suministro Inmediato de Información* español; y censar `TSE` devuelve el **Tribunal Superior Eleitoral de Brasil**, no la *Technische Sicherheitseinrichtung* alemana. **Los dos homónimos caen DENTRO del dominio fiscal correcto**, que es lo que los hace peligrosos: el ruido no se distingue por el tema. Los censos válidos son `KassenSichV` / `TR-03153` para Alemania y `suministro inmediato informacion` para España.

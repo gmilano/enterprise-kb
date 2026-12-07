@@ -4200,3 +4200,69 @@ La tendencia dominante de 2026 en enterprise es agéntica — **Gartner citado c
 ⇒ **Puesto sobre la Puerta 17, eso significa una cosa concreta:** se están desplegando agentes con credenciales delegadas **en una capa de identidad que no sabe revocar**. Lo que esta KB midió hoy —**9.700★ en herramientas para *no tener que* revocar frente a 38★ en implementaciones que revocan de verdad**— no es una curiosidad de ecosistema: **es la deuda técnica que la ola agéntica va a cobrar en 2027.**
 
 ⚠️ **Dato de adopción que NO uso para decidir nada, y digo por qué:** las cifras de «agentes en producción» de 2026 son irreconciliables entre sí (una encuesta citada con >120.000 respondientes da **8,6 %**; otro informe da **45 %**). **Muestras y definiciones distintas; no promedio fuentes que no miden lo mismo.**
+
+## Puerta 18 — la tendencia del DEBER QUE OBLIGA AL PRODUCTOR (pase 44, 2026-12-07) — tendencias 101-106: el año en que la pregunta dejó de ser **«¿quién revoca el acceso, y en cuánto tiempo?»** y pasó a ser **«¿y si el sujeto obligado no es mi cliente, sino YO, por haberle escrito el programa?»**
+
+> **Nota de numeración:** el pase 43 introdujo subsecciones sin numerar bajo `## Puerta 17`. Este pase **restaura la secuencia numerada** (el máximo previo era **100**, del pase 42) y sigue usando el encabezado de puerta. Las tendencias de este pase son **101-106** y se grepan con `^### Tendencia [0-9]+`.
+
+### Tendencia 101 — El sujeto obligado se desplazó del que USA el software al que lo ESCRIBE, y los dos relojes ya divergen tres años
+
+**El hecho, y es el que estructura el plano.** En España la obligación de los **productores y comercializadores** de sistemas informáticos de facturación venció el **29 de julio de 2025** — nueve meses después de la entrada en vigor de la **Orden HAC/1177/2024**. La obligación de los **usuarios** se ha aplazado **tres veces**:
+
+| Norma | Obligación del USUARIO | Obligación del PRODUCTOR |
+|---|---|---|
+| RD 1007/2023 + Orden HAC/1177/2024 | — | **2025-07-29** |
+| **RD 254/2025** (de 1 de abril) | 2026-01-01 sociedades / 2026-07-01 resto | sin cambio |
+| **RDL 15/2025** | 2027-01-01 sociedades / 2027-07-01 resto | **sin cambio** |
+| **RDL 43/2026** (BOE de 2026-11-25) | **2028-10-06, para todos** | **sin cambio** |
+
+⇒ **La brecha entre los dos deberes es hoy de 3 años y 2 meses, y se ha ensanchado en cada aplazamiento.** 🟢 **Y la consecuencia comercial es la que nadie está diciendo: el proveedor de software español lleva 16 MESES en incumplimiento potencial mientras su cliente lee en la prensa que «Verifactu se aplazó».** El aplazamiento que todo el mercado celebró **no era el suyo**.
+
+★★★ **Y el multiplicador: la AEAT extiende la declaración responsable al AUTODESARROLLO — si el sistema es propio o a medida, el usuario actúa como productor.** Para una consultora esto invierte la relación: **entregar un sistema de facturación a medida transfiere el deber a quien lo construyó.** Confirmación primaria del plazo del usuario leída en la propia AEAT (`disposición final primera del RDL 43/2026`: los obligados *«deberán tener adaptados sus SIF antes del 6 de octubre de 2028»*); el plazo del productor, en **fuentes secundarias concordantes** (ver `1078-G2`).
+
+### Tendencia 102 — Puerta 18: la capa abierta cubre toda FUNCIÓN y ningún ESTADO, y el cociente es 953×
+
+**Medido, no supuesto.** Capa del FORMATO (lo que la norma *especifica*): `CFDI` **1.552** · `Factur-X` **780** · `verifactu` **390** · `NFe` **137** = **2.859**. Capa de la ACREDITACIÓN (lo que la norma *confiere*), siete términos en cinco jurisdicciones: `declaracion responsable software` **1** · `proveedor autorizado certificacion` **1** · `plateforme dematerialisation partenaire` **1** · `homologacion controlador fiscal` **0** · `software facturacion autorizado SII` **0** · `immatriculation DGFiP` **0** · `TSE Zertifizierung Kasse` **0** = **3**. **Cociente 953×.**
+
+★★★ **Lo decisivo es la atribución de los tres, porque ninguno ES una acreditación: `xkproject/HistoricoDeclaracionesResponsables` la REGISTRA, `Kinedu/cfdi-pac` la CONSUME, `Tevasoft/pa-connect` la SIMULA.** Tres jurisdicciones, tres mecanismos legales distintos, tres repositorios, y **las tres únicas relaciones posibles con un estatuto que no se puede tener**. Nadie coordinó eso: es estructural.
+
+🟢 **ENUNCIADO DE LA PUERTA 18, Y ES EL QUE SE HEREDA: el código abierto implementa cualquier FUNCIÓN que una norma especifique y no puede sostener ningún ESTADO que una norma confiera. La frontera de la capa abierta no es la licencia (Puerta 14), ni el consentimiento (Puerta 15), ni el número de saltos de la revocación (Puerta 17): es si lo que la ley exige es algo que un repositorio puede SER.** Un estatuto no se bifurca.
+
+⇒ **REGLA DE ALCANCE, y sustituye a la pregunta habitual:** no se pregunte *«¿hay código abierto para esto?»*. Pregúntese **«¿lo que la norma exige es una FUNCIÓN o un ESTADO?»**. Si es función, el código existe y es gratis — no se cobre por escribirlo. Si es estado, **no existe y no puede existir** — y ahí está todo el margen.
+
+### Tendencia 103 — Seis formas de cerrar el mismo deber, y la de Norteamérica va en sentido contrario
+
+El mismo deber —*que el programa que emite facturas sea inalterable y acreditable*— se cierra de **seis maneras distintas**, y el precio de admisión varía de **0 €** a **10 millones de pesos**:
+
+1. **AUTODECLARACIÓN** (España): el productor redacta una *declaración responsable*. Coste 0. **La capa abierta responde: 390 repos.**
+2. **CERTIFICACIÓN DE UN MÓDULO SEPARADO** (Alemania): se certifica la **TSE** contra **BSI TR-03153**; ★★ **el software de caja NO recibe certificación oficial alguna — el propio BSI no lo certifica**, sólo debe cumplir AO, KassenSichV y GoBD. Certificado ~8 años, caduca. **Censo: `kassensichv` 22, `TR-03153` 3.**
+3. **PRESTADOR ACREDITADO** (Austria, RKSV): y el acreditado publica **su interfaz** en MIT (`A-Trust/RKSV`).
+4. **INMATRICULACIÓN DEL OPERADOR** (Francia): *Plateforme Agréée* (ex-PDP) inmatriculada por la DGFiP, con pruebas de interoperabilidad. **≈155 PA a 2026-10-13.** Recepción obligatoria **desde 2026-09-01**; emisión y *e-reporting* para PyME y microempresa **2027-09-01**.
+5. **AUTORIZACIÓN DEL PROVEEDOR CON PISO DE CAPITAL** (México, PAC): requisitos del **Anexo 1-A de la RMF**, opinión de cumplimiento positiva, **capital social ≥ 10 M MXN** ⚠️(secundaria), vigencia **2 ejercicios** renovable (reglas 2.7.2.3 / 2.7.2.4 RMF 2026), **obligación de ofrecer una app de CFDI gratuita**, aviso de cese con **30 días** de antelación, **y revocaciones del SAT en julio de 2026**.
+6. ★★★ **CERTIFICACIÓN QUE PAGA EL ESTADO** (EE. UU., SST *Certified Service Provider*): **24 estados miembros a octubre de 2026** (23 plenos + Tennessee asociado) **y los estados pagan al CSP** por el cálculo y la presentación del vendedor cualificado.
+
+🔴 **LA INVERSIÓN, Y ES EL HALLAZGO REGIONAL DEL PASE: en cinco de las seis formas el productor PAGA por ser admitido; en la sexta el ESTADO PAGA AL ADMITIDO.** Norteamérica, que en este plano no tiene deber federal de formato y parecía el hueco, resulta ser **la única jurisdicción medida donde la acreditación es una línea de ingreso.** ⇒ **El «hueco» de Norteamérica era un error de pregunta: se buscaba un DEBER y lo que hay es un MERCADO.**
+
+### Tendencia 104 — LATAM lidera la capa agéntica de este plano por 18,5×, y es la primera vez en esta KB
+
+**Techo agéntico por región, medido:** LATAM **278★** (`codespar/mcp-dev-latam`, **MIT**, servidores MCP de comercio latinoamericano: Pix, NF-e, banca, fiscal) · EMEA **15★** (`Frihet-io/frihet-mcp`, MIT, empujado el día de este pase) · APAC **1★** (`jinny-han/mcp-korea-fiscal`, MIT, **y es de datos fiscales públicos, no de acreditación**) · Norteamérica **0** en la capa del deber.
+
+**18,5× a favor de LATAM.** ⇒ 🟢 **Y la explicación no es madurez de IA, es madurez del DEBER: LATAM lleva veinte años con factura electrónica obligatoria y documentos fiscales estructurados, de modo que ya existía el sustrato que un agente puede leer. EMEA está construyendo ahora el sustrato que LATAM da por hecho.** Esto **invierte el patrón habitual de esta flota**, en el que LATAM es el hueco declarado. Aquí LATAM es la referencia y EMEA el rezagado — y el calendario lo confirma: Brasil está en **año de prueba** (CBS **0,9 %** / IBS **0,1 %**, sin recaudación efectiva para quien cumple las obligaciones accesorias) mientras España aplaza al **2028-10-06**.
+
+### Tendencia 105 — El escáner de licencias se equivoca en los dos sentidos, y los dos errores tienen signo opuesto
+
+**Dos hallazgos del mismo pase que se cierran mutuamente.**
+
+- **Falso RECHAZO:** `gflohr/e-invoice-eu` (394★, tercero del plano) es **WTFPL v2** (654 B / `f38cd98c1bf7`). Concede **más** que MIT y es **inutilizable en compras**: sin aprobación OSI, **sin cláusula de exclusión de garantía**, sin concesión de patente, y GitHub la informa `NOASSERTION` ⇒ el build se detiene. **394★ de código conforme a EN 16931 descartados por REDACCIÓN, no por derechos.**
+- **Falso PERMISO:** la regla `1075-R1` de esta flota (CC-BY-NC y Fair Source sobre código) describe el error contrario: el escáner las cuenta como «con licencia» y **el build pasa**.
+- **Y el caso que engaña al que SÍ lee:** `ArceeDev/verifactu-mcp` es **Business Source License 1.1** y **su cuerpo contiene las palabras «Apache License»**, porque la BSL nombra dentro de sí la licencia en la que se convertirá en su *Change Date*. Un `grep` de familia sobre el cuerpo clasifica al revés.
+
+⇒ 🟢 **`1078-R5`: `license.spdx_id` falla en AMBAS direcciones con signos opuestos, y leer el cuerpo con `grep` de familia introduce un TERCER error. Sólo valen los PARÁMETROS leídos.** ★★ **Octava forma de la taxonomía: MIDE (*METERS*) — el permiso condicionado a que el tráfico pase por la pasarela del licenciante. Taxonomía completa: CONCEDE · APUNTA · COMPLEMENTA · PROHÍBE · NOMBRA · DESENCAJA · TOPA · MIDE.** La forma MIDE es además un problema de **confidencialidad antes que de licencia**: un agente fiscal cuyo tráfico atraviesa infraestructura de un tercero expone datos del cliente.
+
+### Tendencia 106 — Donde el deber obliga al programa, el copyleft se concentra en el producto y lo permisivo en el cálculo
+
+**El patrón, con la frontera medida con precisión en España:** lo que **remite a la AEAT** es AGPL (`mdiago/VeriFactu` 341★; `invopop/gobl.es.verifactu`, ambos **34.523 B / `8486a10c4393`** idénticos byte a byte). Lo que **calcula la huella y valida el XML** es MIT (`josemmo/Verifactu-PHP` 112★; `ldiazcuadrado/verifactu-python`). **La licencia no sigue la dificultad técnica: sigue la presencia de PRODUCTO.**
+
+⇒ **Confirmación directa de `T212` de `energy-kb` en una industria distinta: lo que se licencia contra el comercio es lo que tiene USUARIOS, no lo que tiene valor técnico.** Y el corolario de compra es el mismo que `energy-kb` llamó *«tomar del medio de la distribución»*: el conjunto permisivo del plano suma **1.091★** en cuatro jurisdicciones sin un solo copyleft.
+
+🟢 **Dato de continuidad entre industrias, el primero de la flota: `emiliopm/verifactu` lleva Apache-2.0 de 11.357 B / `c71d239df917`, el MISMO hash que `GreenButtonAlliance/OpenESPI-GreenButton-Java` del pase 36 de `energy-kb`.** El Apache canónico queda fijado con **dos testigos en dos industrias**. Úsese como patrón de referencia en lugar de volver a deducirlo.

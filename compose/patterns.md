@@ -5507,3 +5507,73 @@ El art. 5 (banda antes de la entrevista) y la SB 642 californiana (banda como **
 | **EMEA** | **DORA art. 28(8)**: estrategias de salida **probadas**; GDPR art. 17; Data Act art. 29(1) → **2027-01-12** | Con fecha, el único de los cuatro | **117** completa: el encargo mejor formado |
 | **APAC** | **APRA CPS 234**, que alcanza a **activos gestionados por terceros**; CPS 230 desde 2025-07-01 | 🔴 **«promptly»** (sólo fuentes secundarias) | **119** primero: en perímetro de terceros, caducar es más barato que negociar CAEP |
 | **LATAM** | **Chile Ley 21.719**, derecho de supresión, respuesta en **30 días** prorrogables | ⚠️ **Vigente 2026-12-01, con postergación aprobada SIN publicar** (2027-10-15 vs. 2027-12-01) | **117** vendida como **preparación**, no como cumplimiento |
+
+## Puerta 18 — recetas del DEBER QUE OBLIGA AL PRODUCTOR (pase 44, 2026-12-07)
+
+**La regla de diseño de la que salen las cuatro recetas:** separar en la arquitectura **lo que es FUNCIÓN** (encadenado, huella, XML, QR, remisión — hay código abierto permisivo para todo) **de lo que es ESTADO** (declaración responsable, inmatriculación, autorización, acreditación — no hay código y no puede haberlo). **La frontera entre las dos no es técnica: es el límite del entregable.** Todo lo que Globant puede automatizar está a un lado; todo lo que Globant puede FACTURAR como servicio está al otro.
+
+### Receta 120 — El núcleo permisivo multi-jurisdicción: cubrir ES + FR + DE + MX sin tocar un copyleft (Global)
+
+**El problema:** un cliente con operación en varios países pide «cumplimiento de facturación». La tentación es partir de la pieza más estrellada de cada país — y en tres de los cuatro eso mete AGPL o GPL en el producto.
+
+**El cableado, con licencias leídas byte a byte:**
+
+1. **Capa de documento europeo** — [`horstoeko/zugferd`](https://github.com/horstoeko/zugferd) (449★, **MIT** 1.066 B / `abae7cb87036`) como generador/lector de Factur-X · ZUGFeRD · XRechnung. Es la mayor pieza MIT del plano.
+2. **Capa de validación** — [`ZUGFeRD/mustangproject`](https://github.com/ZUGFeRD/mustangproject) (507★, **Apache-2.0** 18.096 B / `ba98dd76bda1`, **con concesión de patente**) como el único validador que dice *sí/no* contra EN 16931. **Es la pieza que no hay que reescribir** y la única del plano con patente.
+3. **Capa España (encadenado + remisión AEAT)** — [`josemmo/Verifactu-PHP`](https://github.com/josemmo/Verifactu-PHP) (112★, **MIT** 1.125 B / `f5c59094976d`). 🔴 **NO `mdiago/VeriFactu` (341★): es AGPL-3.0 y es la trampa por estrellas de este plano.**
+4. **Capa País Vasco** — [`NemonInvocash/verifactu-php`](https://github.com/NemonInvocash/verifactu-php) (9★, **MIT** 1.083 B / `b4b214b7cca8`), **la única que cubre VERI\*FACTU y TicketBAI a la vez**. 🔴 NO `Barnetik/tbai-php-lib` (42★, GPL-3.0).
+5. **Capa México** — [`phpcfdi/sat-ws-descarga-masiva`](https://github.com/phpcfdi/sat-ws-descarga-masiva) (200★, **MIT** 1.106 B) + [`eclipxe13/CfdiUtils`](https://github.com/eclipxe13/CfdiUtils) (148★, **MIT** 1.111 B) o [`SAT-CFDI/python-satcfdi`](https://github.com/SAT-CFDI/python-satcfdi) (175★, **MIT** 1.056 B en `license` minúscula) según lenguaje.
+6. **Capa agéntica** — [`francodesystems/odoo-verifactu-mcp`](https://github.com/francodesystems/odoo-verifactu-mcp) (**MIT** 1.098 B) si el sistema de registro es Odoo; [`codespar/mcp-dev-latam`](https://github.com/codespar/mcp-dev-latam) (278★, **MIT** 1.065 B) para el lado LATAM.
+
+**Total: 1.091★ de cobertura permisiva en cuatro jurisdicciones, cero copyleft, una concesión de patente.** ⛔ **Lo que esta receta NO entrega, y hay que decirlo en la propuesta: la declaración responsable, la inmatriculación y la autorización. Ninguna línea de código las produce.**
+
+### Receta 121 — El entregable que sólo Globant puede firmar: el expediente de declaración responsable (EMEA, con foco España)
+
+**Por qué existe esta receta y ninguna otra la cubre:** la obligación del **productor** español venció el **2025-07-29** y **los tres aplazamientos posteriores NO la movieron**; la del **usuario** se fue al **2028-10-06**. Y la AEAT extiende la obligación **al autodesarrollo**: quien construye a medida es productor. ⇒ **Globant, al entregar un sistema de facturación a un cliente español, está del lado del sujeto obligado desde hace 16 meses.**
+
+**El entregable, que es documental y no software:**
+
+1. **Inventario de sistemas de facturación** del cliente, separando los de tercero (declaración responsable ajena, hay que exigirla y archivarla) de los **autodesarrollados** (declaración responsable propia, hay que producirla).
+2. **Matriz de requisitos técnicos → evidencia**: integridad, conservación, **trazabilidad y encadenado**, inalterabilidad, accesibilidad, legibilidad, **registro de eventos**. Una fila por requisito, una prueba por fila.
+3. **Batería de pruebas reproducible** que produce esa evidencia. Aquí sí entra código: `josemmo/Verifactu-PHP` genera la huella y el XML, `ldiazcuadrado/verifactu-python` (**MIT** 1.076 B) valida contra el XSD oficial y el QR.
+4. **Declaración responsable por VERSIÓN**, no por producto — una fuente comercial sostiene que el sistema debe llevarla **por cada versión**, lo que convierte el cumplimiento en un artefacto **de CI/CD**, no de proyecto. ⚠️ **Verifíquese contra el BOE antes de contractualizarlo (ver `1078-G2`).**
+5. **Reconciliador contra el calendario**: el deber del productor está vivo, el del usuario vence en 2028-10-06, y **la factura electrónica B2B del RD 238/2026 vence el mismo día** para los de ≤8 M € (y el 2027-10-06 para los de >8 M €). **Un solo proyecto, dos obligaciones, un único hito final.**
+
+🟢 **Por qué es vendible: es el único entregable del plano que el cliente NO PUEDE COMPRAR HECHO, porque no es un producto — es una afirmación firmada sobre un sistema concreto. Y es exactamente el lado «ESTADO» de la Puerta 18.**
+
+### Receta 122 — Comprar el estatuto en vez de construirlo: la decisión PDP/PAC/CSP (Global, con inversión en Norteamérica)
+
+**La pregunta correcta nunca es «¿podemos implementar el formato?» — el censo dice que sí, 2.859 repos. Es «¿quién va a SOSTENER el estatuto, y cuánto cuesta entrar?».** Las seis formas medidas, con su precio de admisión:
+
+| Jurisdicción | Forma de cierre | Precio de admisión | Decisión por defecto |
+|---|---|---|---|
+| **España** | **Autodeclaración** del productor | **0 €** — se redacta | **CONSTRUIR.** Es la única donde el estatuto es gratis. |
+| **Alemania** | **Certificación de un MÓDULO SEPARADO** (TSE, BSI TR-03153); **el software NO se certifica** | coste de la TSE de un tercero; certificado ~8 años | **INTEGRAR una TSE certificada.** No se certifica el software: no se intente. |
+| **Austria** | Prestador acreditado (RKSV) | coste del prestador | **INTEGRAR** (`A-Trust/RKSV`, MIT, es la interfaz). |
+| **Francia** | **Inmatriculación del OPERADOR** (Plateforme Agréée, ex-PDP, DGFiP) | expediente + **pruebas de interoperabilidad** | **COMPRAR.** Hay **≈155 PA inmatriculadas** (2026-10-13): el mercado ya existe. |
+| **México** | **Autorización del PROVEEDOR** (PAC) | **capital social ≥ 10 M MXN** ⚠️ (fuente secundaria), vigencia 2 ejercicios renovable, **obligación de ofrecer una app CFDI GRATUITA** | **COMPRAR.** El piso de capital excluye al integrador. |
+| **EE. UU.** | **Certified Service Provider del SST** | **lo PAGA EL ESTADO** | ★★★ **EVALUAR SER UNO.** Ver abajo. |
+
+★★★ **La inversión de Norteamérica es la oportunidad escondida del plano.** En las cinco jurisdicciones restantes el productor **paga** por ser admitido. En el **Streamlined Sales Tax** de EE. UU. (24 estados miembros a octubre de 2026 — 23 plenos + Tennessee asociado) **los estados miembros PAGAN al Certified Service Provider** por el cálculo y la presentación del vendedor que cumple los requisitos. ⇒ **Es la única jurisdicción medida donde la acreditación es una LÍNEA DE INGRESO y no un coste de cumplimiento.** El censo de proveedores es corto y conocido (Avalara, TaxCloud, Sovos, AccurateTax, Avior). ⚠️ Las fuentes discrepan entre **24 y 25** estados: confírmese en el *Streamlined Sales Tax Governing Board* antes de modelar.
+
+### Receta 123 — El agente que no puede firmar, y qué se le deja hacer (Global)
+
+**El límite, que es el mismo que esta KB encontró en el pase 24 («un agente no puede firmar») y aquí reaparece con una causa distinta:** en el pase 24 el agente no podía firmar porque no tiene identidad jurídica. **Aquí no puede firmar porque lo que se firma es un ESTATUTO SOBRE UN PROGRAMA, y el agente es parte del programa.** Un sistema no se declara responsable de sí mismo.
+
+**Lo que SÍ se le deja hacer, cableado sobre lo medido:**
+
+1. **Leer el estado de cumplimiento** — `francodesystems/odoo-verifactu-mcp` (MIT) expone estado Veri\*Factu/SII de Odoo; `B2Brouter/b2brouter-mcp` da OAuth **de sólo lectura** (⚠️ sin licencia).
+2. **Preparar y validar el registro** — `ldiazcuadrado/verifactu-python` (MIT) para huella + XSD + QR; `mustangproject` (Apache-2.0) para el veredicto EN 16931. **El agente propone; el validador decide.**
+3. **Reconciliar el inventario de la Receta 121** — leer el parque de sistemas, cruzarlo con las declaraciones responsables archivadas y **listar los huecos**. Es trabajo de lectura masiva y es donde el agente paga.
+4. **Vigilar el calendario multi-jurisdicción** — seis jurisdicciones, fechas que se mueven (España se movió **tres veces**). Un agente con las fechas en un almacén versionado detecta el cambio; un documento no.
+
+⛔ **Lo que NO se le deja hacer, y va en el contrato:** emitir la declaración responsable, firmar la conformidad, declararse PDP/PAC/CSP, ni **decidir** que un registro es conforme. **Y una advertencia de licencia específica para la capa agéntica: `ArceeDev/verifactu-mcp` es Business Source License 1.1 y exige que las llamadas pasen MEDIDAS por la pasarela del licenciante. Un agente de cumplimiento cuyo tráfico fiscal atraviesa la infraestructura de un tercero es un problema de confidencialidad ANTES de ser un problema de licencia.** No se use en un despliegue de cliente.
+
+### Matriz de la Puerta 18 por región (resumen; el detalle está en `intel/market.md`)
+
+| Región | Deber sobre el productor | Capa FUNCIÓN (abierta) | Capa ESTADO (abierta) | Lo que Globant vende |
+|---|---|---|---|---|
+| **EMEA** | ★★★ El más denso del mundo: ES autodeclaración (viva desde 2025-07-29), DE módulo certificado, FR inmatriculación, AT prestador, + GR y **Kosovo (EFS, nueva en 2026)** | **1.300+ repos**, techo 507★ | **2 repos** (registra, simula) | El **expediente** (Receta 121) y la decisión PDP (122) |
+| **LATAM** | MX autorización con piso de capital · BR homologación de *layout* + emisor estatal · AR homologación de dispositivo · CL software autorizado | **2.000+ repos**, techo 200★ · ★★★ **lidera la capa agéntica: 278★ frente a 15★ de EMEA (18,5×)** | **1 repo** (consume) | Integración multi-país y el puente agéntico |
+| **Norteamérica** | **Sin deber federal.** SST CSP por estado, **y lo paga el estado** | difusa (no hay formato obligatorio) | **0 repos** | ★★★ **Evaluar SER CSP (ingreso, no coste)** |
+| **APAC** | ⛔ **CASI SIN MEDIR.** PH certifica dispositivo **y** software; CN sin certificación de POS (fuente única, sin fecha); KR listado EFD/EFDMS sin detalle; **JP: nada encontrado** | sin censar en este pase | **1 repo**, y es de datos fiscales, no de acreditación | **Nada todavía: hay que medirlo antes de vender** (`1078-G1`) |

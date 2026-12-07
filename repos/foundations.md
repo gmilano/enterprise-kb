@@ -4846,3 +4846,61 @@ El art. 10 de la Directiva (UE) 2023/970 no pide una brecha: pide la parte **inj
 🔴 **Lo que queda FUERA del conjunto sobre el que Globant construye, por licencia y no por calidad:** [`gravitational/teleport`](https://github.com/gravitational/teleport) (21.2k★) es **AGPL-3.0** (sólo `/api` es Apache-2.0) y [`nccgroup/PMapper`](https://github.com/nccgroup/PMapper) (1.6k★) es **AGPL-3.0**. **Son las dos piezas más maduras del plano y las dos están cerradas para empotrar.** Dicho explícitamente para que nadie las meta en una propuesta por estrellas.
 
 **Reutilización desde la KB, sin duplicar filas:** en el lado de **gobierno** del ciclo de vida la KB ya traía [`evolveum/midpoint`](https://github.com/evolveum/midpoint) y [`apache/syncope`](https://github.com/apache/syncope) (aprovisionamiento/IGA) y [`keycloak/keycloak`](https://github.com/keycloak/keycloak), [`zitadel/zitadel`](https://github.com/zitadel/zitadel), [`ory/hydra`](https://github.com/ory/hydra) en el lado IdP/OAuth; y [`spiffe/spire`](https://github.com/spiffe/spire) y [`smallstep/certificates`](https://github.com/smallstep/certificates) en el de **caducidad** (SVID/certificados de vida corta). **Lo que ninguna de ellas hacía, y es lo que esta capa añade, es PROPAGAR la revocación a las credenciales ya emitidas.**
+
+## Puerta 18 — los repos fundacionales del DEBER QUE OBLIGA AL PRODUCTOR (pase 44, 2026-12-07) — **DIECISIETE filas reales, el techo del plano es 507★, y la pieza más madura de cada una de las tres jurisdicciones europeas está cerrada para empotrar**
+
+**La capa FUNCIÓN de este plano es la más rica que esta KB ha censado en veinte pases** — y eso es exactamente lo que predice la Puerta 18: lo que la norma *especifica* se implementa, y se implementa bien. Las 17 filas tienen existencia verificada con `repo:owner/name` (**17/17**) y cuerpo de licencia leído por `sha256`.
+
+### Capa 1 — Encadenado, huella y remisión (ES: VERI\*FACTU / TicketBAI)
+
+| Repo | Licencia (cuerpo leído) | ★ | Push | Qué aporta |
+|---|---|---|---|---|
+| [`mdiago/VeriFactu`](https://github.com/mdiago/VeriFactu) | 🔴 **AGPL-3.0** (**34.523 B** / `8486a10c4393`) | **341** | 2026-11-04 | **La implementación de referencia del plano y la más completa: envío de registros de facturación a la AEAT.** Y está **cerrada para empotrar en producto**. |
+| [`josemmo/Verifactu-PHP`](https://github.com/josemmo/Verifactu-PHP) | ✅ **MIT** (**1.125 B** / `f5c59094976d`) | **112** | 2026-12-06 | ★★★ **LA FILA A COMPRAR. La mayor implementación PERMISIVA del deber español, viva (push de ayer), y el MIT más largo leído este pase.** |
+| [`Eseperio/verifactu-php`](https://github.com/Eseperio/verifactu-php) | ⚠️ **SIN LICENCIA** (GitHub `NONE`) | 52 | 2026-08-22 | Segunda por estrellas entre las PHP **y sin licencia alguna** ⇒ inutilizable, no por calidad sino por ausencia. |
+| [`Barnetik/tbai-php-lib`](https://github.com/Barnetik/tbai-php-lib) | 🔴 **GPL-3.0** (**35.149 B** / `3972dc9744f6`) | 42 | 2026-10-07 | Genera, **firma** y envía facturas TicketBAI. La pieza más madura del País Vasco, copyleft fuerte. |
+| [`squareetlabs/LaravelVerifactu`](https://github.com/squareetlabs/LaravelVerifactu) | ✅ **MIT** (`LICENSE.md` **1.107 B** / `2de043796d9f`) | 23 | 2026-06-23 | Paquete Laravel. **La licencia está en `LICENSE.md`, no en `LICENSE`** — ver `1078-R3`. |
+| [`emiliopm/verifactu`](https://github.com/emiliopm/verifactu) | ✅ **Apache-2.0** (**11.357 B** / `c71d239df917`) | 15 | ⚠️ **2025-06-11** | Único Apache del deber español **y el único con concesión de patente**. ⚠️ **18 meses sin push: anterior a la Orden HAC/1177/2024 en vigor.** |
+| [`invopop/gobl.es.verifactu`](https://github.com/invopop/gobl.es.verifactu) | 🔴 **AGPL-3.0** (**34.523 B** / `8486a10c4393`) | 15 | 2026-11-26 | Convierte GOBL a VERI\*FACTU. Cuerpo de licencia **idéntico byte a byte** al de `mdiago`. |
+| [`mybooking-es/verifactu-rb`](https://github.com/mybooking-es/verifactu-rb) | ✅ **MIT** (`LICENSE.txt` **1.088 B** / `3c300e67869f`) | 12 | 2026-10-19 | La única implementación **Ruby** del plano. |
+| [`NemonInvocash/verifactu-php`](https://github.com/NemonInvocash/verifactu-php) | ✅ **MIT** (**1.083 B** / `b4b214b7cca8`) | 9 | 2026-07-09 | ★ **La única que cubre VERI\*FACTU *y* TicketBAI en una sola librería** — vale más de lo que dicen sus 9★. |
+| [`ecommerce-ventures/ticketbai`](https://github.com/ecommerce-ventures/ticketbai) | ✅ **MIT** (`LICENSE.txt` **1.075 B** / `fcf2d9ea9fc5`) | 7 | ⚠️ **2023-06-22** | TicketBAI permisivo, **3,5 años sin push**. |
+
+### Capa 2 — El formato europeo compartido (FR/DE: Factur-X / ZUGFeRD / XRechnung, EN 16931)
+
+| Repo | Licencia (cuerpo leído) | ★ | Push | Qué aporta |
+|---|---|---|---|---|
+| [`ZUGFeRD/mustangproject`](https://github.com/ZUGFeRD/mustangproject) | ✅ **Apache-2.0** (**18.096 B** / `ba98dd76bda1` — canónico **+ bloque `EXTERNAL COMPONENTS` de PDFBox**) | **507** | 2026-12-04 | ★★★ **Techo del plano. Librería Java, VALIDADOR y herramienta de factura electrónica.** El **validador** es lo que lo distingue: es la única pieza del plano que dice *sí o no* contra EN 16931. |
+| [`horstoeko/zugferd`](https://github.com/horstoeko/zugferd) | ✅ **MIT** (**1.066 B** / `abae7cb87036`) | **449** | 2026-11-29 | **La mayor pieza MIT de todo el plano.** ZUGFeRD / XRechnung / Factur-X en PHP. |
+| [`gflohr/e-invoice-eu`](https://github.com/gflohr/e-invoice-eu) | 🔴 **WTFPL v2** (**654 B** / `f38cd98c1bf7`) — GitHub informa `NOASSERTION` | 394 | 2026-12-06 | Genera facturas conformes a EN 16931. **Tercer repo del plano por estrellas y el caso de licencia más instructivo: concede MÁS que MIT y es INUTILIZABLE en compras.** Ver abajo. |
+| [`akretion/factur-x`](https://github.com/akretion/factur-x) | ⚠️ **NOASSERTION**, cuerpo leído: `LICENSE.txt` **1.508 B** / `cd6f2a43e652`, texto de permiso tipo MIT/BSD | 318 | 2026-11-19 | Librería Python de Factur-X. **1.508 B no es ningún canónico: es un cuerpo propio.** |
+| [`atgp/factur-x`](https://github.com/atgp/factur-x) | ✅ **MIT** (**1.047 B** / `33c0793af8b5` — **el MIT más corto de este pase**) | 155 | 2026-11-24 | Factur-X / ZUGFeRD 2.0 en PHP sobre el PDF. |
+
+### Capa 3 — México y Austria
+
+| Repo | Licencia (cuerpo leído) | ★ | Push | Qué aporta |
+|---|---|---|---|---|
+| [`phpcfdi/sat-ws-descarga-masiva`](https://github.com/phpcfdi/sat-ws-descarga-masiva) | ✅ **MIT** (**1.106 B** / `9bc6e4034dc7`) | **200** | 2026-09-20 | Servicio web de **Descarga Masiva** del SAT. La puerta de entrada al estado fiscal mexicano. |
+| [`SAT-CFDI/python-satcfdi`](https://github.com/SAT-CFDI/python-satcfdi) | ✅ **MIT** (`license` **en minúsculas**, **1.056 B** / `a5e6ddb3af78`) | 175 | 2026-12-02 | Genera **y** procesa CFDI del SAT en Python. Vivo. |
+| [`eclipxe13/CfdiUtils`](https://github.com/eclipxe13/CfdiUtils) | ✅ **MIT** (**1.111 B** / `b98470879ec4`) | 148 | 2026-11-15 | Utilidades CFDI 3.2 / 3.3 / **4.0** en PHP. |
+| [`A-Trust/RKSV`](https://github.com/A-Trust/RKSV) | ✅ **MIT** (**1.064 B** / `c72b11e254d9`) | 25 | 2026-11-04 | ★★ **Documentos y ejemplos de la RKSV austríaca publicados por A-Trust, que es un PRESTADOR ACREDITADO.** El caso raro: el que tiene el estatuto publica el código en MIT — pero publica **la interfaz**, no el estatuto. |
+| [`andre-djsystem/ModelagemRTC`](https://github.com/andre-djsystem/ModelagemRTC) | ⚠️ **NOASSERTION**, cuerpo leído **1.696 B** / `b43dbe9980a2` (texto tipo MIT con cláusulas añadidas) | 35 | ⚠️ 2025-10-22 | **Cómo determinar el `cClassTrib` de la reforma tributaria brasileña.** Techo del subplano brasileño y **sin push en 13 meses**, con la obligación ya viva. |
+
+### 🔴 Lo que queda FUERA del conjunto sobre el que Globant construye, por licencia y no por calidad
+
+En **las tres jurisdicciones europeas la pieza más completa está cerrada para empotrar en un producto**: ES → `mdiago/VeriFactu` 341★ **AGPL-3.0**; ES/PV → `Barnetik/tbai-php-lib` 42★ **GPL-3.0**; y en el lado ERP, `garacil/verifactu` 23★ **GPL-3.0** (ver `verticals/solutions.md`). **El patrón es el de `T212` de `energy-kb` y se repite exacto: lo que tiene USUARIOS es lo que se licencia contra el comercio; lo que tiene valor técnico y ningún producto alrededor (los parseadores, los validadores, los generadores de huella) es MIT.** Aquí la frontera cae con precisión quirúrgica entre **remitir a la AEAT** (AGPL, porque es el producto) y **calcular la huella y validar el XML** (MIT, porque no lo es).
+
+🟢 **Y la consecuencia de compra, que es la misma receta que `energy-kb` llamó «tomar del medio de la distribución»: el conjunto permisivo del plano es `horstoeko/zugferd` (449★ MIT) + `josemmo/Verifactu-PHP` (112★ MIT) + `atgp/factur-x` (155★ MIT) + `phpcfdi/sat-ws-descarga-masiva` (200★ MIT) + `SAT-CFDI/python-satcfdi` (175★ MIT) = 1.091★ de cobertura MIT en tres jurisdicciones, sin tocar un solo copyleft.** La única pérdida real es el **validador** de `mustangproject` — que es Apache-2.0 y por tanto **sí** se puede empotrar: es la pieza que no hay que reescribir.
+
+**Reutilización desde la KB, sin duplicar filas:** el pase 17 («el límite del documento fiscal») ya trajo el documento transaccional (CFDI, NF-e, localizaciones fiscales de Odoo) y el pase 36 la declaración consolidada del impuesto mínimo global. **Lo que ninguno de los dos tocaba, y es lo que esta capa añade, es el DEBER SOBRE EL PROGRAMA: el encadenado inalterable, la huella, el registro de eventos y la declaración responsable de quien lo escribió.**
+
+### 🔴 EL ESCÁNER SE EQUIVOCA EN LOS DOS SENTIDOS, Y LOS DOS ERRORES TIENEN SIGNO OPUESTO
+
+[`gflohr/e-invoice-eu`](https://github.com/gflohr/e-invoice-eu) (394★, tercero del plano) se publica bajo la **WTFPL v2** (*Do What The Fuck You Want To Public License*, 654 B / `f38cd98c1bf7`). Es, en intención, **más permisiva que MIT**: concede todo sin condición alguna. Y es, en la práctica, **inutilizable en una propuesta a cliente**:
+
+- **no está aprobada por la OSI**, de modo que falla la mayoría de las políticas corporativas de software libre;
+- **no tiene cláusula de exclusión de garantía** — a diferencia de MIT, no excluye la responsabilidad del autor, lo que es precisamente lo que el departamento legal del cliente busca en un `LICENSE`;
+- **no tiene concesión de patente**;
+- GitHub la informa como **`NOASSERTION`**, es decir, el escáner la cuenta como *«sin licencia»* y el build **se detiene**.
+
+★★★ **Y aquí está el par que cierra la regla `1075-R1` de esta flota.** `1075-R1` decía: *una licencia Creative Commons sobre código es PEOR que ninguna, porque el escáner la registra como «con licencia» y el build PASA.* La WTFPL es su **imagen especular exacta**: el escáner la registra como «sin licencia» y el build **FALLA**, aunque conceda más derechos que cualquier licencia de la lista. ⇒ 🟢 **REGLA NUEVA, `1078-R5`: el campo `license.spdx_id` se equivoca en AMBAS direcciones y los dos errores tienen signo opuesto — un falso PERMISO (CC-BY-NC, Fair Source) y un falso RECHAZO (WTFPL, Unlicense en algunas políticas). Ninguna auditoría de licencias que sólo mire el badge es válida, ni para aceptar ni para descartar.** El coste práctico: **394★ de código conforme a EN 16931 que nadie puede meter en una propuesta, y no por un defecto de derechos sino por un defecto de REDACCIÓN.** Si se necesita esa funcionalidad, la ruta es `ZUGFeRD/mustangproject` (Apache-2.0, con patente) o `horstoeko/zugferd` (MIT).
