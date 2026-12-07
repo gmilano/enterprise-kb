@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 📡 Tendencias — Enterprise
@@ -4095,3 +4095,72 @@ El pase 40 registró este falsador de `T82`: *«un libro mayor del obligado, per
 **Medido sobre esta propia base de conocimiento, hoy:** `grep -rwF 'carbon accounting'` → **0**, mientras `carbon-accounting` → **3**. `grep -rwF 'carbon aware'` → **0**, mientras `carbon-aware` → **11**. **Catorce apariciones reales, en dos compuestos, declaradas inexistentes por el instrumento.** Una de ellas es una fila tabulada en `agents/top.md` (`Enterprise-DNA-OS/carbon-accounting-for-claude-code`): **el censo habría devuelto «cero limpio» sobre un término que la KB tiene TABULADO.**
 
 ⇒ **Es el tercer modo de fallo de la misma familia y conviene verlos juntos, porque la corrección es la misma línea de código:** `T182` de `energy` descubrió el **PLURAL** (`balance de masa` 0 / `balance de masas` 2); `N186` de `automotive` descubrió el **ROL ESTATUTARIO**; esto descubre el **GUION**. ⇒ ***!!! REGLA PARA TODO CENSO FUTURO DE CUALQUIER INDUSTRIA: UNA ANCLA DE DOS PALABRAS SE CENSA COMO `grep -rEi '<a>[ -]<b>'` O SE CENSAN AMBAS GRAFÍAS. UN CERO OBTENIDO CON `grep -rwF` SOBRE UNA FRASE CON ESPACIO NO ES UN CERO: ES UN CERO CONDICIONADO A UNA CONVENCIÓN TIPOGRÁFICA QUE EL AUTOR DEL REPO NO SABÍA QUE DEBÍA SEGUIR !!!*** 🟡 **Nota honesta: esto no invalida el censo de virginidad de ESTE pase, porque las quince anclas CBAM dieron cero en ambas grafías y lo comprobé; pero no sé cuántos ceros de los pases 1-40 de las doce KBs son de esta clase, y no lo voy a afirmar sin medirlo.**
+
+## Cuadragesimosegundo pase — 2026-12-07 — tendencias 94-100: el año en que la pregunta dejó de ser **«¿y si el CANAL del deber no se puede programar en absoluto?»** y pasó a ser **«¿y si el deber obliga al artefacto a saber QUIÉN PREGUNTA?»**
+
+### T94 — **PUERTA 16, LA PUERTA DEL DESTINATARIO ESCALONADO: cuando la salida de un deber es una EMISIÓN ABIERTA cuyo contenido está ESCALONADO POR ROL, la capa abierta no aterriza en el transporte (Puerta 14) ni en el formato (Puerta 15), sino en el SUSTRATO SIN ROLES — y su tamaño es INVERSAMENTE PROPORCIONAL A LA SEMÁNTICA DE ROL que el artefacto debe cargar.**
+
+**El plano.** El DPP del **ESPR, Reglamento (UE) 2024/1781** es una emisión abierta en el sentido de la Puerta 14: el portador de datos (QR/NFC) va impreso en el producto y **cualquiera puede escanearlo**. Pero su contenido **no es el mismo para todos**: el ESPR escalona la información entre **público**, **operadores económicos** y **autoridades**. Es simultáneamente un caso de Puerta 14 (emisión) y de Puerta 15 (permisos).
+
+**Predicción pre-registrada antes de medir, derivada de las dos puertas heredadas:** *«la capa abierta se PARTIRÁ — el portador tendrá estrellas y la capa de permisos será ≈0»*. **Medido hoy, y el resultado es más fuerte que la predicción: no se parte en dos, forma un GRADIENTE MONÓTONO.**
+
+| Capa | Semántica de rol | Repos | Techo |
+|---|---|---|---|
+| Contenedor AAS | **ninguna** | 198 | **139★** |
+| Portador GS1 Digital Link | sólo identidad | 101 | 69★ |
+| Evento EPCIS | identidad + tiempo | 271 | 51★ |
+| **El pasaporte del deber** | **público / operador / autoridad** | 429 | **50★** |
+| Administrador de permisos | **sólo rol** | **0** | — |
+
+⇒ ***!!! Y LA FRESCURA SIGUE EL MISMO GRADIENTE, QUE ES LA PARTE DATABLE: `eclipse-tractusx/digital-product-pass` (50★, Apache-2.0), la referencia mundial del artefacto del deber, NO RECIBE PUSH DESDE EL 2025-09-18 —quince meses—, mientras el contenedor que tiene debajo recibió commits HOY: `basyx-java-server-sdk` (84★) y `FAAAST-Service` (94★), ambos 2026-12-07. LA CAPA DEL DEBER SE CONGELÓ MIENTRAS SU SUSTRATO ACELERABA !!!***
+
+🔵 **Y esto UNIFICA la Puerta 15 de `energy` con la 16, que es lo que las vuelve una herramienta y no dos anécdotas.** La Puerta 15 contaba **saltos institucionales para revocar**; la 16 cuenta **roles que el artefacto debe distinguir**. **Las dos miden lo mismo por debajo: cuánta COMPLEJIDAD INSTITUCIONAL está embutida en el artefacto.** Y en dos industrias distintas el resultado es el mismo: **esa complejidad predice la AUSENCIA de código abierto mejor que la fecha del deber, mejor que la licencia y mejor que las estrellas.** El `Permission Administrator` del Reg (UE) 2023/1162 dio **0 repositorios en el mundo** en `energy`; `digital product passport authority` da **0** aquí.
+
+**Falsador pre-registrado, y con las condiciones NO COMPRABLES que exige `T90`:** `T94` quedará falsada si aparece una implementación abierta del nivel **autoridad** u **operador económico** del DPP que **(a)** implemente el control de acceso por rol y no sólo el nivel público, **(b)** tenga historial de *releases* etiquetados y **(c)** más de un contribuyente distinto del dueño. **Ninguna de las tres es comprable con estrellas.**
+
+### T95 — **`DPP` es el acrónimo MÁS POLISÉMICO que esta KB ha medido: SIETE significados, los SEIS primeros por estrellas son todos distintos, y ninguno es el del deber.**
+
+`dpp` da **6.284** repositorios. Los seis primeros por estrellas, atribuidos uno por uno: **`brainboxdotcc/DPP` 1.402★** = biblioteca C++ de la API de Discord · **`irom-princeton/dppo` 883★** = *Diffusion Policy Policy Optimization* · **`manhofer/Line3Dpp` 485★** = *Line3D++*, visión estéreo multi-vista · **`s0ftcli67/canon-dpp-express-pro` 331★** = *Canon Digital Photo Professional* · **`atilaneves/dpp` 245★** = incluir cabeceras C en D · **`guilgautier/DPPy` 240★** = *Determinantal Point Processes*. **Y el séptimo significado estaba DENTRO DE ESTA KB: las 4 apariciones previas de `DPP` eran `DPP/AMWA` = *Digital Production Partnership*, el organismo de estándares de BROADCAST.**
+
+⇒ **Esto agrava `T88` en vez de repetirla, y por una razón de método:** `CBAM` colisionaba con **un** objeto (el bloque de atención convolucional) y esta KB lo catalogó como «la colisión más cara posible» porque caía **dentro del dominio de la IA**. **`DPP` colisiona con SEIS objetos, y uno de ellos —`DPPO`, optimización de políticas de difusión— vuelve a caer dentro del dominio de la IA.** ⇒ 🟢 **REGLA: un acrónimo de tres letras NO ES UN INSTRUMENTO DE CENSO, en ninguna industria. La frase entrecomillada con `in:name,description` es el único censo válido del plano: `"digital product passport" in:name,description` → 429 con techo real 50★, frente a 6.284 con techo 1.402★ de ruido.**
+
+### T96 — **La colisión semánticamente ADYACENTE: `passport` es una biblioteca de AUTENTICACIÓN, así que el término del artefacto colisiona exactamente con la capa que yo estaba intentando censar.**
+
+`product passport` da **681** y su top por estrellas mezcla basura (`bug-free-memory` 39★, `108api` 38★, `agreement` 29★). Peor: **`passport role based access` da 100 y sus seis primeros son plantillas de autenticación de Node/NestJS que usan `Passport.js`** (`trulymittal/role-based-access-control` 51★, `nestjs-auth-rbac-starter` 29★…).
+
+⇒ ***!!! ES UN MODO DE FALLO NUEVO Y PEOR QUE `T88`/`T95`, Y CONVIENE NOMBRARLO: en `CBAM` y en `DPP` el homónimo pertenecía a OTRO dominio, así que un humano lo descarta de un vistazo. AQUÍ EL HOMÓNIMO ES UNA BIBLIOTECA DE AUTENTICACIÓN Y LA CAPA QUE YO CENSABA ERA LA DE PERMISOS: el ruido es INDISTINGUIBLE DE LA SEÑAL POR TEMA, no sólo por nombre. Un censo de «permisos del pasaporte» devuelve middleware de login y PARECE un resultado correcto !!!***
+
+🟢 **La salida, y es la que usé:** censar la capa de permisos **por el ROL ESTATUTARIO** y no por el artefacto — `digital product passport authority` → **0**, `product passport access control` → **3**. **Es `N186` de `automotive` (el rol estatutario) aplicado como ANTÍDOTO de una colisión, no como descubrimiento. Tercer uso del mismo instrumento en tres industrias.**
+
+### T97 — **EL SEXTO MARCADOR: la huella MIT de cinco marcadores que `T89` publicó hace un pase DEJA PASAR LIMPIA una MIT truncada por ARRIBA — y lo que se borró es el REFERENTE DEL ÚNICO DEBER DEL LICENCIATARIO.**
+
+[`eclipse-basyx/basyx-java-server-sdk`](https://github.com/eclipse-basyx/basyx-java-server-sdk) (**84★**, Eclipse Foundation, push **2026-12-07**): `LICENSE` de **1.025 B** / `63b46105f769`. **Los cinco marcadores de `T89` están los cinco presentes:** `AS IS` 1 · `WITHOUT WARRANTY` 1 · `MERCHANTABILITY` 1 · `NONINFRINGEMENT` 1 · `LIABLE` 1 ⇒ **la huella de `T89` lo declara «MIT entera».** Pero el fichero **empieza literalmente en `Permission is hereby granted`**: **no tiene línea de título `MIT License` y NO TIENE LÍNEA `Copyright (c) <año> <titular>`.** Las dos únicas líneas con «copyright» son la condición (*«The above copyright notice… shall be included in all copies»*) y el párrafo de garantía.
+
+⇒ ***!!! LA CONSECUENCIA JURÍDICA ES EXACTAMENTE LA INVERSA DE `T89`, Y POR ESO HACEN PAREJA: `T89` borró la PROTECCIÓN DEL CONCEDENTE y conservó el deber. AQUÍ SE CONSERVA LA PROTECCIÓN Y SE BORRA EL REFERENTE DEL DEBER: la licencia ordena reproducir «el aviso de copyright de arriba» Y ARRIBA NO HAY NINGUNO. La única obligación que MIT impone al licenciatario es INEJECUTABLE TAL COMO ESTÁ ESCRITA !!!***
+
+🟢 **INSTRUMENTO CORREGIDO, CUESTA UN `grep` MÁS Y SIRVE PARA TODA LA FLOTA — HUELLA MIT DE SEIS MARCADORES:** los cinco de `T89` **más `Copyright`** como ancla de atribución. **Seis presentes = MIT entera. Cinco + copyright ausente = truncada POR ARRIBA (deber sin referente). Cinco ausentes + copyright presente = truncada POR ABAJO (concedente sin protección), que es `T89`.**
+
+★★ **Y el control es el más limpio que esta KB ha podido construir: MISMA ORGANIZACIÓN, MISMO PROYECTO, MISMO MES.** `eclipse-basyx/basyx-python-sdk` (**1.087 B** / `44b523c99a9f`) tiene título, `Copyright` **3** y los cinco marcadores ⇒ **MIT entera**. Dos SDK hermanos del mismo proyecto Eclipse, uno entero y el otro truncado. **No es una granja ni un repo descuidado: es un proyecto de fundación con 84 estrellas y commits de hoy.**
+
+### T98 — **El hash canónico de Apache-2.0 queda FIJADO a través de DOS INDUSTRIAS, y la banda CC-BY-4.0 se caracteriza por primera vez.**
+
+**El cuerpo canónico de Apache-2.0 es 11.357 B / `c71d239df917`**, y este pase lo encuentra en **`gs1/GS1_DigitalLink_Resolver_CE`** y **`FraunhoferIOSB/FAAAST-Service`** — los mismos 11.357 B / `c71d239df917` que `energy` (p1076) leyó en `GreenButtonAlliance/OpenESPI-GreenButton-Java`. **Tres repos, dos industrias, un hash: ya no es una coincidencia de longitud, es una referencia reutilizable.**
+
+**Y las desviaciones, todas con `APPENDIX` medido:** `openepcis/openepcis-dpp-ready` **10.758 B** / `517c707d9703` con **`APPENDIX`=0** ⇒ **segunda aparición de una longitud YA CATALOGADA por `T85`**, lo que confirma que las truncaciones Apache son **reproducibles**, no aleatorias · `eclipse-tractusx/digital-product-pass` **11.505 B** `APPENDIX`=1 (entera + 148 B de boilerplate rellenado) · `JaewookByun/epcis` **11.348 B** `APPENDIX`=1 (**nueve bytes por debajo del canónico y CON apéndice** ⇒ variante, no truncación) · `family-labs/agent-dpp-verification-study` **11.048 B** `7cfd738c53d6` (longitud nueva).
+
+★ **Primera caracterización de la banda CC-BY-4.0 en esta KB, y repite el patrón:** `admin-shell-io/aas-specs-metamodel` **18.651 B** / `0caef66f639a` frente a `quantitychars/passportAI` **18.656 B** / `9e5f1b3c610b` — **cinco bytes de diferencia, hashes distintos.** **Séptima confirmación de que la longitud es una CLASE y sólo `sha256` es una IDENTIDAD.** MIT leídas este pase, **siete longitudes distintas**: 1.025 (truncada) · 1.063 · 1.066 · 1.070 · 1.071 · 1.080 · 1.087.
+
+### T99 — **El único deber DPP CON FECHA FIRME tiene su modelo de datos de referencia SIN LICENCIA — y es el artefacto más puntuado del plano.**
+
+De todo el ESPR, **lo único con fecha dura es el pasaporte de baterías: 18-02-2027** ⚠️(fuente secundaria, ver `1077-G1`). Y el modelo de datos de referencia de ese pasaporte, [`batterypass/BatteryPassDataModel`](https://github.com/batterypass/BatteryPassDataModel) del **Battery Pass Project**, con **71★** —**más que el visor de Eclipse, más que cualquier otra pieza específica del deber**— **no tiene fichero de licencia: 0 de 10 sondas** (`LICENSE`, `.txt`, `.md`, `COPYING`, `COPYING.txt` × `main`/`master`).
+
+⇒ **La figura completa del plano, dicha en una línea: el deber con fecha tiene su modelo SIN licencia (71★), su visor de referencia CONGELADO quince meses (50★, Apache), su única plataforma viva en AGPL-3.0 (36★) y su metamodelo contenedor bajo licencia de CONTENIDO (78★, CC-BY-4.0).** 🔴 **Las cuatro piezas más puntuadas del plano tienen, cada una, un problema DISTINTO de licencia. No es un caso: es la estructura del plano.**
+
+### T100 — **La predicción de granja de `T91` se cumple por AUSENCIA DE CÓMPUTO PÚBLICO, y una de las dos granjas dejó de crecer.**
+
+`T91` sostuvo que la frontera de la granja no es la credencial sino **si el plano expone un CÓMPUTO PÚBLICO**. **El DPP no expone ninguno: no hay fórmula —hay un portador, un registro y un esquema—.** Predicción: granjas ≈ ausentes. **Medido hoy:**
+
+- **`pipeworx-io`: 2.175 repos** (el pase 41 midió 2.174 hace 24 h ⇒ **+1/día confirmado por TERCER día consecutivo**), `ecodesign` **0**, `passport` 1, `traceability` 3.
+- **`Alpha-Park`: 2.116 repos — EXACTAMENTE LOS MISMOS que midió el pase 41 hace 24 h** ⇒ ⚠️ **su tasa NO es constante, al contrario que la de `pipeworx-io`. Una granja parada 24 h es un dato nuevo: el detector de `T83` no debe asumir crecimiento continuo.** `ecodesign` **0**, `passport` 2, `traceability` 8.
+
+⇒ **`T91` acierta: sin cómputo público no hay granja, y el plano del DPP está limpio de ellas.** 🔵 **Pero el corolario no es tranquilizador: el espacio está libre y NADIE lo ha ocupado — ni granjas ni proveedores ni fundaciones. 429 repositorios, techo 50★ y la referencia muerta, a catorce meses de la primera fecha firme.**

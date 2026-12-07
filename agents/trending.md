@@ -1,14 +1,28 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 📈 Agentes trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-06 — cuadragesimoprimer pase (latest) — **el plano del ajuste en frontera por carbono: el régimen definitivo lleva once meses en vigor, y de 35 repositorios del plano DOCE son papers de economía — el código abierto que apareció mide el DAÑO del deber porque el CANAL del deber no se puede programar**
+## 2026-12-07 — cuadragesimosegundo pase (latest) — **el plano del pasaporte digital de producto: NO EXISTE NI UN AGENTE QUE PRODUZCA EL ARTEFACTO QUE LA LEY PIDE — `digital product passport agent LLM` da CERO en el mundo, y la oferta agéntica entera del plano suma CINCO ESTRELLAS a catorce meses de la primera fecha firme**
+
+**Plano:** el DPP del **ESPR, Reg. (UE) 2024/1781**, y el pasaporte de baterías del **Reg. (UE) 2023/1542**. Virgen por censo atribuido (`digital product passport` 0 · `ESPR` 0 · `Tractus-X` 0 · `battery passport` 0 · `GS1 Digital Link` 0 · `UNTP` 0); la única ancla no nula, `DPP` 4, resultó ser **`DPP/AMWA` = Digital Production Partnership**, un organismo de BROADCAST — homónimo, no cobertura.
+
+**La capa agéntica, medida término a término y no supuesta:** `digital product passport agent LLM` **0** · `product passport MCP` **6** · `"digital product passport" agent` **12** · `ESPR compliance agent` **1**. **Nueve filas reales en total, techo 2★**, todas verificadas por `repo:owner/name` y con el cuerpo de licencia leído con `sha256`.
+
+- 🟢 **Lo único que es un servidor MCP del deber:** [`malinoto/tracepass-mcp-server`](https://github.com/malinoto/tracepass-mcp-server) (**MIT**, 1.070 B / `caaca38ddee6`, push 2026-12-01) — y tiene **1★**. Expone un DPP comercial a un agente: **consulta** el pasaporte, no lo produce.
+- 🟢 **La fila que vale una propuesta, y es la que nadie mira:** [`genkidesu7/…-evidence-reconciliation-agent`](https://github.com/genkidesu7/agentic-star-manufacturing-digital-product-passport-evidence-reconciliation-agent) (**MIT**, 1.071 B / `e74683d915ae`, **0★**, cuenta de un repositorio) — cotejar BOM y declaraciones de proveedor **contra** el pasaporte antes de publicarlo. **Es el único trozo del plano donde la oferta mundial es cero y el riesgo del cliente es máximo.** Cableado en la `Receta 113`.
+- 🟢 **Y lo que convierte el conjunto en vendible:** [`family-labs/agent-dpp-verification-study`](https://github.com/family-labs/agent-dpp-verification-study) (**Apache-2.0**, 11.048 B) — estudios **pre-registrados** de cómo un modelo lee y comprueba un DPP. **Es evaluación, no agente, y es lo único con método declarado del plano.**
+- 🔴 **La fila mejor puntuada del plano lleva licencia de CONTENIDO sobre CÓDIGO:** [`quantitychars/passportAI`](https://github.com/quantitychars/passportAI), generador automático de DPP, **2★, CC-BY-4.0** (18.656 B / `9e5f1b3c610b`). **Cuarta aparición de `1075-R1` en esta flota:** un escáner la registra como «con licencia» y la build pasa.
+- 🔴 **Dos filas sin ningún fichero de licencia** (0/10 sondas cada una): `ostheimer/qr3-skills` y `EcoCitizenz-Ltd/eczid-child-passport-examples` — esta última es, además, **el único artefacto del plano que modela la JERARQUÍA de pasaportes** (producto → componente).
+
+⚠️ **Y la trampa de censo de este plano, que es nueva:** `passport` es **`Passport.js`**, la biblioteca canónica de autenticación de Node. Censar «permisos del pasaporte» devuelve middleware de login **y parece un resultado correcto** — el ruido es indistinguible de la señal **por tema**, no sólo por nombre (`T96`). El censo válido de la capa de permisos hay que hacerlo **por el rol estatutario**: `digital product passport authority` → **0 repositorios en el mundo**.
+
+## 2026-12-06 — cuadragesimoprimer pase — **el plano del ajuste en frontera por carbono: el régimen definitivo lleva once meses en vigor, y de 35 repositorios del plano DOCE son papers de economía — el código abierto que apareció mide el DAÑO del deber porque el CANAL del deber no se puede programar**
 
 **Ocho piezas reales con concesión acreditada, verificadas por bytes el 2026-12-06.** Cinco MIT enteras, una **MIT TRUNCADA de 643 B** (primera de esta KB), una Apache-2.0 editada (**11.343 B**, −14 B respecto de la constante de la flota, **descompuesto por `diff` en UNA sola edición**), una CC0-1.0 de datos. Controles positivos clavados: `apache/.github` **11.357 B `c71d239df917`** · `expressjs/express` **1.249 B `95a5762890e5`** · fichero vacío **`e3b0c44298fc`**.
 

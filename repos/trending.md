@@ -1,14 +1,40 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 📈 Repos trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-06 — cuadragesimoprimer pase (latest) — **el acrónimo del reglamento ES un módulo canónico de visión por computador: `CBAM` da 1.968 / 64 y los 64 son bloques de atención — y las DOS formas de consulta pierden información en direcciones OPUESTAS, así que ninguno de los dos números es la oferta**
+## 2026-12-07 — cuadragesimosegundo pase (latest) — **`DPP` es el acrónimo MÁS POLISÉMICO que esta KB ha medido: 6.284 repos, SIETE significados, los SEIS primeros por estrellas son todos distintos y NINGUNO es el del deber — y el censo honesto del plano es 429 con techo 50★**
+
+**La medición, atribuida una por una.** `dpp` → **6.284**. Los seis primeros por estrellas: **`brainboxdotcc/DPP` 1.402★** (biblioteca C++ de la API de **Discord**) · **`irom-princeton/dppo` 883★** (*Diffusion Policy Policy Optimization*) · **`manhofer/Line3Dpp` 485★** (*Line3D++*, estéreo multi-vista) · **`s0ftcli67/canon-dpp-express-pro` 331★** (*Canon Digital Photo Professional*) · **`atilaneves/dpp` 245★** (cabeceras C en D) · **`guilgautier/DPPy` 240★** (*Determinantal Point Processes*). **Y el séptimo significado estaba dentro de esta propia KB: `DPP/AMWA` = *Digital Production Partnership*.**
+
+⇒ **Agrava `T88` en vez de repetirla:** `CBAM` colisionaba con **un** objeto y aun así esta KB lo llamó «la colisión más cara posible» por caer dentro del dominio de la IA. **`DPP` colisiona con SEIS, y uno (`DPPO`) vuelve a caer dentro del dominio de la IA.** 🟢 **Regla: un acrónimo de tres letras no es un instrumento de censo en NINGUNA industria. El censo válido es la frase entrecomillada: `"digital product passport" in:name,description` → **429**, techo real **50★**.**
+
+**El gradiente de la Puerta 16, que es el hallazgo estructural del pase** (repos / techo / frescura del techo):
+
+- **Contenedor AAS, CERO semántica de rol:** `asset administration shell` **198 / 139★** — pero el techo (`admin-shell-io/aasx-package-explorer`, **NOASSERTION**) está **muerto desde 2024-04-16**. La parte viva: `basyx` **138 / 108★**, `eclipse-basyx/basyx-python-sdk` **MIT**, push **2026-12-03**.
+- **Portador / identificador:** `gs1 digital link` **101 / 69★**, y **las cinco primeras filas son Apache-2.0**. Vivo: `gs1/GS1_DigitalLink_Resolver_CE` 66★, push 2026-11-02.
+- **Evento de trazabilidad:** `EPCIS` **271 / 51★** (`JaewookByun/epcis`, Apache-2.0).
+- **EL ARTEFACTO DEL DEBER:** **429 / 50★** — y el techo, `eclipse-tractusx/digital-product-pass`, **sin push desde 2025-09-18**.
+- **Administrador de permisos:** `digital product passport authority` → **0**.
+- **Dataspace:** `tractusx` 36 · `catena-x` 63 · `dataspace connector` 78, techo `sovity/edc-ce` 96★ ⚠️**NOASSERTION**.
+- **UNTP (UN/CEFACT):** `untp` 82 ⚠️**contaminado** — el techo (155★) es `justbilt/untp`, un partidor de ficheros de TexturePacker. Lo real: `uncefact/spec-untp` 33★ y `uncefact/tests-untp` 10★, **ambos GPL-3.0** (35.149 B / `3972dc9744f6`), **un estándar de la ONU bajo GPL**, y el `spec` avisa «Moved to GitLab».
+
+***!!! EL TITULAR, Y ES DATABLE: LA CAPA ESPECÍFICA DEL DEBER SE CONGELÓ MIENTRAS SU PROPIO SUSTRATO ACELERABA. `digital-product-pass` (50★, Apache-2.0) lleva QUINCE MESES sin push; `basyx-java-server-sdk` (84★) y `FAAAST-Service` (94★) recibieron commits HOY, 2026-12-07 !!!***
+
+🔴 **Y las cuatro piezas más puntuadas del plano tienen, cada una, un problema DISTINTO de licencia** (`T99`): `batterypass/BatteryPassDataModel` **71★ SIN FICHERO DE LICENCIA** (0/10 sondas) y es el modelo del **único deber con fecha firme** · `aas-specs-metamodel` **78★ CC-BY-4.0** (metamodelo del que se generan esquemas) · `digital-product-pass` **50★ Apache congelada** · `open-dpp/open-dpp` **36★ AGPL-3.0** y es **la única plataforma viva** (19 forks, push 2026-12-07). **No es un caso aislado: es la estructura del plano.**
+
+🟢 **Hallazgo de licencia del pase (`T97`): la huella MIT de CINCO marcadores de `T89` DEJA PASAR LIMPIA una MIT truncada.** `eclipse-basyx/basyx-java-server-sdk` (84★, push hoy): **1.025 B** / `63b46105f769`, los cinco marcadores de garantía **presentes**, pero el fichero **empieza en `Permission is hereby granted`** — sin título y **sin línea `Copyright (c)`**. La licencia ordena reproducir «el aviso de copyright de arriba» **y arriba no hay ninguno**. ⇒ **huella corregida a SEIS marcadores (los cinco + `Copyright`)**, y el control es perfecto: su hermano `basyx-python-sdk` (1.087 B / `44b523c99a9f`) está entero. **Mismo proyecto, mismo mes, uno truncado.**
+
+★ **Hash canónico de Apache-2.0 fijado a través de DOS industrias: 11.357 B / `c71d239df917`** (`GS1_DigitalLink_Resolver_CE` y `FAAAST-Service` aquí; `OpenESPI-GreenButton-Java` en `energy` p1076). Desviaciones con `APPENDIX` medido: **10.758 B** `APPENDIX`=0 (`openepcis-dpp-ready`) ⇒ **segunda aparición de una longitud ya catalogada por `T85`: las truncaciones Apache son reproducibles** · 11.505 `APPENDIX`=1 · 11.348 `APPENDIX`=1 (variante, no truncación) · 11.048 (nueva). **Banda CC-BY-4.0 caracterizada por primera vez: 18.651 vs 18.656 B, hashes distintos.**
+
+⚠️ **Granjas (`T91`/`T100`):** `pipeworx-io` **2.175** (**+1/día, tercer día consecutivo confirmado**), `ecodesign` **0**. `Alpha-Park` **2.116 — exactamente los mismos que hace 24 h**: ⚠️ **su tasa NO es constante y el detector de `T83` no debe asumir crecimiento continuo.** `ecodesign` **0** en ambas. **Sin cómputo público no hay granja: `T91` acierta — pero el espacio está libre y nadie lo ha ocupado.**
+
+## 2026-12-06 — cuadragesimoprimer pase — **el acrónimo del reglamento ES un módulo canónico de visión por computador: `CBAM` da 1.968 / 64 y los 64 son bloques de atención — y las DOS formas de consulta pierden información en direcciones OPUESTAS, así que ninguno de los dos números es la oferta**
 
 **Medido el 2026-12-06 con los controles canónicos exactos** (`apache/.github` = **11.357 B `c71d239df917`**, `expressjs/express` = **1.249 B `95a5762890e5`**, fichero vacío = `e3b0c44298fc`).
 

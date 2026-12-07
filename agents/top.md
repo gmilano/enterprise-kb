@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 🎯 Agentes AI — Enterprise
@@ -2332,3 +2332,27 @@ La divergencia `pushed_at` vs último commit (regla del pase 8) se verificó en 
 - **Los dos repositorios NO académicos más grandes del plano tampoco sirven:** `jndunlap/cbam-api` (38.212 KB) no tiene documentación alguna, y `KC2016/esg_barcelona` (13.040 KB) es un canal de ACV de edificios, **no es CBAM**.
 - **La capa agéntica del canal obligatorio es CERO en seis pares** (`mcp CBAM` 17/0, `CBAM MCP server` 11/0, `CBAM agent LLM` 2/0, `CBAM declaration` 4/0, `CBAM registry` 3/0, `authorised CBAM declarant` 0/0) y la razón es técnica: **no hay API sistema-a-sistema publicada y la autenticación es UUM&DS.**
 - ⛔ **`stars:>=10` falla aquí por una vía NUEVA respecto de `T83`.** En el pase 40 el filtro seleccionaba **a favor de la granja**; aquí selecciona **a favor de la colisión**: devuelve **64 repositorios y cero del plano**. ⇒ **Dos pases consecutivos, dos mecanismos distintos, misma conclusión: el segundo número del par no se interpreta sin LEER LOS NOMBRES.**
+
+## Cuadragesimosegundo pase, 2026-12-07 — **la capa agéntica del pasaporte digital de producto: NUEVE filas reales, el techo del plano es 2★, y la fila mejor puntuada está bajo una licencia de CONTENIDO sobre código**
+
+**Plano:** el **pasaporte digital de producto (DPP)** del **Reglamento (UE) 2024/1781 (ESPR)** y del **Reglamento de baterías (UE) 2023/1542**. Elegido tras censo ancla sobre esta KB, y **el censo rechazó antes dos planos**: `Peppol` **47** (con límite de palabra) ⇒ la facturación electrónica ya está trabajada; `eIDAS` **11** / `EUDI` **8** / `SD-JWT` **10** ⇒ la cartera de identidad ya está trabajada. El plano elegido salió **virgen en todas sus anclas sustantivas**: `digital product passport` **0** · `ESPR` **0** · `2024/1781` **0** · `Tractus-X` **0** · `Catena-X` **0** · `battery passport` **0** · `2023/1542` **0** · `Asset Administration Shell` **0** · `GS1 Digital Link` **0** · `UNTP` **0** · `CIRPASS` **0** · `data carrier` **0** · `ecodesign` **0**.
+
+⚠️ **Y la única ancla que NO dio cero era un homónimo: `DPP` daba 4, y las cuatro son `DPP/AMWA` = *Digital Production Partnership*, el organismo de estándares de BROADCAST que esta KB citó en el plano de medios.** Atribuidas una por una antes de declarar el plano virgen. **Séptima confirmación de `1075-R4`: nunca por subcadena, y nunca sin atribuir.**
+
+**Las NUEVE filas son todo lo que existe, no una selección.** `digital product passport agent LLM` → **0 repositorios en el mundo**. `product passport MCP` → **6**. `"digital product passport" agent` → **12**. De esas 18 celdas, nueve son artefactos reales del plano y las demás son ruido (un MCP de *N-able Passportal*, un generador de documentos GOST ruso, un ledger de auditoría de agentes). **Techo del plano: 2★.** Todas las direcciones verificadas por `repo:owner/name` (**9/9**) y todos los cuerpos de licencia leídos byte a byte con `sha256`.
+
+| Agente / artefacto | Licencia (cuerpo leído) | ★ | Último push | Qué hace, y qué capa del deber toca |
+|---|---|---|---|---|
+| [`malinoto/tracepass-mcp-server`](https://github.com/malinoto/tracepass-mcp-server) | **MIT** (`LICENSE` **1.070 B** / `caaca38ddee6`) | **1** | 2026-12-01 | **El único servidor MCP del deber que existe.** Expone TracePass, un DPP comercial de la UE, a un agente. Es la pieza más cercana a «agente del pasaporte» del mundo y tiene **una** estrella. |
+| [`halleluiaman-ux/reecopedia-mcp`](https://github.com/halleluiaman-ux/reecopedia-mcp) | **MIT** (`LICENSE` **1.080 B** / `4bc09f1134d7`) | 0 | 2026-12-06 | MCP remoto sobre normativa textil de sostenibilidad de la UE (ESPR y adyacentes). **Capa de NORMA, no de pasaporte**: responde sobre el deber, no lo cumple. |
+| [`family-labs/agent-dpp-verification-study`](https://github.com/family-labs/agent-dpp-verification-study) | **Apache-2.0** (`LICENSE` **11.048 B** / `7cfd738c53d6`) | 0 | 2026-11-16 | Estudios **pre-registrados** de cómo los modelos leen, usan y **comprueban** un DPP. No es un agente: es la evaluación del agente, y es lo único con método declarado del plano. |
+| [`genkidesu7/agentic-star-manufacturing-digital-product-passport-evidence-reconciliation-agent`](https://github.com/genkidesu7/agentic-star-manufacturing-digital-product-passport-evidence-reconciliation-agent) | **MIT** (`LICENSE` **1.071 B** / `e74683d915ae`) | 0 | 2026-09-23 | Reconcilia la evidencia del fabricante (BOM, declaraciones de material de proveedor) contra el pasaporte. **Es exactamente el hueco de Globant descrito en la Receta 113**, escrito por una cuenta de un repositorio. |
+| [`veribl-inc/skills`](https://github.com/veribl-inc/skills) | **MIT** (`LICENSE` **1.063 B** / `bab0e4725c83`) | 0 | 2026-11-07 | *Agent skills* que convierten manuales de producto en páginas QR de producto. **Capa de PORTADOR (QR), no de dato regulado.** |
+| [`quantitychars/passportAI`](https://github.com/quantitychars/passportAI) | 🔴 **CC-BY-4.0** (`LICENSE` **18.656 B** / `9e5f1b3c610b`) | **2** | 2026-06-06 | Generador automático de DPP bajo el marco ESPR. **Es la fila MEJOR PUNTUADA del plano y lleva una licencia de CONTENIDO sobre CÓDIGO** ⇒ `1075-R1`, cuarta aparición en esta flota. Un escáner la registra como «con licencia» y la build pasa. |
+| [`ostheimer/qr3-skills`](https://github.com/ostheimer/qr3-skills) | 🔴 **SIN FICHERO DE LICENCIA** (0/10 sondas) | 0 | 2026-11-17 | *Agent skills* portables de `qr3.app` para códigos QR e integración con el DPP de la UE. Capa de portador. |
+| [`EcoCitizenz-Ltd/eczid-child-passport-examples`](https://github.com/EcoCitizenz-Ltd/eczid-child-passport-examples) | 🔴 **SIN FICHERO DE LICENCIA** (0/10 sondas) | 0 | 2026-11-07 | Ejemplos de enlazado de APIs, agentes, dispositivos y productos a un «pasaporte hijo». **Es el único artefacto del plano que modela la JERARQUÍA de pasaportes** (producto → componente). |
+| [`sentiviuminfo-png/ImmutableLedger`](https://github.com/sentiviuminfo-png/ImmutableLedger) | ⚠️ **NOASSERTION** — identificar la familia NO basta, hay que leer el cuerpo | **2** | 2026-12-06 | Rastros de auditoría a prueba de manipulación para agentes. Creado **2026-12-04**: tres días de vida. Adyacente, no del plano. |
+
+⇒ ***!!! LO QUE DICEN LAS NUEVE FILAS JUNTAS, Y ES LA LECTURA QUE HAY QUE LLEVAR A UNA REUNIÓN: NO EXISTE NI UN SOLO AGENTE QUE PRODUZCA EL ARTEFACTO QUE LA LEY PIDE. Hay un MCP que CONSULTA un DPP comercial (1★), un MCP que CONSULTA la norma (0★), un estudio de cómo los modelos LEEN pasaportes (0★), dos capas de QR y un generador con licencia de contenido. El deber se aplica a baterías el 18-02-2027 —en catorce meses— y la oferta agéntica del mundo entero suma CINCO ESTRELLAS !!!***
+
+🟢 **Y la fila que vale una propuesta es la cuarta.** `...evidence-reconciliation-agent` hace lo único que un cliente no puede comprar: **cotejar la evidencia del proveedor contra el pasaporte antes de publicarlo.** Está MIT, tiene 0★ y una cuenta de un repositorio. **Es un punto de partida, no un proveedor** — y la Receta 113 lo cablea.

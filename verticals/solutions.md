@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 🏭 Verticales de partida — Enterprise
@@ -2072,3 +2072,19 @@ ProzorroUKR/openprocurement.api     :   Copyright [yyyy] [name of copyright owne
 - **El hueco limpio es el EXPEDIENTE POR INSTALACIÓN:** CBAM se declara por instalación de origen, no por proveedor ni por envío. Ningún ERP abierto tiene esa entidad, y el módulo propietario la vende.
 - **El segundo hueco, y es el que tiene fecha:** el devengo del pasivo de certificados contra la tenencia trimestral del **50 %** a lo largo de 2026, para una factura que se paga en **2027**. **El año de importación ya está corriendo y se liquida con precios de referencia que ya existen.**
 - 🔵 **Lo que sí se puede tomar y adaptar:** [`kaimeter/kaimeter`](https://github.com/kaimeter/kaimeter) (**Apache-2.0**, auditable por diseño) para el libro mayor, y [`greencalculus/greencalculus-calculator-demo`](https://github.com/greencalculus/greencalculus-calculator-demo) (**MIT**) para la fórmula. **Las dos juntas son un punto de partida permisivo real — y es la primera vez en este plano que esta KB puede decir eso.**
+
+## Cuadragesimosegundo pase, 2026-12-07 — **la capa de plataforma del pasaporte digital de producto: DECIMONOVENA comprobación del ERP, y por TERCERA vez consecutiva no encuentra ausencia sino ASIMETRÍA — el módulo abierto existe, tiene TRES SEMANAS, CERO estrellas y NINGÚN fichero de licencia; el de pago exige Odoo Enterprise**
+
+**La comprobación ritual de esta KB, por decimonovena vez: ¿cubre el ERP abierto el artefacto de este plano?** Los pases 40 y 41 rompieron la racha de dieciséis «ausencias» y encontraron **propiedad** (módulos propietarios sobre núcleo abierto). **Este pase encuentra una tercera forma, y es peor para el cliente que las dos anteriores.**
+
+| Plataforma | Qué cubre del DPP | Licencia | Veredicto |
+|---|---|---|---|
+| [`bezurbriggenGH/odoo-digital-product-passport`](https://github.com/bezurbriggenGH/odoo-digital-product-passport) | Módulo para **Odoo 18**: huella de carbono (materiales + fabricación + transporte), indicadores de circularidad, **página pública por QR en `/passport/<token>` SIN login** y endpoint **JSON** máquina-legible | 🔴 **SIN FICHERO DE LICENCIA** (0/10 sondas) | **El único módulo DPP abierto de Odoo que existe.** Creado **2026-11-17**, push **2026-12-07 (hoy)**, **0★**. Tres semanas de vida y sin licencia ⇒ **inutilizable para un cliente institucional tal como está**, y arreglable con un correo al autor. |
+| `as_digital_product_passport` (apps.odoo.com, v19.0) | DPP sobre lote o número de serie | **Propietaria, ~56,82 USD** | ⚠️ **Exige Odoo *Enterprise Edition*.** No verificado por esta KB: **`apps.odoo.com` NO RESUELVE desde esta red** (consistente con los pases 40 y 41) y la versión, el precio y el requisito son afirmaciones del proveedor tal como las devolvió la búsqueda. |
+| PrestaShop *Digital Product Passport (DPP)* | DPP para e-commerce | **Propietaria** | Addon de marketplace. Mismo caveat de verificación. |
+| [`open-dpp/open-dpp`](https://github.com/open-dpp/open-dpp) | **Plataforma DPP completa**, no módulo de ERP | 🟠 **AGPL-3.0** (34.523 B / `8486a10c4393`) | **La única plataforma del plano VIVA** (push 2026-12-07, 19 forks). **AGPL-3.0 con cláusula de red: si el cliente la expone como servicio, el copyleft alcanza su integración.** |
+| Eclipse Tractus-X / Catena-X | Visor DPP de dataspace industrial | **Apache-2.0** | 🔴 **Congelado desde 2025-09-18.** Ver `repos/foundations.md` de este pase. |
+
+⇒ ***!!! LA TERCERA FORMA, Y ES LA QUE HAY QUE SABER ANTES DE PROMETER NADA: EN LOS PASES 40 Y 41 EL MÓDULO DEL DEBER EXISTÍA Y ERA PROPIETARIO —malo, pero COMPRABLE Y SOPORTADO. AQUÍ EL MÓDULO ABIERTO EXISTE, ES FUNCIONAL, ESTÁ VIVO HOY… Y NO TIENE LICENCIA, QUE JURÍDICAMENTE ES PEOR QUE PROPIETARIO: sin licencia no hay concesión de derechos en absoluto, así que un cliente no puede ni desplegarlo internamente. La alternativa de pago, además, no corre sobre Odoo Community: exige la edición Enterprise, de modo que el «ERP abierto» NO cubre este deber por NINGUNA de las dos vías !!!***
+
+🔵 **Y el detalle del módulo abierto que confirma la Puerta 16 en la capa de plataforma, por tercera vez en este pase:** lo que implementa es **`/passport/<token>` SIN LOGIN** — es decir, **exactamente y sólo el nivel PÚBLICO** del pasaporte. **No implementa el nivel «operador económico» ni el nivel «autoridad», que son los que el ESPR escalona por rol.** La parte del deber que exige saber **quién pregunta** no está implementada en abierto en ninguna de las cinco filas de esta tabla. **El nivel sin roles se regala; el nivel con roles se cobra o no existe.**

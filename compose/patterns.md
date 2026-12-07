@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 🧩 Patrones de composición — Enterprise
@@ -5411,3 +5411,48 @@ El art. 5 (banda antes de la entrevista) y la SB 642 californiana (banda como **
 ### Lo que sí se entrega mientras el canal esté cerrado
 
 **El expediente completo, correcto y auditable, listo para cargar a mano** — más el **auditor de brecha** (Receta 109), que es el único componente del plano que produce ahorro medible y no depende del canal en absoluto. 🔵 **Y una vigilancia barata que conviene dejar contratada: el día que la Comisión publique el XSD de la declaración anual, el cliente de presentación pasa de imposible a trivial sobre un libro mayor que ya exista. Quien tenga el libro mayor montado ese día entrega el canal en semanas.**
+
+## Receta 113 — **El conciliador de evidencia antes de publicar el pasaporte: el entregable que el cliente no puede comprar y que decide si el DPP es auditable** (Global)
+
+**El problema, en una frase.** El ESPR obliga a **publicar** un pasaporte; no obliga a que lo que publicas **cuadre** con lo que te dijeron tus proveedores. El día que una autoridad compare el pasaporte con la declaración de material del proveedor, la diferencia es responsabilidad del fabricante que firmó el pasaporte.
+
+**Las piezas, todas verificadas en este pase:**
+
+1. **Contenedor y servidor:** [`eclipse-basyx/basyx-python-sdk`](https://github.com/eclipse-basyx/basyx-python-sdk) (**MIT**, 108★, push 2026-12-03) o [`FraunhoferIOSB/FAAAST-Service`](https://github.com/FraunhoferIOSB/FAAAST-Service) (**Apache-2.0**, 94★, push 2026-12-07). **Elige estas y NO `basyx-java-server-sdk`**, cuyo `LICENSE` está truncado por arriba (`T97`).
+2. **Identificador y resolución:** [`gs1/GS1_DigitalLink_Resolver_CE`](https://github.com/gs1/GS1_DigitalLink_Resolver_CE) (**Apache-2.0**, 11.357 B / `c71d239df917`). Es lo que convierte el GTIN impreso en el QR en una URL resoluble.
+3. **Vocabulario puente GS1↔ESPR:** [`openepcis/openepcis-dpp-ready`](https://github.com/openepcis/openepcis-dpp-ready) (**Apache-2.0**, push 2026-12-01). ⚠️ Su Apache está **truncada sin `APPENDIX`** (10.758 B): utilizable, pero regístralo en el expediente de licencias.
+4. **El conciliador:** [`genkidesu7/agentic-star-manufacturing-digital-product-passport-evidence-reconciliation-agent`](https://github.com/genkidesu7/agentic-star-manufacturing-digital-product-passport-evidence-reconciliation-agent) (**MIT**, 1.071 B / `e74683d915ae`, **0★**). **Punto de partida, no proveedor:** una cuenta de un repositorio. Se lee, se reimplementa el bucle y se queda la licencia MIT.
+5. **La evaluación, y es lo que vuelve vendible el conjunto:** [`family-labs/agent-dpp-verification-study`](https://github.com/family-labs/agent-dpp-verification-study) (**Apache-2.0**). Estudios **pre-registrados** de cómo un modelo lee y comprueba un DPP. **Usa su método como la plantilla del informe de evaluación que entregas al cliente.**
+
+**El cableado.** BOM y declaraciones de proveedor del ERP → normalización al vocabulario de `openepcis-dpp-ready` → submodelo AAS por producto en BaSyx/FA³ST → el agente conciliador compara campo a campo y **clasifica cada divergencia en: falta, contradicción o fuera de alcance** → sólo lo conciliado se publica al resolutor GS1 → el informe de evaluación acompaña la publicación.
+
+🟢 **Por qué esta receta y no un «generador de DPP»:** generadores hay —incluido uno con 2★ y licencia CC-BY-4.0— y el pasaporte vacío no es el problema. **El problema es la trazabilidad de la afirmación**, y es el único trozo del plano donde la oferta mundial suma cero estrellas con licencia usable.
+
+## Receta 114 — **Comprar el sobre y no el pasaporte: cómo montar un DPP sin heredar ni el Apache congelado ni el AGPL vivo** (Global)
+
+**La decisión de arquitectura que este pase vuelve obligatoria.** La capa del pasaporte ofrece dos opciones y **ninguna es permisiva-y-viva**: `eclipse-tractusx/digital-product-pass` (**Apache-2.0**, 50★) **sin push desde 2025-09-18**, u `open-dpp/open-dpp` (**AGPL-3.0**, 36★, 19 forks) **con push de hoy**.
+
+- **No forkees Tractus-X esperando comunidad.** Quince meses sin push, y su sustrato recibió commits hoy: la señal es que el esfuerzo se movió hacia abajo, al contenedor.
+- **No integres `open-dpp` en un producto cerrado.** AGPL-3.0 **con cláusula de red**: si el cliente lo expone como servicio, el copyleft alcanza la integración. **Sí** es una opción excelente para correrlo **tal cual, sin modificar, en la finca del cliente** — el patrón que esta KB ya recomienda para bases copyleft.
+- **Construye sobre el contenedor permisivo**: BaSyx (**MIT**) o FA³ST (**Apache-2.0**), + resolutor GS1 (**Apache-2.0**). **Ahí la capa es permisiva, institucional y tiene commits de esta semana.**
+- 🔴 **Y la asimetría que se vende como entregable aparte:** la capa abierta implementa el nivel **público** del pasaporte. Los niveles **operador económico** y **autoridad** —los que el ESPR escalona por rol— **no están implementados en abierto en ninguna pieza medida en este pase**. Ese es el desarrollo propio, es IP de Globant y es permisivo porque lo escribes tú.
+
+## Receta 115 — **APAC: vender el PUENTE, no la adopción — el patrón Ouranos×Catena-X como producto replicable** (APAC)
+
+**Lo medido (y lo encontró la consulta en japonés, no la inglesa).** IPA y Catena-X Automotive Network completaron una **PoC de interoperabilidad** entre la **ウラノス・エコシステム (Ouranos Ecosystem)** de METI y Catena-X, intercambiando **huella de carbono (PCF) de baterías**, mediante una **capa intermedia** que permite el intercambio **sin que ninguna de las dos partes cambie su arquitectura ni su gobernanza**. Participaron **Fujitsu, SAP y BASF**. Informe del grupo de estudio sobre confianza de **METI, marzo de 2025**. Catena-X y la **OPC Foundation** anunciaron además alineación de OPC UA con la gobernanza de Catena-X para el DPP.
+
+⇒ ***!!! LA LECTURA COMERCIAL, Y ES LO QUE DIFERENCIA ESTA REGIÓN: APAC NO ESTÁ ADOPTANDO EL MODELO EUROPEO — ESTÁ CONSTRUYENDO UN TRADUCTOR HACIA ÉL Y CONSERVANDO SU SOBERANÍA DE DATOS. El entregable que pide la región no es «implántame Catena-X»: es LA CAPA INTERMEDIA. Y una capa intermedia entre dos dataspaces con gobernanzas distintas es exactamente el tipo de pieza que un integrador global vende mejor que un proveedor local de cualquiera de los dos lados !!!***
+
+**El cableado concreto:** conector de dataspace en el lado europeo ([`sovity/edc-ce`](https://github.com/sovity/edc-ce), 96★ — ⚠️ **NOASSERTION, leer el cuerpo antes de usar**) ↔ contenedor AAS neutral (BaSyx **MIT** / FA³ST **Apache-2.0**) como formato pivote ↔ el lado Ouranos. **El pivote es el AAS precisamente porque no tiene semántica de rol** (Puerta 16): un sobre sin opinión es lo único que las dos gobernanzas pueden aceptar sin ceder.
+
+**El reloj que lo paga:** los fabricantes japoneses y coreanos que exportan a la UE quedan sujetos al pasaporte de baterías el **18-02-2027** ⚠️(fecha de fuente secundaria), mientras **Japón y Corea no tienen mandato doméstico**. ⇒ **el gasto es de ACCESO A MERCADO, no de cumplimiento local, y se decide en la sede exportadora.**
+
+## Receta 116 — **LATAM: el expediente de acceso a mercado cuando no hay norma local que lo pida** (LATAM)
+
+**Lo medido, y es una ausencia declarada, no un hueco por no buscar.** La consulta **en portugués** devolvió: **ninguna regulación del Mercosur y ninguna norma federal brasileña** de pasaporte digital de producto. Lo que existe son **pilotos**: el proyecto paulista **«Segue o Fio»** con tecnología **TraceSurfer**, que probó pasaporte digital en **94 piezas** de una marca de São Paulo, y **GS1 Brasil** trabajando estándares de identificación. ⚠️ **Las fuentes son blogs sectoriales y consultoras, y SE CONTRADICEN entre sí en las fechas europeas** — no promedio ninguna.
+
+**Por tanto la venta en la región NO es cumplimiento, y decirlo así es parte del entregable:** el cliente LATAM que exporta a la UE necesita un **expediente de acceso a mercado** — el pasaporte que le exigirá su comprador europeo, no su regulador. Y el comprador lo exigirá **antes** de que exista obligación local.
+
+**Lo que se monta hoy, todo permisivo y verificado:** resolutor GS1 (**Apache-2.0**) sobre los GTIN que la empresa **ya tiene** vía GS1 Brasil + contenedor AAS (**MIT**/**Apache-2.0**) + el conciliador de la Receta 113. **Ninguna pieza de este plano se escribió en LATAM**: cero repositorios con domicilio LATAM entre las **27** direcciones verificadas de este pase (24 de ellas citadas con enlace), y ningún huso horario LATAM en sus commits.
+
+🟢 **El argumento que gana la reunión en esta región, y es aritmético:** el pasaporte de baterías aplica el **18-02-2027**; la cadena de suministro de un exportador no se instrumenta en catorce meses. **Quien empiece el expediente cuando su comprador lo pida ya llega tarde, y en LATAM nadie se lo va a pedir por ley antes.**

@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 🏗️ Repos fundacionales — Enterprise
@@ -4757,3 +4757,39 @@ El art. 10 de la Directiva (UE) 2023/970 no pide una brecha: pide la parte **inj
 - **`kaimeter` = 1 repo** (Apache-2.0 ×1; suma = `total_count`). **El libro mayor del obligado de todo el código abierto del mundo es una cuenta de un solo repositorio.**
 - **`greencalculus` = 17 repos** → **MIT ×8 · CC-BY-4.0 ×8 · SIN LICENCIA ×1** (suma = `total_count`). **Ocho de diecisiete bajo licencia de CONTENIDO.**
 - **`StanzaAPI` = 66 repos** → **SIN LICENCIA ×49 (74 %)** · CC0 ×12 · MIT ×4 · `NOASSERTION` ×1 (suma = `total_count`). ⇒ **El 74 % sin concesión es la peor higiene que esta KB ha medido; el pase 40 traía FAO 45 % y Linux Foundation 58 %.**
+
+## Cuadragesimosegundo pase, 2026-12-07 — **el sustrato del pasaporte digital de producto: el GRADIENTE de la Puerta 16 — el contenedor SIN semántica de rol tiene 139★ y commits de HOY; el artefacto DEL DEBER tiene 50★ y lleva QUINCE MESES congelado**
+
+**La medición que ordena todo este pase.** Censé el plano por capas, de la más lejana al deber a la más cercana, y el techo de estrellas **baja monótonamente al acercarse a la obligación legal**, mientras la frescura hace lo mismo. Todas las cifras de `search/repositories` de hoy; todas las direcciones verificadas por `repo:owner/name`; todos los cuerpos de licencia leídos con `sha256`.
+
+| Capa | Consulta | Repos | Techo | Semántica de ROL que debe cargar | Licencia del techo | Frescura del techo |
+|---|---|---|---|---|---|---|
+| **Contenedor** (AAS/IDTA) | `asset administration shell` | **198** | **139★** | **NINGUNA** — es un sobre, le da igual quién lea | `NOASSERTION` ⚠️ | 🔴 2024-04-16 (muerto) |
+| **Contenedor, vivo** | `basyx` | 138 | **108★** | ninguna | **MIT** | 🟢 **2026-12-03** |
+| **Portador / identificador** | `gs1 digital link` | 101 | 69★ | sólo identidad | **Apache-2.0** (las 5 primeras) | 2024-06-18 / live 2026-11-02 |
+| **Evento de trazabilidad** | `EPCIS` | 271 | 51★ | sólo identidad + tiempo | **Apache-2.0** | 2026-01-15 |
+| **EL ARTEFACTO DEL DEBER** | `"digital product passport" in:name,description` | **429** | **50★** | **público / operador / autoridad** | **Apache-2.0** | 🔴 **2025-09-18 (15 meses)** |
+| **Administrador de permisos** | `digital product passport authority` | **0** | — | sólo rol | — | — |
+| **Capa agéntica** | `digital product passport agent LLM` | **0** | — | — | — | — |
+
+***!!! EL TITULAR DEL PASE Y ES DATABLE, NO INTERPRETATIVO: el buque insignia del deber —[`eclipse-tractusx/digital-product-pass`](https://github.com/eclipse-tractusx/digital-product-pass), la implementación de referencia de Eclipse/Catena-X, el artefacto DPP abierto más autorizado del mundo, 50★, Apache-2.0— NO RECIBE UN PUSH DESDE EL 2025-09-18. Mientras tanto, la fontanería genérica que tiene DEBAJO recibió commits HOY MISMO: `eclipse-basyx/basyx-java-server-sdk` (84★) y `FraunhoferIOSB/FAAAST-Service` (94★), ambos 2026-12-07. LA CAPA ESPECÍFICA DEL DEBER SE CONGELÓ MIENTRAS SU PROPIO SUSTRATO ACELERABA !!!***
+
+**Las piezas, con el cuerpo de licencia leído byte a byte (12 artefactos, 12/12 verificados):**
+
+| Artefacto del plano | Licencia (bytes / `sha256`) | ★ | Push | Papel en el plano |
+|---|---|---|---|---|
+| [`eclipse-tractusx/digital-product-pass`](https://github.com/eclipse-tractusx/digital-product-pass) | **Apache-2.0** (**11.505 B** / `45d14a408b9d`, `APPENDIX`=1 ⇒ entera + 148 B) | **50** | 🔴 2025-09-18 | **La referencia del deber, y está congelada.** Visor de DPP de Catena-X. |
+| [`open-dpp/open-dpp`](https://github.com/open-dpp/open-dpp) | 🟠 **AGPL-3.0** (**34.523 B** / `8486a10c4393`) | 36 | 🟢 **2026-12-07** | **La ÚNICA plataforma DPP completa VIVA, y es copyleft de red.** 19 forks. Creada 2025-09-15. |
+| [`eclipse-basyx/basyx-python-sdk`](https://github.com/eclipse-basyx/basyx-python-sdk) | **MIT entera** (**1.087 B** / `44b523c99a9f`, 5 marcadores + `Copyright`) | **108** | 🟢 2026-12-03 | El contenedor AAS en Python. **Control limpio de `T97`.** |
+| [`FraunhoferIOSB/FAAAST-Service`](https://github.com/FraunhoferIOSB/FAAAST-Service) | **Apache-2.0** (**11.357 B** / `c71d239df917` = **hash canónico**) | 94 | 🟢 **2026-12-07** | Servidor AAS de Fraunhofer, explícitamente «for Digital Twins». |
+| [`eclipse-basyx/basyx-java-server-sdk`](https://github.com/eclipse-basyx/basyx-java-server-sdk) | 🔴 **MIT TRUNCADA POR ARRIBA** (**1.025 B** / `63b46105f769`) — ver `T97` | 84 | 🟢 **2026-12-07** | Servidor AAS en Java. **El fichero de licencia no tiene línea de copyright.** |
+| [`admin-shell-io/aas-specs-metamodel`](https://github.com/admin-shell-io/aas-specs-metamodel) | 🔴 **CC-BY-4.0** (**18.651 B** / `0caef66f639a`) | 78 | 2026-12-01 | **El metamodelo AAS (IDTA-01001) bajo licencia de CONTENIDO**, y de él se generan esquemas. |
+| [`admin-shell-io/aasx-package-explorer`](https://github.com/admin-shell-io/aasx-package-explorer) | ⚠️ **NOASSERTION** — leer el cuerpo, no la categoría | **139** | 🔴 2024-04-16 | **El techo de todo el plano, y está muerto.** Editor/visor AAS en C#. |
+| [`gs1/GS1_DigitalLink_Resolver_CE`](https://github.com/gs1/GS1_DigitalLink_Resolver_CE) | **Apache-2.0** (**11.357 B** / `c71d239df917` = **hash canónico**) | 66 | 2026-11-02 | **El resolutor de identificadores: la pieza de PORTADOR más importante.** Community Edition de GS1. |
+| [`gs1/GS1DigitalLinkToolkit.js`](https://github.com/gs1/GS1DigitalLinkToolkit.js) | 🔴 **SIN FICHERO DE LICENCIA** (0/10 sondas; la API declara Apache-2.0) | 20 | 2025-05-01 | Traductor entre cadenas de elementos GS1 y URIs Digital Link. |
+| [`openepcis/openepcis-dpp-ready`](https://github.com/openepcis/openepcis-dpp-ready) | ⚠️ **Apache-2.0 TRUNCADA** (**10.758 B** / `517c707d9703`, `APPENDIX`=**0**) | 15 | 🟢 2026-12-01 | **Vocabulario semántico que armoniza GS1 + ESPR**: la única pieza que une las dos capas. **Y 10.758 B es una longitud ya catalogada por `T85`.** |
+| [`uncefact/spec-untp`](https://github.com/uncefact/spec-untp) | 🟠 **GPL-3.0** (**35.149 B** / `3972dc9744f6`) | 33 | 2025-11-14 | **UN Transparency Protocol de UN/CEFACT, y un estándar de la ONU publicado bajo GPL.** ⚠️ «Moved to GitLab». |
+| [`uncefact/tests-untp`](https://github.com/uncefact/tests-untp) | 🟠 **GPL-3.0** (**35.149 B** / `3972dc9744f6`, mismo cuerpo) | 10 | 🟢 2026-12-02 | Implementaciones simuladas y casos de prueba del UNTP. **La parte viva del UNTP es la de PRUEBAS.** |
+| [`batterypass/BatteryPassDataModel`](https://github.com/batterypass/BatteryPassDataModel) | 🔴🔴 **SIN FICHERO DE LICENCIA** (0/10 sondas) | **71** | 2026-09-14 | **El modelo de datos del Battery Pass Project: el artefacto MÁS PUNTUADO del único deber DPP CON FECHA FIRME (18-02-2027), y no tiene licencia.** Ver `T99`. |
+
+⇒ 🟢 **LA REGLA DE COMPRA DE ESTE PLANO, Y ES NUEVA EN ESTA KB: COMPRA EL SOBRE, NO EL PASAPORTE.** La capa permisiva, viva y mantenida por instituciones es el **contenedor AAS** (`basyx-python-sdk` MIT 108★ · `FAAAST-Service` Apache 94★, ambos con push de esta semana) y el **portador GS1** (Apache-2.0 en las cinco primeras filas). **La capa del pasaporte en sí ofrece exactamente dos opciones y ninguna es permisiva-y-viva: Apache-2.0 congelada quince meses, o AGPL-3.0 viva.** Para un cliente institucional eso significa: el DPP se CONSTRUYE sobre sustrato permisivo y se EVITA heredar el artefacto del deber.
