@@ -4164,3 +4164,39 @@ De todo el ESPR, **lo único con fecha dura es el pasaporte de baterías: 18-02-
 - **`Alpha-Park`: 2.116 repos — EXACTAMENTE LOS MISMOS que midió el pase 41 hace 24 h** ⇒ ⚠️ **su tasa NO es constante, al contrario que la de `pipeworx-io`. Una granja parada 24 h es un dato nuevo: el detector de `T83` no debe asumir crecimiento continuo.** `ecodesign` **0**, `passport` 2, `traceability` 8.
 
 ⇒ **`T91` acierta: sin cómputo público no hay granja, y el plano del DPP está limpio de ellas.** 🔵 **Pero el corolario no es tranquilizador: el espacio está libre y NADIE lo ha ocupado — ni granjas ni proveedores ni fundaciones. 429 repositorios, techo 50★ y la referencia muerta, a catorce meses de la primera fecha firme.**
+
+## Puerta 17 — la tendencia de la REVOCACIÓN (pase 43, 2026-12-07)
+
+### El hallazgo que estructura el plano: el deber de revocar existe en las cuatro regiones y CASI NINGUNA norma pone el plazo
+
+**Esto lo fui a verificar esperando encontrar un plazo y no lo hay. El resultado negativo es el hallazgo.**
+
+- 🇺🇸 **NIST SP 800-53 PS-4 (*Personnel Termination*)** obliga a deshabilitar el acceso **«within [Assignment: organization-defined time period]»** — es decir, **el plazo lo pone la propia organización**. El control cubre además revocar autenticadores, entrevista de salida, recuperación de propiedad y retención del acceso a sistemas que el individuo controlaba.
+- 🇺🇸 **HIPAA §164.308(a)(3)(ii)(C)** (*termination procedures*) es una especificación de implementación **«addressable», NO «required»**, y **no fija ninguna cuenta de horas**. El crosswalk de **NIST SP 800-66 Rev. 1** la mapea a **PS-1, PS-4 y PS-5**.
+- 🇦🇺 **APRA CPS 234**: las fuentes (todas **secundarias**: guías de consultoría y de fabricante) hablan de retirar el acceso **«promptly»** / **«immediately»** al cambiar de rol o salir. **No pude leer el texto del estándar en este pase.** Y **CPG 234 es guía, no exigible** — aunque en la práctica APRA la ha usado como referencia en sus evaluaciones tripartitas. CPS 234 **alcanza también a los activos de información gestionados por terceros**, no sólo al personal interno.
+- ⚠️ **Lo que circula como «24 horas» NO está en ninguna norma.** Lo busqué expresamente: los números que aparecen son **ejemplos de práctica**, no requisitos (una guía sugiere deshabilitar la cuenta de directorio en **1 hora**; una referencia de SPARTA llega a poner **3 minutos** como requisito de muestra). **Citarlos como obligación sería inventar.**
+
+⇒ **La consecuencia, y es la tesis vendible del pase:** si el regulador no pone el plazo, **el plazo que la empresa se pone a sí misma ES el artefacto de cumplimiento** — y entonces hay que poder **demostrarlo**. Un `PATCH active:false` en el directorio no demuestra nada sobre lo que pasó con los tokens ya emitidos. **Un flujo de eventos `session-revoked` con sello de tiempo sí.** La norma técnica llega justo cuando la norma jurídica delega el plazo.
+
+### La Puerta 17: estado vs. señal
+
+> **SCIM (RFC 7644) transporta ESTADO. CAEP 1.0 transporta SEÑAL.**
+> Un `PATCH active:false` dice «este humano ya no vale» al IdP. **No mata un access token vivo, ni una sesión de SaaS de 30 días, ni un agente en vuelo con credenciales heredadas de su dueño.**
+
+Y hay un puente que esta KB no tenía nombrado: **SCIM Events**, que el README de [`easyssf-java`](https://github.com/easyssf/easyssf-java) atribuye a **RFC 9967**, lleva los eventos `activate`, `deactivate`, `delete`, *feed add/remove* y *provisioning create/patch/put* **como SEÑALES sobre SET**, no como CRUD de directorio. ⚠️ **El texto del RFC 9967 no se pudo leer en este pase: `rfc-editor.org` da `getaddrinfo ENOTFOUND` (está fuera de los dominios de red permitidos de la sesión), igual que `openid.net`.** Queda declarado como atribución de README, **no como lectura de primario**.
+
+**Los 8 tipos de evento CAEP 1.0** (leídos del primario vía espejo GitHub, `CAEP_1.0/openid-caep-1_0.md`, metadato `date: 2025-08-29`): `session-revoked`, `token-claims-change`, `credential-change`, `assurance-level-change`, `device-compliance-change`, `session-established`, `session-presented`, `risk-level-change`. ⚠️ **El documento no dice de qué tipo es: su sección *Notices* cubre a la vez borrador, Final Specification y erratas.** La aprobación como Final el **2025-09-02** es **secundaria**.
+
+### Lo que se mueve, con fecha
+
+- **1.1 en vuelo con el 1.0 sin transmisor abierto.** La raíz de [`openid/sharedsignals`](https://github.com/openid/sharedsignals) ya trae `CAEP_1.1` y `SSF_1.1`.
+- **El perfil de interoperabilidad es lo único que falta y es lo que más importa:** *CAEP Interoperability Profile 1.0* sigue en **`draft 01`, fechado 2026-07-21** (secundaria), en revisión pública para Final. ⇒ **Hay norma final (CAEP 1.0) y no hay garantía de que dos implementaciones se entiendan.** Para un integrador esto es lo contrario de un detalle.
+- **Diciembre de 2026: la familia `easyssf` empuja en 5 lenguajes** (3 de ellos el 2026-12-07) con **Apache-2.0** y **4 de 5 a cero estrellas**, y **archiva su extensión de Quarkus** (2026-11-03). Ritmo de autor único, no de comunidad.
+
+### El puente con la tendencia que esta KB ya venía siguiendo: el agente como sujeto a revocar
+
+La tendencia dominante de 2026 en enterprise es agéntica — **Gartner citado como que el 40 % de las aplicaciones empresariales llevarán agentes embebidos a finales de 2026, desde menos del 5 % en 2025**; Menlo Ventures estima **176.800 M USD de gasto en despliegue de IA empresarial a septiembre de 2026, ×5,4 interanual**. Y a la vez **IBM (2026-10-14) mide que sólo el 37 % de los ejecutivos de EMEA cree que su gobierno aguanta la IA agéntica.**
+
+⇒ **Puesto sobre la Puerta 17, eso significa una cosa concreta:** se están desplegando agentes con credenciales delegadas **en una capa de identidad que no sabe revocar**. Lo que esta KB midió hoy —**9.700★ en herramientas para *no tener que* revocar frente a 38★ en implementaciones que revocan de verdad**— no es una curiosidad de ecosistema: **es la deuda técnica que la ola agéntica va a cobrar en 2027.**
+
+⚠️ **Dato de adopción que NO uso para decidir nada, y digo por qué:** las cifras de «agentes en producción» de 2026 son irreconciliables entre sí (una encuesta citada con >120.000 respondientes da **8,6 %**; otro informe da **45 %**). **Muestras y definiciones distintas; no promedio fuentes que no miden lo mismo.**

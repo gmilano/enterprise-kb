@@ -2088,3 +2088,22 @@ ProzorroUKR/openprocurement.api     :   Copyright [yyyy] [name of copyright owne
 ⇒ ***!!! LA TERCERA FORMA, Y ES LA QUE HAY QUE SABER ANTES DE PROMETER NADA: EN LOS PASES 40 Y 41 EL MÓDULO DEL DEBER EXISTÍA Y ERA PROPIETARIO —malo, pero COMPRABLE Y SOPORTADO. AQUÍ EL MÓDULO ABIERTO EXISTE, ES FUNCIONAL, ESTÁ VIVO HOY… Y NO TIENE LICENCIA, QUE JURÍDICAMENTE ES PEOR QUE PROPIETARIO: sin licencia no hay concesión de derechos en absoluto, así que un cliente no puede ni desplegarlo internamente. La alternativa de pago, además, no corre sobre Odoo Community: exige la edición Enterprise, de modo que el «ERP abierto» NO cubre este deber por NINGUNA de las dos vías !!!***
 
 🔵 **Y el detalle del módulo abierto que confirma la Puerta 16 en la capa de plataforma, por tercera vez en este pase:** lo que implementa es **`/passport/<token>` SIN LOGIN** — es decir, **exactamente y sólo el nivel PÚBLICO** del pasaporte. **No implementa el nivel «operador económico» ni el nivel «autoridad», que son los que el ESPR escalona por rol.** La parte del deber que exige saber **quién pregunta** no está implementada en abierto en ninguna de las cinco filas de esta tabla. **El nivel sin roles se regala; el nivel con roles se cobra o no existe.**
+
+## Puerta 17 — la capa vertical de la revocación (pase 43, 2026-12-07)
+
+**El encaje con los sistemas reales, que es el único sitio donde esto se vende.** La revocación no es un producto: es un **plano que cruza** los sistemas verticales que esta KB ya tiene censados. Las plataformas personalizables donde la Puerta 17 aterriza, con licencia verificada:
+
+| Plataforma | Repo | Licencia | ★ | Qué papel juega en la revocación |
+|---|---|---|---|---|
+| **Authelia** | [`authelia/authelia`](https://github.com/authelia/authelia) | **Apache-2.0** | **29.9k** | Portal SSO+MFA, **OpenID Certified™**. Es el **relying party** que una señal CAEP puede obligar a cerrar sesión |
+| **Pomerium** | [`pomerium/pomerium`](https://github.com/pomerium/pomerium) | 🟡 Apache-2.0 (código) / **modified Apache-2.0** (builds oficiales) | 5.1k | Proxy consciente de identidad y **contexto** — el sitio natural para reevaluar en cada petición |
+| **midPoint** | [`evolveum/midpoint`](https://github.com/evolveum/midpoint) | Apache-2.0 | — | **IGA**: es la pieza vertical que sabe de *joiner/mover/leaver* y campañas de revisión — y la que esta KB tenía sin usar en este plano |
+| **Apache Syncope** | [`apache/syncope`](https://github.com/apache/syncope) | Apache-2.0 | — | Gestión de identidades y aprovisionamiento sobre sistemas destino |
+| **Keycloak** | [`keycloak/keycloak`](https://github.com/keycloak/keycloak) | Apache-2.0 | — | IdP: emisor de sesión y de token, **el que tendría que ser transmitter y no lo es** |
+| **Ory Hydra** | [`ory/hydra`](https://github.com/ory/hydra) | Apache-2.0 | — | Servidor OAuth2/OIDC: punto donde vive la revocación de token |
+
+🔴 **El hueco vertical del plano, dicho como oportunidad y no como queja: NINGUNA de estas plataformas es hoy un *transmitter* SSF.** Keycloak, Zitadel, Authelia y Hydra **emiten** sesiones y tokens; **ninguna publica un flujo CAEP** que avise a terceros cuando esa sesión muere. Y en abierto **no existe transmisor de producción** (`easyssf` lo admite en su README; lo único declarado transmisor es `nevzatcirak/sharedsignals`, 4★). ⇒ **«Convertir el IdP del cliente en transmitter SSF» es un trabajo de integración de semanas, con norma final publicada, cero producto en abierto y una obligación regulatoria que ya aplica.** Es exactamente la forma de encargo que este KB existe para detectar.
+
+⚠️ **Y el aterrizaje en el ERP/HRIS, que es donde empieza el *leaver* de verdad:** la KB ya tiene [`frappe/hrms`](https://github.com/frappe/hrms), [`horilla/horilla-hr`](https://github.com/horilla/horilla-hr), [`orangehrm/orangehrm`](https://github.com/orangehrm/orangehrm) y [`odoo/odoo`](https://github.com/odoo/odoo). **El evento «esta persona se va» nace en el HRIS, no en el IdP** — y hoy viaja por SCIM (estado) en vez de por SSF (señal). **El patrón nuevo está cableado en `compose/patterns.md` de este pase.**
+
+⚠️ **Trampa de nomenclatura que hay que registrar aquí:** censar `SSF` en una KB enterprise devuelve **`SuccessFactors`** (el HRIS de SAP). Es un homónimo **especialmente peligroso en esta vertical** porque SuccessFactors *sí* es el sistema donde nace el *leaver*: el ruido cae **dentro del tema correcto**. El censo válido es `shared signals` / `CAEP`.

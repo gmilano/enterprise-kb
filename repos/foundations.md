@@ -4793,3 +4793,56 @@ El art. 10 de la Directiva (UE) 2023/970 no pide una brecha: pide la parte **inj
 | [`batterypass/BatteryPassDataModel`](https://github.com/batterypass/BatteryPassDataModel) | 🔴🔴 **SIN FICHERO DE LICENCIA** (0/10 sondas) | **71** | 2026-09-14 | **El modelo de datos del Battery Pass Project: el artefacto MÁS PUNTUADO del único deber DPP CON FECHA FIRME (18-02-2027), y no tiene licencia.** Ver `T99`. |
 
 ⇒ 🟢 **LA REGLA DE COMPRA DE ESTE PLANO, Y ES NUEVA EN ESTA KB: COMPRA EL SOBRE, NO EL PASAPORTE.** La capa permisiva, viva y mantenida por instituciones es el **contenedor AAS** (`basyx-python-sdk` MIT 108★ · `FAAAST-Service` Apache 94★, ambos con push de esta semana) y el **portador GS1** (Apache-2.0 en las cinco primeras filas). **La capa del pasaporte en sí ofrece exactamente dos opciones y ninguna es permisiva-y-viva: Apache-2.0 congelada quince meses, o AGPL-3.0 viva.** Para un cliente institucional eso significa: el DPP se CONSTRUYE sobre sustrato permisivo y se EVITA heredar el artefacto del deber.
+
+## Puerta 17 — los cimientos de la REVOCACIÓN (pase 43, 2026-12-07)
+
+**Por qué entra esta capa.** La KB tenía **1.161 repos** y había censado a fondo cómo se **concede** el acceso (`SCIM` 106 menciones, `entitlement` 68). Nunca había censado cómo se **quita**: `deprovision`, `access review`, `recertification`, `token revocation`, `session termination`, `CAEP`, `shared signals`, `orphan account`, `identity governance` → **0 cada uno** (y los no-nulos aparentes `IGA` 709, `SSF` 31, `RISC` 4 son artefactos de subcadena: `obligación`, `ossf`/`successfactors`, `asteriscos`).
+
+**La pila completa, por capa, con licencia leída del sidebar el 2026-12-07.** Doce filas reales:
+
+### Capa 1 — La norma (se implementa, NO se copia)
+
+| Repo | Licencia | ★ | Qué aporta |
+|---|---|---|---|
+| [`openid/sharedsignals`](https://github.com/openid/sharedsignals) | 🔴 **SIN FICHERO DE LICENCIA** | 82 | Textos de **SSF 1.0/1.1, CAEP 1.0/1.1, RISC 1.0**. El listado de raíz no trae `LICENSE`/`NOTICE`/`COPYING` |
+| [`openid/authzen`](https://github.com/openid/authzen) | 🔴 **SIN FICHERO DE LICENCIA** | 176 | «Proposed standard for an Authorization API» — el lado de la **decisión**, no de la revocación |
+
+⇒ **Regla de uso, dicha claro:** son repos de **especificación** bajo IPR de la OpenID Foundation. **Se leen y se implementan; no se vendorizan.** Un escáner de SBOM los marcará «sin licencia» **y tendrá razón** — no es un falso positivo que haya que silenciar.
+
+### Capa 2 — Receptores y transmisores SSF/CAEP (lo que de verdad revoca)
+
+| Repo | Licencia | ★ | Último push | Rol |
+|---|---|---|---|---|
+| [`easyssf/easyssf-java`](https://github.com/easyssf/easyssf-java) | **Apache-2.0** | 14 | **2026-12-07** | **Receptor más completo del plano.** Verifica SETs, de-duplica por `jti`, PUSH+POLL, gestión de *streams*, y **reacciones hechas**: `SsfTokenRevocationEventHandler` + `SsfSessionTerminationEventHandler`. Trae **transmisor de PRUEBA** (`easyssf-test`, loopback, firma SETs) |
+| [`easyssf/easyssf-go`](https://github.com/easyssf/easyssf-go) | **Apache-2.0** | 0 | **2026-12-07** | Mismo diseño en Go |
+| [`easyssf/easyssf-dotnet`](https://github.com/easyssf/easyssf-dotnet) | **Apache-2.0** | 0 | **2026-12-07** | Mismo diseño en .NET |
+| [`easyssf/easyssf-python`](https://github.com/easyssf/easyssf-python) | **Apache-2.0** | 0 | 2026-12-05 | Mismo diseño en Python |
+| [`easyssf/easyssf-rust`](https://github.com/easyssf/easyssf-rust) | **Apache-2.0** | 0 | 2026-12-05 | Mismo diseño en Rust |
+| [`SGNL-ai/caep.dev`](https://github.com/SGNL-ai/caep.dev) | **MIT** | **19** | 2026-07-27 | Receptor SSF en Go. **Techo de estrellas de todo el plano** |
+| [`nevzatcirak/sharedsignals`](https://github.com/nevzatcirak/sharedsignals) | **Apache-2.0** | 4 | — | **Implementación de referencia de TRANSMISOR**, CAEP 1.0 + RISC 1.0 |
+| [`SGNL-ai/set-transmitter-js`](https://github.com/SGNL-ai/set-transmitter-js) | **MIT** | 1 | 2026-08-17 | Transmisión HTTP de SETs, **cero dependencias** |
+| [`SGNL-ai/secevent-js`](https://github.com/SGNL-ai/secevent-js) | **MIT** | 0 | **2026-12-07** | SET (**RFC 8417**) con CAEP/SSF en TS |
+
+🔴 **Agujero estructural de la capa 2, y es el hallazgo que hay que llevar a una propuesta: NO HAY TRANSMISOR DE PRODUCCIÓN EN ABIERTO.** `easyssf` lo admite en su propio README (*«Not included (yet)»*: el transmisor de producción no está; el que trae es de prueba, en loopback). Lo único que se declara transmisor es `nevzatcirak/sharedsignals`, una **implementación de referencia con 4★**. ⇒ **Toda la capa abierta sabe RECIBIR una revocación y ninguna sabe EMITIRLA en serio.** Quien quiera ser *transmitter* hoy lo escribe.
+
+⚠️ **Y una pieza de esa familia ya está ARCHIVADA:** [`easyssf/quarkus-ssf-receiver`](https://github.com/easyssf/quarkus-ssf-receiver) (Apache-2.0, 0★) aparece como **«Public archive»** con fecha 2026-11-03, **mientras el núcleo se empuja en diciembre**. En la misma línea, en SGNL: `pushpull` (MIT, 2★) y `caep-interop` (sin licencia) **archivados**.
+
+### Capa 3 — Reducir y caducar (el sustituto que el mercado eligió de verdad)
+
+| Repo | Licencia | ★ | Qué aporta |
+|---|---|---|---|
+| [`iann0036/iamlive`](https://github.com/iann0036/iamlive) | **MIT** | **3.4k** | Genera política IAM a partir de llamadas observadas en **AWS, Azure y GCP** (CSM o proxy embebido) |
+| [`salesforce/cloudsplaining`](https://github.com/salesforce/cloudsplaining) | 🟡 **BSD-3-Clause** | **2.3k** | Detecta violaciones de mínimo privilegio y emite informe priorizado por riesgo |
+| [`salesforce/policy_sentry`](https://github.com/salesforce/policy_sentry) | **MIT** | **2.2k** | «IAM Least Privilege Policy Generator» |
+| [`common-fate/granted`](https://github.com/common-fate/granted) | **MIT** | **1.8k** | Credenciales AWS de vida corta: **revocación por caducidad** |
+
+### Capa 4 — Donde la revocación aterriza (sesión y proxy)
+
+| Repo | Licencia | ★ | Nota |
+|---|---|---|---|
+| [`authelia/authelia`](https://github.com/authelia/authelia) | **Apache-2.0** | **29.9k** | «The Single Sign-On Multi-Factor portal for web apps. OpenID Certified™ and Post-Quantum Cryptography Ready». **El punto donde una señal `session-revoked` tiene a quién matar** |
+| [`pomerium/pomerium`](https://github.com/pomerium/pomerium) | 🟡 **Apache-2.0 el código / «modified Apache 2.0» las builds oficiales** | 5.1k | Proxy de acceso consciente de identidad y contexto. **Compila desde fuente si la licencia importa** |
+
+🔴 **Lo que queda FUERA del conjunto sobre el que Globant construye, por licencia y no por calidad:** [`gravitational/teleport`](https://github.com/gravitational/teleport) (21.2k★) es **AGPL-3.0** (sólo `/api` es Apache-2.0) y [`nccgroup/PMapper`](https://github.com/nccgroup/PMapper) (1.6k★) es **AGPL-3.0**. **Son las dos piezas más maduras del plano y las dos están cerradas para empotrar.** Dicho explícitamente para que nadie las meta en una propuesta por estrellas.
+
+**Reutilización desde la KB, sin duplicar filas:** en el lado de **gobierno** del ciclo de vida la KB ya traía [`evolveum/midpoint`](https://github.com/evolveum/midpoint) y [`apache/syncope`](https://github.com/apache/syncope) (aprovisionamiento/IGA) y [`keycloak/keycloak`](https://github.com/keycloak/keycloak), [`zitadel/zitadel`](https://github.com/zitadel/zitadel), [`ory/hydra`](https://github.com/ory/hydra) en el lado IdP/OAuth; y [`spiffe/spire`](https://github.com/spiffe/spire) y [`smallstep/certificates`](https://github.com/smallstep/certificates) en el de **caducidad** (SVID/certificados de vida corta). **Lo que ninguna de ellas hacía, y es lo que esta capa añade, es PROPAGAR la revocación a las credenciales ya emitidas.**

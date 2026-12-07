@@ -2356,3 +2356,60 @@ La divergencia `pushed_at` vs último commit (regla del pase 8) se verificó en 
 ⇒ ***!!! LO QUE DICEN LAS NUEVE FILAS JUNTAS, Y ES LA LECTURA QUE HAY QUE LLEVAR A UNA REUNIÓN: NO EXISTE NI UN SOLO AGENTE QUE PRODUZCA EL ARTEFACTO QUE LA LEY PIDE. Hay un MCP que CONSULTA un DPP comercial (1★), un MCP que CONSULTA la norma (0★), un estudio de cómo los modelos LEEN pasaportes (0★), dos capas de QR y un generador con licencia de contenido. El deber se aplica a baterías el 18-02-2027 —en catorce meses— y la oferta agéntica del mundo entero suma CINCO ESTRELLAS !!!***
 
 🟢 **Y la fila que vale una propuesta es la cuarta.** `...evidence-reconciliation-agent` hace lo único que un cliente no puede comprar: **cotejar la evidencia del proveedor contra el pasaporte antes de publicarlo.** Está MIT, tiene 0★ y una cuenta de un repositorio. **Es un punto de partida, no un proveedor** — y la Receta 113 lo cablea.
+
+## Puerta 17 — la capa agéntica de la REVOCACIÓN (pase 43, 2026-12-07) — **la KB tenía 1.161 repos y CERO menciones de `session-revoked`: el plano que REVOCA el acceso estaba entero sin censar, y el único agente del mundo que expone `revokeAccess` tiene 0★**
+
+**El censo que abre el plano, término a término sobre esta propia KB (`grep -ri -o`, 2026-12-07).** La KB había agotado el lado que **CONCEDE** el acceso y no había tocado nunca el lado que lo **QUITA**:
+
+| Lado | Término | Menciones previas |
+|---|---|---|
+| Concede (saturado) | `SCIM` | **106** |
+| Concede (saturado) | `entitlement` | **68** |
+| Concede | `lifecycle` · `offboard` · `workload identity` | 17 · 11 · 8 |
+| **Revoca** | `deprovision` · `access review` · `recertification` | **0 · 0 · 0** |
+| **Revoca** | `CAEP` · `shared signals` · `continuous access` | **0 · 0 · 0** |
+| **Revoca** | `token revocation` · `RFC 7009` · `RFC 7644` | **0 · 0 · 0** |
+| **Revoca** | `session termination` · `back-channel logout` · `orphan account` | **0 · 0 · 0** |
+| **Revoca** | `identity governance` · `joiner mover leaver` | **0 · 0** |
+
+⚠️ **Y los tres únicos no-nulos son ARTEFACTOS DE SUBCADENA, verificados uno por uno antes de declararlos** (`T112`, nueva): `IGA` **709** es `obligación`/`obligado`/`obligation`/`obligatorio`/`investigación` · `SSF` **31** es `ossf` (15), `successfully` (6), `openssf` (6), `successfactors` (3) · `RISC` **4** es `asteriscos`. **Cero significado de identity-governance, cero de Shared Signals, cero del perfil RISC.** ⇒ **El plano es virgen al 100 %: las 20 sondas dan cero tras corregir artefactos.**
+
+### La Puerta 17, dicha en una línea
+
+> **¿El artefacto cambia el ESTADO en el directorio, o PROPAGA la revocación a credenciales YA EMITIDAS?**
+> SCIM (RFC 7644) es **estado**: un `PATCH active:false` le dice al IdP que el humano se fue. **No mata un token vivo ni una sesión de agente en vuelo.** CAEP 1.0 es **señal**: `session-revoked` es la única forma estándar y legible por máquina de decirle «para ya» a cada *relying party*.
+
+**Y de ahí sale el argumento comercial del plano, que es lo que ninguna de las 1.161 filas anteriores cubría:** un agente corre con credenciales que le concedió su dueño. Cuando el dueño se va, la capa saturada de aprovisionamiento desactiva al **humano**. **Nada de esa capa desactiva al AGENTE.**
+
+### Los 8 tipos de evento CAEP 1.0, leídos del texto primario
+
+Leídos de `openid/sharedsignals` → `CAEP_1.0/openid-caep-1_0.md` (metadato `date: 2025-08-29`), con URI exacta:
+
+`session-revoked` · `token-claims-change` · `credential-change` · `assurance-level-change` · `device-compliance-change` · `session-established` · `session-presented` · `risk-level-change`
+— todas bajo `https://schemas.openid.net/secevent/caep/event-type/`.
+
+⚠️ **El documento NO lleva línea explícita de estado final.** Su sección *Notices* cubre a la vez «this Implementers Draft, Final Specification, or Final Specification Incorporating Errata Corrections» **sin decir cuál es**. La aprobación como *OpenID Final Specification* el **2025-09-02** que se repite por toda la web es **fuente secundaria, no verificada contra el primario en este pase.**
+
+### Las filas reales de la capa agéntica (verificadas por `WebFetch` el 2026-12-07)
+
+| Agente / pieza | Repo | Licencia (leída del sidebar) | ★ | Último push | Qué hace en la Puerta 17 |
+|---|---|---|---|---|---|
+| **caep.dev** | [`SGNL-ai/caep.dev`](https://github.com/SGNL-ai/caep.dev) | **MIT** | 19 | 2026-07-27 | Receptor SSF en Go. **El techo de estrellas de todo el plano, y son 19.** |
+| **easyssf-java** | [`easyssf/easyssf-java`](https://github.com/easyssf/easyssf-java) | **Apache-2.0** | 14 | **2026-12-07** | Receptor JVM: verifica SETs, de-duplica por `jti`, PUSH y POLL, y trae **reacciones hechas de revocación de token y terminación de sesión** |
+| **secevent-js** | [`SGNL-ai/secevent-js`](https://github.com/SGNL-ai/secevent-js) | **MIT** | 0 | **2026-12-07** | SET (RFC 8417) con soporte CAEP/SSF en TS |
+| **set-transmitter-js** | [`SGNL-ai/set-transmitter-js`](https://github.com/SGNL-ai/set-transmitter-js) | **MIT** | 1 | 2026-08-17 | Lado **emisor**: transporte HTTP de SETs, **cero dependencias** |
+| **sharedsignals (ref. impl.)** | [`nevzatcirak/sharedsignals`](https://github.com/nevzatcirak/sharedsignals) | **Apache-2.0** | 4 | — | **Implementación de referencia de TRANSMISOR**, CAEP 1.0 + RISC 1.0 |
+| **iam-mcp-server** | [`bernacamargo/iam-mcp-server`](https://github.com/bernacamargo/iam-mcp-server) | **MIT** | **0** | — | **El único MCP del mundo que expone `revokeAccess`**: «Remove an access profile the user currently holds» |
+| **granted** | [`common-fate/granted`](https://github.com/common-fate/granted) | **MIT** | 1.8k | — | Revocación **por caducidad**: credenciales AWS de vida corta en vez de permanentes |
+
+**Siete filas reales. Lo digo sin rellenar: son siete, no diez.** El techo del plano nativo (SSF/CAEP) es **19★**; `granted` sólo llega a 1.8k porque resuelve el problema **por el otro lado** (no revoca, caduca).
+
+🔴 **La fila que vale la propuesta y que da vergüenza enseñar:** `bernacamargo/iam-mcp-server` tiene **0★, 0 forks, 0 watchers**. Su nota de diseño dice que «revocations require existing grants» y lanza error ante un «revoke of unheld profile» — es decir, **modela la invariante correcta** — pero su propio README pone las escrituras (`request/revoke` con validación de política y *audit log*) en el **hito M2, todavía no hecho**. ⇒ **En el mundo no existe hoy un agente de revocación en producción. Es hueco de mercado, no hueco de búsqueda.**
+
+🔴 **Trampas de licencia del plano, las cuatro verificadas por sidebar:**
+- [`openid/sharedsignals`](https://github.com/openid/sharedsignals) (82★) y [`openid/authzen`](https://github.com/openid/authzen) (176★) **NO TIENEN FICHERO DE LICENCIA** — el listado de raíz de `sharedsignals` no trae `LICENSE`, `NOTICE` ni `COPYING`. Son repos de **especificación** bajo IPR de la OpenID Foundation: **se implementan, no se copian**. Un escáner de SBOM los marcará «sin licencia» y con razón.
+- [`gravitational/teleport`](https://github.com/gravitational/teleport) (21.2k★) es **AGPL-3.0**; sólo el módulo `/api` es Apache-2.0. **Fuera del conjunto MIT/Apache/BSD sobre el que Globant construye.**
+- [`nccgroup/PMapper`](https://github.com/nccgroup/PMapper) (1.6k★) es **AGPL-3.0**. Misma puerta, mismo veredicto.
+- [`pomerium/pomerium`](https://github.com/pomerium/pomerium) (5.1k★): el **código** es Apache-2.0, pero las **builds oficiales** (binarios, paquetes, imágenes) van bajo una **«modified Apache 2.0 license»**. ⇒ **Compila desde fuente o estás en otra licencia que la que creías.**
+
+⚠️ **Lo que NO pude verificar en este pase, dicho para que el siguiente no lo dé por bueno:** `mjovanc/sigshare` (Rust) aparece en la búsqueda como «under active development, not production-ready» — **no leí su sidebar ni su licencia**. Y el texto de **RFC 9967 (SCIM Events)**, que el README de `easyssf-java` nombra como la base de sus eventos `activate`/`deactivate`/`delete`, **no se pudo leer: `rfc-editor.org` está fuera de los dominios de red permitidos de esta sesión** (igual que `openid.net`). Ambas cosas quedan como puertas abiertas del pase 44.

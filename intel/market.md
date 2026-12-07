@@ -1521,6 +1521,20 @@ Ninguna de las dos magnitudes es descubrible desde el equipo. Por eso **`ISO/IEC
 
 - 🔴 **HUECOS DECLARADOS DE LA REGIÓN:** **no medí Canadá ni México** en este plano (México se cuenta en LATAM en esta KB, y tampoco se midió). **No localicé ninguna iniciativa federal estadounidense de DPP ni ningún proyecto piloto estatal**, y lo declaro como no hallado, no como inexistente. **Y la cifra de «~25 estados» viene de un blog de proveedor.**
 
+
+#### Puerta 17 — la revocación en Norteamérica (pase 43, 2026-12-07)
+
+**La asimetría de la región, en una línea: el deber de revocar es el MÁS explícito del mundo y el plazo es el MENOS definido.**
+
+- **NIST SP 800-53 PS-4 (*Personnel Termination*)** manda deshabilitar el acceso **«within [Assignment: organization-defined time period]»**. El plazo **lo pone la organización**, no el regulador. Cubre además revocación de autenticadores, entrevista de salida y retención del acceso a los sistemas que el individuo controlaba.
+- **HIPAA §164.308(a)(3)(ii)(C)** es **«addressable», no «required»**, y **sin cuenta de horas**. Crosswalk de **NIST SP 800-66 Rev. 1** → **PS-1, PS-4, PS-5**.
+- ⚠️ **El «plazo de 24 h» que circula en el mercado no está en ninguna de las dos.** Lo que hay son **ejemplos de práctica** (1 hora en una guía; **3 minutos** como requisito de muestra en una referencia de SPARTA). **Vender un SLA citándolo como obligación legal sería un error de hecho.**
+
+**Oportunidad, dicha como encargo concreto:** en un régimen que **delega el plazo**, el entregable que el cliente no tiene es **la evidencia de haber cumplido su propio plazo**. Eso es un *stream* CAEP con sello de tiempo + una campaña de recertificación sobre `evolveum/midpoint` (Apache-2.0). **Y es terreno de FedRAMP/SOX, donde la revisión de accesos ya es control ITGC auditado** — es decir, hay comprador y hay presupuesto, lo que falta es el artefacto técnico.
+
+**Contexto regulatorio de IA de la región, para encuadrar la venta (fuentes secundarias, conflictos declarados):** ninguna de las tres economías tiene ley integral de IA. **NIST AI RMF es voluntario.** Una **orden ejecutiva de diciembre de 2025** apunta contra las leyes estatales y el **DOJ** intervino contra la de **Colorado**; sobre Colorado **las fuentes se contradicen** (una dice que fue derogada y sustituida antes de entrar en vigor en mayo de 2026; otra que la sustituta, **SB 26-189**, entra el **1-ene-2027**) — **sin resolver**. **Cinco leyes estatales de IA ya obligan a agosto de 2026**, entre ellas la de modelos frontera de **California (SB 53)**, **TRAIGA** de Texas y las reglas de **Illinois** sobre IA en empleo. **Canadá** lanzó su estrategia **«AI for All» el 2026-06-04**; la guía **E-23 de OSFI** sobre riesgo de modelos entra en **mayo de 2027**. **México** sigue sin ley general de IA a mediados de 2026. Adopción: el **AI Index 2026 de Stanford** sitúa Norteamérica en **90 %** de adopción organizativa (global: 55 % en 2023 → 88 % en 2025); ⚠️ **otra fuente da 17-20 % para empresas de EE. UU. — metodologías incompatibles, no promediar.**
+
+⚠️ **Hueco de la región en este plano, declarado:** **no identifiqué ningún implementador SSF/CAEP de origen norteamericano verificado.** `SGNL-ai` es el autor de 4 de las piezas MIT del plano, pero **no verifiqué la sede de la organización** y no la atribuyo.
 ### EMEA
 
 - **Regulatory shape: one regime, and the deadline moved.** The **Digital Omnibus on AI,
@@ -3135,6 +3149,20 @@ Y el resto: **Polonia** con medidas parciales en vigor; **Irlanda** notificó fo
 - 🔵 **Y es donde está escrito el código:** el ecosistema AAS/IDTA es alemán (`admin-shell-io`, Fraunhofer IOSB, Eclipse BaSyx), Tractus-X es de Catena-X, `open-dpp` es europeo y `sovity/edc-ce` es el conector de dataspace con más estrellas. **EMEA tiene el deber Y el sustrato — es la única región donde coinciden.** Pero ver `T94`: **el sustrato acelera y el artefacto del deber está congelado.**
 - 🔴 **HUECOS DECLARADOS:** **ninguna fecha de esta sección está verificada contra fuente primaria** (`1077-G1`) · **no se localizó la situación de transposición nacional en ningún Estado miembro** · **no se abrió el contenido del registro del art. 13** (`1077-G2`) · **no se midió Oriente Medio ni África**, que forman parte de EMEA y de los que **no busqué nada** (`1077-G8`).
 
+
+#### Puerta 17 — la revocación en EMEA (pase 43, 2026-12-07)
+
+**Es la región donde la revocación ya está escrita como obligación con fecha, y la KB ya tenía las anclas: `DORA` 41 menciones, y el art. 29(1) del Data Act con fecha 12-ene-2027.** Lo que faltaba era el **mecanismo**: **DORA art. 28(8) exige estrategias de salida PROBADAS**, y una estrategia de salida que no sabe cortar el acceso del proveedor saliente **no está probada**.
+
+**El dato de gobierno que convierte esto en venta (IBM, 2026-10-14, n = ejecutivos EMEA):** el **80 %** dice que un incidente de IA llegó al consejo o al C-suite en el último año, **sólo el 40 % cambió sus políticas de gobierno** a consecuencia, y **sólo el 37 % cree que su sistema de gobierno escala con la IA agéntica**. Y el **41 %** de los ejecutivos de la UE acelera gasto en gobierno **de cara al plazo de diciembre de 2027**.
+
+⚠️ **Conflicto de fechas del AI Act que NO resuelvo y dejo marcado:** una fuente pone la aplicabilidad de alto riesgo en **2026-08-02** (con excepciones) y otra la sitúa en **diciembre de 2027**. **Son fuentes secundarias y se contradicen; hay que verificarlo contra EUR-Lex antes de usarlo en una propuesta.** El **Código de Buenas Prácticas de GPAI** tenía **~24 firmantes a junio de 2026** (Amazon, Anthropic, Google, IBM, Microsoft, Mistral AI entre ellos) — **cifra de agregador, no de la lista de la AI Office.**
+
+**Oportunidad, dicha como encargo concreto:** convertir el IdP del cliente en **transmitter SSF** para que la salida de un proveedor (DORA) o el ejercicio de un derecho de supresión (GDPR art. 17) **propague** y quede evidenciado. Hoy **no existe transmisor de producción en abierto** — `easyssf` lo admite en su README y lo único declarado transmisor es `nevzatcirak/sharedsignals` (Apache-2.0, **4★**). **Norma final publicada + cero producto abierto + obligación con fecha = el encargo mejor formado de los cuatro.** Piezas de arranque, todas Apache-2.0: `easyssf-java` (14★), `keycloak`, `authelia` (29.9k★).
+
+**Contexto de adopción de la región:** Bandwidth/Cavell (n=500 líderes de TI y telco de EMEA, **muestra concentrada en Reino Unido, Francia y España**) encuentra que el **49 %** sitúa IA/ML entre sus prioridades de comunicaciones para 2026.
+
+⚠️ **Hueco declarado:** la familia `easyssf` **no tiene origen verificado**. Su nombre de dominio (`easyssf.org`) y su extensión archivada para **Quarkus** (ecosistema Red Hat, con base de ingeniería grande en EMEA) **sugieren** Europa, pero **no lo comprobé y por tanto no lo atribuyo a EMEA**. Censo en lenguas vernáculas (de, fr, nl) **no ejecutado en este pase**: queda como puerta abierta `1077-G1`.
 ### APAC
 
 - **Regulatory shape: diverging, and binding in several markets.** South Korea's **AI Basic
@@ -4652,6 +4680,22 @@ Lo que sí se ubicó, todo de grado secundario y **todo del eje de IA, no del ej
 
 - 🔴 **HUECOS DECLARADOS:** ⛔ **India no se midió en absoluto** en este plano (ni BIS, ni el mandato de trazabilidad de baterías si existe) · **Taiwán, Australia, Nueva Zelanda y el sudeste asiático tampoco** · **no se ejecutaron las consultas en coreano ni en chino** — la deuda `ko` sigue abierta por **sexto pase consecutivo**, y la de chino se abre hoy (`1077-G5`) · **la fecha china del 01-04-2026 y el calendario coreano NO están verificados contra fuente oficial.**
 
+
+#### Puerta 17 — la revocación en APAC (pase 43, 2026-12-07)
+
+**El ancla prudencial de la región es APRA CPS 234, y tengo que declarar su calidad de fuente antes de usarla: NO leí el texto del estándar.** Lo que encontré son guías de consultoría y de fabricante que coinciden en que CPS 234 espera retirar el acceso **«promptly»** / de forma **inmediata** cuando alguien cambia de rol o deja la organización, y que los auditores revisan los procesos de **provisioning y deprovisioning**, señalando como hueco habitual **«contractors still have access after leaving»**. Dos precisiones que sí importan y que las fuentes dan:
+
+- **CPG 234 es GUÍA y no crea requisitos exigibles** — aunque APRA la ha usado como referencia en sus evaluaciones tripartitas.
+- **CPS 234 alcanza también a los activos de información gestionados por TERCEROS**, no sólo al personal propio. ⇒ **El *leaver* de un proveedor entra en el perímetro**, que es exactamente donde CAEP sirve y SCIM no llega.
+- **CPS 230** (riesgo operacional, en vigor **2025-07-01**) sustituyó a CPS 231 (*Outsourcing*): **hay que mirarlo aparte**, puede traer sus propias expectativas sobre terceros.
+
+**Oportunidad, dicha como encargo concreto:** en una región donde el deber es «*promptly*» **sin número**, el entregable es el mismo que en NA pero con comprador distinto: **banca y seguros reguladas por APRA**, donde la revisión de accesos de terceros ya se audita. Arranque: `cloudsplaining` (BSD-3, 2.3k★) para medir el exceso de privilegio heredado + `granted` (MIT, 1.8k★) para sustituir credenciales permanentes de contractors por credenciales que **caducan solas** — que en un perímetro de terceros es más barato que negociar un *stream* CAEP con cada proveedor.
+
+**Contexto regulatorio de IA (secundarias; conflictos marcados):** **Corea del Sur** es el régimen vinculante de referencia — su **AI Basic Act entró en vigor en enero de 2026**, con deberes de transparencia y gobierno sobre sistemas de alto impacto y generativos. **China** tiene las reglas vinculantes más desarrolladas (IA generativa, etiquetado de contenidos, registro y evaluaciones de seguridad). **Singapur** va por marco voluntario (**AI Verify**) y publicó un **marco de gobierno de IA agéntica en enero de 2026, actualizado en mayo de 2026** — ⚠️ **es la jurisdicción que más explícitamente aborda agentes, y por tanto la más cercana a la Puerta 17.** **Japón**: AI Promotion Act, basado en principios y **sin sanciones**. **Australia** consulta sobre *guardrails* obligatorios para alto riesgo; **India** ha declinado expresamente regular con dureza. ⚠️ **Vietnam**: hay provisiones de IA vigentes en 2026 pero **las fuentes discrepan en el nombre y la fecha de la norma** (una dice *Law on Digital Technology* en 2026; otra *Law on Artificial Intelligence* desde el 2026-03-01) — **sin resolver**.
+
+**Adopción, con el freno medido:** **58 %** de las empresas APAC aumentó inversión en IA, pero **sólo el 28 %** dice que su IA genera más valor que coste, y **el 73 % señala gobierno y cumplimiento como restricción para escalar** — ⚠️ **es el porcentaje más alto de las cuatro regiones en este KB, y es precisamente el cuello de botella que este plano ataca.** Sólo **~1 de cada 10** se considera «muy madura». Modelos domésticos en juego: **Sarvam AI** (India), **ILMU** (Malasia), **SEA-LION** (Singapur), **HyperCLOVA X Think** (Corea), **NTT Sarashina** (Japón).
+
+⚠️ **Huecos declarados, y son dos:** (1) **no identifiqué ningún implementador SSF/CAEP de origen APAC**; (2) **no ejecuté censo en lenguas vernáculas (ja, ko, zh)** sobre este plano — el pase de energy dejó probado que esa pata paga. Queda como `1077-G2`. **Silencio en estas dos cosas habría parecido cobertura; no la hay.**
 ### LATAM
 
 - **Regulatory shape: fragmented, privacy law is the real gate.** **Peru enacted the
@@ -6410,6 +6454,26 @@ LATAM es, de las cuatro, **la única región donde este plano tiene una magnitud
 3. **No se buscó** norma sectorial de seguros de Brasil (SUSEP), México (CNSF) ni Chile (CMF): **eso
    es un hueco de esta pasada, no una ausencia del mundo**, y es el primer sitio donde debería ir el
    próximo pase que vuelva a este plano.
+
+#### Puerta 17 — la revocación en LATAM (pase 43, 2026-12-07)
+
+🔴 **El hallazgo de la región es una fecha que pasó hace SEIS DÍAS y que puede no haber pasado: Chile, Ley 21.719.**
+
+- Publicada el **2024-12-13**, su entrada en vigencia legal es el **2026-12-01** — el primer día del mes vigesimocuarto posterior a la publicación. **Eso es seis días antes de este pase.**
+- **PERO hay postergación en vuelo y sin cerrar.** En **septiembre de 2026** el Gobierno ingresó al Senado un proyecto (**boletín 18.623-07**) para postergarla al **2027-12-01**, con **«discusión inmediata»** desde el **2026-10-21**. Una fuente de **noviembre de 2026** afirma que el Congreso **aprobó** una postergación al **2027-10-15**, **pero que aún falta su publicación en el Diario Oficial**.
+- ⇒ **Veredicto operativo, dicho sin adornos: mientras no esté publicada en el Diario Oficial, la fecha legal vigente sigue siendo el 2026-12-01.** Hay **dos fechas de postergación distintas en circulación (2027-12-01 y 2027-10-15)** y **ninguna fuente confirma la publicación.** ⚠️ **Esto hay que verificarlo en el Diario Oficial o en el Congreso antes de comprometer un plan con un cliente chileno. No lo resuelvo en este pase.**
+- Dato colateral verificado: la **Ley 21.806** (febrero de 2026) modificó una disposición transitoria sobre el nombramiento del consejo directivo de la Agencia, **y NO movió la entrada en vigencia**.
+- Y lo que ata la ley a este plano: el **derecho de supresión** obliga a eliminar cuando los datos ya no son necesarios o fueron tratados ilícitamente, y **desde la entrada en vigencia la empresa responde en 30 días corridos, prorrogables una vez por otros 30**. ⇒ **Un plazo de respuesta de 30 días sobre un derecho de supresión, en una arquitectura que sólo sabe hacer `active:false`, es exactamente la Puerta 17.**
+
+**Oportunidad, dicha como encargo concreto:** la postergación —si se publica— **regala 10-12 meses** a los clientes chilenos para construir la cadena de supresión **antes** de que sea exigible, y la ventana se abre **ahora**, no cuando se publique. Entregable: inventario de *relying parties* que sostienen sesión larga + receptor SSF (`easyssf-python`/`easyssf-java`, Apache-2.0) + evidencia fechada de propagación. **Es el único de los cuatro mercados donde la fecha puede moverse, y por eso el único donde conviene vender la preparación en vez del cumplimiento.**
+
+**Resto de la región, declarado como está (secundarias):** un estudio de la **Universidad de los Andes (2026)** contó **716 instrumentos, normas y proyectos de IA en 23 países y territorios**, y advierte que cientos de iniciativas solapadas producen **incertidumbre** más que gobierno. **Perú** es el régimen vinculante más avanzado: ley y reglamento **en vigor desde el 2026-01-22**. **Brasil**: el proyecto de IA está **estancado** esperando el dictamen del relator en comisión especial de la Cámara, **sin votación esperada antes de las elecciones de octubre de 2026**. **México** sigue **sin legislación específica de IA**, con una reforma penal sobre *deepfakes* pendiente de aprobación en el Senado. **Uruguay** fue el **primer país de la región en firmar el Convenio Marco del Consejo de Europa sobre IA**.
+
+**Adopción e inversión:** ⚠️ **las cifras no son reconciliables y no las promedio** — una fuente da **67 %** de grandes empresas con al menos un proyecto de IA en producción pero **sólo 23 % con impacto medible**; otra da **47 %** de despliegue; **una tercera declara no haber encontrado datos de adopción a nivel de empresa para ningún país de la región.** En índices, **Brasil (65,89), Chile (63,19) y Uruguay (62,21) son los únicos latinoamericanos en el top 50 global**; **banca** es el sector más maduro. Inversión de hiperescalares: **Microsoft** comprometió **BRL 14.700 millones** en Brasil a tres años y **USD 1.300 millones** en México; **AWS** planea región en **Chile para finales de 2026**; el plan de IA de Brasil tiene **BRL 23.000 millones para 2024-2028**; la **UIA** argentina publicó guía de adopción responsable.
+
+⛔ **Fuente descartada y dicho por qué:** uno de los informes de adopción LATAM (`nivelics`) **contiene texto de plantilla sin rellenar**; **sus cifras no se usan en esta KB.**
+
+⚠️ **Hueco declarado:** **no identifiqué ningún implementador SSF/CAEP de origen LATAM verificado.** El único artefacto del plano cuyo autor *podría* ser de la región es [`bernacamargo/iam-mcp-server`](https://github.com/bernacamargo/iam-mcp-server) (MIT, **0★**, el único MCP del mundo con `revokeAccess`) — **pero no verifiqué la nacionalidad del autor y NO la atribuyo.** Censo en portugués y español de LATAM sobre este plano **no ejecutado**: queda como `1077-G3`.
 ## Posicionamiento Globant
 
 - **Assets in hand.** Multi-year **Anthropic alliance (30 Jun 2026)** with Claude-powered

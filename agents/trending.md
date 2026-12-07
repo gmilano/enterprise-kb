@@ -8,7 +8,32 @@ updated: 2026-12-07
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-07 — cuadragesimosegundo pase (latest) — **el plano del pasaporte digital de producto: NO EXISTE NI UN AGENTE QUE PRODUZCA EL ARTEFACTO QUE LA LEY PIDE — `digital product passport agent LLM` da CERO en el mundo, y la oferta agéntica entera del plano suma CINCO ESTRELLAS a catorce meses de la primera fecha firme**
+## 2026-12-07 — cuadragesimotercer pase (latest) — **el plano de la REVOCACIÓN: la familia `easyssf` publicó en CINCO lenguajes y empujó TRES de ellos HOY, y aun así el techo de estrellas de todo el plano es 19 — y su extensión de Quarkus ya está ARCHIVADA**
+
+**Plano:** la revocación del acceso (**Puerta 17**), es decir SSF/CAEP frente a SCIM. Virgen por censo atribuido sobre esta KB: `CAEP` 0 · `shared signals` 0 · `continuous access` 0 · `token revocation` 0 · `session termination` 0 · `deprovision` 0 · `access review` 0 · `recertification` 0 · `orphan account` 0 · `identity governance` 0. Los no-nulos aparentes son artefactos (`IGA` 709 = `obligación`; `SSF` 31 = `ossf`/`successfully`/`successfactors`; `RISC` 4 = `asteriscos`).
+
+**Lo trending de verdad de esta semana, y es una organización entera, no un repo:** [`easyssf`](https://github.com/orgs/easyssf/repositories?type=source) publica **«building blocks» del Shared Signals Framework en cinco lenguajes a la vez**, todos **Apache-2.0**, y el listado de la organización (8 repos) muestra **tres empujados HOY mismo**:
+
+| Repo | Licencia | ★ | Last updated |
+|---|---|---|---|
+| [`easyssf-java`](https://github.com/easyssf/easyssf-java) | Apache-2.0 | **14** | **2026-12-07** |
+| [`easyssf-go`](https://github.com/easyssf/easyssf-go) | Apache-2.0 | 0 | **2026-12-07** |
+| [`easyssf-dotnet`](https://github.com/easyssf/easyssf-dotnet) | Apache-2.0 | 0 | **2026-12-07** |
+| [`easyssf-rust`](https://github.com/easyssf/easyssf-rust) | Apache-2.0 | 0 | 2026-12-05 |
+| [`easyssf-python`](https://github.com/easyssf/easyssf-python) | Apache-2.0 | 0 | 2026-12-05 |
+| [`quarkus-ssf-receiver`](https://github.com/easyssf/quarkus-ssf-receiver) | Apache-2.0 | 0 | 2026-11-03 → **«Public archive»** |
+
+🔴 **El dato que cambia el veredicto: cuatro de los cinco lenguajes tienen CERO estrellas, y la extensión de Quarkus ya está ARCHIVADA (noviembre) mientras el núcleo se empuja en diciembre.** ⇒ **No es una comunidad; es un autor (o un equipo muy pequeño) sosteniendo seis repos.** Riesgo de *bus factor* declarado, no escondido: esto se compone leyendo el código, no confiando en la adopción.
+
+🟢 **Y es, con diferencia, la pieza más completa del plano.** Su README (leído) dice que el receptor verifica SETs, **de-duplica por `jti`**, soporta **PUSH y POLL**, gestiona *streams*, y —esto es lo que lo separa de todo lo demás— **trae reacciones ya hechas: `SsfTokenRevocationEventHandler` (rechaza access tokens de sesiones/usuarios revocados, automático si Spring Security está en el classpath) y `SsfSessionTerminationEventHandler` (termina sesiones locales)**. Cubre **CAEP** (`onSessionRevoked`, `onCredentialChange`, `onAssuranceLevelChange`, `onDeviceComplianceChange`, `onRiskLevelChange`), **RISC** (`onAccountDisabled`, `onIdentifierChanged`, `onCredentialCompromise`) y **SCIM Events** (`activate`, `deactivate`, `delete`, …). Y trae **transmisor de PRUEBA** en el módulo `easyssf-test`: «a transmitter on a loopback port of the JVM that signs SETs». Su propia sección *«Not included (yet)»* admite que **el transmisor de producción no está**.
+
+**El resto del movimiento del plano, fechado:** [`SGNL-ai/secevent-js`](https://github.com/SGNL-ai/secevent-js) (**MIT**, 0★) empujado **también hoy** · [`SGNL-ai/caep.dev`](https://github.com/SGNL-ai/caep.dev) (**MIT**, **19★** — el techo del plano) 2026-07-27 · [`SGNL-ai/set-transmitter-js`](https://github.com/SGNL-ai/set-transmitter-js) (**MIT**, 1★) 2026-08-17. Y en la misma organización, **dos archivados**: `pushpull` (MIT, 2★, «Proposed standard for Push and Pull asynchronous delivery») y `caep-interop` (**sin licencia**).
+
+⚠️ **Lo que se mueve en la NORMA, y es lo que hay que vigilar la semana que viene:** el listado de raíz de [`openid/sharedsignals`](https://github.com/openid/sharedsignals) ya trae directorios **`CAEP_1.1` y `SSF_1.1`** junto a `CAEP_1.0`, `SSF_1.0` y `RISC_1.0`. **Hay 1.1 en vuelo mientras el 1.0 todavía no tiene implementación de transmisor de producción en abierto.** Y el **CAEP Interoperability Profile 1.0 sigue en `draft 01`, fechado 2026-07-21** (secundaria): **el perfil que haría interoperables a dos implementaciones es justo el que no es final.**
+
+🔴 **Trampa de este plano, y es de censo:** `SSF` como sigla **no se puede usar para medir nada** en una KB en castellano — devuelve `ossf`, `openssf`, `successfully` y, peor, **`successfactors`** (SAP SuccessFactors), que *sí* es enterprise pero no es este plano. **El censo válido es la frase: `shared signals` y `CAEP`.**
+
+## 2026-12-07 — cuadragesimosegundo pase — **el plano del pasaporte digital de producto: NO EXISTE NI UN AGENTE QUE PRODUZCA EL ARTEFACTO QUE LA LEY PIDE — `digital product passport agent LLM` da CERO en el mundo, y la oferta agéntica entera del plano suma CINCO ESTRELLAS a catorce meses de la primera fecha firme**
 
 **Plano:** el DPP del **ESPR, Reg. (UE) 2024/1781**, y el pasaporte de baterías del **Reg. (UE) 2023/1542**. Virgen por censo atribuido (`digital product passport` 0 · `ESPR` 0 · `Tractus-X` 0 · `battery passport` 0 · `GS1 Digital Link` 0 · `UNTP` 0); la única ancla no nula, `DPP` 4, resultó ser **`DPP/AMWA` = Digital Production Partnership**, un organismo de BROADCAST — homónimo, no cobertura.
 

@@ -5456,3 +5456,54 @@ El art. 5 (banda antes de la entrevista) y la SB 642 californiana (banda como **
 **Lo que se monta hoy, todo permisivo y verificado:** resolutor GS1 (**Apache-2.0**) sobre los GTIN que la empresa **ya tiene** vía GS1 Brasil + contenedor AAS (**MIT**/**Apache-2.0**) + el conciliador de la Receta 113. **Ninguna pieza de este plano se escribió en LATAM**: cero repositorios con domicilio LATAM entre las **27** direcciones verificadas de este pase (24 de ellas citadas con enlace), y ningún huso horario LATAM en sus commits.
 
 🟢 **El argumento que gana la reunión en esta región, y es aritmético:** el pasaporte de baterías aplica el **18-02-2027**; la cadena de suministro de un exportador no se instrumenta en catorce meses. **Quien empiece el expediente cuando su comprador lo pida ya llega tarde, y en LATAM nadie se lo va a pedir por ley antes.**
+
+## Puerta 17 — recetas de la REVOCACIÓN (pase 43, 2026-12-07)
+
+> Las tres recetas de este pase atacan el mismo hueco: **la capa abierta sabe RECIBIR una revocación y no sabe EMITIRLA.** `easyssf` lo admite en su README (*«Not included (yet)»*: el transmisor de producción no está), y lo único declarado transmisor en abierto es `nevzatcirak/sharedsignals` con **4★**.
+
+### Receta 117 — El *leaver* que de verdad corta: HRIS → IdP → transmitter SSF → receptores
+
+**El problema, concreto:** hoy la salida de un empleado viaja del HRIS al IdP por **SCIM (RFC 7644)**, que escribe **estado** (`active:false`). Los *access tokens* ya emitidos, las sesiones de SaaS de 30 días y **los agentes que corren con credenciales delegadas por esa persona siguen vivos.**
+
+**El cableado, pieza por pieza:**
+
+1. **Origen del evento — HRIS.** `frappe/hrms` (o `horilla/horilla-hr`, `orangehrm/orangehrm`, `odoo/odoo`, ya en esta KB). Dispara en el *webhook* de baja, **no** en el *cron* nocturno: el plazo que te pones es el artefacto de cumplimiento (ver `intel/trends.md`, Puerta 17).
+2. **Normalización — IdP.** `keycloak/keycloak` (Apache-2.0) recibe el `PATCH active:false` y **además** cierra sesión. Esto es lo que ya funciona.
+3. 🔴 **La pieza que hay que ESCRIBIR — transmitter.** Keycloak **no es transmitter SSF**. Se construye con `SGNL-ai/set-transmitter-js` (**MIT**, 1★, cero dependencias) para el transporte HTTP de SETs y `SGNL-ai/secevent-js` (**MIT**) para firmar el SET (**RFC 8417**), tomando `nevzatcirak/sharedsignals` (**Apache-2.0**, 4★) como **referencia de protocolo**. Emite `session-revoked` con la URI exacta `https://schemas.openid.net/secevent/caep/event-type/session-revoked`.
+4. **Receptores.** `easyssf-java` (**Apache-2.0**, 14★) en los servicios JVM: se monta el `SsfSessionTerminationEventHandler` con tu `SsfSessionTerminator`, y el `SsfTokenRevocationEventHandler` + `SsfTokenRevocationStore.isRevoked(sid, sub, iat)` **rechaza los access tokens de la sesión revocada** (automático si Spring Security está en el classpath). Para el resto de la casa: `easyssf-go`, `easyssf-dotnet`, `easyssf-python`, `easyssf-rust` (todos Apache-2.0) y `SGNL-ai/caep.dev` (**MIT**, 19★) si el servicio es Go y prefieres el techo de estrellas del plano.
+5. **Donde aterriza la sesión humana.** `authelia/authelia` (**Apache-2.0**, 29.9k★) como *relying party* que tiene a quién matar.
+6. **Prueba, antes de tocar producción.** El módulo `easyssf-test` levanta **«a transmitter on a loopback port of the JVM that signs SETs»**, sirve metadata y JWK Set y emula *stream management* y *poll*. ⇒ **Se puede probar el receptor entero sin transmisor real.** Úsalo: es la única parte del plano con herramienta de prueba hecha.
+
+⚠️ **Dos avisos que no son opcionales.** (a) **El *CAEP Interoperability Profile 1.0* sigue en `draft 01` (2026-07-21)**: dos implementaciones de CAEP 1.0 **no están garantizadas interoperables**, así que el paso 3 y el paso 4 hay que probarlos contra **la misma** pila. (b) `openid/sharedsignals` **no tiene fichero de licencia**: es norma bajo IPR de la OpenID Foundation, **se implementa, no se vendoriza** — y un escáner de SBOM que la marque «sin licencia» **acierta**.
+
+### Receta 118 — Revocar al AGENTE cuando se va su dueño (el hueco que no cubre nadie)
+
+**La invariante que falta en el mercado:** un agente corre con permisos que le delegó un humano. El *leaver* desactiva al humano. **Nada desactiva al agente.**
+
+**El cableado:**
+
+1. **Inventario de identidades no humanas.** `spiffe/spire` (ya en KB) para cargas con SVID, y la KB ya trae `owasp/www-project-non-human-identities-top-10` como marco.
+2. **El eslabón de delegación, que hay que modelar a mano.** `bernacamargo/iam-mcp-server` (**MIT**, **0★**) es **el único MCP del mundo que expone `revokeAccess`** («Remove an access profile the user currently holds») y —esto es lo valioso— **ya codifica la invariante correcta**: su nota de diseño dice que *«revocations require existing grants»* y lanza error ante un *«revoke of unheld profile»*. 🔴 **Pero su propio README pone las escrituras (`request`/`revoke` con validación de política y *audit log*) en el hito M2, SIN HACER.** ⇒ **Se usa como especificación ejecutable, no como dependencia.** Dicho sin maquillar: aquí se escribe código.
+3. **La autorización de la revocación.** `openfga/openfga`, `cedar-policy/cedar` o `cerbos/cerbos` (ya en KB) para decidir *quién puede revocar qué*; `openid/authzen` (**sin licencia**, 176★) como referencia de la **Authorization API**, no como dependencia.
+4. **La señal.** Mismo transmitter de la Receta 117, emitiendo `session-revoked` **y** `token-claims-change` (cuando el agente conserva acceso pero con menos *claims*) y `credential-change`.
+5. **El cierre del lazo con RISC.** `easyssf-java` despacha `onAccountDisabled`, `onIdentifierChanged` y `onCredentialCompromise`: **si la credencial del agente se filtra, el mismo bus que lo revoca por baja lo revoca por compromiso.** Un solo mecanismo, dos causas.
+
+### Receta 119 — Cuando no puedes revocar: caducar y reducir (la que el mercado eligió de verdad)
+
+**Por qué entra en el libro:** esta KB midió hoy **~9.700★ en herramientas para que no haga falta revocar frente a 38★ en implementaciones que revocan**. Ignorarlo sería ideología. **Caducar funciona — pero sólo donde TÚ emites la credencial.**
+
+1. **Sustituir credenciales permanentes por efímeras.** `common-fate/granted` (**MIT**, 1.8k★) para acceso AWS; `smallstep/certificates` y `spiffe/spire` (ya en KB) para certificados/SVID de vida corta.
+2. **Medir el privilegio heredado antes de tocarlo.** `salesforce/cloudsplaining` (🟡 **BSD-3-Clause** — conserva la cláusula de no-endoso, no es MIT) para violaciones de mínimo privilegio con informe priorizado por riesgo.
+3. **Derivar la política mínima de lo que el agente REALMENTE llama.** `iann0036/iamlive` (**MIT**, 3.4k★) observa las llamadas (CSM o proxy embebido) en **AWS, Azure y GCP** y emite la política; `salesforce/policy_sentry` (**MIT**, 2.2k★) la genera a partir de los accesos declarados. ⇒ **Para un agente nuevo este par es el camino más corto a mínimo privilegio real, porque el agente te dice con sus llamadas qué necesita.**
+4. **El punto de reevaluación continua.** `pomerium/pomerium` — 🟡 **el código es Apache-2.0 pero las builds oficiales van bajo «modified Apache 2.0»: compila desde fuente** si la licencia importa.
+
+⛔ **Y lo que NO se cablea, por licencia y no por calidad:** `gravitational/teleport` (21.2k★, **AGPL-3.0**, sólo `/api` Apache-2.0) y `nccgroup/PMapper` (1.6k★, **AGPL-3.0**). **Son las dos piezas más maduras del plano y las dos están fuera del conjunto MIT/Apache/BSD sobre el que Globant construye.** Si un cliente ya las tiene desplegadas, se integran por su interfaz; **no se empotran en un entregable.**
+
+### Matriz de la Puerta 17 por región (resumen; el detalle está en `intel/market.md`)
+
+| Región | El deber | El plazo | La receta que vende |
+|---|---|---|---|
+| **North America** | NIST 800-53 **PS-4**; HIPAA §164.308(a)(3)(ii)(C) (**«addressable»**) | 🔴 **«organization-defined»** — ninguno | **117** + evidencia fechada para ITGC/SOX/FedRAMP |
+| **EMEA** | **DORA art. 28(8)**: estrategias de salida **probadas**; GDPR art. 17; Data Act art. 29(1) → **2027-01-12** | Con fecha, el único de los cuatro | **117** completa: el encargo mejor formado |
+| **APAC** | **APRA CPS 234**, que alcanza a **activos gestionados por terceros**; CPS 230 desde 2025-07-01 | 🔴 **«promptly»** (sólo fuentes secundarias) | **119** primero: en perímetro de terceros, caducar es más barato que negociar CAEP |
+| **LATAM** | **Chile Ley 21.719**, derecho de supresión, respuesta en **30 días** prorrogables | ⚠️ **Vigente 2026-12-01, con postergación aprobada SIN publicar** (2027-10-15 vs. 2027-12-01) | **117** vendida como **preparación**, no como cumplimiento |

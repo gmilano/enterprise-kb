@@ -8,7 +8,36 @@ updated: 2026-12-07
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-07 — cuadragesimosegundo pase (latest) — **`DPP` es el acrónimo MÁS POLISÉMICO que esta KB ha medido: 6.284 repos, SIETE significados, los SEIS primeros por estrellas son todos distintos y NINGUNO es el del deber — y el censo honesto del plano es 429 con techo 50★**
+## 2026-12-07 — cuadragesimotercer pase (latest) — **`granted`/`cloudsplaining`/`iamlive` suman 7.500★ resolviendo la revocación POR CADUCIDAD, y las implementaciones del protocolo que revoca DE VERDAD suman 38★: una diferencia de 200× entre evitar el problema y resolverlo**
+
+**El gradiente de la Puerta 17, medido y no supuesto** (lo que revoca de verdad vs. lo que hace que no haga falta revocar):
+
+| Estrategia | Repo | Licencia | ★ |
+|---|---|---|---|
+| **Caducar** (no hace falta revocar) | [`iann0036/iamlive`](https://github.com/iann0036/iamlive) | **MIT** | **3.4k** |
+| **Reducir** (menos que revocar) | [`salesforce/cloudsplaining`](https://github.com/salesforce/cloudsplaining) | **BSD-3-Clause** | **2.3k** |
+| **Reducir** | [`salesforce/policy_sentry`](https://github.com/salesforce/policy_sentry) | **MIT** | **2.2k** |
+| **Caducar** | [`common-fate/granted`](https://github.com/common-fate/granted) | **MIT** | **1.8k** |
+| **Revocar de verdad** | [`SGNL-ai/caep.dev`](https://github.com/SGNL-ai/caep.dev) | MIT | **19** |
+| **Revocar de verdad** | [`easyssf/easyssf-java`](https://github.com/easyssf/easyssf-java) | Apache-2.0 | **14** |
+| **Revocar de verdad** | [`nevzatcirak/sharedsignals`](https://github.com/nevzatcirak/sharedsignals) | Apache-2.0 | **4** |
+| **Revocar de verdad** | [`SGNL-ai/set-transmitter-js`](https://github.com/SGNL-ai/set-transmitter-js) | MIT | **1** |
+
+⇒ **9.700★ en «que no haga falta revocar» contra 38★ en «revocar». El mercado abierto resolvió el problema esquivándolo.** Y la lectura de ingeniería es honesta: **caducar funciona** (una credencial de 15 minutos no necesita CAEP), pero **sólo funciona donde tú emites la credencial**. En cuanto el acceso vive en un SaaS de terceros con sesión larga —que es el caso de toda la capa de agentes— **caducar no está disponible y revocar es lo único que queda.**
+
+**Las cuatro piezas de la columna «reducir/caducar», verificadas por sidebar el 2026-12-07:**
+- [`iann0036/iamlive`](https://github.com/iann0036/iamlive) — **MIT**, 3.4k★ — «Generate an IAM policy from AWS, Azure, or Google Cloud (GCP) calls using client-side monitoring (CSM) or embedded proxy». **Es el único de los cuatro que es multi-nube.**
+- [`salesforce/cloudsplaining`](https://github.com/salesforce/cloudsplaining) — **BSD-3-Clause**, 2.3k★ — «identifies violations of least privilege and generates a risk-prioritized report». 🟡 **Ojo con la licencia: es BSD-3, no MIT ni Apache.** Entra en el conjunto de Globant, pero obliga a conservar la cláusula de no-endoso.
+- [`salesforce/policy_sentry`](https://github.com/salesforce/policy_sentry) — **MIT**, 2.2k★ — «IAM Least Privilege Policy Generator».
+- [`common-fate/granted`](https://github.com/common-fate/granted) — **MIT**, 1.8k★ — «The easiest way to access AWS».
+
+⚠️ **Trampa de censo de organización, repetida y confirmada otra vez:** `github.com/orgs/common-fate/repositories?type=source` dice **«Page 1 of 4 shows 30 of the 107 repositories»** — y **`granted` NO sale en la página 1**, porque el orden es por última actualización y lo que asoma es `granted-browser-extension` (MIT, 4★, 2026-11-09). **Censar una organización por su página 1 habría dado por inexistente el repo de 1.8k★ de esa misma organización.** El listado de organización sirve para licencias en bloque; **no sirve para decidir que algo no existe.**
+
+🔴 **Y el método de verificación de este pase hay que registrarlo, porque el anterior ya no sirve:** `curl -sI` contra `github.com` devuelve **403 para TODO** en esta sesión — y lo probé con control: `github.com/pomerium/pomerium` → **403** y `github.com/this-definitely-does-not-exist-xyz123/nope` → **403**. `curl -sL` (GET) también 403, y `api.github.com/repos/...` también 403. ⇒ **`curl` NO distingue un repo real de uno inventado: tiene CERO poder de verificación aquí. El único método que verifica es `WebFetch` sobre la página HTML del repo** (da descripción, licencia de sidebar, estrellas y estado de archivado). Todas las filas de este pase van por ahí.
+
+⚠️ **Dominios fuera de la red de la sesión, declarado para no repetir el intento:** `openid.net` y `rfc-editor.org` dan **`getaddrinfo ENOTFOUND`**. El texto de CAEP 1.0 **sí** se pudo leer, pero por el espejo de GitHub (`openid/sharedsignals` → `CAEP_1.0/openid-caep-1_0.md`); **y el `blob` de la raíz da 404: el fichero vive dentro del directorio `CAEP_1.0/`, no en raíz.**
+
+## 2026-12-07 — cuadragesimosegundo pase — **`DPP` es el acrónimo MÁS POLISÉMICO que esta KB ha medido: 6.284 repos, SIETE significados, los SEIS primeros por estrellas son todos distintos y NINGUNO es el del deber — y el censo honesto del plano es 429 con techo 50★**
 
 **La medición, atribuida una por una.** `dpp` → **6.284**. Los seis primeros por estrellas: **`brainboxdotcc/DPP` 1.402★** (biblioteca C++ de la API de **Discord**) · **`irom-princeton/dppo` 883★** (*Diffusion Policy Policy Optimization*) · **`manhofer/Line3Dpp` 485★** (*Line3D++*, estéreo multi-vista) · **`s0ftcli67/canon-dpp-express-pro` 331★** (*Canon Digital Photo Professional*) · **`atilaneves/dpp` 245★** (cabeceras C en D) · **`guilgautier/DPPy` 240★** (*Determinantal Point Processes*). **Y el séptimo significado estaba dentro de esta propia KB: `DPP/AMWA` = *Digital Production Partnership*.**
 
