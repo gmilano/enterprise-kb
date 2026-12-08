@@ -1,14 +1,126 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 📈 Repos trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-07 — cuadragesimocuarto pase (latest) — **las tres jurisdicciones europeas tienen su pieza más completa CERRADA para empotrar, y el tercer repo del plano por estrellas (394★) está bajo WTFPL: concede MÁS que MIT y lo rechaza cualquier compras**
+## 2026-12-08 — cuadragesimoquinto pase (latest) — **el cuerpo de licencia AGPL de un repo de 4.585★ le falta el §13 *Remote Network Interaction*, o sea la cláusula que hace que AGPL SEA AGPL; y las dos «Apache canónicas» que esta flota arrastra como clases distintas se diferencian en UN SALTO DE LÍNEA**
+
+**El gradiente de la Puerta 19, medido y no supuesto** (la capa que produce el CONTENIDO del aviso frente a la que produce el ACTO con fecha):
+
+| Capa | Censo (GitHub, 2026-12-08) | Techo | Licencia del techo |
+|---|---|---|---|
+| El **estándar** del aviso (CSAF 2.0) | `"Common Security Advisory Framework"` **5** · `"CSAF 2.0"` **26** | **231★** `oasis-tcs/csaf` | **ninguna de software** (modo de No-Asserción de OASIS) |
+| La **herramienta** del estándar | `secvisogram` **9** | **34★** `BSI-Bund/secvisogram` | **Apache-2.0** |
+| El **formato de excepción** (VEX) | `openvex` **136** | **220★** `openvex/vexctl` | **Apache-2.0** |
+| El **contenido** (CVE/KEV, escáneres) | `vulnerability MCP server` **585** | **14.270★** | **MIT** |
+| El **RELOJ** (plazo regulatorio como dato) | `CSAF MCP` **6** / `"compliance deadline" agent` **3** | **2★** | Apache-2.0 |
+| El **expediente con SLA** (ITSM) | — | **6.721★** `glpi-project/glpi` | **GPL-3.0** |
+
+⇒ **La forma del gradiente es la inversa de la de la Puerta 18: allí lo permisivo estaba en el cálculo y el copyleft en el producto. Aquí lo PERMISIVO está en el ESTÁNDAR y su utillaje (Apache-2.0, pagado por un gobierno), y el COPYLEFT está en lo único que sabe medir tiempo (el motor de SLA del ITSM).**
+
+### 🥇🥇🥇 HALLAZGO DE LICENCIA DEL PASE: UN AGPL TRUNCADO AL QUE LE FALTA EXACTAMENTE SU CLÁUSULA DISTINTIVA
+
+[`Velocidex/velociraptor`](https://github.com/Velocidex/velociraptor) — **4.585★, empuje del día, la herramienta de recolección forense en flota más estrellada que existe** — informa `NOASSERTION` en la API. Leído su `LICENSE` en bytes: **26.863 B / `sha256 7ac06516da1f`**. El AGPL-3.0 canónico de SPDX, descargado para comparar, son **34.020 B / `sha256 d8a6cc31abc1`** con **18 secciones numeradas**.
+
+**Lo que tiene y lo que no, contado:**
+
+| | velociraptor | AGPL-3.0 canónico (SPDX) |
+|---|---|---|
+| Bytes | **26.863** | 34.020 |
+| Secciones numeradas | **12** (0–11) | **18** (0–17) |
+| `Remote Network Interaction` (§13) | **0 apariciones** | 1 |
+| `Disclaimer of Warranty` (§15) | **0** | 1 |
+| `Limitation of Liability` (§16) | **0** | 1 |
+| `No Surrender of Others' Freedom` (§12) | **0** | 1 |
+| `END OF TERMS AND CONDITIONS` | 1 | 1 |
+| `Affero` (preámbulo) | 11 | — |
+
+El fichero salta de la **§11 Patents** directamente a `END OF TERMS AND CONDITIONS` y al bloque *«How to Apply»*. **Faltan las secciones 12 a 17, unos 7.157 B.**
+
+⇒ ***!!! **DOS CONSECUENCIAS, Y LA SEGUNDA ES LA QUE IMPORTA A COMPRAS. (1) EL §13 ES LA CLÁUSULA DE COPYLEFT DE RED: ES LO ÚNICO QUE DISTINGUE AGPL DE GPL, Y ES PRECISAMENTE LO QUE UN CLIENTE NECESITA LEER ANTES DE MONTAR ESTO COMO SERVICIO. UN LECTOR DEL `LICENSE` NO LO ENCUENTRA. (2) FALTAN TAMBIÉN LA EXCLUSIÓN DE GARANTÍA Y LA LIMITACIÓN DE RESPONSABILIDAD — exactamente las dos cláusulas que el pase 44 identificó (`1078-R5`) como lo que el departamento legal del cliente BUSCA en un `LICENSE`. El badge dice `NOASSERTION` y por una vez el badge tiene razón por la razón correcta: el texto no empareja porque está MUTILADO.*** !!!***
+
+🟢 **CUARTA EXPLICACIÓN BENIGNA-O-NO DE `NOASSERTION`, Y CIERRA LA TAXONOMÍA QUE AUTOMOTIVE ABRIÓ:** (1) **licencia puntero** — el fichero existe y remite a otro (automotive 32, `valhalla`); (2) **metadato sin bytes** — lo anuncia la prosa y no hay fichero (energy 37, `openDCIM`); (3) **modo de no-asserción real** — la licencia *es* una política de no-asserción y el badge es literalmente correcto (este pase, `oasis-tcs/csaf`, abajo); (4) 🆕 **cuerpo TRUNCADO** — es la licencia de verdad, recortada, y el emparejador falla (este pase, `velociraptor`). ⇒ **Un `NOASSERTION` tiene ya CUATRO causas conocidas y sólo una se detecta sin leer bytes.**
+
+### 🥇🥇 Y LA DISCIPLINA QUE SALVÓ ESTE HALLAZGO DE SER FALSO, QUE ES EL MÉTODO MÁS TRANSFERIBLE DEL PASE
+
+A diez minutos de publicar «licencia truncada» por **tamaño**, medí otro candidato y la regla se cayó. [`gocsaf/csaf`](https://github.com/gocsaf/csaf) trae su Apache en `LICENSES/Apache-2.0.txt` con **10.280 B**, frente a los **11.357 B** canónicos: **1.077 B de menos**, el mismo orden de magnitud que invitaría a gritar «truncado».
+
+**No lo está.** Contado:
+
+| | `gocsaf` 10.280 B | canónico 11.357 B |
+|---|---|---|
+| Palabras | **1.581** | **1.581** |
+| Líneas | 73 | 201 |
+| Líneas con sangría | 5 | 169 |
+| `APPENDIX` | 1 | 1 |
+| `sha256` sin espacios | **`ddacef491153`** | **`ddacef491153`** |
+
+**Mismo texto exacto, reajustado de margen.** Los 1.077 B son **espacios en blanco**.
+
+⇒ ***!!! **REGLA NUEVA, `1079-R1`, Y REVISA CON ELLA TODO LO QUE ESTA FLOTA HA PUBLICADO: EL TAMAÑO EN BYTES DE UNA LICENCIA CONFUNDE CONTENIDO CON FORMATO. UN CUERPO MÁS CORTO QUE SU CANÓNICO PUEDE ESTAR TRUNCADO (velociraptor) O SIMPLEMENTE REAJUSTADO (gocsaf), Y LOS BYTES NO LOS DISTINGUEN. EL DISCRIMINADOR BARATO ES EL **RECUENTO DE PALABRAS** Y EL **`sha256` CON LOS ESPACIOS ELIMINADOS**; EL CARO Y DEFINITIVO ES CONTAR LAS SECCIONES OPERATIVAS POR NOMBRE. `wc -w` Y `tr -d '[:space:]' | sha256sum` CUESTAN UN COMANDO Y CONVIERTEN UNA CORAZONADA EN UNA MEDICIÓN.*** !!!***
+
+### 🥇🥇 CONSECUENCIA INMEDIATA: LAS DOS «APACHE CANÓNICAS» DE ESTA FLOTA SON LA MISMA, Y SE DIFERENCIAN EN UN SALTO DE LÍNEA
+
+Esta KB arrastra **11.357 B / `c71d239df917`** (47 menciones) y **11.358 B / `cfc7749b96f6`** (19 menciones) como **dos clases distintas**. Medidas con la regla nueva sobre dos testigos frescos — `ossf/osv-schema` (280★) y `VirusTotal/virustotal-mcp` (49★):
+
+- las dos tienen **1.581 palabras**;
+- las dos tienen el **mismo `sha256` sin espacios: `ddacef491153`**;
+- `diff` entre ellas: **una única línea vacía al principio** (`0a1 >`).
+
+⇒ 🟢 **`1079-R2`: `11.358` ES `11.357` CON UN SALTO DE LÍNEA INICIAL. Se RETIRAN como dos identidades y se registran como UNA, con dos variantes de formato. Es la primera vez que esta flota cierra una clase de licencia en vez de abrirla**, y se hizo con el comando más barato del pase. (Nótese que el pase 44 ya fijó el hash canónico con dos testigos en dos industrias: lo que se corrige no es ese dato, es la creencia de que el vecino de un byte era otro cuerpo.)
+
+### 🆕 El estándar del plano no lleva licencia de software, y el badge acierta
+
+[`oasis-tcs/csaf`](https://github.com/oasis-tcs/csaf) (**231★**) informa `NOASSERTION`. Su `LICENSE.md` son **1.372 B / `sha256 12619b43b0c1`** y **no es una licencia**: es **HTML** (`<div><h2>License Terms</h2>…`) que dice que el contenido *«is governed by the OASIS policies, including the Intellectual Property Rights (IPR) Policy … and the Technical Committee's choice of IPR Mode (viz, **Non-Assertion Mode**)»*.
+
+⇒ **El único caso que esta flota ha medido en que `NOASSERTION` es una descripción EXACTA y no un fallo del emparejador: el modo de PI elegido por el comité *es* la no-asserción.** Y la consecuencia práctica es la misma de siempre: **el esquema que la norma europea obliga a producir se distribuye bajo una política de comité, no bajo una licencia de software** — tercera vez que esta KB mide esa forma (el pase 39 la midió en eForms con CC-BY-4.0; `1075-R1`). **Para una propuesta: el ESQUEMA no se redistribuye como código; el UTILLAJE sí, y es Apache-2.0.**
+
+### 🆕 Falso negativo de licencia NUEVO Y DE CAUSA ESTRUCTURAL: la convención REUSE pone las licencias en un DIRECTORIO
+
+La API de GitHub informa `NONE` para [`gocsaf/csaf`](https://github.com/gocsaf/csaf) (**73★**, la implementación de referencia del estándar, del **BSI** alemán). Mi primera sonda — **10 nombres × 2 ramas, con control `README.md` a 200** — también dio ausencia. **Y las dos estábamos equivocadas.** El repo sigue la **especificación REUSE**: su cabecera de fichero dice `SPDX-License-Identifier: Apache-2.0`, su `README.md` apunta a `./LICENSES/Apache-2.0.txt`, y ahí está, **10.280 B / `074e6e32c86a`**, junto a `LICENSES/MIT.txt` (**1.078 B / `d9f773a3d8d9`**).
+
+⇒ ***!!! **`1079-R3`: UNA SONDA DE LICENCIA QUE SÓLO PRUEBA NOMBRES DE FICHERO EN LA RAÍZ FABRICA AUSENCIAS EN TODO PROYECTO QUE SIGA REUSE — es decir, en buena parte del software público europeo, que es exactamente el que un encargo regulatorio va a querer usar. AÑADE `LICENSES/<SPDX-ID>.txt` A LA LISTA DE SONDAS Y LEE LA CABECERA SPDX DEL FICHERO FUENTE. TERCERA FAMILIA DE FALSOS NEGATIVOS TRAS LA MINÚSCULA Y LA RAMA NO-`main` DE `1078-R3`.*** !!!***
+
+### Cuerpos de licencia leídos en bytes este pase — 17 `sha256` NUEVOS para la KB y 2 re-confirmaciones
+
+**Greppeé los 19 hashes en la KB antes de presentarlos**: `c71d239df917` (ya con 47 menciones) y `cfc7749b96f6` (19) son **RE-CONFIRMACIONES, no hallazgos**; los otros 17 son nuevos.
+
+| Repo | ★ | Fichero | Bytes | `sha256` | Palabras |
+|---|---|---|---|---|---|
+| [oasis-tcs/csaf](https://github.com/oasis-tcs/csaf) | 231 | `LICENSE.md` (HTML, no licencia) | 1.372 | `12619b43b0c1` | — |
+| [gocsaf/csaf](https://github.com/gocsaf/csaf) | 73 | `LICENSES/Apache-2.0.txt` | 10.280 | `074e6e32c86a` | 1.581 |
+| [gocsaf/csaf](https://github.com/gocsaf/csaf) | 73 | `LICENSES/MIT.txt` | 1.078 | `d9f773a3d8d9` | — |
+| [BSI-Bund/secvisogram](https://github.com/BSI-Bund/secvisogram) | 34 | `LICENSE` | 11.401 | `1743a32fa500` | 1.585 |
+| [secvisogram/csaf-validator-lib](https://github.com/secvisogram/csaf-validator-lib) | 5 | `LICENSE` | 11.397 | `d50c013501db` | 1.584 |
+| [secvisogram/csaf-cms-backend](https://github.com/secvisogram/csaf-cms-backend) | 12 | `LICENSE` | 1.133 | `f7a449f78c6a` | 176 |
+| [csaf-tools/CVRF-CSAF-Converter](https://github.com/csaf-tools/CVRF-CSAF-Converter) | 9 | `LICENSE` | 1.123 | `7d0166493cd0` | 174 |
+| [openvex/spec](https://github.com/openvex/spec) | 202 | `LICENSE` (CC0-1.0) | 7.048 | `a2010f343487` | — |
+| [CERTCC/vultron](https://github.com/CERTCC/vultron) | 22 | `LICENSE.md` (**MIT (SEI)**) | 3.971 | `91ed9a879678` | — |
+| [Velocidex/velociraptor](https://github.com/Velocidex/velociraptor) | 4.585 | `LICENSE` (**AGPL truncado**) | 26.863 | `7ac06516da1f` | — |
+| [cyanheads/cisa-cybersecurity-mcp-server](https://github.com/cyanheads/cisa-cybersecurity-mcp-server) | 2 | `LICENSE` | 11.317 | `7915fc5b0477` | 1.580 |
+| [skupriienko/cra-csaf-openvex-linter](https://github.com/skupriienko/cra-csaf-openvex-linter) | 0 | `LICENSE` | 10.477 | `4f27514aec8c` | 1.463 |
+| [jmshinhwa/rulestamp-mcp](https://github.com/jmshinhwa/rulestamp-mcp) | 0 | `LICENSE` | 1.371 | `e24e8baa0a2d` | 209 |
+| [nebulae/trudi](https://github.com/nebulae/trudi) | 73 | `LICENSE` (MIT) | 1.073 | `9b57a13889c8` | 169 |
+| [M507/AI-SOC-Agent](https://github.com/M507/AI-SOC-Agent) | 57 | `LICENSE` (MIT) | 1.059 | `e8569ae14c90` | 168 |
+| [gensecaihq/Wazuh-MCP-Server](https://github.com/gensecaihq/Wazuh-MCP-Server) | 291 | `LICENSE` (MIT) | 1.086 | `43fb83f537be` | 171 |
+| (patrón) AGPL-3.0 canónico de SPDX | — | `AGPL-3.0-only.txt` | 34.020 | `d8a6cc31abc1` | — |
+
+🆕 **SEIS longitudes MIT nuevas para esta KB — 1.059 · 1.073 · 1.078 · 1.086 · 1.123 · 1.133** (ninguna estaba registrada; la KB tenía 18 longitudes y pasa a 24). **Y con la regla nueva se ven mejor:** los recuentos de palabras **168 · 169 · 171 · 174 · 176** crecen con los bytes, de modo que **en la banda MIT la diferencia de bytes SÍ es contenido** (la línea de copyright y el número de titulares), **mientras en la banda Apache era formato**. ⇒ **Sexta confirmación de que la longitud es una CLASE y no una IDENTIDAD, y la primera que explica POR QUÉ la clase significa cosas distintas en dos familias de licencia.**
+
+⚠️ **Y un candidato a truncamiento que NO lo era, dicho porque descartarlo cuesta lo mismo que publicarlo:** `skupriienko/cra-csaf-openvex-linter` lleva **1.463 palabras frente a 1.581** (118 menos) y la API dice `NOASSERTION`. **Pero sus secciones operativas están TODAS:** `APPENDIX` 1 · `Submission of Contributions` 1 · `Trademarks` 2 · `Disclaimer of Warranty` 1 · `Limitation of Liability` 1 · `Accepting Warranty` 1 · `END OF TERMS` 1. **Lo que falta es el bloque de instrucciones *«How to apply»* (0 apariciones).** ⇒ **No es el caso de velociraptor: aquí no falta ningún derecho ni ninguna exclusión. Contar secciones por nombre separa los dos casos en un comando.**
+
+### ⚠️ Límites de este pase sobre los repos
+
+- Los censos de **585** (`vulnerability MCP server`), **306**, **292** y **1.132** (`NIS2`) **no se sondearon repo a repo**. Los techos salen de `search/repositories`, no de un censo exhaustivo de licencias.
+- `0x4m4/hexstrike-ai` (**14.270★, MIT**) se cita **sólo como techo del censo**: es orquestación de pruebas de penetración y **no se propone como base de nada** en este pase.
+- **No se clonó ni ejecutó nada de terceros.** Las licencias y el esquema CSAF se leyeron por `raw.githubusercontent.com` con `curl`; lo único ejecutado es código propio escrito en esta sesión (`Receta 124`).
+
+## 2026-12-07 — cuadragesimocuarto pase — **las tres jurisdicciones europeas tienen su pieza más completa CERRADA para empotrar, y el tercer repo del plano por estrellas (394★) está bajo WTFPL: concede MÁS que MIT y lo rechaza cualquier compras**
 
 **El gradiente de la Puerta 18, medido y no supuesto** (la capa que la norma ESPECIFICA frente a la que la norma CONFIERE):
 

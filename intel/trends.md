@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 📡 Tendencias — Enterprise
@@ -4266,3 +4266,72 @@ El mismo deber —*que el programa que emite facturas sea inalterable y acredita
 ⇒ **Confirmación directa de `T212` de `energy-kb` en una industria distinta: lo que se licencia contra el comercio es lo que tiene USUARIOS, no lo que tiene valor técnico.** Y el corolario de compra es el mismo que `energy-kb` llamó *«tomar del medio de la distribución»*: el conjunto permisivo del plano suma **1.091★** en cuatro jurisdicciones sin un solo copyleft.
 
 🟢 **Dato de continuidad entre industrias, el primero de la flota: `emiliopm/verifactu` lleva Apache-2.0 de 11.357 B / `c71d239df917`, el MISMO hash que `GreenButtonAlliance/OpenESPI-GreenButton-Java` del pase 36 de `energy-kb`.** El Apache canónico queda fijado con **dos testigos en dos industrias**. Úsese como patrón de referencia en lugar de volver a deducirlo.
+
+## Puerta 19 — la tendencia del DEBER CON RELOJ (pase 45, 2026-12-08) — tendencias 107-112: el año en que la pregunta dejó de ser **«¿qué hay que declarar?»** y pasó a ser **«¿desde cuándo cuenta el plazo, y quién lo prueba?»**
+
+> **Nota de numeración:** el máximo definido en este fichero era `Tendencia 106` (pase 44). Este pase continúa la secuencia numerada en **107-112**, sin reiniciar.
+
+### Tendencia 107 — El mismo incidente, la misma empresa, y un plazo que va de 1 hora a 30 días: un factor de 720
+
+**Medido régimen a régimen en este pase, y es la tendencia que ordena todo el plano:**
+
+| Plazo del primer aviso | Régimen | Región | ¿En vigor? |
+|---|---|---|---|
+| **1 hora** | MAS TRM (entidades financieras, Singapur) | APAC | sí |
+| **2 horas** | Cybersecurity Act 2018, titulares de CII (Singapur) | APAC | sí |
+| **3 horas** | Ley 21.663 art. 9, alerta temprana a la ANCI (Chile) | **LATAM** | sí, desde 2025-03-01 |
+| **6 horas** | Directions de CERT-In (India) | APAC | sí, desde 2022 |
+| **12 horas** | SOCI s30BC, impacto significativo (Australia) | APAC | sí |
+| **24 horas** | **CRA art. 14** *early warning* (UE) | EMEA | **sí, desde 2026-09-11** |
+| **24 horas** | NIS2 art. 23 *early warning* (UE) | EMEA | sí; **24 de 27 Estados transpuestos** |
+| **24 horas** | Cyber Security and Resilience Bill (Reino Unido) | EMEA | **NO: en los Lores** |
+| **72 horas** | Cyber Security Act 2024 s27, pago de rescate (Australia) | APAC | sí, desde 2025-05-30 |
+| **72 horas** | **CIRCIA** (EE. UU.) | **NA** | **NO: regla final en la OMB** |
+| **3 días hábiles** | Res. CD/ANPD 15/2024 (Brasil) | **LATAM** | sí |
+| **4 días hábiles** | SEC Item 1.05, Form 8-K (EE. UU.) | NA | sí |
+| **«promptly» + 30 días** | Act 42/2025, defensa cibernética activa (Japón) | APAC | **sí, desde 2026-10-01, y SIN reloj en horas** |
+
+⇒ **Un grupo multinacional con operación en Singapur, Chile, India, la UE y Brasil tiene CINCO relojes distintos corriendo sobre UN MISMO HECHO, y el más corto vence antes de que el comité de crisis se haya reunido.** La consecuencia de diseño es que **no se puede construir «un proceso de notificación»: hay que construir un RESOLUTOR de plazos parametrizado**, y por eso la `Receta 124` de este pase es exactamente eso, ejecutada contra los trece regímenes.
+
+### Tendencia 108 — Lo que las cuatro regiones comparten no es el plazo: es que el reloj arranca en la CONSCIENCIA, y nadie obliga a sellarla
+
+**Las trece normas difieren en todo —horas, destinatario, umbral, sanción— y coinciden en una sola cosa:** el plazo se cuenta **desde que el obligado tuvo conocimiento**, no desde que el hecho ocurrió. CERT-In lo dice expresamente (*«within six hours of becoming aware»*, no de completar la investigación); el CRA art. 14 lo dice (*«within 24 hours of becoming aware»*); la ANPD cuenta desde que el controlador sabe que el incidente afectó a datos personales; la ley japonesa arranca en *«becomes aware»*.
+
+⚠️ **Y la excepción que lo confirma:** en Singapur **las fuentes se contradicen** — una guía de práctica dice *«within two hours after the **occurrence**»* y otras *«of becoming **aware**»*. **Declarado, no elegido:** son dos reglas distintas y la diferencia puede ser de días.
+
+⇒ ***!!! **NINGUNO DE LOS TRECE RÉGIMENES EXIGE PRUEBA DE ESE INSTANTE, Y NINGÚN FORMATO ABIERTO TIENE CAMPO PARA ÉL (CSAF: `aware` 0 apariciones en 57.152 B de esquema). EL DATO DEL QUE DEPENDE TODA LA RESPONSABILIDAD ES EL ÚNICO QUE NADIE ESTANDARIZA Y QUE EL PROPIO OBLIGADO DECLARA SIN CONTRADICTORIO. Eso no es un hueco de software: es el núcleo del servicio. El entregable con más valor del plano es un SELLO DE CONSCIENCIA inmutable, y cuesta menos que cualquier integración.*** !!!***
+
+### Tendencia 109 — El contador oficial del regulador europeo está mal, y castiga exactamente a quien cumple antes
+
+La plataforma única de notificación de ENISA (*Single Reporting Platform*, `portal.cra-srp.enisa.europa.eu`) abrió el **2026-09-11**, el mismo día que empezó a aplicarse el art. 14. Su **FAQ del 2026-09-04** explica que **su contador de 72 horas vence 48 horas después de que se envíe el informe de 24 horas**, y no 72 horas después de la consciencia — y añade que los contadores **no sustituyen al deber del art. 14**.
+
+**Reproducido numéricamente en la `Receta 124`, con consciencia el 2026-12-08 a las 09:00:**
+
+| Hora de envío del aviso de 24 h | Vencimiento que muestra el contador | Vencimiento legal (consciencia + 72 h) | La ley concede |
+|---|---|---|---|
+| inmediato (0 h) | 2026-12-10 09:00 | 2026-12-11 09:00 | **+24 h** |
+| 6 h | 2026-12-10 15:00 | 2026-12-11 09:00 | +18 h |
+| 10 h | 2026-12-10 19:00 | 2026-12-11 09:00 | +14 h |
+| en el límite (24 h) | 2026-12-11 09:00 | 2026-12-11 09:00 | **0** |
+
+⇒ ***!!! **EL CONTADOR SÓLO ES CORRECTO SI SE PRESENTA EXACTAMENTE EN EL ÚLTIMO MINUTO. CUALQUIER DILIGENCIA ADELANTA EL VENCIMIENTO APARENTE, HASTA 24 HORAS ENTERAS SI SE PRESENTA DE INMEDIATO — es decir, **el sistema del regulador muestra «fuera de plazo» a quien va dentro de plazo, y el error crece con la rapidez del obligado.** NO ES UN DETALLE DE INTERFAZ: ES UN INCENTIVO INVERTIDO EN EL CANAL OFICIAL, y la defensa es trivial de construir y nadie la vende — llevar el plazo legal en casa, calculado desde la consciencia, y tratar el contador del portal como un indicador ajeno sin valor jurídico.*** !!!*** 🟢 **Es también la confirmación más limpia del método que `energy` 37 llamó *«lee el valor por omisión del mejor artefacto»*: aquí el «mejor artefacto» es el del PROPIO REGULADOR, y su valor por omisión es incorrecto.**
+
+### Tendencia 110 — Dos de las cuatro regiones tienen su instrumento estrella SIN ENTRAR EN VIGOR, y el número que circula no es derecho
+
+**En Norteamérica el deber federal general no existe:** **CIRCIA** fijó por ley un plazo de 72 horas, pero **la regla final sigue en revisión en la OMB desde el 2026-10-01** y CISA ha incumplido su propio objetivo de octubre de 2025, mayo de 2026 y septiembre de 2026. La página de CISA dice que la notificación **no será exigible hasta que la regla final entre en vigor**, y **no hay fecha**. **En el Reino Unido** el *Cyber Security and Resilience Bill* lleva un 24+72 idéntico al europeo y **pasó los Comunes sin Royal Assent**; sus deberes arrancarían en fechas fijadas por reglamento posterior. **En México no hay ley federal de ciberseguridad publicada en el DOF**, y **las 72 horas que circulan en la literatura mexicana son del RGPD europeo, no de ningún texto mexicano**; el plazo en horas de la iniciativa va **de la Agencia hacia los órdenes de gobierno (art. 41)**, no de la empresa hacia la Agencia.
+
+⇒ **Tres jurisdicciones grandes en que un número concreto circula como si fuera obligación y no lo es.** La `Receta 124` lo modela con un estado propio, `NOT_IN_FORCE`, y el invariante asertado es que **ese estado nunca lleva fecha**: la implementación no puede «ser prudente» y poner el número de todas formas. ⇒ **Cuarta vez que esta flota mide que en NA el entregable recurrente es un HALLAZGO NEGATIVO** (automotive 32, energy 37, enterprise 44 y este), **y la primera en que el hallazgo negativo también aplica a EMEA y a LATAM.**
+
+### Tendencia 111 — El reloj más corto del mundo no está en Europa, y el segundo está en LATAM
+
+La narrativa de esta KB —y de la industria— es que EMEA pone el estándar regulatorio y el resto sigue. **En este plano es falso, y por un margen grande:** las 24 horas europeas son **el sexto plazo más corto de los trece medidos**. Por delante: **1 h** (MAS, Singapur), **2 h** (CII, Singapur), **3 h** (ANCI, **Chile**), **6 h** (CERT-In, India), **12 h** (SOCI, Australia).
+
+🥇 **Y Chile merece el titular regional del pase: la Ley 21.663 pone 3 HORAS de alerta temprana, es decir OCHO VECES más exigente que el CRA, y lleva exigible desde el 2025-03-01 — año y medio antes de que el portal de ENISA abriera.**
+
+⇒ ***!!! **PARA UN ENCARGO: LA PLANTILLA EUROPEA NO SIRVE DE PISO EN APAC NI EN CHILE, SIRVE DE TECHO. Quien diseñe el proceso para 24 horas y lo despliegue en Santiago o en Singapur incumple por un orden de magnitud. Y al revés: **quien lo diseñe para 1 hora cumple en las trece jurisdicciones**, lo que convierte el requisito de Singapur en la especificación de ingeniería correcta para el producto global. Diséñese para el reloj más corto, no para el más famoso.*** !!!***
+
+### Tendencia 112 — Un régimen nuevo de 2026 decidió NO poner el reloj, y es el dato que impide leer la tendencia como una carrera
+
+Japón es el régimen más reciente del plano: la **Ley 42 de 2025** (defensa cibernética activa) tiene sus deberes de notificación vivos **desde el 2026-10-01**, obliga a reportar al ministro competente y al Primer Ministro, y su estándar es **«report promptly, detail in 30 days»**. **Una fuente lo contrasta expresamente: a diferencia del CRA o de NIS2, *no hay plazos de 24 ni de 72 horas*.** (⚠️ Las *«3 a 5 días»* que circulan son interpretación de fuente secundaria; la palabra del texto es *«promptly»*. Y la notificación de activos críticos existentes vence el **2027-03-31**, con una fuente que dice 2027-04-01 — **conflicto declarado, no resuelto**.)
+
+⇒ **Esto refuta la lectura cómoda de que el mundo converge hacia plazos cada vez más cortos.** En 2026, con el ejemplo europeo delante, **un Estado del G7 eligió el estándar cualitativo**. ⇒ **La variable de diseño no es «cuántas horas»: es SI EL RÉGIMEN CUANTIFICA. Son tres estados, no un número** — y de ahí los tres valores de verdad de la `Receta 124`: `DUE`, `NO_CLOCK`, `NOT_IN_FORCE`. **Un sistema que modele el plazo como un entero no puede representar Japón ni los Estados Unidos, que son la primera y la cuarta economía del mundo.**

@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🧩 Patrones de composición — Enterprise
@@ -5577,3 +5577,92 @@ El art. 5 (banda antes de la entrevista) y la SB 642 californiana (banda como **
 | **LATAM** | MX autorización con piso de capital · BR homologación de *layout* + emisor estatal · AR homologación de dispositivo · CL software autorizado | **2.000+ repos**, techo 200★ · ★★★ **lidera la capa agéntica: 278★ frente a 15★ de EMEA (18,5×)** | **1 repo** (consume) | Integración multi-país y el puente agéntico |
 | **Norteamérica** | **Sin deber federal.** SST CSP por estado, **y lo paga el estado** | difusa (no hay formato obligatorio) | **0 repos** | ★★★ **Evaluar SER CSP (ingreso, no coste)** |
 | **APAC** | ⛔ **CASI SIN MEDIR.** PH certifica dispositivo **y** software; CN sin certificación de POS (fuente única, sin fecha); KR listado EFD/EFDMS sin detalle; **JP: nada encontrado** | sin censar en este pase | **1 repo**, y es de datos fiscales, no de acreditación | **Nada todavía: hay que medirlo antes de vender** (`1078-G1`) |
+
+## Puerta 19 — recetas del DEBER CON RELOJ (pase 45, 2026-12-08)
+
+> Cinco recetas, **124-128**, cada una definida UNA vez. La `124` **se ejecutó en este pase**: 17 casos, 0 fallos, 1.568 resoluciones comprobadas contra los invariantes, salida 0. Las otras cuatro están especificadas con repos reales, licencia citada y la frontera copyleft/permisivo explícita, porque en este plano **la licencia decide dónde vive cada pieza**.
+
+### Receta 124 — **El resolutor de relojes regulatorios**: tres valores de verdad para un plazo, y el número prohibido en dos de ellos — ⚙️ EJECUTADA EN ESTE PASE
+
+**El problema:** trece regímenes, plazos de 1 hora a 30 días, dos que no están en vigor y uno que no cuantifica. Un entero no los representa.
+
+**El diseño, con los tres estados y el invariante que los separa:**
+
+```
+DUE(deadline)   el régimen está EN VIGOR y cuantifica  -> SIEMPRE lleva fecha
+NOT_IN_FORCE    el instrumento existe, no es derecho   -> NUNCA lleva fecha
+NO_CLOCK        en vigor y NO cuantifica ("promptly")  -> NUNCA lleva fecha
+
+I1  NOT_IN_FORCE y NO_CLOCK nunca llevan fecha límite
+I2  DUE siempre lleva fecha, estrictamente posterior a la consciencia
+I3  un plazo en DÍAS HÁBILES nunca cae en sábado ni domingo
+I4  el plazo se calcula desde la CONSCIENCIA, nunca desde la ocurrencia
+    ni desde el envío de un informe anterior
+```
+
+**Cómo se monta, concretamente:** una tabla de regímenes parametrizada (`hours` o `business_days`, `unit`, `in_force`, `region`, `note` con la cita normativa), un sumador de días hábiles que salta fin de semana, y `fan_out(awareness)` que devuelve **los trece relojes a la vez** sobre un único instante de consciencia. **Nada de constantes incrustadas en el código:** los umbrales viven en la tabla, porque en este plano **tres de los trece dependen de reglamento futuro**.
+
+**Lo que se ejecutó y lo que demostró (17 casos, 0 fallos, salida 0):**
+
+| Caso | Lo que prueba |
+|---|---|
+| Abanico de 13 regímenes sobre un martes 09:00 | Los 10 con reloj dan `DUE`; orden `1<2<3<6<12<24 h` verificado |
+| Chile 3 h desde viernes 23:00 | Vence **sábado 02:00**: las horas de reloj **no respetan el calendario** |
+| Brasil 3 días hábiles desde viernes | Vence **miércoles**; y **12 instantes de arranque** sin caer nunca en fin de semana |
+| Brasil pequeño porte (Res. CD/ANPD 2/2022) | El doble: **lunes 21** |
+| CIRCIA contra pago-de-rescate australiano | **Las mismas 72 h con estados distintos**: `NOT_IN_FORCE` frente a `DUE` |
+| México y Reino Unido | `NOT_IN_FORCE` **pese a llevar número**: el invariante prohíbe la fecha |
+| Japón | `NO_CLOCK`, sin fecha, con informe completo a 30 días aparte |
+| **El contador de ENISA, 25 horas de envío** | La ley da hasta **24 h más** que el contador; coinciden **sólo** si se presenta en el límite |
+| Barrido de 28 días × 4 horas × 14 regímenes | **1.568 resoluciones**, `I1`-`I3` asertados, 0 violaciones |
+
+⚠️ **LÍMITE DECLARADO, igual que en `energy` 37 y `travel` 45:** los tests prueban que la implementación respeta **la regla que se le dio**, no que la regla esté vigente. **No hay calendario de festivos**: `I3` sólo excluye sábados y domingos, de modo que un 25 de diciembre brasileño daría una fecha optimista. **Es el primer arreglo que necesita antes de usarse con un cliente.**
+
+📌 **Elegida, como la `133` de energy, porque NO necesita cliente, ni credencial, ni dato personal, ni dato descargado.** Dos ficheros y un minuto.
+
+### Receta 125 — **El sello de consciencia al lado del CSAF**, sin tocar el esquema de OASIS
+
+**Por qué existe:** CSAF 2.0 no tiene campo para el instante de consciencia (`aware` 0 apariciones en 57.152 B de esquema; `discovery_date` es opcional, cuelga de la vulnerabilidad y significa *«descubierta originalmente»*). **Y todos los relojes cuentan desde ahí.**
+
+**Cómo se monta:**
+
+1. **El sello**: un registro append-only `{incident_id, awareness_ts, source, actor, evidence_hash}` donde `awareness_ts` se fija **una vez** y nunca se edita. La atestación con [`chainloop-dev/chainloop`](https://github.com/chainloop-dev/chainloop) (**Apache-2.0**, 623★), que ya firma atestaciones del ciclo de vida: **se reutiliza su cadena de custodia en vez de inventar una.**
+2. **El documento**: el aviso se redacta en [`BSI-Bund/secvisogram`](https://github.com/BSI-Bund/secvisogram) (**Apache-2.0**, 34★) y se valida con [`secvisogram/csaf-validator-lib`](https://github.com/secvisogram/csaf-validator-lib) (**Apache-2.0**) antes de salir.
+3. **El vínculo**: el sello referencia el `document.tracking.id` del CSAF; **el CSAF no referencia el sello.** Dirección única, a propósito: así una versión nueva del estándar nunca rompe el expediente.
+4. **La excepción**: si la conclusión es *«presente pero no explotable»*, se emite VEX con [`openvex/vexctl`](https://github.com/openvex/vexctl) (**Apache-2.0**, 220★) y se atesta igual.
+5. **El plazo**: el sello alimenta la `Receta 124`, que devuelve los trece vencimientos.
+
+⇒ **Toda la receta es Apache-2.0: concesión de patente en las cuatro piezas y cero fricción con compras.** **Tercera vez que esta flota resuelve un hueco de esquema poniendo la pieza AL LADO** (NetBox en energy 37, el expediente de la Puerta 18 en enterprise 44, y esto).
+
+### Receta 126 — **Adoptar la categoría que ya existe con 2★**, en vez de crearla
+
+**Por qué existe:** los dos únicos artefactos del mundo que tratan un plazo regulatorio como dato de primera clase están escritos y abandonados en la práctica: [`cyanheads/cisa-cybersecurity-mcp-server`](https://github.com/cyanheads/cisa-cybersecurity-mcp-server) (**2★, Apache-2.0**, KEV + plazos de la BOD 26-04 + SSVC) y [`jmshinhwa/rulestamp-mcp`](https://github.com/jmshinhwa/rulestamp-mcp) (**0★**, «45 regulation-and-deadline linters» como MCP).
+
+**Cómo se monta:** se parte del **Apache-2.0** (el de `cyanheads`, leído en bytes: 11.317 B / `7915fc5b0477`), **no del de licencia dudosa** — `rulestamp-mcp` lleva 1.371 B / `e24e8baa0a2d` con 209 palabras y la API lo informa `NOASSERTION`, así que **se toma su idea y no su código**. Se añade (a) la tabla de regímenes de la `Receta 124`, (b) el sello de la `125` como entrada, y (c) una herramienta MCP `deadlines(awareness_ts, jurisdictions[])` que devuelve los tres estados. **El agente nunca presenta: calcula, avisa y deja constancia.**
+
+⇒ **Coste: adoptar y mantener, no construir.** Y el argumento de venta es el recuento: **4★ en todo el mundo en el lado de la obligación contra 14.270★ en el lado del contenido.**
+
+### Receta 127 — **El plazo como SLA, al lado del ITSM y nunca dentro**
+
+**Por qué existe:** el único software libre que sabe vencer un plazo y escalar es el motor de SLA/SLT del ITSM — y **once de once plataformas medidas son copyleft** (GLPI GPL-3.0 6.721★, Zammad AGPL-3.0, iTop AGPL-3.0, Znuny GPL-3.0, DFIR-IRIS LGPL-3.0…).
+
+**Cómo se monta:** el expediente de plazos **vive fuera** y habla por API con la plataforma que el cliente ya tenga; cada régimen `DUE` se materializa como un SLT con su propio instante de arranque; `NO_CLOCK` y `NOT_IN_FORCE` se materializan como **tareas sin fecha**, nunca como un SLT con una fecha inventada. Si hay que elegir plataforma nueva: **`dfir-iris/iris-web` (1.660★, LGPL-3.0)**, por ser la menos invasiva de las once **y porque sustituye al líder muerto**.
+
+🔴 **La advertencia que acompaña a esta receta:** [`TheHive-Project/TheHive`](https://github.com/TheHive-Project/TheHive) (**3.953★**) es el nombre que todo el mundo propondría y **está descontinuado, sin un commit desde 2025-07-25**. **En un plano con fechas, la fecha de último empuje se censa ANTES que las estrellas.**
+
+### Receta 128 — **El memo de alcance de los deberes que NO existen**, para Norteamérica, Reino Unido y México
+
+**Por qué existe:** tres jurisdicciones grandes en las que un número circula como obligación sin serlo — **CIRCIA** (72 h, regla final en la OMB desde 2026-10-01, sin fecha de vigencia), el **UK Cyber Security and Resilience Bill** (24+72, sin Royal Assent) y **México** (sin ley en el DOF; las 72 h que circulan son del RGPD).
+
+**Cómo se monta:** un memo que dice, por jurisdicción, **qué deber NO existe hoy, qué número está circulando, de dónde viene realmente** y qué deber sectorial **sí** aplica mientras tanto (SEC Item 1.05 a 4 días hábiles para emisores; notificación «inmediata» al titular por la ley mexicana de datos personales). **El entregable es el hallazgo negativo**, y se cierra con el disparador: *«esto cambia el día que se publique la regla final; el resolutor de la `Receta 124` cambia de `NOT_IN_FORCE` a `DUE` tocando un campo»*.
+
+⇒ **Quinto plano de la flota con esta forma** (automotive 32, energy 37, enterprise 44 y 45): **en NA el entregable recurrente es decir qué no hay que hacer.** Y la pregunta de interlocutor que `automotive` abrió y `energy` amplió se contesta aquí distinto de las tres veces anteriores: **no es *«quién debe comprar»* ni *«quién quiere el incentivo»*, es *«quién firma el reloj»* — y la respuesta es el CISO en EMEA y APAC, el comité de auditoría en NA (porque el deber que sí existe es de divulgación al mercado) y el DPO en Brasil (porque el canal es la autoridad de datos, no la de ciberseguridad).**
+
+### Matriz de la Puerta 19 por región (resumen; el detalle está en `intel/market.md`)
+
+| Región | Plazo del primer aviso | ¿En vigor? | Destinatario | Lo que Globant vende |
+|---|---|---|---|---|
+| **EMEA** | **24 h** + 72 h + 14 días (CRA art. 14); 24 h + 72 h + 1 mes (NIS2 art. 23) | **sí, CRA desde 2026-09-11**; NIS2 en 24/27 Estados; **UK NO** | CSIRT coordinador **y** ENISA, un solo envío por la plataforma única | El **sello de consciencia** (`125`) y la defensa contra el contador del portal (`124`) |
+| **APAC** | **1 h** (MAS) · **2 h** (CII SG) · **6 h** (IN) · **12 h** (AU) · **«promptly»** (JP) | sí en los cinco | Regulador sectorial o ministro; **cero reutilización de la pila europea** | ★★★ **El resolutor multi-reloj: es la región que fija la especificación** (`124`, `126`) |
+| **LATAM** | ★★★ **3 h** (Chile, ANCI) · **3 días hábiles** (Brasil, ANPD) | sí en los dos; **México NO** | ANCI / CSIRT Nacional (CL); ANPD (BR) | El reloj de 3 h como requisito de ingeniería, y el memo de alcance para México (`128`) |
+| **NA** | **72 h** (CIRCIA) · **4 días hábiles** (SEC Item 1.05) | 🔴 **CIRCIA NO**; SEC sí | CISA (cuando haya regla) / la SEC | ★★★ **El hallazgo negativo** (`128`) + el expediente para el comité de auditoría |

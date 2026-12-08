@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🏭 Verticales de partida — Enterprise
@@ -2135,3 +2135,48 @@ ProzorroUKR/openprocurement.api     :   Copyright [yyyy] [name of copyright owne
 ⇒ 🟢 **Decimonovena confirmación consecutiva de que NO HAY ERP ABIERTO DE UTILITY/FISCAL completo** — y la primera vez que la causa es identificable con precisión: **el módulo que cumple el deber es exactamente el módulo que el fabricante del ERP comercializa como extensión de pago en cada país, porque es el único que exige mantenimiento normativo continuo.** Odoo, Dolibarr y sus pares venden la localización fiscal precisamente porque el deber **caduca y se renumera**, y eso no se regala.
 
 ⚠️ **Trampa de nomenclatura que hay que registrar aquí, y es doble en este plano:** censar `SII` en una KB enterprise devuelve el **Servicio de Impuestos Internos de Chile** (y en `repos/foundations.md:2346` ya estaba, con el núcleo DTE chileno **AGPL-3.0**), no el *Suministro Inmediato de Información* español; y censar `TSE` devuelve el **Tribunal Superior Eleitoral de Brasil**, no la *Technische Sicherheitseinrichtung* alemana. **Los dos homónimos caen DENTRO del dominio fiscal correcto**, que es lo que los hace peligrosos: el ruido no se distingue por el tema. Los censos válidos son `KassenSichV` / `TR-03153` para Alemania y `suministro inmediato informacion` para España.
+
+## Puerta 19 — las verticales del DEBER CON RELOJ (pase 45, 2026-12-08) — **el RELOJ existe en abierto y está en el sitio que nadie mira: el motor de SLA del ITSM. ONCE plataformas medidas, CERO permisivas — el único software libre que sabe contar un plazo es TODO copyleft**
+
+La pregunta de este plano a la capa vertical no es *«¿hay un ERP de ciberseguridad?»* sino **«¿qué plataforma que el cliente YA TIENE sabe vencer un plazo y escalar cuando se le pasa?»**. La respuesta es nítida y nadie la busca ahí: **el motor de SLA/SLT de un gestor de incidencias de TI.**
+
+| Plataforma | Repo | Licencia | ★ | Empuje | Qué aporta a la Puerta 19 |
+|---|---|---|---|---|---|
+| **GLPI** | [glpi-project/glpi](https://github.com/glpi-project/glpi) | **GPL-3.0** | 6.721 | 2026-12-07 | ITSM + inventario. **Motor de SLA/SLT con escalada automática por tiempo transcurrido.** El reloj del plano, ya desplegado en miles de clientes. |
+| **Zammad** | [zammad/zammad](https://github.com/zammad/zammad) | **AGPL-3.0** | 6.183 | 2026-12-07 | Mesa de ayuda con SLA y disparadores temporales. AGPL: condiciona cualquier servicio. |
+| **iTop** | [Combodo/iTop](https://github.com/Combodo/iTop) | **AGPL-3.0** | 1.233 | 2026-12-03 | CMDB + ITSM. **SLT por tipo de ticket**, que es la forma más cercana a «un plazo por régimen». |
+| **Znuny** | [znuny/znuny](https://github.com/znuny/znuny) | **GPL-3.0** | 621 | 2026-12-04 | Heredero de OTRS. Ticketing con escalada por tiempo. |
+| **OpenCTI** | [OpenCTI-Platform/opencti](https://github.com/OpenCTI-Platform/opencti) | `NOASSERTION` | 10.530 | 2026-12-08 | Inteligencia de amenazas. **El techo de estrellas de la capa, y su licencia no la resuelve el badge.** |
+| **MISP** | [MISP/MISP](https://github.com/MISP/MISP) | **AGPL-3.0** | 6.756 | 2026-12-07 | Compartición de indicadores. El canal entre pares, no el canal al regulador. |
+| **Shuffle** | [Shuffle/Shuffle](https://github.com/Shuffle/Shuffle) | **AGPL-3.0** | 2.509 | 2026-12-07 | SOAR: automatización de respuesta. Donde vive el flujo, no el plazo. |
+| **DFIR-IRIS** | [dfir-iris/iris-web](https://github.com/dfir-iris/iris-web) | **LGPL-3.0** | 1.660 | 2026-11-10 | Gestión colaborativa de casos de respuesta. **La LGPL es la menos invasiva de las once.** |
+| **Cortex** | [TheHive-Project/Cortex](https://github.com/TheHive-Project/Cortex) | **AGPL-3.0** | 1.657 | 2026-10-20 | Motor de análisis de observables y respuesta activa. |
+| **IntelMQ** | [certtools/intelmq](https://github.com/certtools/intelmq) | **AGPL-3.0** | 1.145 | 2026-04-28 | Tubería de recolección para equipos de CERT. Rama por omisión `develop`. |
+| **TheHive** | [TheHive-Project/TheHive](https://github.com/TheHive-Project/TheHive) | **AGPL-3.0** | 3.953 | **2025-07-25** | 🔴 **DESCONTINUADO.** Ver abajo. |
+
+### 🔴🔴 EL LÍDER POR ESTRELLAS DE LA GESTIÓN DE INCIDENTES ESTÁ MUERTO, Y LLEVA DIECISÉIS MESES MUERTO
+
+[`TheHive-Project/TheHive`](https://github.com/TheHive-Project/TheHive) (**3.953★**) es el nombre que cualquiera citaría al proponer respuesta a incidentes en abierto. **Su último empuje es del 2025-07-25** y su propia descripción de GitHub dice que **está descontinuado**. **Dieciséis meses y medio sin un commit, en el plano en que la norma se endurece cada trimestre.** Su satélite `Cortex` (1.657★) tuvo empuje en 2026-10-20 y sigue vivo.
+
+⇒ ***!!! **AQUÍ ESTÁ LA LECCIÓN TRANSFERIBLE Y VALE PARA LAS DOCE INDUSTRIAS: EN UNA CAPA REGULADA, LA FECHA DE ÚLTIMO EMPUJE NO ES UN INDICADOR DE SALUD, ES UN INDICADOR DE **RIESGO LEGAL**. Un ERP abandonado deja de ganar funciones; un expediente de cumplimiento abandonado deja de seguir el PLAZO cuando el regulador lo cambia — y en este plano el plazo cambió en 2026 en al menos cuatro jurisdicciones. CENSA EL EMPUJE ANTES DE LAS ESTRELLAS, Y EN UN PLANO CON FECHAS, CÉNSALO PRIMERO.*** !!!*** 🟢 **Y la sustitución es barata porque existe y es la MENOS copyleft de la capa: `dfir-iris/iris-web` (1.660★, LGPL-3.0, empuje 2026-11-10).**
+
+### 🥇🥇 VIGÉSIMA COMPROBACIÓN DE LA AUSENCIA DE VERTICAL PERMISIVO, Y LA PRIMERA EN QUE EL RECUENTO ES ONCE DE ONCE
+
+**Licencias de las once plataformas: GPL-3.0 ×2 · AGPL-3.0 ×6 · LGPL-3.0 ×1 · `NOASSERTION` ×1 · (y el undécimo es el descontinuado, AGPL-3.0).** **Permisivas: CERO.**
+
+Compárese con el sustrato del mismo plano, en el bloque de `repos/foundations.md`: **el estándar y su utillaje son Apache-2.0 y MIT en seis de siete piezas.**
+
+⇒ ***!!! **LA FRONTERA ES EXACTA Y SE PUEDE DIBUJAR CON UNA LÍNEA: LO QUE **DESCRIBE** EL INCIDENTE ES PERMISIVO; LO QUE **GESTIONA EL PLAZO** ES COPYLEFT, SIN UNA SOLA EXCEPCIÓN EN ONCE PLATAFORMAS. Y la causa es la misma que el pase 44 midió en la factura electrónica (`T106`: la licencia sigue la presencia de PRODUCTO, no la dificultad técnica): el motor de SLA es lo que tiene USUARIOS QUE PAGAN SOPORTE, el esquema no. ⇒ CONSECUENCIA DE ARQUITECTURA, NO DE OPINIÓN: **el expediente de plazos de Globant NO puede vivir DENTRO de GLPI ni de iTop si el entregable ha de ser propiedad del cliente sin contaminar; tiene que vivir AL LADO, leyendo y escribiendo por API.** Es la misma conclusión a la que llegó `energy` 37 con NetBox, por una razón distinta (allí por la MAGNITUD que faltaba, aquí por la LICENCIA que sobra), y las dos veces el patrón correcto fue *poner la pieza al lado y no tocar el esquema ajeno*.*** !!!***
+
+### ⚠️ Trampa de nomenclatura de este plano, y es de las caras
+
+- **`SOCI`** en una KB en castellano **no devuelve la ley australiana**: devuelve *social*, *sociedad*, *socios*, *societaria*. **35 aciertos, 0 reales** (detalle en `agents/trending.md`). El censo válido para Australia es `"Security of Critical Infrastructure"` o `SOCI Act`.
+- **`CERT-In`** en GitHub **no devuelve al regulador indio**: la API tokeniza el guion y empareja *«certificate in …»*. **8.428 aciertos sin comillas, 2.039 entrecomillado, y sólo 3 reales** con `"CERT-In directions"`. **El regulador de incidentes más veloz del mundo (6 horas) es inbuscable por su propio nombre.**
+- **`CISA`**, en cambio, **sí es señal**: 18 aciertos en la KB, **15 en caja alta y reales**, 3 en minúscula. No es un señuelo.
+- **`CSAF`** fuera de contexto son 473 repos y sólo **26** con `"CSAF 2.0"` y **5** con `"Common Security Advisory Framework"`: **5,5 % de señal.**
+
+### ⚠️ Lo que no comprobé de esta capa
+
+- **No abrí el modelo de datos de ningún motor de SLA.** Que GLPI e iTop puedan representar «un plazo por régimen con su propio instante de arranque» es **inferencia a partir de su documentación de SLT, no una lectura del esquema.** Es la afirmación más cara de este bloque y la primera que habría que falsar (`1079-G2`) — y la receta de `energy` 37 dice cómo: **leer tres ficheros del modelo de datos y contar si la MAGNITUD está, no sólo la ENTIDAD.**
+- **No medí el ecosistema de plugins de GLPI ni de iTop**, donde podría existir ya un módulo de plazos regulatorios.
+- La licencia de **OpenCTI** (10.530★, el techo de la capa) **no se leyó en bytes**: la API dice `NOASSERTION` y **no sondeé su fichero**. Dado que este pase midió **cuatro** causas distintas de `NOASSERTION`, dejarlo sin resolver es un hueco real, no un detalle.

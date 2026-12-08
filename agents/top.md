@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🎯 Agentes AI — Enterprise
@@ -2478,3 +2478,56 @@ No prohíbe una actividad (**PROHÍBE**), no excluye una clase de usuario (**DES
 - 🟢 **`1078-R4` NUEVA LECTURA DEL EXCESO DE BYTES: por encima del canónico puede significar VENDORIZACIÓN, no anomalía de licencia.** [`ZUGFeRD/mustangproject`](https://github.com/ZUGFeRD/mustangproject) (507★) lleva **18.096 B** `ba98dd76bda1` donde el Apache canónico son 11.357 — y los **6.739 B de exceso son un bloque `EXTERNAL COMPONENTS` con los avisos BSD de los componentes que Apache PDFBox empotra.** El SPDX `Apache-2.0` es correcto; el fichero **no** es el cuerpo canónico. ⇒ **Un `LICENSE` más largo que su canónico es una señal de CADENA DE SUMINISTRO: dice que el proyecto empotra terceros. Mídase, no se descarte.**
 
 ⚠️ **Lo que NO pude verificar en este pase, dicho para que el pase 45 no lo dé por bueno:** no leí el cuerpo de licencia de `B2Brouter/b2brouter-mcp` ni de `rodrigo-do-carmo/mcp-nota-fiscal` (GitHub informa `NONE` y no hay fichero en las rutas probadas, pero **la ausencia se probó con 5 nombres × 2 ramas, no con 10 sondas**); y las poblaciones de 390 `verifactu`, 1.552 `CFDI` y 780 `Factur-X` **no se sondearon una a una** — sólo los 33 artefactos citados en este pase.
+
+## Puerta 19 — la capa agéntica del DEBER CON RELOJ (pase 45, 2026-12-08) — **DIECINUEVE filas reales; el lado de la OBLIGACIÓN suma 4★ y el lado del CONTENIDO 14.270★, y el único repo del plano que trae una FECHA LÍMITE como dato de primera clase tiene DOS estrellas**
+
+**La Puerta 19** es el deber de notificar un incidente o una vulnerabilidad explotada **dentro de un plazo contado en HORAS desde la CONSCIENCIA**. Lo que la distingue de las dieciocho anteriores: **el entregable no es un documento, es un documento CON UNA MARCA DE TIEMPO DEFENDIBLE.** Todo lo demás del expediente puede reconstruirse después; el instante en que la empresa se enteró, no.
+
+**Existencia de las 19 filas verificada por `repo:owner/name` (19/19) y URL viva por `git ls-remote --exit-code … HEAD` (19/19), con 3/3 controles negativos frescos muertos.** Las licencias marcadas con bytes se leyeron del fichero, no del badge.
+
+### 🅰 La capa que conoce la OBLIGACIÓN — SEIS repos, 4★ entre todos
+
+| Agente | Repo | Licencia | ★ | Qué hace, y por qué importa aquí |
+|---|---|---|---|---|
+| CISA KEV + BOD | [cyanheads/cisa-cybersecurity-mcp-server](https://github.com/cyanheads/cisa-cybersecurity-mcp-server) | **Apache-2.0** (11.317 B / `7915fc5b0477`) | 2 | KEV de CISA **con los plazos de la BOD 26-04** y priorización SSVC. **El único del plano con una fecha límite como dato de primera clase.** |
+| Linters de plazo | [jmshinhwa/rulestamp-mcp](https://github.com/jmshinhwa/rulestamp-mcp) | `NOASSERTION` (1.371 B / `e24e8baa0a2d`, 209 palabras) | 0 | «45 regulation-and-deadline linters» como servidores MCP. La categoría correcta, sin licencia limpia. |
+| Linter del CRA | [skupriienko/cra-csaf-openvex-linter](https://github.com/skupriienko/cra-csaf-openvex-linter) | `NOASSERTION`, Apache-2.0 con operativas íntegras (10.477 B / `4f27514aec8c`) | 0 | Valida **CSAF 2.0 + OpenVEX 0.2.0 + CycloneDX contra el Reglamento (UE) 2024/2847**. Cero dependencias. |
+| VEX de Red Hat | [crozzy/vex-mcp](https://github.com/crozzy/vex-mcp) | **sin fichero** (11 nombres, control a 200) | 1 | Explora datos VEX y CSAF de Red Hat por MCP. |
+| Vigía de inventario | [xordej/invguard](https://github.com/xordej/invguard) | **sin fichero** (11 nombres, control a 200) | 1 | Vigilante autoalojado de vulnerabilidades del hardware y software propios. |
+| Base de CVD | [JonasLundin/CVD-knowledge-base](https://github.com/JonasLundin/CVD-knowledge-base) | `NOASSERTION` | 0 | Divulgación coordinada, programa CVE, CSAF, VEX. |
+
+### 🅱 La capa que conoce el CONTENIDO — y es donde está todo el mercado
+
+| Agente | Repo | Licencia | ★ | Qué hace |
+|---|---|---|---|---|
+| Orquestador de pentest | [0x4m4/hexstrike-ai](https://github.com/0x4m4/hexstrike-ai) | MIT | 14.270 | **Citado sólo como TECHO DEL CENSO**; orquestación ofensiva, no se propone como base. |
+| Escáner de agentes | [affaan-m/agentshield](https://github.com/affaan-m/agentshield) | MIT | 1.497 | Detecta vulnerabilidades en configuraciones de agentes. |
+| MCP de Wazuh | [gensecaihq/Wazuh-MCP-Server](https://github.com/gensecaihq/Wazuh-MCP-Server) | **MIT** (1.086 B / `43fb83f537be`) | 291 | 55 herramientas sobre Wazuh SIEM: alertas, agentes, cumplimiento. |
+| Caza de amenazas | [thomasxm/CrowdSentinels-AI-MCP](https://github.com/thomasxm/CrowdSentinels-AI-MCP) | GPL-3.0 | 205 | Orquestador MCP de caza y respuesta. Copyleft: condiciona la arquitectura. |
+| Agente DFIR | [nebulae/trudi](https://github.com/nebulae/trudi) | **MIT** (1.073 B / `9b57a13889c8`) | 73 | DFIR autónomo sobre **SANS SIFT Workstation** como servidor MCP. |
+| Agente de SOC | [M507/AI-SOC-Agent](https://github.com/M507/AI-SOC-Agent) | **MIT** (1.059 B / `e8569ae14c90`) | 57 | Agente de SOC + MCP; base de una presentación de Blackhat 2025. |
+| VirusTotal oficial | [VirusTotal/virustotal-mcp](https://github.com/VirusTotal/virustotal-mcp) | **Apache-2.0** (11.358 B / `cfc7749b96f6`) | 49 | Servidor MCP **oficial** de VirusTotal. |
+| MITRE Caldera | [mitre/mcp](https://github.com/mitre/mcp) | **Apache-2.0** (11.357 B / `c71d239df917`) | 46 | Plugin de Caldera que orquesta flujos LLM largos. |
+| MCP de OpenCTI | [zxzinn/opencti-mcp](https://github.com/zxzinn/opencti-mcp) | MIT **por API; cuerpo NO leído** (sonda inválida, ver abajo) | 44 | Consulta inteligencia, indicadores e informes de OpenCTI. |
+| MCP de SIEM | [Sbharadwaj05/sb-siem-mcp](https://github.com/Sbharadwaj05/sb-siem-mcp) | MIT | 14 | Conecta LLMs a Wazuh SIEM. |
+| Taxonomía DFIR | [SiteQ8/LLM-DFIR](https://github.com/SiteQ8/LLM-DFIR) | MIT | 13 | Taxonomía de artefactos forenses, triaje y *playbooks* de respuesta. |
+| Defender XDR | [MenkW/Defender-MCP](https://github.com/MenkW/Defender-MCP) | MIT | 12 | Incidentes, alertas y máquinas de Microsoft Defender XDR. |
+| Respuesta en AWS | [sysdiglabs/aws-ireveal-mcp](https://github.com/sysdiglabs/aws-ireveal-mcp) | **Apache-2.0** | 18 | Respuesta a incidentes en AWS por MCP. |
+
+### 🔢 El recuento que estructura el plano
+
+| | Capa 🅰 (la obligación) | Capa 🅱 (el contenido) |
+|---|---|---|
+| Repos en el censo | **6** | **585** (`vulnerability MCP server`) |
+| Suma de estrellas de los citados | **4★** | **>16.400★** |
+| Techo | **2★** | **14.270★** |
+| Permisivo en el techo | sí (Apache-2.0) | sí (MIT) |
+| ¿Sabe qué día vence? | **uno de seis** | **ninguno** |
+
+⇒ ***!!! **NINGUNO DE LOS TRECE AGENTES DE LA CAPA 🅱 SABE QUÉ DÍA VENCE NADA. SABEN ENCONTRAR, CORRELAR, TRIAR Y EXPLICAR — Y NO HAY UN SOLO CAMPO DE PLAZO EN TODA ESA POBLACIÓN. LA OFERTA ABIERTA DE ESTE PLANO ESTÁ COMPLETA EXACTAMENTE DONDE NO HAY OBLIGACIÓN Y VACÍA EXACTAMENTE DONDE SÍ LA HAY. Es la misma forma que `energy` 37 midió en el cociente del PUE (el denominador sobra, el numerador falta), y aparece aquí en una industria distinta y sobre una magnitud distinta — el TIEMPO.*** !!!***
+
+### ⚠ Lo que no verifiqué de estas filas
+
+- **`zxzinn/opencti-mcp`: licencia NO leída en bytes.** Mi sonda de 11 nombres sobre `main` falló **y el control `README.md` dio 404** ⇒ la rama por omisión no es `main` y **la sonda no prueba ausencia alguna**. La fila reporta el badge, marcado como badge. **Octava confirmación de `1078-R3`.**
+- Las **estrellas y fechas** son del instante del censo (2026-12-08) y se mueven.
+- `sysdiglabs/aws-ireveal-mcp` tiene su último empuje en **2025-09-02**: está vivo como URL, no necesariamente como proyecto.

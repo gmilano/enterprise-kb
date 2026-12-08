@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🏗️ Repos fundacionales — Enterprise
@@ -4904,3 +4904,81 @@ En **las tres jurisdicciones europeas la pieza más completa está cerrada para 
 - GitHub la informa como **`NOASSERTION`**, es decir, el escáner la cuenta como *«sin licencia»* y el build **se detiene**.
 
 ★★★ **Y aquí está el par que cierra la regla `1075-R1` de esta flota.** `1075-R1` decía: *una licencia Creative Commons sobre código es PEOR que ninguna, porque el escáner la registra como «con licencia» y el build PASA.* La WTFPL es su **imagen especular exacta**: el escáner la registra como «sin licencia» y el build **FALLA**, aunque conceda más derechos que cualquier licencia de la lista. ⇒ 🟢 **REGLA NUEVA, `1078-R5`: el campo `license.spdx_id` se equivoca en AMBAS direcciones y los dos errores tienen signo opuesto — un falso PERMISO (CC-BY-NC, Fair Source) y un falso RECHAZO (WTFPL, Unlicense en algunas políticas). Ninguna auditoría de licencias que sólo mire el badge es válida, ni para aceptar ni para descartar.** El coste práctico: **394★ de código conforme a EN 16931 que nadie puede meter en una propuesta, y no por un defecto de derechos sino por un defecto de REDACCIÓN.** Si se necesita esa funcionalidad, la ruta es `ZUGFeRD/mustangproject` (Apache-2.0, con patente) o `horstoeko/zugferd` (MIT).
+
+## Puerta 19 — los repos fundacionales del DEBER CON RELOJ (pase 45, 2026-12-08) — **DIECISIETE filas reales, el sustrato está COMPLETO y es PERMISIVO porque lo pagó un gobierno, y aun así ninguna de sus 57.152 líneas de esquema sabe decir CUÁNDO SE ENTERÓ EL OBLIGADO**
+
+El sustrato de este plano tiene una forma que no se había medido en los dieciocho anteriores: **está entero, está bien licenciado y no le falta una integración — le falta un CAMPO.**
+
+### 🅰 El estándar y su utillaje — el BSI alemán pagó la capa permisiva del plano
+
+| Repo | Licencia (leída en bytes) | ★ | Empuje | Qué aporta |
+|---|---|---|---|---|
+| [oasis-tcs/csaf](https://github.com/oasis-tcs/csaf) | **ninguna de software**: `LICENSE.md` 1.372 B / `12619b43b0c1` es HTML y remite al **modo de No-Asserción de OASIS** | 231 | 2026-12-03 | **El estándar CSAF 2.0 y su esquema JSON.** El artefacto que la norma europea quiere. |
+| [gocsaf/csaf](https://github.com/gocsaf/csaf) | **Apache-2.0** en `LICENSES/Apache-2.0.txt` 10.280 B / `074e6e32c86a` (API dice `NONE`) | 73 | 2026-12-06 | **Implementación de referencia del BSI**: descargador, proveedor, validador, comprobador de conformidad. |
+| [BSI-Bund/secvisogram](https://github.com/BSI-Bund/secvisogram) | **Apache-2.0** 11.401 B / `1743a32fa500` (1.585 palabras) | 34 | 2026-12-05 | **Editor web de avisos CSAF.** Lo que un humano usa para redactar el documento. |
+| [secvisogram/csaf-validator-lib](https://github.com/secvisogram/csaf-validator-lib) | **Apache-2.0** 11.397 B / `d50c013501db` | 5 | 2026-12-07 | Biblioteca de validación: pruebas obligatorias, opcionales e informativas. |
+| [secvisogram/csaf-validator-service](https://github.com/secvisogram/csaf-validator-service) | **Apache-2.0** | 3 | 2026-12-04 | La misma validación como servicio HTTP. |
+| [secvisogram/csaf-cms-backend](https://github.com/secvisogram/csaf-cms-backend) | **MIT** 1.133 B / `f7a449f78c6a` (176 palabras) | 12 | 2026-12-07 | Gestor de contenidos de avisos: **flujo de aprobación con estados**. |
+| [csaf-tools/CVRF-CSAF-Converter](https://github.com/csaf-tools/CVRF-CSAF-Converter) | **MIT** 1.123 B / `7d0166493cd0` | 9 | 2026-12-07 | Convierte el formato anterior (CVRF) a CSAF. La puerta de la migración. |
+
+⇒ 🟢 **La capa mejor licenciada del plano suma 367★ y está pagada por el BSI (Oficina Federal Alemana de Seguridad de la Información): seis de siete piezas son Apache-2.0 o MIT, con concesión de patente en las cinco Apache.** **Segundo plano consecutivo de esta KB en que el utillaje permisivo del deber europeo lo financia un Estado y no un fabricante** (el pase 44 lo midió en la factura electrónica). **Para una propuesta esto es la mejor noticia posible: no hay que negociar con nadie y no hay cláusula comercial que revisar.**
+
+### 🅱 El formato de la excepción (VEX) y el esquema del dato
+
+| Repo | Licencia | ★ | Qué aporta |
+|---|---|---|---|
+| [openvex/vexctl](https://github.com/openvex/vexctl) | **Apache-2.0** 11.357 B / `c71d239df917` (**re-confirmación**, 47 menciones ya en la KB) | 220 | Crea, transforma y **atesta** metadatos VEX. |
+| [openvex/spec](https://github.com/openvex/spec) | **CC0-1.0** 7.048 B / `a2010f343487` | 202 | La especificación OpenVEX. **CC0 sobre una ESPECIFICACIÓN: sin concesión de patente.** |
+| [openvex/go-vex](https://github.com/openvex/go-vex) | **Apache-2.0** | 75 | Módulo Go para generar y transformar documentos VEX. |
+| [ossf/osv-schema](https://github.com/ossf/osv-schema) | **Apache-2.0** 11.357 B / `c71d239df917` (re-confirmación) | 280 | Esquema OSV: el formato de vulnerabilidad de la OpenSSF. |
+| [CERTCC/vultron](https://github.com/CERTCC/vultron) | **MIT (SEI)** 3.971 B / `91ed9a879678` | 22 | **El único artefacto del plano con una MÁQUINA DE ESTADOS de divulgación coordinada.** Carnegie Mellon. |
+
+🆕 **Forma de licencia nueva para la taxonomía: *MIT con bloque de terceros y de patrocinio público*.** El `LICENSE.md` de `vultron` son **3.971 B** donde el MIT canónico ronda los 1.060-1.130: lleva la concesión MIT íntegra, firmada **«Copyright © 2026 Carnegie Mellon University and Contributors»**, y después un bloque **`ACKNOWLEDGEMENTS AND DISCLAIMERS`** que (a) traslada al usuario el cumplimiento de las licencias del *Third Party Software*, (b) declara a los licenciantes terceros **beneficiarios terceros intencionados** del contrato, y (c) remite a `third_party/` con una licencia por fichero. ⇒ **Es el inverso del exceso de bytes que el pase 44 leyó en `mustangproject` (allí el exceso era el aviso de los componentes empotrados): aquí el exceso es una CESIÓN DE RESPONSABILIDAD más una ESTIPULACIÓN A FAVOR DE TERCERO. El MIT de 1.065 B concede; este, además, OBLIGA. Léase antes de empotrarlo.**
+
+### 🅲 La recolección y la correlación — y el único que mide tiempo
+
+| Repo | Licencia | ★ | Qué aporta |
+|---|---|---|---|
+| [anchore/grype](https://github.com/anchore/grype) | **Apache-2.0** | 13.427 | Escáner de vulnerabilidades de imágenes y sistemas de ficheros. El techo permisivo del sustrato. |
+| [vulnerability-lookup/vulnerability-lookup](https://github.com/vulnerability-lookup/vulnerability-lookup) | AGPL-3.0 | 629 | Correlación rápida de vulnerabilidades entre fuentes. |
+| [chainloop-dev/chainloop](https://github.com/chainloop-dev/chainloop) | **Apache-2.0** | 623 | Recoge señales del ciclo de vida y **firma atestaciones**. La cadena de custodia. |
+| [google/timesketch](https://github.com/google/timesketch) | **Apache-2.0** | 3.474 | **Análisis forense colaborativo de LÍNEAS DE TIEMPO. Lo más cercano a un reloj que hay en abierto, y es forense retrospectivo, no de plazo.** |
+| [Velocidex/velociraptor](https://github.com/Velocidex/velociraptor) | **AGPL-3.0 TRUNCADO** 26.863 B / `7ac06516da1f` — 12 de 18 secciones, **§13 *Remote Network Interaction* AUSENTE** | 4.585 | Recolección y caza en flota. Ver el aviso de licencia abajo. |
+
+### 🥇🥇🥇 EL HALLAZGO QUE ESTRUCTURA EL PLANO, MEDIDO SOBRE EL ESQUEMA Y NO SUPUESTO: CSAF NO TIENE CAMPO PARA «CUÁNDO ME ENTERÉ»
+
+Descargué el esquema JSON de CSAF 2.0 (`csaf_2.0/json_schema/csaf_json_schema.json`, **57.152 B**) y lo leí campo a campo.
+
+**`document.tracking` — campos OBLIGATORIOS:** `current_release_date`, `id`, `initial_release_date`, `revision_history`, `status`, `version`.
+
+**Censo de términos sobre los 57.152 B del esquema completo:**
+
+| Término | Apariciones |
+|---|---|
+| `aware` / `awareness` | **0** / **0** |
+| `detect` | **0** |
+| `notif` | **0** |
+| `deadline` | **0** |
+| `incident` | **0** |
+| `regulat` | **0** |
+| `exploit` | 1 |
+| `report` | 1 |
+| `discover` | **5** |
+
+⚠️ **Y los 5 de `discover`, atribuidos uno por uno:** **2** son el valor `"discoverer"` del enumerado de **ROLES** de parte implicada, y **3** son el campo `vulnerabilities[].discovery_date`, cuya descripción literal en el esquema es *«Holds the date and time the vulnerability was originally **discovered**»*.
+
+⇒ ***!!! **ESE CAMPO NO SIRVE, Y LA RAZÓN ES PRECISA: (1) ES OPCIONAL — no está en ninguna lista `required`; (2) CUELGA DE LA VULNERABILIDAD, NO DEL DOCUMENTO NI DEL FABRICANTE; y (3) SU SEMÁNTICA ES *«DESCUBIERTA ORIGINALMENTE»*, es decir **cuándo el mundo supo de ella** — mientras TODOS los relojes de este plano corren desde que **ESTE obligado tuvo CONSCIENCIA de la EXPLOTACIÓN ACTIVA**. Son dos acontecimientos distintos y pueden separarse años. LAS ÚNICAS FECHAS OBLIGATORIAS DE CSAF SON FECHAS DE **PUBLICACIÓN** (`initial_release_date`, `current_release_date`), QUE ES EL INSTANTE QUE EL OBLIGADO CONTROLA — justo el que no prueba nada ante el regulador.*** !!!***
+
+🟢 **Y aquí está la segunda mitad, que es la que convierte el hallazgo en vendible en vez de en queja:** es **exactamente la pregunta de diligencia que `energy` 37 formuló como *«¿el vertical tiene la MAGNITUD o sólo la ENTIDAD?»*** — allí NetBox modelaba vatios de placa y el deber pedía kilovatios-hora medidos (W contra Wh). **Aquí CSAF modela el instante de PUBLICACIÓN y el deber pide el instante de CONSCIENCIA.** ⇒ **No hay que sustituir el estándar ni esperar a CSAF 2.1: hay que poner la marca de tiempo de consciencia AL LADO, atestada e inmutable, y referenciar el documento CSAF desde ella** (`Receta 125`). **Tercera vez que esta flota resuelve un hueco de esquema SIN tocar el esquema ajeno, y la razón es siempre la misma: así el upstream nunca rompe el expediente.**
+
+### 🔴 AVISO DE LICENCIA QUE HAY QUE LEER ANTES DE PROPONER `velociraptor` A UN CLIENTE
+
+El `LICENSE` de [`Velocidex/velociraptor`](https://github.com/Velocidex/velociraptor) (4.585★, empuje del día) tiene **26.863 B** contra los **34.020 B / `d8a6cc31abc1`** del AGPL-3.0 canónico de SPDX, y **no es un reajuste de márgenes**: tiene **12 secciones numeradas (0–11) frente a 18**, y las cadenas `Remote Network Interaction` (§13), `No Surrender of Others' Freedom` (§12), `Disclaimer of Warranty` (§15) y `Limitation of Liability` (§16) aparecen **0 veces**. Salta de `11. Patents` a `END OF TERMS AND CONDITIONS`.
+
+**Qué significa en la práctica, sin exagerar:** la licencia que el proyecto *declara* es AGPL-3.0 y el preámbulo Affero está íntegro (11 apariciones de `Affero`), de modo que la **intención** no está en duda. Lo que falta es el **TEXTO OPERATIVO** de la obligación de red y de las dos exclusiones. ⇒ **Para un cliente: no es utilizable como prueba de los términos. Si se propone velociraptor, se cita el AGPL-3.0 canónico por su identificador SPDX y se deja constancia de que el fichero del repo está incompleto; y si el despliegue es como servicio, el §13 se analiza sobre el texto canónico, porque el del repo no lo contiene.** Alternativas permisivas para la misma función: `google/timesketch` (Apache-2.0, 3.474★) para la línea de tiempo y `chainloop-dev/chainloop` (Apache-2.0, 623★) para la atestación.
+
+### ⚠️ Límites de este bloque
+
+- **El esquema leído es CSAF 2.0.** No medí **CSAF 2.1**, que el comité tiene en curso; **es posible que incorpore semántica de consciencia y eso cambiaría el hallazgo central.** Es el ítem más barato y de mayor valor que dejo abierto (`1079-G1`).
+- Leí **el esquema JSON**, no la especificación en prosa ni los perfiles. Un perfil podría exigir `discovery_date`; no lo comprobé.
+- `grype`, `chainloop`, `timesketch`, `vulnerability-lookup`, `go-vex` y `csaf-validator-service` **no tienen su cuerpo de licencia leído en bytes** en este pase: la fila reporta el badge de la API, marcado como tal.

@@ -1,14 +1,59 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 📈 Agentes trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-07 — cuadragesimocuarto pase (latest) — **el plano del DEBER QUE OBLIGA AL PRODUCTOR: `verifactu agent LLM` → CERO repositorios en el mundo, y el único MCP del plano con encadenado de facturas resulta ser Business Source License con las llamadas MEDIDAS por la pasarela del licenciante**
+## 2026-12-08 — cuadragesimoquinto pase (latest) — **el plano del DEBER CON RELOJ: `CSAF agent LLM` → CERO repositorios en el mundo, la capa agéntica que conoce la OBLIGACIÓN suma 4★ contra 14.270★ de la que conoce el CONTENIDO, y el contador oficial de ENISA castiga la diligencia hasta 24 horas**
+
+**Plano:** el deber de notificación **cuya unidad es la HORA** (**Puerta 19**) — CRA art. 14 y NIS2 art. 23 (UE), CIRCIA y SEC Item 1.05 (EE. UU.), Ley 21.663·ANCI (CL), Res. CD/ANPD 15/2024 (BR), Directions CERT-In (IN), SOCI s30BC y Cyber Security Act s27 (AU), Cybersecurity Act·CII y MAS TRM (SG), Act 42/2025 ACD (JP). Virgen por censo **atribuido** sobre 31.501 líneas: `ENISA` 0 · `CIRCIA` 0 · `CERT-In` 0 · `secvisogram` 0 · `early warning` 0 · `72 hours` 0 · `notificación de incidente` 0 · `TheHive` 0 · `Velociraptor` 0 · `vulnerability disclosure` 0. Y los no-nulos, atribuidos uno por uno: `NIS2` 6 = **las seis hablan de NIS2 como marco de MEDIDAS basado en riesgo (art. 21(2)(i), gestión de activos), ninguna de su art. 23 ni de su reloj**; `CSAF` 4 = **las cuatro son menciones incidentales dentro de la descripción de GUAC**; `Cyber Resilience` 4 = **una sola real**, sobre el SBOM del fabricante.
+
+### 🔴 OCTAVA FORMA DE SEÑUELO DE ACRÓNIMO, Y LA PRIMERA CUYO SEÑUELO ES UNA RAÍZ DEL CASTELLANO: `SOCI`
+
+El censo de `SOCI` en esta KB dio **35 aciertos**. **Atribuidos uno por uno, los reales son CERO:** `social` 16 · `sociedades` 6 · `sociedad` 5 · `socios` 2 · `societaria` 2 · `SOCIETY` 2 · `societarios` 1 · `sociales` 1. La *Security of Critical Infrastructure Act* australiana es **literalmente inbuscable en una KB en castellano**, porque `soci-` es la raíz de *social*, *sociedad* y *socio*.
+
+⇒ ***!!! **A DIFERENCIA DE TODOS LOS SEÑUELOS ANTERIORES DE ESTA FLOTA — `DCIM` (carpeta de fotos), `CCS`, `I-REC`, `LCA`, `DPP` — ESTE NO VIENE DE OTRO PROYECTO DE SOFTWARE NI DE OTRO ESTÁNDAR: VIENE DEL IDIOMA EN QUE ESTÁ ESCRITA LA PROPIA KB. ES EL ÚNICO QUE NO SE ARREGLA ENTRECOMILLANDO NI AÑADIENDO CONTEXTO, PORQUE EL RUIDO ESTÁ EN EL CORPUS Y NO EN LA CONSULTA. LA ÚNICA DEFENSA ES CENSAR EL ACRÓNIMO CON `\bXXX\b` **Y CAJA SENSIBLE** Y ATRIBUIR LO QUE QUEDE.*** !!!***
+
+### 🥇🥇🥇 EL TITULAR, Y ES EL MÁS VENDIBLE DEL PASE: LA CAPA AGÉNTICA ESTÁ TODA EN EL LADO DEL DEBER QUE NADIE TIENE QUE PRESENTAR
+
+Medido término a término con la API de GitHub, **no con el buscador**:
+
+| Consulta | Censo | Techo del censo |
+|---|---|---|
+| `CSAF agent LLM in:name,description` | **0** | — |
+| `CSAF MCP in:name,description` | **6** | 2★ |
+| `"compliance deadline" agent in:name,description` | **3** | — |
+| `CIRCIA in:name,description` | **2** | — |
+| `SOAR MCP in:name,description` | 41 | — |
+| `DFIR MCP in:name,description` | 97 | 73★ |
+| `"incident response" agent LLM in:name,description` | 126 | — |
+| `"threat intelligence" MCP in:name,description` | 132 | 631★ |
+| `"incident response" MCP in:name,description` | 292 | 205★ |
+| `cve MCP server in:name,description` | 306 | — |
+| `vulnerability MCP server in:name,description` | **585** | **14.270★** |
+
+**Los SEIS repos del censo `CSAF MCP`, atribuidos uno por uno y verificados por `repo:owner/name`, suman 4★ ENTRE TODOS:** `cyanheads/cisa-cybersecurity-mcp-server` **2★** · `crozzy/vex-mcp` **1★** · `xordej/invguard` **1★** · `skupriienko/cra-csaf-openvex-linter` **0★** · `jmshinhwa/rulestamp-mcp` **0★** · `JonasLundin/CVD-knowledge-base` **0★**.
+
+⇒ ***!!! **4★ EN EL LADO DE LA OBLIGACIÓN CONTRA 14.270★ EN EL LADO DEL CONTENIDO: UN FACTOR DE ~3.600. Y NO ES QUE FALTE SOFTWARE DE VULNERABILIDADES — HAY 585 SERVIDORES MCP DE VULNERABILIDADES. ES QUE EL AGENTE SE ESCRIBE PARA *ENCONTRAR* EL PROBLEMA Y NO PARA *PRESENTARLO ANTE EL REGULADOR DENTRO DEL PLAZO*. La función que el mercado abierto no cubre no es técnica: es el ACTO ADMINISTRATIVO CON FECHA.*** !!!***
+
+### 🥇 Y SIN EMBARGO LOS DOS ÚNICOS QUE SÍ LLEVAN EL RELOJ DENTRO EXISTEN, Y VALE LA PENA NOMBRARLOS
+
+- [`cyanheads/cisa-cybersecurity-mcp-server`](https://github.com/cyanheads/cisa-cybersecurity-mcp-server) (**2★**, **Apache-2.0** leída en bytes: 11.317 B / `sha256 7915fc5b0477`, 1.580 palabras) expone el catálogo **KEV de CISA con los plazos de la BOD 26-04** y priorización **SSVC**. **Es el único artefacto del plano que trae una FECHA LÍMITE como dato de primera clase**, y tiene dos estrellas.
+- [`jmshinhwa/rulestamp-mcp`](https://github.com/jmshinhwa/rulestamp-mcp) (**0★**) se describe como **«45 regulation-and-deadline linters que corren como servidores MCP»**. Su `LICENSE` son **1.371 B / `sha256 e24e8baa0a2d`, 209 palabras** — **no es el MIT canónico** (169-176 palabras en los cuerpos que leí este pase), y la API informa `NOASSERTION` por eso.
+
+⇒ **La idea correcta ya está escrita dos veces, por dos autores distintos, y ninguna pasa de 2★. No hay que inventar la categoría: hay que adoptarla, licenciarla bien y mantenerla.** Es la oportunidad más barata del pase (`Receta 126`).
+
+### ⚠️ Lo que NO pude verificar, dicho para que el pase 46 no lo dé por bueno
+
+- **No leí el cuerpo de licencia de `zxzinn/opencti-mcp`** (44★): la API informa `MIT`, pero mi sonda de 11 nombres falló **y el control `README.md` dio 404**, lo que significa que **su rama por omisión no es `main`** y la sonda entera es inválida para ese repo, no que falte el fichero. **Octava confirmación de `1078-R3`: toda sonda de licencia debe leer `default_branch` del resultado de búsqueda antes de construir la URL.**
+- `crozzy/vex-mcp` y `xordej/invguard` **no tienen fichero de licencia** en 11 nombres de la rama `main`, **con control `README.md` a 200 en los dos** — ausencia probada, no supuesta.
+- Los censos de 585, 306 y 292 **no se sondearon repo a repo**: sólo los 19 artefactos citados en este pase tienen existencia verificada por `repo:owner/name` y URL viva por `git ls-remote`.
+
+## 2026-12-07 — cuadragesimocuarto pase — **el plano del DEBER QUE OBLIGA AL PRODUCTOR: `verifactu agent LLM` → CERO repositorios en el mundo, y el único MCP del plano con encadenado de facturas resulta ser Business Source License con las llamadas MEDIDAS por la pasarela del licenciante**
 
 **Plano:** el deber de facturación **cuyo destinatario es el PRODUCTOR DEL SOFTWARE, no el contribuyente** (**Puerta 18**) — VERI\*FACTU y TicketBAI (ES), KassenSichV·TSE (DE), RKSV (AT), Plateforme Agréée ex-PDP (FR), PAC (MX), NT 2025.002·`cClassTrib` (BR), SST Certified Service Provider (US). Virgen por censo **atribuido**: `1007/2023` 0 · `HAC/1177/2024` 0 · `TicketBAI` 0 · `GoBD` 0 · `NF525` 0 · `declaración responsable` 0 · `KassenSichV` 0 · `fiscalización` 0 · `cash register` 0. ⚠️ Y los tres no-nulos eran artefactos: `Verifactu` 3 = **dos declaraciones de censo-cero de pases anteriores más UNA fila marcada «⚠️ unsettled»**; `SII` 2 = **Servicio de Impuestos Internos de CHILE**; `TSE` 1 = **Tribunal Superior Eleitoral de BRASIL**. **Octava confirmación de `1075-R4`, primera con dos homónimos en un mismo censo.**
 

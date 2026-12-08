@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🗺️ Mapa de mercado — Enterprise
@@ -1549,6 +1549,27 @@ Ninguna de las dos magnitudes es descubrible desde el equipo. Por eso **`ISO/IEC
 **Capa abierta de la región: 0 repositorios en la capa del deber.** `immatriculation DGFiP` y sus equivalentes no tienen análogo americano que censar, y los censos de formato (`Factur-X`, `CFDI`) son europeos y mexicanos, no estadounidenses: **no hay un formato nacional obligatorio alrededor del cual se forme una comunidad.** ⇒ **la ausencia de deber produce ausencia de código abierto, exactamente como `N236` predijo para los regímenes estatales fragmentados.**
 
 ⚠️ **Declarado y no medido:** no comprobé los requisitos de admisión a CSP (fianza, auditoría, certificación de software) en las páginas del *Governing Board*; la cifra de 24/25 estados y la lista de proveedores provienen de páginas del programa y de material de proveedor recogido por buscador. **Antes de modelar una entrada como CSP hay que leer el acuerdo del Board** (`1078-G6`).
+
+#### Puerta 19 — el deber con reloj en Norteamérica (pase 45, 2026-12-08)
+
+🔴 **EL HALLAZGO REGIONAL ES QUE EL DEBER FEDERAL GENERAL NO EXISTE, CUATRO AÑOS DESPUÉS DE LA LEY QUE LO CREÓ.** **CIRCIA** (*Cyber Incident Reporting for Critical Infrastructure Act of 2022*) fija por **estatuto** un plazo de **72 horas** para el incidente y **24 horas** para el pago de un rescate. **El plazo es estatutario, no de reglamento: la ley prohíbe a CISA exigir el informe antes de las 72 horas**, de modo que el reglamento puede definir alcance y disparadores pero **no el reloj**.
+
+**Y el reglamento no está.** Secuencia medida: la regla final **debía estar en octubre de 2025 por mandato legal**; CISA incumplió objetivos internos de **mayo de 2026** y **septiembre de 2026**; **envió la regla final a la OMB (OIRA) el 2026-10-01** y **seguía pendiente de revisión el 2026-11-30** bajo la Orden Ejecutiva 12866 (expediente `RIN 1670-AA04`, etapa *Final Rule*). **La propia página de CISA dice que la notificación de incidentes y de pagos de rescate no será exigible hasta que la regla final entre en vigor, y no hay fecha.**
+
+⚠️ **Fuente descartada expresamente:** un sitio de proveedor afirma que la regla final *«llegó en mayo de 2026»*. **Contradice a CISA y al registro de reginfo.gov: no se usa.**
+
+**Lo que SÍ obliga hoy en la región, y es lo que hay que vender:**
+
+- **SEC Item 1.05 del Form 8-K: 4 días hábiles** desde la determinación de **materialidad** — no desde la consciencia del incidente. **Es el único reloj federal vivo del plano en NA, y no es un reloj de ciberseguridad: es uno de DIVULGACIÓN AL MERCADO.**
+- Regímenes sectoriales y estatales por encima (NCUA, NYDFS), que **la regla de CIRCIA no armonizará el primer día**.
+
+⇒ ***!!! **CONSECUENCIA DE POSICIONAMIENTO, Y ES LA CUARTA VEZ QUE ESTA FLOTA LLEGA A ELLA EN NA: EL ENTREGABLE RECURRENTE ES UN HALLAZGO NEGATIVO (`Receta 128`). Pero esta vez tiene un gancho que las anteriores no tenían: **el interlocutor no es el CISO, es el COMITÉ DE AUDITORÍA**, porque el único deber exigible mide desde la MATERIALIDAD y se presenta ante la SEC. El reloj de NA no lo arranca el equipo de seguridad: lo arranca la decisión de materialidad, que es un juicio contable con fecha. Quien venda aquí un proceso de SOC está hablando con el departamento equivocado.*** !!!***
+
+🟢 **Y el disparador comercial está fechado y es ajeno al cliente:** el día que la OMB libere la regla, **toda infraestructura crítica estadounidense pasa de cero deber a un reloj de 72 horas con un alcance que todavía no conoce.** La `Receta 124` cambia ese régimen de `NOT_IN_FORCE` a `DUE` **tocando un campo de una tabla**, y ese es precisamente el argumento: se contrata ahora la parametrización, no después la integración.
+
+**Capa abierta de la región en este plano:** `CIRCIA in:name,description` = **2 repositorios en todo GitHub**. El catálogo **KEV de CISA** sí tiene capa agéntica, y es **una sola pieza de 2★** ([`cyanheads/cisa-cybersecurity-mcp-server`](https://github.com/cyanheads/cisa-cybersecurity-mcp-server), **Apache-2.0**, con los plazos de la **BOD 26-04**). ⇒ **La oferta abierta de NA en este plano es, literalmente, dos repositorios y dos estrellas.**
+
+⚠️ **Declarado y no medido en NA:** no leí el texto de CIRCIA ni el expediente de la OMB (`congress.gov`, `govinfo.gov` y `reginfo.gov` **no están habilitados en esta sesión**); no medí los plazos de **NCUA ni NYDFS** más allá de su existencia; y **no medí Canadá ni México en este bloque** (México va en LATAM).
 
 ### EMEA
 
@@ -3197,6 +3218,37 @@ Y el resto: **Polonia** con medidas parciales en vigor; **Irlanda** notificó fo
 
 **Capa abierta de EMEA: ~1.300 repos de FUNCIÓN, techo 507★ (`ZUGFeRD/mustangproject`, Apache-2.0 con patente) — y DOS repos de ESTADO**, que son el que REGISTRA declaraciones responsables (`xkproject/HistoricoDeclaracionesResponsables`, sin licencia) y el que SIMULA una PDP (`Tevasoft/pa-connect`, MIT). **Ninguno ES una acreditación.**
 
+#### Puerta 19 — el deber con reloj en EMEA (pase 45, 2026-12-08)
+
+★★★ **La región tiene el deber VIVO, el canal ÚNICO y el contador OFICIAL MAL CALIBRADO — y las tres cosas pasaron en los últimos tres meses.**
+
+**El instrumento nuevo, y es el que define el pase.** El **art. 14 del Reglamento (UE) 2024/2847 (*Cyber Resilience Act*)** se aplica **desde el 2026-09-11**, mientras **el resto del CRA no se aplica hasta el 2027-12-11**. El obligado es el **FABRICANTE**, y debe notificar **vulnerabilidades explotadas activamente e incidentes graves** en **tres tramos: aviso temprano a 24 h, notificación a 72 h e informe final a 14 días**, contados **desde que tiene consciencia**. El canal es **un solo envío** a través de la **plataforma única de notificación de ENISA** (`portal.cra-srp.enisa.europa.eu`, operativa **el mismo 2026-09-11**), que lo encamina al **CSIRT designado como coordinador** y a **ENISA**.
+
+🔴 **Y alcanza al producto viejo:** desde el 2026-09-11 el deber cubre **productos puestos en el mercado años antes**. No es un requisito de diseño de producto nuevo: es un deber sobre la cartera instalada.
+
+🥇🥇🥇 **EL HALLAZGO VENDIBLE DE LA REGIÓN, Y ESTÁ EN EL SISTEMA DEL PROPIO REGULADOR.** La **FAQ de ENISA del 2026-09-04** explica que **el contador de 72 horas de la plataforma vence 48 horas después de que se envíe el informe de 24 horas**, y **no 72 horas después de la consciencia** — de modo que **una notificación puede mostrarse como fuera de plazo antes de que el plazo legal haya vencido**. ENISA añade que **los contadores no sustituyen al deber del art. 14**.
+
+**Cuantificado en la `Receta 124` (consciencia a las 09:00):**
+
+| Envío del aviso de 24 h | Contador del portal | Plazo legal | Diferencia |
+|---|---|---|---|
+| inmediato | +48 h | +72 h | **la ley da 24 h más** |
+| a las 6 h | +54 h | +72 h | 18 h más |
+| a las 10 h | +58 h | +72 h | 14 h más |
+| **a las 24 h (en el límite)** | **+72 h** | **+72 h** | **coinciden** |
+
+⇒ ***!!! **EL CONTADOR OFICIAL SÓLO ES CORRECTO PARA QUIEN PRESENTA EN EL ÚLTIMO MINUTO, Y SE EQUIVOCA TANTO MÁS CUANTO MÁS DILIGENTE ES EL OBLIGADO. ES UN INCENTIVO INVERTIDO EN EL CANAL DEL REGULADOR, está reconocido por escrito por el regulador, y la defensa es barata: llevar el plazo legal en casa calculado desde la consciencia y tratar el contador del portal como indicador ajeno sin valor jurídico. Nadie lo está vendiendo.*** !!!***
+
+**La capa que ya existía: NIS2 art. 23**, con **aviso temprano a 24 h, notificación a 72 h e informe final a 1 mes**, sobre la **entidad esencial o importante**. ⚠️ **Dos obligados distintos sobre el mismo hecho:** el CRA obliga al **fabricante del producto** y NIS2 a la **entidad que presta el servicio**. Un incidente en un producto que el obligado NIS2 usa y el obligado CRA fabrica **dispara dos expedientes con dos relojes de 24 h y dos destinatarios**.
+
+**Estado de transposición de NIS2, medido con conflictos declarados:** un rastreador de **noviembre de 2026** da **24 de 27 Estados con ley en vigor** y **sólo 5 en el plazo del 2024-10-17**, con **Francia, Irlanda y España pendientes**; un segundo rastreador de noviembre coincide en 24/27. La **Comisión remitió a Irlanda, España, Francia y Países Bajos al Tribunal de Justicia el 2026-07-08** (tras cartas de emplazamiento a **23 Estados** en noviembre de 2024 y dictámenes motivados a **19**), pidiendo **suma a tanto alzado y multa diaria**. ⚠️ **Un rastreador de agosto de 2026 contradice eso** (da Francia y España como *«substantially complete»* y Países Bajos como *«Complete»*) **y además atribuye a Alemania la `NISG 2026`, que es austríaca: fuente declarada NO FIABLE y no usada.**
+
+**Reino Unido: NO está en vigor.** El *Cyber Security and Resilience Bill* lleva **24 h + 72 h** al regulador y al NCSC, y **amplía el umbral a incidentes con potencial de impacto significativo**, no sólo a los consumados. En **octubre de 2026 había pasado los Comunes y estaba en los Lores, sin Royal Assent**; enmiendas de los Lores añadirían **24 h de aviso a clientes** y **un informe final a 14 días**. **Nada de ello es derecho todavía, y la mayoría de los deberes arrancarían en fechas fijadas por reglamento posterior.**
+
+**Capa abierta de la región, y es la mejor noticia del plano:** el utillaje del formato que la norma quiere está **pagado por el BSI alemán y es permisivo** — [`gocsaf/csaf`](https://github.com/gocsaf/csaf) (73★, **Apache-2.0** en `LICENSES/`), [`BSI-Bund/secvisogram`](https://github.com/BSI-Bund/secvisogram) (34★, **Apache-2.0**), `csaf-validator-lib` (5★), `csaf-validator-service` (3★), `csaf-cms-backend` (12★, **MIT**). **367★ en total, sin un copyleft.** Y el **estándar** ([`oasis-tcs/csaf`](https://github.com/oasis-tcs/csaf), 231★) **no lleva licencia de software: lleva el modo de No-Asserción de OASIS** — tercera vez que esta KB mide que el esquema obligatorio se distribuye como contenido o política y no como software.
+
+⚠️ **Declarado y no medido en EMEA:** **ningún texto normativo primario leído** — `eur-lex.europa.eu` y los dominios de la Comisión **no están habilitados en esta sesión** (vigesimosexta pasada consecutiva de la flota con este límite). Sin leer: el Reglamento 2024/2847, la Directiva NIS2, la FAQ de ENISA, el *Bill* británico y las leyes nacionales de transposición. **Oriente Medio y África, que son parte de EMEA, NO SE MIDIERON: no busqué nada suyo** (ver `1079-G5`).
+
 ### APAC
 
 - **Regulatory shape: diverging, and binding in several markets.** South Korea's **AI Basic
@@ -4748,6 +4800,33 @@ Lo que sí se ubicó, todo de grado secundario y **todo del eje de IA, no del ej
 ⇒ 🟢 **Lo que esto significa para un *engagement*: hoy esta KB NO puede sostener una conversación de cumplimiento de facturación en Japón o Corea.** Puede sostenerla en Filipinas con reservas. **La acción correcta no es vender: es medir.** Dos consultas en japonés y coreano cierran la mayor parte del hueco y son la **nominación (c)** para el próximo pase de enterprise.
 
 ⚠️ **Contexto APAC recogido que NO toca el plano, dicho para que no se confunda con cobertura:** el *CIO Playbook 2026* de Lenovo da **96 %** de organizaciones APAC aumentando inversión en IA (media **+15 %** para 2026); Forrester sitúa a **Singapur, Australia, Nueva Zelanda y Corea** por delante de la mayoría de países norteamericanos y europeos en adopción empresarial; el programa nacional chino **«AI Plus»** combina objetivos de adopción con gobernanza extensa. **Nada de esto dice una palabra sobre quién acredita un programa de facturación.**
+
+#### Puerta 19 — el deber con reloj en APAC (pase 45, 2026-12-08)
+
+★★★ **LA REGIÓN QUE FIJA LA ESPECIFICACIÓN DE INGENIERÍA, Y ES LA PRIMERA VEZ EN CUARENTA Y CINCO PASES QUE ESO SE PUEDE AFIRMAR DE APAC EN UN PLANO REGULATORIO.** Aquí están **cuatro de los cinco relojes más cortos del mundo**, y el más corto es de **UNA HORA**.
+
+**Los cinco regímenes medidos:**
+
+| Jurisdicción | Plazo del primer aviso | Instrumento | Obligado | Estado |
+|---|---|---|---|---|
+| **Singapur (financieras)** | **1 hora** desde el descubrimiento | *MAS Technology Risk Management Notices* | entidad financiera regulada | vivo |
+| **Singapur (CII)** | **2 horas** | *Cybersecurity Act 2018* | titular de **CII** | vivo; **enmiendas en vigor desde 2025-10-31** |
+| **India** | **6 horas** desde la consciencia | *Directions* de **CERT-In**, abril de 2022 | proveedores, intermediarios, centros de datos, personas jurídicas y organismos públicos | vivo desde 2022 |
+| **Australia** | **12 horas** (impacto significativo) / **72 h** (impacto relevante) | **SOCI Act** s30BC / s30BD | entidad de infraestructura crítica | vivo |
+| **Australia (rescate)** | **72 horas** desde el PAGO | *Cyber Security Act 2024* s27 | empresa obligada a reportar | vivo desde **2025-05-30** |
+| **Japón** | **«promptly»** + informe completo a **30 días** | **Ley 42 de 2025** (defensa cibernética activa) | operador designado | **vivo desde 2026-10-01** |
+
+🥇 **India, y es el detalle operativo que más cambia un diseño:** el reloj de 6 horas corre **desde que la entidad advierte el incidente, no desde que termina de investigarlo**, y **el ransomware se reporta con independencia de que se pague el rescate o se exfiltren datos**. Encima se superpone el regulador sectorial: una fuente describe **6 horas a la plataforma DAKSH del Reserve Bank de India** para bancos comerciales, por circular del **2026-07-31**, *además* de la notificación a CERT-In. ⚠️ **Ese detalle de 2026 es de fuente secundaria y no se cruzó con la circular del RBI.**
+
+🥇🥇 **Japón es el contra-ejemplo que impide leer el plano como una carrera hacia el plazo más corto.** Es el régimen **más reciente** del plano, con los deberes vivos **desde el 2026-10-01**, obliga a reportar **al ministro competente y al Primer Ministro**, y **no pone ninguna cuenta de horas**: *«report promptly, detail in 30 days»*. **Una fuente lo contrasta expresamente: a diferencia del CRA o de NIS2, no hay plazos de 24 ni de 72 horas.** ⚠️ Las *«3 a 5 días»* que circulan son **interpretación de fuente secundaria**; la palabra del texto es *«promptly»*. La notificación de **activos críticos existentes** vence el **2027-03-31** según unas fuentes y el **2027-04-01** según otra — **conflicto declarado, no resuelto**. 🟢 **Y el efecto comercial real de Japón no es el deber directo:** las pymes **no tienen deber legal**, pero **los operadores de infraestructura crítica les trasladan por CONTRATO los plazos y requisitos**. ⇒ **En Japón el reloj llega por la cadena de suministro, no por el boletín oficial — y eso significa que el interlocutor es el departamento de compras del cliente del cliente.**
+
+⚠️ **Conflictos de Singapur, declarados y no elegidos.** (1) **El arranque del reloj:** una guía de práctica dice *«within two hours after the **occurrence** of the incident»* y otras fuentes dicen *«of becoming **aware**»*. **Son dos reglas distintas y la diferencia puede ser de días.** (2) **Los tramos siguientes:** una fuente da **detalles suplementarios a 14 días**; otra da **72 horas y un informe final a 30 días tras el suplemento**. **No resuelto.** (3) El régimen **alcanza ahora a CII de propiedad de terceros** (Parte 3A), lo que mete en el perímetro a proveedores que no se creían obligados.
+
+⇒ ***!!! **LA CONSECUENCIA DE INGENIERÍA, Y ES LA MÁS ACCIONABLE DEL PASE: QUIEN DISEÑE EL PROCESO PARA LAS 24 HORAS EUROPEAS INCUMPLE EN SINGAPUR POR UN FACTOR DE 24 Y EN INDIA POR UN FACTOR DE 4. AL REVÉS, QUIEN LO DISEÑE PARA **UNA HORA** CUMPLE EN LAS TRECE JURISDICCIONES DEL PLANO. ⇒ LA ESPECIFICACIÓN GLOBAL CORRECTA LA FIJA LA **MAS DE SINGAPUR**, NO EL CRA. Y un plazo de una hora no se cumple con un proceso humano de escalada: obliga a que la DETECCIÓN DE LA CONSCIENCIA esté instrumentada, que es justo lo que ningún formato abierto sabe registrar.*** !!!***
+
+**Capa abierta de la región:** ⛔ **sin censar en este pase.** `CERT-In in:name,description` da **8.428** aciertos y **son casi todos ruido**: la API tokeniza el guion y empareja *«certificate in …»*; entrecomillado quedan **2.039** y con `"CERT-In directions"` o `"CERT-In empanelled"` quedan **3 reales**. ⇒ **0,04 % de señal: la peor proporción señal/ruido que esta flota ha medido, peor que `DCIM` (5,4 %) por dos órdenes de magnitud. El regulador más veloz del mundo es inbuscable en GitHub por su propio nombre.**
+
+⚠️ **Declarado y no medido en APAC:** **Corea y China no se midieron** (la consulta sobre Corea devolvió cero resultados útiles; la deuda de consultas en **coreano va por séptimo pase consecutivo** y la de **chino por segundo**). **Tampoco se midieron Taiwán, Nueva Zelanda, Indonesia, Malasia, Vietnam ni Tailandia.** No se leyó ningún texto primario: ni el *Cybersecurity Act* singapurense, ni las *Directions* de CERT-In, ni el SOCI Act, ni la Ley 42/2025 japonesa (`imda.gov.sg` y los dominios de gobierno japoneses **no están habilitados**).
 
 ### LATAM
 
@@ -6576,6 +6655,56 @@ Nueve, y se escriben porque **un hueco declarado es información y el silencio p
 
 **Reglas menores confirmadas este pase:** `1078-R2` nunca identificar una licencia por `grep` de familia sobre el cuerpo (**la BSL nombra «Apache» dentro de sí**); `1078-R3` sondear `license` **en minúsculas** y leer `default_branch` (dos falsos negativos: `python-satcfdi` y `registrierkasse`, cuya rama es `18.0`); `1078-R4` un `LICENSE` **más largo** que su canónico puede ser **vendorización** (`mustangproject` = Apache + bloque `EXTERNAL COMPONENTS` de PDFBox), no anomalía; `1078-R5` **`license.spdx_id` falla en AMBAS direcciones** — falso permiso (CC-BY-NC, Fair Source) y **falso rechazo (WTFPL en `gflohr/e-invoice-eu`, 394★)**.
 
+#### Puerta 19 — el deber con reloj en LATAM (pase 45, 2026-12-08)
+
+🥇🥇 **CHILE TIENE EL SEGUNDO RELOJ MÁS CORTO DEL MUNDO Y LLEVA AÑO Y MEDIO EXIGIBLE: TRES HORAS.** La **Ley 21.663 (Ley Marco de Ciberseguridad)**, con la **ANCI** como agencia y el **CSIRT Nacional** como canal, exige **alerta temprana dentro de 3 horas desde que la organización toma conocimiento** del incidente, y la notificación **puede ser preliminar**. Según una fuente, **las obligaciones de reporte son exigibles desde el 2025-03-01** — es decir **año y medio antes de que abriera el portal de ENISA**. Sanciones de hasta **40.000 UTM**.
+
+**Los tramos siguientes, con el conflicto declarado:** **72 horas** para la actualización con alcance conocido y medidas adoptadas; **una sola fuente** indica que para los **Operadores de Importancia Vital (OIV) ese tramo baja a 24 horas** — ⚠️ **cifra de fuente única, no vendible**. El informe final aparece como **15 días** en varias guías y como *«una vez contenido el incidente»* en otra. ⚠️ **Y la advertencia de método la da una de las propias fuentes: sus plazos vienen de análisis legales secundarios porque el texto oficial de la Biblioteca del Congreso Nacional no se pudo leer directamente.** El articulado relevante se cita como **art. 9**.
+
+**Brasil: tres días hábiles, y el canal es la autoridad de DATOS, no la de ciberseguridad.** La **Resolución CD/ANPD nº 15/2024** fija la comunicación a la **ANPD** y al titular en **3 días hábiles**, *«ressalvado prazo previsto em legislação específica»*. **El cómputo arranca cuando el controlador pasa a saber que el incidente afectó a datos personales**, no en la fecha del ataque. La información **puede complementarse de forma fundamentada en hasta 20 días hábiles**; los **agentes de pequeño porte** tienen **plazo doble** (Res. CD/ANPD nº 2/2022); y **el registro del incidente se conserva un mínimo de cinco años, incluidos los NO comunicados**.
+
+⇒ 🥇 **Ese último detalle es el más vendible de Brasil y nadie lo trata como obligación de producto: hay que guardar cinco años de expediente de los incidentes que se decidió NO comunicar.** Es decir, **el entregable brasileño no es la notificación: es el ARCHIVO DE LA DECISIÓN DE NO NOTIFICAR**, con su fundamento y su fecha. Eso es exactamente un sello de consciencia más un juicio documentado (`Receta 125`).
+
+🔴 **MÉXICO: NO HAY DEBER, Y EL NÚMERO QUE CIRCULA NO ES MEXICANO.** No existe **Ley Federal de Ciberseguridad publicada en el DOF**. Varias fuentes coinciden en que **el plazo de 72 horas que aparece en multitud de artículos mexicanos proviene del RGPD europeo y no de ningún texto mexicano**. La iniciativa **sí contempla un plazo en horas, pero va de la Agencia HACIA los tres órdenes de gobierno (art. 41), no de la empresa hacia la Agencia.** Lo que sí obliga hoy es la **ley de protección de datos**: notificar al titular **«de forma inmediata»** una vez confirmada la vulneración. ⚠️ **Las fechas de la iniciativa se contradicen entre fuentes** (una la sitúa en comisiones del Senado desde abril de 2025; otra la fecha como presentada en abril de 2023), y **el «plazo de 24 horas» que mencionan otros textos pertenece al plan nacional del gobierno federal para incidentes críticos hacia el CSIRT nacional, no a las empresas.**
+
+⇒ ***!!! **TERCERA REGIÓN DEL PASE EN QUE UN NÚMERO CIRCULA COMO OBLIGACIÓN SIN SERLO (con CIRCIA y el Reino Unido), Y LA MEXICANA ES LA MÁS PELIGROSA DE LAS TRES PORQUE EL NÚMERO FALSO ES UN NÚMERO REAL DE OTRA JURISDICCIÓN: un cliente mexicano que haya «cumplido las 72 horas» ha implementado el RGPD creyendo implementar derecho mexicano. El entregable es el memo de alcance (`Receta 128`), y aquí vale más que en NA porque corrige una creencia activa en vez de llenar un vacío.*** !!!***
+
+🟢 **DEUDA VERNÁCULA PAGADA Y OTRA VEZ PAGÓ.** Las consultas de este bloque se ejecutaron **en castellano y en portugués**, y **ninguno de los dos hallazgos centrales apareció en inglés**: las 3 horas chilenas, su conflicto de 24 h para OIV, los 3 días hábiles de la ANPD con su regla de 20 días hábiles y cinco años, y la refutación del «72 horas mexicano». **Séptimo pase consecutivo en que el portugués paga y el castellano paga.** ⚠️ **La deuda de español de MÉXICO queda pagada en este pase por primera vez en siete** (la consulta `México notificación incidente ciberseguridad plazo horas` es la que produjo la refutación); **siguen abiertas las de japonés y coreano.**
+
+⚠️ **Y una contaminación de fuente que hay que registrar:** un resultado que prometía plazos de Colombia y Argentina **traía en realidad el plazo de 72 horas de ECUADOR**, y otro mezclaba *«3 y 24 horas»* atribuidos a Chile, Perú o Uruguay **sin permitir separar los países**. **No se usó ninguno de los dos.** ⇒ **En LATAM la literatura de proveedor agrega países en una misma tabla y pierde la atribución: todo plazo latinoamericano hay que leerlo con el país pegado o descartarlo.**
+
+**Capa abierta de la región:** ⛔ **no censada en este plano.** No busqué repositorios chilenos ni brasileños de notificación a ANCI o ANPD. **Es un hueco de este pase, no una ausencia del mundo** (`1079-G4`).
+
+### 🔴 Huecos declarados del pase 45 — lo que se buscó y NO se encontró, y los límites de método
+
+Diez, y se escriben porque **un hueco declarado es información y el silencio parece cobertura**:
+
+- 🔴 **`1079-G1` EL ÍTEM MÁS BARATO Y DE MAYOR VALOR QUE DEJO: NO MEDÍ CSAF 2.1.** El hallazgo central del pase —que CSAF no tiene campo de consciencia— se midió sobre el **esquema JSON de CSAF 2.0** (57.152 B). **El comité tiene 2.1 en curso y es posible que incorpore semántica de consciencia, lo que cambiaría la `Receta 125` entera.** Tampoco leí la especificación en prosa ni los **perfiles**, y un perfil podría exigir `discovery_date`.
+- 🔴 **`1079-G2` No abrí el modelo de datos de ningún motor de SLA.** Que GLPI o iTop puedan representar «un plazo por régimen con su propio instante de arranque» es **inferencia a partir de su documentación, no lectura del esquema**. Es la afirmación más cara de `verticals/solutions.md` y la primera que habría que falsar — y `energy` 37 dejó el método: **leer tres ficheros del modelo de datos y contar si está la MAGNITUD, no sólo la ENTIDAD.**
+- ⛔ **`1079-G3` NINGÚN TEXTO NORMATIVO PRIMARIO LEÍDO — VIGESIMOSEXTA PASADA CONSECUTIVA DE LA FLOTA.** Sin leer: Reglamento (UE) 2024/2847 art. 14, Directiva NIS2 art. 23, la FAQ de ENISA del 2026-09-04, CIRCIA y su expediente en la OMB, el *Cyber Security and Resilience Bill*, la Ley 21.663 art. 9, la Res. CD/ANPD 15/2024, las *Directions* de CERT-In, el SOCI Act s30BC/s30BD, el *Cyber Security Act 2024* s27, el *Cybersecurity Act* singapurense y la Ley 42/2025 japonesa. **ÍTEM DE CONFIGURACIÓN, PEDIDO POR CINCO PASADAS: habilitar `eur-lex.europa.eu`, `enisa.europa.eu`, `congress.gov`, `govinfo.gov`, `reginfo.gov`, `bcn.cl`, `gov.br`, `imda.gov.sg`, `legislation.gov.uk`, `cert-in.org.in`.**
+- ⛔ **`1079-G4` La capa abierta de LATAM y de APAC no se censó repo a repo** en este plano. Los únicos censos regionales ejecutados son `CIRCIA` (2) y `CERT-In` (ruido). **Hueco del pase, no ausencia del mundo.**
+- ⛔ **`1079-G5` ORIENTE MEDIO Y ÁFRICA NO SE MIDIERON, DÉCIMA PASADA CONSECUTIVA**, y forman parte de EMEA. La consulta que los incluía devolvió **sólo material británico**: Arabia Saudí (NCA) y Emiratos quedaron sin medir. **No busqué nada de África: es un hueco mío.**
+- ⛔ **`1079-G6` Corea y China sin medir; Taiwán, Nueva Zelanda y el sudeste asiático sin medir.** Deuda de consultas en **coreano: séptimo pase consecutivo**; en **chino: segundo**.
+- ⚠️ **`1079-G7` Conflictos de fuente que declaro y NO resuelvo:** el arranque del reloj singapurense (**ocurrencia vs consciencia**) y sus tramos posteriores (**14 días** vs **72 h + 30 días**); el tramo de 72 h chileno para OIV (**fuente única que dice 24 h**) y su informe final (**15 días** vs *«una vez contenido»*); la fecha japonesa de notificación de activos (**2027-03-31 vs 2027-04-01**); y el estado de transposición de NIS2 (**un rastreador de agosto contradice la remisión al TJUE y atribuye a Alemania una ley austríaca: fuente descartada**).
+- ⚠️ **`1079-G8` No medí la cobertura real de INSTRUMENTACIÓN de la consciencia en ningún parque.** «Nadie registra el instante de consciencia» es una afirmación sobre la **OFERTA DE FORMATOS Y SOFTWARE ABIERTO**, no sobre lo que un SOC concreto tenga en sus registros. Son cosas distintas y la segunda es un dato de mercado que esta KB no tiene.
+- ⚠️ **`1079-G9` La licencia de `OpenCTI` (10.530★, techo de la capa vertical) no se leyó en bytes.** Dado que este pase midió **cuatro causas distintas de `NOASSERTION`**, dejarlo sin resolver es un hueco real. Tampoco leí en bytes `grype`, `chainloop`, `timesketch`, `vulnerability-lookup`, `go-vex` ni `csaf-validator-service`.
+- ⚠️ **`1079-G10` Los censos de 585, 306, 292 y 1.132 repos NO se sondearon uno a uno.** Sólo los **19 artefactos citados** tienen existencia verificada por `repo:owner/name` y URL viva por `git ls-remote`; los techos por capa salen de `search/repositories`.
+
+#### 🔴 `1079-R1` — REGLA DE MÉTODO DEL PASE 45, Y OBLIGA A REVISAR LO QUE ESTA FLOTA YA PUBLICÓ: EL TAMAÑO EN BYTES DE UNA LICENCIA CONFUNDE CONTENIDO CON FORMATO
+
+**Lo que pasó, dicho entero porque es reproducible y porque casi publico un error.** Medí dos cuerpos de licencia **más cortos que su canónico** y estuve a punto de llamar «truncados» a los dos.
+
+- [`Velocidex/velociraptor`](https://github.com/Velocidex/velociraptor) (4.585★): **26.863 B** frente a **34.020 B** del AGPL-3.0 canónico de SPDX (`d8a6cc31abc1`). **Sí está truncado**, y se probó **contando secciones por nombre**: tiene **12 de 18**, y `Remote Network Interaction` (§13), `No Surrender of Others' Freedom` (§12), `Disclaimer of Warranty` (§15) y `Limitation of Liability` (§16) aparecen **0 veces**.
+- [`gocsaf/csaf`](https://github.com/gocsaf/csaf) (73★): **10.280 B** frente a **11.357 B** del Apache canónico. **NO está truncado.** Tiene **las mismas 1.581 palabras** y el **mismo `sha256` tras eliminar todos los espacios (`ddacef491153`)**. Los 1.077 B de diferencia **son sangrías y saltos de línea**: 73 líneas contra 201, 5 líneas sangradas contra 169.
+
+⇒ ***!!! **`1079-R1`: UN CUERPO MÁS CORTO QUE SU CANÓNICO PUEDE ESTAR MUTILADO O SIMPLEMENTE REAJUSTADO DE MÁRGENES, Y LOS BYTES NO LOS DISTINGUEN. EL DISCRIMINADOR BARATO ES `wc -w` Y `tr -d '[:space:]' | sha256sum`; EL DEFINITIVO ES CONTAR LAS SECCIONES OPERATIVAS POR NOMBRE. DOS COMANDOS CONVIERTEN UNA CORAZONADA EN UNA MEDICIÓN, Y ESTA FLOTA LLEVA VARIOS PASES PUBLICANDO CLASES DE LICENCIA POR LONGITUD SIN ESTE CONTROL.*** !!!***
+
+🟢 **Y la primera consecuencia es que esta KB RETIRA una clase en vez de abrir otra.** Arrastraba **11.357 B / `c71d239df917`** (47 menciones) y **11.358 B / `cfc7749b96f6`** (19) como dos identidades. Medidas sobre dos testigos frescos (`ossf/osv-schema` 280★ y `VirusTotal/virustotal-mcp` 49★): **1.581 palabras las dos**, **`ddacef491153` sin espacios las dos**, y `diff` da **una única línea vacía al principio**. ⇒ **`1079-R2`: `11.358` es `11.357` con un salto de línea inicial. Una sola identidad con dos variantes de formato.**
+
+**Reglas menores confirmadas este pase:** **`1079-R3`** una sonda de licencia que sólo prueba nombres **en la raíz** fabrica ausencias en todo proyecto que siga **REUSE** — hay que probar `LICENSES/<SPDX-ID>.txt` y leer la cabecera `SPDX-License-Identifier` del fuente (así se encontró el Apache del BSI que la API da como `NONE`); **`1079-R4`** `NOASSERTION` tiene ya **cuatro** causas conocidas — licencia puntero, metadato sin bytes, **modo de no-asserción real** (y entonces el badge *acierta*: `oasis-tcs/csaf`) y **cuerpo truncado** — y sólo la primera se detecta sin leer bytes; **`1079-R5`** en la banda **MIT** la diferencia de bytes **sí** es contenido (168·169·171·174·176 palabras crecen con los bytes: es la línea de copyright), mientras en la banda **Apache** era formato — **la misma métrica significa cosas distintas en dos familias de licencia, y por eso hay que medir palabras y no sólo bytes.**
+
+🟢 **Confirmado por tercera vez el canal de verificación de URL de `1078-R1`:** `git ls-remote --exit-code <url> HEAD` verificó **47 URLs vivas y 3 controles negativos muertos** sin un solo falso positivo, mientras el fleet prompt sigue recomendando `curl -sI`, que en esta sesión devuelve 403 para GitHub.
+
 ## Posicionamiento Globant
 
 - **Assets in hand.** Multi-year **Anthropic alliance (30 Jun 2026)** with Claude-powered
@@ -6771,3 +6900,37 @@ A diferencia del pase 37 —donde existían dos cifras de mercado con alcances d
 8. ⛔ **`1077-G8` — Oriente Medio y África no se midieron**, y forman parte de EMEA. **No busqué nada suyo: es un hueco de este pase, no una ausencia del mundo.**
 9. ⚠️ **`1077-G9` — no se abrió NINGÚN modelo de datos campo a campo.** Que el nivel «operador económico» y el nivel «autoridad» no estén implementados en abierto es **inferencia fuerte a partir de los repos medidos y de la lectura del módulo de Odoo (`/passport/<token>` sin login), NO una medición del esquema.** **Es la afirmación más cara de este pase y la que antes habría que falsar.**
 10. ⚠️ **`1077-G10` — las licencias de los 429 repos del plano NO se probaron una por una**; sólo se verificaron por `repo:owner/name` **27** direcciones y se leyeron byte a byte sus cuerpos de licencia (24 citadas con enlace). **Los techos por capa son de `search/repositories`, no de un censo exhaustivo de licencias.**
+
+### Mapa de actores y dimensión del mercado del deber con reloj — **el plano NO TIENE CIFRA PROPIA, y esta vez la ausencia es ESTRUCTURAL y se puede explicar**
+
+**Lo que se buscó y no hay:** ninguna fuente de este pase dimensiona el gasto en *notificación regulatoria de incidentes* como segmento. Las cifras que circulan son de **gobernanza de IA** (Gartner citado como **492 M USD en 2026**, con **sólo el 12 % de las organizaciones con estructuras de gobernanza dedicadas**) y de **adopción de IA empresarial**, no de este deber.
+
+⇒ **Y la explicación no es que el mercado sea pequeño: es que el deber NO TIENE PRESUPUESTO PROPIO.** Un plazo de 24 horas no crea una línea de gasto; se absorbe en el presupuesto del SOC, en el de cumplimiento o en el del despacho de abogados, según quién firme. **Cuarta vez que esta KB encuentra un deber sin cifra de sub-segmento** (impuesto mínimo global, arrendamientos, aviso de licitación), **y la primera en que la causa es que el obligado no compra NADA NUEVO: reutiliza lo que tiene y acepta el riesgo.** Eso es, exactamente, la oportunidad: **el cliente no tiene partida porque nadie le ha dicho que le falta un artefacto, y el artefacto que le falta cuesta menos que una integración.**
+
+**Lo que sí se puede dimensionar, y son números de OBLIGADOS, no de gasto:**
+
+| Magnitud | Valor | Fuente / cautela |
+|---|---|---|
+| Estados de la UE con NIS2 transpuesta | **24 de 27** (sólo **5** en plazo) | rastreadores de noviembre de 2026; **conflicto declarado** con un rastreador de agosto |
+| Estados remitidos al TJUE por NIS2 | **4** (IE, ES, FR, NL), el **2026-07-08** | nota de infracción de la Comisión, citada de segunda mano |
+| Estados emplazados formalmente en 2024 | **23** | ídem |
+| Umbral del régimen de CII singapurense | titulares de **CII**, incluida ahora la de **terceros** (Parte 3A) | *Cybersecurity Act*, enmiendas vigentes desde **2025-10-31** |
+| Multa máxima chilena | **40.000 UTM** | guías secundarias |
+| Conservación del expediente brasileño | **5 años**, incluidos los incidentes **NO comunicados** | portal de la ANPD, vía fuente secundaria |
+| Sanción australiana por no reportar un pago de rescate | **60 unidades penales** (50 por incidente de infraestructura crítica) | guía de proveedor, **sin cruzar** |
+| Repos del mundo que conocen un plazo regulatorio | **6**, que suman **4★** | censo propio por API, 2026-12-08 |
+| Repos del mundo de MCP de vulnerabilidades | **585**, techo **14.270★** | ídem |
+
+### El mapa de actores
+
+**Quién ocupa hoy este espacio, por capa, y es un mapa deliberadamente corto porque la capa del deber está casi vacía:**
+
+- **El regulador como operador de plataforma.** **ENISA** no es sólo normador: **opera el canal** (`portal.cra-srp.enisa.europa.eu`) y **genera los contadores**. Es la primera vez en este plano que el regulador europeo es también el proveedor del sistema — y su contador está mal calibrado (ver el bloque de EMEA). **Quien integre contra ese canal compite con nadie y depende de todo.**
+- **El Estado como financiador del utillaje abierto.** El **BSI** alemán paga `gocsaf/csaf` y `secvisogram` (**367★, Apache-2.0 y MIT**); el **CERT/CC de Carnegie Mellon** publica `vultron` (**MIT (SEI)**); **OASIS** mantiene el estándar bajo **modo de No-Asserción**. **Segundo plano consecutivo en que el utillaje permisivo del deber europeo lo financia un Estado y no un fabricante.**
+- **Los fabricantes de ITSM, que tienen el reloj y no lo saben vender como cumplimiento.** GLPI (**6.721★**), Zammad (**6.183★**), iTop (**1.233★**) — **todos copyleft**, todos con motor de SLA, ninguno posicionado en este deber.
+- **Los proveedores de SIEM/XDR vía MCP**, que tienen el contenido: Wazuh (**291★**), VirusTotal (**49★ oficial**), Defender, Splunk. **Ninguno lleva una fecha límite dentro.**
+- **Y el hueco:** ningún actor —ni abierto ni, por lo que se midió, comercial— ofrece **el sello de consciencia atestado**. **Es el único artefacto que las trece jurisdicciones necesitan y que ninguna estandariza.**
+
+⇒ **Posicionamiento de Globant en una frase:** no competir en detección ni en SOAR, que están saturados y bien servidos; **vender el EXPEDIENTE DEL PLAZO** — el sello de consciencia (`Receta 125`), el resolutor multi-reloj parametrizado (`124`, ejecutado en este pase) y el memo de alcance allí donde el deber no existe (`128`). **Diseñado contra el reloj de una hora de Singapur, sirve en las trece.**
+
+⚠️ **Cautela sobre todas las cifras de este bloque:** **ninguna proviene de un texto normativo ni de un informe primario leído en este pase.** Las de adopción de IA son de encuestas de proveedor y consultora (IDC, Gartner, Deloitte, RSM, Forrester, Veeam, Lenovo), **autodeclaradas y no verificadas independientemente**; las regulatorias son de despachos y de blogs de cumplimiento. **El recuento de repositorios y las estrellas sí son medición propia por la API de GitHub del 2026-12-08.**
