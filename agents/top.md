@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 🎯 Agentes AI — Enterprise
@@ -2531,3 +2531,72 @@ No prohíbe una actividad (**PROHÍBE**), no excluye una clase de usuario (**DES
 - **`zxzinn/opencti-mcp`: licencia NO leída en bytes.** Mi sonda de 11 nombres sobre `main` falló **y el control `README.md` dio 404** ⇒ la rama por omisión no es `main` y **la sonda no prueba ausencia alguna**. La fila reporta el badge, marcado como badge. **Octava confirmación de `1078-R3`.**
 - Las **estrellas y fechas** son del instante del censo (2026-12-08) y se mueven.
 - `sysdiglabs/aws-ireveal-mcp` tiene su último empuje en **2025-09-02**: está vivo como URL, no necesariamente como proyecto.
+
+## Puerta 20 — la capa agéntica del DEBER DE DEJAR MARCHAR AL CLIENTE (pase 46, 2026-12-08) — **CATORCE filas reales, y la correlación entre estrellas y conocimiento del deber sale INVERTIDA AL 100 %: los 625★ de arriba no saben ni el artículo ni la fecha, y los tres repos que llevan el reloj completo suman CERO estrellas a 35 días del plazo**
+
+**Plano:** el deber de **permitir el cambio de proveedor de servicios de tratamiento de datos** — **Capítulo VI del Data Act**, Reglamento (UE) 2023/2854, arts. 23-31 y 34(2). **La fecha que manda: el 12 de enero de 2027 el cargo por cambio baja a CERO** (art. 29), y este pase se escribe el **2026-12-08**, o sea a **35 días**. Es el primer plano de esta KB cuyo obligado es **el propio proveedor de nube o de SaaS** — es decir, en muchos *engagements*, **Globant o el producto del cliente**, no un tercero regulado.
+
+### 🥇🥇🥇 El hallazgo del pase: la inversión estrella↔reloj, medida repo a repo
+
+Se midió, sobre el `README.md` leído por `raw.githubusercontent.com` (200 verificado), cuántas veces cada artefacto nombra **la fecha de 2027**, **el art. 29**, **el art. 30**, **`egress`** y **`functional equivalence`**. No es una impresión: son recuentos.
+
+| Artefacto | ★ | Fecha 2027 | Art. 29 | Art. 30 | `egress` | `functional equivalence` |
+|---|---|---|---|---|---|---|
+| [`jabrena/plinth`](https://github.com/jabrena/plinth) | **470** | **0** | **0** | **0** | **0** | **0** |
+| [`escapecloud/cloudexit`](https://github.com/escapecloud/cloudexit) | **155** | **0** | **0** | **0** | 5 | **0** |
+| [`dragonincjp-droid/eu-data-act-saas-switching-auditor`](https://github.com/dragonincjp-droid/eu-data-act-saas-switching-auditor) | **0** | 5 | 6 | 7 | 9 | 1 |
+| [`afkzonagroup/offramp`](https://github.com/afkzonagroup/offramp) | **0** | 8 | 3 | 1 | 2 | 2 |
+| [`manea/dataactkit`](https://github.com/manea/dataactkit) | **0** | 8 | 2 | 0 | 5 | 0 |
+| [`counselos/eu-data-act`](https://github.com/counselos/eu-data-act) | 1 | 0 | 0 | 0 | 0 | 0 |
+| [`oliverschmidtprietz/EU-Data-Act`](https://github.com/oliverschmidtprietz/EU-Data-Act) | 0 | 0 | 0 | 0 | 0 | 0 |
+
+⇒ ***!!! **LOS 625★ DE LA MITAD DE ARRIBA NO CONOCEN NI UN ARTÍCULO NI LA FECHA. LOS TRES ÚNICOS REPOS DEL MUNDO QUE LLEVAN EL RELOJ DEL CAPÍTULO VI SUMAN 0★, 0 FORKS, Y LOS TRES SE CREARON EN NOVIEMBRE DE 2026.** La capa que la gente usa sabe que «hay que poder cambiar de proveedor»; la capa que sabe **cuándo** no la ha estrellado nadie.*** !!!***
+
+**Y el caso de `plinth` es el que más duele, porque no es ignorancia: es ESPECIFICIDAD AUSENTE.** Su `skills/806-regulations-eu-data-act/SKILL.md` (**12.152 B**, leído) dice `switch` **17 veces** y `portability` **11**, y su propia descripción promete «*cloud-switching support*». **Sabe el concepto a fondo y no sabe el número.** Puede decirle a un arquitecto Java que existen obligaciones de cambio de proveedor; **no puede decirle que el cargo se va a cero en 35 días.** Es exactamente el hallazgo de la Puerta 19 («ninguna de sus 57.152 líneas sabe decir CUÁNDO»), ahora con el signo medido sobre estrellas.
+
+### 🔴 La fila que la metodología de 45 pases NO PODÍA VER — §193 reproducido, y es el caso más caro de la flota
+
+[`jabrena/plinth`](https://github.com/jabrena/plinth) — **470★, 96 forks, Apache-2.0, push 2026-12-07** — **NO APARECE EN NINGUNA DE LAS 62 FILAS** que devuelve `search/repositories` para `"EU Data Act"`. Es localizable **sólo** por `search/code`, porque el Data Act vive en un `SKILL.md` **dentro** de un *toolkit* que se describe por otra cosa.
+
+⇒ **470★ es 94 VECES el total de estrellas de todo el Capítulo VI (5★), y era invisible.** Lo mismo con [`ThomasMoreAI/legal-skills-open`](https://github.com/ThomasMoreAI/legal-skills-open) (**156★, 21f, Apache-2.0**), que lleva `de/tmt/skills/data-act-roboterdaten/SKILL.md` (**6.594 B**, leído: `Cloud` ×7, `switch` ×6, `Artikel 29` **0**) — **el mismo repo que `energy` 42 pilló con el Apache mutilado.** 🟢 **Tercera industria de la flota que reproduce §193, y la primera en la que el repo invisible es el MAYOR del plano por dos órdenes de magnitud.**
+
+### 🥇🥇 Las catorce filas reales del plano, verificadas una a una
+
+**Capa A — los que conocen el DEBER (Capítulo VI). Siete filas, 5★ entre todas.**
+
+| Agente / artefacto | Repo | ★ / forks | Licencia **real** | Qué hace, medido |
+|---|---|---|---|---|
+| **Offramp** | [`afkzonagroup/offramp`](https://github.com/afkzonagroup/offramp) | 0 / 0 | **AGPL-3.0-only + términos §7 POR REFERENCIA** (la API dice `NOASSERTION` y **acierta**) | **El único del mundo que PRODUCE los artefactos del deber:** *information pack*, plan de cambio, acuse del requerimiento, aviso de inviabilidad, confirmación de borrado. Mapea **arts. 23, 25, 26, 28, 29, 30, 31, 34(2) y 50** a comprobaciones, con enlaces profundos a `CELEX:32023R2854`. CLI + web + librería + *GitHub Action* + JSON Schema del perfil de proveedor. **6 issues abiertos, push 2026-12-06.** |
+| **EU Data Act SaaS Switching Auditor** | [`dragonincjp-droid/eu-data-act-saas-switching-auditor`](https://github.com/dragonincjp-droid/eu-data-act-saas-switching-auditor) | 0 / 0 | **MIT** (1.082 B / 170 palabras) | **EL ÚNICO SERVIDOR MCP DEL DEBER QUE EXISTE.** Auditor HTTP determinista, **36 SDK de SaaS/nube/GRC con huella digital**, **6 reglas estatutarias**, expuesto como herramienta MCP (Claude Desktop, Cursor, Windsurf) y alojado en Apify. Creado **2026-11-25**. |
+| **DataActKit** | [`manea/dataactkit`](https://github.com/manea/dataactkit) | 0 / 0 | **MIT** (1.072 B / 169 palabras) | Reloj contractual del **art. 25**, auditoría de cargos del **art. 29** con el corte `2027-01-12` a EUR 0, y comprobador de **art. 3** (IoT conectado, *access-by-design* desde `2026-09-12`). Auditor CSV multiproveedor, UI bilingüe `EN`/`AR RTL`. Creado **2026-11-24**. |
+| **EU Data Act skill (abogados)** | [`counselos/eu-data-act`](https://github.com/counselos/eu-data-act) | 1 / 1 | **AGPL-3.0 + DESCARGO que NO es licencia** (`NOASSERTION`) | *Skill* de redacción y clasificación para abogados. **No nombra el art. 29 ni la fecha.** Su propio descargo aporta el dato de grado de fuente más útil del pase (abajo). |
+| **EU Data Act compliance skill** | [`oliverschmidtprietz/EU-Data-Act`](https://github.com/oliverschmidtprietz/EU-Data-Act) | 0 / 0 | **AGPL-3.0** (34.523 B — canónica) | Acceso, intercambio y obligaciones B2B/B2G. **Cero menciones del Capítulo VI.** |
+| **Visualización del Omnibus** | [`DionysisKD/omnibus-visualisation`](https://github.com/DionysisKD/omnibus-visualisation) | 0 / 0 | **SIN FICHERO DE LICENCIA** | Visualiza cómo `COM(2025)837` (*Digital Omnibus*) transforma el Data Act. **Único artefacto del mundo que modela la REFORMA EN VUELO.** Sin licencia ⇒ **inusable para empotrar.** |
+| **COVESA EU Data Act** | [`COVESA/eu-data-act`](https://github.com/COVESA/eu-data-act) | 4 / 2 | **CC-BY-SA-4.0** (licencia de CONTENIDO) | Trabajo del consorcio de automoción sobre el Data Act. **Techo de estrellas del Capítulo VI y es contenido, no código.** |
+
+**Capa B — los que hacen el TRABAJO y no conocen el deber. Siete filas, 651★.**
+
+| Agente / herramienta | Repo | ★ / forks | Licencia **real** | Nota |
+|---|---|---|---|---|
+| **Plinth Toolkit** (skill `806-regulations-eu-data-act`) | [`jabrena/plinth`](https://github.com/jabrena/plinth) | **470** / 96 | **Apache-2.0** (11.357 B / `c71d239df917`) | **El artefacto Data Act más estrellado del mundo abierto.** `switch` ×17, fecha ×0. **Invisible al canal de repos.** |
+| **Legal skills (DE)** | [`ThomasMoreAI/legal-skills-open`](https://github.com/ThomasMoreAI/legal-skills-open) | **156** / 21 | **Apache-2.0** ⚠️ **MUTILADA −43 B en la cláusula 6** (medido por `energy` 42) | `data-act-roboterdaten`: el Data Act alemán de datos de robot. `Artikel 29` ×0. |
+| **CloudExit** | [`escapecloud/cloudexit`](https://github.com/escapecloud/cloudexit) | **155** / 4 | **AGPL-3.0** (34.523 B) | **El techo del sustrato de salida.** Evalúa restricciones de una infraestructura para salir. **`egress` ×5, deber ×0, art. 29 ×0.** Push **2026-12-07**. |
+| **CommonAccord** | [`CommonAccord/Cmacc-Org`](https://github.com/CommonAccord/Cmacc-Org) | 50 / 29 | **MIT** | Ensamblado de documentos legales; `2023/2854` aparece como **referencia cruzada en notas al pie del AI Act**, no como objeto propio. |
+| **CES importer** | [`cloudogu/ces-importer`](https://github.com/cloudogu/ces-importer) | 13 / 0 | **AGPL-3.0** | **Orquestador de migración entre nubes, y lo dice en su descripción.** Push **2026-12-08** (hoy). Origen **alemán**. |
+| **CES exporter** | [`cloudogu/ces-exporter`](https://github.com/cloudogu/ces-exporter) | 11 / 0 | **AGPL-3.0** | La mitad exportadora del par anterior. **8 issues abiertos**, push **hoy**. |
+| **Cloud exit cost analyzer** | [`moveinfra/cloud-exit-cost-analyzer`](https://github.com/moveinfra/cloud-exit-cost-analyzer) | 1 / 0 | **Apache-2.0** (11.358 B / `cfc7749b96f6`) | Coste de un clúster hoy frente a su coste fuera. Push **hoy**. |
+
+### 🔴 El CENSO AGÉNTICO, y la frase que resume el plano
+
+| Consulta (`search/repositories`, 2026-12-08) | Repos |
+|---|---|
+| `kubernetes mcp server` | **895** |
+| `terraform mcp server` | **400** |
+| `aws cost mcp` | **146** |
+| `finops mcp server` | **138** |
+| `"cloud migration" mcp` | **7** |
+| `"cloud migration" agent LLM` | **3** |
+| `"cloud exit" agent LLM` | **0** |
+| `"cloud switching" agent` | **0** |
+
+⇒ ***!!! **1.579 REPOS SABEN OPERAR LA NUBE Y COBRARLA. CERO SABEN SALIR DE ELLA POR MANDATO. La capa agéntica del *enterprise* está construida entera del lado del QUEDARSE.*** !!!*** 🟢 **§186 (puerta de forks) CUARTA confirmación consecutiva: 5 de las 7 filas del Capítulo VI tienen CERO forks**, y las dos que tienen (COVESA 2, counselos 1) suman 3.

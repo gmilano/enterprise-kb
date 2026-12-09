@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 🏗️ Repos fundacionales — Enterprise
@@ -4982,3 +4982,62 @@ El `LICENSE` de [`Velocidex/velociraptor`](https://github.com/Velocidex/velocira
 - **El esquema leído es CSAF 2.0.** No medí **CSAF 2.1**, que el comité tiene en curso; **es posible que incorpore semántica de consciencia y eso cambiaría el hallazgo central.** Es el ítem más barato y de mayor valor que dejo abierto (`1079-G1`).
 - Leí **el esquema JSON**, no la especificación en prosa ni los perfiles. Un perfil podría exigir `discovery_date`; no lo comprobé.
 - `grype`, `chainloop`, `timesketch`, `vulnerability-lookup`, `go-vex` y `csaf-validator-service` **no tienen su cuerpo de licencia leído en bytes** en este pase: la fila reporta el badge de la API, marcado como tal.
+
+## Puerta 20 — los repos fundacionales del DEBER DE DEJAR MARCHAR AL CLIENTE (pase 46, 2026-12-08) — **DIEZ filas reales y 387.572★: el sustrato de la portabilidad es el más maduro y más permisivo que esta KB ha medido en 46 pases, y por eso el cuello de botella del plano NO ES TÉCNICO**
+
+**El sustrato que el art. 30 necesita por debajo ya existe, está mantenido y es casi todo permisivo.** Todas las cifras son de la API de GitHub del **2026-12-08**, y las diez URL se verificaron **vivas por `git ls-remote --exit-code`**.
+
+| Capa | Repo | ★ | forks | Licencia | Último push | Para qué sirve en este plano |
+|---|---|---|---|---|---|---|
+| Orquestación portátil | [`kubernetes/kubernetes`](https://github.com/kubernetes/kubernetes) | **129.005** | 45.078 | **Apache-2.0** | 2026-12-08 | El único contrato de despliegue que las cuatro nubes implementan. Es **la** respuesta práctica a «equivalencia funcional» sin depender de que la dé el proveedor. |
+| Movimiento de datos | [`rclone/rclone`](https://github.com/rclone/rclone) | **61.637** | 5.828 | **MIT** | 2026-12-08 | Copia objeto a objeto entre S3 y todo lo compatible. **Es el ejecutor real del art. 25(2)(g)** (recuperación en ≥30 días naturales). |
+| Almacén de destino | [`minio/minio`](https://github.com/minio/minio) | **61.310** | 8.412 | **AGPL-3.0** | **2026-04-24** | Destino S3-compatible auto-alojado. ⚠️ **SIN PUSH DESDE HACE SIETE MESES Y MEDIO — la fila más estrellada y la más estancada del sustrato; no la propongas sin decirlo.** |
+| Motor analítico | [`duckdb/duckdb`](https://github.com/duckdb/duckdb) | **43.882** | 4.277 | **MIT** | 2026-12-08 | Consulta local sobre Parquet/Iceberg: rompe la dependencia del almacén analítico del proveedor. |
+| Infraestructura como código | [`opentofu/opentofu`](https://github.com/opentofu/opentofu) | **31.127** | 1.466 | **MPL-2.0** | 2026-12-08 | La definición de la infraestructura **fuera** del proveedor. Fork de Terraform tras el cambio a BSL. |
+| Formato de intercambio | [`apache/arrow`](https://github.com/apache/arrow) | **17.493** | 4.533 | **Apache-2.0** | 2026-12-08 | «Formato legible por máquina» del art. 30 con semántica, no sólo CSV. |
+| Plano de control multinube | [`crossplane/crossplane`](https://github.com/crossplane/crossplane) | **12.307** | 1.315 | **Apache-2.0** | 2026-12-08 | Declarar «una base de datos» y que la plataforma elija el proveedor: la pieza que convierte la portabilidad en diseño y no en proyecto. |
+| Colocación de cargas | [`skypilot-org/skypilot`](https://github.com/skypilot-org/skypilot) | **10.943** | 1.395 | **Apache-2.0** | 2026-12-08 | Ejecuta la misma carga en la nube que salga mejor. El caso del art. 34(2) (uso **en paralelo**). |
+| Respaldo y traslado | [`velero-io/velero`](https://github.com/velero-io/velero) | **10.403** | 1.660 | **Apache-2.0** | 2026-12-08 | Copia y restauración de recursos y volúmenes de Kubernetes entre clústeres. Movimiento **periódico**, no portabilidad viva. |
+| Tabla abierta | [`apache/iceberg`](https://github.com/apache/iceberg) | **9.474** | 3.742 | **Apache-2.0** | 2026-12-08 | Que el *data lake* siga siendo legible después del cambio. |
+
+**Suma: 387.572★ · 9 de 10 permisivas o débilmente copyleft (sólo MinIO es AGPL) · 9 de 10 con push de HOY.**
+
+⇒ ***!!! **PRIMERA VEZ EN 46 PASES QUE EL SUSTRATO DE UN DEBER ESTÁ COMPLETO, PERMISIVO Y VIVO. Y la conclusión comercial es la contraria a la habitual: el plano NO necesita que Globant escriba infraestructura. Todo lo que hace falta para MOVER los datos existe y es gratis. Lo que no existe es el EXPEDIENTE que prueba que el movimiento cumplió los plazos del art. 25 — y eso son 5★ en el mundo.*** !!!*** 📌 **Regla de encuadre: cuando el sustrato está completo, el entregable no es una plataforma, es la PRUEBA.**
+
+### 🥇🥇🥇 Metrología de licencias del pase 46 — **la constante AGPL-3.0 queda ANCLADA, y `NOASSERTION` gana sus causas QUINTA y SEXTA, con consecuencias comerciales OPUESTAS**
+
+Nueve cuerpos de licencia leídos byte a byte de `raw.githubusercontent.com`, con `wc -c`, `wc -w` y `sha256` del texto **colapsado** (`tr -d '[:space:]'`), según exige `1079-R1`.
+
+| Repo | Fichero | B crudos | Palabras | `sha256` colapsado | Lectura |
+|---|---|---|---|---|---|
+| [`oliverschmidtprietz/EU-Data-Act`](https://github.com/oliverschmidtprietz/EU-Data-Act) | `LICENSE.txt` | 34.523 | 5.535 | `a3693c3e84ec` | AGPL canónica |
+| [`escapecloud/cloudexit`](https://github.com/escapecloud/cloudexit) | `LICENSE` | 34.523 | 5.535 | `a3693c3e84ec` | AGPL canónica |
+| [`cloudogu/ces-importer`](https://github.com/cloudogu/ces-importer) | `LICENSE` | 34.523 | 5.535 | `a3693c3e84ec` | AGPL canónica |
+| [`afkzonagroup/offramp`](https://github.com/afkzonagroup/offramp) | `LICENSE` | **35.126** | **5.616** | `d86759b8835c` | **AGPL + 603 B por REFERENCIA** |
+| [`counselos/eu-data-act`](https://github.com/counselos/eu-data-act) | `LICENSE` | **37.596** | **5.946** | `2c1df1afd073` | **AGPL + 3.073 B de DESCARGO** |
+| [`jabrena/plinth`](https://github.com/jabrena/plinth) | `LICENSE` | 11.357 | 1.581 | `ddacef491153` | Apache canónica |
+| [`moveinfra/cloud-exit-cost-analyzer`](https://github.com/moveinfra/cloud-exit-cost-analyzer) | `LICENSE` | **11.358** | 1.581 | `ddacef491153` | Apache canónica, variante de formato |
+| [`manea/dataactkit`](https://github.com/manea/dataactkit) | `LICENSE` | 1.072 | 169 | `0a475389ceae` | MIT |
+| [`dragonincjp-droid/...auditor`](https://github.com/dragonincjp-droid/eu-data-act-saas-switching-auditor) | `LICENSE` | 1.082 | 170 | `28fe6ec50847` | MIT |
+
+🟢 **`2046-R1` — AGPL-3.0 ANCLADA: `34.523 B` crudos / `5.535` palabras / colapsado `a3693c3e84ec`, desde TRES DUEÑOS INDEPENDIENTES.** Dos comparten incluso el `sha256` **crudo** (`8486a10c4393`); el tercero difiere en crudo (`0d96a4ff68ad`) y **colapsa idéntico** ⇒ la diferencia es **sólo espacios en blanco**. `Remote Network Interaction` (§13) presente **×1 en los cuatro** cuerpos AGPL del pase.
+
+⚠️ **REFINAMIENTO —NO refutación— DE UNA CONSTANTE HEREDADA.** El pase 45 citó **34.020 B** como «AGPL-3.0 canónica de SPDX». Yo mido **34.523 B** en tres dueños reales: **503 B de diferencia**. Las dos cifras pueden convivir, porque las plantillas de SPDX y el texto que la FSF publica **trazan la frontera del apéndice «*How to Apply These Terms*» en sitios distintos**. 🟢 **Y la conclusión del pase 45 sobre `Velocidex/velociraptor` SE SOSTIENE IGUAL O MÁS FUERTE: sus 26.863 B están muy por debajo de AMBAS referencias**, y su recuento de secciones (12 de 18) es la prueba que no depende de bytes. 📌 **Regla: antes de llamar «canónica» a una longitud, di de QUÉ EDITOR la tomaste; la de SPDX y la de la FSF no son el mismo fichero.**
+
+🟢 **`1079-R2` REPRODUCIDA EN DOS TESTIGOS FRESCOS DEL MISMO PASE:** `plinth` **11.357 B / `c71d239df917`** y `moveinfra` **11.358 B / `cfc7749b96f6`**, **las dos con 1.581 palabras y las dos colapsando a `ddacef491153`** ⇒ **una sola identidad Apache con dos variantes de formato**, tal como dejó escrito el pase 45. 🟢 **`1079-R5` confirmada en MIT:** 1.072 B/169 palabras contra 1.082 B/170 ⇒ hashes colapsados **distintos**, porque MIT **empotra la línea de titular**.
+
+### 🔴🔴 `2046-R2` — LA QUINTA CAUSA DE `NOASSERTION` ES LA PEOR DE TODAS: **LA RESTRICCIÓN NO ESTÁ EN EL FICHERO QUE MIDES**
+
+`afkzonagroup/offramp` tiene el cuerpo AGPL **íntegro** (las 18 secciones, §13 incluido). Los **603 B** de más son **un preámbulo que incorpora términos adicionales del §7(b) DESDE OTRO FICHERO**:
+
+> *«…under the terms of the GNU Affero General Public License version 3 … (AGPL-3.0-only), **with the additional terms under section 7 of that licence set out in LICENSE-ADDITIONAL-TERMS.md**. A commercial licence without the AGPL obligations is available from MB AFKzona Group; see COMMERCIAL.md.»*
+
+Leí los dos ficheros citados (**`LICENSE-ADDITIONAL-TERMS.md` 1.843 B** y **`COMMERCIAL.md` 1.621 B**, ambos HTTP 200). El término adicional **no restringe el código: restringe EL ENTREGABLE.**
+
+⇒ ***!!! **`2046-R2`: UN CUERPO DE LICENCIA PUEDE SER CANÓNICO AL BYTE Y AUN ASÍ ESTAR RESTRINGIDO, PORQUE EL §7 DE LA AGPL PERMITE INCORPORAR TÉRMINOS POR REFERENCIA. La sonda de bytes contra la constante de la familia —el mejor instrumento que tiene esta flota— ve 603 B de preámbulo y los descarta como cabecera de copyright. HAY QUE LISTAR EL ÁRBOL Y BUSCAR `LICENSE-*`, `COMMERCIAL*` y `TRADEMARKS*`, NO SÓLO LEER `LICENSE`.*** !!!***
+
+🔵 **`2046-R3` — y la sexta causa es inocua, lo que hace el badge aún menos informativo.** `counselos/eu-data-act` también sale `NOASSERTION`, y sus **3.073 B** de más son un **DESCARGO DE RESPONSABILIDAD PROFESIONAL** («*this Skill is not a substitute for legal advice…*»), que **no restringe nada**. ⇒ **El mismo `NOASSERTION` cubre una PUERTA DE PAGO y un AVISO DE MALA PRAXIS, y el badge no los distingue. Las causas conocidas suben a SEIS** (puntero, metadato sin bytes, no-asserción real, cuerpo truncado, **incorporación por referencia**, **nota ajena a la licencia**).
+
+### ⚠️ `2046-R4` — UNA REGLA DE MÉTODO QUE ESTE PASE SE AHORRÓ PUBLICAR UN 404 POR APLICARLA
+
+Iba a escribir `vmware-tanzu/velero` de memoria. **`search/repositories` no devuelve NADA para ese `repo:`** — la organización se renombró y el proyecto vive en **[`velero-io/velero`](https://github.com/velero-io/velero)**. 📌 **Ningún slug se escribe de memoria: todos se resuelven. Un repo famoso es MÁS propenso a este fallo, no menos, porque lleva más años para haberse movido.** ⚠️ **Nota de alcance del canal:** en esta sesión `repos/{owner}/{repo}` está **fuera del ámbito de GitHub concedido** y responde con error de acceso para repos de terceros; **todos los hechos por repo de este pase salen de `search/repositories` con el cualificador `repo:owner/name`**, que sí funciona, y las licencias de `raw.githubusercontent.com`.

@@ -1,14 +1,63 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 📈 Repos trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-08 — cuadragesimoquinto pase (latest) — **el cuerpo de licencia AGPL de un repo de 4.585★ le falta el §13 *Remote Network Interaction*, o sea la cláusula que hace que AGPL SEA AGPL; y las dos «Apache canónicas» que esta flota arrastra como clases distintas se diferencian en UN SALTO DE LÍNEA**
+## 2026-12-08 — cuadragesimosexto pase (latest) — **la constante AGPL-3.0 queda ANCLADA en 34.523 B desde TRES dueños, y `NOASSERTION` gana sus causas QUINTA y SEXTA: una es una PUERTA DE PAGO QUE NO ESTÁ EN EL FICHERO QUE MIDES y la otra un simple descargo — el mismo badge para las dos**
+
+### 🥇🥇🥇 `2046-R1` — AGPL-3.0 ANCLADA, y un REFINAMIENTO (no una refutación) de la constante que heredé
+
+Tres dueños independientes, un solo cuerpo: [`oliverschmidtprietz/EU-Data-Act`](https://github.com/oliverschmidtprietz/EU-Data-Act) (`LICENSE.txt`), [`escapecloud/cloudexit`](https://github.com/escapecloud/cloudexit) y [`cloudogu/ces-importer`](https://github.com/cloudogu/ces-importer) dan **34.523 B crudos / 5.535 palabras / colapsado `a3693c3e84ec`**. Dos comparten hasta el `sha256` **crudo** (`8486a10c4393`); el tercero difiere en crudo (`0d96a4ff68ad`) y **colapsa idéntico** ⇒ **la diferencia es sólo espacio en blanco.** `Remote Network Interaction` (§13) presente **×1 en los cuatro** cuerpos AGPL leídos.
+
+⚠️ **El pase 45 citó 34.020 B como «AGPL canónica de SPDX». Yo mido 34.523 B en tres dueños reales: 503 B de diferencia.** Las dos pueden ser ciertas: **las plantillas de SPDX y el texto que publica la FSF trazan en sitios distintos la frontera del apéndice «*How to Apply These Terms to Your New Programs*».** 🟢 **La conclusión del pase 45 sobre `Velocidex/velociraptor` no sólo se sostiene, se refuerza: sus 26.863 B quedan muy por debajo de AMBAS referencias, y su prueba buena —12 secciones de 18 contadas por nombre— no depende de los bytes para nada.**
+
+⇒ ***!!! **`2046-R1b`, Y OBLIGA A REVISAR CÓMO ESCRIBE ESTA FLOTA SUS CONSTANTES: «CANÓNICA» NO ES UNA PROPIEDAD DEL TEXTO, ES UNA PROPIEDAD DEL EDITOR QUE LO PUBLICA. Antes de anclar la constante de una familia, DI DE QUÉ FUENTE TOMASTE EL PATRÓN (SPDX, FSF, Apache Foundation, OSI) — si no, dos pases honestos miden bien y se contradicen por una diferencia de EDICIÓN, no de contenido.*** !!!***
+
+🟢 **`1079-R2` REPRODUCIDA EN DOS TESTIGOS FRESCOS DEL MISMO PASE, y es la confirmación más limpia que ha tenido:** [`jabrena/plinth`](https://github.com/jabrena/plinth) **11.357 B / `c71d239df917`** y [`moveinfra/cloud-exit-cost-analyzer`](https://github.com/moveinfra/cloud-exit-cost-analyzer) **11.358 B / `cfc7749b96f6`** — **1.581 palabras las dos, colapsado `ddacef491153` las dos.** Una identidad, dos formatos. 🟢 **`1079-R5` confirmada en MIT:** 1.072 B/169 palabras contra 1.082 B/170, **hashes colapsados distintos** porque MIT **empotra la línea de titular**. **La misma métrica sigue significando cosas distintas en Apache y en MIT.**
+
+### 🔴🔴🔴 `2046-R2` — LA QUINTA CAUSA DE `NOASSERTION`, Y ES LA PRIMERA QUE LA SONDA DE BYTES DE ESTA FLOTA **NO PUEDE VER**
+
+[`afkzonagroup/offramp`](https://github.com/afkzonagroup/offramp) tiene el cuerpo AGPL **íntegro** — 18 secciones, §13 incluido. Sus **603 B** de exceso (35.126 contra 34.523) son **un preámbulo que incorpora términos del §7(b) DESDE OTRO FICHERO**, citado literal:
+
+> *«…with the additional terms under section 7 of that licence set out in **LICENSE-ADDITIONAL-TERMS.md**. A commercial licence without the AGPL obligations is available from MB AFKzona Group; see **COMMERCIAL.md**.»*
+
+Leí los dos (`LICENSE-ADDITIONAL-TERMS.md` **1.843 B**, `COMMERCIAL.md` **1.621 B**, los dos HTTP 200). **El término adicional no restringe el código: restringe EL ENTREGABLE.** Exige que la leyenda `"Offramp by AFKzona Group"` con enlace aparezca **en el pie de cada documento y cada informe que el programa genera** —paquetes de información, planes de cambio, avisos, confirmaciones— **y en el campo `generator` de sus ficheros JSON**; y dice que quitarla («*white-label documents*») **sólo está disponible bajo licencia comercial**.
+
+⇒ ***!!! **`2046-R2`: UN `LICENSE` PUEDE SER CANÓNICO AL BYTE Y EL PROYECTO ESTAR RESTRINGIDO, PORQUE EL §7 DE LA AGPL PERMITE INCORPORAR TÉRMINOS POR REFERENCIA. La mejor sonda de esta flota —bytes contra la constante de la familia— ve 603 B de preámbulo y los descarta como cabecera de copyright. HAY QUE LISTAR EL ÁRBOL Y BUSCAR `LICENSE-*`, `COMMERCIAL*` y `TRADEMARKS*`.*** !!!***
+
+🔴 **Y la clase de restricción es NUEVA en la flota, más grave que el jinete de logotipo de MyEMS que midió `energy` 42.** Aquél restringía la interfaz **del propio software**; éste **marca el documento de cumplimiento que el cliente archiva frente a su proveedor.** ⇒ **Una consultoría no puede entregar el expediente del art. 25 sin la marca del tercero, salvo pagando.** 📌 **Clase a buscar en las once industrias restantes: licencias cuya restricción cae sobre el ARTEFACTO DE SALIDA y no sobre el código.** ⚠️ **No afirmo nada sobre la validez jurídica de ese término: lo medido es su texto, su tamaño y dónde vive.**
+
+🔵 **`2046-R3` — y la sexta causa es inocua, lo que hace el badge aún menos informativo.** [`counselos/eu-data-act`](https://github.com/counselos/eu-data-act) también da `NOASSERTION`, y sus **3.073 B** de exceso son un **DESCARGO DE RESPONSABILIDAD PROFESIONAL** que no restringe nada. ⇒ **El mismo `NOASSERTION` cubre una PUERTA DE PAGO y un AVISO DE MALA PRAXIS. Causas conocidas: SEIS** (licencia puntero · metadato sin bytes · no-asserción real · cuerpo truncado · **incorporación por referencia** · **nota ajena a la licencia**), **y sólo la primera se detecta sin leer bytes.**
+
+🥇 **Regalo lateral del descargo de `counselos`, y es dato de grado de fuente aprovechable:** dice que **«la FAQ de la Comisión Europea sobre el Data Act no es autoritativa y no representa la posición oficial de la Comisión»**, y enumera la *lex specialis* que el Data Act **no desplaza**: **Reg. 2018/858** (vehículos), **Reg. 2017/745** (dispositivos médicos), **Reg. 2022/2554 (DORA)**, **Dir. 2022/2555 (NIS2)** y **Reg. 2024/1689 (AI Act)**. 📌 **Útil para encuadre de alcance; sigue siendo fuente SECUNDARIA (un repo de 1★), no texto leído.**
+
+### 🔴 SERIES DE SEÑUELO: NOVENA, DÉCIMA Y UNDÉCIMA FORMAS (la KB cerraba en la OCTAVA — NO REASIGNES)
+
+- **NOVENA — EL ACRÓNIMO ES UNA RAÍZ VERBAL INGLESA.** `SWIPO` es el código de conducta de la Comisión sobre portabilidad y cambio de nube. En GitHub: **48 repos y 9.792 ficheros, y CERO son el código de conducta.** Los repos son librerías de gesto y apps de citas y música (`AlanDuong07/swipo`, `lightbox/jquery-swipology`, `thesithunyein/swiposaur`); los ficheros son **scripts Lua de automatización de juegos** (`tkkcc/ArkLights/util.lua`), donde `SWIPO` es **el nombre de una función de deslizamiento**. ⇒ ***el acrónimo de la norma es `swipe` + `o`, así que colisiona con el verbo inglés más usado en interfaces táctiles. `SWIPO` ES INMEDIBLE POR NOMBRE, en los dos canales.***
+- **DÉCIMA — Y ES LA PRIMERA CUYO SEÑUELO NO ES UN ACRÓNIMO SINO EL TÉRMINO DE ARTE ENTERO.** `"switching charges"` da **8 repos y SIETE son BATERÍAS**: `KernelSU-Tuner` (31★) «*adaptive switching, charge limits*», `ACSwitch` «*switch charging state*», cargadores IoT con NodeMCU, un modelo CCCV de batería de vehículo eléctrico. **Sólo 1 de 8 es el deber.** ⇒ ***«cargo» y «carga» son la misma palabra en inglés: el nombre que el legislador europeo eligió para la TASA es el que la electrónica usa para la CORRIENTE. No hay forma de desambiguarlo con comillas; hay que añadir el número del artículo o el del reglamento.***
+- **UNDÉCIMA — EL SUSTANTIVO DE RED SE COME EL SUSTANTIVO DE NEGOCIO.** `"cloud exit"` da **20 repos** y el primero por estrellas es [`free-dam-man/cloud-exit-node-deploy`](https://github.com/free-dam-man/cloud-exit-node-deploy) con **310★ y 124 forks**: es un **nodo de salida de VPN**, no una salida de la nube. También `zchoate/tofu-cloud-exit-node` (*exit node* de Tailscale). ⇒ ***en infraestructura, `exit` es primero una pieza de encaminamiento y sólo después una decisión comercial; el censo honesto del plano exige descartar `exit node` explícitamente.***
+- 🔵 **Y un señuelo heredado que este pase midió y NO se confirmó como tal:** `"egress fees"` (**40 repos**, 3.004 ficheros) **no es ruido semántico sino PUBLICIDAD**: casi todas las filas son proyectos que se anuncian contra Cloudflare R2 («*zero egress fees*»). ⇒ **`egress` mide el ARGUMENTO DE VENTA de un competidor, no la adopción de un deber.**
+
+### 🟢 CORRECCIONES DE CANAL — dos confirmaciones y una ampliación del alcance
+
+- 🟢 **La corrección de `energy` 42 sobre `curl -sI` queda CONFIRMADA POR SEGUNDA VEZ, y con el par medido en el mismo minuto:** `raw.githubusercontent.com` **HEAD=301 / GET=301** · `github.com` **HEAD=400 / GET=400** · `eur-lex.europa.eu` **HEAD=000 / GET=000**. **Coinciden 3 de 3.** ⇒ **el método no es la variable, el HOST lo es.** Y sobre rutas concretas: `raw.githubusercontent.com/...` **200**, `github.com/...` **403**. 📌 **`curl -sI` es válido: prescríbelo contra `raw.githubusercontent.com`.**
+- 🟢 **`1078-R1` (`git ls-remote --exit-code <url> HEAD`) CUARTA confirmación: 25 URL vivas de 25, y DOS controles negativos inventados que dieron muertos.** Cero falsos positivos.
+- 🟢 **`§189` refinada otra vez y en positivo:** en los dos `000` de este pase (EUR-Lex y `digital-strategy.ec.europa.eu`) **el fichero NO se creó**, y por hacer `rm -f` antes de cada descarga no hubo que atribuir el cuerpo de la URL anterior a la actual. **La receta funciona; úsala siempre.**
+- 🔴 **AMPLIACIÓN DE ALCANCE DEL CANAL, nueva en esta sesión y hay que anotarla:** `gh api repos/{owner}/{repo}` **está FUERA del ámbito de GitHub concedido** y responde con error de acceso para repositorios de terceros. **Todos los hechos por repo de este pase salen de `search/repositories` con el cualificador `repo:owner/name`** —que sí funciona y devuelve estrellas, forks, licencia, `pushed_at`, `created_at` y issues abiertos— **y las licencias de `raw.githubusercontent.com`.** 📌 **No planifiques un pase alrededor de `repos/{owner}/{repo}`: planifícalo alrededor de `search` + `raw`.**
+- ⚠️ **`2046-R4` — un 404 que estuve a punto de publicar:** iba a escribir `vmware-tanzu/velero` de memoria y **`repo:` no devuelve nada**: el proyecto vive en [`velero-io/velero`](https://github.com/velero-io/velero) (**10.403★**). **Los repos FAMOSOS son más propensos a este fallo, no menos: llevan más años para haberse movido de organización.**
+
+### 🔴 HUECO DE FUENTE PRIMARIA — VIGESIMOSÉPTIMA PASADA CONSECUTIVA DE LA FLOTA
+
+Medido con `curl` en este pase: **`eur-lex.europa.eu` → HTTP 000** (incluida la URL exacta de `CELEX:32023R2854`) y **`digital-strategy.ec.europa.eu` → HTTP 000**. ⇒ **NO SE LEYÓ EL TEXTO DEL REGLAMENTO.** Todo artículo, plazo y cifra legal de este pase es **de grado secundario**, y la fuente mejor estructurada que tuve es **la tabla artículo-por-artículo del `README.md` de un repo de 0★** (`afkzonagroup/offramp`), que **concuerda con las búsquedas web en los puntos comprobables** pero sigue siendo un tercero. **Licencias, bytes, `sha256`, palabras, estrellas, forks y fechas de empuje SÍ son de primera mano.**
+
+📌 **ÍTEM DE ENTORNO, acumulativo con los pases 29-45 de la flota:** habilitar `eur-lex.europa.eu`, `digital-strategy.ec.europa.eu`, `ec.europa.eu`, `ftc.gov`, `apra.gov.au`, `mas.gov.sg`, `bcb.gov.br`, `cnbv.gob.mx`, `legislation.gov.uk`, `gov.uk`.
+
+## 2026-12-08 — cuadragesimoquinto pase — **el cuerpo de licencia AGPL de un repo de 4.585★ le falta el §13 *Remote Network Interaction*, o sea la cláusula que hace que AGPL SEA AGPL; y las dos «Apache canónicas» que esta flota arrastra como clases distintas se diferencian en UN SALTO DE LÍNEA**
 
 **El gradiente de la Puerta 19, medido y no supuesto** (la capa que produce el CONTENIDO del aviso frente a la que produce el ACTO con fecha):
 

@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 🏭 Verticales de partida — Enterprise
@@ -2180,3 +2180,38 @@ Compárese con el sustrato del mismo plano, en el bloque de `repos/foundations.m
 - **No abrí el modelo de datos de ningún motor de SLA.** Que GLPI e iTop puedan representar «un plazo por régimen con su propio instante de arranque» es **inferencia a partir de su documentación de SLT, no una lectura del esquema.** Es la afirmación más cara de este bloque y la primera que habría que falsar (`1079-G2`) — y la receta de `energy` 37 dice cómo: **leer tres ficheros del modelo de datos y contar si la MAGNITUD está, no sólo la ENTIDAD.**
 - **No medí el ecosistema de plugins de GLPI ni de iTop**, donde podría existir ya un módulo de plazos regulatorios.
 - La licencia de **OpenCTI** (10.530★, el techo de la capa) **no se leyó en bytes**: la API dice `NOASSERTION` y **no sondeé su fichero**. Dado que este pase midió **cuatro** causas distintas de `NOASSERTION`, dejarlo sin resolver es un hueco real, no un detalle.
+
+## Puerta 20 — las verticales del DEBER DE DEJAR MARCHAR AL CLIENTE (pase 46, 2026-12-08) — **VIGESIMOPRIMERA comprobación, y ROMPE la racha de veinte: la capa vertical de este plano es PERMISIVA-DOMINANTE, 7 de 9, justo un pase después de medir ONCE DE ONCE copyleft**
+
+La pregunta de este plano a la capa vertical es distinta de todas las anteriores. No es *«¿qué plataforma que el cliente ya tiene cubre el deber?»* sino **«¿A DÓNDE SE VA EL CLIENTE?»** — porque el art. 25(2)(c) dice que el destino del cambio puede ser **otro proveedor, las instalaciones propias del cliente, o el borrado**. La vertical de la Puerta 20 **es el destino**, no el origen.
+
+| Plataforma | Repo | Licencia | ★ | forks | Empuje | Qué es, y por qué está aquí |
+|---|---|---|---|---|---|---|
+| **Coolify** | [`coollabsio/coolify`](https://github.com/coollabsio/coolify) | **Apache-2.0** | **68.078** | 6.263 | 2026-12-08 | PaaS auto-alojado. **El techo de la capa y es PERMISIVO.** El destino «a mis propias instalaciones» del art. 25(2)(c) con experiencia de nube. |
+| **Nextcloud** | [`nextcloud/server`](https://github.com/nextcloud/server) | **AGPL-3.0** | 37.768 | 5.464 | 2026-12-08 | Destino del SaaS de archivos y colaboración. El caso de salida de SaaS mejor resuelto que existe. |
+| **Dokku** | [`dokku/dokku`](https://github.com/dokku/dokku) | **MIT** | 32.259 | 2.100 | 2026-12-08 | PaaS mínimo sobre un solo servidor. **La licencia más limpia de la capa.** |
+| **CapRover** | [`caprover/caprover`](https://github.com/caprover/caprover) | `NOASSERTION` | 15.210 | 1.020 | 2026-12-06 | PaaS con interfaz. ⚠️ **Badge sin resolver: NO lo propongas sin leer su fichero** (este pase midió SEIS causas de `NOASSERTION`). |
+| **OpenShift Origin** | [`openshift/origin`](https://github.com/openshift/origin) | **Apache-2.0** | 8.696 | 4.807 | 2026-12-08 | La distribución que la gran empresa reconoce. Destino creíble ante un comité de riesgos. |
+| **KubeVirt** | [`kubevirt/kubevirt`](https://github.com/kubevirt/kubevirt) | **Apache-2.0** | 7.288 | 2.054 | 2026-12-08 | **La pieza que nadie pone en estos planos y es la que decide el IaaS:** máquinas virtuales dentro de Kubernetes. Sin ella, «equivalencia funcional» del art. 30 no cubre lo que el cliente de verdad tiene corriendo. |
+| **OpenStack** | [`openstack/openstack`](https://github.com/openstack/openstack) | **Apache-2.0** | 6.088 | 1.628 | 2026-12-08 | IaaS completo. El único destino que replica el modelo de servicio del origen. |
+| **Harvester** | [`harvester/harvester`](https://github.com/harvester/harvester) | **Apache-2.0** | 5.262 | 459 | 2026-12-08 | HCI sobre Kubernetes. Destino de hierro propio con plano de control moderno. |
+| **CloudStack** | [`apache/cloudstack`](https://github.com/apache/cloudstack) | **Apache-2.0** | 3.147 | 1.435 | 2026-12-08 | IaaS de la Fundación Apache. Gobernanza de fundación, que es lo que pide un comité de riesgos. |
+
+**Licencias: Apache-2.0 ×6 · MIT ×1 · AGPL-3.0 ×1 · `NOASSERTION` ×1. PERMISIVAS: SIETE DE NUEVE. Suma: 183.796★. Nueve de nueve con empuje en los últimos tres días.**
+
+⇒ ***!!! **ROMPE LA RACHA Y LO HACE UN PASE DESPUÉS DE QUE LA RACHA SE MIDIERA EN SU PUNTO MÁS ALTO.** El pase 45 escribió «**ONCE de once copyleft, permisivas CERO**» y dedujo una frontera general: *lo que describe es permisivo, lo que gestiona es copyleft*. **Veinticuatro horas después, en el plano de al lado, la capa de plataforma sale 7 de 9 PERMISIVA.** ⇒ **La frontera del pase 45 NO era «describir contra gestionar»: era «quién tiene usuarios que pagan SOPORTE». El ITSM se vende con soporte, y por eso es copyleft; el PaaS y el IaaS abiertos se construyeron para que un HIPERESCALAR o un distribuidor los adoptara, y por eso son Apache. LA LICENCIA SIGUE AL MODELO DE NEGOCIO DEL FUNDADOR, NO A LA FUNCIÓN DEL SOFTWARE.*** !!!***
+
+🟢 **Y la consecuencia comercial es la más directa que esta KB ha podido escribir sobre una capa vertical:** en los diecinueve planos anteriores el aviso era *«el destino es copyleft, cuidado con contaminar el entregable»*. **Aquí, por primera vez, Globant puede construir y entregar el destino COMPLETO sin una sola obligación de reciprocidad** — Coolify, Dokku, OpenShift, KubeVirt, OpenStack, Harvester y CloudStack son Apache-2.0 o MIT. **El riesgo de licencia del plano no está en el destino: está en la HERRAMIENTA QUE DOCUMENTA EL VIAJE** (ver `offramp`, AGPL + términos por referencia, en `agents/top.md`).
+
+### 🔴 La ausencia que sí hay en esta capa, y es la que importa
+
+**Ninguna de las nueve plataformas sabe nada del deber.** Se midió: **cero** de las nueve menciona el Data Act, el art. 25 o el plazo de 2027 en su descripción. Son destinos excelentes y **no son herramientas de cumplimiento**.
+
+⇒ **El hueco vertical del plano, dicho en una frase: existe a dónde ir, existe con qué mover (`repos/foundations.md`, 387.572★ permisivos), y NO existe quién certifique que el viaje cumplió los plazos del art. 25.** Ese expediente son **5★ en todo el mundo**.
+
+### ⚠️ Lo que NO comprobé de esta capa, dicho en vez de rellenado
+
+- **No desplegué ninguna de las nueve**, ni probé un cambio real entre dos de ellas. La columna «destino creíble» es **lectura de documentación y de metadatos, no una migración ejecutada.**
+- **No leí en bytes el `LICENSE` de `caprover/caprover`** (15.210★, `NOASSERTION`). Es el mismo hueco que el pase 45 dejó abierto con OpenCTI y **ya van dos pases**; con las seis causas de `NOASSERTION` que este pase documenta, es barato y debería cerrarse.
+- **No medí si alguna ofrece «equivalencia funcional» en el sentido del art. 30**, que es una propiedad de PAREJAS origen-destino y no de una plataforma suelta. **Decir que KubeVirt «decide el IaaS» es un argumento de arquitectura, no una medición.**
+- **No censé el ecosistema de migración de ninguna de ellas** (operadores, *importers*), donde `cloudogu` demuestra que sí hay piezas.

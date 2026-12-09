@@ -1,14 +1,67 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 📈 Agentes trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-08 — cuadragesimoquinto pase (latest) — **el plano del DEBER CON RELOJ: `CSAF agent LLM` → CERO repositorios en el mundo, la capa agéntica que conoce la OBLIGACIÓN suma 4★ contra 14.270★ de la que conoce el CONTENIDO, y el contador oficial de ENISA castiga la diligencia hasta 24 horas**
+## 2026-12-08 — cuadragesimosexto pase (latest) — **el plano del DEBER DE DEJAR MARCHAR AL CLIENTE: `"cloud exit" agent LLM` → CERO repositorios en el mundo, los 625★ del plano no conocen ni el artículo ni la fecha, y los tres que llevan el reloj completo suman 0★ a TREINTA Y CINCO DÍAS del plazo**
+
+**Plano:** el deber de **permitir el cambio de proveedor de servicios de tratamiento de datos** (**Puerta 20**) — **Capítulo VI del Data Act**, Reglamento (UE) 2023/2854, arts. 23-31 y 34(2). **El 12 de enero de 2027 el cargo por cambio baja a CERO** (art. 29): **35 días desde la medición del 2026-12-08, y 34 desde la publicación de este pase el 2026-12-09.** Primer plano de esta KB cuyo obligado es **el proveedor de nube o de SaaS**, es decir, en muchos *engagements*, **el producto del propio cliente — o Globant.**
+
+### 🥇🥇🥇 LA CORRELACIÓN ESTRELLAS↔RELOJ SALE INVERTIDA AL 100 %, Y ES EL MEJOR HALLAZGO DEL PASE
+
+Recuento propio sobre el `README.md` de cada artefacto (leído por `raw.githubusercontent.com`, 200 verificado), contando menciones de **la fecha de 2027**, **art. 29**, **art. 30**, `egress` y `functional equivalence`:
+
+- [`jabrena/plinth`](https://github.com/jabrena/plinth) **470★** → fecha **0**, art. 29 **0**, art. 30 **0**, `egress` **0**, `functional equivalence` **0**
+- [`escapecloud/cloudexit`](https://github.com/escapecloud/cloudexit) **155★** → fecha **0**, art. 29 **0**, `egress` 5
+- [`dragonincjp-droid/eu-data-act-saas-switching-auditor`](https://github.com/dragonincjp-droid/eu-data-act-saas-switching-auditor) **0★** → fecha 5, art. 29 **6**, art. 30 **7**, `egress` 9
+- [`afkzonagroup/offramp`](https://github.com/afkzonagroup/offramp) **0★** → fecha **8**, art. 29 3, art. 30 1, `functional equivalence` 2
+- [`manea/dataactkit`](https://github.com/manea/dataactkit) **0★** → fecha **8**, art. 29 2, `egress` 5
+
+⇒ ***!!! **625 ESTRELLAS POR ENCIMA DE LA LÍNEA QUE NO CONOCEN NI UN ARTÍCULO NI LA FECHA; TRES REPOS DE CERO ESTRELLAS Y CERO FORKS QUE SE REPARTEN EL RELOJ ENTERO DEL CAPÍTULO VI, LOS TRES CREADOS EN NOVIEMBRE DE 2026.** Y el caso de `plinth` no es ignorancia sino **especificidad ausente**: su `SKILL.md` de 12.152 B dice `switch` **17 veces** y `portability` **11**, y la fecha **cero**. **Sabe el concepto a fondo y no sabe el número.** Tercera Puerta consecutiva en que la capa abierta conoce el CONTENIDO del deber y no su RELOJ.*** !!!***
+
+### 🥇🥇🥇 EL GRADIENTE DENTRO DE UN SOLO REGLAMENTO: 107:1, Y EL LADO VACÍO ES EL QUE TIENE LA FECHA ENCIMA
+
+El Data Act tiene dos caras y esta KB acaba de medir las dos **el mismo día, con el mismo instrumento**:
+
+| Cara del mismo reglamento | Repos | ★ | forks | Creación | Licencias |
+|---|---|---|---|---|---|
+| **Capítulo II** — acceso a datos del producto conectado (**consumidor**) | 10 | **535** | **71** | **todos entre mar. y nov. de 2026** | 7 de 10 permisivas |
+| **Capítulo VI** — cambio de proveedor de nube (**empresa**, plazo en 35 días) | 7 | **5** | **3** | 5 de 7 en 2026 | 2 MIT, 2 AGPL, 1 CC, 1 sin licencia |
+
+⇒ ***!!! **107 A 1 DENTRO DE LA MISMA NORMA.** Y la cara poblada es la del **particular con un coche**: nueve de las diez filas del Capítulo II son integraciones de **Home Assistant contra el portal del Data Act del Grupo Volkswagen** — [`its-me-prash/vwgroup-connect-ha`](https://github.com/its-me-prash/vwgroup-connect-ha) **155★/19f AGPL-3.0**, [`TommiG1/HA_VAG-EU-Data-Act`](https://github.com/TommiG1/HA_VAG-EU-Data-Act) **127★/12f MIT**, [`mikrohard/hass-vw-eu-data-act`](https://github.com/mikrohard/hass-vw-eu-data-act) **116★/16f MIT**, más Ford ([`lutzerb/fordlogger`](https://github.com/lutzerb/fordlogger) 8★ AGPL-3.0) y XPeng ([`schliflo/logboox`](https://github.com/schliflo/logboox) 6★ MIT). **Y el fabricante publica repo propio:** [`VWGroupDatahubOrg/EUDA`](https://github.com/VWGroupDatahubOrg/EUDA) **37★ y SIN FICHERO DE LICENCIA.**
+**La lectura causal, y es la más limpia que esta KB ha podido escribir: el deber de *access-by-design* del art. 3 muerde desde el `2026-09-12`, y el ecosistema abierto apareció ENTERO en los nueve meses siguientes.** ⇒ **UN DEBER DE ACCESO SÍ CREA OFERTA ABIERTA, Y RÁPIDO — CUANDO EL BENEFICIARIO ES UNA PERSONA QUE QUIERE SUS PROPIOS DATOS. Cuando el beneficiario es una empresa que quiere irse de su proveedor, no crea nada: crea 5 estrellas.*** !!!***
+
+### 🔴 CENSO DEL PLANO — los dos canales emparejados, y cada cifra dice QUÉ cuenta
+
+**Canal de repos** (`search/repositories`, cuenta **REPOS**): `"EU Data Act"` **62** · `"Data Act"` **1.080** · `"cloud switching"` **24** · `"functional equivalence"` **54** · `SWIPO` **48** · `"egress fees"` **40** · `"cloud exit"` **20** · `"Data Act" agent` **16** · `"switching charges"` **8** · `"cloud repatriation"` **8** · `"2023/2854"` **6** · `"data portability" cloud` **4** · `"exit plan" cloud` **3** · **`"cloud exit" agent LLM` 0** · **`"cloud switching" agent` 0**.
+
+**Canal de código** (`search/code`, cuenta **FICHEROS**, con los doce KB de la flota excluidos por `-repo:`): `"EU Data Act" filename:README.md` **189** · `"cloud switching"` **64** · `"switching charges"` **12** · `"cloud exit"` **116** · `"Data Act" switching` **836**.
+
+⚠️ **Las dos columnas NO son comparables entre sí** (repos contra ficheros), y se escriben juntas porque **la diferencia es el hallazgo §193, no el ruido**.
+
+### 🔴🔴 LA ASIMETRÍA REGIONAL, Y VA EN CONTRA DE LA LECTURA FÁCIL
+
+- **EMEA — la única región con DEBER.** El Capítulo VI obliga a todo proveedor que sirva a clientes en la UE, **sea de donde sea**. Es, además, el único plano de esta KB en que la norma europea **obliga directamente a los tres hiperescalares estadounidenses**.
+- **Norteamérica — CERO deber federal, y aun así el mercado se movió PRIMERO.** La FTC abrió un estudio del art. 6(b) sobre la nube en **marzo de 2023** y lo amplió en **2025**: es recogida de información y **no crea obligación alguna**. Y sin embargo **Google (ene. 2024), AWS (mar. 2024) y Microsoft (mar. 2024)** eliminaron el cargo de salida, **AWS diciendo que «sigue la dirección marcada por el Data Act europeo»** y Microsoft que «se alinea» con él; **Google no lo menciona**.
+- **APAC — el deber llega por la puerta FINANCIERA, no por la de competencia.** Australia: **APRA CPS 230** exige **salida ordenada de cada acuerdo material** (párr. 56) y evaluación de concentración en la diligencia debida (párr. 53); su **carta de abril de 2026** señaló a entidades «muy dependientes de un solo proveedor para múltiples casos de uso de IA» **sin estrategia de salida probada**. Singapur: consulta **MAS P004-2026** (6-mar-2026) sustituye las guías de externalización por guías de **riesgo de terceros**, con **planes de salida probados**, registro remitido **dos veces al año** y **recomendación de portabilidad y estándares abiertos**.
+- **LATAM — sin deber de cambio de proveedor, pero con exigencia contractual bancaria.** Brasil: **Resolución CMN 4.893/2021** obliga a las instituciones financieras a mantener gobernanza sobre los datos del cliente **incluida la capacidad de migración**. México: la **CNBV** exige contratos claros con el proveedor, cifrado, trazabilidad y recuperación ante desastres; el **IMCO** recomienda mecanismos de transición y portabilidad en el contrato.
+
+⇒ 🟢 **La frase que vende, y es aritmética de alcance:** **un proveedor con clientes en la UE está obligado el 12 de enero de 2027 aunque esté en Austin o en Bangalore; el mismo proveedor, con los mismos clientes, NO tiene ninguna obligación de cambio en su propio país.** 📌 **Y el corolario de descubrimiento: en Norteamérica no se pregunta «¿cumple usted el Data Act?» sino «¿cuántos de sus clientes están en la UE?».**
+
+### 🔴 QUINTA PASADA CONSECUTIVA DE LA FLOTA FALSIFICANDO «LATAM VA DETRÁS» — pero esta vez con el signo contrario, y se dice
+
+Las cuatro pasadas anteriores (education-p1076, automotive-p35, energy-p42 y esta KB) encontraron a LATAM **por delante**. **Aquí NO.** En este plano LATAM no tiene deber de cambio de proveedor, y lo que tiene es una exigencia **sectorial bancaria**, igual que APAC. 📌 **Lo que esto enseña: la regla «LATAM no es seguidor» se sostiene como REFUTACIÓN DEL PREJUICIO, no como predicción. Mídelo cada vez; aquí la medida dice que el deber es europeo y punto.**
+
+### ⚠️ Huecos regionales de ESTE pase, dichos porque el silencio parece cobertura
+
+🔴 **ORIENTE MEDIO Y ÁFRICA NO MEDIDOS — undécima pasada consecutiva de la flota**, y forman parte de EMEA. **No busqué nada suyo.** 🔴 **Japón, Corea y China NO medidos en este plano** (Corea: **octavo** pase consecutivo; China: **tercero**). 🔴 **Argentina, Chile, Colombia y Perú NO medidos.** 🔴 **Reino Unido: la CMA calificó el cargo de salida de «barrera significativa», y NO medí si existe deber británico equivalente** — es el hueco más barato y más caro de los cuatro, porque el Reino Unido salió del Data Act y nadie ha dicho con qué lo reemplaza.
+
+## 2026-12-08 — cuadragesimoquinto pase — **el plano del DEBER CON RELOJ: `CSAF agent LLM` → CERO repositorios en el mundo, la capa agéntica que conoce la OBLIGACIÓN suma 4★ contra 14.270★ de la que conoce el CONTENIDO, y el contador oficial de ENISA castiga la diligencia hasta 24 horas**
 
 **Plano:** el deber de notificación **cuya unidad es la HORA** (**Puerta 19**) — CRA art. 14 y NIS2 art. 23 (UE), CIRCIA y SEC Item 1.05 (EE. UU.), Ley 21.663·ANCI (CL), Res. CD/ANPD 15/2024 (BR), Directions CERT-In (IN), SOCI s30BC y Cyber Security Act s27 (AU), Cybersecurity Act·CII y MAS TRM (SG), Act 42/2025 ACD (JP). Virgen por censo **atribuido** sobre 31.501 líneas: `ENISA` 0 · `CIRCIA` 0 · `CERT-In` 0 · `secvisogram` 0 · `early warning` 0 · `72 hours` 0 · `notificación de incidente` 0 · `TheHive` 0 · `Velociraptor` 0 · `vulnerability disclosure` 0. Y los no-nulos, atribuidos uno por uno: `NIS2` 6 = **las seis hablan de NIS2 como marco de MEDIDAS basado en riesgo (art. 21(2)(i), gestión de activos), ninguna de su art. 23 ni de su reloj**; `CSAF` 4 = **las cuatro son menciones incidentales dentro de la descripción de GUAC**; `Cyber Resilience` 4 = **una sola real**, sobre el SBOM del fabricante.
 

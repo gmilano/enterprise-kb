@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 📡 Tendencias — Enterprise
@@ -4335,3 +4335,58 @@ La narrativa de esta KB —y de la industria— es que EMEA pone el estándar re
 Japón es el régimen más reciente del plano: la **Ley 42 de 2025** (defensa cibernética activa) tiene sus deberes de notificación vivos **desde el 2026-10-01**, obliga a reportar al ministro competente y al Primer Ministro, y su estándar es **«report promptly, detail in 30 days»**. **Una fuente lo contrasta expresamente: a diferencia del CRA o de NIS2, *no hay plazos de 24 ni de 72 horas*.** (⚠️ Las *«3 a 5 días»* que circulan son interpretación de fuente secundaria; la palabra del texto es *«promptly»*. Y la notificación de activos críticos existentes vence el **2027-03-31**, con una fuente que dice 2027-04-01 — **conflicto declarado, no resuelto**.)
 
 ⇒ **Esto refuta la lectura cómoda de que el mundo converge hacia plazos cada vez más cortos.** En 2026, con el ejemplo europeo delante, **un Estado del G7 eligió el estándar cualitativo**. ⇒ **La variable de diseño no es «cuántas horas»: es SI EL RÉGIMEN CUANTIFICA. Son tres estados, no un número** — y de ahí los tres valores de verdad de la `Receta 124`: `DUE`, `NO_CLOCK`, `NOT_IN_FORCE`. **Un sistema que modele el plazo como un entero no puede representar Japón ni los Estados Unidos, que son la primera y la cuarta economía del mundo.**
+
+## Puerta 20 — la tendencia del DEBER DE DEJAR MARCHAR AL CLIENTE (pase 46, 2026-12-08) — tendencias 113-118: el año en que la pregunta dejó de ser **«¿desde cuándo cuenta el plazo, y quién lo prueba?»** y pasó a ser **«¿y si el sujeto obligado soy yo porque le vendí el servicio, y el deber consiste en ayudarle a dejarme?»**
+
+### Tendencia 113 — El primer deber de esta KB cuyo cumplimiento consiste en PERDER AL CLIENTE
+
+En diecinueve Puertas, el deber siempre pedía **producir algo**: un aviso, un expediente, un certificado, un pasaporte, un cálculo. El Capítulo VI del Data Act pide **dejar de retener**. El art. 25(2)(c) dice que el destino del cambio puede ser otro proveedor, **las instalaciones propias del cliente** o **el borrado**; el art. 25(2)(g)-(h) exige una ventana de recuperación de **al menos 30 días naturales** y **después el borrado íntegro**; y el art. 29 ordena que desde el **12 de enero de 2027** todo eso sea **gratis**.
+
+⇒ **La consecuencia de incentivos es única en esta KB y hay que decirla en voz alta: el obligado no gana nada cumpliendo, y el que se beneficia ya se fue.** Ningún deber anterior tenía esta forma. **Por eso la oferta abierta del plano es de 5★: nadie construye gratis la herramienta que le facilita la fuga a su propio cliente, y el cliente que se va no vuelve a necesitarla.** 📌 **Regla de lectura de mercado: cuando el beneficiario del deber abandona la relación al ejercerlo, no esperes oferta del lado del obligado ni comunidad del lado del beneficiario. Espera CONSULTORÍA.**
+
+### Tendencia 114 — El mercado se adelantó TRES AÑOS al deber, y lo hizo con condiciones que el deber NO permite
+
+**Google (ene. 2024), AWS (mar. 2024) y Microsoft (mar. 2024)** eliminaron el cargo de transferencia de salida para quien se marcha. **AWS dijo expresamente que «sigue la dirección marcada por el Data Act europeo»**; Microsoft, que «se alinea» con él; **Google no lo mencionó.** Es el primer caso en esta KB de **precumplimiento voluntario de los tres actores dominantes antes de la fecha.**
+
+**Pero las condiciones publicadas no son las del reglamento, y la diferencia es exactamente el encargo:**
+
+| Dimensión | La exención de 2024, según fuentes secundarias | El art. 29 desde el 12-ene-2027 |
+|---|---|---|
+| ¿Hay que pedirla? | **Sí** — AWS por `AWS Support` | **No.** Es un derecho, no un trámite |
+| ¿Salida parcial? | **No** — AWS exige salir de todo o de un servicio; Azure exige **cancelar todas las suscripciones**; Google, migrar todas las cargas | **Sí.** El cambio de **un** servicio también es gratis |
+| ¿Exclusiones? | **Sí** — AWS excluye CloudFront y Direct Connect | El cargo por el cambio **no se permite** |
+| `egress` en paralelo (multinube) | `Data Transfer Essentials` de Google (10-sep-2025), **opt-in**, UE y Reino Unido | **Art. 34(2): a coste, y sigue siendo cobrable** |
+
+⇒ ***!!! **AQUÍ ESTÁ LA VENTA, Y ES UNA DIFERENCIA DE TRES CASILLAS: la exención comercial está condicionada a PEDIR PERMISO y a IRSE DEL TODO; el derecho del art. 29 no está condicionado a ninguna de las dos cosas. El 12 de enero de 2027, una salida PARCIAL y SIN TICKET tiene que ser gratis. Ninguna de las tres exenciones publicadas cubre ese caso.*** !!!*** ⚠️ **Todo este cuadro es de fuentes secundarias; las condiciones exactas hay que leerlas en las páginas de cada proveedor antes de usarlas con un cliente.**
+
+### Tendencia 115 — Dentro de un mismo reglamento, el lado del CONSUMIDOR tiene 107 veces más oferta abierta que el lado de la EMPRESA
+
+Medido el mismo día con el mismo instrumento: **Capítulo II** (acceso a datos del producto conectado) **10 repos, 535★, 71 forks, todos creados entre marzo y noviembre de 2026**; **Capítulo VI** (cambio de proveedor de nube) **7 repos, 5★, 3 forks**. **107 a 1.**
+
+Y la causa es visible: el art. 3 de *access-by-design* muerde desde el **12-sep-2026**, y **nueve de las diez filas del Capítulo II son integraciones de Home Assistant contra el portal del Data Act del Grupo Volkswagen**, más Ford y XPeng. **El fabricante incluso publica repo propio** (`VWGroupDatahubOrg/EUDA`, 37★, **sin fichero de licencia**).
+
+⇒ ***!!! **UN DEBER DE ACCESO SÍ GENERA ECOSISTEMA ABIERTO, Y EN MESES — CUANDO EL BENEFICIARIO ES UNA PERSONA QUE QUIERE SUS PROPIOS DATOS Y YA TIENE UN SITIO DONDE PONERLOS (Home Assistant). Cuando el beneficiario es un director de TI que quiere irse de su proveedor, el mismo reglamento genera CINCO ESTRELLAS. La variable no es la dificultad técnica ni la madurez de la norma: es si el beneficiario tiene una COMUNIDAD y un ANFITRIÓN donde enchufar el dato.*** !!!*** 📌 **Pregunta transferible a las once industrias: ¿tiene el beneficiario de este deber un sitio donde enchufar lo que el deber le entrega? Si no lo tiene, no habrá oferta abierta por mucha norma que haya.**
+
+### Tendencia 116 — La capa agéntica del *enterprise* está construida entera del lado de QUEDARSE
+
+Censo propio, `search/repositories`, 2026-12-08: `kubernetes mcp server` **895** · `terraform mcp server` **400** · `aws cost mcp` **146** · `finops mcp server` **138** ⇒ **1.579 repositorios que saben OPERAR la nube y COBRARLA.** Frente a ellos: `"cloud migration" mcp` **7** · `"cloud migration" agent LLM` **3** · **`"cloud exit" agent LLM` 0** · **`"cloud switching" agent` 0**.
+
+Y el único servidor MCP del deber que existe en el mundo es [`dragonincjp-droid/eu-data-act-saas-switching-auditor`](https://github.com/dragonincjp-droid/eu-data-act-saas-switching-auditor) — **MIT, 0★, creado el 25-nov-2026**, con 36 SDK con huella digital y 6 reglas estatutarias, alojado en Apify.
+
+⇒ **La frase: la capa agéntica puede encender la nube y facturarla, y no puede salir de ella.** 📌 **Y es una oportunidad de catálogo, no de investigación: hay 1.579 piezas de las que partir y un hueco de una.**
+
+### Tendencia 117 — El deber es europeo, el obligado es americano, y en su propio país no tiene obligación ninguna
+
+El Capítulo VI obliga a **todo** proveedor que sirva a clientes en la UE, **cualquiera que sea su domicilio**. En **Norteamérica no hay deber federal de cambio de proveedor**: la FTC abrió un estudio del **art. 6(b)** sobre prácticas de la nube en **marzo de 2023** y lo amplió en **2025** — y un estudio del 6(b) **recoge información y no crea obligaciones**. En **APAC** el deber llega por la puerta financiera (**APRA CPS 230**, salida ordenada de cada acuerdo material; consulta **MAS P004-2026**, planes de salida probados y registro semestral). En **LATAM**, por la puerta bancaria (**CMN 4.893/2021** en Brasil, lineamientos de la **CNBV** en México).
+
+⇒ **Cuatro regiones, cuatro naturalezas jurídicas del mismo riesgo: derecho de competencia y datos (UE), estudio sin obligación (EE. UU.), riesgo operacional prudencial (AU/SG), requisito contractual sectorial (BR/MX).** 📌 **Corolario de descubrimiento, y cambia la primera pregunta de la reunión: en la UE se pregunta «¿cumple usted el art. 25?»; en Norteamérica se pregunta «¿cuántos de sus clientes están en la UE?»; en APAC y LATAM, «¿es usted proveedor de una entidad financiera regulada?». Las tres preguntas sirven para vender el mismo entregable.**
+
+### Tendencia 118 — El sustrato está COMPLETO y es PERMISIVO, así que por primera vez el entregable no es software: es la PRUEBA
+
+Diez repos fundacionales del plano, **387.572★, 9 de 10 permisivas o débilmente copyleft, 9 de 10 con empuje de hoy** (`kubernetes` 129.005★ Apache-2.0, `rclone` 61.637★ MIT, `duckdb` 43.882★ MIT, `opentofu` 31.127★ MPL-2.0, `crossplane` 12.307★ Apache-2.0, `skypilot` 10.943★ Apache-2.0, `velero-io/velero` 10.403★ Apache-2.0, `iceberg` 9.474★ Apache-2.0…). Y la capa de **destino** sale **7 de 9 permisiva** (`coolify` 68.078★ Apache-2.0, `dokku` 32.259★ MIT, OpenStack, KubeVirt, Harvester, CloudStack, OpenShift).
+
+**Es la primera vez en 46 pases que un plano de esta KB tiene el sustrato Y el destino resueltos, maduros y sin obligación de reciprocidad.**
+
+⇒ ***!!! **Y ROMPE UNA RACHA DE VEINTE COMPROBACIONES QUE ESTA MISMA KB ACABABA DE ANCLAR UN PASE ANTES.** El pase 45 midió **once de once copyleft** en su capa vertical y dedujo una frontera: *lo que describe es permisivo, lo que gestiona es copyleft*. Veinticuatro horas después, en el plano de al lado, la capa de plataforma sale **siete de nueve permisiva**. **La frontera verdadera no era «describir contra gestionar»: era QUIÉN TIENE USUARIOS QUE PAGAN SOPORTE. El ITSM se vende con soporte y es copyleft; el PaaS/IaaS abierto se escribió para que lo adoptara un distribuidor o un hiperescalar, y es Apache. LA LICENCIA SIGUE AL MODELO DE NEGOCIO DEL FUNDADOR, NO A LA FUNCIÓN DEL SOFTWARE.*** !!!***
+
+🟢 **Conclusión operativa del plano:** existe a dónde ir, existe con qué mover, y **no existe quién certifique que el viaje cumplió los plazos del art. 25.** Eso son **5★ en todo el mundo** y es, exactamente, el entregable.

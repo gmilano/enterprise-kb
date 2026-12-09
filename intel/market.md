@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 🗺️ Mapa de mercado — Enterprise
@@ -69,6 +69,28 @@ updated: 2026-12-08
 > contradice los blogs que siguen diciendo agosto-2026; (2) el **52% de software no licenciado en
 > LATAM** atribuido a la BSA Global Software Survey pero **leído en la web de un despacho**, sin año
 > de edición confirmable.
+
+> ### ⚠️ Advertencia de grado de fuente — pase 46 (2026-12-08/09), plano del deber de dejar marchar al cliente
+>
+> **NO SE LEYÓ NI UN TEXTO REGULATORIO PRIMARIO EN ESTE PASE. VIGESIMOSÉPTIMA PASADA CONSECUTIVA DE LA FLOTA.**
+> Verificado con `curl` en este pase: **`eur-lex.europa.eu` devuelve HTTP 000 incluso para la URL exacta de
+> `CELEX:32023R2854`**, y `digital-strategy.ec.europa.eu` igual. `raw.githubusercontent.com` **sí** resuelve (200),
+> y por eso **licencias, bytes, palabras, `sha256`, estrellas, forks y fechas de empuje son de PRIMERA MANO**,
+> mientras **todo artículo, plazo, cifra y cita legal de este plano es de GRADO SECUNDARIO**.
+>
+> ⚠️ **Y el grado es peor de lo habitual en un punto concreto que hay que saber antes de usar este fichero:** la
+> tabla artículo-por-artículo del Capítulo VI que sostiene la sección de EMEA **procede del `README.md` de un
+> repositorio de CERO estrellas** (`afkzonagroup/offramp`). Concuerda con las búsquedas web en todo lo
+> comprobable, pero es un tercero sin revisión. **Es la afirmación más cara del pase (`2046-G2`).**
+>
+> Donde las fuentes discrepan **se imprime la discrepancia en vez de resolverla**: el estado del mandato del
+> Consejo sobre el *Digital Omnibus* (**21-oct-2026 acordado** frente a **Coreper fracasado el 7-oct y sin
+> mandato al 12-oct**), y las fechas de entrada en vigor de **APRA CPS 230** (**1-jul-2025 con enmiendas en
+> 2026** frente a **1-jul-2026**).
+>
+> 🕛 **Nota de calendario:** este pase se ejecutó cruzando la medianoche UTC. **Todas las mediciones propias
+> llevan fecha `2026-12-08`, que es cuando se tomaron**; la publicación es del `2026-12-09`. El plazo del
+> art. 29 (**12-ene-2027**) queda a **35 días de la medición y 34 de la publicación**.
 ## The 2026 frame in one paragraph
 
 Enterprise AI spend is real and large — Menlo Ventures puts enterprise AI deployment
@@ -1571,6 +1593,18 @@ Ninguna de las dos magnitudes es descubrible desde el equipo. Por eso **`ISO/IEC
 
 ⚠️ **Declarado y no medido en NA:** no leí el texto de CIRCIA ni el expediente de la OMB (`congress.gov`, `govinfo.gov` y `reginfo.gov` **no están habilitados en esta sesión**); no medí los plazos de **NCUA ni NYDFS** más allá de su existencia; y **no medí Canadá ni México en este bloque** (México va en LATAM).
 
+
+### 🔵 El deber de dejar marchar al cliente — North America (added 2026-12-08, pase 46)
+
+**No hay deber federal de cambio de proveedor de nube, y aun así los tres obligados del plano europeo son americanos.** La **FTC** abrió un **Request for Information** sobre las prácticas de los proveedores de nube en **marzo de 2023** y, según fuentes secundarias, **amplió la indagación en 2025** tras quejas de empresas tecnológicas por facturación opaca y bloqueo técnico; se describe como ejercicio del **art. 6(b)** de la *FTC Act*. ⚠️ **Un estudio del 6(b) recoge información y NO crea obligación**: esto es análisis propio de la naturaleza del instrumento, y **ninguna fuente de este pase afirma expresamente «no hay deber federal»** — se infiere de que nadie describe uno.
+
+**Lo que sí ocurrió, y es lo más interesante de la región:** **Google (enero de 2024), AWS (marzo de 2024) y Microsoft (marzo de 2024)** eliminaron el cargo de transferencia de salida para los clientes que se marchan. **AWS declaró que su exención «sigue la dirección marcada por el Data Act europeo»** y Microsoft que «se alinea» con él; **Google no mencionó el Data Act.** El **10 de septiembre de 2025** Google lanzó **`Data Transfer Essentials`** para tráfico multinube cualificado de clientes de la UE y del Reino Unido, **opt-in**, con el resto del tráfico a tarifa normal.
+
+🔴 **Y aquí está la asimetría que vende, porque son tres casillas y no una:** según las descripciones publicadas, **AWS** exige **solicitud por `AWS Support`** y salir de todo o de un servicio, y **excluye CloudFront y Direct Connect**; **Azure** exige **cancelar todas las suscripciones**; **Google** exige migrar todas las cargas del servicio. ⇒ ***!!! **LA EXENCIÓN COMERCIAL ESTÁ CONDICIONADA A PEDIR PERMISO Y A IRSE DEL TODO. EL ART. 29 NO ESTÁ CONDICIONADO A NINGUNA DE LAS DOS COSAS: DESDE EL 12-ENE-2027 UNA SALIDA **PARCIAL** Y **SIN TICKET** TIENE QUE SER GRATIS. Ninguna de las tres exenciones publicadas cubre ese caso.*** !!!***
+
+🟢 **Oportunidad para Globant en Norteamérica, y no es una venta de cumplimiento:** el comprador no compra cumplimiento porque **no tiene deber**; compra **acceso a mercado y riesgo contractual**. **La pregunta de entrada no es «¿cumple usted el Data Act?» sino «¿cuántos de sus clientes están en la UE?»** — porque el Capítulo VI obliga a todo proveedor que les sirva, esté en Austin o en Bangalore. **El entregable es la `Receta 130`** (auditoría de las tres exenciones contra el art. 29) **y después la `Receta 129`.** Añádase que **CloudFront y Direct Connect quedan fuera de la exención de AWS**, lo que convierte una red de distribución de contenidos en un coste de salida no cubierto.
+
+⚠️ **Canadá: NO MEDIDO en este plano.** No busqué nada de la OSFI ni del régimen federal de privacidad. **Es hueco de este pase, no ausencia del mundo**, y lleva varios pases de la flota nominado sin pagarse.
 ### EMEA
 
 - **Regulatory shape: one regime, and the deadline moved.** The **Digital Omnibus on AI,
@@ -3249,6 +3283,36 @@ Y el resto: **Polonia** con medidas parciales en vigor; **Irlanda** notificó fo
 
 ⚠️ **Declarado y no medido en EMEA:** **ningún texto normativo primario leído** — `eur-lex.europa.eu` y los dominios de la Comisión **no están habilitados en esta sesión** (vigesimosexta pasada consecutiva de la flota con este límite). Sin leer: el Reglamento 2024/2847, la Directiva NIS2, la FAQ de ENISA, el *Bill* británico y las leyes nacionales de transposición. **Oriente Medio y África, que son parte de EMEA, NO SE MIDIERON: no busqué nada suyo** (ver `1079-G5`).
 
+
+### 🔵 El deber de dejar marchar al cliente — EMEA (added 2026-12-08, pase 46)
+
+**Es la única región del mundo con un deber general de cambio de proveedor, y la fecha está a 35 días de la medición del 2026-12-08 (34 de la publicación del 2026-12-09).** **Capítulo VI del Data Act**, Reglamento (UE) 2023/2854, **aplicable desde el 12-sep-2025** (art. 50), con el escalón que manda el **12 de enero de 2027**.
+
+**Los plazos del régimen, atribuidos uno a uno.** ⚠️ **TODOS proceden de la tabla artículo-por-artículo del `README.md` de [`afkzonagroup/offramp`](https://github.com/afkzonagroup/offramp) (0★) y de resúmenes de despachos y blogs de proveedor, CRUZADOS entre sí pero NO LEÍDOS EN EUR-LEX, que devolvió HTTP 000 en este pase:**
+
+| Provisión | Regla | Fuente |
+|---|---|---|
+| **Art. 29** | Cargos de cambio reducidos a los **costes directamente vinculados** hasta el **11-ene-2027**; **NINGUNO desde el 12-ene-2027**, `egress` del cambio incluido | coincidencia de todas las fuentes |
+| **Art. 25(2)(d)** | Preaviso de **2 meses como máximo** | tabla de `offramp` |
+| **Art. 25(2)(a)** | Período transitorio de **30 días naturales como máximo**, tras el preaviso | tabla de `offramp`, coincide con resúmenes |
+| **Art. 25(4)** | Aviso de **inviabilidad técnica en 14 días hábiles**; período alternativo de **7 meses como máximo** | tabla de `offramp`, **sin cruzar** |
+| **Art. 25(5)** | El cliente puede **extender una vez** | tabla de `offramp`, **sin cruzar** |
+| **Art. 25(2)(g),(h)** | Recuperación durante **≥30 días naturales** y **borrado íntegro e irreversible** después | coincidencia de varias fuentes |
+| **Art. 30(1)** | **Equivalencia funcional sólo para IaaS** (recital 86); PaaS y SaaS quedan con interfaces abiertas y exportación legible por máquina | coincidencia de varias fuentes |
+| **Art. 31** | **Fuera de alcance** los servicios hechos a medida para un solo cliente y los no productivos | dos fuentes |
+| **Art. 34(2)** | `egress` del uso **en paralelo** (multinube): **a coste, y sigue siendo cobrable después de 2027** | dos fuentes, con matices distintos |
+
+🔴🔴 **CONFLICTO DE FUENTE QUE SE IMPRIME EN VEZ DE RESOLVERSE — la reforma está EN VUELO.** El *Digital Omnibus* (propuesta de la Comisión de **19-nov-2025**, `COM(2025)837`) reescribe partes del Data Act. **Sobre el mandato del Consejo las fuentes se contradicen de frente:** varias dicen que **se acordó el 21-oct-2026** y que **Coreper lo aprobó**; otra dice que **Coreper FRACASÓ el 7-oct-2026**, volvió a reunirse el **11-oct** y que **al 12-oct-2026 no había mandato confirmado públicamente**. **No lo resuelvo.** Lo que **sí** coincide en todas: el *Omnibus* **NO toca la prohibición del cargo**, y una fuente única añade que **exoneraría de las disposiciones de cambio al PaaS y SaaS de pymes y empresas de mediana capitalización con contratos anteriores al 12-sep-2025**. 📌 **Regla de uso: en una conversación de cliente, cita la prohibición del cargo y NADA MÁS del Omnibus.**
+
+**`SWIPO`, el antecedente voluntario, está prácticamente muerto como señal.** Los dos códigos de conducta (IaaS y SaaS) nacieron bajo el art. 6 del Reglamento de libre circulación de datos no personales; un estudio publicado por la Comisión en **2022** les encontró **«carencias significativas»** desde el punto de vista jurídico. Google Cloud declara adhesión anual. ⚠️ **Ninguna fuente de este pase establece si los códigos siguen activos ni cómo conviven con el Data Act: hueco declarado.** 🔴 **Y es inmedible en GitHub: `SWIPO` da 48 repos y 9.792 ficheros, y CERO son el código de conducta** (ver `repos/trending.md`).
+
+**Lo adyacente que sí obliga y que el cliente ya tiene en el radar:** **DORA** (Reg. 2022/2554) exige planes de salida a las entidades financieras, y **el descargo de [`counselos/eu-data-act`](https://github.com/counselos/eu-data-act) es explícito en que el Data Act NO desplaza la *lex specialis*** de DORA, NIS2, el AI Act, el Reg. 2018/858 (vehículos) ni el Reg. 2017/745 (dispositivos médicos). **Reino Unido:** la **CMA** calificó el cargo de salida de **«barrera significativa»** para cambiar de proveedor o usar multinube. 🔴 **NO MEDÍ si existe deber británico equivalente tras la salida de la UE: es el hueco más barato y más caro de la región.**
+
+**La oferta abierta de origen europeo del plano, medida:** [`cloudogu/ces-importer`](https://github.com/cloudogu/ces-importer) y [`cloudogu/ces-exporter`](https://github.com/cloudogu/ces-exporter) (**AGPL-3.0, 13★ y 11★, los dos con empuje del 2026-12-08**), de origen **alemán**, son **el único orquestador de migración entre nubes que se describe como tal**. Y el techo del sustrato de salida, [`escapecloud/cloudexit`](https://github.com/escapecloud/cloudexit) (**155★, AGPL-3.0**), **no menciona ni el art. 29 ni la fecha.**
+
+🟢 **Oportunidad para Globant en EMEA:** es la región donde el deber es **exigible y fechado**, y donde el obligado puede ser **el producto del propio cliente**. **Entregable: `Receta 129` (el expediente del cambio) y `Receta 131` (al lado del ITSM, nunca dentro).** ⚠️ **Advertencia de arquitectura: las tres piezas europeas del plano son AGPL, así que la pieza que Globant entregue tiene que ser propia o estar separada por API.**
+
+⛔ **ORIENTE MEDIO Y ÁFRICA NO MEDIDOS — UNDÉCIMA PASADA CONSECUTIVA DE LA FLOTA, y forman parte de esta región. No busqué nada suyo: es un hueco mío, no una ausencia del mundo.**
 ### APAC
 
 - **Regulatory shape: diverging, and binding in several markets.** South Korea's **AI Basic
@@ -4828,6 +4892,20 @@ Lo que sí se ubicó, todo de grado secundario y **todo del eje de IA, no del ej
 
 ⚠️ **Declarado y no medido en APAC:** **Corea y China no se midieron** (la consulta sobre Corea devolvió cero resultados útiles; la deuda de consultas en **coreano va por séptimo pase consecutivo** y la de **chino por segundo**). **Tampoco se midieron Taiwán, Nueva Zelanda, Indonesia, Malasia, Vietnam ni Tailandia.** No se leyó ningún texto primario: ni el *Cybersecurity Act* singapurense, ni las *Directions* de CERT-In, ni el SOCI Act, ni la Ley 42/2025 japonesa (`imda.gov.sg` y los dominios de gobierno japoneses **no están habilitados**).
 
+
+### 🔵 El deber de dejar marchar al cliente — APAC (added 2026-12-08, pase 46)
+
+**En APAC no hay deber general de cambio de proveedor: el deber llega por la puerta PRUDENCIAL, y el entregable se llama distinto.** Lo que el supervisor pide no es *poder* salir, es **haber probado la salida**.
+
+**Australia — APRA CPS 230.** Según resúmenes de este pase: el párr. **53** exige evaluar la **concentración** como parte de la diligencia debida de cada acuerdo material, y el párr. **56** exige **salida ordenada disponible para cada acuerdo material**, con la política de gestión de proveedores cubriendo sustitución y salida. El **Plan Corporativo 2026-27 de APRA** eleva las plataformas tecnológicas comunes y los proveedores de servicios materiales de **cuestión de externalización de entidad** a **riesgo de concentración sistémico**, y APRA pretende **formalizar la recogida de datos** sobre ellos. Una **carta de APRA de abril de 2026** señaló a entidades «muy dependientes de un solo proveedor para múltiples casos de uso de IA» **sin estrategia de salida o sustitución probada**. 🔴 **CONFLICTO DE FECHA QUE NO RESUELVO:** una fuente dice **vigente desde el 1-jul-2025 con enmiendas desde el 1-jul-2026**; otra describe el marco **en vigor desde el 1-jul-2026**. **Confírmese en el texto de APRA antes de citarlo a un cliente.**
+
+**Singapur — MAS, y es consulta, no norma.** El documento **P004-2026** propone **sustituir las guías de externalización por guías de gestión de riesgo de terceros**, extendiendo las reglas a **todo servicio de tercero**, manteniendo la responsabilidad en el consejo de la entidad, y exigiendo **planes de salida probados** y un **registro remitido a MAS dos veces al año**. El borrador **trata la nube como externalización** y, según una fuente, **recomienda portabilidad y estándares abiertos**. ⚠️ **Consultado el 6-mar-2026 y NO definitivo.**
+
+**Contexto de adopción de la región, para dimensionar al comprador:** Forrester sitúa a **Singapur, Australia, Nueva Zelanda y Corea del Sur por delante de la mayoría de países norteamericanos y europeos** en adopción empresarial de IA; el *CIO Playbook* de Lenovo da **96 % de organizaciones de APAC planeando aumentar su inversión en IA alrededor de un 15 % en 2026**; IDC describe la gobernanza unificada de IA pasando de opcional a obligatoria. **La soberanía del dato y los requisitos de transferencia transfronteriza están moldeando la arquitectura**, lo que empuja en la misma dirección que este plano. ⚠️ **Todas estas cifras son de consultora o de proveedor, autodeclaradas y no verificadas.**
+
+🟢 **Oportunidad para Globant en APAC, y es la de mejor margen del pase porque el comprador YA TIENE PRESUPUESTO:** **`Receta 133`** — vender la **prueba de salida ejecutada** al proveedor de una entidad financiera regulada. **El comprador no es el proveedor: es el banco que se lo exige a su proveedor.** Y el artefacto es **el mismo** que cierra el art. 25 europeo, así que se construye una vez y se vende en dos regiones.
+
+⛔ **HUECOS DECLARADOS Y SON MAYORÍA DE LA REGIÓN: JAPÓN, COREA Y CHINA NO MEDIDOS EN ESTE PLANO.** Corea: **octavo pase consecutivo** de deuda de consultas en coreano. China: **tercero**. **Tampoco se midieron Taiwán, India, Nueva Zelanda ni el sudeste asiático**, y la búsqueda de este pase sobre el regulador japonés **devolvió explícitamente NADA sobre Japón** (ni FSA ni expectativas de salida de nube), lo que se escribe aquí porque **una búsqueda vacía es información y el silencio parece cobertura.** 📌 **La receta que `energy` 33 dejó probada y que este pase NO aplicó: consultar en el idioma local con el NOMBRE DEL INSTRUMENTO, no con el acrónimo inglés.**
 ### LATAM
 
 - **Regulatory shape: fragmented, privacy law is the real gate.** **Peru enacted the
@@ -6705,6 +6783,24 @@ Diez, y se escriben porque **un hueco declarado es información y el silencio pa
 
 🟢 **Confirmado por tercera vez el canal de verificación de URL de `1078-R1`:** `git ls-remote --exit-code <url> HEAD` verificó **47 URLs vivas y 3 controles negativos muertos** sin un solo falso positivo, mientras el fleet prompt sigue recomendando `curl -sI`, que en esta sesión devuelve 403 para GitHub.
 
+
+### 🔵 El deber de dejar marchar al cliente — LATAM (added 2026-12-08, pase 46)
+
+**No se encontró en LATAM ningún deber general de cambio de proveedor de nube equivalente al Capítulo VI. Lo que hay es exigencia CONTRACTUAL por vía bancaria, y se dice en vez de rellenarse.**
+
+**Brasil.** Fuentes de este pase atribuyen a la **Resolución CMN 4.893/2021** la obligación de que las instituciones financieras mantengan **gobernanza sobre los datos del cliente, incluida la capacidad de migración**, y describen que para las entidades sujetas a regulación del **CMN** el plan de salida **funciona como requisito contractual aprobado por el Banco Central**. Una fuente añade la buena práctica contractual de que **el proveedor transfiera los datos antes de borrarlos, y que el borrado sólo ocurra tras confirmar la recepción íntegra** — que es, materialmente, el art. 25(2)(g)-(h) europeo escrito como cláusula.
+
+**México.** La **CNBV** tiene lineamientos sobre **dónde y cómo almacenar los datos**, y exige **contratos claros con el proveedor, cifrado, trazabilidad y recuperación ante desastres**. Un estudio del **IMCO** sobre cómputo en la nube recomienda incluir en los contratos **mecanismos de transición y portabilidad** y **planes de terminación del servicio**.
+
+⚠️⚠️ **GRADO DE FUENTE, DICHO SIN ADORNO: las dos referencias anteriores proceden de BLOGS SECTORIALES y de un estudio de centro de análisis, NO de `bcb.gov.br` ni de `cnbv.gob.mx`, que no se alcanzaron. Ninguna búsqueda de este pase devolvió cambios de 2026 en la regulación de nube de ninguno de los dos países.** No se deben poner en un documento de cliente sin verificar.
+
+**Contexto regional, para dimensionar:** RSM encuentra que **alrededor del 40 %** de las organizaciones de la región ya implementan soluciones de IA y que **menos de una de cada cinco tiene marcos formales de gobernanza de IA**; el BID describe la adopción como **temprana pero acelerando**; el WEF y McKinsey estiman **1,9-2,3 % anual de productividad** y **1,1-1,7 billones de USD** de valor adicional. **Y el dato de brecha: la región captó 8.200 millones de USD de los 190.000 millones de inversión privada mundial en IA en 2025.** ⚠️ **Cifras de consultora y de banca de desarrollo, no verificadas independientemente.**
+
+🟢 **Oportunidad para Globant en LATAM, y es deliberadamente modesta porque no hay norma que la empuje:** **`Receta 134`** — un **memo de cláusula** que traduzca los cinco plazos del art. 25 a lenguaje contractual y se ofrezca como **anexo de migración**. Es entregable de abogado con apoyo técnico, es barato, **no necesita que exista norma local**, y **abre la conversación de la `Receta 129` en las filiales del cliente que sí sirven a la UE** — que es la vía realista: **muchas cuentas LATAM de Globant tienen clientes europeos, y el Capítulo VI obliga por el domicilio DEL CLIENTE, no por el del proveedor.**
+
+🔴 **Y aquí esta KB CORRIGE SU PROPIO SESGO RECIENTE, en la dirección incómoda.** Las cuatro pasadas anteriores de la flota (education-p1076, automotive-p35, energy-p42 y esta KB) encontraron a **LATAM por DELANTE** y dejaron escrito «deja de cotizarlo como seguidor». **En este plano NO va por delante: no hay deber, y lo que hay es sectorial bancario igual que en APAC.** 📌 **La lección correcta es de método, no de geografía: «LATAM no es seguidor» vale como REFUTACIÓN DEL PREJUICIO, no como PREDICCIÓN. Se mide cada vez. Aquí la medida dice que el deber es europeo y punto.**
+
+⛔ **HUECOS DECLARADOS: ARGENTINA, CHILE, COLOMBIA, PERÚ, URUGUAY Y CENTROAMÉRICA NO MEDIDOS en este plano.** **Brasil y México NO se presentan como «LATAM»**: son dos países con regulación bancaria de nube, no la región. **Tampoco se buscó oferta abierta de origen latinoamericano en este plano** — cero repos de la región entre las 14 filas del censo, **y eso es un hueco de búsqueda, no un resultado.**
 ## Posicionamiento Globant
 
 - **Assets in hand.** Multi-year **Anthropic alliance (30 Jun 2026)** with Claude-powered
@@ -6934,3 +7030,63 @@ A diferencia del pase 37 —donde existían dos cifras de mercado con alcances d
 ⇒ **Posicionamiento de Globant en una frase:** no competir en detección ni en SOAR, que están saturados y bien servidos; **vender el EXPEDIENTE DEL PLAZO** — el sello de consciencia (`Receta 125`), el resolutor multi-reloj parametrizado (`124`, ejecutado en este pase) y el memo de alcance allí donde el deber no existe (`128`). **Diseñado contra el reloj de una hora de Singapur, sirve en las trece.**
 
 ⚠️ **Cautela sobre todas las cifras de este bloque:** **ninguna proviene de un texto normativo ni de un informe primario leído en este pase.** Las de adopción de IA son de encuestas de proveedor y consultora (IDC, Gartner, Deloitte, RSM, Forrester, Veeam, Lenovo), **autodeclaradas y no verificadas independientemente**; las regulatorias son de despachos y de blogs de cumplimiento. **El recuento de repositorios y las estrellas sí son medición propia por la API de GitHub del 2026-12-08.**
+
+
+### Mapa de actores y dimensión del mercado del deber de dejar marchar al cliente — **el plano NO TIENE CIFRA PROPIA, y por QUINTA vez; pero aquí, por primera vez, el tamaño del mercado se puede ACOTAR POR ABAJO con un dato público** (cuadragesimosexto pase, 2026-12-08)
+
+**Lo que se buscó y no hay:** ninguna fuente de este pase dimensiona el gasto en *cumplimiento del Capítulo VI del Data Act* ni en *portabilidad de nube* como segmento. **Quinta vez que esta KB encuentra un deber sin cifra de sub-segmento** (impuesto mínimo global, arrendamientos, aviso de licitación, deber con reloj).
+
+**Pero esta vez la ausencia tiene una cota inferior pública, y es la cifra más útil del bloque:** los tres hiperescalares **renunciaron voluntariamente al cargo de salida en 2024**. **Nadie regala un ingreso que no le cueste nada regalar, y nadie regala uno grande sin presión**; que las tres lo hicieran en un plazo de diez semanas, y que **dos de las tres citaran el Data Act europeo al hacerlo**, acota el valor que ellos mismos asignaban al bloqueo. ⚠️ **No tengo la cifra: tengo el acto. Dígase así y no se invente el número.**
+
+**Lo que sí se puede dimensionar, y son números de OBLIGADOS y de BARRERA, no de gasto:**
+
+| Magnitud | Valor | Fuente / cautela |
+|---|---|---|
+| Fecha en que el cargo de cambio llega a cero | **2026-12-08 + 35 días = 2027-01-12** | coincidencia de todas las fuentes del pase |
+| Coste de salida que el regulador británico consideró disuasorio | **desde 0,085 USD/GB** | CMA vía fuente secundaria |
+| Precio de `egress` de S3 citado como motor de coste | **desde 0,09 USD/GB** | repo universitario, secundario |
+| Organizaciones que ponen la portabilidad de cargas en su top-3 | **78 %** | Flexera 2026 **citado por un proveedor**, no leído en origen |
+| Organizaciones con arquitectura realmente agnóstica de proveedor | **22 %** | ídem — **y la brecha 78/22 ES el mercado** |
+| Estados de la UE alcanzados por el Capítulo VI | **27**, y todo proveedor que les sirva, **sea de donde sea** | lectura del ámbito, no cifra de fuente |
+| Repos del mundo que conocen el art. 29 **y** la fecha | **3**, que suman **0★** y **0 forks** | censo propio por API, 2026-12-08 |
+| Repos del mundo de operación y coste de nube vía MCP | **1.579**, techos de 895 y 400 | ídem |
+| Estrellas del Capítulo II frente al Capítulo VI | **535 contra 5** | ídem |
+
+### El mapa de actores
+
+- **Los obligados son los proveedores, y los tres mayores son americanos.** AWS, Microsoft y Google **ya se precumplieron parcialmente en 2024**, con condiciones (ticket, salida total, exclusiones) **que el art. 29 no permite**. **Quien integre contra ellos no compite con ellos: documenta la diferencia.**
+- **El regulador europeo como autor de la fecha, no como operador.** A diferencia de la Puerta 19 —donde ENISA **operaba** el canal—, aquí **la Comisión no provee sistema alguno**: no hay portal, no hay esquema oficial, no hay registro. **Por eso el plano no tiene producto: no tiene canal que programar.**
+- **El Estado como financiador: AUSENTE, y es la primera vez en tres Puertas.** En la 18 y la 19 el utillaje permisivo del deber europeo lo pagaba un Estado (BSI, CERT/CC, UKGovernmentBEIS). **Aquí no hay ni un repo de origen público en las 14 filas.** ⇒ **El deber que obliga a los hiperescalares es el único que ningún Estado ha instrumentado en abierto.**
+- **El fabricante de automóvil como proveedor de datos, y es el actor sorpresa del plano.** El **Grupo Volkswagen** publica repo propio (`VWGroupDatahubOrg/EUDA`, **37★, sin licencia**) y a su alrededor hay **535★ de integraciones de terceros**. Ford y XPeng también aparecen. **Son el Capítulo II, no el VI — pero demuestran que, cuando el obligado abre un portal, el ecosistema llega en meses.**
+- **Los proveedores del sustrato, que tienen todo lo necesario y no venden cumplimiento:** `kubernetes` (129.005★), `rclone` (61.637★), `opentofu` (31.127★), `crossplane` (12.307★), `velero-io/velero` (10.403★) — **permisivos, vivos, y ninguno menciona el deber.**
+- **Los proveedores del destino, y por primera vez son PERMISIVOS:** `coolify` (68.078★ Apache-2.0), `dokku` (32.259★ MIT), OpenShift, KubeVirt, OpenStack, Harvester, CloudStack. **Siete de nueve.**
+- **Y el hueco:** **nadie —ni abierto ni, por lo medido, comercial— ofrece el EXPEDIENTE DEL CAMBIO**: el acta que prueba que el preaviso, el período transitorio, la ventana de recuperación y el borrado cumplieron el art. 25. **Los tres repos que se acercan suman 0★ y uno de ellos marca cada documento que genera con el nombre de su autor salvo pago.**
+
+⇒ **Posicionamiento de Globant en una frase:** no competir en migración —387.572★ permisivos ya la resuelven y nueve de diez tuvieron empuje hoy— sino **vender el EXPEDIENTE DEL CAMBIO**: `Receta 129` (el expediente del art. 25), `130` (las tres exenciones contra el art. 29, que es la venta de entrada de dos semanas), `133` (la prueba de salida ejecutada, APAC, donde el comprador ya tiene presupuesto) y `135` (adoptar el único MCP del deber, MIT y sin dueño activo). **Diseñado contra la fecha europea del 12 de enero de 2027, sirve igual para CPS 230, para MAS y para la cláusula brasileña.**
+
+⚠️ **Cautela sobre todas las cifras de este bloque: ninguna proviene de un texto normativo ni de un informe primario leído en este pase.** Las de adopción son de encuestas de consultora y proveedor (IDC, Gartner, Deloitte, Forrester, RSM, Flexera citada de segunda mano, Lenovo); las regulatorias, de despachos y blogs de cumplimiento. **El recuento de repositorios, las estrellas, los forks, las fechas de empuje y TODAS las mediciones de licencia en bytes, palabras y `sha256` SÍ son medición propia del 2026-12-08.**
+
+### 🔴 Huecos declarados del pase 46 — lo que se buscó y NO se encontró, y los límites de método
+
+**Diez, y se escriben porque un hueco declarado es información y el silencio parece cobertura:**
+
+- ⛔ **`2046-G1` NINGÚN TEXTO NORMATIVO PRIMARIO LEÍDO — VIGESIMOSÉPTIMA PASADA CONSECUTIVA DE LA FLOTA.** `eur-lex.europa.eu` devolvió **HTTP 000** incluso para la URL exacta de `CELEX:32023R2854`, y `digital-strategy.ec.europa.eu` igual (medido con `curl` en este pase). **Sin leer: Reglamento (UE) 2023/2854 arts. 23-31 y 34(2), `COM(2025)837`, el expediente de la FTC, CPS 230, MAS P004-2026, CMN 4.893/2021 y los lineamientos de la CNBV.** **ÍTEM DE ENTORNO, acumulativo con los pases 29-45.**
+- 🔴 **`2046-G2` EL ÍTEM MÁS BARATO Y DE MÁS VALOR QUE DEJO: la tabla artículo-por-artículo que sostiene la sección EMEA sale del `README.md` de un repo de 0★** (`afkzonagroup/offramp`). Concuerda con las búsquedas web en todo lo comprobable, **y sigue siendo un tercero sin revisión.** **Un solo acceso a EUR-Lex la convierte en primaria o la tumba; es la afirmación más cara del pase.**
+- 🔴 **`2046-G3` No resolví el estado del *Digital Omnibus*.** Dos relatos incompatibles sobre el mandato del Consejo (**21-oct-2026 aprobado** frente a **Coreper fracasado el 7-oct y sin mandato al 12-oct**). **Ni la exoneración de pymes ni el calendario de trílogo están establecidos.**
+- ⛔ **`2046-G4` ORIENTE MEDIO Y ÁFRICA NO MEDIDOS — UNDÉCIMA PASADA CONSECUTIVA**, y forman parte de EMEA. **No busqué nada suyo.**
+- ⛔ **`2046-G5` JAPÓN, COREA Y CHINA NO MEDIDOS** (Corea: octavo pase consecutivo; China: tercero), **ni Taiwán, India, Nueva Zelanda o el sudeste asiático.** La consulta sobre el regulador japonés **devolvió explícitamente nada de Japón.**
+- ⛔ **`2046-G6` REINO UNIDO: no medí si existe deber británico equivalente tras el Brexit.** Sólo tengo que la **CMA** llamó al `egress` «barrera significativa». **Es el hueco más barato y más caro a la vez.** **Canadá tampoco se midió.**
+- ⛔ **`2046-G7` ARGENTINA, CHILE, COLOMBIA, PERÚ, URUGUAY Y CENTROAMÉRICA NO MEDIDOS**, y **no busqué oferta abierta de origen latinoamericano**: cero filas LATAM en el censo **es un hueco de búsqueda, no un resultado.**
+- ⚠️ **`2046-G8` No ejecuté NI UNA MIGRACIÓN ni desplegué ninguna de las nueve plataformas de destino.** Que KubeVirt «decida el IaaS» y que la `Receta 132` reduzca el riesgo de equivalencia funcional son **argumentos de arquitectura, no mediciones.** **No se deben vender como certificación.**
+- ⚠️ **`2046-G9` Las condiciones de las exenciones de AWS, Azure y Google son de fuentes secundarias y no se leyeron en las páginas de los proveedores.** Son el eje de la `Receta 130` y de la oportunidad norteamericana: **hay que leerlas en origen antes de usarlas con un cliente.** Tampoco medí si la exención de AWS alcanza a clientes fuera de la UE.
+- ⚠️ **`2046-G10` Los censos de 62, 1.080, 189, 836, 895 y 400 NO se sondearon uno a uno.** Sólo las **25 direcciones citadas** tienen existencia verificada por `repo:owner/name` y URL viva por `git ls-remote` (**25 vivas, 2 controles negativos muertos**); los techos por capa salen de `search/repositories`. **Y no desdupliqué por dueño en el canal de código**, que es la precaución que `energy` 42 dejó escrita como ruido #46.
+
+### 📌 Nominaciones para el pase 47 de enterprise
+
+**Las tres que más valen:**
+
+1. 🥇🥇🥇 **CORRER EL DETECTOR DE INCORPORACIÓN POR REFERENCIA SOBRE TODA LA KB.** `2046-R2` demuestra que un `LICENSE` canónico al byte puede estar restringido por el §7 de la AGPL desde otro fichero. **Esta KB tiene 1.161+ repos censados y la sonda de bytes NO lo ve.** Es mecánico: listar el árbol y buscar `LICENSE-*`, `COMMERCIAL*`, `TRADEMARKS*`, `ADDITIONAL*`. **Es el mayor valor disponible ahora mismo y aplica a las doce industrias.**
+2. 🥇🥇🥇 **LEER EUR-LEX UNA SOLA VEZ** y convertir la tabla de `offramp` en primaria o tumbarla (`2046-G2`). Si el entorno no lo permite, **probar `eur-lex.europa.eu` por una ruta distinta de la de HTML** (`/legal-content/ES/TXT/PDF/`) y **anotar el resultado**, porque llevamos 27 pases afirmando que el host está caído sin haber variado la ruta.
+3. 🥇🥇 **CERRAR LAS DOS LICENCIAS `NOASSERTION` QUE LLEVAN DOS PASES ABIERTAS:** `OpenCTI` (10.530★, nominada por el pase 45) y `caprover/caprover` (15.210★, nominada aquí). **Con seis causas conocidas de `NOASSERTION`, dejar sin leer el techo de dos capas es el hueco más tonto de la KB.**
+
+**Además:** medir **Reino Unido y Canadá** antes de que sean la nominación perpetua que fue África; **Japón y Corea en su idioma con el nombre del instrumento** (octavo pase de deuda); leer las páginas de exención de los tres hiperescalares (`2046-G9`); abrir el **modelo de datos** de un motor de SLA (`1079-G2`, **tres pases sin pagar**); comprobar si **`CSAF 2.1`** incorporó semántica de consciencia (`1079-G1`, **dos pases sin pagar**); **desduplicar por dueño** los censos del canal de código; y **preguntar a `afkzonagroup` por el precio de la licencia comercial**, que es el único dato de mercado real que este plano tiene a mano.

@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 🧩 Patrones de composición — Enterprise
@@ -5666,3 +5666,73 @@ I4  el plazo se calcula desde la CONSCIENCIA, nunca desde la ocurrencia
 | **APAC** | **1 h** (MAS) · **2 h** (CII SG) · **6 h** (IN) · **12 h** (AU) · **«promptly»** (JP) | sí en los cinco | Regulador sectorial o ministro; **cero reutilización de la pila europea** | ★★★ **El resolutor multi-reloj: es la región que fija la especificación** (`124`, `126`) |
 | **LATAM** | ★★★ **3 h** (Chile, ANCI) · **3 días hábiles** (Brasil, ANPD) | sí en los dos; **México NO** | ANCI / CSIRT Nacional (CL); ANPD (BR) | El reloj de 3 h como requisito de ingeniería, y el memo de alcance para México (`128`) |
 | **NA** | **72 h** (CIRCIA) · **4 días hábiles** (SEC Item 1.05) | 🔴 **CIRCIA NO**; SEC sí | CISA (cuando haya regla) / la SEC | ★★★ **El hallazgo negativo** (`128`) + el expediente para el comité de auditoría |
+
+## Puerta 20 — recetas del DEBER DE DEJAR MARCHAR AL CLIENTE (pase 46, 2026-12-08)
+
+**Encuadre.** El sustrato de movimiento está completo y es permisivo (387.572★, `repos/foundations.md`) y el destino también (183.796★, 7 de 9 permisivo, `verticals/solutions.md`). **Lo que no existe es el EXPEDIENTE que prueba que el cambio cumplió los plazos del art. 25.** Todas las recetas de abajo atacan esa pieza, y ninguna propone escribir infraestructura. **La fecha que las ordena: 12 de enero de 2027 — 35 días desde la medición del 2026-12-08, 34 desde la publicación del 2026-12-09.**
+
+### Receta 129 — **El expediente del cambio de proveedor**: el entregable del plano, y se monta sobre el único repo que ya mapea los artículos *(nueva, pase 46 — EMEA, con alcance global por domicilio del cliente)*
+
+**Problema.** Desde el 12-ene-2027 el cliente puede exigir un cambio gratis, parcial y sin ticket. El proveedor tiene que **probar** que respetó el preaviso (≤2 meses, art. 25(2)(d)), el período transitorio (≤30 días naturales, art. 25(2)(a)), el aviso de inviabilidad (≤14 días hábiles, art. 25(4)), la ventana de recuperación (≥30 días naturales, art. 25(2)(g)) y el borrado posterior (art. 25(2)(h)). **Ningún producto comercial medido en este pase lo hace.**
+
+**Montaje concreto.**
+1. **Perfil de proveedor como dato, no como documento.** Tomar el **JSON Schema del perfil** de [`afkzonagroup/offramp`](https://github.com/afkzonagroup/offramp) (campos `services[].deliveryModel`, `regime`, `exportableData`, `digitalAssets`, `interfaces`, `switchingMethods`, `functionalEquivalence`, `contract.noticePeriod`, `transitionDays`, `retrievalDays`) y rellenarlo **una vez por servicio del cliente**. Es el único modelo de datos del deber que existe en abierto.
+2. **El reloj, al lado y no dentro.** Calcular los vencimientos con el `timeZone` IANA del contrato y un calendario de festivos **nombrado explícitamente** — el reglamento no dice de quién son los festivos, así que el calendario es una decisión que hay que dejar escrita (`calendarName`).
+3. **Los documentos, generados y firmados.** *Information pack* (art. 26), plan de cambio, acuse del requerimiento, aviso de inviabilidad (art. 25(4)), confirmación de borrado (art. 25(2)(h)).
+4. **La ejecución, con el sustrato permisivo:** [`rclone/rclone`](https://github.com/rclone/rclone) (MIT) para el movimiento objeto a objeto, [`velero-io/velero`](https://github.com/velero-io/velero) (Apache-2.0) para recursos y volúmenes de Kubernetes, [`opentofu/opentofu`](https://github.com/opentofu/opentofu) (MPL-2.0) para rehacer la infraestructura en destino.
+5. **El hash de cada entrega en el expediente**, para que el acta no dependa de la palabra de nadie.
+
+🔴 **ADVERTENCIA DE LICENCIA, Y DECIDE LA ARQUITECTURA: `offramp` es AGPL-3.0-only *más* términos del §7(b) incorporados POR REFERENCIA** (`LICENSE-ADDITIONAL-TERMS.md`), que obligan a que **`"Offramp by AFKzona Group"` aparezca en el pie de CADA documento generado y en el campo `generator` de CADA JSON**; quitarlo exige **licencia comercial**. ⇒ **Usa su ESQUEMA y su TABLA DE ARTÍCULOS como especificación —son hechos sobre el reglamento, no código suyo— y escribe el generador de documentos propio; o paga la licencia y entrega con su marca. Lo que NO se puede hacer es empotrarlo y entregar documentos blancos.**
+
+### Receta 130 — **La auditoría de los tres proveedores contra sus propias exenciones**: tres casillas de diferencia, y es la conversación de entrada *(nueva, pase 46 — Global)*
+
+**Problema.** El cliente cree que ya está cubierto porque «AWS y Google quitaron el *egress* de salida en 2024». **Las exenciones publicadas están condicionadas a pedir permiso y a irse del todo; el art. 29 no está condicionado a ninguna de las dos cosas.**
+
+**Montaje concreto.** Un cuadro por servicio con tres columnas —**¿hay que pedirla? / ¿vale para salida parcial? / ¿hay exclusiones?**— y la cuarta columna que es la del abogado: **qué dirá el contrato el 12-ene-2027**. Alimentar la columna de hechos con el censo de SDK de [`dragonincjp-droid/eu-data-act-saas-switching-auditor`](https://github.com/dragonincjp-droid/eu-data-act-saas-switching-auditor) (MIT, **36 SDK con huella digital**, 6 reglas estatutarias) y el coste con [`moveinfra/cloud-exit-cost-analyzer`](https://github.com/moveinfra/cloud-exit-cost-analyzer) (Apache-2.0) y [`escapecloud/cloudexit`](https://github.com/escapecloud/cloudexit) (**AGPL-3.0 — herramienta de evaluación, NO la empotres en el entregable**).
+
+⇒ **El gancho, en una frase que cabe en un correo: «su exención de 2024 exige un ticket y salir del todo; desde el 12 de enero una salida de UN servicio, sin ticket, tiene que ser gratis — ¿su contrato lo dice?»** 📌 **Es una venta de DOS SEMANAS, no un programa, y abre el programa.**
+
+### Receta 131 — **La separación que salva el entregable**: el expediente al lado del ITSM, nunca dentro *(nueva, pase 46 — Global)*
+
+El motor de SLA que sabe contar plazos vive en plataformas **todas copyleft** (`GLPI` GPL-3.0, `Zammad` AGPL-3.0, `iTop` AGPL-3.0 — medido en el pase 45, once de once). El expediente del art. 25 tiene que ser **propiedad del cliente y sin contaminar**.
+
+**Montaje concreto.** El expediente vive en un servicio propio que **lee y escribe por API** contra el ITSM del cliente: el ticket queda en GLPI/iTop para la operación y la escalada; **el acta de plazos, los documentos y los hashes quedan fuera.** Es la misma conclusión a la que llegaron el pase 45 (por la licencia) y `energy` 37 con NetBox (por la magnitud ausente), y las dos veces el patrón correcto fue el mismo: **pieza al lado, esquema ajeno intacto.**
+
+### Receta 132 — **Vender la equivalencia funcional como ARQUITECTURA y no como promesa del proveedor** *(nueva, pase 46 — EMEA y Norteamérica)*
+
+El art. 30 impone «equivalencia funcional» **sólo al IaaS**; PaaS y SaaS quedan con deberes de interfaz abierta y exportación. ⇒ **El cliente que compró PaaS/SaaS no va a recibir equivalencia funcional de nadie: tiene que construirla.**
+
+**Montaje concreto, y es el único sitio donde esta receta nombra piezas grandes:** [`kubernetes/kubernetes`](https://github.com/kubernetes/kubernetes) (Apache-2.0) como contrato de despliegue, [`crossplane/crossplane`](https://github.com/crossplane/crossplane) (Apache-2.0) para que «una base de datos» sea una petición y no un proveedor, [`kubevirt/kubevirt`](https://github.com/kubevirt/kubevirt) (Apache-2.0) para lo que de verdad corre en máquinas virtuales —**sin KubeVirt la equivalencia funcional no cubre el parque real del cliente**—, [`apache/iceberg`](https://github.com/apache/iceberg) y [`apache/arrow`](https://github.com/apache/arrow) (Apache-2.0) para que el dato analítico siga siendo legible después, y [`skypilot-org/skypilot`](https://github.com/skypilot-org/skypilot) (Apache-2.0) para el caso del **art. 34(2)** (uso en paralelo, que **sigue siendo cobrable a coste** incluso después de 2027).
+
+⚠️ **Honestidad de alcance: la equivalencia funcional es una propiedad de PAREJAS origen-destino, no de una plataforma suelta. Esta receta reduce el riesgo; no lo certifica, y no se debe vender como certificación.**
+
+### Receta 133 — **APAC: vender el plan de salida PROBADO al proveedor de una entidad financiera regulada** *(nueva, pase 46 — APAC)*
+
+En APAC no hay deber de cambio de proveedor; **hay deber prudencial de salida ordenada.** Australia: **APRA CPS 230** exige salida ordenada **de cada acuerdo material** (párr. 56) y evaluación de concentración en la diligencia debida (párr. 53), y la **carta de APRA de abril de 2026** señaló a entidades muy dependientes de un solo proveedor para múltiples casos de uso de IA **sin estrategia de salida probada**. Singapur: la consulta **MAS P004-2026** (6-mar-2026) pide **planes de salida probados**, registro remitido **dos veces al año** y **recomienda portabilidad y estándares abiertos**.
+
+**Montaje concreto.** El mismo expediente de la `Receta 129`, con dos cambios: (a) el entregable se llama **«prueba de salida ejecutada»** y no «expediente de cumplimiento» —porque lo que el supervisor pide es que **se haya probado**, no que se pueda—; (b) el comprador no es el proveedor, **es la entidad financiera que exige la prueba a su proveedor**. ⇒ **Y ahí está lo vendible: en APAC Globant cobra por hacerle a un proveedor la prueba que su cliente bancario le exige, y el mismo artefacto sirve para el art. 25 europeo.** ⚠️ **Las fechas de CPS 230 están en conflicto entre fuentes (ver `intel/market.md`); confírmalas antes de citarlas a un cliente.**
+
+### Receta 134 — **LATAM: el requisito contractual bancario como puerta de entrada, en español y portugués** *(nueva, pase 46 — LATAM)*
+
+Brasil: **Resolución CMN 4.893/2021** obliga a las instituciones financieras a mantener gobernanza sobre los datos del cliente **incluida la capacidad de migración**, y el plan de salida funciona como requisito contractual. México: la **CNBV** exige contrato claro con el proveedor, cifrado, trazabilidad y recuperación ante desastres; el **IMCO** recomienda mecanismos de transición y portabilidad en el contrato.
+
+**Montaje concreto.** Un **memo de cláusula** —no un producto— que traduzca los cinco plazos del art. 25 a lenguaje contractual y lo ofrezca como **anexo de migración** al contrato con el proveedor de nube. Es barato, es un entregable de abogado con apoyo técnico, y **abre la conversación de la `Receta 129` sin necesidad de que exista norma local.** ⚠️ **Las dos referencias regulatorias de esta receta son SECUNDARIAS (blogs sectoriales); hay que verificarlas en `bcb.gov.br` y `cnbv.gob.mx` antes de ponerlas en un documento de cliente.**
+
+### Receta 135 — **El servidor MCP del plazo**: adoptar la única categoría que existe, en vez de crearla *(nueva, pase 46 — Global)*
+
+Existe **exactamente un** servidor MCP del deber en el mundo: [`dragonincjp-droid/eu-data-act-saas-switching-auditor`](https://github.com/dragonincjp-droid/eu-data-act-saas-switching-auditor), **MIT, 0★, 0 forks, creado el 25-nov-2026**, con 36 SDK con huella y 6 reglas estatutarias. **MIT verificada en bytes (1.082 B / 170 palabras).**
+
+**Montaje concreto.** Forkear, **no** reescribir: añadirle (a) el **sello de la fecha de requerimiento** con atestación, que es el equivalente en este plano del «sello de consciencia» de la `Receta 125`; (b) el cálculo de los cinco plazos del art. 25 con zona horaria y calendario nombrado; (c) salida como **expediente**, no como informe. Conectarlo a los 1.579 repos que ya existen de operación y coste (`kubernetes mcp server` 895, `terraform mcp server` 400, `aws cost mcp` 146, `finops mcp server` 138) **como consumidor, no como competidor**.
+
+⇒ **Es la receta más barata del pase: la categoría está creada, es MIT, no tiene dueño activo y no tiene competencia.** 📌 **Y es la segunda vez en dos Puertas que la jugada correcta es ADOPTAR una categoría de 0-2★ en vez de abrirla (cf. `Receta 126`).**
+
+## 🧭 Qué **no** proponer en este plano (medido en el pase 46)
+
+- 🔴 **No proponer escribir infraestructura de migración.** 387.572★ permisivos ya la cubren y nueve de diez tuvieron empuje hoy. Proponerlo es cobrar por reescribir `rclone`.
+- 🔴 **No empotrar `escapecloud/cloudexit` (AGPL-3.0, 34.523 B verificados) ni `cloudogu/ces-importer`/`ces-exporter` (AGPL-3.0) en un entregable del cliente.** Son excelentes **herramientas de evaluación**; como componente contaminan el servicio.
+- 🔴🔴 **No empotrar `afkzonagroup/offramp` y entregar documentos sin marca.** Su `LICENSE` es AGPL canónica al byte **pero incorpora términos del §7(b) por referencia** que exigen la atribución **en cada documento generado y en el campo `generator` de cada JSON**; el blanqueado de marca **es de pago**. **Usa su esquema como especificación o paga.**
+- 🔴 **No usar `DionysisKD/omnibus-visualisation`** (el único artefacto del mundo que modela la reforma en vuelo): **no tiene fichero de licencia**, así que no es utilizable.
+- 🔴 **No prometer «equivalencia funcional» como resultado.** Es una propiedad de parejas origen-destino, el art. 30 sólo la impone al **IaaS**, y este pase **no ejecutó ni una migración**.
+- 🔴 **No vender el plano como si el deber ya estuviera firme en su forma final.** La **reforma del *Digital Omnibus*** está en vuelo y las fuentes **se contradicen sobre si el Consejo tiene mandato** (21-oct-2026 aprobado por Coreper, frente a una fuente que dice que Coreper **FRACASÓ el 7-oct-2026** y que al 12-oct **no había mandato confirmado**). **Lo único en que todas coinciden es que la prohibición del cargo NO se toca.** **Di eso y no más.**
+- 🔴 **No citar ni un artículo de este plano como leído.** **EUR-Lex respondió HTTP 000 en este pase** y la tabla artículo-por-artículo mejor estructurada que se usó es **el README de un repo de 0★**. Es fuente secundaria, por bien ordenada que esté.
+- 🔴 **No usar `SWIPO`, `"switching charges"` ni `"cloud exit"` como términos de censo.** Dan, respectivamente, librerías de gesto táctil, cargadores de batería y nodos de salida de VPN (detalle en `repos/trending.md`).
