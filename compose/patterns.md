@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 🧩 Patrones de composición — Enterprise
@@ -5736,3 +5736,83 @@ Existe **exactamente un** servidor MCP del deber en el mundo: [`dragonincjp-droi
 - 🔴 **No vender el plano como si el deber ya estuviera firme en su forma final.** La **reforma del *Digital Omnibus*** está en vuelo y las fuentes **se contradicen sobre si el Consejo tiene mandato** (21-oct-2026 aprobado por Coreper, frente a una fuente que dice que Coreper **FRACASÓ el 7-oct-2026** y que al 12-oct **no había mandato confirmado**). **Lo único en que todas coinciden es que la prohibición del cargo NO se toca.** **Di eso y no más.**
 - 🔴 **No citar ni un artículo de este plano como leído.** **EUR-Lex respondió HTTP 000 en este pase** y la tabla artículo-por-artículo mejor estructurada que se usó es **el README de un repo de 0★**. Es fuente secundaria, por bien ordenada que esté.
 - 🔴 **No usar `SWIPO`, `"switching charges"` ni `"cloud exit"` como términos de censo.** Dan, respectivamente, librerías de gesto táctil, cargadores de batería y nodos de salida de VPN (detalle en `repos/trending.md`).
+
+## Puerta 21 — recetas del INFORME ESTRUCTURADO AL REGULADOR (pase 47, 2026-12-10)
+
+> **Regla de altitud de este plano, antes de las recetas:** mira la cuarta puerta **primero**. Si el corpus del
+> regulador se descarga en bloque, **no escribas sustrato: adóptalo y vende análisis.** Si no se descarga,
+> **el entregable es el expediente y la prueba, no un producto reutilizable.**
+
+### Receta 136 — **El validador del Registro de Información que no existe en 29 repositorios**: el entregable del lado cerrado de DORA *(nueva, pase 47 — EMEA, con alcance global por domicilio del obligado)*
+
+**El hueco, medido:** `DORA register of information` → **29 repos, techo 1★**, y **ninguno valida contra la taxonomía de la EBA**. El art. 28 pide **xBRL-CSV**; lo que hay son hojas de cálculo y comprobadores de campos.
+
+**Cómo montarlo con lo que existe:**
+1. **Base de validación: [`Arelle/Arelle`](https://github.com/Arelle/Arelle)** (Apache-2.0 por referencia, 361 forks) cargando la taxonomía de la EBA. **Es el único motor abierto que valida xBRL-CSV contra taxonomía, y ya es el que usan los reguladores.** ⚠️ **Lee `2047-R1` antes: su licencia se resuelve en cuatro saltos y los plug-ins declaran términos en código.**
+2. **Escritura/comparación del informe: [`dgm9704/Xoxo`](https://github.com/dgm9704/Xoxo)** (**LGPL-3.0**, 31★) — el único medido que **escribe y compara** XBRL. ⚠️ **Copyleft débil: va en proceso separado o como servicio, nunca enlazado en el producto del cliente.**
+3. **Inventario de proveedores TIC: [`jvch0512/dora-ict-register`](https://github.com/jvch0512/dora-ict-register)** (MIT) para planes de salida y derechos de auditoría ausentes, y **[`veera-vsn/EvidenceOS`](https://github.com/veera-vsn/EvidenceOS)** (Apache-2.0) como capa de evidencia.
+4. **Plantilla de referencia: [`lesleyxyz/dora-register-of-information`](https://github.com/lesleyxyz/dora-register-of-information)** (Unlicense) — la plantilla oficial sin la protección del Excel.
+5. 🔴 **NO uses [`ToolOracle/registeroracle`](https://github.com/ToolOracle/registeroracle) ni [`incidentoracle`](https://github.com/ToolOracle/incidentoracle)**: su `LICENSE` de **214 B** no concede derecho a modificar ni redistribuir (`2047-R2`).
+
+**Qué se vende:** el **expediente validado y su prueba de validación**, no una licencia de software. **El cliente no puede comprarlo hecho porque no existe.**
+
+### Receta 137 — **El agregador ESEF que la UE no tiene**: convertir la fragmentación de 27 depósitos en el producto *(nueva, pase 47 — EMEA)*
+
+**La tesis de la Tendencia 121 hecha encargo.** ESEF obliga a publicar y no agrega, y **eso es exactamente lo que vale 226× en EDGAR.**
+1. **Recolección** por OAM nacional; **el agregador ES el entregable**, no un detalle de implementación.
+2. **Normalización con [`ggravlingen/pyesef`](https://github.com/ggravlingen/pyesef)** (MIT, 13★) y **[`RoboFinSystems/xbrlkit`](https://github.com/RoboFinSystems/xbrlkit)** (MIT, 3★), que ya parsea **SEC y ESEF** a un modelo portable con Arelle.
+3. **Validación con el [`esef_toolkit` de ESMA](https://github.com/European-Securities-Markets-Authority/esef_toolkit)** (**EUPL-1.2**, 9★/0 forks) ⚠️ **copyleft con compatibilidad por lista: úsalo como herramienta externa, no lo empotres.**
+4. **Ventana temporal a favor:** ESMA **no modificará el RTS ni la taxonomía en 2026** y publicó la taxonomía 2025 el **21-abr-2026** ⇒ **el esquema está congelado al menos un ejercicio.**
+
+⚠️ **Antes de vender esta receta, paga `2047-G3`: comprueba si `filings.xbrl.org` ya ofrece descarga masiva. Si la ofrece, esta receta no tiene mercado.**
+
+### Receta 138 — **Comprar el motor y no heredar su cadena de licencia**: cómo empotrar Arelle sin sorpresas *(nueva, pase 47 — Global)*
+
+**El problema, medido (`2047-R1`):** Arelle es Apache-2.0 **por referencia**, incorpora **22 licencias de dependencia por URL**, y la licencia de sus plug-ins vive como **cadena en `__pluginInfo__`**.
+1. **Fija la versión y archiva el árbol de licencias** en el momento de la integración: `LICENSE.md`, `COPYRIGHT.md` **y** el `__init__.py` de cada plug-in que actives. **La URL de `apache.org` puede cambiar; tu copia fechada, no.**
+2. **Activa sólo los plug-ins que hayas leído.** Los de la **SEC** son **dominio público (`17 U.S.C. 105`)** — los más limpios del conjunto.
+3. **Corre Arelle como PROCESO o SERVICIO**, nunca enlazado, y así el análisis de dependencias deja de ser bloqueante.
+4. **Comprueba `"license"` contra SPDX**: el valor real es **`"Apache-2"`**, que **no es un identificador válido** y romperá cualquier inventario automático de licencias del cliente.
+
+### Receta 139 — **El MCP permisivo sobre EDGAR**: 651★ de demanda demostrada con la licencia equivocada *(nueva, pase 47 — North America)*
+
+**El hueco, medido:** las dos capas agénticas grandes del corpus más rico del plano son **AGPL-3.0** — [`sec-edgar-mcp`](https://github.com/stefanoamorelli/sec-edgar-mcp) **393★** y [`Equibles`](https://github.com/daniel3303/Equibles) **258★**. ⇒ ***Un cliente enterprise no puede empotrar ninguna de las dos, y la demanda está probada por estrellas.***
+1. **Base permisiva: [`dgunning/edgartools`](https://github.com/dgunning/edgartools)** (**MIT**, 2.938★, empuje 2026-12-10) para lectura y XBRL, y **[`sec-edgar/sec-edgar`](https://github.com/sec-edgar/sec-edgar)** (**Apache-2.0**, 1.426★) para la descarga en bloque.
+2. **Capa MCP propia** encima — **no derives de los AGPL**, ni leas su código: el valor está en el *tooling*, no en el parser.
+3. **Modelo a imitar: [`ajtgjmdjp/edinet-mcp`](https://github.com/ajtgjmdjp/edinet-mcp)** (Apache-2.0, 21★), que es la prueba de que el patrón funciona con licencia limpia.
+4. **Trazabilidad como diferencial: [`MaxSchoon/ixbrl`](https://github.com/MaxSchoon/ixbrl)** (Apache-2.0) traza **cada regla al regulador que la dicta** — eso es lo que un comité de riesgos aprueba.
+
+### Receta 140 — **APAC: recoger un relevo abandonado en vez de competir con él** *(nueva, pase 47 — APAC)*
+
+**El techo de APAC, [`BuffettCode/edinet_xbrl`](https://github.com/BuffettCode/edinet_xbrl) (140★/33 forks, Apache-2.0), no se toca desde el 2020-10-30: seis años.** La pieza viva es [`matthelmer/edinet-tools`](https://github.com/matthelmer/edinet-tools) (**61★, MIT, 2026-10-13**).
+1. **Construye sobre `edinet-tools` (MIT)**, no sobre el repo muerto — **pero cita el muerto en la propuesta como evidencia de demanda histórica**, no como dependencia.
+2. **Diferénciate con evaluación**: [`SakanaAI/EDINET-Bench`](https://github.com/SakanaAI/EDINET-Bench) (Apache-2.0, **ICLR 2026**) te da un **banco de pruebas publicado** contra el que demostrar calidad. **Ninguna otra región del plano ofrece este argumento.**
+3. **Corpus para entrenamiento/evaluación:** [`SakanaAI/edinet2dataset`](https://github.com/SakanaAI/edinet2dataset) (Apache-2.0).
+4. ⚠️ **Antes de proponer: 140★ abandonados son una advertencia, no un hueco libre.** Comprueba por qué se paró (ruptura de API de EDINET es la hipótesis obvia, **y NO la verifiqué**).
+
+### Receta 141 — **LATAM: el normalizador CVM→XBRL, donde el cliente y el sustrato ya existen los dos** *(nueva, pase 47 — LATAM)*
+
+**El diagnóstico, medido:** `CVM dados abertos` → **38 repos** y techo **14★** (por delante de ESEF); `CVM XBRL Brasil` → **0**. ⇒ ***Brasil regala el dato y NO lo da en XBRL; el mundo tiene herramientas XBRL permisivas y maduras. El puente es el producto.***
+1. **Parte de [`robertoecf/OpenFinData`](https://github.com/robertoecf/OpenFinData)** (**MIT**, 14★, empuje 2026-12-07) como capa de acceso, y de la cola larga ya existente — [`GustavoRosso/DadosAbertosCVM-Fundos`](https://github.com/GustavoRosso/DadosAbertosCVM-Fundos) y [`luquinhss/cvm-fundos-downloader-py`](https://github.com/luquinhss/cvm-fundos-downloader-py), **las dos MIT**.
+2. **Normaliza a XBRL con [`dgm9704/Xoxo`](https://github.com/dgm9704/Xoxo)** (LGPL-3.0, como servicio externo) y **valida con Arelle**.
+3. **Resultado:** un corpus nacional que **las herramientas globales ya saben leer** — y por tanto comparable con EDGAR y ESEF.
+4. 🟢 **Por qué esta receta es la más limpia del pase: la comunidad existe, está activa y escribe en portugués; el sustrato es MIT; y el regulador ya hizo la parte cara (publicar en bloque).** 📌 **Véndela en portugués y con los repos de la región citados por nombre.**
+
+### Receta 142 — **El inventario de licencias que el cliente cree que tiene**: auditar por árbol, no por insignia *(nueva, pase 47 — Global)*
+
+**Es la receta que este pase puede vender a cualquier cliente de las doce industrias, y sale de `2047-R1` a `2047-R6`.** Un inventario de licencias basado en la API de GitHub o en el `LICENSE` **falla en los tres modos medidos hoy**:
+
+| Modo | Caso medido | Qué ve un inventario por insignia | Qué es en realidad |
+|---|---|---|---|
+| **Por referencia** | `caprover` 15.214★, `Arelle` | `NOASSERTION` ⇒ «sin licencia» | **Apache-2.0 válido** (565 B / 3.990 B) |
+| **Diferida al árbol** | `OpenCTI` 10.537★ | `NOASSERTION` ⇒ «sin licencia» | **Apache-2.0 + EE PROPIETARIA**, elegida por cabecera por fichero |
+| **Elidida** | `ToolOracle` ×2 | «MIT» | **214 B sin derecho a modificar ni redistribuir** |
+
+**El procedimiento, y es mecánico:**
+1. **Sonda de rutas CON VARIANTES DE CAJA** (`LICENSE`, `license.txt`, `LICENSE.md`, `COPYING`, `LICENCE`…) **y GUARD DEL CÓDIGO HTTP.** 📌 **Centinela: si una medición da `raw=14` / `d5558cd419c8`, el fichero NO EXISTE** — es el cuerpo del 404 de `raw.githubusercontent.com`, y **cazó dos errores en este mismo pase.**
+2. **Sigue `COPYRIGHT` / `COPYRIGHT.md`** — lo usan **Arelle y Odoo**, y **no aparece en ninguna lista de hermanos `LICENSE-*`.**
+3. **Busca cabeceras por fichero** (`Enterprise Edition`, `SPDX-License-Identifier:`) y **campos de licencia en código** (`__pluginInfo__`).
+4. **Mide bytes y ancla en la cláusula de CONDICIONES**, no en la de concesión: es lo que delata la elidida.
+5. 🔴 **NO sondees ficheros hermanos `LICENSE-*`/`COMMERCIAL*` como mecanismo principal: 1 acierto en 12 repos, y el acierto era un `NOTICE` inocuo** (`2047-R4`).
+
+**Qué se vende:** un **inventario de licencias que resiste una auditoría**, en un momento en que el cliente cree que la insignia de GitHub es la respuesta. **Entregable corto, medible y repetible en cualquier industria.**

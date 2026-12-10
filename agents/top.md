@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 🎯 Agentes AI — Enterprise
@@ -2600,3 +2600,51 @@ Se midió, sobre el `README.md` leído por `raw.githubusercontent.com` (200 veri
 | `"cloud switching" agent` | **0** |
 
 ⇒ ***!!! **1.579 REPOS SABEN OPERAR LA NUBE Y COBRARLA. CERO SABEN SALIR DE ELLA POR MANDATO. La capa agéntica del *enterprise* está construida entera del lado del QUEDARSE.*** !!!*** 🟢 **§186 (puerta de forks) CUARTA confirmación consecutiva: 5 de las 7 filas del Capítulo VI tienen CERO forks**, y las dos que tienen (COVESA 2, counselos 1) suman 3.
+
+## Puerta 21 — la capa agéntica del informe estructurado al regulador (pase 47, 2026-12-10)
+
+> **Todo lo de abajo verificado el 2026-12-10**: existencia y metadatos por `search/repositories` con `repo:owner/name`,
+> vivacidad por **código de salida** de `git ls-remote` (**24 vivas, 2 controles negativos inventados muertos a exit=128**),
+> y **toda licencia marcada `NOASSERTION` resuelta leyendo el cuerpo del fichero por bytes**, con sonda de 14 rutas
+> con variantes de caja y **guard del código HTTP** (centinela del 404: 14 B / `d5558cd419c8`).
+
+**La tesis del plano en una frase: la capa agéntica NO se coloca donde está el deber, se coloca donde está el CORPUS DESCARGABLE.**
+
+**Capa A — el lado cuyo resultado NO sale del regulador (DORA, arts. 17-23 y 28). Ocho filas, y entre todas NO LLEGAN A 5★.**
+
+| Agente / artefacto | Repo | ★ / forks | Licencia **real** | Qué hace, medido |
+|---|---|---|---|---|
+| **DORA report (EBA)** | [`cyr-ius/dora-report`](https://github.com/cyr-ius/dora-report) | 1 / 0 | **MIT** | Presentación de incidentes y amenazas a la **EBA**. El artefacto más cercano al deber, y es de una persona. |
+| **DORA compliance MCP** | [`CSOAI-ORG/dora-compliance-mcp`](https://github.com/CSOAI-ORG/dora-compliance-mcp) | 1 / 0 | **MIT** | Expone el Reglamento (UE) 2022/2554 sobre **MCP**: riesgo TIC, incidentes. Empuje **2026-12-08**. |
+| **Incident Oracle** | [`ToolOracle/incidentoracle`](https://github.com/ToolOracle/incidentoracle) | 0 / 0 | 🔴 **«MIT» ELIDIDA — 214 B / `9cd372478f41`, SIN derecho escrito a modificar ni redistribuir** (`2047-R2`) | 12 herramientas MCP para arts. 17-23: clasificación, plazos. **NO UTILIZABLE.** |
+| **Register Oracle** | [`ToolOracle/registeroracle`](https://github.com/ToolOracle/registeroracle) | 0 / 0 | 🔴 **«MIT» ELIDIDA — mismo cuerpo byte a byte, 214 B / `9cd372478f41`** (`2047-R2`) | 10 herramientas MCP para el art. 28 y exportación ITS. **NO UTILIZABLE.** |
+| **DORA ICT register** | [`jvch0512/dora-ict-register`](https://github.com/jvch0512/dora-ict-register) | 0 / 0 | **MIT** | Revisa el Registro de Información: planes de salida ausentes, derechos de auditoría. Empuje 2026-11-16. |
+| **EvidenceOS** | [`veera-vsn/EvidenceOS`](https://github.com/veera-vsn/EvidenceOS) | 0 / 0 | **Apache-2.0** | *Copilot* de evidencia y validación del Registro de Información del art. 28. |
+| **Incident reporting navigator** | [`Ansvar-Systems/incident-reporting-navigator-skill`](https://github.com/Ansvar-Systems/incident-reporting-navigator-skill) | 1 / 0 | ⚠️ **CC BY 4.0** (1.272 B / `132ba585a64f`) — licencia de **contenido**, no de software: sin concesión de patentes | *Skill* que mapea **un** incidente a NIS2 + GDPR + DORA + CRA a la vez. **La idea más reutilizable de la capa A.** |
+| **RoI con contraseña quitada** | [`lesleyxyz/dora-register-of-information`](https://github.com/lesleyxyz/dora-register-of-information) | 1 / 0 | **Unlicense** | La plantilla oficial de las ESA **con la protección del Excel retirada**. ⇒ *El artefacto que mejor retrata el plano: alguien tuvo que desbloquear una hoja de cálculo para poder trabajar.* |
+
+**Capa B — el lado cuyo corpus SE DESCARGA EN BLOQUE. Cinco filas, 679★, y las dos mayores son AGPL.**
+
+| Agente / artefacto | Repo | ★ / forks | Licencia **real** | Qué hace, medido |
+|---|---|---|---|---|
+| **SEC EDGAR MCP** | [`stefanoamorelli/sec-edgar-mcp`](https://github.com/stefanoamorelli/sec-edgar-mcp) | **393 / 102** | 🔴 **AGPL-3.0** | Servidor MCP sobre EDGAR. **393× el techo entero de la capa A**, y **no empotrable en producto de cliente.** |
+| **Equibles** | [`daniel3303/Equibles`](https://github.com/daniel3303/Equibles) | **258 / 34** | 🔴 **AGPL-3.0** | MCP de datos financieros autoalojado para agentes: expedientes SEC, XBRL. Empuje **2026-12-10**. |
+| **EDINET MCP** | [`ajtgjmdjp/edinet-mcp`](https://github.com/ajtgjmdjp/edinet-mcp) | 21 / 8 | 🟢 **Apache-2.0** | Librería de parseo XBRL de EDINET + servidor MCP. **El único MCP permisivo y mantenido del plano** (empuje 2026-11-30). |
+| **iXBRL skill** | [`MaxSchoon/ixbrl`](https://github.com/MaxSchoon/ixbrl) | 4 / 1 | 🟢 **Apache-2.0** | *Skill* de iXBRL para agentes, **con cada regla trazada al regulador que la dicta**. Empuje 2026-12-09. |
+| **xbrlkit** | [`RoboFinSystems/xbrlkit`](https://github.com/RoboFinSystems/xbrlkit) | 3 / 2 | 🟢 **MIT** | Lee XBRL de **SEC y ESEF**: parsea una vez con **Arelle** a un modelo portable. El puente entre los dos lados. |
+
+⇒ ***!!! **CAPA A: 8 artefactos, ≤5★ EN TOTAL, y 2 de los 8 con una licencia que no concede nada. CAPA B: 5 artefactos, 679★, pero las DOS MAYORES SON AGPL-3.0.*** 🔵 **Lectura comercial: donde hay corpus hay oferta, pero la oferta grande llega con la licencia que un cliente *enterprise* no puede empotrar ⇒ el hueco permisivo y mantenido está en la capa B (lo ocupan `edinet-mcp`, `ixbrl` y `xbrlkit`, con 28★ entre los tres), y en la capa A no hay NADA que adoptar: hay que construirlo (Receta 136).**
+
+### 🔴 Lo que NO existe, buscado y no encontrado
+
+| Consulta | Repos |
+|---|---|
+| `DORA register of information` | 29 (**techo 1★**) |
+| `DORA incident reporting` | 24 (**techo 1★**) |
+| `DORA ICT register` | 12 (**techo 1★**) |
+| `ACRA BizFinx` (Singapur) | **1** |
+| `MCA XBRL India` | **1** |
+| `CNBV XBRL` (México) | **1** |
+| `CVM XBRL Brasil` | **0** |
+
+⚠️ **`DORA` cruda da 18.243 repos y NINGUNO de los 12 primeros por estrellas es el Reglamento: ver `ruido #51` en `repos/trending.md` antes de reutilizar cualquiera de estas cifras.**

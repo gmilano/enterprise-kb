@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 🏭 Verticales de partida — Enterprise
@@ -2215,3 +2215,33 @@ La pregunta de este plano a la capa vertical es distinta de todas las anteriores
 - **No leí en bytes el `LICENSE` de `caprover/caprover`** (15.210★, `NOASSERTION`). Es el mismo hueco que el pase 45 dejó abierto con OpenCTI y **ya van dos pases**; con las seis causas de `NOASSERTION` que este pase documenta, es barato y debería cerrarse.
 - **No medí si alguna ofrece «equivalencia funcional» en el sentido del art. 30**, que es una propiedad de PAREJAS origen-destino y no de una plataforma suelta. **Decir que KubeVirt «decide el IaaS» es un argumento de arquitectura, no una medición.**
 - **No censé el ecosistema de migración de ninguna de ellas** (operadores, *importers*), donde `cloudogu` demuestra que sí hay piezas.
+
+## Puerta 21 — de qué partir cuando el entregable es un informe al regulador (pase 47, 2026-12-10)
+
+> Plataformas reales y vivas sobre las que montar una capa agéntica. **Licencias leídas por bytes**, no tomadas de la insignia.
+> **La columna que decide la arquitectura de este plano no es la licencia: es si el corpus del regulador se descarga en bloque.**
+
+| Plataforma | Repo | Licencia (cuerpo leído) | ★ / forks | Empuje | Qué es, y qué asume quien lo toca |
+|---|---|---|---|---|---|
+| **Arelle** | [`Arelle/Arelle`](https://github.com/Arelle/Arelle) | **Apache-2.0 por referencia** (3.990 B / `0ab43a73de0e`) | 266 / **361** | 2026-12-09 | **La plataforma de partida del plano entero.** Valida ESEF, SEC y taxonomías arbitrarias; se extiende por plug-ins. ⚠️ **Asume que aceptas una licencia que se resuelve en cuatro saltos y termina en una cadena de Python (`2047-R1`).** |
+| **Apache OFBiz** | [`apache/ofbiz-framework`](https://github.com/apache/ofbiz-framework) | **Apache-2.0** | **1.178** / 775 | 2026-12-08 | ERP/CRM completo de la ASF: contabilidad, SCM, manufactura. **El back office del que colgar el reporte regulatorio sin heredar copyleft.** |
+| **ERPNext** | [`frappe/erpnext`](https://github.com/frappe/erpnext) | 🔴 **GPL-3.0** | **42.018** / 13.770 | 2026-12-09 | ERP maduro y reconocible por el cliente. **Córrelo DE SERIE y en el despliegue del cliente**; la capa agéntica va al lado, nunca dentro. |
+| **Odoo (Community)** | [`odoo/odoo`](https://github.com/odoo/odoo) | 🔴 **LGPL-3.0 leída por bytes** (43.529 B / `abc09dad5f84`; la insignia dice `NOASSERTION`) | **56.409** / 34.540 | **2026-12-10** | El ERP que el comprador ya conoce. Mismo patrón: de serie, y los agentes por fuera del proceso. |
+| **Huly Platform** | [`hcengineering/platform`](https://github.com/hcengineering/platform) | ⚠️ **EPL-2.0** | **28.300** / 2.204 | 2026-11-09 | Suite de gestión de todo-en-uno; alternativa moderna cuando el cliente no tiene ERP heredado. |
+| **Krayin CRM** | [`krayin/laravel-crm`](https://github.com/krayin/laravel-crm) | 🟢 **MIT** | **24.309** / 1.717 | 2026-12-07 | CRM Laravel **permisivo** — el único de la lista que se puede empotrar en un producto cerrado. |
+| **OpenCTI** | [`OpenCTI-Platform/opencti`](https://github.com/OpenCTI-Platform/opencti) | 🔴 **DOBLE: Apache-2.0 + EE propietaria, elegida por CABECERA POR FICHERO** (20.097 B / `8a1d385be51f`) | **10.537** / 1.553 | 2026-12-09 | Plataforma de inteligencia de amenazas: el sitio natural donde aterriza un incidente TIC antes de reportarlo. ⚠️⚠️ **EL MÓDULO `playbook` (la orquestación) ES PROPIETARIO — `2047-R5`. Si tu diseño automatiza con `playbook`, tu diseño es propietario y la insignia no te avisó.** |
+| **CapRover** | [`caprover/caprover`](https://github.com/caprover/caprover) | 🟢 **Apache-2.0 por referencia** (565 B / `1b8e0ab0432e`) | **15.214** / 1.020 | 2026-12-06 | PaaS autoalojado para montar el entorno del expediente. **Cerrada tras dos pases nominada (`2047-R6`): es utilizable.** |
+
+🥇 **Y Odoo corrobora el detector de `2047-R4` por segunda vez en el mismo pase:** su `LICENSE` de 43.529 B **abre diciendo *«For copyright information, please see the COPYRIGHT file»*** — igual que Arelle remite a `COPYRIGHT.md`. ⇒ ***`COPYRIGHT` es el fichero que hay que seguir, y no aparece ni en la insignia de GitHub ni en ninguna lista de hermanos `LICENSE-*`.*** (Odoo es LGPLv3 de verdad: el fichero incluye el cuerpo LGPL completo *más* el GPL sobre el que la LGPL añade permisos, que es por lo que mide 43 KB y no 7.)
+
+### 🔴 La advertencia de este plano, y es nueva
+
+**En las Puertas 17-20 la pregunta de arquitectura era «¿qué licencia tiene la base?». En la Puerta 21 hay una anterior: «¿existe corpus contra el que probar lo que construyo?».**
+
+| Si el corpus del regulador es… | Entonces… | Patrón |
+|---|---|---|
+| **Descargable en bloque** (SEC EDGAR, EDINET, CVM) | el sustrato te lo regalan y hay *ground truth* para probar | **Vendes ANÁLISIS.** Partes de `edgartools`/`edinet-tools` y no escribes parser. |
+| **Publicado pero disperso** (ESEF, 27 OAM) | puedes escribir el fichero, pero no tienes corpus agregado para validar a escala | **Vendes CONSTRUCCIÓN + el corpus.** El agregador ES parte del entregable. |
+| **No publicado** (DORA arts. 17-23 y 28) | no hay ni sustrato ni *ground truth*: **ni un validador abierto en 29 repos** | **Vendes el EXPEDIENTE y la PRUEBA**, no software reutilizable. Receta 136. |
+
+📌 **Regla de encargo: el único artefacto de la capa A que un cliente puede adoptar hoy es el *skill* multi-régimen de [`Ansvar-Systems`](https://github.com/Ansvar-Systems/incident-reporting-navigator-skill) — y está en CC BY 4.0, que es licencia de CONTENIDO: sirve para el texto del *skill*, no te da patente ni te cubre el código que escribas alrededor.**

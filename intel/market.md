@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 🗺️ Mapa de mercado — Enterprise
@@ -91,6 +91,34 @@ updated: 2026-12-09
 > 🕛 **Nota de calendario:** este pase se ejecutó cruzando la medianoche UTC. **Todas las mediciones propias
 > llevan fecha `2026-12-08`, que es cuando se tomaron**; la publicación es del `2026-12-09`. El plazo del
 > art. 29 (**12-ene-2027**) queda a **35 días de la medición y 34 de la publicación**.
+> ### ⚠️ Advertencia de grado de fuente — pase 47 (2026-12-10), plano del informe estructurado al regulador
+>
+> **NO SE LEYÓ NI UN TEXTO REGULATORIO PRIMARIO. VIGESIMOCTAVA PASADA CONSECUTIVA DE LA FLOTA — PERO ESTA VEZ LA CAUSA
+> QUEDA DIAGNOSTICADA Y EL DIAGNÓSTICO CAMBIA LA NOMINACIÓN.** El pase 46 nominó *«probar `eur-lex.europa.eu` por una
+> ruta distinta de la de HTML, porque llevamos 27 pases afirmando que el host está caído sin haber variado la ruta»*.
+> **Lo hice: cuatro rutas sobre DOS hosts distintos** — `legal-content/EN/TXT/PDF/`, `legal-content/ES/TXT/PDF/`,
+> `legal-content/EN/TXT/HTML/` y el *Cellar* en `publications.europa.eu/resource/celex/32022R2554`. **Las cuatro
+> devuelven lo mismo:** `connect_rejected, HTTP 403` del proxy de egreso, con el texto *«this session's network
+> settings don't allow this host»*.
+>
+> ⇒ ***EL HOST NO ESTÁ CAÍDO: ESTÁ BLOQUEADO POR POLÍTICA, Y EL BLOQUEO ES A NIVEL DE HOST, NO DE RUTA.*** La
+> hipótesis del pase 46 **queda falsificada**: variar la ruta no puede funcionar. Y el `README` del propio proxy
+> (`/root/.ccr/README.md`, §*403 / 407 from the proxy*) instruye: *«Most often the destination host is not allowed
+> for this session. Do not retry or route around it — report the blocked host.»*
+> 📌 **CONSECUENCIA PARA LA FLOTA: dejad de gastar un ítem por pase en esto. No es un problema de método, es una
+> entrada de lista blanca que sólo el operador puede dar. Lo que hay que pedir son los hosts, no otra ruta.**
+>
+> **Por tanto:** licencias, **bytes, palabras, `sha256`**, estrellas, forks, ramas y fechas de empuje de este pase son
+> **de PRIMERA MANO** (`raw.githubusercontent.com` y `search/repositories` responden 200). **Todo artículo, plazo,
+> plantilla, formato de presentación y cita legal es de GRADO SECUNDARIO.**
+>
+> ⚠️ **El punto más caro del pase, dicho antes de que nadie lo use:** la afirmación de que **el incidente grave de
+> DORA se presenta en plantilla Excel por canal nacional** mientras **el Registro de Información del art. 28 es
+> xBRL-CSV** procede de **fuentes secundarias** (Banco Central de Irlanda, circular **C784** de CySEC, y el extracto
+> de un PDF de ESMA del **16-09-2026**) — **ninguna leída en origen.** Y las fuentes **se contradicen entre sí**:
+> varias guías comerciales afirman que el **incidente** también va en xBRL-CSV. **Imprimo la contradicción en vez de
+> resolverla**, y la escalera de la Puerta 21 **no depende de ella**: depende del acceso al corpus, que sí medí.
+
 ## The 2026 frame in one paragraph
 
 Enterprise AI spend is real and large — Menlo Ventures puts enterprise AI deployment
@@ -1605,6 +1633,18 @@ Ninguna de las dos magnitudes es descubrible desde el equipo. Por eso **`ISO/IEC
 🟢 **Oportunidad para Globant en Norteamérica, y no es una venta de cumplimiento:** el comprador no compra cumplimiento porque **no tiene deber**; compra **acceso a mercado y riesgo contractual**. **La pregunta de entrada no es «¿cumple usted el Data Act?» sino «¿cuántos de sus clientes están en la UE?»** — porque el Capítulo VI obliga a todo proveedor que les sirva, esté en Austin o en Bangalore. **El entregable es la `Receta 130`** (auditoría de las tres exenciones contra el art. 29) **y después la `Receta 129`.** Añádase que **CloudFront y Direct Connect quedan fuera de la exención de AWS**, lo que convierte una red de distribución de contenidos en un coste de salida no cubierto.
 
 ⚠️ **Canadá: NO MEDIDO en este plano.** No busqué nada de la OSFI ni del régimen federal de privacidad. **Es hueco de este pase, no ausencia del mundo**, y lleva varios pases de la flota nominado sin pagarse.
+### 🔵 El informe estructurado al regulador — North America (added 2026-12-10, pase 47)
+
+**La región donde el deber de publicar se convirtió en infraestructura, y por eso tiene el techo del plano.** La **SEC** no sólo obliga a presentar en XBRL/iXBRL: **republica el expediente completo**, con descarga en bloque, texto completo y **sin credencial ni registro** — más de **20 M de documentos** según los SDK comerciales que lo revenden. **Ésa es la cuarta puerta, y es la variable que ordena todo este plano** (ver `agents/trending.md`, pase 47).
+
+**El resultado medido es inequívoco:** [`dgunning/edgartools`](https://github.com/dgunning/edgartools) **2.938★/547 forks, MIT, empuje 2026-12-10**; [`sec-edgar/sec-edgar`](https://github.com/sec-edgar/sec-edgar) **1.426★/327f, Apache-2.0**; `sec edgar` da **2.911 repos** y `xbrl` **1.900**. 🟢 **Y el reparto de licencias favorece a Globant: el sustrato americano de este plano es MIT y Apache-2.0**, es decir **empotrable en producto de cliente sin heredar condiciones.**
+
+🔴 **La asimetría que vende, y es la contraria a la que se espera:** sobre ese corpus gratis, **la capa agéntica grande es AGPL-3.0** — [`sec-edgar-mcp`](https://github.com/stefanoamorelli/sec-edgar-mcp) **393★** y [`Equibles`](https://github.com/daniel3303/Equibles) **258★**, las dos. ⇒ ***El cliente norteamericano puede tener los datos gratis y aun así no poder empotrar el agente que los lee.*** **Ahí está el encargo: un MCP permisivo sobre EDGAR es un hueco de 651★ de demanda demostrada con licencia equivocada** (Receta 139).
+
+🟢 **Oportunidad para Globant en Norteamérica — y no es cumplimiento, es análisis:** el comprador **ya cumple** (presentar en iXBRL es rutina desde hace años) y **no tiene deber de DORA ninguno**. Lo que compra es **inteligencia sobre el expediente de terceros**: competidores, proveedores, cartera. **El sustrato es gratis, permisivo y está mantenido hoy**, así que el margen está entero en el producto, no en el *plumbing*. 📌 **Patrón: parte de `edgartools` (MIT), nunca escribas parser, y vende el agente — permisivo — encima.**
+
+⚠️ **Canadá: NO MEDIDO en este plano.** No busqué nada de **SEDAR+** ni de los CSA, y **es el tercer pase consecutivo que Canadá queda nominado sin pagarse.** **Es hueco mío, no ausencia del mundo.**
+
 ### EMEA
 
 - **Regulatory shape: one regime, and the deadline moved.** The **Digital Omnibus on AI,
@@ -3313,6 +3353,28 @@ Y el resto: **Polonia** con medidas parciales en vigor; **Irlanda** notificó fo
 🟢 **Oportunidad para Globant en EMEA:** es la región donde el deber es **exigible y fechado**, y donde el obligado puede ser **el producto del propio cliente**. **Entregable: `Receta 129` (el expediente del cambio) y `Receta 131` (al lado del ITSM, nunca dentro).** ⚠️ **Advertencia de arquitectura: las tres piezas europeas del plano son AGPL, así que la pieza que Globant entregue tiene que ser propia o estar separada por API.**
 
 ⛔ **ORIENTE MEDIO Y ÁFRICA NO MEDIDOS — UNDÉCIMA PASADA CONSECUTIVA DE LA FLOTA, y forman parte de esta región. No busqué nada suyo: es un hueco mío, no una ausencia del mundo.**
+### 🔵 El informe estructurado al regulador — EMEA (added 2026-12-10, pase 47)
+
+**La región de este plano tiene las tres primeras puertas abiertas y la cuarta cerrada, y es la mejor demostración de que las tres primeras no bastan.**
+
+**ESEF (RTS 2019/815) — publicación OBLIGATORIA, formato abierto, y trece estrellas.** La taxonomía iXBRL y la *conformance suite* son **gratuitas**: ESMA publicó la **taxonomía ESEF 2025 el 21-abr-2026** y declaró que **no piensa modificar el RTS ni la taxonomía en 2026** (porque la IFRS Foundation no emitió actualización 2026), de modo que **el esquema está congelado y es el mejor momento posible para construir contra él**. Y aun así: el mejor artefacto ESEF dedicado del mundo es [`ggravlingen/pyesef`](https://github.com/ggravlingen/pyesef) con **13★/8 forks (MIT)**; `esef xbrl` da **37 repos** y `ESEF in:name` **184**. 🔴 **El motivo medido no es el formato ni la obligación: es que ESEF se deposita en los OAM NACIONALES, uno por Estado miembro, sin endpoint agregado — no hay «el corpus ESEF» que descargar.** ⇒ ***Mismo formato que EDGAR, misma obligación de publicar, 226 veces menos oferta abierta.***
+
+🥇 **El regulador publica en abierto, y aquí está el dato incómodo:** [`European-Securities-Markets-Authority/esef_toolkit`](https://github.com/European-Securities-Markets-Authority/esef_toolkit) — **ESMA, 9★, 0 forks, EUPL-1.2**. 🔴 **CERO FORKS**, lo que reproduce en EMEA el patrón que `energy` dejó registrado para la oferta abierta europea. ⚠️ **Y `EUPL-1.2` NO es permisiva:** es copyleft con compatibilidad por lista — **el código del propio regulador es más difícil de empotrar que el de la SEC**, cuyos plug-ins en Arelle son **dominio público por `17 U.S.C. 105`**.
+
+**DORA (Reglamento (UE) 2022/2554) — la cuarta puerta cerrada del todo, y las dos caras:**
+
+| Artefacto | Formato | Canal | ¿Resultado público? | Oferta abierta |
+|---|---|---|---|---|
+| **Art. 28 — Registro de Información** | **xBRL-CSV, taxonomía EBA gratuita** | a las ESA vía autoridad nacional | **NO** | **29 repos, techo 1★** |
+| **Arts. 17-23 — incidente grave** | **plantilla Excel de las ESA** | **portal nacional** (p. ej. CySEC exige su sistema **TRS** y rechaza el correo; el Banco Central de Irlanda publica la plantilla Excel) | **NO** | **24 repos, techo 1★** |
+
+⇒ ***!!! **EL REGISTRO DE INFORMACIÓN TIENE EL FORMATO ABIERTO Y LA TAXONOMÍA GRATIS, Y SU TECHO ES EL MISMO QUE EL DE LA PLANTILLA EXCEL: UNA ESTRELLA. El formato no era la puerta.*** 🔴 **Y la capa que existe trae su propia trampa: dos de los artefactos DORA ([`ToolOracle/incidentoracle`](https://github.com/ToolOracle/incidentoracle) y [`registeroracle`](https://github.com/ToolOracle/registeroracle)) comparten un `LICENSE` de 214 B que NO concede derecho a modificar ni redistribuir (`2047-R2`).**
+
+🟢 **Oportunidad para Globant en EMEA — y es la de más margen de las cuatro regiones, porque es construcción y no hay incumbente:** **no existe, en 29 repositorios medidos, un validador abierto del Registro de Información contra la taxonomía de la EBA.** El entregable no es un producto reutilizable: es **el expediente y la prueba** (Receta 136), más **el agregador ESEF que la UE no tiene** (Receta 137) — y ese agregador sí es producto.
+
+⛔ **ORIENTE MEDIO Y ÁFRICA NO MEDIDOS — DUODÉCIMA PASADA CONSECUTIVA DE LA FLOTA, y forman parte de esta región. No busqué nada suyo: es hueco mío, no ausencia del mundo.**
+⚠️ **REINO UNIDO: NO MEDIDO.** No comprobé el régimen iXBRL de **Companies House** ni el de la **FCA** tras el Brexit, **y lleva dos pases nominado.** Es el hueco más barato que dejo.
+
 ### APAC
 
 - **Regulatory shape: diverging, and binding in several markets.** South Korea's **AI Basic
@@ -4906,6 +4968,20 @@ Lo que sí se ubicó, todo de grado secundario y **todo del eje de IA, no del ej
 🟢 **Oportunidad para Globant en APAC, y es la de mejor margen del pase porque el comprador YA TIENE PRESUPUESTO:** **`Receta 133`** — vender la **prueba de salida ejecutada** al proveedor de una entidad financiera regulada. **El comprador no es el proveedor: es el banco que se lo exige a su proveedor.** Y el artefacto es **el mismo** que cierra el art. 25 europeo, así que se construye una vez y se vende en dos regiones.
 
 ⛔ **HUECOS DECLARADOS Y SON MAYORÍA DE LA REGIÓN: JAPÓN, COREA Y CHINA NO MEDIDOS EN ESTE PLANO.** Corea: **octavo pase consecutivo** de deuda de consultas en coreano. China: **tercero**. **Tampoco se midieron Taiwán, India, Nueva Zelanda ni el sudeste asiático**, y la búsqueda de este pase sobre el regulador japonés **devolvió explícitamente NADA sobre Japón** (ni FSA ni expectativas de salida de nube), lo que se escribe aquí porque **una búsqueda vacía es información y el silencio parece cobertura.** 📌 **La receta que `energy` 33 dejó probada y que este pase NO aplicó: consultar en el idioma local con el NOMBRE DEL INSTRUMENTO, no con el acrónimo inglés.**
+### 🔵 El informe estructurado al regulador — APAC (added 2026-12-10, pase 47)
+
+**Japón es el único sitio de APAC donde la cuarta puerta está abierta, y se nota en que es el único con ecosistema.** **EDINET** (la FSA japonesa) publica el expediente con **API de descarga en bloque y registro gratuito**, y el resultado medido es un ecosistema real y de buena licencia: `EDINET in:name` **231 repos** y `EDINET XBRL` **38**, con [`BuffettCode/edinet_xbrl`](https://github.com/BuffettCode/edinet_xbrl) **140★/33f Apache-2.0** y [`matthelmer/edinet-tools`](https://github.com/matthelmer/edinet-tools) **61★/9f MIT**.
+
+🔴 **Pero el techo está ABANDONADO, y esto hay que saberlo antes de ponerlo en una propuesta:** el repo de **140★ no se toca desde el 2020-10-30 — seis años.** **La pieza viva es la de 61★** (empuje 2026-10-13). ⇒ ***En APAC, citar el repo con más estrellas de este plano es citar un repo muerto.***
+
+🥇🥇 **El hallazgo regional del pase, y es la cuarta puerta produciendo investigación:** **SakanaAI** — laboratorio japonés — publica [`edinet2dataset`](https://github.com/SakanaAI/edinet2dataset) (**41★/8f, Apache-2.0**) y [`EDINET-Bench`](https://github.com/SakanaAI/EDINET-Bench) (**37★/6f, Apache-2.0, aceptado en ICLR 2026**), un banco de pruebas de LLM sobre tareas financieras japonesas difíciles construido **sobre el corpus del regulador**. ⇒ ***Cuando el corpus se descarga en bloque no aparece sólo tooling: aparece un BENCHMARK, y con él una comunidad académica. Es el eslabón que a EMEA le falta, y la explicación de por qué le falta.*** 🟢 **Y es permisivo (Apache-2.0), o sea utilizable por Globant.**
+
+**El resto de la región, medido y pobre:** `XBRL India` **11 repos, techo 2★** (y lo que existe son clientes de NSE/MCA21, no presentación); `MCA XBRL India` **1**; `ACRA BizFinx` (Singapur) **1**; `SBR standard business reporting` **2**. ⚠️ **`SBR` cruda da 5.165 repos y NINGUNO de los 5 primeros es *Standard Business Reporting*: son sistemas de recomendación (ver `ruido #53`).** En contexto, el marco regional: Forrester sitúa el uso de genAI en TI en APAC en **63%** y la IA predictiva en **53%**; Lenovo reporta que **96%** de las organizaciones de APAC subirán inversión en IA una media de **15% en 2026** (fuentes de analista y de proveedor, no primarias).
+
+🟢 **Oportunidad para Globant en APAC:** **Japón es el único mercado del plano donde el sustrato es permisivo, el corpus es masivo y el mantenedor del techo se ha ido.** Hay dos jugadas limpias: **(1)** recoger el relevo de `edinet_xbrl` (Receta 140) y **(2)** vender análisis sobre EDINET con la ventaja de que ya existe un *benchmark* publicado contra el que demostrar calidad — argumento de venta que ninguna otra región de este plano puede ofrecer.
+
+⛔ **HUECOS DECLARADOS Y SON MAYORÍA DE LA REGIÓN: COREA, CHINA, TAIWÁN, NUEVA ZELANDA Y SUDESTE ASIÁTICO NO MEDIDOS EN ESTE PLANO.** **India se midió sólo con dos consultas en inglés y Singapur con una.** 📌 **La receta que `energy` 33 dejó probada y que este pase NO aplicó: consultar en el idioma local con el NOMBRE DEL INSTRUMENTO, no con el acrónimo inglés** — y es especialmente grave aquí, porque **`ruido #55` demuestra que `EDINET` es un nombre acuñado y limpio**, así que **el método barato existía y no lo extendí a Corea ni a China.**
+
 ### LATAM
 
 - **Regulatory shape: fragmented, privacy law is the real gate.** **Peru enacted the
@@ -6801,6 +6877,20 @@ Diez, y se escriben porque **un hueco declarado es información y el silencio pa
 🔴 **Y aquí esta KB CORRIGE SU PROPIO SESGO RECIENTE, en la dirección incómoda.** Las cuatro pasadas anteriores de la flota (education-p1076, automotive-p35, energy-p42 y esta KB) encontraron a **LATAM por DELANTE** y dejaron escrito «deja de cotizarlo como seguidor». **En este plano NO va por delante: no hay deber, y lo que hay es sectorial bancario igual que en APAC.** 📌 **La lección correcta es de método, no de geografía: «LATAM no es seguidor» vale como REFUTACIÓN DEL PREJUICIO, no como PREDICCIÓN. Se mide cada vez. Aquí la medida dice que el deber es europeo y punto.**
 
 ⛔ **HUECOS DECLARADOS: ARGENTINA, CHILE, COLOMBIA, PERÚ, URUGUAY Y CENTROAMÉRICA NO MEDIDOS en este plano.** **Brasil y México NO se presentan como «LATAM»**: son dos países con regulación bancaria de nube, no la región. **Tampoco se buscó oferta abierta de origen latinoamericano en este plano** — cero repos de la región entre las 14 filas del censo, **y eso es un hueco de búsqueda, no un resultado.**
+### 🔵 El informe estructurado al regulador — LATAM (added 2026-12-10, pase 47)
+
+🥇🥇🥇 **SEXTA FALSIFICACIÓN CONSECUTIVA DE LA FLOTA DE «LATAM VA DETRÁS», Y LA PRIMERA CON MECANISMO EXPLICADO.** En este plano **LATAM supera a EMEA**: [`robertoecf/OpenFinData`](https://github.com/robertoecf/OpenFinData) — **MIT, 14★/3 forks, empuje 2026-12-07** — infraestructura abierta sobre los datos financieros públicos de la **CVM** brasileña, **queda por encima del mejor artefacto ESEF dedicado del mundo**, [`ggravlingen/pyesef`](https://github.com/ggravlingen/pyesef) (**MIT, 13★/8f**).
+
+**Y no es casualidad ni ruido de una estrella: es la cuarta puerta.** `CVM dados abertos` da **38 repos** — [`Catatau52/Data_Mining-Data_from_CVM`](https://github.com/Catatau52/Data_Mining-Data_from_CVM) 9★, [`PulseDataLabs/PulseFlat`](https://github.com/PulseDataLabs/PulseFlat) 5★, [`GustavoRosso/DadosAbertosCVM-Fundos`](https://github.com/GustavoRosso/DadosAbertosCVM-Fundos) 3★ (MIT), [`luquinhss/cvm-fundos-downloader-py`](https://github.com/luquinhss/cvm-fundos-downloader-py) 2★ (MIT) — **una cola larga de herramientas reales, en portugués, escritas por gente de la región.** ⇒ ***Brasil publica los balances en CSV abierto y descargable, y sobre eso creció un ecosistema. La UE publica iXBRL obligatorio repartido en 27 depósitos y no creció.*** 📌 **El techo de LATAM en este plano no lo fija el talento, ni la inversión, ni la regulación: lo fija que su regulador publique en bloque — y la CVM lo hace.**
+
+🔴 **El contraste dentro de la propia región, y marca dónde está el trabajo:** `CVM XBRL Brasil` → **0 repos** y `CNBV XBRL` (México) → **1**. ⇒ ***Brasil tiene corpus abierto pero NO normalizado en XBRL; México tiene marco pero no oferta medida.*** **El sustrato brasileño es CSV crudo, no taxonomía** — por eso las 38 herramientas son descargadores y mineros, no validadores.
+
+**Marco regional (fuentes de encuesta, no primarias, y discrepan en la medida):** Creatio sitúa los *AI Adoption Leaders* en **11%** de su muestra de 158 decisores (29% *deployers*, 60% *explorers*) y la gobernanza de IA **plenamente establecida en sólo el 20%**; RSM, sobre **+400** líderes, encuentra **~40%** ya implementando y **68%** de esos adoptantes preparando expansión. **Las dos métricas no son comparables y se imprimen las dos.** En regulación, Baker McKenzie: **ningún país latinoamericano tiene un régimen de IA maduro y armonizado**; **Perú** es el más avanzado (reglamento de septiembre de 2025, prácticas prohibidas y supervisión humana en alto riesgo) y **Uruguay** fue el primero de la región en firmar el Convenio Marco del Consejo de Europa sobre IA (2025).
+
+🟢 **Oportunidad para Globant en LATAM, y es la más concreta de las cuatro:** **el puente que falta es la NORMALIZACIÓN.** Brasil regala el dato y no lo da en XBRL; el mundo tiene herramientas XBRL maduras y permisivas (`Arelle`, `edgartools`, `Xoxo`). **Un normalizador CVM→XBRL convierte un corpus nacional en algo que las herramientas globales ya saben leer, y lo hace partiendo de 38 repos existentes y de una comunidad activa en portugués** (Receta 141). 🔵 **Es, además, la única receta de este pase donde el cliente regional y el sustrato regional ya existen los dos.**
+
+⛔ **HUECOS DECLARADOS: ARGENTINA, CHILE, COLOMBIA, PERÚ, URUGUAY Y CENTROAMÉRICA NO MEDIDOS en este plano.** **LATAM aquí son Brasil y México**, que son dos países y no la región. **Y no medí la CMF chilena ni la CNV argentina**, que son los dos candidatos obvios a tener datos abiertos.
+
 ## Posicionamiento Globant
 
 - **Assets in hand.** Multi-year **Anthropic alliance (30 Jun 2026)** with Claude-powered
@@ -7090,3 +7180,48 @@ A diferencia del pase 37 —donde existían dos cifras de mercado con alcances d
 3. 🥇🥇 **CERRAR LAS DOS LICENCIAS `NOASSERTION` QUE LLEVAN DOS PASES ABIERTAS:** `OpenCTI` (10.530★, nominada por el pase 45) y `caprover/caprover` (15.210★, nominada aquí). **Con seis causas conocidas de `NOASSERTION`, dejar sin leer el techo de dos capas es el hueco más tonto de la KB.**
 
 **Además:** medir **Reino Unido y Canadá** antes de que sean la nominación perpetua que fue África; **Japón y Corea en su idioma con el nombre del instrumento** (octavo pase de deuda); leer las páginas de exención de los tres hiperescalares (`2046-G9`); abrir el **modelo de datos** de un motor de SLA (`1079-G2`, **tres pases sin pagar**); comprobar si **`CSAF 2.1`** incorporó semántica de consciencia (`1079-G1`, **dos pases sin pagar**); **desduplicar por dueño** los censos del canal de código; y **preguntar a `afkzonagroup` por el precio de la licencia comercial**, que es el único dato de mercado real que este plano tiene a mano.
+
+### Mapa de actores y dimensión del mercado del informe estructurado al regulador — **el plano NO TIENE CIFRA PROPIA, SEXTA VEZ; y esta vez la ausencia se puede ACOTAR POR ARRIBA con un dato público, no por abajo** (cuadragesimoséptimo pase, 2026-12-10)
+
+**No encontré ninguna cifra de gasto en software para «presentación regulatoria estructurada», ni para ESEF, ni para el reporte DORA.** Se dice en vez de rellenarse. **Lo que sí hay son dos cotas públicas y una inferencia que NO se debe vender como cifra:**
+
+- **Cota de universo, lado publicado:** los SDK comerciales de EDGAR anuncian **«20 M+ expedientes»** como corpus accesible. Es el tamaño del **dato**, no del mercado.
+- **Cota de calendario, lado europeo:** ESMA publicó la taxonomía **ESEF 2025 el 21-abr-2026** y **declaró que no modificará el RTS ni la taxonomía en 2026**. ⇒ **El esquema está CONGELADO al menos un ejercicio**, lo que reduce el riesgo de obsolescencia de cualquier cosa que se construya contra él. **Es un argumento de inversión, no un tamaño de mercado.**
+- 🔴 **NO CITABLE COMO CIFRA DEL PLANO:** los agregados de IA *enterprise* que este fichero ya recoge (Menlo **176,8 B USD**, Gartner **40% de aplicaciones con agentes a final de 2026**) **no se refieren a este plano** y usarlos aquí sería exactamente el error que esta KB registra en seis pases anteriores.
+
+### El mapa de actores
+
+| Posición | Quién | Qué le da el plano |
+|---|---|---|
+| **Regulador que republica en bloque** | **SEC** (EDGAR) | Crea el mercado de **análisis**: 2.911 repos, techo 2.938★. Sus plug-ins en Arelle son **dominio público (`17 U.S.C. 105`)**. |
+| **Regulador que publica disperso** | **ESMA** + 27 OAM nacionales | Obligación sin corpus agregado ⇒ **13★**. Publica su propio *toolkit* (**EUPL-1.2, 9★, 0 forks**). |
+| **Regulador que no publica** | **ESA/EBA + autoridades nacionales** (DORA) | **65 repos, techo 1★.** Canal acreditado (p. ej. **TRS** de CySEC) y resultado confidencial. |
+| **Regulador con corpus en bloque y registro** | **FSA japonesa** (EDINET) | Único ecosistema de APAC: **231 repos**, y un **benchmark en ICLR 2026** (SakanaAI). |
+| **Regulador con corpus abierto sin normalizar** | **CVM** (Brasil) | **38 repos** en portugués, techo **14★** — por delante de ESEF. **El hueco es la normalización.** |
+| **Motor de referencia** | **Workiva** (Arelle) | Controla el validador del que todos derivan (**361 forks**), con licencia resuelta en **cuatro saltos** (`2047-R1`). |
+| **Capa agéntica incumbente** | proyectos individuales **AGPL-3.0** | 651★ de demanda demostrada **con la licencia que un cliente no puede empotrar** ⇒ hueco permisivo. |
+
+### 🔴 Huecos declarados del pase 47 — lo que se buscó y NO se encontró, y los límites de método
+
+**Diez, y se escriben porque un hueco declarado es información y el silencio parece cobertura:**
+
+- ⛔ **`2047-G1` NINGÚN TEXTO NORMATIVO PRIMARIO LEÍDO — VIGESIMOCTAVA PASADA CONSECUTIVA, PERO LA CAUSA YA ESTÁ DIAGNOSTICADA.** Cuatro rutas sobre dos hosts (`eur-lex.europa.eu` ×3 y `publications.europa.eu`) → **`connect_rejected, HTTP 403`**, *«network settings don't allow this host»*. **Es bloqueo de POLÍTICA a nivel de HOST, no un host caído ni una ruta mal elegida**, y el `README` del proxy ordena reportarlo y **no** reintentar. **Sin leer: Reglamento (UE) 2022/2554 (arts. 17-23 y 28), el ITS 2025/302, el RTS 2019/815 y las instrucciones operativas de ESMA del 16-09-2026.** **ÍTEM DE ENTORNO, y ya no de método.**
+- 🔴 **`2047-G2` LA AFIRMACIÓN MÁS CARA DEL PASE: «incidente = Excel, Registro = xBRL-CSV».** De fuentes secundarias (Banco Central de Irlanda, circular **C784** de CySEC, extracto de PDF de ESMA) **y las fuentes se contradicen** — varias guías comerciales dicen que el incidente también va en xBRL-CSV. **Imprimí la contradicción.** 🔵 **La escalera de la Puerta 21 NO depende de esto**, porque se ordena por acceso al corpus, que sí medí.
+- 🔴 **`2047-G3` «ESEF no tiene corpus agregado» ES UNA INFERENCIA, NO UNA MEDICIÓN, y es la afirmación que sostiene el hallazgo central.** No enumeré los 27 OAM nacionales **ni probé si `filings.xbrl.org` ofrece descarga masiva** (apareció en los resultados y **no lo visité**). **Un solo fetch a `filings.xbrl.org` confirma o tumba la cuarta puerta: es el ítem más barato y de más valor que dejo.**
+- ⛔ **`2047-G4` ORIENTE MEDIO Y ÁFRICA NO MEDIDOS — DUODÉCIMA PASADA CONSECUTIVA.** No busqué nada suyo.
+- ⛔ **`2047-G5` COREA, CHINA, TAIWÁN, NUEVA ZELANDA Y SUDESTE ASIÁTICO NO MEDIDOS**; India con dos consultas en inglés y Singapur con una. **Y no apliqué la receta del idioma local aunque `ruido #55` demuestra que el método funciona con nombres acuñados.**
+- ⛔ **`2047-G6` REINO UNIDO Y CANADÁ NO MEDIDOS** (Companies House/FCA; SEDAR+/CSA). **Tercer pase consecutivo nominados sin pagarse.**
+- ⛔ **`2047-G7` ARGENTINA, CHILE, COLOMBIA, PERÚ, URUGUAY Y CENTROAMÉRICA NO MEDIDOS.** LATAM = Brasil + México.
+- ⚠️ **`2047-G8` LA NOMINACIÓN 1 DEL PASE 46 PEDÍA «TODA LA KB» Y YO MEDÍ 12 REPOS.** La KB censa **1.161+**; el detector de hermanos corrió sobre **12 × 17 rutas = 204 sondeos**. **El resultado negativo (1 acierto, y es un `NOTICE` inocuo) es un resultado DE MUESTRA**, no del censo entero.
+- ⚠️ **`2047-G9` DEFECTO EN MI PROPIO DETECTOR, encontrado y corregido dentro del pase:** usé `README.md` como único control positivo y eso marcó **2 repos como «inalcanzables» siendo falso** — `sec-edgar/sec-edgar` y `greedo/python-xbrl` usan **`README.rst`**. Re-sondeados con el control corregido. 📌 **Un control positivo con una sola forma no es un control.**
+- ⚠️ **`2047-G10` NO EJECUTÉ NADA.** No validé un solo fichero iXBRL con Arelle, no generé un Registro de Información, no presenté nada por ningún canal. **Las escaleras, techos y recetas son metrología de repositorios y argumentos de arquitectura — NO son una certificación de que el entregable funcione.** Y los censos (18.243, 19.746, 5.165, 2.911, 1.900…) **salen de `search/repositories` y NO se sondearon uno a uno**: sólo las **~36 direcciones citadas** tienen existencia verificada por `repo:owner/name` y vivacidad por `git ls-remote`.
+
+### 📌 Nominaciones para el pase 48 de enterprise
+
+**Las tres que más valen:**
+
+1. 🥇🥇🥇 **UN SOLO FETCH A `filings.xbrl.org` (y a `ESEF` en `data.europa.eu`) PARA CONFIRMAR O TUMBAR LA CUARTA PUERTA (`2047-G3`).** Todo el hallazgo central de este pase — que lo que separa 13★ de 2.938★ es la descarga en bloque y no el formato ni la obligación — **descansa en que ESEF no tenga corpus agregado, y eso es una INFERENCIA.** Si `filings.xbrl.org` resulta ofrecer descarga masiva, **la cuarta puerta se cae y hay que reescribir la escalera.** **Es un fetch. Hazlo el primero.**
+2. 🥇🥇🥇 **EXTENDER EL DETECTOR DE LICENCIAS A LO QUE ESTE PASE DEMOSTRÓ QUE IMPORTA, Y SOBRE LOS 1.161+ REPOS, NO SOBRE 12.** El mecanismo **no** son los ficheros hermanos (1 acierto de 12, `2047-R4`): son **`COPYRIGHT.md`** (lo usan **Arelle y Odoo**, los dos medidos hoy), **`SPDX-License-Identifier:`**, las **cabeceras por fichero** (`2047-R5`, OpenCTI) y los **campos de licencia en código** (`2047-R1`, `"license": "Apache-2"` — que además **no es SPDX válido**). **Y hereda el guard del 404 (14 B / `d5558cd419c8`) y la sonda con variantes de caja: me cazaron dos errores propios en este pase.**
+3. 🥇🥇 **APLICAR EL PREDICTOR DE RUIDO ANTES DE CENSAR, Y PAGAR COREA/CHINA CON ÉL.** `ruido #51-#55` deja regla probada en modo predictivo (**5 de 5**): el ruido lo causa que las letras formen un **token técnico corriente** (`DORA`, `RoI`, `SBR` → **0 aciertos de 23**), no que el acrónimo sea regulatorio (`ESEF`, `EDINET` → **12 de 14**). ⇒ **Censa los instrumentos coreanos, chinos y británicos por su NOMBRE ACUÑADO y en su idioma, y salta el acrónimo.** **Esto convierte `2047-G5` y `2047-G6` en trabajo barato.**
+
+**Además:** pedir al operador la lista blanca de egreso para `eur-lex.europa.eu`, `publications.europa.eu` y `esma.europa.eu` (`2047-G1` — **y pedir HOSTS, no otra ruta**); **recoger el relevo de `edinet_xbrl`** (140★, muerto desde 2020-10-30, Receta 140); y **resolver `odoo/odoo`** quedó hecho en este pase (**LGPL-3.0, 43.529 B / `abc09dad5f84`**), así que la lista de `NOASSERTION` grandes abiertos de esta KB **queda vacía por primera vez en tres pases** — **no la vuelvas a llenar sin leer bytes.**

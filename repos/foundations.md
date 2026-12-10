@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 🏗️ Repos fundacionales — Enterprise
@@ -5041,3 +5041,32 @@ Leí los dos ficheros citados (**`LICENSE-ADDITIONAL-TERMS.md` 1.843 B** y **`CO
 ### ⚠️ `2046-R4` — UNA REGLA DE MÉTODO QUE ESTE PASE SE AHORRÓ PUBLICAR UN 404 POR APLICARLA
 
 Iba a escribir `vmware-tanzu/velero` de memoria. **`search/repositories` no devuelve NADA para ese `repo:`** — la organización se renombró y el proyecto vive en **[`velero-io/velero`](https://github.com/velero-io/velero)**. 📌 **Ningún slug se escribe de memoria: todos se resuelven. Un repo famoso es MÁS propenso a este fallo, no menos, porque lleva más años para haberse movido.** ⚠️ **Nota de alcance del canal:** en esta sesión `repos/{owner}/{repo}` está **fuera del ámbito de GitHub concedido** y responde con error de acceso para repos de terceros; **todos los hechos por repo de este pase salen de `search/repositories` con el cualificador `repo:owner/name`**, que sí funciona, y las licencias de `raw.githubusercontent.com`.
+
+## Puerta 21 — el sustrato del informe estructurado al regulador (pase 47, 2026-12-10)
+
+> Metadatos por `search/repositories` el **2026-12-10**; vivacidad por **código de salida** de `git ls-remote`
+> (todas las filas **LIVE**); licencias `NOASSERTION` **resueltas leyendo bytes**. La columna de empuje está
+> porque en este plano **la pieza con más estrellas de APAC está abandonada desde 2020** y eso decide la arquitectura.
+
+| Capa | Repo | ★ | forks | Licencia **real** | Empuje | Qué aporta a la Puerta 21 |
+|---|---|---|---|---|---|---|
+| **Motor de referencia** | [`Arelle/Arelle`](https://github.com/Arelle/Arelle) | **266** | **361** | 🟢 **Apache-2.0 POR REFERENCIA** (`LICENSE.md` 3.990 B / `0ab43a73de0e`; la insignia dice `NOASSERTION`) | 2026-12-09 | El validador XBRL/iXBRL del que deriva el ecosistema — **más forks que estrellas**. Valida ESEF **y** SEC. **Lee `2047-R1` antes de empotrarlo.** |
+| **EDGAR, lectura** | [`dgunning/edgartools`](https://github.com/dgunning/edgartools) | **2.938** | 547 | 🟢 **MIT** (en **`LICENSE.txt`**, 1.100 B / `249fb5021f07`) | **2026-12-10** | 10-K, 8-K, XBRL, formularios 3/4/5. **El techo de todo el plano, y es permisivo y vivo hoy.** |
+| **EDGAR, descarga masiva** | [`sec-edgar/sec-edgar`](https://github.com/sec-edgar/sec-edgar) | **1.426** | 327 | 🟢 **Apache-2.0** | 2025-12-09 | Descarga **todos** los expedientes periódicos de EDGAR. **Es la cuarta puerta hecha código.** |
+| **Parseo XBRL** | [`greedo/python-xbrl`](https://github.com/greedo/python-xbrl) | **235** | 74 | 🟢 **Apache-2.0** | 2026-04-21 | Parser XBRL en Python, veterano. ⚠️ Su control positivo es `README.rst`, no `README.md`. |
+| **EDINET (Japón)** | [`BuffettCode/edinet_xbrl`](https://github.com/BuffettCode/edinet_xbrl) | **140** | 33 | 🟢 **Apache-2.0** | 🔴 **2020-10-30** | Descargador/parser XBRL de EDINET. **Techo de APAC y ABANDONADO HACE SEIS AÑOS: no lo pongas en una propuesta como si estuviera vivo.** |
+| **EDINET, la pieza viva** | [`matthelmer/edinet-tools`](https://github.com/matthelmer/edinet-tools) | **61** | 9 | 🟢 **MIT** (1.071 B / `382c3b345f55`) | **2026-10-13** | 42 tipos de documento japoneses tipados. **Ésta es la que se usa, no la de 140★.** |
+| **Banco de pruebas APAC** | [`SakanaAI/EDINET-Bench`](https://github.com/SakanaAI/EDINET-Bench) | **37** | 6 | 🟢 **Apache-2.0** | 2026-03-06 | **ICLR 2026**: evalúa LLM sobre tareas financieras japonesas difíciles. **La prueba de que un corpus en bloque produce investigación.** |
+| **Corpus APAC** | [`SakanaAI/edinet2dataset`](https://github.com/SakanaAI/edinet2dataset) | **41** | 8 | 🟢 **Apache-2.0** | 2026-03-06 | Construye el *dataset* financiero desde EDINET. El par del anterior. |
+| **XBRL multiuso** | [`dgm9704/Xoxo`](https://github.com/dgm9704/Xoxo) | **31** | 14 | ⚠️ **LGPL-3.0** | 2026-05-29 | Lee, escribe, **compara** y convierte informes XBRL. **El único que ESCRIBE**, y es copyleft débil. |
+| **ESEF, extracción** | [`ggravlingen/pyesef`](https://github.com/ggravlingen/pyesef) | **13** | 8 | 🟢 **MIT** (1.073 B / `4fa9d3223475`) | 2026-01-03 | Extrae información de ficheros XBRL en formato ESEF. **Techo mundial del ESEF dedicado: trece estrellas.** |
+| **ESEF, el regulador** | [`European-Securities-Markets-Authority/esef_toolkit`](https://github.com/European-Securities-Markets-Authority/esef_toolkit) | **9** | **0** | ⚠️ **EUPL-1.2** | 2025-09-25 | **ESMA publica su propia herramienta en abierto.** 🔴 **0 forks**, y **EUPL-1.2 es copyleft con compatibilidad por lista** — no es «permisiva» por ser europea. |
+| **ESEF, manejo general** | [`reeyarn/openesef`](https://github.com/reeyarn/openesef) | **11** | 1 | 🔴 **GPL-3.0** | 2026-07-12 | Manejo de expedientes XBRL que siguen ESEF. Copyleft fuerte. |
+| **LATAM, corpus** | [`robertoecf/OpenFinData`](https://github.com/robertoecf/OpenFinData) | **14** | 3 | 🟢 **MIT** | **2026-12-07** | Infraestructura abierta sobre los datos financieros públicos de la **CVM** brasileña. **Supera a `pyesef` por una estrella: la sexta falsificación de «LATAM va detrás».** |
+| **ERP de partida** | [`apache/ofbiz-framework`](https://github.com/apache/ofbiz-framework) | **1.178** | 775 | 🟢 **Apache-2.0** (+ `NOTICE` de 166 B, **que no restringe nada**) | 2026-12-08 | ERP/CRM de la ASF. **El único de 12 repos sondeados con fichero hermano de licencia** (`2047-R4`). |
+
+⇒ ***EL SUSTRATO DEL LADO DESCARGABLE ESTÁ COMPLETO Y ES PERMISIVO (2.938★ + 1.426★ + 235★, MIT y Apache). EL DEL LADO NO PUBLICADO NO EXISTE.*** 🔵 **Y el reparto por licencia va contra la intuición: lo americano y lo japonés es MIT/Apache; lo europeo de este plano es EUPL-1.2, GPL-3.0 y LGPL-3.0 — las tres con condiciones. En este plano, *el código europeo es el que menos se puede empotrar.***
+
+### ⚠️ Lo que este sustrato NO tiene, y es el encargo
+
+**No existe, en ningún repositorio abierto medido, un serializador del `REMITTable`-equivalente de DORA: el art. 28 exige xBRL-CSV contra la taxonomía de la EBA y NO HAY NI UN VALIDADOR ABIERTO QUE LO COMPRUEBE** (el techo de `DORA register of information` es **1★** y ninguna de las 29 filas valida contra taxonomía). ⇒ **Receta 136.**

@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 📡 Tendencias — Enterprise
@@ -4390,3 +4390,29 @@ Diez repos fundacionales del plano, **387.572★, 9 de 10 permisivas o débilmen
 ⇒ ***!!! **Y ROMPE UNA RACHA DE VEINTE COMPROBACIONES QUE ESTA MISMA KB ACABABA DE ANCLAR UN PASE ANTES.** El pase 45 midió **once de once copyleft** en su capa vertical y dedujo una frontera: *lo que describe es permisivo, lo que gestiona es copyleft*. Veinticuatro horas después, en el plano de al lado, la capa de plataforma sale **siete de nueve permisiva**. **La frontera verdadera no era «describir contra gestionar»: era QUIÉN TIENE USUARIOS QUE PAGAN SOPORTE. El ITSM se vende con soporte y es copyleft; el PaaS/IaaS abierto se escribió para que lo adoptara un distribuidor o un hiperescalar, y es Apache. LA LICENCIA SIGUE AL MODELO DE NEGOCIO DEL FUNDADOR, NO A LA FUNCIÓN DEL SOFTWARE.*** !!!***
 
 🟢 **Conclusión operativa del plano:** existe a dónde ir, existe con qué mover, y **no existe quién certifique que el viaje cumplió los plazos del art. 25.** Eso son **5★ en todo el mundo** y es, exactamente, el entregable.
+
+## Puerta 21 — la tendencia del INFORME ESTRUCTURADO AL REGULADOR (pase 47, 2026-12-10) — tendencias 119-124: el año en que la pregunta dejó de ser **«¿y si el sujeto obligado soy yo porque le vendí el servicio?»** y pasó a ser **«¿me puedo descargar el corpus entero esta tarde, sin pedir permiso?»**
+
+### Tendencia 119 — La cuarta puerta: lo que decide si existe oferta abierta no es el formato ni la obligación de publicar, es la descarga en bloque
+
+La flota llevaba tres puertas (`energy` §200): ¿es un fichero?, ¿su codificación es gratis?, ¿el canal está acreditado y el resultado se republica? **Este plano las encuentra insuficientes y añade la cuarta: ¿se puede bajar el CORPUS COMPLETO sin credencial?** La escalera medida — **EDGAR 2.938★ · EDINET 140★ · CVM 14★ · ESEF 13★ · DORA RoI 1★ · DORA incidente 1★** — **se ordena por la cuarta columna y por ninguna de las tres anteriores.** ⇒ ***La pregunta comercial correcta no es «¿esto es público?» sino «¿esto es DESCARGABLE?».***
+
+### Tendencia 120 — Un formato abierto y una taxonomía gratuita no producen nada si no hay contra qué validar
+
+El Registro de Información del art. 28 de DORA **es xBRL-CSV con taxonomía gratuita de la EBA** — las tres primeras puertas abiertas — **y su techo son 29 repos con 1★**, el mismo que la plantilla **Excel** del incidente grave. ⇒ ***La capacidad de ESCRIBIR el artefacto no es el cuello de botella: el cuello de botella es no tener un corpus de referencia contra el que probar que lo escribiste bien.*** 📌 **Es la razón estructural de que no exista ni un validador abierto del RoI, y de que el entregable de ese plano sea un expediente y no un producto.**
+
+### Tendencia 121 — Dentro del mismo formato y la misma obligación de publicar, la fragmentación del depósito cuesta 226×
+
+ESEF y EDGAR son **ambos** XBRL, **ambos** de publicación obligatoria, **ambos** con esquema gratuito. **EDGAR es un corpus; ESEF son 27 depósitos nacionales.** Resultado: **2.938★ contra 13★.** ⇒ ***La arquitectura administrativa del depósito es una variable económica de primer orden, y se puede medir en estrellas.*** 🔵 **Y tiene lectura de política pública: la UE obligó a publicar y no obligó a agregar, así que pagó el coste de la obligación sin recibir el ecosistema.**
+
+### Tendencia 122 — Donde hay corpus en bloque aparece un BENCHMARK, y con él una comunidad académica
+
+En Japón, sobre el corpus descargable de EDINET, **SakanaAI publicó `EDINET-Bench` (37★, Apache-2.0, ICLR 2026)** y `edinet2dataset` (41★). **Ni ESEF ni DORA tienen nada equivalente.** ⇒ ***El corpus en bloque no produce sólo herramientas: produce EVALUACIÓN, y la evaluación es lo que convierte un nicho en una disciplina.*** 📌 **Para vender: en Japón puedes demostrar calidad contra un banco de pruebas publicado. En EMEA no existe ese argumento, y construirlo es producto.**
+
+### Tendencia 123 — El `LICENSE` dejó de ser el sitio donde está la licencia
+
+Tres de los repositorios más grandes medidos en este pase tienen los términos operativos **fuera** del fichero que todo el mundo mira: **CapRover** (15.214★) concede Apache **por referencia** en 565 B; **Arelle** (266★/361f) resuelve en **cuatro saltos** y termina en `"license": "Apache-2"` **dentro de un diccionario de Python** — que **no es un identificador SPDX válido**; **OpenCTI** (10.537★) mete **dos licencias en un fichero** y deja que **una cabecera por fichero** decida cuál te toca, de modo que su módulo `playbook` es **propietario** sin que la insignia lo diga. ⇒ ***La insignia de GitHub y el `LICENSE` son ahora un ÍNDICE, no la norma.*** 🔴 **Y el fichero a seguir es `COPYRIGHT`, que usan Arelle y Odoo y que no está en ninguna lista de hermanos `LICENSE-*`.**
+
+### Tendencia 124 — El ruido de un acrónimo es predecible, y la regla que la flota había escrito como ley era una correlación
+
+`energy` §201 concluyó que *«el acrónimo de una norma es, en GitHub, una palabra de otra industria — ya es ley»*. **Con controles, no lo es.** Los acrónimos que son **tokens técnicos corrientes** colapsan (`DORA` 18.243 → **0 aciertos de 12**; `RoI` 19.746 → **0 de 6**; `SBR` 5.165 → **0 de 5**), y los **nombres acuñados** aguantan (`ESEF` 184 → **4 de 6**; `EDINET` 231 → **8 de 8**, *predicho antes de medir*). ⇒ ***El predictor no es «¿es regulatorio?», es «¿significan algo estas letras en informática?».*** 📌 **Operativamente: con nombre acuñado el censo crudo vale; con token corriente hay que curar o no censar.** 🔵 **Y la lección de método es más general: una regla que la flota lleva pases repitiendo puede ser una correlación sin control — este pase la rompió añadiendo los dos casos que nadie había mirado.**

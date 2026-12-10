@@ -1,14 +1,97 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 📈 Repos trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-08 — cuadragesimosexto pase (latest) — **la constante AGPL-3.0 queda ANCLADA en 34.523 B desde TRES dueños, y `NOASSERTION` gana sus causas QUINTA y SEXTA: una es una PUERTA DE PAGO QUE NO ESTÁ EN EL FICHERO QUE MIDES y la otra un simple descargo — el mismo badge para las dos**
+## 2026-12-10 — cuadragesimoséptimo pase (latest) — **el `LICENSE` NO ES LA LICENCIA: el motor de referencia del formato que ESMA y la SEC OBLIGAN resuelve su concesión en CUATRO SALTOS y termina en un `"license": "Apache-2"` dentro de un diccionario de Python — y la nominación del pase 46 queda FALSIFICADA en su mecanismo (1 acierto de 12) pero CONFIRMADA en su tesis**
+
+### 🥇🥇🥇 `2047-R1` — ARELLE: CUATRO SALTOS, Y EL ÚLTIMO NO ES UN TEXTO DE LICENCIA
+
+[`Arelle/Arelle`](https://github.com/Arelle/Arelle) — **266★/361 forks, empuje 2026-12-09** — es el motor XBRL de referencia del plano (más forks que estrellas: **1,36 forks por estrella**, el perfil del que todo el mundo deriva). La API dice **`NOASSERTION`**. La cadena real, medida por bytes:
+
+| Salto | Artefacto | Medida | Qué concede |
+|---|---|---|---|
+| 1 | Insignia de GitHub | `NOASSERTION` | **Nada** |
+| 2 | `LICENSE.md` | **3.990 B crudos / 3.959 B colapsados / `0ab43a73de0e`** | Apache-2.0 **POR REFERENCIA a una URL** — el cuerpo canónico (11.357/11.358 B) **NO ESTÁ** |
+| 3 | `__pluginInfo__` en `arelle/plugin/validate/ESEF/__init__.py` (**23.560 B**) | cadena literal **`"license": "Apache-2"`** | La licencia **de los plug-ins**, como **dato en código** |
+| 4 | `COPYRIGHT.md` | **54 B / `f00ff0bc46d3`** | **Sólo `(c) Copyright 2011-present Workiva, Inc.` — NINGÚN término** |
+
+⇒ ***!!! **LA CONCESIÓN OPERATIVA DE UN PLUG-IN DE ARELLE ES LA CADENA `"Apache-2"` DENTRO DE UN `dict` DE PYTHON. No hay texto de licencia en ningún punto del repositorio.*** 🔴 **Y `"Apache-2"` NO ES UN IDENTIFICADOR SPDX VÁLIDO** (sería `Apache-2.0`): es un campo legible por máquina **con un valor que ninguna máquina valida**. ⚠️ **El `LICENSE.md` además incorpora 22 licencias de dependencias POR URL** y remata con una cláusula que **devuelve la cuestión al árbol de fuentes**: *«some have author-specific licensing terms noted in each `__init__.py` header and `__pluginInfo__` structure»*. 🔵 **Detalle utilizable:** los plug-ins contribuidos por la **SEC** declaran **dominio público por `17 U.S.C. 105`** — trabajo de funcionario federal, sin copyright doméstico.
+
+### 🥇🥇🥇 `2047-R2` — SEGUNDA APARICIÓN DEL MODO «ELIDIDA», AHORA ×2 DESDE UN DUEÑO Y MUTILANDO LA CONCESIÓN, NO EL DESCARGO
+
+[`ToolOracle/incidentoracle`](https://github.com/ToolOracle/incidentoracle) y [`ToolOracle/registeroracle`](https://github.com/ToolOracle/registeroracle) (0★ cada uno, empuje 2026-04-05) llevan un `LICENSE` **byte a byte idéntico: 214 B, `9cd372478f41`**, que dice «MIT License» y **entero** es:
+
+```
+MIT License
+Copyright (c) 2026 FeedOracle Technologies
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+```
+
+🔴 **Falta la mitad DISPOSITIVA, no la decorativa.** La concesión MIT real continúa *«...to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell»* — **aquí se corta en `copy of this software`**. ⇒ ***NO HAY DERECHO ESCRITO A MODIFICAR, REDISTRIBUIR NI SUBLICENCIAR.*** Falta además la **cláusula de condiciones** completa y la **limitación de responsabilidad**. 🔵 **Y es MÁS GRAVE que el caso de `energy` §207 (123 B terminados en puntos suspensivos), que conservaba la concesión y perdía el descargo: aquí se pierde LA CONCESIÓN.** **Dos repos, un cuerpo idéntico ⇒ es una PLANTILLA que el dueño reutiliza, no un descuido.** 📌 **Para Globant: ninguno de los dos es utilizable, digan lo que digan sus tres primeras palabras.**
+
+### 🥇🥇 `2047-R3` — MIT SIGUE SIN TENER LONGITUD, Y EL RANGO DE `energy` §210 SE CONFIRMA EN OTRA INDUSTRIA
+
+Tres MIT auténticos leídos por bytes en este plano: [`dgunning/edgartools`](https://github.com/dgunning/edgartools) **1.100 B / `249fb5021f07`** (y está en **`LICENSE.txt`**, no en `LICENSE`), [`ggravlingen/pyesef`](https://github.com/ggravlingen/pyesef) **1.073 B / `4fa9d3223475`**, [`matthelmer/edinet-tools`](https://github.com/matthelmer/edinet-tools) **1.071 B / `382c3b345f55`**. **Los tres caen dentro del rango 1.062-1.107 B que `energy` §210 midió sobre trece cuerpos.** ⇒ ***Confirmación independiente y entre industrias: MIT empotra el titular, así que NO tiene longitud invariante — y el 214 B de `2047-R2` queda a 857-886 B por debajo de los tres vecinos medidos hoy.***
+
+### 🥇🥇 `2047-R4` — LA NOMINACIÓN 1 DEL PASE 46: MECANISMO FALSIFICADO, TESIS CONFIRMADA
+
+El pase 46 nominó *«correr el detector de incorporación por referencia sobre toda la KB»* buscando **ficheros hermanos** `LICENSE-*`, `COMMERCIAL*`, `TRADEMARKS*`, `ADDITIONAL*`. **Lo corrí sobre 12 repos × 17 rutas hermanas (204 sondeos, con control positivo por repo):**
+
+| Resultado | Repos |
+|---|---|
+| Algún hermano restrictivo encontrado | **1** — [`apache/ofbiz-framework`](https://github.com/apache/ofbiz-framework), y es un `NOTICE` de **166 B** (aviso Apache estándar, **no restringe nada**) |
+| Ninguno de las 17 rutas | **9** |
+| Control positivo fallido (no medidos) | **2** — `sec-edgar/sec-edgar` y `greedo/python-xbrl` |
+
+⇒ ***EL MECANISMO HERMANO NO ES EL MECANISMO: 0 restricciones reales en 10 repos medibles.*** **Pero la TESIS del pase 46 — «el `LICENSE` canónico no te dice lo que puedes hacer» — queda CONFIRMADA por una vía distinta y peor:** los términos no están en un fichero hermano, **están DENTRO DEL ÁRBOL DE FUENTES** (`2047-R1` y `2047-R5`). 📌 **REGLA PARA LA FLOTA: no sondees nombres de ficheros hermanos. Sigue `COPYRIGHT.md`, `SPDX-License-Identifier:` y las cabeceras por fichero.**
+
+### 🥇🥇🥇 `2047-R5` — OPENCTI: DOS LICENCIAS EN UN FICHERO Y LA QUE TE TOCA LA DECIDE UNA CABECERA DEL CÓDIGO, NO EL `LICENSE`
+
+[`OpenCTI-Platform/opencti`](https://github.com/OpenCTI-Platform/opencti) — **10.537★/1.553 forks** — llevaba **dos pases** nominado como `NOASSERTION` sin resolver. Resuelto: `LICENSE` = **20.097 B crudos / 18.565 colapsados / `8a1d385be51f`**, y contiene **DOS** licencias: el **cuerpo Apache-2.0 íntegro** (Community Edition) y, a continuación, la **«OpenCTI Enterprise Edition License» propietaria**. El propio fichero dice cómo se elige: *«The source files in this repository have a header indicating which license they are under. If no such header is provided, this means that the file is belonging to the Community Edition.»*
+
+**Lo comprobé en el árbol, no me lo creí:**
+
+| Fichero | Cabecera | Licencia efectiva |
+|---|---|---|
+| `opencti-graphql/src/modules/playbook/playbook-domain.ts` | *«This file is part of the OpenCTI Enterprise Edition ("EE")»* | **PROPIETARIA** |
+| `opencti-graphql/src/modules/case/case-rfi/case-rfi-domain.ts` | **ninguna** | **Apache-2.0** |
+
+⇒ ***!!! **EL MÓDULO `playbook` — LA ORQUESTACIÓN AUTOMÁTICA, QUE ES EXACTAMENTE LO QUE UN ENGAGEMENT AGÉNTICO QUIERE — ES PROPIETARIO, Y NI LA INSIGNIA NI EL `LICENSE` NI LAS 10.537 ESTRELLAS LO DICEN.*** 📌 **Modo nuevo para el catálogo de la flota, el SÉPTIMO: `DIFERIDA AL ÁRBOL DE FUENTES`.** El catálogo queda: **ausente · mal etiquetada · restrictiva · falsificada · elidida · por referencia (`2047-R1`) · diferida al árbol (`2047-R5`)**.
+
+### 🥇 `2047-R6` — CAPROVER, CERRADA: APACHE POR REFERENCIA EN 565 B
+
+[`caprover/caprover`](https://github.com/caprover/caprover) — **15.214★/1.020 forks** — también nominada como `NOASSERTION`. Resuelta: `LICENSE` = **565 B / `1b8e0ab0432e`**, y es **sólo la estrofa de aviso de Apache-2.0 apuntando a `apache.org/licenses/LICENSE-2.0`**, sin el cuerpo. **Es Apache-2.0 utilizable** — la incorporación por referencia a una URL es válida — **pero una sonda que compare contra la constante de 11.357/11.358 B la clasificaría como «no es Apache-2.0».** 🔵 **Junto a `2047-R1` son DOS de las tres insignias `NOASSERTION` abiertas que resultan ser el MISMO modo: `POR REFERENCIA`.** ⇒ ***Causas conocidas de `NOASSERTION` en esta KB: ocho.***
+
+### 🔴🔴 SERIES DE RUIDO #51-#55 — Y ESTA VEZ LA SERIE PRODUCE UN PREDICTOR, NO SÓLO ANÉCDOTAS
+
+| # | Consulta cruda | Repos | Aciertos en el top por ★ | Qué está contando EN REALIDAD | Consulta curada | Inflación |
+|---|---|---|---|---|---|---|
+| **#51** | `DORA in:name` | **18.243** | **0 de 12** | **≥7 significados**: *Dataflow-Oriented Robotic Architecture* (4.136★), `DoraCMS` (3.553★), **DevOps Research & Assessment** (2.231★), un *bucket* de Scoop (1.239★), **DoRA = Weight-Decomposed LoRA** (NVlabs, 1.008★), **Doraemon** ×3, el basecaller `dorado` de Oxford Nanopore (892★), un monitor Prometheus (653★), una librería de EDA (648★), un VAE 3D (594★) | `DORA resilience in:name,description` → **59** | **309×** |
+| **#52** | `RoI in:name` | **19.746** | **0 de 6** | **Region of Interest**, de visión por computador: `NeROIC` (1.012★), `RoIAlign.pytorch` (555★), `roi-pooling` (457★), `RoITransformer_DOTA` (207★); más un *image host* y una calculadora de retorno | `register of information in:name,description` → **1.922** (sigue siendo casi todo ruido genérico) | **>10×** |
+| **#53** | `SBR in:name` | **5.165** | **0 de 5** | Sistemas de **recomendación** (`sbr-go` 171★, `sbr-rs` 129★), una librería de colas (165★), un *x-callback-url kit* (149★), un mando de SponsorBlock (94★) | `SBR standard business reporting` → **2** | **2.582×** |
+| **#54** | `ESEF in:name` | **184** | **4 de 6** ✅ | **CASI TODO CORRECTO** — `esef-website` (9★), el **toolkit de ESMA** (9★), `ESEF.jl` (5★), `esef-dqr` (2★); ruido: `Esefex` y un curso francés `ESEFA-Cours` | `ESEF xbrl in:name,description` → **17** | **~11×** |
+| **#55** | `EDINET in:name` | **231** | **8 de 8** ✅✅ | **RUIDO CERO en el top 8** — todos son el EDINET japonés, incluidos `edinet2dataset` (41★) y `EDINET-Bench` (37★, **ICLR 2026**) de **SakanaAI** | `EDINET XBRL` → **38** | **~6×** |
+
+🥇🥇🥇 **EL HALLAZGO ES #54 y #55, O SEA LOS CONTROLES QUE LA SERIE NUNCA TUVO. `energy` §201 concluyó que «el acrónimo de una norma es, en GitHub, una palabra de otra industria — YA ES LEY». NO ES LEY, Y AHORA HAY PREDICTOR:**
+
+> **El ruido no lo causa que el acrónimo sea REGULATORIO. Lo causa que sus letras formen un TOKEN TÉCNICO CORRIENTE.**
+> `DORA`/`RoI`/`SBR` son palabras o operadores que la informática ya usaba ⇒ **0 aciertos de 23**.
+> `ESEF`/`EDINET` son **nombres acuñados** sin colisión léxica ⇒ **12 aciertos de 14**.
+
+🔵 **Y lo probé EN MODO PREDICTIVO, no *post hoc*: escribí la predicción para `EDINET` («nombre acuñado ⇒ ruido bajo») ANTES de pedir el listado, y salió 8 de 8.** 📌 **REGLA OPERATIVA: antes de censar un acrónimo, pregúntate si sus letras significan algo en informática. Si sí, el censo crudo NO VALE NADA y hay que curar con un token de dominio. Si es un nombre acuñado, el censo crudo es utilizable.** ⚠️ **El caso más peligroso sigue siendo `#51`: `dora-team/fourkeys` (2.231★, Apache-2.0) es software *enterprise* que mide **incidentes** y *mean time to restore* — un clasificador temático que filtre por «enterprise» + «incident» LO ACEPTA, y no tiene deber ninguno. Un censo contaminado que funciona a medias pasa la inspección por muestreo.**
+
+### 🔵 CENTINELA DEL 404 CONFIRMADO EN OTRA INDUSTRIA, Y ME CAZÓ A MÍ DOS VECES
+
+`energy` §209 dejó el centinela **14 B / `d5558cd419c8`** para el cuerpo del 404 de `raw.githubusercontent.com`. **Reproducido exactamente aquí** (`printf '404: Not Found' | sha256sum`), y **cazó dos errores míos en este mismo pase**: pedí el `LICENSE` de `edgartools` en la raíz (está en `LICENSE.txt`) y el `COPYRIGHT` de Arelle sin `.md`. **Las dos veces el guard del código de estado evitó publicar una medición de un fichero inexistente.** 📌 **El guard no es opcional: sin él esas dos habrían salido como `raw=14` perfectamente formateadas.**
+
+## 2026-12-08 — cuadragesimosexto pase — **la constante AGPL-3.0 queda ANCLADA en 34.523 B desde TRES dueños, y `NOASSERTION` gana sus causas QUINTA y SEXTA: una es una PUERTA DE PAGO QUE NO ESTÁ EN EL FICHERO QUE MIDES y la otra un simple descargo — el mismo badge para las dos**
 
 ### 🥇🥇🥇 `2046-R1` — AGPL-3.0 ANCLADA, y un REFINAMIENTO (no una refutación) de la constante que heredé
 

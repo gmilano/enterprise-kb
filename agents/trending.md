@@ -1,14 +1,76 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 📈 Agentes trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-08 — cuadragesimosexto pase (latest) — **el plano del DEBER DE DEJAR MARCHAR AL CLIENTE: `"cloud exit" agent LLM` → CERO repositorios en el mundo, los 625★ del plano no conocen ni el artículo ni la fecha, y los tres que llevan el reloj completo suman 0★ a TREINTA Y CINCO DÍAS del plazo**
+## 2026-12-10 — cuadragesimoséptimo pase (latest) — **Puerta 21: el formato NO es la puerta y la publicación TAMPOCO basta — el deber de DORA cuyo artefacto YA es xBRL-CSV libre se queda en 1★, y lo que separa 1★ de 2.938★ es que el CORPUS ENTERO se pueda descargar en bloque sin credencial**
+
+**Plano:** el **deber de presentar un informe estructurado al regulador** (**Puerta 21**), medido como una escalera de cinco peldaños sobre **la misma familia de artefacto** (un fichero de datos financieros/regulatorios normalizado) en la que **sólo varía el acceso al corpus del resultado**: **DORA** — Reglamento (UE) 2022/2554, arts. 17-23 (incidente grave) y art. 28 (Registro de Información) — frente a **ESEF/iXBRL** (RTS 2019/815) y **SEC EDGAR**.
+
+### 🥇🥇🥇 LA CUARTA PUERTA, Y REFUTA DOS HIPÓTESIS DE LA FLOTA A LA VEZ
+
+`energy` §200 dejó tres puertas: (a) ¿el artefacto es un fichero? (b) ¿su codificación es gratis de leer? (c) ¿el canal está acreditado y el regulador REPUBLICA lo presentado? **Este plano las cruza y encuentra que (a), (b) y (c) NO explican el reparto. Hay una CUARTA: ¿se puede descargar EL CORPUS COMPLETO, en bloque, sin credencial?**
+
+| Peldaño | Región | ¿Fichero? | ¿Codificación gratis? | ¿Resultado publicado? | **¿Corpus en bloque sin credencial?** | Techo medido |
+|---|---|---|---|---|---|---|
+| **SEC EDGAR** | North America | Sí (XBRL/iXBRL) | Sí | **Sí** | **SÍ — 20 M+ expedientes, texto completo, sin registro** | **2.938★** |
+| **EDINET (Japón)** | APAC | Sí (XBRL) | Sí | **Sí** | **Casi — API en bloque, registro gratuito** | **140★** |
+| **CVM dados abertos (Brasil)** | LATAM | Sí (CSV) | Sí | **Sí** | **Sí, pero sin XBRL normalizado** | **14★** |
+| **ESEF / iXBRL (OAM nacionales)** | EMEA | Sí (iXBRL) | Sí — taxonomía y *conformance suite* gratis | **Sí, OBLIGATORIO** | **NO — 27 depósitos nacionales, sin endpoint único** | **13★** |
+| **DORA art. 28 — Registro de Información** | EMEA | **Sí — xBRL-CSV** | **Sí — taxonomía EBA gratis** | **NO** | **NO** | **1★** |
+| **DORA arts. 17-23 — incidente grave** | EMEA | Plantilla **Excel** | Sí | **NO** | **NO** | **1★** |
+
+⇒ ***!!! **LA COLUMNA QUE ORDENA LA TABLA ES LA ÚLTIMA, NO LAS TRES PRIMERAS.** Las dos refutaciones, y son las dos caras del mismo hallazgo:
+
+- 🔴 **El FORMATO no es la puerta.** El Registro de Información de DORA **ya es xBRL-CSV con taxonomía gratuita** — exactamente la misma familia que ESEF y EDGAR, puerta (b) ABIERTA — **y su techo es 1★.** Un plano puede tener el artefacto, el esquema y la gramática gratis y **no tener oferta abierta ninguna**, porque lo que falta no es poder escribir el fichero: es tener contra qué probarlo.
+- 🔴 **La PUBLICACIÓN tampoco basta.** ESEF es publicación **legalmente obligatoria**, europea, con taxonomía y *conformance suite* gratis — puerta (c) ABIERTA — **y se queda en 13★ frente a 2.938★ de EDGAR: 226×, mismo formato, misma obligación de publicar.** Lo único que cambia es que EDGAR es **un** corpus descargable y ESEF son **27** depósitos nacionales sin endpoint agregado.
+
+📌 **Corolario de venta, y es distinto del de `energy`:** no preguntes «¿se publica?», pregunta **«¿me puedo descargar los diez años enteros esta tarde y sin pedir permiso?»**. Donde la respuesta es sí, el sustrato te lo regalan y vendes **análisis**; donde es no, **vendes construcción y no hay contra qué validar** — y ésa es la razón por la que el validador del Registro de Información no existe (Receta 136).
+
+### 🥇🥇 LATAM (14★) POR DELANTE DE EMEA (13★) EN ESTE PLANO — SEXTA FALSIFICACIÓN CONSECUTIVA DE LA FLOTA, Y AHORA CON MECANISMO
+
+[`robertoecf/OpenFinData`](https://github.com/robertoecf/OpenFinData) — **MIT, 14★/3 forks, empuje 2026-12-07** — sobre los datos abiertos de la **CVM** brasileña, supera por una estrella al mejor artefacto ESEF dedicado del mundo, [`ggravlingen/pyesef`](https://github.com/ggravlingen/pyesef) (**MIT, 13★/8 forks**). **No es una curiosidad estadística: es la cuarta puerta funcionando.** Brasil publica **CSV abierto en bloque** y por eso tiene ecosistema (`CVM dados abertos` → **38 repos**); la UE publica iXBRL **repartido en 27 OAM** y por eso no lo tiene. ⇒ ***El techo de LATAM en este plano no lo fija el talento ni la inversión: lo fija que su regulador publique en bloque. Y lo hace.***
+
+### 🔴 CENSO DEL PLANO — cada cifra dice QUÉ cuenta
+
+| Consulta (`search/repositories`, 2026-12-10) | Repos | Techo ★ |
+|---|---|---|
+| `sec edgar` | **2.911** | 2.938 |
+| `xbrl` | **1.900** | 2.938 |
+| `EDINET` | **334** | 140 |
+| `EDINET XBRL` | **38** | 140 |
+| `CVM dados abertos` | **38** | 14 |
+| `esef xbrl` | **37** | 31 |
+| `xbrl-csv` | **34** | — |
+| `DORA register of information` | **29** | **1** |
+| `inline XBRL` | **25** | — |
+| `DORA incident reporting` | **24** | **1** |
+| `DORA ICT register` | **12** | **1** |
+| `XBRL India` | **11** | 2 |
+| `SBR standard business reporting` | **2** | — |
+| `ACRA BizFinx` (Singapur) | **1** | — |
+| `MCA XBRL India` | **1** | — |
+| `CNBV XBRL` (México) | **1** | — |
+
+⇒ **Las tres consultas de DORA suman 65 repos y un techo de UNA estrella. `sec edgar` sola tiene 2.911 y un techo de 2.938.**
+
+### 🔴🔴 LA CAPA AGÉNTICA SE COLOCA DEL LADO DESCARGABLE, Y CON LICENCIA PEOR
+
+Los MCP y agentes del plano existen **sólo donde el corpus se descarga**: [`stefanoamorelli/sec-edgar-mcp`](https://github.com/stefanoamorelli/sec-edgar-mcp) **393★/102f AGPL-3.0**, [`daniel3303/Equibles`](https://github.com/daniel3303/Equibles) **258★/34f AGPL-3.0**, [`ajtgjmdjp/edinet-mcp`](https://github.com/ajtgjmdjp/edinet-mcp) **21★/8f Apache-2.0**. 🔴 **Y los dos de más estrellas son AGPL-3.0, o sea los dos que un cliente *enterprise* no puede empotrar en su producto.** Del lado DORA la capa agéntica existe (**≥8 artefactos**) pero **ninguno pasa de 1★**, y **dos comparten un `LICENSE` de 214 B que no concede nada** (`2047-R2`).
+
+### ⚠️ Huecos regionales de ESTE pase, dichos porque el silencio parece cobertura
+
+- ⛔ **ORIENTE MEDIO Y ÁFRICA: NO MEDIDOS — DUODÉCIMA PASADA CONSECUTIVA.** No busqué nada suyo.
+- ⛔ **COREA, CHINA, TAIWÁN, NUEVA ZELANDA Y SUDESTE ASIÁTICO: NO MEDIDOS.** APAC se midió con **Japón, India y Singapur** y nada más.
+- ⛔ **ARGENTINA, CHILE, COLOMBIA, PERÚ, URUGUAY Y CENTROAMÉRICA: NO MEDIDOS.** LATAM se midió con **Brasil y México**, que son dos países y no la región.
+- ⚠️ **REINO UNIDO: no medí el régimen posterior al Brexit** (ni FCA/PRA ni *Companies House* iXBRL), **y lleva dos pases nominado.**
+
+## 2026-12-08 — cuadragesimosexto pase — **el plano del DEBER DE DEJAR MARCHAR AL CLIENTE: `"cloud exit" agent LLM` → CERO repositorios en el mundo, los 625★ del plano no conocen ni el artículo ni la fecha, y los tres que llevan el reloj completo suman 0★ a TREINTA Y CINCO DÍAS del plazo**
 
 **Plano:** el deber de **permitir el cambio de proveedor de servicios de tratamiento de datos** (**Puerta 20**) — **Capítulo VI del Data Act**, Reglamento (UE) 2023/2854, arts. 23-31 y 34(2). **El 12 de enero de 2027 el cargo por cambio baja a CERO** (art. 29): **35 días desde la medición del 2026-12-08, y 34 desde la publicación de este pase el 2026-12-09.** Primer plano de esta KB cuyo obligado es **el proveedor de nube o de SaaS**, es decir, en muchos *engagements*, **el producto del propio cliente — o Globant.**
 
