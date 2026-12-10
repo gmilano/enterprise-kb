@@ -1645,6 +1645,18 @@ Ninguna de las dos magnitudes es descubrible desde el equipo. Por eso **`ISO/IEC
 
 ⚠️ **Canadá: NO MEDIDO en este plano.** No busqué nada de **SEDAR+** ni de los CSA, y **es el tercer pase consecutivo que Canadá queda nominado sin pagarse.** **Es hueco mío, no ausencia del mundo.**
 
+### 🔵 El deber de tener licencia por cada asiento — North America (added 2026-12-10, pase 48)
+
+**La región donde la palanca de ahorro más obvia del plano NO EXISTE, y por eso lo que se vende aquí es análisis, no recolocación.**
+
+*Vernor v. Autodesk*, **621 F.3d 1102 (9.º Circuito, 2010)**: quien recibe software bajo licencia **no es dueño de la copia** y por tanto **no puede invocar la doctrina de primera venta** para revenderlo; el tribunal de distrito había resuelto lo contrario y el 9.º Circuito revocó. Los comentaristas de la época resumieron la consecuencia práctica para los proveedores: redactar de modo que **retengan la titularidad**. ⚠️ **Lo que NO está confirmado en mis fuentes:** el destino de la petición al Tribunal Supremo (n.º 10-1421), ni si decisiones posteriores sobre bienes digitales han matizado el criterio. **No lo cites como derecho vigente sin verificación local.**
+
+**El mapa de actores es de ASESORÍA, no de software.** La oferta de este plano en Norteamérica no son repositorios: son firmas de defensa ante auditorías (las fuentes consultadas son de ese sector y venden el servicio sobre el que informan). Una cifra citada por InfoWorld: **el 65% de las empresas encuestadas sufrió una auditoría de licencias de un proveedor en el último año y el 44% pagó 100.000 USD o más** en regularización. 🔴 **No citable como dato primario** — es una encuesta reportada por un medio y la etiqueta de origen importa.
+
+🟢 **Oportunidad para Globant en Norteamérica — y es la receta 146, no la 145:** el cliente estadounidense no puede revender asientos, así que el valor está **aguas arriba de la auditoría**: medir el consumo de la capa agéntica antes de encenderla (**Receta 143**) y reducir exposición por métrica de contrato. 📌 **Y el argumento de venta es específico de esta región: el proveedor que audita es, cada vez más, el mismo que vende las funciones de IA cuyo uso genera el consumo.**
+
+⚠️ **Canadá: NO MEDIDO**, igual que en el pase 47. No busqué nada de jurisprudencia canadiense sobre agotamiento ni de los reguladores provinciales. **Tercera vez consecutiva que esta KB lo declara sin cerrarlo (`2048-G5`).**
+
 ### EMEA
 
 - **Regulatory shape: one regime, and the deadline moved.** The **Digital Omnibus on AI,
@@ -3375,6 +3387,25 @@ Y el resto: **Polonia** con medidas parciales en vigor; **Irlanda** notificó fo
 ⛔ **ORIENTE MEDIO Y ÁFRICA NO MEDIDOS — DUODÉCIMA PASADA CONSECUTIVA DE LA FLOTA, y forman parte de esta región. No busqué nada suyo: es hueco mío, no ausencia del mundo.**
 ⚠️ **REINO UNIDO: NO MEDIDO.** No comprobé el régimen iXBRL de **Companies House** ni el de la **FCA** tras el Brexit, **y lleva dos pases nominado.** Es el hueco más barato que dejo.
 
+### 🔵 El deber de tener licencia por cada asiento — EMEA (added 2026-12-10, pase 48)
+
+**La única región del mundo donde existe un MERCADO legal de reventa de licencias — y produce CERO repositorios abiertos. Es el centro del hallazgo del pase.**
+
+**El derecho, en dos piezas.** *UsedSoft v Oracle* (**TJUE, C-128/11, 2012**) trató la licencia perpetua por pago único de un programa descargable como una **venta**, lo que **agota el derecho de distribución**; el adquirente posterior es «adquirente legítimo» y el primero debe **inutilizar su copia** al revender. Y en 2026 el Reino Unido lo amplió: **`JJH Enterprises (ValueLicensing) v Microsoft`, [2026] EWCA Civ 872, sentencia de 2026-07-07**, en la que el Tribunal de Apelación **desestimó el recurso de Microsoft** y confirmó al CAT en tres puntos que son los que importan comercialmente:
+
+- **Una licencia por volumen se puede SUBDIVIDIR y revender**: es indiferente que el contrato la etiquete como una licencia única para muchos dispositivos o como un paquete de licencias separadas.
+- **El agotamiento OPERA POR LEY y no se puede anular redactando el contrato.**
+- **Windows y Office se valoran COMO UN TODO**: los iconos y gráficos de interfaz son accesorios, así que se aplica el régimen de programas de ordenador y no el general de derechos de autor.
+- Si el primer adquirente revende y **sigue usando** una copia retenida, eso puede ser infracción **pero no afecta a la validez de lo que adquirió el comprador posterior**.
+
+⚠️ Una fuente indica que Microsoft **buscaría recurrir al Tribunal Supremo**; **no he confirmado que se haya presentado**. 🔴 **Y la sentencia misma NO la he leído: el PDF está en `catribunal.org.uk` y el egreso de esta sesión lo rechaza (ver `2048-G1`). Todo lo anterior viene de resúmenes de despachos y de `iclr.co.uk`, concordantes entre sí pero secundarios.**
+
+**La asimetría que vende, y es brutal:** existe una industria de intermediación de licencias de segunda mano, con el término de arte alemán propio (**`Gebrauchtsoftware`**) y práctica documental establecida (certificados de destrucción del anterior propietario, además de facturas y albaranes). **Y el censo da `Gebrauchtsoftware` = 0 repos, `Lizenzbilanz` = 0 repos**, con controles inventados a 0. 📌 **Un mercado de catorce años, legalmente consolidado por el tribunal supremo europeo y reconfirmado en 2026, sin UNA SOLA herramienta abierta.** Es la confirmación directa de la predicción de `energy` §219/T302: **cuando el objeto es un recurso finito, aparece un mercado y no aparece una herramienta.**
+
+🟢 **Oportunidad para Globant en EMEA:** la **Receta 145** (*re-harvesting* con vía de salida) es ofrecible **solo aquí**, y la base de partida es la que el cliente europeo ya tiene instalada — **GLPI** (GPL-3.0, 6.729★) y **Dolibarr** (GPL-3.0, 7.954★, muy implantado en Francia y España) — con `OpenSAM` (MIT) como esqueleto de ELP encima. ⚠️ **Con abogado local: esto es consultoría jurídica, y el agotamiento se limita a licencias PERPETUAS, no a suscripciones.**
+
+🔵 **Contexto de adopción de IA que condiciona el encargo:** IDC mide que **solo el 9% de las organizaciones de EMEA** ha obtenido resultados medibles de la mayoría de sus proyectos de IA en dos años, y WWT que **solo el 12%** tiene estructuras de gobierno dedicadas. **El plazo de alto riesgo del Reglamento de IA de la UE (2026-08-02)** sigue siendo el reloj de la región. *(Cifras de analista y de proveedor; etiquetadas como tales.)*
+
 ### APAC
 
 - **Regulatory shape: diverging, and binding in several markets.** South Korea's **AI Basic
@@ -4981,6 +5012,20 @@ Lo que sí se ubicó, todo de grado secundario y **todo del eje de IA, no del ej
 🟢 **Oportunidad para Globant en APAC:** **Japón es el único mercado del plano donde el sustrato es permisivo, el corpus es masivo y el mantenedor del techo se ha ido.** Hay dos jugadas limpias: **(1)** recoger el relevo de `edinet_xbrl` (Receta 140) y **(2)** vender análisis sobre EDINET con la ventaja de que ya existe un *benchmark* publicado contra el que demostrar calidad — argumento de venta que ninguna otra región de este plano puede ofrecer.
 
 ⛔ **HUECOS DECLARADOS Y SON MAYORÍA DE LA REGIÓN: COREA, CHINA, TAIWÁN, NUEVA ZELANDA Y SUDESTE ASIÁTICO NO MEDIDOS EN ESTE PLANO.** **India se midió sólo con dos consultas en inglés y Singapur con una.** 📌 **La receta que `energy` 33 dejó probada y que este pase NO aplicó: consultar en el idioma local con el NOMBRE DEL INSTRUMENTO, no con el acrónimo inglés** — y es especialmente grave aquí, porque **`ruido #55` demuestra que `EDINET` es un nombre acuñado y limpio**, así que **el método barato existía y no lo extendí a Corea ni a China.**
+
+### 🔵 El deber de tener licencia por cada asiento — APAC (added 2026-12-10, pase 48)
+
+**La región que este pase NO consiguió medir, y lo digo antes que cualquier otra cosa porque el silencio se lee igual que la cobertura.**
+
+**Lo que encontré sobre el derecho es contradictorio y de fuente única, así que NO ES CITABLE:** una fuente académica sostiene que Japón aplica agotamiento **nacional e internacional** por el **artículo 26-2 de su Ley de Derecho de Autor** y que los tribunales han permitido la reventa de software **si se borran los originales**; otra fuente describe Japón como régimen de agotamiento **nacional**. 🔴 **Las dos descripciones son incompatibles y ninguna cita el texto legal.** Para Australia e India solo hallé **un blog** que las lista como regímenes de agotamiento internacional aplicable a software, **sin citar ni la ley australiana ni ninguna sentencia india**. **No encontré ninguna resolución de 2026 de Japón, Australia ni India sobre este plano.**
+
+🔴 **Y EL CENSO DE OFERTA ABIERTA EN APAC FALLÓ POR UN PROBLEMA DE INSTRUMENTO, NO POR AUSENCIA.** Apliqué el eje idiomático de `energy` §213 al chino y al japonés y **el instrumento se rompió**: `软件资产管理` devuelve **175** repos y **ninguna de las 8 primeras filas por estrellas es una herramienta de gestión de activos de software** (un corpus de PNL de 84.995★, listas de libros, archivos de propaganda política); `ライセンス管理` devuelve **61.801** y el top son motores de síntesis de voz y una app de letras de canciones. **Causa: el chino y el japonés no delimitan palabras, GitHub segmenta la frase y la consulta degenera en «software» AND «activo» AND «gestión» sobre todos los README.** `라이선스 관리` (coreano) da **9**, sin curar.
+
+📌 **Por tanto: el cero de APAC en este plano NO ESTÁ MEDIDO.** Lo que está medido es que **mi método no sirve para medirlo** (`Serie de ruido #56` y `#57`). **Esta es la tarea de más valor que dejo abierta** (`2048-G3`): hay que censar APAC **por el término de arte acuñado** —el nombre comercial o legal del artefacto en cada idioma— y **curando a mano**, no por frase descriptiva.
+
+🟢 **Lo único positivo y verificado que APAC aporta al plano** es una vertical: [`s-pms/SPMS-Server`](https://github.com/s-pms/SPMS-Server) (**MIT**, 354★), plataforma china de gestión de producción. **No es SAM** —es producción— pero es MIT, viva y es la única pieza *enterprise* real que el censo chino devolvió. 🔴 **Y la trampa del plano también es de la región:** `zhihua-tech/zhuatech-sam` se anuncia como plataforma de SAM y su licencia, **en chino**, prohíbe consultoría, formación, entrega subcontratada y licitación.
+
+🔵 **Contexto de adopción:** Forrester sitúa a **Singapur, Australia, Nueva Zelanda y Corea del Sur por delante** de la mayoría de Norteamérica y Europa en adopción empresarial de IA, y Lenovo reporta que el **96%** de las organizaciones de APAC prevé aumentar inversión en IA un **15%** en 2026. **Para este plano eso es un multiplicador de riesgo, no de oportunidad: más agentes sobre más ERPs, con la misma ausencia de contador.** *(Cifras de proveedor y analista.)*
 
 ### LATAM
 
@@ -6890,6 +6935,20 @@ Diez, y se escriben porque **un hueco declarado es información y el silencio pa
 🟢 **Oportunidad para Globant en LATAM, y es la más concreta de las cuatro:** **el puente que falta es la NORMALIZACIÓN.** Brasil regala el dato y no lo da en XBRL; el mundo tiene herramientas XBRL maduras y permisivas (`Arelle`, `edgartools`, `Xoxo`). **Un normalizador CVM→XBRL convierte un corpus nacional en algo que las herramientas globales ya saben leer, y lo hace partiendo de 38 repos existentes y de una comunidad activa en portugués** (Receta 141). 🔵 **Es, además, la única receta de este pase donde el cliente regional y el sustrato regional ya existen los dos.**
 
 ⛔ **HUECOS DECLARADOS: ARGENTINA, CHILE, COLOMBIA, PERÚ, URUGUAY Y CENTROAMÉRICA NO MEDIDOS en este plano.** **LATAM aquí son Brasil y México**, que son dos países y no la región. **Y no medí la CMF chilena ni la CNV argentina**, que son los dos candidatos obvios a tener datos abiertos.
+
+### 🔵 El deber de tener licencia por cada asiento — LATAM (added 2026-12-10, pase 48)
+
+**La región donde el deber se decide en el CONTRATO y no en la ley, lo que cambia el entregable por completo.**
+
+**Brasil, que es el caso con más material.** La **Lei 9.609/98** establece que el uso de programa de ordenador en el país **será objeto de contrato de licencia**: el cliente usa el programa por un contrato, **no por adquirir la propiedad de una copia**. El texto **no contiene un agotamiento general** que permita revender copias libremente; la disposición sobre **alquiler comercial** dice que ese derecho **no se agota** por la venta, licencia u otra forma de transferencia de la copia. Y un análisis tributario cita una decisión según la cual **el comerciante que adquiere ejemplares para revender no asume la condición de licenciado ni de cesionario** y **no puede transferir esos derechos de uso** al comprador.
+
+📌 **Consecuencia operativa, y es la que hay que poner en la propuesta:** en Brasil **la reventa de licencia usada depende de lo que el contrato autorice por escrito**, no de un derecho legal de agotamiento como en la UE. El régimen europeo (Directiva 2009/24/CE, *UsedSoft*) **no se aplica automáticamente**, aunque la literatura brasileña lo discuta. ⚠️ **No encontré jurisprudencia brasileña directa sobre reventa de software usado** (`2048-G6`), y **no pude leer el texto primario**: `planalto.gov.br` está rechazado por el egreso de esta sesión en `curl` **y** en `WebFetch` (`2048-G1`). Una de las fuentes advierte además de que la versión indexada de la ley **tiene problemas de codificación**, lo que es un motivo más para no citarla de segunda mano.
+
+🔴 **El censo en español y portugués es casi vacío, y está medido:** `"gestión de licencias de software"` = **1** repo, `"gestão de licenças de software"` = **5**, `"gestion des licences logicielles"` = **1**. Con los controles inventados a 0, **estos números son el dato**: no hay sustrato abierto regional de este plano en lenguas romances. **No es que no lo haya buscado: no existe.**
+
+🟢 **Oportunidad para Globant en LATAM, y es la más limpia de las cuatro regiones:** como el derecho a usar vive **en el contrato**, el entregable es un **expediente contractual + inventario**, exactamente el tipo de trabajo que esta KB ya identificó como vendible cuando no hay software reutilizable. La base de partida existe y es la que el mercado regional ya usa: **Odoo** (**LGPL-3.0** leída por bytes, 56.419★ — y LGPL **permite empotrar módulos propios sin contaminar**, que es la licencia más favorable de todas las verticales grandes) y **Dolibarr** (GPL-3.0, 7.954★). ⇒ **Receta 144, con la 145 EXCLUIDA por falta de agotamiento legal.**
+
+🔵 **Contexto de adopción:** RSM mide que **menos de 1 de cada 5** organizaciones latinoamericanas tiene marcos formales de gobierno de IA, mientras **más de dos tercios** de los que ya la adoptan planean escalar en 12 meses, y que alrededor del **40%** ya está implementando soluciones de IA. La región captó **8.200 M USD** de los **190.000 M USD** de inversión privada global en IA en 2025. 📌 **Gobierno escaso + escalado rápido + derecho que depende del contrato = exactamente el perfil de cliente que contrae deuda de licencia sin verla.** *(Cifras de consultora; etiquetadas.)*
 
 ## Posicionamiento Globant
 

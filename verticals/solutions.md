@@ -2245,3 +2245,27 @@ La pregunta de este plano a la capa vertical es distinta de todas las anteriores
 | **No publicado** (DORA arts. 17-23 y 28) | no hay ni sustrato ni *ground truth*: **ni un validador abierto en 29 repos** | **Vendes el EXPEDIENTE y la PRUEBA**, no software reutilizable. Receta 136. |
 
 📌 **Regla de encargo: el único artefacto de la capa A que un cliente puede adoptar hoy es el *skill* multi-régimen de [`Ansvar-Systems`](https://github.com/Ansvar-Systems/incident-reporting-navigator-skill) — y está en CC BY 4.0, que es licencia de CONTENIDO: sirve para el texto del *skill*, no te da patente ni te cubre el código que escribas alrededor.**
+
+## Puerta 22 — de qué partir cuando el entregable es la posición de licencia (pase 48, 2026-12-10) — **VIGESIMOSEGUNDA comprobación: la vertical de este plano existe, es GRANDE y es la MISMA que el cliente ya tiene instalada — pero ninguna de las siete plataformas trae el lado del CONTRATO, solo el del INVENTARIO**
+
+Todas verificadas hoy, 2026-12-10, y **todas las licencias leídas por bytes** cuando GitHub reportaba `NOASSERTION`.
+
+⚠️ **Sobre el ordinal, declarado para que nadie lo repita:** la última comprobación NUMERADA de esta serie es la **VIGESIMOPRIMERA** (pase 46). **El pase 47 SÍ hizo comprobación de la vertical pero no la numeró**, así que esta serie cuenta comprobaciones *asignadas* y puede quedarse corta en una. Asigno **VIGESIMOSEGUNDA** —el siguiente ordinal libre, verificado como no usado en toda la KB— en lugar de saltar a la vigesimotercera. 🔵 (La serie ya tiene un hueco previo: hay DECIMOSEXTA, DECIMOSÉPTIMA y DECIMONOVENA, y no hay DECIMOCTAVA. **Preexistente, no mío.**)
+
+| Plataforma | Repo | Licencia (real) | ★ | De qué se parte |
+|---|---|---|---|---|
+| **Odoo** (ERP/CRM) | [`odoo/odoo`](https://github.com/odoo/odoo) | **LGPL-3.0** leída por bytes (43.529 B `abc09dad5f84`); GitHub dice `NOASSERTION` | 56.419 | el ERP abierto más adoptado; **LGPL permite empotrar módulos propios sin contaminar** |
+| **ERPNext** | [`frappe/erpnext`](https://github.com/frappe/erpnext) | **GPL-3.0** | 42.036 | ERP completo; copyleft fuerte: decide la arquitectura |
+| **Huly** | [`hcengineering/platform`](https://github.com/hcengineering/platform) | **EPL-2.0** (14.197 B `8c349f80764d`) | 28.300 | gestión de proyectos todo-en-uno |
+| **Krayin CRM** | [`krayin/laravel-crm`](https://github.com/krayin/laravel-crm) | **MIT** (1.078 B `a76aa4a4405c`) | 24.320 | CRM Laravel; **la única grande con licencia MIT de la tabla** |
+| **GLPI** | [`glpi-project/glpi`](https://github.com/glpi-project/glpi) | **GPL-3.0** | 6.729 | activos + ITIL; **el punto de partida natural del plano en EMEA** |
+| **Dolibarr** | [`Dolibarr/dolibarr`](https://github.com/Dolibarr/dolibarr) | **GPL-3.0** | 7.954 | ERP/CRM de pyme, muy implantado en Francia y España |
+| **Apache OFBiz** | [`apache/ofbiz-framework`](https://github.com/apache/ofbiz-framework) | **Apache-2.0** | 1.179 | ERP de la ASF; **la base permisiva si hay que revender el resultado** |
+
+⚠️ **CORRECCIÓN DE FUENTE SECUNDARIA, medida:** un agregador consultado hoy afirma que **Huly** es *«fully open-source under the Apache License 2.0»*. **Es falso: es EPL-2.0**, leído por bytes (14.197 B, `8c349f80764d`, 3 *tokens* de contenido). EPL-2.0 tiene cláusula de patentes y obligación de código fuente en distribución, y **no es intercambiable con Apache-2.0 en una decisión de arquitectura**. 🔵 **Mismo agregador, misma consulta, acertó con Krayin (MIT) y con OFBiz (Apache-2.0): el problema no es la fuente entera, es que no se puede usar NINGUNA fila suya sin leer los bytes.**
+
+### 📌 Regla de encargo de esta puerta: la vertical te da la mitad izquierda del problema y nunca la derecha
+
+**Las siete plataformas de arriba saben qué tienes instalado. Ninguna sabe a qué tienes derecho.** El lado del derecho vive en un PDF de contrato, en un *order form* y en una hoja de cálculo del departamento de compras — **y por eso la capa C de `repos/foundations.md` tiene 0★ mientras la capa A tiene 46.938★.** 🟢 **Operativamente esto es una buena noticia, no una mala: significa que el encargo no es construir un ERP, es construir la pieza que falta ENCIMA de uno que el cliente ya tiene.** ⇒ **Recetas 143 y 145.**
+
+🔴 **Y una vertical que NO debes adoptar, porque te prohíbe el modelo de negocio:** [`zhihua-tech/zhuatech-sam`](https://github.com/zhihua-tech/zhuatech-sam) se anuncia como plataforma comunitaria de gestión de activos de software y es **propietaria no comercial** (licencia a medida en chino, leída por bytes). **Prohíbe expresamente consultoría, formación, entrega subcontratada y licitación.** Es el único repo de esta KB que nombra las actividades de Globant una por una para vetarlas. **No lo metas en una propuesta ni como «referencia».**

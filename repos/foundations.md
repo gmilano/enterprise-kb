@@ -5070,3 +5070,53 @@ Iba a escribir `vmware-tanzu/velero` de memoria. **`search/repositories` no devu
 ### ⚠️ Lo que este sustrato NO tiene, y es el encargo
 
 **No existe, en ningún repositorio abierto medido, un serializador del `REMITTable`-equivalente de DORA: el art. 28 exige xBRL-CSV contra la taxonomía de la EBA y NO HAY NI UN VALIDADOR ABIERTO QUE LO COMPRUEBE** (el techo de `DORA register of information` es **1★** y ninguna de las 29 filas valida contra taxonomía). ⇒ **Receta 136.**
+
+## Puerta 22 — el sustrato del deber de tener licencia por cada asiento (pase 48, 2026-12-10) — **QUINCE filas reales y 61.912★, pero repartidos al revés: el sustrato del DESCUBRIMIENTO está completo y maduro, el del DERECHO A USAR no existe, y los 3 repos que lo intentan suman 0★**
+
+El plano se parte en **tres capas** y la asimetría entre ellas **es** el hallazgo. Todo verificado hoy, 2026-12-10: existencia por `search/repositories`, liveness por `git ls-remote --exit-code`, y **licencia leída por bytes desde `raw.githubusercontent.com` exigiendo un *token* de contenido positivo antes de aceptarla** (`2048-R5` explica por qué el HTTP 200 no basta).
+
+### Capa A — descubrimiento e inventario: COMPLETA, MADURA y en su mayoría COPYLEFT
+
+| Repo | Licencia | ★ | Tamaño | Qué aporta |
+|---|---|---|---|---|
+| [`netbox-community/netbox`](https://github.com/netbox-community/netbox) | **Apache-2.0** (10.174 B `0d542e0c8804`) | 22.062 | 243.414 KB | fuente de verdad de infraestructura; **la única pieza grande y PERMISIVA de la capa** |
+| [`grokability/snipe-it`](https://github.com/grokability/snipe-it) | **AGPL-3.0** (34.519 B `91b65277959e`) | 15.359 | — | gestión de activos con asientos, consumo y renovaciones ⚠️ handle antiguo `snipe/snipe-it` |
+| [`glpi-project/glpi`](https://github.com/glpi-project/glpi) | **GPL-3.0** | 6.729 | 1.270.679 KB | activos + ITIL; el que el cliente europeo ya tiene instalado |
+| [`allegro/ralph`](https://github.com/allegro/ralph) | **Apache-2.0** (11.351 B `2109aae22860`) | 2.532 | 40.395 KB | CMDB de centro de datos y *back office*; **permisiva** |
+| [`OCSInventory-NG/OCSInventory-ocsreports`](https://github.com/OCSInventory-NG/OCSInventory-ocsreports) | **GPL-2.0** | 256 | 101.416 KB | inventario de software instalado por agente |
+
+🔵 **Lectura de encargo: el descubrimiento es un problema resuelto y lo resolvió el copyleft.** Si necesitas una base permisiva para empotrar y revender, **solo `netbox` (22.062★) y `ralph` (2.532★) te sirven**; `snipe-it` es AGPL-3.0 y `glpi` GPL-3.0, lo que decide la arquitectura antes que cualquier criterio técnico.
+
+### Capa B — conformidad de licencias OPEN SOURCE: GRUESA, PERMISIVA y 14.972★ — pero **resuelve el deber equivocado**
+
+| Repo | Licencia | ★ | Qué aporta |
+|---|---|---|---|
+| [`anchore/syft`](https://github.com/anchore/syft) | **Apache-2.0** (11.357 B `c71d239df917`) | 10.043 | genera SBOM desde imágenes y ficheros |
+| [`aboutcode-org/scancode-toolkit`](https://github.com/aboutcode-org/scancode-toolkit) | **Apache-2.0 leído por bytes** (GitHub decía `NOASSERTION`) | 2.695 | detecta licencias, copyrights y dependencias ⚠️ handle antiguo `nexB/...` |
+| [`fossology/fossology`](https://github.com/fossology/fossology) | **GPL-2.0** | 1.065 | sistema completo de conformidad de licencias |
+| [`CycloneDX/cyclonedx-cli`](https://github.com/CycloneDX/cyclonedx-cli) | **Apache-2.0** (11.341 B `6c29f22a4a73`) | 570 | análisis, fusión y *diff* de SBOM |
+| [`fsfe/reuse-tool`](https://github.com/fsfe/reuse-tool) | **ver nota** ⚠️ | 599 | declara la licencia fichero a fichero (especificación REUSE) |
+
+📌 **ESTA ES LA CAPA QUE EXPLICA EL PLANO ENTERO.** Capa B tiene **14.972★ y licencias casi todas permisivas**; la capa C, que es la que el deber exige, tiene **0★**. **La diferencia entre las dos no es técnica ni de dificultad: es que el objeto de la capa B es una licencia GRATUITA Y NO FINITA (obligaciones de OSS) y el de la capa C es un ASIENTO DE PAGO Y FINITO.** Es la predicción de `energy` §219/T302, confirmada por primera vez fuera de `energy`. ⚠️ **Y es la confusión comercial más caras del plano: un cliente que pide «auditoría de licencias» suele recibir un SBOM —capa B— cuando su riesgo de dinero está en la capa C.**
+
+⚠️ **Nota sobre `fsfe/reuse-tool`, que es una ironía con consecuencias:** GitHub lo reporta **sin licencia**, y los sondeos de `LICENSE`, `LICENSE.md`, `LICENSE.txt` y `COPYING` en la raíz dan **404 todos**. No es que no tenga licencia: **es la implementación de referencia del estándar para declarar licencias, y las declara donde el estándar manda** — `LICENSES/GPL-3.0-or-later.txt` (**200**, 35.149 B), `LICENSES/Apache-2.0.txt` (**200**, 11.358 B), `LICENSES/CC0-1.0.txt` (**200**, 7.048 B) y `REUSE.toml` (**200**, 1.750 B). 🔴 **La herramienta que arregla el problema es invisible para el detector que tiene el problema.** Además su propia descripción dice que es **un espejo de `codeberg.org/fsfe/reuse-tool`**: el hogar canónico no está en GitHub, así que las estrellas de GitHub subestiman el proyecto por construcción.
+
+### Capa C — posición efectiva de licencia (el deber): **TRES repos, 0★, y ninguno utilizable**
+
+| Repo | Licencia | ★ | *Pushed* | Por qué NO sirve |
+|---|---|---|---|---|
+| [`Jignesh749/software-license-position`](https://github.com/Jignesh749/software-license-position) | **MIT** (1.072 B `ab33f247df3c`) | 0 | 2026-12-08 | 🔴 su README dice *«All products, vendors, devices and contracts are **synthetic**»* |
+| [`PaulSemaan007/OpenSAM`](https://github.com/PaulSemaan007/OpenSAM) | **MIT** (1.070 B `5ccd873119f3`) | 0 | 2025-11-12 | 102 KB sobre Streamlit; ELP, renovaciones y coste. **El más prometedor y lleva 13 meses quieto** |
+| [`Jef-git/Excel-File-Automation`](https://github.com/Jef-git/Excel-File-Automation) | **MIT** | 0 | 2023-06-19 | informes ELP de Red Hat en Excel; abandonado |
+| [`rahul061993/elp`](https://github.com/rahul061993/elp) | 🔴 **SIN FICHERO DE LICENCIA** | 0 | 2026-08-17 | `LICENSE`, `LICENSE.md` y `COPYING` → **404 los tres**. Sin licencia no hay derecho de uso: inservible |
+| [`Rarioty/glpi-plugin-sam`](https://github.com/Rarioty/glpi-plugin-sam) | **GPL-3.0** | 2 | **2018-08-21** | el único puente SAM↔GLPI, muerto desde hace 8 años |
+
+### 🔴 Una trampa que un filtro automático habría promovido a hallazgo
+
+[`zhihua-tech/zhuatech-sam`](https://github.com/zhihua-tech/zhuatech-sam) (0★, *pushed* 2026-11-02, 827 KB) se describe como *«plataforma de gestión de activos de software, edición comunitaria: derechos de licencia, conformidad y optimización de renovaciones»* — **el encaje temático perfecto del plano**. GitHub dice `NOASSERTION`. Su `LICENSE` devuelve **HTTP 200 y 1.598 B** (`40343568aa1f`), y mi guarda de *token* positivo lo rechazó. **Leído: es una licencia propietaria china a medida, «ZhuaTech Community Source License (Personal Non-Commercial Edition)», que autoriza solo a personas físicas para uso personal no comercial y PROHÍBE expresamente** el uso en producción en una empresa u organización, SaaS, despliegue comercial, venta, **consultoría, formación, entrega subcontratada (*外包交付*) y licitación (*投标*)**.
+
+📌 **Prohíbe, nombrándolas, cuatro de las actividades con las que Globant se gana la vida.** 🟢 **Y solo se descubre leyendo los bytes EN CHINO: el metadato de GitHub decía `NOASSERTION`, que es exactamente el valor que `energy` §183/§215 demostró que es el que falla.** ⚠️ **Lección de instrumento que me llevo y que corrige mi propia guarda: un *token* de contenido positivo SOLO EN INGLÉS no distingue «esto no es una licencia» de «esto es una licencia en otro idioma». Mi guarda hizo lo correcto por la razón equivocada. Para una flota global, la lista de tokens tiene que ser multilingüe.**
+
+### ⚠️ Lo que este sustrato NO tiene, y es el encargo
+
+**No existe, en ningún repositorio abierto medido, nada que reconcilie el consumo de un AGENTE contra un contrato de licencia.** El techo de la capa C es **0★** con datos sintéticos; `"indirect access" SAP` y `"digital access" SAP license` dan **0 repos** cada uno; y enfrente hay **812** servidores MCP sobre SAP y **587** sobre Odoo. ⇒ **Recetas 143, 144 y 148.**

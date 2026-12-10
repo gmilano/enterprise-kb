@@ -5816,3 +5816,74 @@ Existe **exactamente un** servidor MCP del deber en el mundo: [`dragonincjp-droi
 5. 🔴 **NO sondees ficheros hermanos `LICENSE-*`/`COMMERCIAL*` como mecanismo principal: 1 acierto en 12 repos, y el acierto era un `NOTICE` inocuo** (`2047-R4`).
 
 **Qué se vende:** un **inventario de licencias que resiste una auditoría**, en un momento en que el cliente cree que la insignia de GitHub es la respuesta. **Entregable corto, medible y repetible en cualquier industria.**
+
+## Puerta 22 — recetas del DEBER DE TENER LICENCIA POR CADA ASIENTO (pase 48, 2026-12-10)
+
+> **La regla de este plano:** el inventario es gratis y está resuelto; el **derecho a usar** no está en ningún repositorio. Todo lo que sigue nombra repos verificados hoy por bytes, y **ninguna receta propone construir un ERP**.
+
+### Receta 143 — **El contador de consumo agéntico que no existe en 812 repositorios**: medir lo que tu propia capa de IA le cuesta al cliente en licencias de otro *(nueva, pase 48 — Global)*
+
+**El hueco, medido:** `mcp sap in:name,description` = **812**, `mcp odoo` = **587**, `"mcp server" erp` = **280**; `"indirect access" SAP` = **0** y `"digital access" SAP license` = **0**.
+
+**Cómo se monta:**
+1. **Punto de observación**, no de adivinación: instrumenta el propio servidor MCP. Partir de [`marianfoo/sap-ai-mcp-servers`](https://github.com/marianfoo/sap-ai-mcp-servers) (**MIT**) para el catálogo y de [`w1ccc/sap-data-mcp`](https://github.com/w1ccc/sap-data-mcp) (**MIT**, 206★) como referencia de lectura a S/4HANA.
+2. **Clasificador de evento → unidad facturable:** cada llamada del agente se etiqueta como lectura, o como creación de uno de los tipos de documento que el modelo *Digital Access* cuenta (pedido, factura, orden de compra, asiento, documento de material).
+3. **Reconciliación** contra el inventario: [`allegro/ralph`](https://github.com/allegro/ralph) (**Apache-2.0**) o [`netbox-community/netbox`](https://github.com/netbox-community/netbox) (**Apache-2.0**) — **las dos únicas bases permisivas de la capa A**, lo que importa porque este entregable se revende.
+4. **Salida tipada y auditable** con [`pydantic/pydantic-ai`](https://github.com/pydantic/pydantic-ai) (**MIT**): el resultado es una cifra que se discute con un auditor, así que el esquema no es opcional.
+5. **Orquestación** con [`langchain-ai/langgraph`](https://github.com/langchain-ai/langgraph) (**MIT**): grafo con estado, porque un ciclo de auditoría dura semanas y hay que reanudarlo.
+
+🔴 **NO uses [`HelpCode-ai/anythingmcp`](https://github.com/HelpCode-ai/anythingmcp) como pasarela (861★): es AGPL-3.0 y la despliegas como servicio.** 🔴 **NO partas de [`Jignesh749/software-license-position`](https://github.com/Jignesh749/software-license-position) creyendo que es un motor: es MIT y está vivo, pero su README declara todos sus datos sintéticos.**
+
+**Qué se vende:** *«antes de encender el agente, te digo cuánto va a consumir; después, te lo demuestro llamada a llamada.»* 📌 **Es el único entregable del plano que Globant está en posición privilegiada de vender, porque el que construye la capa agéntica es el único que puede instrumentarla desde dentro.**
+
+### Receta 144 — **La posición efectiva de licencia como producto, partiendo de los 102 KB que ya existen** *(nueva, pase 48 — Global)*
+
+[`PaulSemaan007/OpenSAM`](https://github.com/PaulSemaan007/OpenSAM) es **MIT** (1.070 B `5ccd873119f3`), 102 KB sobre Streamlit, y hace ELP, alertas de renovación y coste. **Está quieto desde 2025-11-12 y tiene 0★ — eso es una oportunidad de adopción, no un defecto**, porque la licencia permite tomarlo y la ausencia de comunidad significa que no compites con nadie.
+
+1. **Toma `OpenSAM` como esqueleto de ELP** (MIT, empotrable y revendible).
+2. **Alimenta el descubrimiento** desde [`grokability/snipe-it`](https://github.com/grokability/snipe-it) o [`glpi-project/glpi`](https://github.com/glpi-project/glpi) si el cliente ya los tiene — **⚠️ AGPL-3.0 y GPL-3.0 respectivamente: consúmelos por API, no los empotres.**
+3. **El lado del contrato es trabajo de extracción documental**, no de inventario: *order forms* y PDF de contrato. Aquí sí hay encaje de LLM con [`pydantic/pydantic-ai`](https://github.com/pydantic/pydantic-ai) para salida tipada.
+4. **No reinventes el puente a GLPI sin mirar** [`Rarioty/glpi-plugin-sam`](https://github.com/Rarioty/glpi-plugin-sam) (GPL-3.0, 2★, **muerto desde 2018-08-21**): es un mapa de lo ya intentado.
+
+### Receta 145 — **EMEA: recolocar licencias infrautilizadas, que es una palanca que SOLO existe en esta región** *(nueva, pase 48 — EMEA)*
+
+Por agotamiento del derecho de distribución (*UsedSoft*, C-128/11, 2012) la reventa de licencias perpétuas es legal en la UE, y **[2026] EWCA Civ 872** (2026-07-07) confirmó en el Reino Unido que **una licencia por volumen se puede subdividir** y que el agotamiento **no se anula redactando el contrato**.
+
+**El entregable:** un informe de *re-harvesting* — asientos pagados y no usados— **con la vía de salida puesta**: reasignación interna, y donde el contrato lo permita, reventa. **Partir de `OpenSAM` (MIT) + inventario vía GLPI, que es lo que el cliente europeo ya tiene instalado.**
+⚠️ **Dos límites que van EN la propuesta, no en la letra pequeña:** la reventa exige que el primer adquirente **inutilice su copia**, y en Alemania la práctica documental añade **certificados de destrucción del anterior propietario**. **Y esto es consultoría jurídica: no lo vendas sin abogado local.** 🔴 **`Gebrauchtsoftware` y `Lizenzbilanz` dan 0 repositorios: aquí no hay software que adoptar, hay método y expediente.**
+
+### Receta 146 — **North America: vender el ANÁLISIS, porque la palanca de reventa no existe** *(nueva, pase 48 — North America)*
+
+*Vernor v. Autodesk* (621 F.3d 1102, 9.º Cir., 2010): el que recibe una licencia **no es dueño de la copia** y no puede invocar la primera venta. **La consecuencia operativa es que la Receta 145 NO se puede ofrecer en Estados Unidos.** Lo que sí: **optimización por derecho de auditoría y por métrica de contrato** — reducir la exposición antes de que llegue la auditoría, con el contador de la Receta 143 como prueba técnica. 📌 **El mismo deber, el mismo proveedor, y la mitad del catálogo de servicios desaparece al cruzar el Atlántico. Esto va en la propuesta regional, no en una nota.**
+
+### Receta 147 — **El inventario de licencias que resiste una auditoría: el arreglo de huella Apache-2.0 que mide el CUERPO y no el formulario** *(nueva, pase 48 — Global)*
+
+Esta KB arrastraba un «invariante» de 10.223 B para Apache-2.0 que **se rompe en 3 de 6 ficheros** (`2048-R4`). **El arreglo, verificado 6/6:**
+
+```bash
+# Huella de licencia robusta: normaliza SOLO el cuerpo normativo
+sed '/APPENDIX: How to apply/,$d' LICENSE | tr -s ' \n\t' ' ' | sha256sum
+# Apache-2.0 -> 9131 B / d97fc22f2be3  (6 de 6 dueños independientes)
+```
+
+**Y las tres guardas que lo hacen honesto:**
+1. **Token de contenido positivo ANTES de comparar** (`grep -cowiE 'apache license|mit license|gnu ...'`): un 404 son **14 B** (`d5558cd419c8`) que *diffean* limpiamente contra cualquier cosa — **y el 404 es dependiente de la RAMA, así que le pasa a repos reales y vivos** (`2048-R5`).
+2. **La lista de tokens tiene que ser MULTILINGÜE:** una guarda solo en inglés no distingue «no es una licencia» de «es una licencia en chino» — que es exactamente la trampa de `zhihua-tech/zhuatech-sam`.
+3. **El nombre canónico solo de una búsqueda POR NOMBRE** (`2048-R6`): 3 de 25 handles estaban muertos, uno con 95.282★.
+
+**Qué se vende:** un inventario de licencias que **resiste una auditoría** en un momento en que el cliente cree que la insignia de GitHub es la respuesta. **Corto, medible y repetible en cualquier industria** — y ahora con la huella arreglada.
+
+### Receta 148 — **La cláusula del agente: el entregable de 20 páginas que se escribe ANTES de la arquitectura** *(nueva, pase 48 — Global)*
+
+Las fuentes de asesoría coinciden en que, cuando el contrato **no nombra** a los agentes de IA, ese silencio es *«un argumento a tu favor a corto plazo y un riesgo abierto»*. **El entregable no es software:** es el inventario de integraciones y de flujos que crean documentos, hecho **antes** de que el agente entre en producción, más la redacción que se le pide al proveedor (derechos de acceso indirecto incluidos en la licencia de las funciones de IA que ese mismo proveedor vende).
+
+📌 **Por qué esta receta es de Globant y no de una consultora jurídica:** el inventario de flujos **solo lo puede hacer quien está construyendo la integración**. El abogado redacta; el que sabe cuántos documentos va a tocar el agente es el que lo está programando. ⚠️ **Y por eso mismo va con firma legal del cliente al lado: aquí no se opina de derecho.**
+
+## 🧭 Qué **no** proponer en este plano (medido en el pase 48)
+
+1. 🔴 **No propongas un SBOM cuando te piden auditoría de licencias.** Son capas distintas: la de OSS tiene **14.972★** de herramienta abierta y la comercial **0★**. Entregar la barata es el error más común del plano (`Tendencia 127`).
+2. 🔴 **No partas de `zhihua-tech/zhuatech-sam`** aunque sea el encaje temático perfecto: su licencia propietaria **prohíbe por su nombre** consultoría, formación, entrega subcontratada y licitación.
+3. 🔴 **No tomes `Jignesh749/software-license-position` por un motor**: MIT, vivo, y **datos sintéticos por declaración propia**.
+4. 🔴 **No ofrezcas la Receta 145 (reventa/recolocación) en Estados Unidos**: *Vernor* lo cierra. Es la única receta de esta KB con una región **vetada** explícitamente.
+5. 🔴 **No construyas un ERP.** Las siete verticales del plano suman 166.937★ y el cliente ya tiene una instalada; lo que falta va **encima**.
+6. ⚠️ **No cites `"true-up"` (75 repos) como tamaño de nada**: es `Serie de ruido #58`, sin curar.

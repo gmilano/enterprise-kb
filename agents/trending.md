@@ -8,7 +8,36 @@ updated: 2026-12-10
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-10 — cuadragesimoséptimo pase (latest) — **Puerta 21: el formato NO es la puerta y la publicación TAMPOCO basta — el deber de DORA cuyo artefacto YA es xBRL-CSV libre se queda en 1★, y lo que separa 1★ de 2.938★ es que el CORPUS ENTERO se pueda descargar en bloque sin credencial**
+## 2026-12-10 — cuadragesimoctavo pase (latest) — **Puerta 22: el objeto retenido es un RECURSO FINITO Y DE PAGO, y la predicción que `energy` dejó abierta se CONFIRMA — hay 812 maneras abiertas de apuntar un agente al ERP del cliente y CERO de contar lo que ese agente te va a costar en licencias**
+
+**Plano:** el **deber de tener una licencia por cada asiento —y, desde el modelo *Digital Access*, por cada DOCUMENTO— que consumes** (**Puerta 22**). Es la primera puerta de esta KB en la que lo retenido **no es información ni un permiso, sino un recurso finito y de pago**: un asiento de licencia. `energy` §219/T302 dejó una predicción falsable para `enterprise` — *«busca un plano cuyo objeto sea un recurso finito y comprueba si la oferta abierta es FINA en la HERRAMIENTA y GRUESA en el MECANISMO DE ASIGNACIÓN»*. **La he medido y se confirma, con un matiz que la mejora: el vacío de herramienta es GLOBAL, pero el mecanismo de asignación es REGIONAL.**
+
+### 🥇🥇🥇 `2048-R1` — LA ASIMETRÍA QUE DEFINE EL PLANO: 812 FORMAS DE CREAR LA DEUDA, NINGUNA DE MEDIRLA
+
+El censo, tomado hoy con `gh api -X GET search/repositories` y leído **fila por fila, no por el contador**:
+
+| Consulta | Repos | Qué es |
+|---|---|---|
+| `mcp sap in:name,description` | **812** | la superficie que CREA la exposición |
+| `mcp odoo in:name,description` | **587** | ídem |
+| `"mcp server" erp in:name,description` | **280** | ídem |
+| `"indirect access" SAP in:name,description` | **0** | la que la MEDIRÍA |
+| `"digital access" SAP license in:name,description` | **0** | ídem |
+| `"effective license position"` | **3** | el artefacto central del deber |
+
+📌 **Lo que esto significa para un estudio de IA, y es literal:** lo que Globant construye —una capa agéntica sobre el ERP del cliente— **es exactamente el hecho que genera el consumo licenciable**, y según las fuentes de asesoría el *indirect access* es **la mayor línea de las auditorías de SAP en 2026**. El modelo *Digital Access* cuenta **documentos** (pedido, factura, orden de compra, asiento), no usuarios: un agente que lee y genera documentos es un generador de eventos facturables. 🔴 **Y no hay ni un repositorio abierto que lo cuente.** `w1ccc/sap-data-mcp` ([MIT](https://github.com/w1ccc/sap-data-mcp), 206★) se describe como *«read-only MCP servers that let AI assistants query SAP S/4HANA»* — **«read-only» protege los datos del cliente, no su posición de licencia.**
+
+⚠️ **Lo que NO afirmo:** que esos 812 repos generen deuda por sí mismos. Eso depende del contrato, y **no he leído ni un contrato**: las cifras de auditoría provienen de firmas que venden defensa ante auditorías y están etiquetadas como tales en `intel/market.md`. Lo medido es el **desequilibrio de oferta abierta**, que no depende de ninguna de esas interpretaciones.
+
+### 🥇🥇 `2048-R2` — LA CAPA AGÉNTICA DEL DEBER NO EXISTE, Y LAS DOCE FILAS QUE SÍ SON COMPONIBLES ESTÁN TODAS EN LICENCIA PERMISIVA
+
+**No hay ni un agente dedicado a la posición de licencia.** Lo que hay es sustrato genérico (seis *frameworks*, todos MIT, 284.656★ sumados) y seis piezas de acceso a SAP/ERP. Las doce filas reales están en `agents/top.md`. 🟢 **El dato de encargo: el lado del DEBER suma 0★ y el lado del ACCESO 2.978★ — la misma inversión que el pase 46 midió en portabilidad, por tercera vez en esta KB.**
+
+### 🥇 `2048-R3` — EL ÚNICO ARTEFACTO MIT Y VIVO DEL PLANO DECLARA SUS DATOS SINTÉTICOS
+
+`"effective license position"` devuelve **3 repos, los tres a 0★**. De los tres: [`rahul061993/elp`](https://github.com/rahul061993/elp) **no tiene fichero de licencia** (`LICENSE`, `LICENSE.md`, `COPYING` → 404 los tres), [`Jef-git/Excel-File-Automation`](https://github.com/Jef-git/Excel-File-Automation) es MIT pero es una automatización de Excel para informes ELP de Red Hat **sin tocar desde 2023-06-19**, y [`Jignesh749/software-license-position`](https://github.com/Jignesh749/software-license-position) es MIT, vivo (*pushed* 2026-12-08) y **su propio README dice, leído por bytes: «All products, vendors, devices and contracts are *synthetic*.»** 📌 **`energy` §218 vuelve a cumplirse en una industria distinta y sobre el mejor candidato del plano: licencia correcta + vivo + encaje temático perfecto, y es una demo.** 🟢 **Lo que lo desenmascara es leer el README, no el metadato.**
+
+## 2026-12-10 — cuadragesimoséptimo pase — **Puerta 21: el formato NO es la puerta y la publicación TAMPOCO basta — el deber de DORA cuyo artefacto YA es xBRL-CSV libre se queda en 1★, y lo que separa 1★ de 2.938★ es que el CORPUS ENTERO se pueda descargar en bloque sin credencial**
 
 **Plano:** el **deber de presentar un informe estructurado al regulador** (**Puerta 21**), medido como una escalera de cinco peldaños sobre **la misma familia de artefacto** (un fichero de datos financieros/regulatorios normalizado) en la que **sólo varía el acceso al corpus del resultado**: **DORA** — Reglamento (UE) 2022/2554, arts. 17-23 (incidente grave) y art. 28 (Registro de Información) — frente a **ESEF/iXBRL** (RTS 2019/815) y **SEC EDGAR**.
 

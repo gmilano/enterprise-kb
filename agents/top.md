@@ -2648,3 +2648,41 @@ Se midió, sobre el `README.md` leído por `raw.githubusercontent.com` (200 veri
 | `CVM XBRL Brasil` | **0** |
 
 ⚠️ **`DORA` cruda da 18.243 repos y NINGUNO de los 12 primeros por estrellas es el Reglamento: ver `ruido #51` en `repos/trending.md` antes de reutilizar cualquiera de estas cifras.**
+
+## Puerta 22 — la capa agéntica del DEBER DE TENER LICENCIA POR CADA ASIENTO (pase 48, 2026-12-10) — **DOCE filas reales, todas permisivas, y NINGUNA es del deber: el lado del ACCESO al ERP suma 2.978★ y el lado de MEDIR lo que ese acceso cuesta suma 0★**
+
+**El deber:** tener una licencia por cada asiento —y, bajo el modelo *Digital Access* de SAP, por cada **documento**— que se consume. **Es la primera puerta de esta KB cuyo objeto retenido es un recurso FINITO Y DE PAGO**, no información (Puertas 19-21) ni un permiso ligado a una persona jurídica (`automotive`/SERMI). Todas las filas se verificaron hoy, 2026-12-10, con `gh api -X GET search/repositories`, `git ls-remote --exit-code` y **lectura de la licencia por bytes con *token* de contenido positivo**.
+
+### Lo que SÍ existe: sustrato genérico componible (6 filas, 284.656★, MIT las seis)
+
+| Agente / framework | Repo | Licencia | ★ | Para qué sirve en este plano |
+|---|---|---|---|---|
+| **OpenHands** | [`OpenHands/OpenHands`](https://github.com/OpenHands/OpenHands) | **MIT** (1.096 B `e1d1fa9f3a8d`) | 95.282 | agente autónomo de código; el que puede recorrer un inventario y reconciliarlo |
+| **CrewAI** | [`crewAIInc/crewAI`](https://github.com/crewAIInc/crewAI) | **MIT** | 61.691 | orquestación multi-agente por roles (descubrimiento / contrato / conciliación) |
+| **LangGraph** | [`langchain-ai/langgraph`](https://github.com/langchain-ai/langgraph) | **MIT** | 46.098 | grafo con estado; el que aguanta un ciclo de auditoría largo y reanudable |
+| **OpenAI Agents SDK** | [`openai/openai-agents-python`](https://github.com/openai/openai-agents-python) | **MIT** | 31.135 | flujos multi-agente ligeros |
+| **Semantic Kernel** | [`microsoft/semantic-kernel`](https://github.com/microsoft/semantic-kernel) | **MIT** | 28.863 | .NET/Java — el runtime que el cliente SAP/Microsoft ya tolera |
+| **Pydantic AI** | [`pydantic/pydantic-ai`](https://github.com/pydantic/pydantic-ai) | **MIT** | 21.632 | salida tipada: obligatoria si el resultado es una cifra que se discute con un auditor |
+
+⚠️ **`microsoft/agent-framework`** ([MIT](https://github.com/microsoft/agent-framework), **277★**, *pushed* 2026-12-10) existe y es el sucesor declarado de Semantic Kernel. **277★ no es adopción:** no lo propongas como base de un encargo todavía, pero vigílalo, porque si absorbe Semantic Kernel se mueve el suelo de 28.863★.
+
+### Lo que SÍ existe: acceso agéntico al ERP (6 filas, 2.978★) — **y es la superficie que CREA la exposición**
+
+| Pieza | Repo | Licencia | ★ | Qué hace |
+|---|---|---|---|---|
+| **Catálogo de MCP de SAP** | [`marianfoo/sap-ai-mcp-servers`](https://github.com/marianfoo/sap-ai-mcp-servers) | **MIT** (1.068 B `0f4829bd4e5c`) | 622 | lista curada de servidores MCP y *skills* de SAP |
+| **Pasarela MCP enterprise** | [`HelpCode-ai/anythingmcp`](https://github.com/HelpCode-ai/anythingmcp) | **AGPL-3.0** ⚠️ | 861 | *harness* de agentes y pasarela MCP sobre APIs y bases de datos |
+| **Docs de SAP por MCP** | [`marianfoo/mcp-sap-docs`](https://github.com/marianfoo/mcp-sap-docs) | **Apache-2.0** | 258 | documentación SAP servida a un agente |
+| **ABAP por MCP** | [`mario-andreschak/mcp-abap-abap-adt-api`](https://github.com/mario-andreschak/mcp-abap-abap-adt-api) | **MIT** | 219 | envuelve `abap-adt-api`: acceso al código ABAP del cliente |
+| **S/4HANA por MCP** | [`w1ccc/sap-data-mcp`](https://github.com/w1ccc/sap-data-mcp) | **MIT** (1.077 B `b9066e957dac`) | 206 | *«read-only MCP servers that let AI assistants query SAP S/4HANA»* |
+| **Inventario como fuente** | [`allegro/ralph`](https://github.com/allegro/ralph) | **Apache-2.0** (11.351 B `2109aae22860`) | 2.532 | CMDB/activos: el lado del descubrimiento, sin lado de contrato |
+
+🔴 **`HelpCode-ai/anythingmcp` es AGPL-3.0 y es una PASARELA: si la despliegas como servicio para el cliente, la cláusula de red se activa. En un encargo de auditoría de licencias, proponer AGPL es el peor chiste posible. Está en la tabla porque es real y tiene 861★, no porque la recomiende.**
+
+### 🔴 Lo que NO existe, y es el encargo
+
+**Cero agentes del deber.** Censo de hoy: `"indirect access" SAP in:name,description` = **0**; `"digital access" SAP license in:name,description` = **0**; `"effective license position"` = **3**, los tres a **0★** (uno sin fichero de licencia, uno abandonado en 2023, y el único MIT y vivo **declara sus datos sintéticos en su propio README**).
+
+📌 **La asimetría, en una línea: 812 repos abiertos para apuntar un agente a SAP, 0 para contar lo que ese agente consume.** Y el consumo no es hipotético: bajo *Digital Access* la unidad facturable es el **documento**, así que un agente que lee y escribe documentos es, por construcción, un generador de eventos licenciables. **Un «read-only MCP server» protege los datos del cliente y no hace absolutamente nada por su posición de licencia.** ⇒ **Recetas 143, 144 y 148.**
+
+⚠️ **Límite declarado (`2048-G2`):** no he leído ni un contrato de SAP ni de Oracle, y las afirmaciones sobre qué cuenta como acceso indirecto provienen de **firmas que venden defensa ante auditorías** — están etiquetadas como tales en `intel/market.md` y **no son citables como derecho**. Lo que esta KB puede defender es el **censo de oferta abierta**, que no depende de esa interpretación.

@@ -8,7 +8,94 @@ updated: 2026-12-10
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-10 — cuadragesimoséptimo pase (latest) — **el `LICENSE` NO ES LA LICENCIA: el motor de referencia del formato que ESMA y la SEC OBLIGAN resuelve su concesión en CUATRO SALTOS y termina en un `"license": "Apache-2"` dentro de un diccionario de Python — y la nominación del pase 46 queda FALSIFICADA en su mecanismo (1 acierto de 12) pero CONFIRMADA en su tesis**
+## 2026-12-10 — cuadragesimoctavo pase (latest) — **el «invariante» Apache-2.0 que esta flota llevaba dos industrias citando NO es un invariante: es la longitud de la PLANTILLA SIN RELLENAR, y se rompe en 3 de 6 ficheros en cuanto un proyecto hace lo que el propio apéndice de Apache le manda hacer — con el arreglo medido y verificado 6/6**
+
+### 🥇🥇🥇 `2048-R4` — EL INVARIANTE APACHE-2.0 FALSIFICADO, Y SUSTITUIDO POR UNO QUE AGUANTA
+
+`energy` §205/§216 dejó escrito un invariante: **longitud normalizada 10.223 B** (`tr -s ' \n\t' ' '` sobre el fichero ENTERO) sobre **9 de 9** ficheros Apache-2.0, y lo elevó a regla de instrumento. **En este plano se cae.** Seis ficheros Apache-2.0 leídos por bytes hoy, con *token* de contenido positivo exigido antes de cualquier comparación:
+
+| Repo | `LICENSE` raw | raw sha256[0:12] | norm (fichero entero) | norm sha[0:12] |
+|---|---|---|---|---|
+| [`anchore/syft`](https://github.com/anchore/syft) | 11.357 B | `c71d239df917` | **10.223** ✅ | `dfe4d0f60133` |
+| [`aboutcode-org/scancode-toolkit`](https://github.com/aboutcode-org/scancode-toolkit) | 11.357 B | `c71d239df917` | **10.223** ✅ | `dfe4d0f60133` |
+| [`fsfe/reuse-tool`](https://github.com/fsfe/reuse-tool) (`LICENSES/Apache-2.0.txt`) | 11.358 B | `cfc7749b96f6` | **10.223** ✅ | `dfe4d0f60133` |
+| [`allegro/ralph`](https://github.com/allegro/ralph) | 11.351 B | `2109aae22860` | **10.217** ❌ | `a8f4c4d625e2` |
+| [`CycloneDX/cyclonedx-cli`](https://github.com/CycloneDX/cyclonedx-cli) | 11.341 B | `6c29f22a4a73` | **10.207** ❌ | `6713bf69c724` |
+| [`netbox-community/netbox`](https://github.com/netbox-community/netbox) | 10.174 B | `0d542e0c8804` | **9.131** ❌ | `d97fc22f2be3` |
+
+**Las tres causas, aisladas cada una con `diff` a una sola línea:**
+
+1. **`allegro/ralph` → línea 189:** `Copyright 2019 Allegro.pl sp. z o.o.` en lugar de `Copyright [yyyy] [name of copyright owner]`. **El proyecto RELLENÓ el hueco que el apéndice de Apache le dice que rellene.**
+2. **`CycloneDX/cyclonedx-cli` → líneas 181 y 189:** `"[]"`→`"{}"` **más** `Copyright OWASP Foundation`. (La variante `{}` reproduce `automotive` §178 y `energy` §216 **en un tercer dueño independiente**.)
+3. **`netbox-community/netbox` → el APÉNDICE ENTERO NO ESTÁ:** `grep -c APPENDIX` = **0**, 177 líneas frente a 201. Envía solo el cuerpo normativo.
+
+📌 **POR QUÉ EL «INVARIANTE» MEDÍA LO EQUIVOCADO: 10.223 B no es la huella de Apache-2.0, es la huella de *«este proyecto no tocó la plantilla»*.** El apéndice `APPENDIX: How to apply the Apache License to your work` **no es texto normativo, es un formulario**, y los nueve ficheros de `energy` coincidían porque los nueve lo habían dejado en blanco. **Un proyecto que hace lo correcto rompe la huella.**
+
+🟢 **EL ARREGLO, MEDIDO 6/6.** Normalizar **solo el cuerpo normativo**, cortando en el apéndice:
+
+```bash
+sed '/APPENDIX: How to apply/,$d' LICENSE | tr -s ' \n\t' ' ' | sha256sum
+```
+
+**Resultado: los SEIS ficheros dan `9.131 B` / `d97fc22f2be3`.** Robusto frente a las cuatro variaciones a la vez: copyright rellenado, variante `{}`, línea en blanco inicial y apéndice ausente. 🔵 **Comprobación interna preciosa: la norma del fichero ENTERO de NetBox (9.131) es idéntica al CUERPO de los otros cinco — porque NetBox es exactamente el cuerpo y nada más. El arreglo se valida a sí mismo.** 🟢 **Control negativo por la misma tubería: el MIT de `PaulSemaan007/OpenSAM` da `1.066` / `f02f7674e394`, sin solape.**
+
+⚠️ **Y la pregunta abierta de `energy` §216 queda cerrada con un `diff` de una línea:** `reuse-tool` (11.358) frente a `syft` (11.357) es `1d0 <`, **una única línea en blanco inicial** — y por eso la norma coincide y el sha raw no. **Confirmado: norma igual + raw distinto ⇒ la diferencia es solo espacio en blanco.**
+
+### 🥇🥇 `2048-R5` — EL CUERPO DE UN 404 ES BRANCH-DEPENDIENTE, Y ASÍ ES MUCHO PEOR QUE EN `energy`
+
+`energy` §217 avisó de que `curl -s -o FILE` escribe el cuerpo de un 404 (**14 B**, `404: Not Found`, sha `d5558cd419c8`) y que ese cuerpo *«diffea limpiamente contra cualquier cosa»*. **Su caso era un repo INEXISTENTE. El mío es peor: un repo REAL, VIVO y Apache-2.0, sondeado en la rama equivocada.** `raw.githubusercontent.com/allegro/ralph/**main**/COPYING` devuelve **200 con 14 B** (la rama es `master` y el fichero es `LICENSE`). Hice el `diff` entre el «Apache de ralph» y el «Apache de scancode» así obtenidos y **salió VACÍO — es decir, «las dos licencias son byte-idénticas», un hallazgo rotundo y completamente falso.** 🟢 **Lo paró el *token* de contenido positivo (`token=0` en ambos), no el código HTTP, que era 200 en los dos.** 📌 **REGLA ENDURECIDA: `ls-remote` vivo + HTTP 200 + `diff` limpio NO demuestran nada. Exige el token positivo, y recuerda que `d5558cd419c8` y `e3b0c44298fc` (sha del vacío) son ambos huellas de ausencia, no de licencia.**
+
+### 🥇🥇 `2048-R6` — TRES HANDLES MUERTOS DE 25, Y UNO TIENE 95.282★: EL PAR `ls-remote`+`search` SÍ DISCRIMINA EL RENOMBRADO
+
+`energy` §214 dejó que un repo renombrado da **422 con texto idéntico al de un repo inventado**, y concluyó que el instrumento «no puede responder». **Con el PAR de instrumentos sí puede.** Medido con controles:
+
+| Estado | `git ls-remote --exit-code` | `search/repositories` `repo:O/N` |
+|---|---|---|
+| Vivo y canónico | **rc=0** | **1 resultado** |
+| **RENOMBRADO** | **rc=0** | **HTTP 422** |
+| Inventado (`zzz-invented-9q/nope`) | **rc=128** | **HTTP 422** |
+
+**Los tres handles muertos que cacé en este pase, todos con rc=0 y 422:**
+
+| Handle citado | Canónico real (por búsqueda POR NOMBRE) | Licencia | ★ |
+|---|---|---|---|
+| `All-Hands-AI/OpenHands` | [`OpenHands/OpenHands`](https://github.com/OpenHands/OpenHands) | MIT (1.096 B `e1d1fa9f3a8d`) | **95.282** |
+| `snipe/snipe-it` | [`grokability/snipe-it`](https://github.com/grokability/snipe-it) | AGPL-3.0 (34.519 B `91b65277959e`) | **15.359** |
+| `nexB/scancode-toolkit` | [`aboutcode-org/scancode-toolkit`](https://github.com/aboutcode-org/scancode-toolkit) | Apache-2.0 por bytes | **2.695** |
+
+📌 **3 de 25 handles = 12%, y no son repos oscuros: son el agente de 95k★, el SAM de 15k★ y el escáner de licencias de referencia.** `energy` predijo que en `enterprise` esto mordería más fuerte porque los repos cambian de organización al ser adquiridos — **`snipe`→`grokability` es exactamente eso.** 🔵 **Y el 422 de `nexB` convive con `ls-remote` rc=0 porque GitHub mantiene la redirección de git para siempre: el `git clone` del handle viejo FUNCIONA. Un pipeline que clona no se enterará nunca.**
+
+### 🔴 `2048-R7` — `gh api repos/O/N` NO ESTÁ «EN LISTA NEGRA»: DEVUELVE EL MISMO 403 PARA `torvalds/linux` QUE PARA UN REPO INVENTADO
+
+Tres KBs de esta flota arrastran *«`gh api repos/O/N` queda en lista negra»*. **Lo he medido en lugar de heredarlo, y la descripción correcta es distinta y más útil:** devuelve **HTTP 403 con un mensaje de ÁMBITO de sesión**, y el mensaje es **carácter por carácter el mismo** para `torvalds/linux` (repo real, 1 resultado por `search`) y para `zzz-invented-9q/nope`. 📌 **No es una lista negra de contenido: es una puerta de ámbito que se cierra ANTES de consultar nada, así que el endpoint no puede distinguir existencia NUNCA, ni con suerte.** 🟢 **Control positivo del sustituto: `search/repositories` con `repo:torvalds/linux` = 1.** ⚠️ **Consecuencia para quien escriba el harness: no pongas reintentos ni *fallbacks* sobre ese 403 — no es transitorio ni informativo.**
+
+### 📊 Series de ruido **#56**, **#57** y **#58** — el predictor de la `Tendencia 124` aplicado a dos escrituras no latinas, y acierta dos veces
+
+| Serie | Consulta | Crudo | Aciertos en el top por ★ | Veredicto |
+|---|---|---|---|---|
+| **Serie de ruido #56** | `软件资产管理` (chino: gestión de activos de software) | **175** | **0 de 8** | 🔴 **RUIDO** |
+| **Serie de ruido #57** | `ライセンス管理 in:name,description,readme` (japonés: gestión de licencias) | **61.801** | **0 de 6** | 🔴 **RUIDO** |
+| **Serie de ruido #58** | `"true-up" in:name,description` | **75** | sin curar | ⚠️ **NO CITABLE** |
+
+**`#56`:** entré convencido de que había encontrado el hallazgo del pase —175 repos chinos frente a **62** del inglés `"software asset management"`, es decir casi el triple de oferta invisible para la flota. **Leí las ocho primeras filas y no había ni una herramienta de SAM:** `fighting41love/funNLP` (84.995★, corpus de PNL), `Dujltqzv/Some-Many-Books` (27.130★, lista de libros), `cirosantilli/x86-bare-metal-examples`, dos archivos de propaganda política, un repo de comunidad de anime. **El único enterprise real era `s-pms/SPMS-Server` (MIT, 354★) y es gestión de PRODUCCIÓN, no de activos de software.** 📌 **La causa es técnica y general: el chino no delimita palabras, GitHub segmenta la frase y la consulta degenera en «software» AND «activo» AND «gestión» sobre todos los README del mundo.** **`#57` es el mismo mecanismo en japonés** (`ライセンス` = «licencia»): 61.801 crudos, y el top son motores de síntesis de voz (`VOICEVOX`), una app de letras de canciones y un portal de diccionarios.
+
+🟢 **ESTO CONFIRMA LA `Tendencia 124` DE ESTA KB EN MODO PREDICTIVO Y EN OTRA ESCRITURA.** La regla dice que el ruido lo causa que las letras formen **un token técnico corriente**, no que el término sea regulatorio. **Un COMPUESTO DESCRIPTIVO de nombres comunes se comporta como un token corriente aunque esté en otro idioma; un término ACUÑADO aguanta.** Por eso el `capaciteitskaart` neerlandés de `energy` §213 funcionó (compuesto acuñado, 8 repos, 5 útiles) y `软件资产管理` no. 📌 **REFINAMIENTO DEL EJE IDIOMÁTICO (§213), que es lo que me llevo: el eje no es «busca en otros idiomas», es «busca el TÉRMINO DE ARTE acuñado en otro idioma, y NO su descripción».** Y en escrituras sin delimitador, **el censo por frase no es un instrumento: es un generador de ruido.**
+
+🟢 **Controles inventados, uno por idioma, todos a 0:** `Zorpmanagementxq` **0**, `ruanjianzichanxq-invented` **0**. **Los ceros alemanes de `2048-R8` son por tanto medidos, no artefactos.**
+
+### 🥇 `2048-R8` — EL MERCADO ALEMÁN DE SOFTWARE DE SEGUNDA MANO EXISTE DESDE 2012 Y TIENE **CERO** REPOSITORIOS
+
+Aplicando el eje idiomático **con términos acuñados**, no descriptivos:
+
+| Término (alemán, acuñado) | Repos |
+|---|---|
+| `Gebrauchtsoftware` (software de segunda mano) | **0** |
+| `Lizenzbilanz` (balance de licencias) | **0** |
+| `Lizenzmanagement` | 23 |
+
+📌 **`Gebrauchtsoftware` es el nombre de una INDUSTRIA, no de un concepto: existe un mercado legal de reventa de licencias en la UE desde *UsedSoft* (2012) con intermediarios comerciales constituidos. Y produce 0 repositorios.** **`Lizenzbilanz` —el artefacto que el deber exige— también 0.** 🟢 Con los controles inventados a 0, **estos dos ceros son el dato**: en el plano donde el objeto es un recurso finito y de pago, **apareció un MERCADO y no apareció una HERRAMIENTA**, que es palabra por palabra la predicción de `energy` §219/T302. **Primera confirmación de esa taxonomía fuera de `energy`.**
+
+## 2026-12-10 — cuadragesimoséptimo pase — **el `LICENSE` NO ES LA LICENCIA: el motor de referencia del formato que ESMA y la SEC OBLIGAN resuelve su concesión en CUATRO SALTOS y termina en un `"license": "Apache-2"` dentro de un diccionario de Python — y la nominación del pase 46 queda FALSIFICADA en su mecanismo (1 acierto de 12) pero CONFIRMADA en su tesis**
 
 ### 🥇🥇🥇 `2047-R1` — ARELLE: CUATRO SALTOS, Y EL ÚLTIMO NO ES UN TEXTO DE LICENCIA
 
