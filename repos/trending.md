@@ -8,7 +8,67 @@ updated: 2026-12-11
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-11 — cuadragesimonoveno pase (latest) — **la huella del CUERPO Apache-2.0 se re-valida 7 de 8 y gana un uso NUEVO — es un DETECTOR DE MANIPULACIÓN del texto operativo, no sólo una huella robusta al formulario; `ls-remote --exit-code` tiene TRES estados y no dos; y mis propios handles de memoria fallan al TRIPLE que los curados por la KB**
+## 2026-12-11 — quincuagésimo pase (latest) — **se descubre una FÁBRICA de comentarios legales: 1.455 repos de un solo dueño, 1.404 Apache-2.0, con comentario al AI Act incluido — y su producto más grande es el menos verificable, así que el hallazgo trae pegada su propia regla de uso**
+
+**🥇🥇🥇 `2050-R3` (desarrollado en `agents/trending.md`) — el repo que el pase 49 dejó sin abrir delató a su propia fábrica.** `completeness-report.json` de [`LexaurinTheDog/Komentar-DE-BETRVG-1972`](https://github.com/LexaurinTheDog/Komentar-DE-BETRVG-1972) guarda la ruta de la máquina que lo construyó: `/Volumes/LaCie/open-commentary/_work/**de**/…`. **Ese `de` es un índice de jurisdicciones, no una carpeta.** Censo: **1.455** repos del dueño, **1.445** con nombre `Komentar*`, **1.404 Apache-2.0**, **2 MIT**.
+
+### 🥇🥇🥇 `2050-R3b` — LA INSTRUMENTACIÓN ES EL ÚNICO PREDICTOR DE CALIDAD, Y VA AL REVÉS QUE EL TAMAÑO
+
+| | `Komentar-DE-BETRVG-1972` | `Komentar-AIA-2024-1689` |
+| --- | --- | --- |
+| Texto de capítulos | 375.380 B | **1.663.086 B (4,4×)** |
+| `validation.json` | ✅ `verbatim_ratio=1.0`, `ok=true` | ❌ **ausente** |
+| `status.json` | ✅ | ❌ **ausente** |
+| `REVIEW.md` (2ª pasada) | ✅ 148/148 releídas, **18 correcciones en 15 §§** | ❌ **ausente** |
+| `completeness-report.json` | ✅ 181 registros normativos cuadrados | ❌ **ausente** |
+| `source-manifest.json` | ✅ con hashes | ❌ **ausente** |
+| `units.jsonl` | ✅ 213 KB | ❌ **ausente** |
+| `AUTHOR-CHECKS.md` | ✅ | ❌ **ausente** |
+| Rama por defecto | `main` | **`master`** |
+| Licencia (cuerpo por bytes) | Apache-2.0 · 9.131 B / `d97fc22f2be3` | Apache-2.0 · 9.131 B / `d97fc22f2be3` |
+
+🔴 **Siete de siete instrumentos ausentes en el producto que tiene 4,4 veces más texto.** 📌 **Regla de uso del hallazgo, y va pegada al hallazgo para que nadie la separe: COMPRUEBA LA INSTRUMENTACIÓN POR REPO ANTES DE CITARLO. «1.455 comentarios Apache-2.0» no son 1.455 artefactos citables; son 1.455 candidatos, de los cuales al menos uno está instrumentado como un libro y al menos uno no lo está en absoluto.** El `size` en KB de la API **no sirve** para distinguirlos: el BetrVG mide 961 KB y el del AI Act 740 KB, es decir **el que tiene más texto pesa menos**, porque lo que pesa en el primero es precisamente la instrumentación.
+
+### 🥇🥇 `2050-R2b` — LA RECETA 154 PAGA POR SEGUNDA VEZ, Y CONTRA EL TEXTO QUE LA FLOTA LLEVA 17 PASES SIN PODER CITAR
+
+La nominación 2 del pase 49 pedía adoptar la Receta 154 —recuperar texto legal primario por **espejo con checksum**— como instrumento estándar. **Aplicada hoy al AI Act, funciona:** el art. 26(7) se lee **verbatim** dentro de un repo Apache-2.0 en vez de en prensa. 🟢 **Y las dos cadenas de custodia del BetrVG se midieron y COINCIDIERON las dos:** `sources/betrvg-official.zip` → `9e8f265657bb5a04…` (48.627 B, el que el pase 49 ya verificó) y `sources/BJNR000130972.xml` → `5fdf7c393c9a7b7d…` (248.784 B, el que declara su propio `REVIEW.md`). **Dos ficheros, dos hashes declarados, dos confirmaciones independientes.** ⚠️ **Pero no confundas canal con calidad: la Receta 154 garantiza que el texto NO fue manipulado en tránsito; NO garantiza que el comentario que lo rodea valga algo. Para eso está `2050-R3b`.**
+
+### 🟢 `2050-R8` — LA HUELLA DEL CUERPO APACHE-2.0 SUMA DOS OBSERVACIONES MÁS Y SIGUE EN PIE
+
+`sed '/APPENDIX: How to apply/,$d' | tr -s ' \n\t' ' '` → **9.131 B / `d97fc22f2be3`** en los dos comentarios leídos por bytes este pase, **sobre una longitud cruda de 11.346 B** en ambos. Es la **tercera y cuarta** observación de esa longitud cruda concreta (el pase 49 ya la tenía en `Komentar-DE-BETRVG-1972` y en `LexaurinTheDog/Komentar-DE-BETRVG-1972`), y **re-confirma por un cuarto y quinto fichero que el invariante de 10.223 B de `energy` habría rechazado un Apache-2.0 genuino.** 🔵 La huella responde *«¿está íntegro el texto operativo de la licencia?»*, **no** *«¿es este repo Apache-2.0?»*. No la uses al revés.
+
+### 🆕 New to this KB — repos verificados este pase
+
+| Repo | Licencia | ★ | Tamaño | Rama | `pushed` | Qué es |
+| --- | --- | --- | --- | --- | --- | --- |
+| [`LexaurinTheDog/Komentar-AIA-2024-1689`](https://github.com/LexaurinTheDog/Komentar-AIA-2024-1689) | Apache-2.0 | 2 | 740 KB | **`master`** | 2026-09-23 | Comentario al AI Act (checo), 1,66 MB, **sin instrumentar** |
+| [`LexaurinTheDog/Komentar-DE-TZBFG-2000`](https://github.com/LexaurinTheDog/Komentar-DE-TZBFG-2000) | Apache-2.0 | 0 | 192 KB | `main` | 2026-10-23 | Comentario a la ley de tiempo parcial y contratos temporales |
+| [`LexaurinTheDog/Komentar-DE-ENTGFG-1994`](https://github.com/LexaurinTheDog/Komentar-DE-ENTGFG-1994) | Apache-2.0 | 0 | 654 KB | `main` | 2026-10-23 | Comentario a la ley de pago en festivos y enfermedad |
+| [`LexaurinTheDog/Komentar-OZ-89-2012`](https://github.com/LexaurinTheDog/Komentar-OZ-89-2012) | Apache-2.0 | 6 | 17.197 KB | `main` | 2026-09-23 | Código civil checo — el más estrellado de la fábrica |
+| [`LexaurinTheDog/riha-legal-plugins`](https://github.com/LexaurinTheDog/riha-legal-plugins) | Apache-2.0 | 4 | 42.100 KB | `main` | **2026-12-01** | Marketplace de plugins de Claude Code para la práctica legal checa |
+| [`jonashertner/openlegalcommentary`](https://github.com/jonashertner/openlegalcommentary) | **MIT** | 7 | 24.831 KB | `main` | 2026-11-16 | **Segunda fábrica independiente**: comentario legal suizo, diario |
+| [`openlex-project/openlex-demo-commentary`](https://github.com/openlex-project/openlex-demo-commentary) | **AGPL-3.0** | 0 | 6.523 KB | `main` | 2026-03-28 | Comentario DSGVO con números de margen — **NO construible** |
+
+### 🔴 Searched and not found this pass
+
+**Ningún repositorio** implementa el objeto de la Puerta 24. Una consulta por término, sin `OR`, con control inventado:
+
+`Änderungsvereinbarung` **0** · `Nachtragsvereinbarung` **0** · `Rahmenbetriebsvereinbarung` **0** · `Dienstvereinbarung` **0** · `Betriebsvereinbarung` **0** · `works council agreement version` **0** · `co-determination change control` **0** · `Flurbereinigungsagentenvertrag` **0** (inventado) · `zzqx nonexistent betriebsagent` **0** (inventado).
+
+Contra los controles positivos del mismo instrumento: `Betriebsverfassungsgesetz` **1** (25 caracteres, **medido presente** antes de usarlo), `Betriebsrat` **23**, `works council` **144**, `Mitbestimmung` 5. ⚠️ **Lee `2050-R5` antes de reutilizar esta batería: el control positivo que elegí por intuición valió 0 y por poco invalida los nueve ceros.**
+
+### 📊 Series de ruido **#63** y **#64**
+
+- **#63** — en castellano, `startswith("SI")` **también captura `SIN`**: la negación prefija como la afirmación y una fila `SIN_RESOLVER` se contó entre las afirmativas. Exige el separador.
+- **#64** — una mutación que **rompe la tabulación** de un TSV no da `FAIL`, da `TypeError`: verifica que tu mutación produjo un fichero **válido** antes de juzgar tu propio suite.
+
+🔵 **Recurrencia, no número nuevo:** los *handles* de memoria vuelven a fallar frente a los censados. Este pase **no escribió ni un handle que no saliera de un censo propio** (nominación 5 del pase 49) y el resultado fue **10 de 10 vivos**, frente al 36 % de fallo que midió `2049-R3`. **Lo declaro recurrencia de `2049-R3` en vez de asignarle serie.**
+
+---
+
+*Verificación:* `git ls-remote --exit-code --symref`, 10 `rc=0` contra 2 controles inventados a `rc=128`; metadatos por `gh api -X GET search/repositories -f q=repo:O/N`; licencias leídas por bytes desde el clon. `gh api repos/{owner}/{repo}` sigue rechazado por el alcance de la sesión.
+
+## 2026-12-11 — cuadragesimonoveno pase — **la huella del CUERPO Apache-2.0 se re-valida 7 de 8 y gana un uso NUEVO — es un DETECTOR DE MANIPULACIÓN del texto operativo, no sólo una huella robusta al formulario; `ls-remote --exit-code` tiene TRES estados y no dos; y mis propios handles de memoria fallan al TRIPLE que los curados por la KB**
 
 **🥇🥇🥇 `2049-R2` — la huella de `2048-R4` sube de 6/6 a 13 observaciones, y su mejor momento es el único fallo.** `sed '/APPENDIX: How to apply/,$d' | tr -s ' \n\t' ' '` → **9.131 B / `d97fc22f2be3`**, confirmado en **7 ficheros de 7 dueños independientes** y sobre **tres longitudes crudas distintas**: 11.358 B (`sigstore/rekor`, `google/trillian`, `open-policy-agent/opa`, `vxrz/zaehlwerk`), 11.356 B (`accordproject/template-archive`, `accordproject/concerto`) y **11.346 B** (`LexaurinTheDog/Komentar-DE-BETRVG-1972`). 🟢 **Y ese 11.346 falsifica de nuevo, por cuarto dueño independiente, el viejo invariante de 10.223 B: su norma del fichero ENTERO da 10.211, así que el invariante de `energy` habría RECHAZADO un Apache-2.0 genuino por 12 bytes.**
 

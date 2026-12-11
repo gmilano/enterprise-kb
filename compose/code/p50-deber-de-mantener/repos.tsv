@@ -1,0 +1,10 @@
+repo	estrellas	licencia	tamano_kb	rama	pushed	lic_raw_bytes	lic_cuerpo_bytes	lic_sha12	instrumentado	funcion
+LexaurinTheDog/Komentar-DE-BETRVG-1972	0	Apache-2.0	961	main	2026-10-23	11346	9131	d97fc22f2be3	si	Comentario al BetrVG: 148 paragrafos, verbatim_ratio 1.0, revision independiente
+LexaurinTheDog/Komentar-AIA-2024-1689	2	Apache-2.0	740	master	2026-09-23	11346	9131	d97fc22f2be3	no	Comentario al AI Act en checo: 1.66 MB, CERO instrumentacion
+LexaurinTheDog/Komentar-DE-TZBFG-2000	0	Apache-2.0	192	main	2026-10-23	0	0	no_medido	desconocido	Comentario a la ley de tiempo parcial y contratos temporales
+LexaurinTheDog/Komentar-DE-ENTGFG-1994	0	Apache-2.0	654	main	2026-10-23	0	0	no_medido	desconocido	Comentario a la ley de pago en festivos y enfermedad
+LexaurinTheDog/Komentar-OZ-89-2012	6	Apache-2.0	17197	main	2026-09-23	0	0	no_medido	desconocido	Comentario al codigo civil checo: el mas estrellado de la fabrica
+LexaurinTheDog/riha-legal-plugins	4	Apache-2.0	42100	main	2026-12-01	0	0	no_medido	desconocido	Marketplace de plugins de Claude Code para la practica legal checa
+googlarz/betriebsrat	2	Apache-2.0	11200	main	2026-05-13	0	0	no_medido	desconocido	Consulta de derechos laborales anclada al texto oficial, EN/DE
+jonashertner/openlegalcommentary	7	MIT	24831	main	2026-11-16	0	0	no_medido	desconocido	SEGUNDA fabrica independiente: comentario legal suizo, MIT, diario
+openlex-project/openlex-demo-commentary	0	AGPL-3.0	6523	main	2026-03-28	0	0	no_medido	desconocido	Comentario DSGVO con numeros de margen; AGPL NO construible

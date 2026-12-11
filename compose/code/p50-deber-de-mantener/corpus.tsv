@@ -1,0 +1,21 @@
+termino	variante_medida	hits	clase	nota
+Einigungsstelle	Einigungsstelle	109	CONTROL_POSITIVO	El arbitro cuyo laudo sustituye al acuerdo
+Betriebsvereinbarung	Betriebsvereinbarung	59	CONTROL_POSITIVO	El instrumento que la puerta activa
+Aenderung	Änderung	33	CONTROL_POSITIVO	La maquinaria de modificacion existe y es abundante
+Leistung	Leistung	23	CONTROL_POSITIVO	Vocabulario de rendimiento del 87(1) n6
+technisch	technisch	20	CONTROL_POSITIVO	Raiz tecnica presente
+Einrichtung	Einrichtung	17	CONTROL_POSITIVO	Raiz de la einrichtung del 87(1) n6
+Verhalten	Verhalten	11	CONTROL_POSITIVO	Vocabulario de conducta del 87(1) n6
+Kuendigungsfrist	Kündigungsfrist	5	CONTROL_POSITIVO	Plazo de denuncia del 77(5)
+Nachwirkung	Nachwirkung	4	CONTROL_POSITIVO	Efecto posterior del 77(6)
+Rahmenvereinbarung	Rahmenvereinbarung	3	CONTROL_POSITIVO	El instrumento que la practica recomienda
+Schichtplan	Schichtplan	3	CONTROL_POSITIVO	El ejemplo que el comentario SI usa para el 77
+Kuenstliche_Intelligenz	Künstliche[nr]* Intelligenz	4	EJE_DEL_PLANO	Tres paragrafos la nombran: 80(3), 90(1)n3, 95(2a)
+technische_Einrichtungen	technischen Einrichtungen	1	FALSO_CERO_CORREGIDO	Sin flexion daba 0; es dativo plural
+Software	Software	0	CERO_PUBLICABLE	La palabra no aparece en 148 paragrafos
+Update	Update	0	CERO_PUBLICABLE	La palabra no aparece en 148 paragrafos
+Version	Version	0	CERO_PUBLICABLE	La palabra no aparece en 148 paragrafos
+Algorithmus	Algorithmus	0	CERO_PUBLICABLE	La palabra no aparece en 148 paragrafos
+IT-System	IT-System	0	CERO_PUBLICABLE	La palabra no aparece en 148 paragrafos
+Modell_tecnico	Modell en sentido ML	0	CERO_PUBLICABLE	5 apariciones, todas no tecnicas
+ZZQX-erfundenes-Wort	ZZQX-erfundenes-Wort	0	CONTROL_INVENTADO	Debe dar 0 o el instrumento no discrimina

@@ -2302,3 +2302,25 @@ El § 87(1) n.º 6 y el § 90(1) n.º 3 no se disparan sobre una plataforma de c
 ### 🔵 Dos verticales de deliberación que NO sirven aquí, y conviene decir por qué
 
 [`decidim/decidim`](https://github.com/decidim/decidim) (AGPL-3.0, 1.864★) y [`loomio/loomio`](https://github.com/loomio/loomio) (AGPL-3.0, 2.639★) son plataformas maduras de democracia participativa y decisión colectiva, y la tentación de proponerlas para «digitalizar el comité» es inmediata. **No son la vertical de este plano:** el artefacto que el BetrVG exige no es una votación ni un debate, es **un acuerdo escrito entre dos partes con un procedimiento de desbloqueo** (la *Einigungsstelle*) y una **lista de asistencia y un acta con forma legal**. `br-sitzungsmanager` lo entiende y las dos AGPL no. 📌 **Regla: no confundas la deliberación con el procedimiento. Aquí se vende el procedimiento.**
+
+## Puerta 24 — qué vertical toca el deber de mantener (quincuagésimo pase, 2026-12-11)
+
+### El patrón real, y esta vez no es software
+
+La Puerta 24 es la primera de esta serie cuyo cierre **no pasa por una plataforma sino por la ARQUITECTURA DEL DOCUMENTO.** La práctica alemana ya convergió en la solución, y es puramente documental:
+
+1. **Acuerdo marco** (`Rahmenbetriebsvereinbarung`) que fija el **procedimiento** para herramientas nuevas, en vez de un acuerdo por herramienta.
+2. **Anexo de herramientas** (`Tool-Anlage`) con la lista concreta de sistemas, modelos y finalidades.
+3. **Regla de reenvío**: un cambio de modelo **dentro de la arquitectura descrita** modifica **el anexo**; un cambio de categoría de datos o de ubicación de alojamiento dispara **el procedimiento completo**.
+
+📌 **Por qué importa para la venta: si la lista de herramientas está en el CUERPO del acuerdo, cada modelo nuevo es una modificación del acuerdo y hay que volver a negociarlo. Si está en un ANEXO, no.** La decisión de dónde poner la lista **vale más que cualquier herramienta que se instale encima**, y se toma una sola vez, al principio. ⚠️ Fuente: literatura de práctica alemana (despachos, consultoras y la guía de **Bitkom** de febrero de 2026), **no** texto normativo — y las fuentes **se contradicen** sobre excluir o pactar la *Nachwirkung* (ver T125).
+
+### 🔴 TIER CONFIRMADO VACÍO (0 de 0)
+
+**Ninguna plataforma vertical —ni de RRHH, ni de GRC, ni de gestión documental— modela un acuerdo de codecisión como objeto versionado con perímetro.** Censo: `Betriebsvereinbarung` **0**, `Dienstvereinbarung` **0**, `Rahmenbetriebsvereinbarung` **0**, `works council agreement version` **0** repos. Control positivo del mismo instrumento, **elegido de un dato medido**: `Betriebsverfassungsgesetz` **1**, `Betriebsrat` **23**, `works council` **144**.
+
+⇒ **No hay «Odoo de la codecisión» que personalizar.** El punto de partida realista es un **gestor documental con versionado y firma** que el cliente ya tenga, más la arquitectura de anexo de arriba. Lo que **no** se debe proponer es construir la plataforma: el mercado del obligado es uno por país y el deber no obliga a tener sistema alguno.
+
+### La frontera común, y es la que vende
+
+La frontera de este plano está **entre el anexo y el registro de modelos.** A la izquierda, un documento firmado que nombra versiones; a la derecha, un `model registry` que ya las nombra (`model registry governance approval` 13 repos, `model drift` 5.217). **Nadie ha unido los dos lados**, y unirlos es un trabajo de días, no de meses: es la Receta 156.

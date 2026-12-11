@@ -5977,3 +5977,78 @@ Las fuentes de asesoría coinciden en que, cuando el contrato **no nombra** a lo
 7. ⚠️ **No cites `co-determination` (51), `Personalrat` (11), `Leistungskontrolle` (4) ni `労使協定` (1) como tamaño de nada**: son las `Series de ruido #59`, `#60`, `#61` y `#62`, con **cuatro mecanismos distintos** (guion, prefijo, polisemia, mención incidental).
 8. ⚠️ **No cites la «BAG-Verschärfung 2026».** Media docena de blogs la afirman, **ninguno da número de resolución** y varios dominios parecen granjas de contenido generado (`2049-G3`).
 9. ⚠️ **No prometas que [`Cloud500/br_manager`](https://github.com/Cloud500/br_manager) cumple el BetrVG:** su propia insignia dice **`BetrVG: pending`** y su estado **`Work in Progress`**.
+
+## Receta 155 — Cláusula de control de cambios con anexo versionado (la que cierra la Puerta 24)
+
+**El problema.** El acuerdo de codecisión se firmó sobre GPT-X con un *prompt* y tres herramientas. Seis semanas después el proveedor cambia el modelo por defecto. **El sistema ya no es el que se pactó y nadie tiene el deber legal de decirlo** (`2050-R1`: la ley alemana no contiene la palabra `Software`; `2050-R2`: el art. 26(7) del AI Act se agota al encender).
+
+**El cableado, y es documental antes que técnico.**
+
+1. **Saca la lista de sistemas del cuerpo del acuerdo y métela en un anexo** (`Tool-Anlage`). Si está en el cuerpo, cada modelo nuevo es una modificación del acuerdo y hay que renegociarlo entero (T124).
+2. **El anexo es un fichero versionado en git**, una fila por sistema: `sistema`, `proveedor`, `modelo`, `version`, `finalidad`, `categorias_de_datos`, `alojamiento`, `fecha_de_pacto`.
+3. **Clasifica los cambios en tres niveles en el propio acuerdo**: (a) **menor** —corrección de error— sin trámite; (b) **cambio de modelo dentro de la arquitectura descrita** → **notificación** y actualización del anexo; (c) **cambio de categoría de datos, de finalidad o de alojamiento** → **procedimiento completo de codecisión**. La guía de Bitkom de febrero de 2026 prevé expresamente las excepciones del nivel (a).
+4. **Pacta expresamente plazo de denuncia y *Nachwirkung***, porque el § 77(5)/(6) sólo da el **supletorio** de tres meses y las fuentes de práctica **se contradicen** sobre si conviene excluirla (T125).
+
+**Licencia:** no hay repo que licenciar; el entregable es el documento y el esquema. **Sustrato normativo citable:** [`LexaurinTheDog/Komentar-DE-BETRVG-1972`](https://github.com/LexaurinTheDog/Komentar-DE-BETRVG-1972) (Apache-2.0, instrumentado).
+
+⚠️ **Límite que se dice al cliente:** la arquitectura de arriba viene de **literatura de práctica**, no de un acuerdo real leído (`2050-G1`). Es un diseño defendible, **no un modelo calcado de un documento en vigor.**
+
+## Receta 156 — Detector de salida de perímetro: unir el `model registry` con el anexo pactado
+
+**El hallazgo que la hace posible.** La capa de deriva existe **cinco mil veces** (`model drift` 5.217 repos, `change control` 9.459, `ai policy versioning` 215) y el objeto contra el que comparar **no existe ni una vez** (`Betriebsvereinbarung` 0). **No hay que construir el detector: hay que construir el perímetro y enchufárselo.**
+
+**El cableado.**
+
+1. **Perímetro**: el anexo de la Receta 155 como YAML/TSV en el repo, firmado y fechado.
+2. **Estado real**: lo que el `model registry` o el *gateway* ya reportan — modelo servido, versión, herramientas habilitadas, destino de datos.
+3. **Comparador**: trabajo programado que diferencia (2) contra (1) y emite **tres salidas, no una**: `dentro-del-perímetro`, `cambio-notificable` (nivel b), `requiere-codecisión` (nivel c).
+4. **Salida**: no una alerta a ingeniería, sino **el borrador del anexo nuevo** más el acta de notificación, porque el destinatario del artefacto es el comité, no el SRE.
+
+**Repos sobre los que montarlo**, todos permisivos y verificados este pase: el *gateway* o registro que el cliente ya tenga del lado técnico; [`googlarz/betriebsrat`](https://github.com/googlarz/betriebsrat) (Apache-2.0, ★2, `mcp`+`cli`) para resolver qué parágrafo aplica; y el corpus del BetrVG para citar la norma.
+
+📌 **La frase que lo vende: «el detector de deriva que ya tienes mide contra la última versión; esto mide contra la versión PACTADA, que es la única que importa si hay comité».**
+
+## Receta 157 — El corpus normativo como RAG, con su propio `REVIEW.md` como límite declarado
+
+**Por qué aquí y no antes.** Hasta este pase la KB citaba el comentario al BetrVG por su `README`. Abierto por dentro (`2050-R3`), resulta estar **instrumentado como un libro**: `validation.json` con `verbatim_ratio=1.0` y `ok=true`, **148/148** unidades, 182.493 caracteres de comentario, `units.jsonl` de 213 KB, `source-manifest.json` con hashes, y un `REVIEW.md` de **segunda pasada independiente** que releyó las 148 unidades contra el texto oficial y **corrigió 18 pasajes en 15 parágrafos** con pares antes/después.
+
+**El cableado.** Indexa `units.jsonl` (una unidad por parágrafo) y sirve **el `Wortlaut` y el comentario por separado**: el primero es texto oficial con hash, el segundo es borrador comentado. **Nunca los fusiones en el mismo campo.**
+
+⚠️ **Los límites, que el propio artefacto declara y hay que repetir al cliente:** es un **borrador comentado**, **no una revisión de abogado externo**; las fichas de sentencias son **cuatro, una selección deliberada**, sin análisis exhaustivo de jurisprudencia posterior; y reglamentos electorales, convenios y otras leyes **no están comentados**. 🔵 **Un artefacto que publica sus límites en un fichero legible es más citable que uno que no los tiene, aunque diga cosas peores de sí mismo.**
+
+## Receta 158 — Vigilancia del instante de puesta en servicio (art. 26(7) AI Act)
+
+**El deber es de ENCENDIDO.** El art. 26(7), leído verbatim (`2050-R2`), obliga al empleador a informar a los representantes y a los trabajadores afectados **antes de poner en servicio o usar** un sistema de alto riesgo en el lugar de trabajo — y **no vuelve a dispararse** cuando el sistema cambia. El comentario afina el instante por el lado estricto: **incluso un piloto sobre empleados reales es uso.**
+
+**El cableado.** Un control en el *pipeline* de despliegue que, para cualquier sistema clasificado de alto riesgo por el anexo III —**empleo y gestión de trabajadores es el punto 4**—, exige como artefacto previo al primer tráfico de producción: **constancia de información a los representantes, con fecha anterior**. Es un `gate` de despliegue, barato, y su salida es un documento, no un *log*.
+
+⚠️ **No prometas que esto cubre el mantenimiento: no lo cubre, porque el deber no existe ahí.** Lo que cubre el mantenimiento es la Receta 155.
+
+## Receta 159 — Censar el único registro público del plano: el `Mediador` brasileño
+
+**Por qué Brasil y no Alemania.** Alemania tiene la mejor **regla** y **ningún registro**; Corea tiene el mejor **acuerdo** y su ministerio **declara no guardar registro** de seguimiento; EEUU no tiene registro. **Brasil deposita sus convenios colectivos en el `Mediador` del Ministerio de Trabajo, que es público** (T129).
+
+**El cableado.** Censar las CCT depositadas por cláusula de IA: preaviso, evaluación de impacto, requalificación, auditoría técnica, transparencia de métricas. Salida: **un mapa de qué cláusula está realmente pactada por sector**, que es exactamente lo que no existe en ninguna otra región.
+
+🔴 **Estado real: NO EJECUTADA.** El host está rechazado por la política de egreso de esta sesión (`2050-G2`), así que **no sé si el `Mediador` es consultable por máquina.** La receta queda escrita con su bloqueo declarado: **decide entre un *scraper* y una negociación de acceso, y hasta medirlo no se puede prometer ninguno de los dos.**
+
+## Receta 160 — Verificador de instrumentación: no cites la fábrica en bloque
+
+**El riesgo que crea el propio hallazgo de este pase.** Es tentador escribir «hay 1.404 comentarios legales Apache-2.0 disponibles». **Sería el peor error posible con este hallazgo**, porque la instrumentación no es uniforme (`2050-R3b`) y el tamaño va **al revés** que la verificabilidad.
+
+**El cableado, y cuesta minutos por repo.** Para cada repo de la fábrica, comprobar la presencia de los siete: `validation.json`, `status.json`, `REVIEW.md`, `completeness-report.json`, `source-manifest.json`, `units.jsonl`, `AUTHOR-CHECKS.md`. **Clasificación en tres clases:** `instrumentado` (trae `validation.json` **y** `REVIEW.md`), `parcial`, `sin instrumentar`. Luego leer `validation.json` y exigir `ok=true` y `verbatim_ratio=1.0`.
+
+**Medido hoy: 2 de 1.455.** Uno instrumentado (BetrVG, los siete), uno sin instrumentar (AI Act, cero de siete). **Los otros 1.453 están sin clasificar y no son citables hasta que lo estén** (`2050-G7`).
+
+## 🧭 Qué **no** proponer en este plano (medido en el pase 50)
+
+1. ⛔ **No propongas un escáner de cumplimiento de la Puerta 24.** El deber no está en la ley de ninguna de las cuatro regiones: está dentro de un contrato privado que no se publica. Un escáner necesitaría el documento, y el documento no es público en ningún sitio salvo Brasil.
+2. ⛔ **No propongas construir la plataforma de gestión de acuerdos de codecisión.** `Betriebsvereinbarung` **0** repos, `Dienstvereinbarung` **0**, `Rahmenbetriebsvereinbarung` **0**: no es un hueco de mercado, es un mercado de un comprador por país que además no está obligado a tener sistema.
+3. ⛔ **No cites «1.455 comentarios legales abiertos».** Cita el repo que hayas comprobado, con su clase de instrumentación al lado (`2050-R3b`, Receta 160).
+4. ⛔ **No uses `size` de la API de GitHub como proxy de volumen de contenido** en esta fábrica: el repo con 4,4 veces más texto pesa **menos** (740 KB contra 961 KB).
+5. ⛔ **No cites `openlex-project/openlex-demo-commentary` como base construible:** es **AGPL-3.0**.
+6. ⚠️ **No prometas que el AI Act obliga a re-informar cuando cambie el modelo.** No lo hace (`2050-R2`). Prometerlo es el error más fácil de cometer en este plano y el más caro de retirar delante de un cliente.
+7. ⚠️ **No cites las cláusulas coreanas ni las brasileñas como texto.** Se conocen por prensa sindical y especializada; **no he leído ninguno de los dos documentos.**
+8. ⚠️ **No presentes las pautas de Sindpd-SP ni de Sinttec como vigentes:** son **propuestas de negociación** para la CCT 2026/2027.
+9. ⚠️ **No presentes Japón como medido:** es un estudio de **dos** empresas (JILPT nº 299, marzo 2026), y en una de las dos no hubo consulta.
+10. ⚠️ **No publiques un cero alemán medido sobre la forma de diccionario** (`2050-R4`): `technische Einrichtung` da 0 y `technischen Einrichtungen` da 1. La flexión fabrica ceros.

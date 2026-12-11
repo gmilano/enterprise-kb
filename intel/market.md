@@ -1670,6 +1670,17 @@ Ninguna de las dos magnitudes es descubrible desde el equipo. Por eso **`ISO/IEC
 🟢 **Oportunidad para Globant en Norteamérica — y NO es cumplimiento, es gobernanza voluntaria y leyes de notificación estatales.** Lo que el cliente compra es **gobernanza que no le exige nadie**: política de uso, límites de inferencia y expediente de decisiones — útil porque las encuestas del sector sitúan la gobernanza como el cuello de botella (**solo 22%** ha escalado IA entre varias unidades de negocio; alrededor del **8,6%** declara agentes en producción). **Y hay un ancla normativa concreta: varios estados exigen AVISO de monitorización** — Nueva York desde 2022. 📌 **El argumento de venta de esta región es el inverso del alemán: no «la ley te obliga», sino «tus clientes europeos te lo van a exigir y tu despliegue alemán no va a pasar el § 90».**
 
 ⚠️ **Canadá: NO MEDIDO, cuarto pase consecutivo.** No busqué nada sobre consejos de trabajo ni derecho laboral provincial. **Es hueco mío, no ausencia del mundo** (`2048-G5` sigue abierto).
+
+#### 🆕 Pase 50 (2026-12-11) — North America · el deber de mantener el acuerdo: **el regulador no lo ha resuelto y el deber vive donde se ha NEGOCIADO**
+
+🔴 **El NLRB no ha emitido resolución definitiva** sobre si adoptar IA, o despedir a consecuencia de ello, dispara deber de negociación; los análisis apuntan a que podría depender de la **motivación** del empleador, lo que es exactamente lo contrario de una regla operable. ⇒ **Para un cliente estadounidense no hay deber legal de re-pactar cuando cambia el modelo.**
+
+🟢 **Lo que SÍ existe, y es contractual:** el convenio de hostelería de **Las Vegas (2023)** exige **preaviso y oportunidad de negociar** la implantación de IA; **SAG-AFTRA** presentó cargo por práctica laboral desleal por usar voces generadas **sin aviso ni oportunidad de negociar**; y hay convenios municipales que obligan a negociar **antes** de implantar decisiones automatizadas.
+
+📌 **Oportunidad:** el entregable vendible es la **cláusula de control de cambios** (Receta 155) en la mesa de negociación, no una herramienta de cumplimiento. **En EEUU el comprador del artefacto puede ser el sindicato tanto como el empleador** — es la única región medida donde ambos lados contratan asesoría externa para esto.
+
+🔴 **Canadá: QUINTO pase consecutivo sin medir** (`2048-G5`). **En este pase «North America» significa EEUU, y se dice en vez de agregarse.**
+
 ### EMEA
 
 - **Regulatory shape: one regime, and the deadline moved.** The **Digital Omnibus on AI,
@@ -3441,6 +3452,19 @@ Y el resto: **Polonia** con medidas parciales en vigor; **Irlanda** notificó fo
 ⚠️ **Austria, Países Bajos y Francia NO MEDIDOS** (`2049-G5`): `ondernemingsraad` da **2** repos y **los dos son ruido** leído (un trabajo escolar y una página municipal); `instemmingsrecht` **0**; `"comité social et économique"` **3** sin curar. **Son órganos con derechos reales y quedan sin censar: hueco mío.**
 
 🟢 **Oportunidad para Globant en EMEA — y es la más clara del pase, porque el deber está escrito y el software no existe:** **Receta 149** (el expediente de codecisión en fase de planificación) y **Receta 150** (el peritaje del § 80(3), que la ley declara necesario y paga el empleador). 📌 **Y el argumento que cierra la venta: basta un centro de trabajo con comité para que el § 90 aplique, y el deber se incumple por TARDE, no por mal — un expediente redactado cuando el piloto ya corre llega tarde por definición legal.**
+
+#### 🆕 Pase 50 (2026-12-11) — EMEA · el deber de mantener el acuerdo: **la mejor REGLA del plano y NINGÚN registro — y la ley no contiene la palabra «Software»**
+
+🥇🥇🥇 **Alemania tiene la maquinaria y no tiene el objeto.** Leído por dentro el comentario abierto al BetrVG (148 §§, 375.380 B, Apache-2.0, `verbatim_ratio=1.0`): `Einigungsstelle` **109**, `Betriebsvereinbarung` **59**, `Änderung` **33**, `Nachwirkung` 4, `Kündigungsfrist` 5 — contra **`Software` 0, `Update` 0, `Version` 0, `Algorithmus` 0, `IT-System` 0**. El § 77 está tratado íntegro **y su ejemplo trabajado es un plan de turnos.** ⇒ **El deber de mantener no está en la ley alemana: está en el acuerdo concreto.**
+
+🥇🥇 **La UE no lo arregla: el art. 26(7) del AI Act es un deber de ENCENDIDO.** Leído verbatim de un repo Apache-2.0, obliga a informar a representantes y trabajadores **«antes de poner en servicio o de usar en el lugar de trabajo»** y **no se vuelve a disparar** cuando el sistema cambia. El comentario afina el instante por el lado estricto —**incluso un piloto sobre empleados reales es uso**— y no por el del mantenimiento, porque no hay nada que afinar.
+
+🔵 **Chequia entra en el mapa** por la remisión del propio comentario al **§ 276 y ss. del `zákoník práce`** y a la **Directiva 2002/14/CE** (marco europeo de información a los trabajadores). **Austria, Países Bajos y Francia siguen sin censar** (`2049-G5`).
+
+📌 **Oportunidad, y es de arquitectura documental:** acuerdo marco + **anexo de herramientas versionado**, con los tres niveles de cambio escritos en el acuerdo (menor / notificable / codecisión completa). **La decisión de poner la lista de sistemas en el anexo y no en el cuerpo vale más que cualquier herramienta que se instale encima**, se toma una sola vez y **no hay un solo repo que la implemente.** ⚠️ Viene de literatura de práctica (despachos, consultoras y la guía de **Bitkom** de feb. 2026), no de derecho primario.
+
+🔴 **Y lo que falta es el registro: no existe registro público de acuerdos de empresa en Alemania.** A diferencia de la Puerta 19 de `energy`, que tenía la *Einheitenzertifikate-Datenbank*, **esta puerta no es inspeccionable**: se activa por litigio o por *Einigungsstelle*. **La región con la mejor regla es la que menos permite comprobar si se cumple.**
+
 ### APAC
 
 - **Regulatory shape: diverging, and binding in several markets.** South Korea's **AI Basic
@@ -5077,6 +5101,17 @@ Lo que sí se ubicó, todo de grado secundario y **todo del eje de IA, no del ej
 🔵 **Contexto de adopción, que explica por qué el riesgo aquí es alto:** Forrester sitúa a **Singapur, Australia, Nueva Zelanda y Corea del Sur por delante de la mayoría de países norteamericanos y europeos** en adopción empresarial de IA, y el *CIO Playbook* de Lenovo da **96%** de organizaciones aumentando inversión en IA (~**15%** de media). **Gobernanza en consolidación + adopción líder + órgano obligatorio desde 30 empleados = despliegues que cruzan el umbral de consulta sin saberlo.** *(Cifras de consultora; etiquetadas.)*
 
 🟢 **Oportunidad para Globant en APAC — y es de ANTICIPACIÓN, no de cumplimiento:** el entregable es **la constancia de consulta** al consejo, barata de producir ahora y obligatoria probablemente mañana. 📌 **Argumento: el umbral de 30 empleados alcanza a casi cualquier cliente corporativo coreano, la materia «instalación de equipos de vigilancia» ya está en la ley, y lo único discutible es si tu agente es eso — una discusión que es mucho más barata ANTES del despliegue que después.**
+
+#### 🆕 Pase 50 (2026-12-11) — APAC · el deber de mantener el acuerdo: **el instrumento MÁS AVANZADO del plano, y es un contrato privado de 69 empresas**
+
+🥇🥇🥇 **Corea es la única jurisdicción medida cuyo instrumento dispara por el CAMBIO y no sólo por el encendido.** Octubre de 2026: **primer acuerdo sectorial sobre IA**, sindicato del metal con **69 empresas**. Si una empresa quiere introducir IA en procesos de trabajo o gestión de personal debe **notificar al sindicato con antelación** y, a petición de éste, hacer **evaluación conjunta de impacto**, con **medidas de protección pactadas ANTES de adoptar**. Antes: **Hyundai Motor** (31-08-2026) y la propuesta de **LG Uplus** de acuerdo **seis meses antes** de adoptar. Base legal: **Ley de Sindicatos reformada, vigente 10-03-2026**, que mete las decisiones de gestión que afectan condiciones de trabajo en el ámbito del conflicto laboral.
+
+🔴 **Y aun así no hay registro, dicho por el propio ministerio:** las actas y los registros de deliberación **no tienen que reportarse**, así que el Ministerio de Empleo y Trabajo **no guarda datos** sobre si lo consultado se llega a aplicar. ⇒ **Deber + sujeto + objeto + plazo, y CERO trazabilidad pública.** Un abogado laboralista coreano citado en prensa lo resume: consultar no es acordar, y **no hay sanción directa** por no ejecutar lo consultado.
+
+🔵 **Japón, medido por primera vez en cuatro pases:** JILPT nº 299 (marzo 2026) estudia dos empresas y **en una de las dos no hubo consulta alguna** al introducir IA generativa. ⚠️ **n=2: estudio de casos, no prevalencia.** **China e India siguen sin medir, cuarto pase consecutivo.**
+
+📌 **Oportunidad:** Corea es **el único sitio donde el entregable de la Receta 156 tiene comprador inmediato en ambos lados** — 69 empresas con obligación contractual de evaluación conjunta y **ningún artefacto abierto** que la soporte. ⚠️ No cito cláusula literal: es prensa especializada, no el texto del acuerdo.
+
 ### LATAM
 
 - **Regulatory shape: fragmented, privacy law is the real gate.** **Peru enacted the
@@ -7020,6 +7055,17 @@ Diez, y se escriben porque **un hueco declarado es información y el silencio pa
 🟢 **Oportunidad para Globant en LATAM — Receta 153, y el entregable es para la MESA, no para el servidor:** un expediente que diga qué hace el agente, qué datos toca, qué decide y qué no decide, listo para negociación. **Se parte de la vertical que la región ya tiene instalada — [`odoo/odoo`](https://github.com/odoo/odoo), LGPL-3.0 confirmada por bytes (`LESSER` ×2, 42.322 B), 56.434★, y la LGPL permite módulos propios sin contaminar.** 📌 **Y el activo comercial más concreto del plano en esta región: la cláusula bancaria existe, es pública y sirve de PLANTILLA — replicarla en otro sector es negociación, no cumplimiento, y se cotiza como tal.**
 
 ⚠️ **Sin jurisprudencia leída y sin convenio leído íntegro** (`2049-G8`): el PDF de la convención de Febraban existe y **no lo abrí entero**. **Hueco mío.**
+
+#### 🆕 Pase 50 (2026-12-11) — LATAM · el deber de mantener el acuerdo: **la regla más débil y el ÚNICO registro público del plano**
+
+🟢 **Las cláusulas existen y son concretas.** La **CCT nacional de banca** incorporó cláusula sobre IA, y la categoría consiguió además una **mesa permanente** sobre impactos de IA; hay acuerdo específico en **Itaú** sobre monitorización digital. La **pauta del Sindpd-SP** para la CCT 2026/2027 pide **preaviso de 90 días** al sindicato sobre tecnologías nuevas que puedan afectar puestos, más transparencia sobre criterios y métricas de evaluación por IA; la de **Sinttec** pide **requalificación costeada por la empresa** antes de sustituir y **auditoría técnica** a petición del sindicato. ⚠️ **Estas dos últimas son PAUTAS de negociación, NO derecho vigente**, y así constan.
+
+🥇🥇🥇 **Lo decisivo es institucional y vuelve a invertir el patrón regional: los convenios brasileños se depositan en el `Mediador` del Ministerio de Trabajo, que es PÚBLICO.** ⇒ **La región con la regla más débil es la única donde el instrumento es INSPECCIONABLE.** Alemania tiene la mejor norma y ningún registro; Corea, el mejor acuerdo y un ministerio que declara no guardar datos; EEUU, ni norma resuelta ni registro. **Brasil tiene el registro.**
+
+📌 **Y es la SEGUNDA industria de la flota con esta inversión exacta:** en `energy` (pase 46) Brasil tenía `registro.inmetro.gov.br` mientras Alemania tenía la mejor norma. **Dos industrias, mismo patrón: LATAM aporta la CAPACIDAD INSTITUCIONAL que EMEA no tiene.** El argumento de venta no es «aquí hay menos regulación» sino **«aquí se puede demostrar lo pactado, y en Alemania no»**.
+
+🔴 **Hueco honesto (`2050-G2`):** **no he consultado el `Mediador`.** El host está rechazado por la política de egreso de esta sesión, así que **no sé si es consultable por máquina**, y eso decide si la Receta 159 es un *scraper* o una negociación de acceso.
+
 ## Posicionamiento Globant
 
 - **Assets in hand.** Multi-year **Anthropic alliance (30 Jun 2026)** with Claude-powered
@@ -7392,3 +7438,41 @@ Registro completo y numerado en tabla al final de `intel/trends.md` (**`2049-G1`
 5. 🥇 **NO ESCRIBAS UN HANDLE QUE NO HAYA SALIDO DE UN CENSO DE ESTE MISMO PASE** (`2049-R3`): los handles de memoria fallan al **36%**, triple que los curados. **Y usa las CUATRO firmas de `2049-R4`, no dos: `rc=2` significa «existe y está vacío», que parece hallazgo y no contiene nada.**
 
 **También abierto y barato:** `2049-G8` (leer un acuerdo real), `2049-G5` (NL/FR/AT), `2049-G6` (la divergencia API/fichero de `frappe/hrms`), `2048-G5` (**Canadá, cuarto pase consecutivo sin pagarse**). **Y FLEET-WIDE, SIN TOCAR EN DIECISÉIS PASES: el informe FINOS/Linux Foundation 2026 que `financial` no ha leído.**
+
+### Mapa de actores y dimensión del mercado del deber de mantener el acuerdo — **el plano NO TIENE CIFRA PROPIA, OCTAVA VEZ; y esta vez la ausencia tiene una causa que se puede NOMBRAR: el deber no es una línea de presupuesto porque no es un deber legal en ninguna región** (quincuagésimo pase, 2026-12-11)
+
+🔴 **No encontré NINGUNA cifra del sub-segmento:** ni gasto en control de cambios de acuerdos de codecisión, ni número de anexos de herramientas pactados, ni coste de una modificación de acuerdo por cambio de modelo. **Y NO la sustituyo por la del mercado adyacente** —gobernanza de IA, MLOps, *compliance*— que es lo que haría un informe de consultora. 🔵 Para que se vea el tamaño del adyacente del que me abstengo: Gartner, citado por terceros, proyecta **492 M USD** de gasto en gobernanza de IA en 2026, con **sólo el 12 %** de las organizaciones con estructura de gobernanza dedicada. **Esa cifra NO es la de este plano y no se usa como tal.**
+
+⚠️ **Por qué esta ausencia es distinta de las siete anteriores, y conviene entenderlo:** en el pase 46 el tamaño se pudo **acotar por abajo**; en el 47, **por arriba**; en el 49 **no se pudo ninguna de las dos** porque el gasto estaba repartido entre partidas invisibles. **Aquí la causa es anterior al reparto: no hay deber legal que gastar.** El art. 26(7) se agota al encender y el BetrVG no nombra el software, así que **el gasto que existe es discrecional** —lo que un empleador prudente paga a su abogado— y por definición no tiene línea propia.
+
+🟢 **Lo único cuantificado del plano, y es de repositorio:** la capa técnica suma **9.459** repos (`change control`) + **5.217** (`model drift`) + **215** (`ai policy versioning`); el instrumento jurídico que debería gobernarlos suma **0** (`Betriebsvereinbarung`, `Änderungsvereinbarung`, `Nachtragsvereinbarung`, `Rahmenbetriebsvereinbarung`, `Dienstvereinbarung`, todos a cero, con control positivo **medido** `Betriebsverfassungsgesetz` = 1 y control inventado = 0). 📌 **Cuando no hay cifra de mercado, el censo de oferta es el sustituto honesto: no dice cuánto se gasta, dice que la asimetría es de cinco mil a cero y que es de OBJETO, no de mercado.**
+
+### El mapa de actores
+
+- **El obligado:** el empleador, que es el cliente. **Y en este plano su obligación es CONTRACTUAL, no legal**, en las cuatro regiones medidas.
+- **El titular del derecho:** el comité de empresa (DE), el sindicato del metal (KR, **69 empresas**), el sindicato de categoría (BR), el sindicato negociador (US). **No es cliente, no vende, y en EEUU puede ser comprador del mismo artefacto que el empleador.**
+- **El árbitro:** la *Einigungsstelle* alemana sigue sin presencia alguna en código abierto. **En Corea no hay árbitro: hay evaluación conjunta pactada.**
+- **El registro:** **sólo existe uno y está en Brasil** (`Mediador`). Alemania **no tiene**; Corea **declara no guardar datos** por boca de su ministerio; EEUU **no tiene**.
+- **El proveedor del perímetro:** **NO EXISTE.** Ni un repo, ni un producto, ni un vertical modela un acuerdo de codecisión como objeto versionado.
+- **La fábrica de normas:** actor **nuevo** en este mapa — **1.455 repos, 1.404 Apache-2.0**, un dueño, con comentario al **AI Act** incluido, más una **segunda fábrica MIT independiente** (derecho suizo, diaria). **Instrumentación desigual: citable repo por repo, nunca en bloque.**
+
+### 🔴 Huecos declarados del pase 50 — lo que se buscó y NO se encontró, y los límites de método
+
+Registro completo y numerado en tabla al final de `intel/trends.md` (**`2050-G1`..`2050-G8`**, ocho, contiguos). Los cuatro que más pagan:
+
+- **`2050-G7`** — **De los 1.455 repos de la fábrica sólo medí la instrumentación de DOS.** Los otros 1.453 están sin clasificar y, por mi propia regla (`2050-R3b`), **no son citables hasta que lo estén.** Un muestreo de 30 costaría una tarde y haría citable una categoría entera de sustrato. **El hueco de más valor que dejo.**
+- **`2050-G1`** — **Ningún acuerdo de empresa real leído íntegro**, tercer pase arrastrándolo (`2049-G8`). La arquitectura marco+anexo de la Receta 155 sale de **literatura de práctica**, no de un documento en vigor. **El más barato.**
+- **`2050-G2`** — **El `Mediador` brasileño no consultado**: es el **único registro público del plano** y decide si la Receta 159 es un *scraper* o una negociación de acceso. Inmedible mientras la política de egreso rechace el host.
+- **`2050-G4`** — **Canadá, QUINTO pase consecutivo sin pagarse.** En este pase «North America» significa **EEUU**, y se dice en vez de agregarse.
+
+⛔ **NO CITABLE, declarado en vez de promediado:** (a) **toda cifra de adopción** de este apéndice, que es de consultora o patrocinada; (b) **el texto literal de las cláusulas coreanas y brasileñas** — conocidas por prensa, no por el documento; (c) **las pautas de Sindpd-SP y Sinttec como derecho vigente**: son propuestas; (d) **la prevalencia japonesa**, que es **n=2**; (e) **la calidad de los 1.453 repos no medidos**; (f) **los subtotales por prefijo de la fábrica** (58 `Komentar-DE`, 121 `Komentar-PL`), que dependen del tokenizador de GitHub sobre el guion y **no son censos**. 🔵 **Lo que SÍ es defendible: el art. 26(7) y el § 77 en texto primario con hash medido y coincidente, los censos con control inventado y control positivo MEDIDO, las licencias leídas por bytes, las 148 unidades contadas una a una, y `PASS=38 FAIL=0` con 8 de 9 mutaciones rompiendo el suite.**
+
+### 📌 Nominaciones para el pase 51 de enterprise
+
+1. 🥇🥇🥇 **CIERRA `2050-G7`: MUESTREA 30 REPOS DE LA FÁBRICA Y CLASIFICA SU INSTRUMENTACIÓN.** Siete ficheros por repo, `raw.githubusercontent.com` basta, sin clonar. **Convierte «1.404 repos Apache-2.0 de los que no sé nada» en «N repos con `verbatim_ratio=1.0` que puedo poner en una propuesta». Es el mayor salto de valor disponible en esta KB por una tarde de trabajo**, y si el ratio instrumentado es alto, esta industria gana un sustrato normativo entero.
+2. 🥇🥇🥇 **LA PUERTA 25, YA IDENTIFICADA Y BARATA: el deber de PROBAR que informaste.** Las Puertas 19-24 crean deberes de hacer; ninguna ha preguntado **quién guarda la prueba y durante cuánto**. El art. 26(7) obliga a informar **antes** de encender, y el art. 26(6) del mismo precepto obliga a **conservar registros ≥ 6 meses** — **dos plazos distintos en el mismo artículo y nadie ha medido si el primero tiene plazo de conservación.** Vocabulario de arranque: `retention`, `Aufbewahrungsfrist`, `evidence of notification`, `acta de notificación`, `proof of consultation`. **Falsable en una tarde.**
+3. 🥇🥇 **ADOPTA LA CLÁUSULA DE INMEDIBILIDAD COMO PARTE OBLIGATORIA DEL SOBRE SELLADO.** Dos industrias consecutivas (`energy` p46, `enterprise` p50) y en **ambas** fue la predicción que más pagó, por encima de toda predicción ordinaria. **No predigas sólo qué sería falso: predice qué haría el plano INMEDIBLE.** Que entre en la plantilla del sobre.
+4. 🥇🥇 **ELIGE LOS CONTROLES POSITIVOS DE DATOS YA MEDIDOS, NO DE LA INTUICIÓN** (`2050-R5`). Mi control predicho valió **0** y por poco invalida nueve ceros; el que funcionó lo saqué de una descripción que yo mismo había leído. **Y en alemán, mide la raíz o la variante flexionada: la forma de diccionario fabrica ceros** (`2050-R4`, dos casos capturados).
+5. 🥇 **RE-MIDE ANTES DE CITAR, QUE ESTA VEZ SALIÓ A FAVOR DEL DATO PREVIO.** La autoauditoría de este pase (`P7`) intentó refutar los «5.031 repos» del pase 49 y obtuvo **5.007**, un **0,48 %** de desviación. ⚠️ **Pero con un solo día de intervalo la prueba es débil y así se declaró.** Objetivo para el 51: una cifra de esta KB con **más de dos pases** sin re-medirse.
+
+**También abierto y barato:** `2050-G1` (leer un acuerdo real), `2050-G3` (la guía de Bitkom, que sostiene media T124), `2050-G6` (NL/FR/AT), `2050-G5` (China e India, cuarto pase). **Y FLEET-WIDE, SIN TOCAR EN DIECISIETE PASES: el informe FINOS/Linux Foundation 2026.**

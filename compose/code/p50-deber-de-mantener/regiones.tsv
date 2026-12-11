@@ -1,0 +1,12 @@
+region	jurisdiccion	instrumento_del_deber	naturaleza	dispara_al_cambiar	registro_publico	fuente_tipo
+EMEA	Alemania	BetrVG 87(1)n6 + 77(5)(6) + acuerdo concreto	ley + contrato privado	no_en_la_ley	NO	texto primario verificado por bytes
+EMEA	UE horizontal	AI Act art. 26(7)	reglamento	NO_tiene_rama_de_mantenimiento	NO	texto primario citado en repo Apache-2.0
+EMEA	Chequia	zakonik prace 276 y ss. + directiva 2002/14/CE	ley	no_medido	NO	comentario Apache-2.0 sin instrumentar
+APAC	Corea	Acuerdo sectorial del sindicato del metal (oct 2026, 69 empresas)	contrato privado sectorial	SI_preaviso_y_pacto_previo	NO	prensa especializada
+APAC	Corea	Ley de sindicatos reformada (vigente 2026-03-10)	ley	no_explicito	NO	prensa especializada
+APAC	Japon	Convenio de empresa	contrato privado	no_hubo_consulta_en_1_de_2_casos	NO	JILPT No.299 (mar 2026), 2 casos
+NORTH_AMERICA	EEUU	Convenio colectivo negociado	contrato privado	SI_cuando_se_pacta	NO	prensa juridica y convenios
+NORTH_AMERICA	EEUU	NLRA / NLRB	ley	NO_RESUELTO	NO	analisis juridico
+NORTH_AMERICA	Canada	no medido	desconocido	no_medido	no_medido	hueco declarado
+LATAM	Brasil	CCT bancarios + mesa permanente de IA	contrato privado	parcial	SI_Mediador	prensa sindical
+LATAM	Brasil	Pauta Sindpd-SP CCT 2026/2027: preaviso 90 dias	PROPUESTA_no_vigente	SI_si_se_firma	SI_Mediador	pauta sindical publicada

@@ -5179,3 +5179,34 @@ La flota lleva doce pases leyendo este instrumento como binario (**rc=0** vivo /
 | inventado | **rc=128** | 422 | no existe |
 
 **Medido:** `ls-remote` sin `--exit-code` devuelve **0 líneas** (control: un repo vivo devuelve 18), la API dice `total_count=1`, `size=0KB`, `created == pushed == 2026-03-19`. 📌 **Por qué importa: era el ÚNICO candidato plausible del censo `Personalrat` (11 resultados, 10 de ellos ruido de prefijo). Con la lectura binaria, el sustrato alemán del sector público de este plano se escribe «1 repo»; con la lectura de tres estados se escribe «CERO usables», que es la verdad.** ⚠️ **Y una guarda `rc != 128` lo habría dado por vivo, mientras una guarda `rc == 0` lo habría dado por inexistente. Las dos mienten.**
+
+## Puerta 24 — el sustrato del deber de mantener (quincuagésimo pase, 2026-12-11)
+
+Este plano no necesita un sustrato de **cómputo**: necesita un sustrato de **texto normativo legible por máquina**, porque el objeto que falta es el perímetro contra el que medir la deriva. Este pase encontró ese sustrato, y encontró también por qué no se puede usar en bloque.
+
+### Capa 7 — el corpus normativo como sustrato (nueva en esta KB)
+
+| Repo | Licencia | ★ | Tamaño | Rama | Instrumentado | Papel de sustrato |
+| --- | --- | --- | --- | --- | --- | --- |
+| [`LexaurinTheDog/Komentar-DE-BETRVG-1972`](https://github.com/LexaurinTheDog/Komentar-DE-BETRVG-1972) | Apache-2.0 | 0 | 961 KB | `main` | **✅ sí** | 148 §§, `verbatim_ratio=1.0`, `units.jsonl`, hashes por fichero |
+| [`LexaurinTheDog/Komentar-AIA-2024-1689`](https://github.com/LexaurinTheDog/Komentar-AIA-2024-1689) | Apache-2.0 | 2 | 740 KB | `master` | **❌ no** | Articulado del AI Act verbatim; 1,66 MB de prosa sin validar |
+| [`LexaurinTheDog/Komentar-DE-TZBFG-2000`](https://github.com/LexaurinTheDog/Komentar-DE-TZBFG-2000) | Apache-2.0 | 0 | 192 KB | `main` | no medido | Ley de tiempo parcial y contratos temporales |
+| [`LexaurinTheDog/Komentar-DE-ENTGFG-1994`](https://github.com/LexaurinTheDog/Komentar-DE-ENTGFG-1994) | Apache-2.0 | 0 | 654 KB | `main` | no medido | Pago en festivos y enfermedad |
+| [`LexaurinTheDog/Komentar-OZ-89-2012`](https://github.com/LexaurinTheDog/Komentar-OZ-89-2012) | Apache-2.0 | 6 | 17.197 KB | `main` | no medido | Código civil checo completo |
+| [`jonashertner/openlegalcommentary`](https://github.com/jonashertner/openlegalcommentary) | **MIT** | 7 | 24.831 KB | `main` | no medido | **Segunda fábrica, independiente**: derecho federal suizo, diario |
+| [`openlex-project/openlex-demo-commentary`](https://github.com/openlex-project/openlex-demo-commentary) | **AGPL-3.0** | 0 | 6.523 KB | `main` | no medido | DSGVO con números de margen — **copyleft fuerte, NO construible** |
+| [`googlarz/betriebsrat`](https://github.com/googlarz/betriebsrat) | Apache-2.0 | 2 | 11.200 KB | `main` | no medido | Capa de consulta sobre el corpus, `mcp` + `cli` |
+
+**Ocho filas, ocho `rc=0` en `git ls-remote --exit-code --symref`, dos controles inventados a `rc=128`.** Siete permisivas, **una AGPL-3.0 que queda fuera** del perímetro construible de Globant.
+
+### ⚠️ Lo que este sustrato NO tiene, y es el encuadre que decide el proyecto
+
+🔴 **El sustrato trae la NORMA y no trae el ACUERDO.** Las 148 unidades del BetrVG describen cómo se pacta, se modifica, se denuncia y se prorroga un acuerdo de empresa — y **no contienen la palabra `Software` ni una sola vez** (`Update` 0, `Version` 0, `Algorithmus` 0, `IT-System` 0; controles positivos `Einigungsstelle` 109, `Betriebsvereinbarung` 59, `Änderung` 33). ⇒ **Se puede construir un agente que razone sobre la ley, y no se puede construir uno que razone sobre el perímetro, porque el perímetro vive en un contrato privado que no está en ningún corpus abierto.**
+
+### 🔴 La trampa de este sustrato: el tamaño miente sobre la calidad
+
+**No uses `size` de la API para elegir repo en esta fábrica.** El comentario al BetrVG mide **961 KB** y el del AI Act **740 KB**, pero el segundo tiene **4,4 veces más texto de capítulos** (1.663.086 B contra 375.380 B). La diferencia de peso **es la instrumentación**: siete ficheros de validación, revisión y manifiesto que el primero tiene y el segundo **no tiene ninguno**. 📌 **El predictor de calidad es la presencia de `validation.json` + `REVIEW.md`, y hay que comprobarlo repo por repo. Censo del dueño: 1.455 repos, 1.445 `Komentar*`, 1.404 Apache-2.0, 2 MIT — y la instrumentación NO es uniforme entre ellos.**
+
+### Ramas por defecto de este pase
+
+**7 de 8 son `main`; `Komentar-AIA-2024-1689` es `master`.** Resuelto con `--symref`, no supuesto.

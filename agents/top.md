@@ -2751,3 +2751,37 @@ El propio `googlarz/betriebsrat` lo dice en su primera línea, y es la frase que
 ### El cero de la capa agéntica, declarado y no rellenado
 
 **No existe ningún agente, MCP ni herramienta —permisiva o no— que produzca, negocie o deje expediente de un acuerdo de empresa sobre IA.** `agent Betriebsvereinbarung` 0 · `mcp Mitbestimmung` 0 · `mcp arbeitsrecht` 0 · `Betriebsrat agent` 0 · `Musterbetriebsvereinbarung` 0. Lo más cercano es `Stoked18/BR-WebApp`, cuya propia descripción dice que fue *«coded with Claude Code»* y que es una webapp de gestión del comité, **no del deber**. **Duty nombrado por la ley + artefacto abierto inexistente = la posición más clara de construcción que esta KB ha registrado.**
+
+## Puerta 24 — la capa agéntica del deber de MANTENER el acuerdo (quincuagésimo pase, 2026-12-11)
+
+El plano: un acuerdo de codecisión se pacta sobre **una** versión del sistema. Cuando el modelo cambia, el agente **sale del perímetro pactado**. La pregunta para el *engagement* no es «¿qué agente vigila la deriva?» —hay miles— sino **«¿contra qué objeto se compara la deriva?»**.
+
+### Lo que SÍ existe, medido y construible
+
+| Agente / artefacto | Repo | Licencia | ★ | Qué aporta a este plano |
+| --- | --- | --- | --- | --- |
+| Corpus normativo del BetrVG | [`LexaurinTheDog/Komentar-DE-BETRVG-1972`](https://github.com/LexaurinTheDog/Komentar-DE-BETRVG-1972) | Apache-2.0 | 0 | **148 §§, `verbatim_ratio=1.0`, 2ª pasada independiente.** El único corpus del lado de la norma que está instrumentado |
+| Comentario al AI Act | [`LexaurinTheDog/Komentar-AIA-2024-1689`](https://github.com/LexaurinTheDog/Komentar-AIA-2024-1689) | Apache-2.0 | 2 | Art. 26(7) **verbatim**. ⚠️ **Sin instrumentar**: úsalo como fuente de articulado, no como doctrina |
+| Agente de derechos laborales | [`googlarz/betriebsrat`](https://github.com/googlarz/betriebsrat) | Apache-2.0 | 2 | Consulta anclada al texto oficial, EN/DE, `mcp` + `cli`. **Del lado del empleado** |
+| Comentario laboral (tiempo parcial) | [`LexaurinTheDog/Komentar-DE-TZBFG-2000`](https://github.com/LexaurinTheDog/Komentar-DE-TZBFG-2000) | Apache-2.0 | 0 | Segunda ley laboral de la misma fábrica |
+| Comentario laboral (festivos/enfermedad) | [`LexaurinTheDog/Komentar-DE-ENTGFG-1994`](https://github.com/LexaurinTheDog/Komentar-DE-ENTGFG-1994) | Apache-2.0 | 0 | Tercera ley laboral de la misma fábrica |
+| Fábrica independiente (MIT) | [`jonashertner/openlegalcommentary`](https://github.com/jonashertner/openlegalcommentary) | **MIT** | 7 | Comentario suizo **actualizado a diario**: el modelo de mantenimiento que este plano necesita, aplicado a la norma |
+| Marketplace legal de agentes | [`LexaurinTheDog/riha-legal-plugins`](https://github.com/LexaurinTheDog/riha-legal-plugins) | Apache-2.0 | 4 | Plugins de Claude Code para práctica legal checa, `pushed` 2026-12-01 |
+
+**Siete filas, todas verificadas por `git ls-remote --exit-code` (`rc=0`) contra dos controles inventados a `rc=128`, y todas permisivas.**
+
+### El cero de la capa, declarado y no rellenado
+
+🔴 **No existe ningún agente, MCP ni herramienta que tome un acuerdo de empresa como PERÍMETRO y avise cuando el sistema sale de él.** Censado término a término, sin `OR`, con control inventado: `Änderungsvereinbarung` **0**, `Nachtragsvereinbarung` **0**, `Rahmenbetriebsvereinbarung` **0**, `Dienstvereinbarung` **0**, `Betriebsvereinbarung` **0**, `works council agreement version` **0**, `co-determination change control` **0**, `model change notification employees` **1**.
+
+Y enfrente, la misma pregunta por el lado técnico: `change control` **9.459**, `model drift` **5.217**, `ai policy versioning` **215**, `model registry governance approval` 13, `prompt version audit trail` 12.
+
+📌 **La asimetría es de cinco mil a cero, y no es una laguna de mercado: es una laguna de OBJETO.** La capa de deriva está resuelta; lo que no existe es el documento legible por máquina contra el que medirla. **Eso es exactamente lo que vende la Receta 156, y por qué el entregable es una CLÁUSULA antes que un agente.**
+
+### Qué decirle a un lead de engagement
+
+1. **No prometas un «escáner de cumplimiento» de la Puerta 24.** El deber no está en ninguna ley de ninguna de las cuatro regiones (`2050-R1`, `2050-R2`): está dentro del acuerdo concreto. **Un escáner necesitaría leer un contrato privado que nadie publica.**
+2. **Lo que sí se puede vender es ARQUITECTURA DOCUMENTAL**: acuerdo marco + anexo de herramientas versionado, de forma que un cambio de modelo modifique **el anexo** y no el acuerdo. Es lo que ya recomienda la práctica alemana (Tendencia T124) y **no hay un solo repo que lo implemente.**
+3. **Si el cliente es alemán, el reloj no lo pone el AI Act**: el art. 26(7) se agota al encender. Lo pone el § 77(5)/(6) del BetrVG, es decir **el plazo de denuncia y la *Nachwirkung* que su propio acuerdo haya pactado** — y las fuentes de la práctica **se contradicen** sobre si conviene excluirla (T125).
+4. **Si el cliente es coreano, el reloj ya está en marcha** y no es consultivo: acuerdo sectorial del metal de octubre de 2026, **69 empresas**, con preaviso y medidas pactadas **antes** de adoptar (T126).
+5. **No cites la fábrica de comentarios en bloque.** 1.455 repos, 1.404 Apache-2.0, **instrumentación desigual**: comprueba `validation.json` y `REVIEW.md` del repo concreto antes de ponerlo en una propuesta (`2050-R3`).

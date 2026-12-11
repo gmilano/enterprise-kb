@@ -8,7 +8,123 @@ updated: 2026-12-11
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-11 — cuadragesimonoveno pase (latest) — **Puerta 23: el primer deber de esta KB cuyo titular NO ES NI EL CLIENTE NI EL REGULADOR — la ley alemana NOMBRA la IA en tres parágrafos, el árbitro puede imponer el acuerdo, y hay 5.031 maneras abiertas de apuntar un agente a la plantilla y CERO de producir el documento que permite encenderlo**
+## 2026-12-11 — quincuagésimo pase (latest) — **Puerta 24: el deber de MANTENER el acuerdo tras firmarlo — el comentario abierto a la ley alemana trata la maquinaria de modificación al completo y NO CONTIENE la palabra «Software» ni una sola vez en 148 parágrafos, el art. 26(7) del AI Act se agota al encender el sistema, y en las CUATRO regiones el deber sólo vive dentro de un contrato privado que nadie registra**
+
+**La puerta.** Las Puertas 19-21 retenían **información**; la 22, un **asiento de pago**; la 23, un **consentimiento que no se puede comprar**. La **Puerta 24 no retiene nada: se abre y se queda abierta.** Un acuerdo de codecisión se pacta sobre **una** versión del sistema; un agente que se actualiza solo —modelo nuevo, *prompt* nuevo, herramienta nueva— **sale del perímetro pactado sin que nadie lo note, y sin que ninguna norma obligue a notarlo.** Es el análogo exacto de la **Puerta 19 de `energy`** (re-certificación por *firmware*), tercera industria de la flota en probar esta forma, y **la primera en la que el deber de mantenimiento no existe en la ley en NINGUNA de las cuatro regiones.**
+
+### 🥇🥇🥇 `2050-R1` — EL HALLAZGO DEL PASE: LA LEY TIENE LA MAQUINARIA DE MODIFICACIÓN ENTERA Y NO TIENE LA PALABRA «SOFTWARE»
+
+Cerrado el hueco `2049-G2` leyendo por dentro [`LexaurinTheDog/Komentar-DE-BETRVG-1972`](https://github.com/LexaurinTheDog/Komentar-DE-BETRVG-1972) (Apache-2.0, ★0, `main`, 961 KB en disco): **8 ficheros de capítulo, 375.380 B, 148 parágrafos.** Censo con controles a la vista:
+
+| Término | Apariciones | Papel |
+| --- | --- | --- |
+| `Einigungsstelle` | **109** | control positivo — el árbitro cuyo laudo sustituye al acuerdo |
+| `Betriebsvereinbarung` | **59** | control positivo — el instrumento que la puerta activa |
+| `Änderung` | **33** | control positivo — **la maquinaria de modificación existe y es abundante** |
+| `Leistung` / `Verhalten` | 23 / 11 | control positivo — vocabulario del § 87(1) nº 6 |
+| `Kündigungsfrist` / `Nachwirkung` | 5 / 4 | control positivo — § 77(5) y § 77(6) |
+| `Künstliche[r] Intelligenz` | **4** | el eje: §§ 80(3), 90(1) nº 3, 95(2a) |
+| `technischen Einrichtungen` | 1 | **falso cero corregido** (ver `2050-R4`) |
+| **`Software`** | **0** | — |
+| **`Update`** | **0** | — |
+| **`Version`** | **0** | — |
+| **`Algorithmus`** | **0** | — |
+| **`IT-System`** | **0** | — |
+| `Modell` en sentido técnico | **0** | 5 apariciones, **todas** no técnicas |
+| `ZZQX-erfundenes-Wort` | **0** | control inventado |
+
+🔴 **El § 77 está tratado, y bien: Wortlaut íntegro de los seis apartados, plazo legal de tres meses, y la *Nachwirkung* del apartado 6 explicada como vigencia hasta otra abmachung en materias de codecisión forzosa. Y su ejemplo trabajado es un PLAN DE TURNOS.** La ley sabe perfectamente cómo se modifica, se denuncia y se prorroga un acuerdo; **lo que no tiene es la palabra que nombra aquello que cambia solo.** Las cinco apariciones de `Modell` son `Vertretungsmodell`, `Finanzierungsmodell`, `Arbeitszeitmodelle`, `Amtszeitmodell` y `Organisationsmodell` — **ni una de aprendizaje automático.** ⇒ **La Puerta 24 no está cerrada: está DESARMADA.** No es que la ley prohíba mal el cambio; es que **no lo ve.**
+
+### 🥇🥇🥇 `2050-R2` — EL ART. 26(7) DEL AI ACT, LEÍDO VERBATIM, SE AGOTA EN EL INSTANTE DE ENCENDER
+
+El canal que esta flota ha declarado cerrado **diecisiete pases consecutivos** (`eur-lex` inalcanzable, toda fecha del AI Act «no citable») **se abre por el mismo método de la Receta 154**: un comentario Apache-2.0 que **cita el articulado**. En [`LexaurinTheDog/Komentar-AIA-2024-1689`](https://github.com/LexaurinTheDog/Komentar-AIA-2024-1689) (Apache-2.0, ★2, rama **`master`**, no `main`), el art. 26(7) en su traducción oficial checa:
+
+> **7.** *Před uvedením vysoce rizikového systému AI do provozu nebo jeho použitím na pracovišti* informují zavádějící subjekty, kteří jsou zaměstnavateli, zástupce pracovníků a dotčené pracovníky o tom, že budou podléhat používání vysoce rizikového systému AI.
+
+🔴 **«ANTES de poner en servicio o de usar en el lugar de trabajo».** El deber está atado a un **instante**, el de la puesta en servicio, y **el Reglamento no lo vuelve a disparar cuando el sistema cambia.** El propio comentario afina el instante por el lado estricto —*«incluso el uso piloto sobre empleados reales es uso»*— y **no lo afina por el lado del mantenimiento, porque no hay nada que afinar.** 📌 **El art. 26(7) es un deber de ENCENDIDO, no de VIGENCIA. La Puerta 24 no está en el AI Act.** El comentario lo remite además al **§ 276 y ss. del `zákoník práce` checo** y a la **Directiva 2002/14/CE**, lo que da una tercera jurisdicción EMEA y acota —no cierra— el hueco `2049-G5`.
+
+### 🥇🥇🥇 `2050-R3` — LA FÁBRICA: 1.455 REPOS DE UN SOLO DUEÑO, 1.404 APACHE-2.0, Y SU PRODUCTO MÁS GRANDE ES EL MENOS VERIFICABLE
+
+`completeness-report.json` del comentario al BetrVG **filtra la ruta de la máquina que lo construyó**: `/Volumes/LaCie/open-commentary/_work/de/…`. Ese `_work/de/` no es una carpeta, **es un índice de jurisdicciones**. Censado:
+
+| Consulta | Total |
+| --- | --- |
+| `user:LexaurinTheDog` | **1.455** |
+| `user:LexaurinTheDog Komentar` | **1.445** |
+| `user:LexaurinTheDog license:apache-2.0` | **1.404** |
+| `user:LexaurinTheDog license:mit` | **2** |
+| `user:LexaurinTheDog Komentar-DE` | 58 |
+| `user:LexaurinTheDog Komentar-PL` | 121 |
+
+⚠️ **Los dos subtotales por prefijo dependen del tokenizador de GitHub sobre el guion y NO son censos; los números duros son el total (1.455) y el reparto de licencia.** Hay comentario al **código civil checo** (★6, 17 MB), al **GWB**, a la **TzBfG** y a la **EntgFG** —ambas laborales—, y un **marketplace de plugins de Claude Code para la práctica legal checa** (★4, 42 MB, actualizado el 2026-12-01).
+
+🔴🔴 **Y aquí está lo que impide celebrarlo: la instrumentación NO es uniforme, y el tamaño va al revés que la verificabilidad.** El comentario al **BetrVG** trae `validation.json` con **`verbatim_ratio=1.0`, `ok=true`, 148/148 unidades, 182.493 caracteres de comentario**, un `REVIEW.md` de una **segunda pasada independiente** (19-10-2026) que releyó las 148 unidades contra el texto oficial y **corrigió 18 pasajes en 15 parágrafos** con pares antes/después, `completeness-report.json`, `source-manifest.json`, `units.jsonl` y fichas de sentencias con *Randnummern*. El comentario al **AI Act**, con **1.663.086 B de capítulos —4,4 veces más texto—**, no trae **ninguno** de los siete: ni `validation.json`, ni `status.json`, ni `REVIEW.md`, ni `completeness-report.json`, ni `source-manifest.json`, ni `units.jsonl`, ni `AUTHOR-CHECKS.md`. 📌 **La regla práctica, y es nueva: en esta fábrica la instrumentación es el único predictor de calidad disponible, y hay que COMPROBARLA POR REPO antes de citar. «1.455 comentarios Apache-2.0» NO son 1.455 artefactos de la calidad del BetrVG, y escribirlo así sería el peor error que esta KB podría cometer con este hallazgo.**
+
+🟢 **Segunda fábrica, independiente y MIT:** [`jonashertner/openlegalcommentary`](https://github.com/jonashertner/openlegalcommentary) (MIT, ★7, 24,8 MB, `pushed` 2026-11-16) — comentario legal suizo federal, generado y **actualizado a diario**. 🔵 Y un tercer modelo, **no construible**: [`openlex-project/openlex-demo-commentary`](https://github.com/openlex-project/openlex-demo-commentary) (**AGPL-3.0**, comentario DSGVO con números de margen).
+
+### 🥇🥇 `2050-R4` — LA FLEXIÓN ALEMANA FABRICA CEROS FALSOS, Y CAPTURÉ DOS ANTES DE PUBLICARLOS
+
+`technische Einrichtung` da **0** en los 148 parágrafos. Es **la frase literal del § 87(1) nº 6**, así que el cero era absurdo: el texto real dice **`technischen Einrichtungen`** (dativo plural) y da **1**; la raíz `Einrichtung` da **17**. Lo mismo con el eje del plano: `Künstliche Intelligenz` da **1**, pero contando `Künstlicher` da **4** — y esas cuatro son exactamente los §§ **80(3), 90(1) nº 3 y 95(2a)**, lo que **confirma por lectura independiente la afirmación central del pase 49** («la ley nombra la IA en tres parágrafos»). 📌 **Regla portable para toda la flota: en alemán, un censo sobre la forma de diccionario MANUFACTURA ceros. Mide la raíz, o mide la variante flexionada, y guarda al lado del término la variante que de verdad mediste.**
+
+### 🥇🥇 `2050-R5` — EL CONTROL POSITIVO TIENE QUE SALIR DE UN DATO MEDIDO, NO DE LA INTUICIÓN (y esto refuta mi propio sobre)
+
+Mi predicción `P1` sellada decía: `Änderungsvereinbarung` dará **0** con control positivo `Betriebsvereinbarung` **> 0**. El cero se cumplió — **y el control que yo mismo elegí valió 0 también**, dejando la batería entera sin poder distinguir hallazgo de avería. La escalera que lo diagnosticó: `Betriebsrat` **23**, `Betriebsrats` 12, `Mitbestimmung` 5, `Betriebsvereinbarung` **0**, `Einigungsstelle` **0**, `Arbeitnehmerdatenschutz` **0**, `Datenschutzgrundverordnung` **0**. Parecía que GitHub no indexa compuestos largos. **La prueba decisiva no fue intuitiva: busqué un compuesto de 25 caracteres que yo había MEDIDO dentro de una descripción real** — `Betriebsverfassungsgesetz` — y dio **1**. ⇒ **El instrumento es sano y los ceros son hallazgos:**
+
+| Término | Repos | |
+| --- | --- | --- |
+| `Betriebsverfassungsgesetz` | **1** | control positivo **medido**, 25 caracteres |
+| `Betriebsrat` | **23** | control positivo de idioma |
+| `Betriebsvereinbarung` | **0** | ⚠️ el control que `P1` dio por bueno |
+| `Änderungsvereinbarung` | **0** | el eje del plano |
+| `Nachtragsvereinbarung` | **0** | |
+| `Rahmenbetriebsvereinbarung` | **0** | |
+| `Dienstvereinbarung` | **0** | |
+| `Flurbereinigungsagentenvertrag` | **0** | control inventado |
+
+📌 **La regla, que vale más que el dato: un control positivo ELEGIDO POR INTUICIÓN puede valer cero y hundir la batería. Elígelo de algo que ya hayas medido presente.** Es la nominación 5 del pase 49 llevada un paso más allá: no sólo los *handles* han de salir de un censo propio — **también los controles.**
+
+### 🔴 `2050-R6` — SERIE DE RUIDO **#63**: EN CASTELLANO, `startswith("SI")` TAMBIÉN CAPTURA `SIN`
+
+En `regiones.tsv` la fila `NLRA / NLRB` valía `SIN_RESOLVER`, y la prueba «¿qué instrumentos **sí** disparan al cambiar el modelo?» **la contaba entre los afirmativos**: en castellano **la negación prefija como la afirmación**. El suite lo cazó solo (`FAIL=1`) sobre una aserción que decía «ninguno de los que disparan es una ley» — la única fila «ley» que aparecía era la que significaba justo lo contrario. Corregido exigiendo el separador (`SI_`) y renombrando a `NO_RESUELTO`. ⚠️ **Cualquier KB de esta flota que clasifique en castellano con prefijos tiene esta mina puesta.**
+
+### 🔴 `2050-R7` — SERIE DE RUIDO **#64**: UNA MUTACIÓN QUE ROMPE LA TABULACIÓN NO DA `FAIL`, DA `TypeError`
+
+Al inyectar la mutación M6 con `sed` me comí un tabulador, el TSV perdió una columna y el suite **no falló: se estrelló** (`TypeError: argument of type 'NoneType' is not iterable`). Distingue dato equivocado de fichero corrupto, pero **sólo el primero da diagnóstico legible**; re-inyectada con `awk` preservando campos, rompe limpiamente (`FAIL=2`). 📌 **Una prueba de mutación mal construida se lee como suite débil cuando es la mutación la que está mal. Verifica que tu mutación produjo un TSV VÁLIDO antes de concluir nada sobre tu suite.**
+
+### 📊 PREDICCIONES SELLADAS, PUNTUADAS — 3 ACIERTOS, 2 FALLOS, 2 PARCIALES Y 1 QUE SE LLEVA EL PASE
+
+Sobre sellado en `compose/predictions_pase50.md` (**3.611 B / `ffa3ef794cb7`**, `2026-12-11T16:35:01Z`, **antes de la primera búsqueda**). El fichero **no se ha tocado** para que el sello siga verificable por bytes. Método importado de `energy` (pase 46) y declarado como importación.
+
+| | Predicción | Resultado |
+| --- | --- | --- |
+| **`P1`** | `Änderungsvereinbarung` 0, control `Betriebsvereinbarung` > 0 | **PARCIAL — el cero acertó, el CONTROL falló a 0** (`2050-R5`) |
+| **`P2`** | abundancia técnica contra cero jurídico | ✅ **ACIERTA con fuerza:** `change control` **9.459**, `model drift` **5.217**, `ai policy versioning` 215, contra **0** |
+| **`P3`** | el comentario trata el § 77 pero no lo conecta con versiones | ✅ **ACIERTA exactamente:** § 77 íntegro, y su ejemplo es un **plan de turnos** |
+| **`P4`** | no hay registro público de acuerdos en ninguna región | **PARCIAL — y falla por el lado bueno:** Alemania NO, Corea **NO y dicho por su ministerio**, EEUU NO… **pero Brasil SÍ (`Mediador`)** |
+| **`P5`** | APAC y LATAM: 0 artefactos y a lo sumo consulta genérica | ❌ **FALLA, y es el fallo más caro:** Corea tiene un **acuerdo sectorial de 69 empresas** con preaviso y pacto previo; Brasil, cláusula en la CCT nacional de banca |
+| **`P6`** | **cláusula de inmedibilidad:** el deber vive en el acuerdo concreto, no en la ley ⇒ el entregable es una cláusula, no un escáner | ✅🥇 **ACIERTA EN LAS CUATRO REGIONES** |
+| **`P7`** | los 5.031 repos de `hr agent` del pase 49 no se reproducen ±10 % | ❌ **FALLA:** **5.007**, desviación **0,48 %** |
+| **`P8`** | el mejor hallazgo vendrá de abrir el comentario, no de la puerta | ✅ **ACIERTA, y por una razón que no predije:** lo mejor no fue el contenido sino **el `completeness-report.json` que delató la fábrica** |
+
+🥇🥇🥇 **Y por segundo pase consecutivo en la flota, la CLÁUSULA DE INMEDIBILIDAD es la que más paga.** `P6` no predecía un dato: predecía **qué haría el plano inmedible**, y acertó en las cuatro regiones a la vez. Alemania: ley sin la palabra + acuerdo privado. UE: deber de encendido sin rama de vigencia. Corea: acuerdo sectorial privado. EEUU: convenio negociado, con el NLRB **sin resolver**. Brasil: cláusula de CCT. 📌 **`energy` pidió nombrar lo que haría un plano inmedible, no sólo lo que lo haría falso. Dos industrias, dos aciertos, y en ambas superó a toda predicción ordinaria del sobre. Que sea obligatorio en el sobre de todos los pases.**
+
+🔵 **`P7` merece una nota honesta: falló, y su fallo VINDICA a la KB.** Yo predije que un «censo» de GitHub citado por el pase 49 no se reproduciría; se reprodujo con un **0,48 %** de desviación. ⚠️ **Pero el intervalo es de UN día, así que la prueba es débil y la declaro débil: no demuestra estabilidad, demuestra que en 24 h no se movió.** La autoauditoría de la nominación 4 queda hecha y **con resultado favorable al dato previo**, que es el desenlace que menos me esperaba.
+
+### 🔴 CENSO DEL PLANO, Y LA ASIMETRÍA QUE LO DEFINE
+
+**La capa técnica está entera y la jurídica no existe.** `change control` **9.459** repos · `model drift` **5.217** · `ai policy versioning` **215** · `model registry governance approval` 13 · `prompt version audit trail` 12 · `model change notification employees` **1** · y el instrumento jurídico que debería gobernarlos, **`Betriebsvereinbarung`: 0**. 📌 **Nadie tiene que construir el detector de deriva: existe cinco mil veces. Lo que no existe NI UNA VEZ es el objeto contra el que comparar la deriva — el perímetro pactado.** Ahí está la Receta 156.
+
+### ⚠️ Huecos regionales de ESTE pase, dichos por su nombre
+
+- **Canadá: QUINTO pase consecutivo sin medir** (`2048-G5` sigue abierto). No lo escondo en un «Norteamérica» agregado: lo medido es **EEUU**.
+- **Japón medido por primera vez en cuatro pases y con n=2**: JILPT No. 299 (marzo 2026) estudia dos empresas y en **una de las dos no hubo consulta alguna** al introducir IA generativa. Acota `2049-G7`; **China e India siguen sin medir.**
+- **Austria, Países Bajos y Francia**: `2049-G5` sigue abierto; este pase sólo añade **Chequia** por la vía del comentario al AI Act.
+
+---
+
+*Verificación de este pase:* 10 *handles* vivos por `git ls-remote --exit-code --symref` (`rc=0`) contra **dos controles inventados** a `rc=128`; **una rama por defecto que NO es `main`** (`Komentar-AIA-2024-1689` → `master`); dos `sha256` declarados por el repo **medidos y coincidentes**; licencias leídas por bytes con la huella de cuerpo `2048-R4` (**9.131 B / `d97fc22f2be3`**) re-validada; **una consulta por término, nunca un `OR`**; y un control inventado en cada batería.
+
+## 2026-12-11 — cuadragesimonoveno pase — **Puerta 23: el primer deber de esta KB cuyo titular NO ES NI EL CLIENTE NI EL REGULADOR — la ley alemana NOMBRA la IA en tres parágrafos, el árbitro puede imponer el acuerdo, y hay 5.031 maneras abiertas de apuntar un agente a la plantilla y CERO de producir el documento que permite encenderlo**
 
 **La puerta.** Las Puertas 19-21 retenían **información**; la 22, un **asiento de pago**; `automotive`/SERMI, un **permiso**. La **Puerta 23 retiene un CONSENTIMIENTO que no se puede comprar**: el del comité de empresa, que no es parte del contrato, no vende nada, y si no pacta **manda la disputa a un árbitro cuyo laudo SUSTITUYE al acuerdo**.
 
