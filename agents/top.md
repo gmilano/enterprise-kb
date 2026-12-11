@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 🎯 Agentes AI — Enterprise
@@ -2686,3 +2686,68 @@ Se midió, sobre el `README.md` leído por `raw.githubusercontent.com` (200 veri
 📌 **La asimetría, en una línea: 812 repos abiertos para apuntar un agente a SAP, 0 para contar lo que ese agente consume.** Y el consumo no es hipotético: bajo *Digital Access* la unidad facturable es el **documento**, así que un agente que lee y escribe documentos es, por construcción, un generador de eventos licenciables. **Un «read-only MCP server» protege los datos del cliente y no hace absolutamente nada por su posición de licencia.** ⇒ **Recetas 143, 144 y 148.**
 
 ⚠️ **Límite declarado (`2048-G2`):** no he leído ni un contrato de SAP ni de Oracle, y las afirmaciones sobre qué cuenta como acceso indirecto provienen de **firmas que venden defensa ante auditorías** — están etiquetadas como tales en `intel/market.md` y **no son citables como derecho**. Lo que esta KB puede defender es el **censo de oferta abierta**, que no depende de esa interpretación.
+
+## Puerta 23 — la capa agéntica del DEBER DE PACTAR CON UN TERCERO QUE NO ES EL CLIENTE (pase 49, 2026-12-11) — **DIECISÉIS filas reales, y el eje que importa no es la licencia ni las estrellas sino DE QUÉ LADO DE LA MESA ESTÁ EL REPO: `hr agent` da 5.031 repos y `agent Betriebsvereinbarung` da CERO, y de los 16 artefactos del plano NINGUNO es del lado del empleador ni del integrador**
+
+> **Plano medido con la SONDA DE VOCABULARIO ACOTADO sobre los 8 ficheros ANTES de la primera búsqueda web**, y fue otra vez el gasto más rentable del pase: `AI Act` **155** · `DORA` **112** · `accessibility` **74** · `a11y` **48** · `axe-core` **33** · `WCAG` **27** · `retention` **38** · `whistleblow` **20** — contra `Betriebsrat` **0** · `Mitbestimmung` **0** · `collective bargaining` **0** · `employee representative` **0** · `labor-management` **0** · `convenio colectivo` **0** · `Betriebsvereinbarung` **1** · `BetrVG` **3** · `works council` **2**.
+>
+> ⚠️ **PERO EL HALLAZGO DE LA SONDA ES UN ACOTAMIENTO, NO UN CERO, Y CASI LO PUBLIQUÉ MAL.** El **pase 28** (2026-11-29) ya escribió `works council` **0** · `comité de empresa` **0** · `co-determination` **0**. **Esos ceros son de COBERTURA DEL CORPUS de esta KB, NO censos de GitHub**, y la notación de esta KB **no distingue las dos cosas**: las escribe idénticas, en la misma línea, con el mismo formato de retícula. Entré creyendo que iba a derribar un cero de censo y lo que había era un cero de cobertura. ⇒ `2049-R1` y **Tendencia 136**.
+>
+> 🟢 **Y el `compose/patterns.md` de esta KB YA NOMBRABA el deber en su Receta del pase 28** («el paso que no es técnico y bloquea el *go-live*»: acuerdo de empresa por § 87(1) n.º 6 BetrVG). **Esta KB sabía que el deber existe, lo llamó bloqueante del arranque, y en 48 pases no censó nunca su capa abierta.** Un plano no está cubierto porque esté *mencionado*.
+
+### La asimetría que vende, y es la más grande que esta KB ha medido
+
+| Capa | Consulta | Repos |
+|---|---|---|
+| Apuntar un agente a la plantilla | `hr agent in:name,description` | **5.031** |
+| Apuntar un agente al reclutamiento | `agent recruiting` | **2.718** |
+| MCP hacia RRHH | `mcp hr in:name,description` | **594** |
+| MCP hacia el empleado | `mcp employee` | **521** |
+| MCP hacia el HCM del cliente | `mcp workday` | **132** |
+| **Producir el documento que autoriza el arranque** | `agent Betriebsvereinbarung` | **0** |
+| **Agente del derecho de codecisión** | `mcp Mitbestimmung` | **0** |
+| **Agente del derecho laboral alemán** | `mcp arbeitsrecht` | **0** |
+| **Plantilla de acuerdo de empresa** | `Musterbetriebsvereinbarung` | **0** |
+| **El órgano que decide si no hay acuerdo** | `Einigungsstelle` | **0** |
+| **El derecho mismo** | `Mitbestimmungsrecht` | **0** |
+
+🟢 **Los seis ceros son citables porque la MISMA forma de consulta da no-cero en seis escrituras distintas y los SEIS controles inventados dan 0**: `Zorpbetriebsxq` 0 · `Zorpondernemingxq` 0 · `Zorpsyndicatxq` 0 · `Zorpsindicatoxq` 0 · `조르프협의회` 0 · `ゾルプ協定` 0. **Sin esos controles un cero no vale nada; con ellos, el cero es del objeto.**
+
+⇒ ***Hay 5.031 maneras abiertas de apuntar un agente a la plantilla del cliente y CERO de producir el documento que legalmente permite encenderlo.*** Es la misma forma que la Puerta 22 (812 contra 0) **sobre un objeto retenido distinto**, así que es una confirmación independiente de la taxonomía, no una repetición.
+
+### El censo real del plano: dieciséis filas, y el eje es el lado de la mesa
+
+| Nombre | Repo | Licencia (leída por BYTES) | ★ | Último empuje | Lado de la mesa | Qué hace |
+|---|---|---|---|---|---|---|
+| Kommentar zum BetrVG | [`LexaurinTheDog/Komentar-DE-BETRVG-1972`](https://github.com/LexaurinTheDog/Komentar-DE-BETRVG-1972) | Apache-2.0 (cuerpo 9.131 B / `d97fc22f2be3`) | 0 | 2026-10-23 | neutral | **El artefacto de más valor del plano.** Los 148 parágrafos del BetrVG extraídos de forma reproducible de la **XML oficial**, con registro de fuentes que trae URL, fecha, HTTP y **SHA-256 por fichero** |
+| betriebsrat | [`googlarz/betriebsrat`](https://github.com/googlarz/betriebsrat) | 🔴 **Apache-2.0 con el CUERPO ALTERADO** (9.687 B / `9510a387eb16`) | 2 | 2026-05-13 | empleado | Consulta de derechos laborales en DE/EN anclada al texto oficial; cita parágrafo, plazo y qué debía hacer el empleador |
+| BR-Sitzungsmanager | [`tzajah/br-sitzungsmanager`](https://github.com/tzajah/br-sitzungsmanager) | GPL-3.0 (34.285 B / `80d2e2028aa2`) | 0 | 2026-11-25 | comité | Gestión completa de sesiones del comité **offline, sin servidor y cifrada**; emite PDF de convocatoria, lista de asistencia y acta |
+| BR Manager | [`Cloud500/br_manager`](https://github.com/Cloud500/br_manager) | EUPL-1.2 (13.648 B / `5ad68a34b6fc`) | 0 | 2026-07-06 | comité | Plataforma Django 5 / PostgreSQL 16 / HTMX. ⚠️ **Su propio README se autodeclara `Status: Work in Progress` y `BetrVG: pending`** |
+| BR-OrgBoard | [`mariokobolla/BR-OrgAnalyzer`](https://github.com/mariokobolla/BR-OrgAnalyzer) | 🔴 **SIN FICHERO DE LICENCIA** (404 en las 5 rutas canónicas) | 0 | 2026-12-09 | comité | **El único que produce el documento del deber:** confronta organización IST/SOLL, detecta los cambios sujetos a codecisión y **genera la propuesta de acuerdo**; exporta a PDF, Word, organigrama PPT y Markdown; contempla el § 613a BGB |
+| zaehlwerk | [`vxrz/zaehlwerk`](https://github.com/vxrz/zaehlwerk) | Apache-2.0 (cuerpo 9.131 B / `d97fc22f2be3`) | 1 | 2026-12-09 | neutral | Analítica de uso que **no sale de la base de datos de la propia aplicación**: la pieza que permite medir sin caer en el supuesto del § 87(1) n.º 6 |
+| BR-WebApp | [`Stoked18/BR-WebApp`](https://github.com/Stoked18/BR-WebApp) | 🟢 **MIT ÍNTEGRO + resumen alemán NO VINCULANTE** (1.949 B / `94653e539c10`) | 0 | 2026-08-26 | comité | WebApp autoalojada para comité de empresa. **La API dice `NOASSERTION` y se equivoca**: el fichero declara que *«rechtlich maßgeblich ist allein der englische Text oben»* |
+| Mitbestimmung im Betrieb | [`yVieta/Mitbestimmung-im-Betrieb`](https://github.com/yVieta/Mitbestimmung-im-Betrieb) | CC-BY-4.0 (16.843 B / `cdfbb0982c7a`) | 0 | 2023-02-04 | comité | Material de formación sobre la función del comité. **Dato con atribución, NO código** |
+| CyberVK | [`mattih11/union`](https://github.com/mattih11/union) | CC (17.462 B / `bbdc5a000f34`), API dice `NOASSERTION` | 1 | 2026-09-08 | comité | «Faire Digitalisierung durch Mitbestimmung». **Dato, no código** |
+| Recht im Betrieb | [`digitalteaching/recht-im-betrieb`](https://github.com/digitalteaching/recht-im-betrieb) | sin fichero legible | 0 | 2026-11-25 | empleado | Material docente de derecho laboral y codecisión |
+| BRorNot2BR | [`tschortsch3711/BRorNot2BR`](https://github.com/tschortsch3711/BRorNot2BR) | MIT (1.067 B / `e2c3dcd09516`) | 0 | 2026-02-09 | empleado | Ayuda a decidir si presentarse a la elección del comité |
+| BR-Wahl-O-Mat | [`tschortsch3711/br-oder-burnout`](https://github.com/tschortsch3711/br-oder-burnout) | MIT (1.067 B / `e2c3dcd09516`) | 0 | 2026-02-02 | empleado | Autochequeo sobre la candidatura al comité |
+| Works-council | [`EugenUgl/Works-council`](https://github.com/EugenUgl/Works-council) | MIT (1.061 B / `d7feb9538231`) | 0 | 2026-12-01 | comité | Sin descripción ni README útil |
+| zaehler | [`SandraAhlgrimm/zaehler`](https://github.com/SandraAhlgrimm/zaehler) | sin fichero legible | 0 | 2026-04-24 | comité | Reparto de escaños por **d'Hondt con la regla de género minoritario** — el algoritmo legal de la elección |
+| brwahl | [`gsauthof/brwahl`](https://github.com/gsauthof/brwahl) | sin fichero legible | 1 | 2022-02-05 | comité | Cálculo de los plazos de la elección del comité |
+| works-council-list-helper | [`techworkersco/works-council-list-helper`](https://github.com/techworkersco/works-council-list-helper) | sin fichero legible | 1 | 2023-04-16 | comité | Modelado de listas de representación para la elección alemana |
+
+🟢 **Las 16 URLs verificadas con `git ls-remote --exit-code` (rc=0), con DOS controles inventados a rc=128.** Licencias leídas **por bytes** desde `raw.githubusercontent.com`, con **token positivo multilingüe** y control de ausencia (el cuerpo de un 404 mide **14 B**).
+
+### 🥇🥇🥇 El hallazgo del pase: la capa abierta de este plano está ÍNTEGRAMENTE al otro lado de la mesa
+
+**11 repos del comité · 3 del empleado · 2 neutrales · CERO del empleador o del integrador.** Y las estrellas lo subrayan: **el plano entero suma 6 ★.**
+
+El propio `googlarz/betriebsrat` lo dice en su primera línea, y es la frase que resume la puerta: *«When your employer hands you a dismissal notice, announces a restructuring, or rolls out new monitoring software — you're at a disadvantage. **They have legal counsel. You have Google.**»*
+
+📌 **Consecuencia comercial, y es el entregable de este apéndice:** en las Puertas 19–22 Globant podía **partir de** la capa abierta. Aquí **no puede**, porque la capa abierta es la del *counterparty*. El **pase 28** ya había visto una versión débil de esto («el repo grande de este plano está al otro lado de la mesa») en el plano del sesgo; **aquí es total y está medido repo a repo.** ⇒ **El trabajo es de CONSTRUCCIÓN y se cotiza como tal** (Recetas 149–154).
+
+🔴 **Y la crueldad del plano, que hay que decir en la propuesta:** el único artefacto que **produce el documento del deber** —`BR-OrgAnalyzer`, que detecta los cambios sujetos a codecisión y **emite la propuesta de acuerdo**, empujado el **2026-12-09**, dos días antes de este pase— **no tiene fichero de licencia en ninguna de las cinco rutas canónicas.** La pieza más cercana al deber es exactamente la que no se puede incorporar.
+
+### El cero de la capa agéntica, declarado y no rellenado
+
+**No existe ningún agente, MCP ni herramienta —permisiva o no— que produzca, negocie o deje expediente de un acuerdo de empresa sobre IA.** `agent Betriebsvereinbarung` 0 · `mcp Mitbestimmung` 0 · `mcp arbeitsrecht` 0 · `Betriebsrat agent` 0 · `Musterbetriebsvereinbarung` 0. Lo más cercano es `Stoked18/BR-WebApp`, cuya propia descripción dice que fue *«coded with Claude Code»* y que es una webapp de gestión del comité, **no del deber**. **Duty nombrado por la ley + artefacto abierto inexistente = la posición más clara de construcción que esta KB ha registrado.**

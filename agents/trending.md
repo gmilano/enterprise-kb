@@ -1,14 +1,30 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 📈 Agentes trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-10 — cuadragesimoctavo pase (latest) — **Puerta 22: el objeto retenido es un RECURSO FINITO Y DE PAGO, y la predicción que `energy` dejó abierta se CONFIRMA — hay 812 maneras abiertas de apuntar un agente al ERP del cliente y CERO de contar lo que ese agente te va a costar en licencias**
+## 2026-12-11 — cuadragesimonoveno pase (latest) — **Puerta 23: el primer deber de esta KB cuyo titular NO ES NI EL CLIENTE NI EL REGULADOR — la ley alemana NOMBRA la IA en tres parágrafos, el árbitro puede imponer el acuerdo, y hay 5.031 maneras abiertas de apuntar un agente a la plantilla y CERO de producir el documento que permite encenderlo**
+
+**La puerta.** Las Puertas 19-21 retenían **información**; la 22, un **asiento de pago**; `automotive`/SERMI, un **permiso**. La **Puerta 23 retiene un CONSENTIMIENTO que no se puede comprar**: el del comité de empresa, que no es parte del contrato, no vende nada, y si no pacta **manda la disputa a un árbitro cuyo laudo SUSTITUYE al acuerdo**.
+
+**El plano lo encontró la sonda de vocabulario acotado, gratis, antes de la primera búsqueda web:** `AI Act` **155** · `DORA` **112** · `accessibility` **74** contra `Betriebsrat` **0** · `Mitbestimmung` **0** · `collective bargaining` **0** · `employee representative` **0**. ⚠️ **Y el pase 28 ya había escrito `works council` 0 — pero eso era COBERTURA DEL CORPUS, no un censo de GitHub, y esta KB escribe las dos cifras idénticas** (`2049-R1`, Tendencia 136). **Esta KB llamaba al acuerdo de empresa «el paso que bloquea el *go-live*» desde el pase 28 y nunca censó su capa abierta.**
+
+**🥇🥇🥇 La ley ya nombra la tecnología, y lo digo desde TEXTO PRIMARIO VERIFICADO POR BYTES, no desde prensa.** El *Betriebsverfassungsgesetz* dice **«Künstliche Intelligenz»** en **tres** parágrafos: **§ 90(1) n.º 3** (información en fase de **PLANIFICACIÓN** sobre flujos de trabajo «incluido el empleo de IA», y el § 90(2) exige que la consulta sea tan temprana que las objeciones **puedan influir en la planificación**); **§ 95(2a)** (las directrices de selección de personal requieren consentimiento **también cuando se usa IA para elaborarlas**); y **§ 80(3)** — el más rentable de los tres — donde si el comité debe evaluar la introducción de IA, **la ley DA POR CUMPLIDO el requisito de necesidad del peritaje, que paga el empleador.** El cuarto, **§ 87(1) n.º 6**, no nombra la IA y es el que más se dispara: codecisión sobre medios técnicos **destinados** a vigilar conducta o rendimiento.
+
+**La asimetría, con seis controles inventados en seis escrituras a 0:** `hr agent` **5.031** · `agent recruiting` **2.718** · `mcp hr` **594** · `mcp employee` **521** · `mcp workday` **132**, contra `agent Betriebsvereinbarung` **0** · `mcp Mitbestimmung` **0** · `mcp arbeitsrecht` **0** · `Musterbetriebsvereinbarung` **0** · `Einigungsstelle` **0** · `Mitbestimmungsrecht` **0**. **Misma forma que la Puerta 22 (812 contra 0) sobre un objeto retenido distinto ⇒ confirmación independiente de la taxonomía.**
+
+**🥇🥇🥇 Y el hallazgo que cambia la propuesta: los 16 artefactos del plano están ÍNTEGRAMENTE al otro lado de la mesa.** 11 del comité, 3 del empleado, 2 neutrales, **0 del empleador o del integrador**; el plano entero suma **6 ★**. El propio `googlarz/betriebsrat` lo dice en su primera línea: *«They have legal counsel. You have Google.»* ⇒ **En las Puertas 19-22 Globant podía PARTIR de la capa abierta. Aquí no puede, porque es la del *counterparty*.** 🔴 **Y la crueldad: el único repo que genera la propuesta de acuerdo del comité —`mariokobolla/BR-OrgAnalyzer`, empujado dos días antes de este pase— NO TIENE FICHERO DE LICENCIA.**
+
+**🥇🥇 La asimetría regional más fuerte que esta KB ha medido, porque no varía la intensidad del deber sino LA FUENTE QUE LO CREA:** **Alemania** la **LEY** (y nombra la IA); **Corea** la ley pero el alcance es **INTERPRETACIÓN** (consejo obligatorio desde **30 empleados**, la consulta cubre la instalación de equipos de vigilancia, y un comité tripartito de marzo de 2026 apunta a consulta previa obligatoria); **Brasil** el **CONTRATO COLECTIVO**, conquistado sector a sector — y en banca **ya se conquistó**: una cláusula de monitorización digital de un ACT escaló a la Convención del sector en 2026; **Estados Unidos** **NADIE**, y encima el regulador retiró su propia doctrina (**GC 25-05 rescindió el GC 23-02**, que habría hecho de la monitorización intrusiva una violación presunta del § 8(a)(1)). ⇒ ***El mismo despliegue es una puerta legal con árbitro vinculante en Alemania y un envío el mismo día en Estados Unidos, y las dos regiones se mueven en DIRECCIONES OPUESTAS.*** 📌 **Operativamente: la secuencia «piloto en EE. UU. y luego se replica» está ROTA, porque el § 90 exige haber consultado EN LA PLANIFICACIÓN, o sea antes del piloto.**
+
+⚠️ **Lo no citable, declarado:** la «BAG-Verschärfung 2026» que afirma media docena de blogs alemanes **sin un solo número de resolución** (`2049-G3`); el alcance coreano sobre IA (lectura de firmas locales, no norma); y toda fecha del AI Act, porque `eur-lex` sigue inalcanzable. **Lo único primario y verificado por bytes son las cuatro cláusulas alemanas.**
+
+## 2026-12-10 — cuadragesimoctavo pase — **Puerta 22: el objeto retenido es un RECURSO FINITO Y DE PAGO, y la predicción que `energy` dejó abierta se CONFIRMA — hay 812 maneras abiertas de apuntar un agente al ERP del cliente y CERO de contar lo que ese agente te va a costar en licencias**
 
 **Plano:** el **deber de tener una licencia por cada asiento —y, desde el modelo *Digital Access*, por cada DOCUMENTO— que consumes** (**Puerta 22**). Es la primera puerta de esta KB en la que lo retenido **no es información ni un permiso, sino un recurso finito y de pago**: un asiento de licencia. `energy` §219/T302 dejó una predicción falsable para `enterprise` — *«busca un plano cuyo objeto sea un recurso finito y comprueba si la oferta abierta es FINA en la HERRAMIENTA y GRUESA en el MECANISMO DE ASIGNACIÓN»*. **La he medido y se confirma, con un matiz que la mejora: el vacío de herramienta es GLOBAL, pero el mecanismo de asignación es REGIONAL.**
 

@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 🏗️ Repos fundacionales — Enterprise
@@ -5120,3 +5120,62 @@ El plano se parte en **tres capas** y la asimetría entre ellas **es** el hallaz
 ### ⚠️ Lo que este sustrato NO tiene, y es el encargo
 
 **No existe, en ningún repositorio abierto medido, nada que reconcilie el consumo de un AGENTE contra un contrato de licencia.** El techo de la capa C es **0★** con datos sintéticos; `"indirect access" SAP` y `"digital access" SAP license` dan **0 repos** cada uno; y enfrente hay **812** servidores MCP sobre SAP y **587** sobre Odoo. ⇒ **Recetas 143, 144 y 148.**
+
+## Puerta 23 — el sustrato del DEBER DE PACTAR CON UN TERCERO QUE NO ES EL CLIENTE (pase 49, 2026-12-11) — **NUEVE filas reales y 19.700★, y el reparto es el inverso del de la Puerta 22: aquí el sustrato del EXPEDIENTE está completo, maduro y permisivo, y lo que no existe es el OBJETO que hay que meter dentro**
+
+> Lo que hay que construir en este plano **no es software de vigilancia ni de RRHH**: es **un expediente negociado con fecha demostrable**. Ése es el entregable, y su sustrato sí existe.
+
+| Capa | Repo | Licencia (leída por BYTES) | ★ | Último empuje | Para qué sirve exactamente aquí |
+|---|---|---|---|---|---|
+| **Corpus normativo verificable** | [`LexaurinTheDog/Komentar-DE-BETRVG-1972`](https://github.com/LexaurinTheDog/Komentar-DE-BETRVG-1972) | Apache-2.0 (cuerpo **9.131 B** / `d97fc22f2be3`) | 0 | 2026-10-23 | Los 148 parágrafos del BetrVG + `sources/verification.json` con URL, fecha, HTTP y **SHA-256 por fichero**. **El único canal verificable a texto legal primario que tiene esta sesión** |
+| **Evidencia fechada e inmutable** | [`sigstore/rekor`](https://github.com/sigstore/rekor) | Apache-2.0 (**9.131 B** / `d97fc22f2be3`) | 1.243 | 2026-12-10 | Registro de transparencia con prueba de inclusión: convierte «informamos al comité el día X» en un **sello que el empleador no puede rehacer** |
+| **Evidencia fechada e inmutable** | [`google/trillian`](https://github.com/google/trillian) | Apache-2.0 (**9.131 B** / `d97fc22f2be3`) | 3.769 | 2026-12-08 | El almacén verificable debajo de `rekor`, si hace falta un log propio del cliente |
+| **Política como código** | [`open-policy-agent/opa`](https://github.com/open-policy-agent/opa) | Apache-2.0 (**9.131 B** / `d97fc22f2be3`) | 12.577 | 2026-12-11 | Convierte las cláusulas pactadas del acuerdo (finalidades permitidas, retención, qué no se evalúa) en **reglas que el agente consulta antes de actuar** |
+| **Plantilla legal ejecutable** | [`accordproject/template-archive`](https://github.com/accordproject/template-archive) | Apache-2.0 (**9.131 B** / `d97fc22f2be3`) | 383 | 2026-10-20 | *Smart Legal Contracts & Templating System*: el acuerdo como plantilla versionada con parámetros, no como `.docx` suelto |
+| **Esquema de negocio** | [`accordproject/concerto`](https://github.com/accordproject/concerto) | Apache-2.0 (**9.131 B** / `d97fc22f2be3`) | 229 | 2026-12-09 | Modela los tipos del expediente (medida, finalidad, plazo, órgano) para que el acuerdo sea **consultable**, no prosa |
+| **Montaje del documento** | [`jhpyle/docassemble`](https://github.com/jhpyle/docassemble) | MIT (**1.081 B** / `ca75fc0aa7c9`) | 1.025 | 2026-12-07 | Sistema experto de entrevistas guiadas que **genera el documento**. Es la pieza que produce el borrador de acuerdo de empresa a partir de las respuestas del cliente |
+| **Medir sin vigilar** | [`vxrz/zaehlwerk`](https://github.com/vxrz/zaehlwerk) | Apache-2.0 (**9.131 B** / `d97fc22f2be3`) | 1 | 2026-12-09 | Analítica cuyos eventos **no salen de la base de datos de la propia aplicación**: permite argumentar que el medio **no está destinado** a vigilar conducta ni rendimiento |
+| **Alternativa de analítica** | [`matomo-org/matomo`](https://github.com/matomo-org/matomo) | GPL-3.0 (42.322 B / `…`) · [`plausible/analytics`](https://github.com/plausible/analytics) AGPL-3.0 | 22.097 · 30.068 | 2026-12-11 · 2026-12-10 | Autoalojadas y maduras, **pero copyleft fuerte**: sirven como componente operado, no para empotrar en producto cerrado |
+
+🟢 **Las 9 filas verificadas con `git ls-remote --exit-code` (rc=0) y un control inventado a rc=128.** Licencias por bytes.
+
+### 🥇🥇 `2049-R2` — LA HUELLA DEL CUERPO APACHE-2.0 SE RE-VALIDA 7 DE 8 Y GANA UN USO NUEVO: ES UN DETECTOR DE MANIPULACIÓN, NO SÓLO UNA HUELLA ROBUSTA AL FORMULARIO
+
+El `2048-R4` del pase anterior estableció que Apache-2.0 se identifica por el **cuerpo normativo**, `sed '/APPENDIX: How to apply/,$d' | tr -s ' \n\t' ' '` → **9.131 B / `d97fc22f2be3`**, y lo midió 6/6. **Lo re-validé en ocho ficheros de siete dueños independientes y sobre TRES longitudes crudas distintas — 11.358 B (`rekor`, `trillian`, `opa`, `zaehlwerk`), 11.356 B (`template-archive`, `concerto`) y 11.346 B (`Komentar-DE-BETRVG`) — y los siete dan 9.131 B / `d97fc22f2be3` EXACTO.**
+
+🟢 **Y el octavo no es un fallo del instrumento: es su mejor momento.** `googlarz/betriebsrat` da **9.687 B / `9510a387eb16`**, la API de GitHub dice `Apache-2.0`, y el `diff` contra el canónico aísla la causa en **cuatro sitios, tres de ellos en el TEXTO OPERATIVO**:
+
+```
+52c52  "submitted to Licensor"        ->  "submitted to the Licensor"      (def. de Contribution)
+64c64  "received by Licensor"         ->  "received by the Licensor"       (def. de Contributor)
+110c110 "excluding those notices"     ->  "excluding any notices"          (§ 4(d), ficheros NOTICE)
+178a179  + 13 líneas del formulario del apéndice, rellenadas, DENTRO del cuerpo
+```
+
+📌 **Lo que esto añade al instrumento, y vale para toda la flota:** el pase 48 lo presentó como robusto a que el proyecto rellene el formulario. **También detecta que alguien haya EDITADO las definiciones de la licencia, que es el caso que de verdad duele en revisión legal** — una licencia con el texto operativo alterado **no es esa licencia**, es una licencia a medida, y la API la informa como limpia. ⚠️ **El dueño del repo es `googlarz` y el aviso de copyright dice `dawid-piaskowski`**; con tres ediciones de una palabra y la cabecera movida al cuerpo, la explicación más económica es un texto **regenerado** y no copiado, pero **eso es inferencia mía y no lo afirmo**. Lo que sí afirmo es el `diff`. ⚠️ **Y sigue prohibido usar la huella al revés: responde «¿está íntegro el texto legal?», NO «¿es este repo Apache-2.0?».**
+
+### 🔴 `2049-R3` — LOS HANDLES QUE SALEN DE MI MEMORIA FALLAN AL TRIPLE QUE LOS QUE SALEN DE UN CENSO: 4 DE 11 (36%)
+
+El `2048-R6` midió **12% de handles muertos** re-verificando los que **esta KB ya citaba**, y dejó abierta la nominación de re-verificarlos todos por búsqueda de nombre. **La apliqué, y la víctima fui yo:** de **11** handles de sustrato que generé **de memoria** antes de censar, **4 estaban mal**, y el par de instrumentos los separó en dos clases con firmas distintas:
+
+| Handle que escribí | `ls-remote` | búsqueda por nombre | Veredicto | Handle real |
+|---|---|---|---|---|
+| `docassemble/docassemble` | rc=**128** | `jhpyle/docassemble` MIT 1.025★ | **INEXISTENTE** | [`jhpyle/docassemble`](https://github.com/jhpyle/docassemble) |
+| `OpenPrivacy/OpenDPIA` | rc=**128** | **sin resultados** | **INVENTADO POR MÍ** | — *(no existe; no lo cito)* |
+| `horilla-opensource/horilla` | rc=**0** | `horilla/horilla-hr` LGPL-2.1 1.553★ | **RENOMBRADO** | [`horilla/horilla-hr`](https://github.com/horilla/horilla-hr) |
+| `accordproject/cicero` | rc=**0** | nada de `accordproject` | **RENOMBRADO/ABSORBIDO** | [`accordproject/template-archive`](https://github.com/accordproject/template-archive) |
+
+📌 **La regla que lego, y es incómoda a propósito:** **un handle recordado no es un dato, es una hipótesis.** La tasa de fallo de los handles **curados por la KB** es 12% (`2048-R6`); la de los handles **generados de memoria** es **36%, tres veces mayor**, y las dos clases de fallo son indistinguibles a ojo porque **`git clone` del handle renombrado FUNCIONA PARA SIEMPRE**. ⇒ **No escribas un `github.com/...` que no haya salido de un censo o de un `ls-remote` + búsqueda por nombre en este mismo pase.**
+
+### 🥇🥇 `2049-R4` — `git ls-remote --exit-code` TIENE TRES ESTADOS, NO DOS, Y EL TERCERO PARECE UN HALLAZGO
+
+La flota lleva doce pases leyendo este instrumento como binario (**rc=0** vivo / **rc=128** ausente). **`glen-zomack/Personalrat-Board` devolvió rc=2**, y lo caractericé con controles en vez de descartarlo:
+
+| Firma | `ls-remote --exit-code` | `search/repositories?q=repo:` | Significado |
+|---|---|---|---|
+| vivo canónico | **rc=0** | 1 resultado | usable |
+| renombrado | **rc=0** | 422 | el handle viejo redirige; `clone` funciona |
+| **vacío (NUEVO)** | **rc=2** | **1 resultado, `size=0KB`** | **existe, la API lo confirma, y NO TIENE NI UNA REF** |
+| inventado | **rc=128** | 422 | no existe |
+
+**Medido:** `ls-remote` sin `--exit-code` devuelve **0 líneas** (control: un repo vivo devuelve 18), la API dice `total_count=1`, `size=0KB`, `created == pushed == 2026-03-19`. 📌 **Por qué importa: era el ÚNICO candidato plausible del censo `Personalrat` (11 resultados, 10 de ellos ruido de prefijo). Con la lectura binaria, el sustrato alemán del sector público de este plano se escribe «1 repo»; con la lectura de tres estados se escribe «CERO usables», que es la verdad.** ⚠️ **Y una guarda `rc != 128` lo habría dado por vivo, mientras una guarda `rc == 0` lo habría dado por inexistente. Las dos mienten.**

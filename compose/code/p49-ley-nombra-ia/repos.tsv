@@ -1,0 +1,17 @@
+repo	estrellas	licencia_api	clase_por_bytes	cuerpo_norm_bytes	sha12	lado_de_la_mesa	funcion	construible
+LexaurinTheDog/Komentar-DE-BETRVG-1972	0	Apache-2.0	TEXTO_COMPLETO	9131	d97fc22f2be3	neutral	Corpus normativo: 148 paragrafos del BetrVG extraidos de la XML oficial con SHA-256 por fichero	si
+googlarz/betriebsrat	2	Apache-2.0	CUERPO_ALTERADO	9687	9510a387eb16	empleado	Consulta de derechos laborales anclada al texto oficial, EN/DE	no
+tzajah/br-sitzungsmanager	0	GPL-3.0	TEXTO_COMPLETO	34285	80d2e2028aa2	comite	Gestion de sesiones del comite offline y cifrada; genera PDF de convocatoria, asistencia y acta	copyleft
+Cloud500/br_manager	0	EUPL-1.2	TEXTO_COMPLETO	13648	5ad68a34b6fc	comite	Plataforma Django de gestion del comite; su propio README declara BetrVG pending	copyleft
+mariokobolla/BR-OrgAnalyzer	0	none	ABSENTE	0	-	comite	IST/SOLL de organizacion, detecta cambios sujetos a codecision y genera la propuesta de acuerdo	no
+vxrz/zaehlwerk	1	Apache-2.0	TEXTO_COMPLETO	9131	d97fc22f2be3	neutral	Analitica de uso que no sale de la base de datos propia: evita el supuesto de medio tecnico de vigilancia	si
+yVieta/Mitbestimmung-im-Betrieb	0	CC-BY-4.0	LICENCIA_DE_CONTENIDO	16843	cdfbb0982c7a	comite	Material de formacion sobre la funcion del comite	dato
+mattih11/union	1	NOASSERTION	LICENCIA_DE_CONTENIDO	17462	bbdc5a000f34	comite	CyberVK: digitalizacion justa mediante codecision	dato
+Stoked18/BR-WebApp	0	NOASSERTION	BILINGUE_MIT_OPERATIVO_EN	1949	94653e539c10	comite	WebApp autoalojada para comite de empresa	si
+tschortsch3711/BRorNot2BR	0	MIT	TEXTO_COMPLETO	1067	e2c3dcd09516	empleado	Ayuda a decidir si presentarse a la eleccion del comite	si
+tschortsch3711/br-oder-burnout	0	MIT	TEXTO_COMPLETO	1067	e2c3dcd09516	empleado	Autochequeo sobre la candidatura al comite	si
+EugenUgl/Works-council	0	MIT	TEXTO_COMPLETO	1061	d7feb9538231	comite	Repositorio sin descripcion	si
+SandraAhlgrimm/zaehler	0	none	ABSENTE	0	-	comite	Reparto de escaños por d'Hondt con la regla de genero minoritario	no
+gsauthof/brwahl	1	none	ABSENTE	0	-	comite	Calculos de plazos de la eleccion del comite	no
+techworkersco/works-council-list-helper	1	none	ABSENTE	0	-	comite	Modelado de listas de representacion para la eleccion alemana	no
+glen-zomack/Personalrat-Board	0	none	VACIO_SIN_REFS	0	-	comite	Existe en la API con size=0KB y CERO refs: parece hallazgo y no contiene nada	no

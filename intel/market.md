@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 🗺️ Mapa de mercado — Enterprise
@@ -1657,6 +1657,19 @@ Ninguna de las dos magnitudes es descubrible desde el equipo. Por eso **`ISO/IEC
 
 ⚠️ **Canadá: NO MEDIDO**, igual que en el pase 47. No busqué nada de jurisprudencia canadiense sobre agotamiento ni de los reguladores provinciales. **Tercera vez consecutiva que esta KB lo declara sin cerrarlo (`2048-G5`).**
 
+### 🔵 El deber de pactar con un tercero que no es el cliente — North America (added 2026-12-11, pase 49)
+
+**La única región de las cuatro donde este deber NO EXISTE — y donde el regulador laboral RETIRÓ su propia doctrina, así que el movimiento va en dirección contraria al resto del mundo.**
+
+**Lo que pasó, y es el dato de la región:** el memorándum **GC 25-05 de la NLRB rescindió el GC 23-02**, que había propuesto que el Board tratara la **monitorización electrónica intrusiva y la gestión algorítmica** como **violación presunta** del **§ 8(a)(1) de la NLRA**. El memorándum rescindido cubría expresamente dispositivos vestibles, cámaras, GPS, registradores de pulsaciones y grabación de audio. ⚠️ **Fuentes: firmas de abogados y prensa jurídica; `nlrb.gov` está rechazado por el egreso de esta sesión** (`2049-G1`). 🔵 **Un comentarista advierte, con razón, de que la rescisión NO legaliza la gestión algorítmica: las protecciones de la Sección 7 siguen vigentes.** ⚠️ **Y varias páginas de 2026 siguen describiendo el GC 23-02 como marco vivo: están desactualizadas y no las sigo.**
+
+📌 **Consecuencia operativa, y es la que hay que poner en la propuesta:** para un **empleador no sindicado** —la mayoría del mercado objetivo— **no hay contraparte con derecho de veto, no hay órgano al que informar y no hay deber que vender.** Donde SÍ hay convenio colectivo, la obligación de negociar cambios en condiciones de trabajo sigue viva y la conversación es sindical, no de cumplimiento.
+
+🔴 **Las Recetas 149 y 150 quedan VETADAS en esta región** para empleador no sindicado: es la **segunda** receta de esta KB con región vetada explícitamente, tras la 145 (*Vernor*). **El mismo entregable que en Alemania es condición de arranque financiada por ley, aquí no tiene comprador.**
+
+🟢 **Oportunidad para Globant en Norteamérica — y NO es cumplimiento, es gobernanza voluntaria y leyes de notificación estatales.** Lo que el cliente compra es **gobernanza que no le exige nadie**: política de uso, límites de inferencia y expediente de decisiones — útil porque las encuestas del sector sitúan la gobernanza como el cuello de botella (**solo 22%** ha escalado IA entre varias unidades de negocio; alrededor del **8,6%** declara agentes en producción). **Y hay un ancla normativa concreta: varios estados exigen AVISO de monitorización** — Nueva York desde 2022. 📌 **El argumento de venta de esta región es el inverso del alemán: no «la ley te obliga», sino «tus clientes europeos te lo van a exigir y tu despliegue alemán no va a pasar el § 90».**
+
+⚠️ **Canadá: NO MEDIDO, cuarto pase consecutivo.** No busqué nada sobre consejos de trabajo ni derecho laboral provincial. **Es hueco mío, no ausencia del mundo** (`2048-G5` sigue abierto).
 ### EMEA
 
 - **Regulatory shape: one regime, and the deadline moved.** The **Digital Omnibus on AI,
@@ -3406,6 +3419,28 @@ Y el resto: **Polonia** con medidas parciales en vigor; **Irlanda** notificó fo
 
 🔵 **Contexto de adopción de IA que condiciona el encargo:** IDC mide que **solo el 9% de las organizaciones de EMEA** ha obtenido resultados medibles de la mayoría de sus proyectos de IA en dos años, y WWT que **solo el 12%** tiene estructuras de gobierno dedicadas. **El plazo de alto riesgo del Reglamento de IA de la UE (2026-08-02)** sigue siendo el reloj de la región. *(Cifras de analista y de proveedor; etiquetadas como tales.)*
 
+### 🔵 El deber de pactar con un tercero que no es el cliente — EMEA (added 2026-12-11, pase 49)
+
+**La región donde el deber es DERECHO ESCRITO, NOMBRA LA IA, muerde en fase de PLANIFICACIÓN y tiene árbitro vinculante. Es el régimen más duro que esta KB ha medido en 49 pases, y es el único de este plano apoyado en TEXTO PRIMARIO VERIFICADO POR BYTES.**
+
+🟢 **Procedencia, porque aquí importa más que el contenido:** las cuatro cláusulas salen de `BJNR000130972.xml` (**248.784 B**, versión consolidada a **2026-10-19**), extraída de `sources/betrvg-official.zip` del repo [`LexaurinTheDog/Komentar-DE-BETRVG-1972`](https://github.com/LexaurinTheDog/Komentar-DE-BETRVG-1972), **cuyo sha256 declarado COINCIDIÓ con el medido**. `gesetze-im-internet.de` está rechazado por el egreso (`2049-G1`), así que **el espejo con checksum es el único canal verificable** (Receta 154).
+
+**El régimen alemán, y la IA está nombrada en tres de los cuatro parágrafos:**
+
+- **§ 90(1) n.º 3 + § 90(2) — el deber que muerde ANTES de que exista código.** El empleador debe informar sobre la **planificación** de procedimientos y flujos de trabajo **«einschließlich des Einsatzes von Künstlicher Intelligenz»**, aportando documentación, y consultar **tan temprano que las objeciones del comité puedan tenerse en cuenta en la planificación.**
+- **§ 80(3) frase 2 — el más rentable, y el que crea un mandato financiado.** Si el comité debe **evaluar la introducción o aplicación de IA**, **«gilt insoweit die Hinzuziehung eines Sachverständigen als erforderlich»**: la ley **da por cumplido** el requisito de necesidad del peritaje — que es la pelea habitual — **y lo paga el empleador.**
+- **§ 95(2a) —** las directrices de selección de personal requieren consentimiento del comité **también cuando se usa IA para elaborarlas**; si no hay acuerdo, decide la **Einigungsstelle** y **su laudo sustituye al acuerdo** (§ 95(1)).
+- **§ 87(1) n.º 6 —** codecisión sobre introducción y aplicación de **medios técnicos destinados a vigilar** conducta o rendimiento; deadlock ⇒ **Einigungsstelle, laudo sustitutivo** (§ 87(2)). ⚠️ **Mis fuentes secundarias coinciden en que basta la APTITUD OBJETIVA del medio para vigilar y que la intención del empleador es irrelevante, y citan `1 ABR 20/21` (Microsoft 365) como ancla. Etiquetado como secundario: no leí la sentencia.**
+
+**Y encima, el deber europeo horizontal:** el **art. 26(7) del AI Act** obliga al desplegador **que es empleador** a informar a **los representantes de los trabajadores y a los afectados** antes de poner en servicio un sistema de alto riesgo, **sin perjuicio** de los deberes nacionales — aplicable, según fuente secundaria, desde el **2 de agosto de 2026**. 📌 **El reglamento que esta KB citaba 155 veces REMITE al derecho nacional que no tenía censado.**
+
+**Un segundo reloj, más lejano y ya decidido:** la revisión de la Directiva de comités de empresa europeos se adoptó como **Directiva (UE) 2025/2450**, que modifica la 2009/38/CE; transposición hasta el **1 de enero de 2028** y aplicación de la mayoría de disposiciones desde el **2 de enero de 2029**. **Países Bajos** abrió consulta pública sobre su proyecto de transposición del **18 de junio al 7 de agosto de 2026**. ⚠️ **Las fuentes discrepan sobre la fecha exacta de publicación en el DOUE; no la resuelvo.**
+
+🔴 **La oferta abierta de la región, medida con seis controles inventados a 0:** `Betriebsvereinbarung` **0** · `Mitbestimmungsrecht` **0** · `Einigungsstelle` **0** · `Musterbetriebsvereinbarung` **0** · `Verhaltenskontrolle` **0** · `Einigungsstellenverfahren` **0**. Lo que SÍ existe sirve para **constituir y operar el órgano**, no para ejercer el derecho: `Betriebsrat` **23** (25 en nombre/descripción), `Betriebsratswahl` **5**, `BetrVG` **6**, `Mitbestimmung` **5**. ⇒ ***Hay 23 maneras abiertas de HACER FUNCIONAR un comité de empresa y CERO de producir el documento que el comité tiene que firmar para que tu agente arranque.***
+
+⚠️ **Austria, Países Bajos y Francia NO MEDIDOS** (`2049-G5`): `ondernemingsraad` da **2** repos y **los dos son ruido** leído (un trabajo escolar y una página municipal); `instemmingsrecht` **0**; `"comité social et économique"` **3** sin curar. **Son órganos con derechos reales y quedan sin censar: hueco mío.**
+
+🟢 **Oportunidad para Globant en EMEA — y es la más clara del pase, porque el deber está escrito y el software no existe:** **Receta 149** (el expediente de codecisión en fase de planificación) y **Receta 150** (el peritaje del § 80(3), que la ley declara necesario y paga el empleador). 📌 **Y el argumento que cierra la venta: basta un centro de trabajo con comité para que el § 90 aplique, y el deber se incumple por TARDE, no por mal — un expediente redactado cuando el piloto ya corre llega tarde por definición legal.**
 ### APAC
 
 - **Regulatory shape: diverging, and binding in several markets.** South Korea's **AI Basic
@@ -5027,6 +5062,21 @@ Lo que sí se ubicó, todo de grado secundario y **todo del eje de IA, no del ej
 
 🔵 **Contexto de adopción:** Forrester sitúa a **Singapur, Australia, Nueva Zelanda y Corea del Sur por delante** de la mayoría de Norteamérica y Europa en adopción empresarial de IA, y Lenovo reporta que el **96%** de las organizaciones de APAC prevé aumentar inversión en IA un **15%** en 2026. **Para este plano eso es un multiplicador de riesgo, no de oportunidad: más agentes sobre más ERPs, con la misma ausencia de contador.** *(Cifras de proveedor y analista.)*
 
+### 🔵 El deber de pactar con un tercero que no es el cliente — APAC (added 2026-12-11, pase 49)
+
+**La región donde el órgano EXISTE por ley, el umbral es BAJO, y el alcance sobre IA es INTERPRETACIÓN — con un reloj regulatorio en marcha que puede volverlo obligatorio.**
+
+**Corea del Sur, que es el caso con material.** Bajo la **Ley de promoción de la participación y cooperación de los trabajadores**, toda empresa con **30 o más empleados** debe constituir un **consejo de trabajadores y empresa** (`노사협의회`) para consultar materias laborales, **entre ellas expresamente la instalación de equipos de vigilancia en el lugar de trabajo**. ⚠️ **Y aquí está el matiz que decide el encargo:** un análisis de firma local sostiene que si el empleador usa IA con fines de gestión de personal para **monitorizar, analizar o evaluar de forma continua** la actividad de los empleados, ese uso **PUEDE** caer dentro de las materias sujetas a consulta, y recomienda consultar al consejo **antes** de introducir el sistema. **Es lectura de abogado, no texto legal: `law.go.kr` está rechazado por el egreso** (`2049-G1`).
+
+🔵 **El reloj que hay que vigilar:** un recuento de derecho laboral de **mayo de 2026** describe a Corea **avanzando hacia la consulta obligatoria previa al despliegue de IA**, con un **comité tripartito constituido en marzo de 2026**. ⚠️ **Es DIRECCIÓN DE VIAJE, no norma en vigor, y así lo etiqueto.** Contexto adicional: la **Ley Marco de IA** coreana está en vigor desde el **22 de enero de 2026**, y el **art. 37-2 de la PIPA** crea derechos frente a decisiones totalmente automatizadas. 🔵 **Un informe de la OCDE recoge que el Gobierno se comprometió a que las nuevas tecnologías de vigilancia no entren en el centro de trabajo sin consulta a los trabajadores.**
+
+🔴 **La oferta abierta coreana, CURADA FILA A FILA — y esto CIERRA el `2048-G4` que el pase anterior dejó abierto como «el más barato de los siete»:** `노사협의회` da **2 repos, leí los dos**: un calendario para el consejo y un «canal de comunicación del representante de los trabajadores» de 행복ICT. **Ambos a 0★, ninguno con fichero de licencia, ninguno del lado del empleador.** Control inventado `조르프협의회` a **0**. 🟢 **Y el subproducto metodológico vale más que el dato: con término de arte CORTO el censo CJK SÍ funciona, lo que ACOTA el `2048-G3` — no es que el CJK sea inválido, es que es inválido para DESCRIPCIONES.**
+
+🔴 **Japón: CERO tras curar, y el contador mentió.** `労使協定` devuelve **1** resultado y es una **mención incidental** dentro de una lista personal de libros de 27.152★ (`Serie de ruido #62`). **El valor real es cero.** ⚠️ **No probé `36協定` ni término chino ni indio: Japón, China e India quedan sin medir por tercer pase consecutivo** (`2049-G7`).
+
+🔵 **Contexto de adopción, que explica por qué el riesgo aquí es alto:** Forrester sitúa a **Singapur, Australia, Nueva Zelanda y Corea del Sur por delante de la mayoría de países norteamericanos y europeos** en adopción empresarial de IA, y el *CIO Playbook* de Lenovo da **96%** de organizaciones aumentando inversión en IA (~**15%** de media). **Gobernanza en consolidación + adopción líder + órgano obligatorio desde 30 empleados = despliegues que cruzan el umbral de consulta sin saberlo.** *(Cifras de consultora; etiquetadas.)*
+
+🟢 **Oportunidad para Globant en APAC — y es de ANTICIPACIÓN, no de cumplimiento:** el entregable es **la constancia de consulta** al consejo, barata de producir ahora y obligatoria probablemente mañana. 📌 **Argumento: el umbral de 30 empleados alcanza a casi cualquier cliente corporativo coreano, la materia «instalación de equipos de vigilancia» ya está en la ley, y lo único discutible es si tu agente es eso — una discusión que es mucho más barata ANTES del despliegue que después.**
 ### LATAM
 
 - **Regulatory shape: fragmented, privacy law is the real gate.** **Peru enacted the
@@ -6950,6 +7000,26 @@ Diez, y se escriben porque **un hueco declarado es información y el silencio pa
 
 🔵 **Contexto de adopción:** RSM mide que **menos de 1 de cada 5** organizaciones latinoamericanas tiene marcos formales de gobierno de IA, mientras **más de dos tercios** de los que ya la adoptan planean escalar en 12 meses, y que alrededor del **40%** ya está implementando soluciones de IA. La región captó **8.200 M USD** de los **190.000 M USD** de inversión privada global en IA en 2025. 📌 **Gobierno escaso + escalado rápido + derecho que depende del contrato = exactamente el perfil de cliente que contrae deuda de licencia sin verla.** *(Cifras de consultora; etiquetadas.)*
 
+### 🔵 El deber de pactar con un tercero que no es el cliente — LATAM (added 2026-12-11, pase 49)
+
+**La región donde el deber lo crea el CONTRATO COLECTIVO y no la ley — y, por cuarta vez en esta KB, LATAM va por delante de su propio relato: en banca brasileña el derecho YA SE CONQUISTÓ y está en la convención del sector.**
+
+🔴 **Lo que NO encontré, dicho primero:** **ninguna fuente que establezca un deber legal general**, en la CLT ni en otra norma brasileña, **de negociar el despliegue de IA o la monitorización con el sindicato.** La negociación depende de **presión sindical y de la convención de cada categoría**. ⚠️ **Y no pude leer el texto primario: `planalto.gov.br` rechazado por el egreso en `curl` y en `WebFetch`** (`2049-G1`, 15.º pase consecutivo).
+
+**Lo que SÍ está documentado, y es mucho más útil que una ley genérica:**
+
+- **La patronal aceptó negociar.** La **Fenaban** accedió a abrir negociación con el Comando Nacional dos Bancários sobre **reglas de uso de herramientas de IA y de sistemas de monitorización digital**, tras presión sindical y en un contexto de denuncias de vigilancia excesiva y despidos.
+- **🥇 Una cláusula de empresa ESCALÓ a cláusula de sector.** Una cláusula sobre **monitorización digital** —con transparencia y límites de vigilancia— incorporada a un **ACT** específico de banco se llevó en **2026** a la mesa general y **se consiguió incluir en la Convención Coletiva de Trabalho** de la categoría. ⚠️ **Fuente sindical, es decir PARTE INTERESADA, y así etiquetada.**
+- **La convención bancaria 2024-2026 ya trae IA.** Contiene cláusulas de **recualificación frente a tecnologías como la IA**, canalizadas por una **«Negociação Nacional sobre Novas Tecnologias, como IA, e a Atividade Bancária»**.
+- **🔴 Y una prohibición concreta que hay que conocer ANTES de diseñar:** la misma convención **prohíbe divulgar públicamente el ranking individual de empleados** (cláusula 39). 📌 **Un *leaderboard* de productividad agéntica choca de frente con una cláusula YA FIRMADA en el mayor sector empleador bancario de la región.**
+
+🔴 **La oferta abierta regional es CERO, y está medida:** `"convencao coletiva"` **4** · `"acordo coletivo"` **4** · `CIPA trabalho` **7** — **ninguno es herramienta de este deber**; `convenio colectivo` **0** · `"comité social et économique"` **3** sin curar; controles inventados `Zorpsindicatoxq` y `Zorpsyndicatxq` a **0**. **No es que no lo haya buscado: no existe sustrato abierto regional de este plano en lenguas romances.**
+
+🔵 **Contexto de adopción, que es el perfil de riesgo:** RSM mide alrededor del **40%** de organizaciones latinoamericanas ya implementando IA y **68%** de los adoptantes planeando escalar en 12 meses, con **menos de 1 de cada 5** con marcos formales de gobierno de IA. **Escalado rápido + gobierno escaso + derecho que vive en el convenio = el cliente firma cláusulas que su propio despliegue incumple.** *(Cifras de consultora; etiquetadas.)*
+
+🟢 **Oportunidad para Globant en LATAM — Receta 153, y el entregable es para la MESA, no para el servidor:** un expediente que diga qué hace el agente, qué datos toca, qué decide y qué no decide, listo para negociación. **Se parte de la vertical que la región ya tiene instalada — [`odoo/odoo`](https://github.com/odoo/odoo), LGPL-3.0 confirmada por bytes (`LESSER` ×2, 42.322 B), 56.434★, y la LGPL permite módulos propios sin contaminar.** 📌 **Y el activo comercial más concreto del plano en esta región: la cláusula bancaria existe, es pública y sirve de PLANTILLA — replicarla en otro sector es negociación, no cumplimiento, y se cotiza como tal.**
+
+⚠️ **Sin jurisprudencia leída y sin convenio leído íntegro** (`2049-G8`): el PDF de la convención de Febraban existe y **no lo abrí entero**. **Hueco mío.**
 ## Posicionamiento Globant
 
 - **Assets in hand.** Multi-year **Anthropic alliance (30 Jun 2026)** with Claude-powered
@@ -7284,3 +7354,41 @@ A diferencia del pase 37 —donde existían dos cifras de mercado con alcances d
 3. 🥇🥇 **APLICAR EL PREDICTOR DE RUIDO ANTES DE CENSAR, Y PAGAR COREA/CHINA CON ÉL.** `ruido #51-#55` deja regla probada en modo predictivo (**5 de 5**): el ruido lo causa que las letras formen un **token técnico corriente** (`DORA`, `RoI`, `SBR` → **0 aciertos de 23**), no que el acrónimo sea regulatorio (`ESEF`, `EDINET` → **12 de 14**). ⇒ **Censa los instrumentos coreanos, chinos y británicos por su NOMBRE ACUÑADO y en su idioma, y salta el acrónimo.** **Esto convierte `2047-G5` y `2047-G6` en trabajo barato.**
 
 **Además:** pedir al operador la lista blanca de egreso para `eur-lex.europa.eu`, `publications.europa.eu` y `esma.europa.eu` (`2047-G1` — **y pedir HOSTS, no otra ruta**); **recoger el relevo de `edinet_xbrl`** (140★, muerto desde 2020-10-30, Receta 140); y **resolver `odoo/odoo`** quedó hecho en este pase (**LGPL-3.0, 43.529 B / `abc09dad5f84`**), así que la lista de `NOASSERTION` grandes abiertos de esta KB **queda vacía por primera vez en tres pases** — **no la vuelvas a llenar sin leer bytes.**
+
+### Mapa de actores y dimensión del mercado del deber de pactar con un tercero que no es el cliente — **el plano NO TIENE CIFRA PROPIA, SÉPTIMA VEZ; y esta vez la ausencia no se puede acotar ni por arriba ni por abajo, así que se dice y no se rellena** (cuadragesimonoveno pase, 2026-12-11)
+
+🔴 **No encontré NINGUNA cifra del sub-segmento:** ni gasto en asesoría de codecisión sobre IA, ni número de acuerdos de empresa sobre IA firmados, ni coste medio de un procedimiento ante la *Einigungsstelle*, ni número de peritajes del § 80(3) contratados. **Y NO la sustituyo por la del mercado adyacente** — consultoría de RRHH, *compliance* de IA, o el mercado de software de RRHH — **que es lo que haría un informe de consultora.**
+
+⚠️ **Por qué esta ausencia es peor que las seis anteriores, y conviene entenderlo:** en el pase 46 el tamaño se pudo **acotar por abajo** con un dato público, y en el 47 **por arriba**. **Aquí no se puede ninguna de las dos cosas**, porque el gasto no es una línea de presupuesto identificable: se reparte entre honorarios de abogado laboralista del empleador, honorarios del peritaje del comité (que **paga el empleador por mandato legal** pero no se contabiliza como software ni como consultoría de IA) y tiempo interno de RRHH. **Es un coste real, obligatorio y estructuralmente invisible en las cuentas.**
+
+🟢 **Lo único cuantificado del plano, y es de repositorio, no de mercado:** la oferta abierta suma **6 ★ en 16 repos**, con **0 del lado del empleador**; la capa agéntica adyacente suma **5.031** repos (`hr agent`) contra **0** del deber. 📌 **Cuando no hay cifra de mercado, el censo de oferta es el sustituto honesto: no dice cuánto se gasta, dice que no hay nada construido.**
+
+### El mapa de actores
+
+- **El obligado:** el empleador, que es el cliente. **No puede delegar el deber en el integrador, pero sí el trabajo** (Recetas 149, 152).
+- **El titular del derecho:** el **comité de empresa** (DE/AT), el **ondernemingsraad** (NL), el **CSE** (FR), el **consejo de trabajadores y empresa** (KR), el **sindicato de categoría** (BR). **No es cliente, no vende y no se le compra.**
+- **El árbitro:** la **Einigungsstelle** alemana, cuyo laudo **sustituye al acuerdo** (§§ 87(2) y 95(1)). **Cero presencia en open source.**
+- **El tercero financiado:** el **peritaje del § 80(3)**, declarado necesario por la ley y **pagado por el empleador**. ⚠️ **Es el único actor de este mapa con presupuesto garantizado, y está enfrente del cliente.**
+- **La oferta abierta:** **íntegramente** del lado del comité y del empleado (11 + 3 de 16). **Ningún proveedor, ninguna plataforma, ningún agente del lado del obligado.**
+- **El regulador europeo horizontal:** el AI Act art. 26(7), que **remite** al derecho nacional en vez de desplazarlo.
+
+### 🔴 Huecos declarados del pase 49 — lo que se buscó y NO se encontró, y los límites de método
+
+Registro completo y numerado en tabla al final de `intel/trends.md` (**`2049-G1`..`2049-G8`**, ocho, contiguos). Los cuatro que más pagan:
+
+- **`2049-G2`** — **No leí el CONTENIDO del comentario del BetrVG**, sólo su `README`, su `INDEX`, su `verification.json` y los **4 parágrafos de 148** que me interesaban. **Es el artefacto de más valor del plano, trae `REVIEW.md` y fichas de sentencias en `cases/`, y su calidad real está sin medir. Cuesta una tarde. El hueco de más valor que dejo.**
+- **`2049-G5`** — **Austria, Países Bajos y Francia sin censar**, con órganos de derechos reales. El cero neerlandés es **de dos filas leídas**, así que es débil y lo declaro débil.
+- **`2049-G7`** — **Japón, China e India sin medir, tercer pase consecutivo.** 🟢 **Pero con instrumento ya reparado: el censo CJK funciona con término de arte corto** (`노사협의회` 2 filas reales), **lo que acota `2048-G3`.**
+- **`2049-G8`** — **Ningún acuerdo de empresa ni convenio leído íntegro.** La Receta 149 está descrita por su **función legal**, no calcada de un modelo real. **El más barato de los ocho.**
+
+⛔ **NO CITABLE, declarado en vez de promediado:** (a) **la «BAG-Verschärfung 2026»** — media docena de blogs alemanes la afirman, **ninguno da número de resolución**, y varios dominios tienen traza de granja de contenido generado (`2049-G3`); (b) **el alcance coreano sobre IA**, que es lectura de firma local, y su **obligatoriedad futura**, que es dirección de viaje de un recuento de mayo de 2026; (c) **toda fecha del AI Act y de la Directiva (UE) 2025/2450**, porque `eur-lex` sigue inalcanzable y **las fuentes discrepan sobre la publicación en el DOUE**; (d) **qué acto modificador introdujo la palabra «Künstliche Intelligenz»** en el BetrVG — la XML consolidada **no lo dice** y no lo infiero (`2049-G4`); (e) **toda cifra de adopción** de este apéndice, que es de consultora. 🔵 **Lo que SÍ es defendible: las cuatro cláusulas alemanas (texto primario, sha256 coincidente), los censos con controles inventados en seis escrituras, y las licencias leídas por bytes.**
+
+### 📌 Nominaciones para el pase 50 de enterprise
+
+1. 🥇🥇🥇 **CIERRA `2049-G2`: LEE EL COMENTARIO DEL BetrVG POR DENTRO.** 961 KB, Apache-2.0, 148 parágrafos, `REVIEW.md` con sus propios límites y fichas de sentencias con *Randnummern*. **Es el artefacto de más valor que esta KB ha encontrado en el plano laboral y nadie lo ha abierto. Una tarde.**
+2. 🥇🥇🥇 **ADOPTA LA RECETA 154 COMO INSTRUMENTO ESTÁNDAR DE LA FLOTA.** Un texto legal primario inalcanzable se recupera **verificablemente** vía espejo con checksum. **Quince pases han declarado `G1` como hueco total; es un hueco PARCIAL y la diferencia es citar derecho primario en vez de prensa.** Aplicable a `financial` (DORA), `healthcare` y `energy` el mismo día.
+3. 🥇🥇 **LA PUERTA 24 YA ESTÁ IDENTIFICADA Y ES BARATA: el deber de MANTENER el acuerdo tras firmarlo.** Un acuerdo de empresa se pacta sobre **una versión** del sistema; un agente que se actualiza solo —modelo nuevo, *prompt* nuevo, herramienta nueva— **sale del perímetro pactado sin que nadie lo note.** Es el análogo exacto de la **Puerta 19 de `energy`** (re-certificación por *firmware*), y el vocabulario de arranque es `Änderungsvereinbarung`, `Nachtrag`, `model version`, `drift`, `change control`. **Falsable en una tarde y nadie la ha probado en una tercera industria.**
+4. 🥇🥇 **RE-MIDE LA CLAIM MÁS REPETIDA ANTES DE CITARLA (autoauditoría por pase).** Este pase le quitó al censo del pase 28 su condición de censo (`2049-R1`) y le añadió un uso nuevo a la huella de licencia (`2049-R2`). **Objetivo obvio para el pase 50: cualquier «N repos / M estrellas» de esta KB con más de dos pases sin re-medirse.**
+5. 🥇 **NO ESCRIBAS UN HANDLE QUE NO HAYA SALIDO DE UN CENSO DE ESTE MISMO PASE** (`2049-R3`): los handles de memoria fallan al **36%**, triple que los curados. **Y usa las CUATRO firmas de `2049-R4`, no dos: `rc=2` significa «existe y está vacío», que parece hallazgo y no contiene nada.**
+
+**También abierto y barato:** `2049-G8` (leer un acuerdo real), `2049-G5` (NL/FR/AT), `2049-G6` (la divergencia API/fichero de `frappe/hrms`), `2048-G5` (**Canadá, cuarto pase consecutivo sin pagarse**). **Y FLEET-WIDE, SIN TOCAR EN DIECISÉIS PASES: el informe FINOS/Linux Foundation 2026 que `financial` no ha leído.**

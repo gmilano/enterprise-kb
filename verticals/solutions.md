@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 🏭 Verticales de partida — Enterprise
@@ -2269,3 +2269,36 @@ Todas verificadas hoy, 2026-12-10, y **todas las licencias leídas por bytes** c
 **Las siete plataformas de arriba saben qué tienes instalado. Ninguna sabe a qué tienes derecho.** El lado del derecho vive en un PDF de contrato, en un *order form* y en una hoja de cálculo del departamento de compras — **y por eso la capa C de `repos/foundations.md` tiene 0★ mientras la capa A tiene 46.938★.** 🟢 **Operativamente esto es una buena noticia, no una mala: significa que el encargo no es construir un ERP, es construir la pieza que falta ENCIMA de uno que el cliente ya tiene.** ⇒ **Recetas 143 y 145.**
 
 🔴 **Y una vertical que NO debes adoptar, porque te prohíbe el modelo de negocio:** [`zhihua-tech/zhuatech-sam`](https://github.com/zhihua-tech/zhuatech-sam) se anuncia como plataforma comunitaria de gestión de activos de software y es **propietaria no comercial** (licencia a medida en chino, leída por bytes). **Prohíbe expresamente consultoría, formación, entrega subcontratada y licitación.** Es el único repo de esta KB que nombra las actividades de Globant una por una para vetarlas. **No lo metas en una propuesta ni como «referencia».**
+
+## Puerta 23 — de qué partir cuando el entregable es un ACUERDO con el comité de empresa (pase 49, 2026-12-11) — **VIGESIMOTERCERA comprobación, y el régimen de esta KB ACIERTA UNA VEZ MÁS sobre una clase de actor nueva: la vertical del representante de los trabajadores EXISTE, es real y usable, y es COPYLEFT 2 DE 2**
+
+**La serie de comprobaciones del «de qué partir» llega a la vigesimotercera.** La vigesimosegunda fue del pase 48 (posición de licencia); la ordinal libre era ésta y la asigno sin ambigüedad. ⚠️ *(La serie tiene un hueco PREEXISTENTE y declarado por el pase 48: falta `DECIMOCTAVA`. No es mío y no lo arreglo renumerando.)*
+
+### El régimen de esta KB, puesto a prueba sobre un actor que nunca había medido
+
+El régimen dice: **cuando el plano toca al OPERADOR, al FABRICANTE o al cliente INDUSTRIAL, el open source tiene plataformas; cuando toca al HOGAR o al CONTADOR, tiene notebooks de 0★.** Este plano toca a un actor que esta KB no había censado nunca: **el órgano de representación de los trabajadores.** El resultado:
+
+| Plataforma | Repo | Licencia (por BYTES) | ★ | Último empuje | Qué es y por qué se parte de ahí |
+|---|---|---|---|---|---|
+| **BR-Sitzungsmanager** | [`tzajah/br-sitzungsmanager`](https://github.com/tzajah/br-sitzungsmanager) | **GPL-3.0** (34.285 B / `80d2e2028aa2`) | 0 | 2026-11-25 | Gestión de sesiones del comité: órdenes del día, actas, acuerdos, anexos y datos maestros (BR, SBV, JAV). **Sin servidor, sin paso de compilación, enteramente offline en el navegador y cifrado.** Emite los PDF de convocatoria, asistencia y acta conforme al BetrVG |
+| **BR Manager** | [`Cloud500/br_manager`](https://github.com/Cloud500/br_manager) | **EUPL-1.2** (13.648 B / `5ad68a34b6fc`) | 0 | 2026-07-06 | Plataforma web Django 5 / PostgreSQL 16 / HTMX / Docker para el trabajo del comité. ⚠️ **Se autodeclara `Work in Progress` y, en su propia insignia, `BetrVG: pending`** |
+
+🟢 **Las dos son reales, están vivas y hacen lo que dicen** — las leí por dentro, no por la descripción. 🔴 **Y las dos son copyleft: CERO permisivas de dos.**
+
+📌 **Veredicto de la comprobación: el régimen acierta por quinto plano consecutivo, y gana precisión.** Hay plataformas, porque el actor es **institucional** y no doméstico. Pero son copyleft, igual que el reloj de SLA del pase 45 (once de once). ⇒ **La regla más fina que sale de aquí: el open source tiene plataformas allí donde hay un ÓRGANO con un procedimiento que cumplir, y las licencia en copyleft allí donde ese órgano es un CONTRAPODER y no un comprador.** La vertical del comité **no se empotra en producto cerrado**: se **opera para** el cliente, o se parte de la arquitectura y no del código.
+
+### Dónde muerde el deber: lo que el cliente YA tiene instalado
+
+El § 87(1) n.º 6 y el § 90(1) n.º 3 no se disparan sobre una plataforma de comité, sino sobre **el sistema de RRHH donde el agente va a mirar.** Ésa es la vertical que hay que inventariar en el *kickoff*:
+
+| Plataforma | Repo | Licencia (por BYTES) | ★ | Último empuje | Nota para este plano |
+|---|---|---|---|---|---|
+| Horilla HR | [`horilla/horilla-hr`](https://github.com/horilla/horilla-hr) | **LGPL-2.1** (25.844 B / `9acff02f8e59`, cabecera *GNU LESSER … Version 2.1*) | 1.553 | 2026-12-10 | ⚠️ **El handle `horilla-opensource/horilla` que la flota podría recordar está RENOMBRADO** (`2049-R3`). LGPL permite módulos propios sin contaminar |
+| Odoo | [`odoo/odoo`](https://github.com/odoo/odoo) | **LGPL-3.0** (42.322 B; `LESSER` ×2 confirmado por bytes) · API dice `NOASSERTION` | 56.434 | 2026-12-11 | La vertical más instalada de LATAM. **Confirmo por bytes la lectura que el pase 48 ya había hecho**; la LGPL es la licencia más favorable de las verticales grandes |
+| OrangeHRM | [`orangehrm/orangehrm`](https://github.com/orangehrm/orangehrm) | GPL-3.0 | 1.166 | 2026-11-20 | Módulo de evaluación de desempeño: **supuesto de § 87(1) n.º 6 de libro** |
+| Frappe HR | [`frappe/hrms`](https://github.com/frappe/hrms) | GPL-3.0 *(por la API)* | 9.233 | 2026-12-10 | ⚠️ **No pude leer el fichero por bytes**: 404 en las cinco rutas canónicas. **Divergencia API/fichero no resuelta, declarada en `2049-G6`** |
+| Zammad | [`zammad/zammad`](https://github.com/zammad/zammad) | AGPL-3.0 | 6.195 | 2026-12-10 | ITSM: el motor de SLA del pase 45 vuelve a aparecer, y sigue siendo copyleft fuerte |
+
+### 🔵 Dos verticales de deliberación que NO sirven aquí, y conviene decir por qué
+
+[`decidim/decidim`](https://github.com/decidim/decidim) (AGPL-3.0, 1.864★) y [`loomio/loomio`](https://github.com/loomio/loomio) (AGPL-3.0, 2.639★) son plataformas maduras de democracia participativa y decisión colectiva, y la tentación de proponerlas para «digitalizar el comité» es inmediata. **No son la vertical de este plano:** el artefacto que el BetrVG exige no es una votación ni un debate, es **un acuerdo escrito entre dos partes con un procedimiento de desbloqueo** (la *Einigungsstelle*) y una **lista de asistencia y un acta con forma legal**. `br-sitzungsmanager` lo entiende y las dos AGPL no. 📌 **Regla: no confundas la deliberación con el procedimiento. Aquí se vende el procedimiento.**

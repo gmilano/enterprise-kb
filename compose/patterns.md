@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 🧩 Patrones de composición — Enterprise
@@ -5887,3 +5887,93 @@ Las fuentes de asesoría coinciden en que, cuando el contrato **no nombra** a lo
 4. 🔴 **No ofrezcas la Receta 145 (reventa/recolocación) en Estados Unidos**: *Vernor* lo cierra. Es la única receta de esta KB con una región **vetada** explícitamente.
 5. 🔴 **No construyas un ERP.** Las siete verticales del plano suman 166.937★ y el cliente ya tiene una instalada; lo que falta va **encima**.
 6. ⚠️ **No cites `"true-up"` (75 repos) como tamaño de nada**: es `Serie de ruido #58`, sin curar.
+
+## Puerta 23 — recetas del DEBER DE PACTAR CON UN TERCERO QUE NO ES EL CLIENTE (pase 49, 2026-12-11)
+
+> **La regla de este plano, y es distinta de todas las anteriores:** aquí **no se puede partir de la capa abierta**, porque la capa abierta es la del *counterparty* (11 repos del comité, 3 del empleado, 2 neutrales, **0 del empleador o del integrador**). El sustrato del **expediente** sí está completo y es permisivo. **Lo que se vende es el expediente negociado, no software.** Todo repo nombrado abajo se verificó hoy por `ls-remote` y su licencia se leyó **por bytes**.
+
+### Receta 149 — **El expediente de codecisión en fase de PLANIFICACIÓN**: el entregable que desbloquea el *go-live* alemán, y que no existe en ningún repositorio *(nueva, pase 49 — EMEA)*
+
+**El hueco, medido:** `Betriebsvereinbarung` **0** · `Musterbetriebsvereinbarung` **0** · `Mitbestimmungsrecht` **0** · `Einigungsstelle` **0**, con seis controles inventados a 0.
+
+**Por qué hay que hacerlo ANTES y no después:** el **§ 90(1) n.º 3** obliga a informar sobre la **planificación** de flujos de trabajo **«incluido el empleo de Inteligencia Artificial»**, y el **§ 90(2)** exige que la consulta sea **tan temprana que las objeciones puedan influir en la planificación**. **Un expediente redactado cuando el piloto ya corre llega tarde por definición legal.**
+
+**Cómo se monta:**
+1. **Modela el acuerdo como objeto, no como `.docx`.** Tipos con [`accordproject/concerto`](https://github.com/accordproject/concerto) (**Apache-2.0**, cuerpo 9.131 B, 229★): *medida técnica*, *finalidad permitida*, *dato tratado*, *plazo de retención*, *evaluación excluida*, *órgano competente*.
+2. **Plantilla versionada y parametrizable** con [`accordproject/template-archive`](https://github.com/accordproject/template-archive) (**Apache-2.0**, 383★): el acuerdo deja de ser prosa suelta y pasa a tener *diff*, versión y parámetros por centro de trabajo.
+3. **Genera el borrador por entrevista guiada** con [`jhpyle/docassemble`](https://github.com/jhpyle/docassemble) (**MIT**, 1.081 B / `ca75fc0aa7c9`, 1.025★). ⚠️ **El handle NO es `docassemble/docassemble`, que no existe** (`2049-R3`).
+4. **Ancla el texto a la norma** con el corpus de [`LexaurinTheDog/Komentar-DE-BETRVG-1972`](https://github.com/LexaurinTheDog/Komentar-DE-BETRVG-1972) (**Apache-2.0**), que trae los 148 parágrafos extraídos de la **XML oficial con SHA-256 por fichero**. **Cada cláusula del acuerdo cita su parágrafo y el parágrafo es verificable por bytes.**
+5. **Convierte lo pactado en reglas que el agente consulta** con [`open-policy-agent/opa`](https://github.com/open-policy-agent/opa) (**Apache-2.0**, 12.577★): finalidades permitidas, retención, qué no se evalúa. **Lo que no está en la política, el agente no lo hace.**
+
+🟢 **Lo que esto vende de verdad:** no es un documento, es **la condición de arranque**. Y se cotiza contra el coste de parar un despliegue en la *Einigungsstelle*, cuyo **laudo sustituye al acuerdo** (§ 87(2) y § 95(1)).
+
+### Receta 150 — **El peritaje del § 80(3)**: el único mandato de este plano que la LEY declara necesario y paga el empleador *(nueva, pase 49 — EMEA)*
+
+**La frase operativa, del texto primario verificado:** *«Muss der Betriebsrat zur Durchführung seiner Aufgaben die Einführung oder Anwendung von Künstlicher Intelligenz beurteilen, **gilt insoweit die Hinzuziehung eines Sachverständigen als erforderlich**.»*
+
+📌 **Por qué es extraordinario comercialmente, y es el hallazgo más accionable del pase:** en el § 80(3) la pelea normal es si el peritaje era **«necesario»**, porque de eso depende que lo pague el empleador. **Para la IA, la ley ya ha decidido que sí.** ⇒ **Existe un mandato de asesoría técnica, recurrente, no discrecional y financiado por mandato legal, sentado AL OTRO LADO de la mesa del cliente que contrata al integrador.**
+
+**Cómo se monta, y la advertencia que va primero:**
+1. ⚠️ **Decide de qué lado estás y escríbelo.** Asesorar al comité y al empleador en el mismo grupo empresarial es un **conflicto de interés**, no una sinergia. Esta receta es un **servicio separado**, con equipo separado, o no se ofrece.
+2. **El entregable es una evaluación legible por no técnicos:** qué datos toca el sistema, qué puede inferir sobre conducta o rendimiento, qué queda registrado y cuánto tiempo.
+3. **Instrumenta con lo neutral:** [`vxrz/zaehlwerk`](https://github.com/vxrz/zaehlwerk) (**Apache-2.0**, cuerpo 9.131 B) para demostrar qué se mide y dónde se queda.
+4. **Deja constancia de lo entregado** con la Receta 152.
+
+### Receta 151 — **La arquitectura que evita el supuesto del § 87(1) n.º 6**: la condición legal se cumple con TOPOLOGÍA, no con una cláusula *(nueva, pase 49 — Global)*
+
+**El supuesto, literal del texto oficial:** *«Einführung und Anwendung von technischen Einrichtungen, die **dazu bestimmt sind**, das Verhalten oder die Leistung der Arbeitnehmer zu überwachen.»* El disparador es que el medio esté **destinado** a vigilar conducta o rendimiento.
+
+**Cómo se monta:**
+1. **Que la telemetría no salga de la base de datos de la aplicación.** [`vxrz/zaehlwerk`](https://github.com/vxrz/zaehlwerk) (**Apache-2.0**, 9.131 B / `d97fc22f2be3`) hace exactamente eso: los eventos se quedan en el SQLite o PostgreSQL propio.
+2. **Agrega antes de persistir y no guardes identificador de persona** donde la pregunta de negocio sea de proceso. Si la métrica es «cuánto tarda el flujo», no necesita saber **quién**.
+3. **Si hace falta autoalojar analítica completa**, [`matomo-org/matomo`](https://github.com/matomo-org/matomo) (**GPL-3.0**, 22.097★) o [`plausible/analytics`](https://github.com/plausible/analytics) (**AGPL-3.0**, 30.068★). ⚠️ **Copyleft fuerte: componente operado, NO empotrado en producto cerrado.**
+4. **Escribe la finalidad en la política** (`opa`) y **no sólo en el contrato**.
+
+⚠️ **El límite, dicho sin adornos:** esto **reduce** el riesgo de caer en el supuesto; **no lo elimina y no es un dictamen.** La jurisprudencia alemana que mis fuentes secundarias describen atiende a la **aptitud objetiva** del medio para vigilar, con la intención del empleador como irrelevante. 🔵 **Es el mismo patrón que esta KB ya usó en el plano del sesgo —«la condición legal se cumple con topología, no con una cláusula»— y ésta es su segunda aplicación independiente.**
+
+### Receta 152 — **El sello de información fechado del art. 26(7)**: convertir «ya os informamos» en una prueba que el empleador no puede rehacer *(nueva, pase 49 — EMEA/Global)*
+
+**El deber:** el art. 26(7) del AI Act obliga al **desplegador que es empleador** a informar a **los representantes de los trabajadores y a los trabajadores afectados** de que van a estar sujetos al sistema de alto riesgo, **antes** de ponerlo en servicio; las obligaciones de desplegador de alto riesgo se aplican **desde el 2 de agosto de 2026** *(fecha de fuente secundaria; `eur-lex` inalcanzable, `2049-G1`)*. Y es **«sin perjuicio»** de los deberes nacionales, que en Alemania son los de la Tendencia 132.
+
+**Cómo se monta:**
+1. **Un registro de transparencia**, no una fila en una tabla: [`sigstore/rekor`](https://github.com/sigstore/rekor) (**Apache-2.0**, 9.131 B, 1.243★) o, si el cliente quiere log propio, [`google/trillian`](https://github.com/google/trillian) (**Apache-2.0**, 3.769★).
+2. **Qué se sella:** el *hash* del documento entregado, la lista de destinatarios por rol —no por nombre—, la fecha y la versión del sistema desplegado.
+3. **La propiedad que compras:** inclusión demostrable y **ausencia de reescritura**. En una discrepancia sobre **cuándo** se informó, el empleador que sólo tiene un correo está en la misma posición que quien no tiene nada.
+4. **Enlaza el sello al acuerdo** de la Receta 149 por su *hash*: el expediente queda encadenado.
+
+🔵 **Por qué encaja con lo que esta KB ya sabe:** el pase 45 concluyó que *«el dato del que depende toda la responsabilidad es el único que nadie estandariza y que el propio obligado declara sin contradictorio»* y propuso un **sello de consciencia**. **Ésta es la misma pieza, en un plano donde hay un contradictorio real sentado enfrente.**
+
+### Receta 153 — **La cláusula en la convención colectiva**: el camino LATAM, y en banca brasileña ya está recorrido *(nueva, pase 49 — LATAM)*
+
+**El mecanismo regional, medido:** en Brasil **no encontré deber legal general** de negociar el despliegue de IA. El derecho **se conquista en la mesa** — y en banca se conquistó: la **Fenaban** aceptó abrir negociación sobre reglas de uso de IA y de monitorización digital tras presión sindical; una cláusula de monitorización digital de un **ACT** de banco **se incorporó a la Convención Coletiva del sector en 2026**; y la convención bancaria **2024-2026** ya contiene cláusulas de IA y recualificación más una **«Negociação Nacional sobre Novas Tecnologias»**. ⚠️ **Fuentes sindicales y patronales de sector, es decir PARTES INTERESADAS, y así etiquetadas.**
+
+**Cómo se monta:**
+1. **El entregable es el expediente PARA LA MESA**, no un sistema: qué hace el agente, qué datos toca, qué decide y qué no decide.
+2. **Parte de la vertical que el cliente ya tiene:** [`odoo/odoo`](https://github.com/odoo/odoo) (**LGPL-3.0** confirmada por bytes —`LESSER` ×2, 42.322 B—, 56.434★), la más instalada de la región, **y la LGPL permite módulos propios sin contaminar**.
+3. **Usa el precedente como plantilla, no como derecho:** la cláusula bancaria existe y es pública; **replicarla en otro sector es negociación, no cumplimiento.**
+4. **Prohibición concreta que ya está en convenio y conviene conocer:** la convención bancaria prohíbe divulgar públicamente el **ranking individual** de empleados. **Un *leaderboard* de productividad agéntica choca de frente con una cláusula ya firmada.**
+
+### Receta 154 — **El corpus normativo verificable por checksum**: cómo citar derecho primario cuando el host oficial está cerrado *(nueva, pase 49 — Global, portable a toda la flota)*
+
+**El problema, medido en este pase:** **13 de 13** hosts legales oficiales rechazados en `curl` **y** en `WebFetch`, con control positivo de `raw.githubusercontent.com` a 200.
+
+**Cómo se monta, y es la receta más portable del pase:**
+1. **Busca un espejo en GitHub que archive el fichero oficial**, no que lo parafrasee. Señal de calidad: un `verification.json` con **URL, fecha, HTTP y SHA-256 por fichero**.
+2. **Baja el archivo por `raw.githubusercontent.com` y verifica el sha256 contra el declarado.** Aquí: `betrvg-official.zip`, 48.627 B, `9e8f265657bb…` **COINCIDIÓ**.
+3. **Extrae el texto del XML oficial, no del comentario.** Los §§ 80(3), 87(1) n.º 6, 90(1) n.º 3 y 95(2a) de la Tendencia 132 salen de `BJNR000130972.xml`, 248.784 B.
+4. **Fija el snapshot y hazlo re-ejecutable:** `compose/code/p49-ley-nombra-ia/` (sólo biblioteca estándar, TSV resueltos contra `__file__`, **re-ejecutado desde `/`**).
+5. **Etiqueta el límite en el entregable:** el checksum prueba integridad **desde la descarga de ese tercero**, no que el tercero bajara lo que dice.
+
+⚠️ **Qué NO hace esta receta:** no convierte el espejo en fuente autorizada y **no sirve para asesorar**. Sirve para que una KB **cite texto primario verificable** en vez de prensa, que es la diferencia entre `2049-G1` como hueco total y como hueco parcial.
+
+## 🧭 Qué **no** proponer en este plano (medido en el pase 49)
+
+1. 🔴 **No propongas partir de la capa abierta de este plano.** Es la del *counterparty*: **11 repos del comité, 3 del empleado, 2 neutrales, CERO del empleador o del integrador**, y el plano entero suma **6 ★**. Aquí se construye.
+2. 🔴 **No partas de [`mariokobolla/BR-OrgAnalyzer`](https://github.com/mariokobolla/BR-OrgAnalyzer)** aunque sea el encaje perfecto —es el **único** que detecta los cambios sujetos a codecisión y **genera la propuesta de acuerdo**, y se empujó el 2026-12-09—: **no tiene fichero de licencia en ninguna de las cinco rutas canónicas.** La pieza más cercana al deber es la que no se puede incorporar.
+3. 🔴 **No tomes [`googlarz/betriebsrat`](https://github.com/googlarz/betriebsrat) por Apache-2.0 porque lo diga la API.** Su cuerpo mide **9.687 B** contra los 9.131 B canónicos y el `diff` muestra **tres ediciones en el texto OPERATIVO** de la licencia. En revisión legal es **licencia a medida**, no Apache-2.0 (`2049-R2`).
+4. 🔴 **No ofrezcas la Receta 149 ni la 150 en Estados Unidos** para un empleador no sindicado: **no hay contraparte y no hay deber**, y el **GC 25-05 rescindió el GC 23-02**. Es la **segunda** receta de esta KB con una región vetada explícitamente, tras la 145.
+5. 🔴 **No propongas [`decidim/decidim`](https://github.com/decidim/decidim) ni [`loomio/loomio`](https://github.com/loomio/loomio) para «digitalizar el comité».** Son deliberación; el BetrVG exige **procedimiento**: acuerdo escrito, lista de asistencia, acta con forma legal y un desbloqueo por *Einigungsstelle*. `br-sitzungsmanager` lo entiende y las dos AGPL no.
+6. 🔴 **No asesores al comité y al empleador en el mismo cliente.** Es conflicto de interés, no sinergia (Receta 150, paso 1).
+7. ⚠️ **No cites `co-determination` (51), `Personalrat` (11), `Leistungskontrolle` (4) ni `労使協定` (1) como tamaño de nada**: son las `Series de ruido #59`, `#60`, `#61` y `#62`, con **cuatro mecanismos distintos** (guion, prefijo, polisemia, mención incidental).
+8. ⚠️ **No cites la «BAG-Verschärfung 2026».** Media docena de blogs la afirman, **ninguno da número de resolución** y varios dominios parecen granjas de contenido generado (`2049-G3`).
+9. ⚠️ **No prometas que [`Cloud500/br_manager`](https://github.com/Cloud500/br_manager) cumple el BetrVG:** su propia insignia dice **`BetrVG: pending`** y su estado **`Work in Progress`**.

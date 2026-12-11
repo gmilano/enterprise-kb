@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 📡 Tendencias — Enterprise
@@ -4458,3 +4458,90 @@ Un hueco declarado es información; el silencio se lee exactamente igual que la 
 | **`2048-G7`** | **Tres censos sin curar fila a fila:** `"true-up"` **75**, `"software asset management"` **62**, `"license entitlement"` **24** | ⚠️ `"true-up"` queda marcado como `ruido #58`. **Los otros dos NO están declarados como ruido ni como señal: están sin leer**, y por `ruido #56` ya sé que un contador sin leer no vale nada |
 
 🔵 **Lo que este pase SÍ puede defender**, por si alguien audita: las **35 URL** de las líneas añadidas están vivas por `git ls-remote --exit-code` (0 muertas, 2 controles inventados a rc=128); **todas las licencias citadas se leyeron por bytes** con *token* de contenido positivo; y los tres ceros que uso como hallazgo (`Gebrauchtsoftware`, `Lizenzbilanz`, `"indirect access" SAP`) **tienen control inventado al lado**.
+
+## Puerta 23 — la tendencia del DEBER DE PACTAR CON UN TERCERO QUE NO ES EL CLIENTE (pase 49, 2026-12-11) — tendencias 131-136: el año en que la pregunta dejó de ser **«¿cuánto me cuesta, en licencias de otro, que mi agente mire?»** y pasó a ser **«¿y quién, que no es mi cliente ni el regulador, puede prohibirme encenderlo?»**
+
+### Tendencia 131 — La sexta puerta, y la primera cuyo objeto retenido es un CONSENTIMIENTO que no se puede comprar
+
+La taxonomía de puertas de esta KB va así: las Puertas **19, 20 y 21** retenían **información**; `automotive`/SERMI retenía un **permiso** ligado a una persona jurídica; la Puerta **22** retenía un **asiento**, un recurso finito y de pago. **La Puerta 23 retiene el CONSENTIMIENTO DE UN TERCERO QUE NO ES PARTE DEL CONTRATO.** El comité de empresa no es el cliente, no es el regulador, no vende nada y **no se le puede comprar su conformidad**: o la pacta, o decide un árbitro.
+
+📌 **La predicción de la taxonomía y su resultado.** `energy` §219/T302 estableció: objeto **finito** ⇒ aparece un **mercado** en vez de una herramienta. Extendiendo la regla, un objeto **ni finito ni vendible** debería producir **ni herramienta ni mercado, sino una PROFESIÓN**. **Medido: se cumple.** No hay herramienta (`Betriebsvereinbarung` 0, `Mitbestimmungsrecht` 0, `Einigungsstelle` 0, `Musterbetriebsvereinbarung` 0, con seis controles inventados a 0) y **no hay mercado** — lo que hay es un **derecho legal a contratar a un peritaje pagado por el empleador** (§ 80(3) BetrVG). **Tercera confirmación de la taxonomía, y la primera que predice un resultado de TERCERA clase.**
+
+### Tendencia 132 — 🥇🥇🥇 La ley ya nombra la tecnología, y esta KB llevaba 155 menciones de «AI Act» sin haberlo visto
+
+**El dato, extraído del TEXTO OFICIAL verificado por bytes y no de prensa:** el *Betriebsverfassungsgesetz* alemán nombra expresamente **«Künstliche Intelligenz»** en **tres** de sus parágrafos, y con un cuarto forman un régimen completo:
+
+| Norma | Qué impone | Qué pasa si no hay acuerdo |
+|---|---|---|
+| **§ 80(3)** frase 2 | Si el comité debe **evaluar la introducción o aplicación de IA**, la intervención de un **peritaje se considera NECESARIA por mandato legal** | El requisito de necesidad —que es el campo de batalla habitual— **lo da por cumplido la ley**, y el coste es del empleador |
+| **§ 90(1) n.º 3** | Información sobre la **PLANIFICACIÓN** de procedimientos y flujos de trabajo **«incluido el empleo de Inteligencia Artificial»**, aportando la documentación | § 90(2): la consulta debe ser **tan temprana que las objeciones del comité puedan influir en la planificación** |
+| **§ 95(2a)** | Las directrices de selección de personal requieren consentimiento **también cuando se usa IA para elaborarlas** | § 95(1): decide la **Einigungsstelle** y **su laudo SUSTITUYE al acuerdo** |
+| **§ 87(1) n.º 6** *(no nombra IA, y es el que más se dispara)* | Codecisión sobre **introducción y aplicación de medios técnicos DESTINADOS a vigilar** conducta o rendimiento | § 87(2): decide la **Einigungsstelle** y **su laudo SUSTITUYE al acuerdo** |
+
+⇒ ***!!! **EN ALEMANIA EL DEBER NO ES BLANDO NI INTERPRETATIVO: ES DERECHO ESCRITO, NOMBRA LA IA, MUERDE EN FASE DE PLANIFICACIÓN —ANTES DE QUE EXISTA UNA LÍNEA DE CÓDIGO— Y SI NO HAY ACUERDO DECIDE UN ÁRBITRO CUYO LAUDO SUSTITUYE AL PACTO. Y LA CAPA ABIERTA QUE LO IMPLEMENTA ES CERO EN LAS CUATRO CLÁUSULAS.** !!!***
+
+🔵 **Por qué esta KB no lo tenía:** tenía **155** menciones de `AI Act` y **112** de `DORA` —el instrumento europeo, horizontal y famoso— y **0** de `Betriebsrat`, **0** de `Mitbestimmung`. **Miraba el reglamento que habla de IA y no la ley nacional que decide si puedes encenderla.** El art. 26(7) del AI Act, que esta KB sí conocía, es además **expresamente «sin perjuicio»** de las obligaciones nacionales de información y consulta: **el reglamento que esta KB citaba remite al derecho que no tenía.**
+
+### Tendencia 133 — 🔴 Tres mecanismos de ruido DISTINTOS en un solo censo, y uno de ellos acota la regla del pase 48
+
+El `2048-R8` atribuyó la rotura del censo por frase a que **el chino y el japonés no delimitan palabras**. **Correcto pero demasiado estrecho: el censo se rompe también en alfabeto latino, y por tres causas independientes que hay que saber distinguir.**
+
+| Serie | Consulta | Total | Qué resultó | Mecanismo |
+|---|---|---|---|---|
+| **`Serie de ruido #59`** | `co-determination` | **51** | *spacecraft attitude determination*, *native contacts determination*, *hole cleaning conditions* | **TOKENIZACIÓN DEL GUION:** GitHub parte `co-determination` y la consulta degenera en `co` AND `determination`. **En alfabeto latino** |
+| **`Serie de ruido #60`** | `Personalrat` | **11** | `PersonalRating`, `PersonalRate`, `personalratu` | **PREFIJO:** misma patología que el `SocEstimation` de `automotive`. **10 de 11 filas son ruido; la 11.ª es un repo VACÍO** (`2049-R4`) |
+| **`Serie de ruido #61`** | `Leistungskontrolle` | **4** | ejercicios de clase y exámenes escolares | **POLISEMIA:** la palabra existe y está bien emparejada, pero en alemán escolar significa **examen**, no «control de rendimiento laboral». **El término es correcto y el sentido es otro** |
+| **`Serie de ruido #62`** | `労使協定` | **1** | una lista personal de libros de 27.152★ | **MENCIÓN INCIDENTAL:** término de arte correcto, aparición única dentro de un corpus enorme ⇒ **el verdadero valor japonés del plano es CERO tras curar** |
+
+📌 **La regla enunciada bien, que es lo que lego:** el término de arte acuñado es condición **necesaria y no suficiente**. Hay que vigilar **cuatro** cosas: que el motor no **parta** el término (guion), que no sea **prefijo** de otra palabra, que no sea **polisémico** en otro registro, y que el resultado no sea una **mención incidental** en un corpus grande. 🟢 **Las cuatro se cazan igual: LEYENDO LAS FILAS. Ninguna se caza mirando el contador.**
+
+### Tendencia 134 — 🥇🥇🥇 Un texto legal primario inalcanzable se recupera DE FORMA VERIFICABLE a través de un espejo con checksum, y eso cierra un hueco de quince pases
+
+**El problema, re-medido y no heredado:** probé **13 hosts legales** —`gesetze-im-internet.de`, `dejure.org`, `buzer.de`, `eur-lex.europa.eu`, `lexparency.org`, `artificialintelligenceact.eu`, `law.go.kr`, `planalto.gov.br`, `nlrb.gov`— en **`curl` Y en `WebFetch`**. **13 de 13 rechazados** (`connect_rejected, HTTP 403` en el CONNECT; `ENOTFOUND` en `WebFetch`). 🟢 **Control positivo en la misma tubería y el mismo comando: `raw.githubusercontent.com` devuelve 200 con 6.034 B.** El instrumento está vivo; el rechazo es **del host**.
+
+🟢 **La salida, y es nueva en la flota.** El repo [`LexaurinTheDog/Komentar-DE-BETRVG-1972`](https://github.com/LexaurinTheDog/Komentar-DE-BETRVG-1972) (Apache-2.0) **archiva la XML oficial dentro del propio repositorio** y publica un `sources/verification.json` con **URL, fecha de acceso, código HTTP, tamaño y SHA-256 por fichero**. Entonces:
+
+1. Bajé `sources/betrvg-official.zip` por `raw.githubusercontent.com` → **48.627 B**.
+2. Calculé su sha256 → **`9e8f265657bb…fa6bbd5`**.
+3. **COINCIDE EXACTAMENTE con el declarado en `verification.json`.**
+4. Dentro: `BJNR000130972.xml`, **248.784 B**, versión consolidada a **2026-10-19**.
+
+⇒ ***El texto del que salen las cuatro cláusulas de la Tendencia 132 es PRIMARIO y está VERIFICADO POR BYTES, no es prensa.*** 📌 **La regla portable: cuando el host oficial está cerrado, busca un espejo en GitHub que archive el fichero oficial CON CHECKSUM. No convierte el espejo en autoridad —sigue siendo un tercero— pero convierte una fuente INALCANZABLE en una fuente VERIFICABLE, que es un objeto distinto y mucho mejor que la prensa sectorial.** ⚠️ **Y el límite, dicho: el checksum prueba que el fichero no ha cambiado DESDE QUE ESE TERCERO LO DESCARGÓ. No prueba que el tercero descargara lo que dice. Para eso haría falta el host, que es justo lo que no tengo.**
+
+### Tendencia 135 — 🥇🥇 El MISMO deber lo crea una LEY, una INTERPRETACIÓN, un CONTRATO o nada, según la región — y por eso el catálogo de servicios cambia de naturaleza, no de tamaño
+
+Ésta es la asimetría regional más fuerte que esta KB ha medido, porque no varía la **intensidad** del deber sino **la fuente que lo crea**:
+
+| Región | Quién crea el deber | Qué puede hacer el titular | Entregable vendible |
+|---|---|---|---|
+| **EMEA** (Alemania) | **LA LEY**, y nombra la IA (§§ 80(3), 90(1) n.º 3, 95(2a), 87(1) n.º 6 BetrVG) | **Vetar de hecho**: si no hay acuerdo, la *Einigungsstelle* dicta un laudo que **sustituye** al pacto. Y tiene derecho a **peritaje pagado por el empleador** | El **expediente negociado** + el peritaje. Trabajo recurrente y financiado por mandato legal |
+| **APAC** (Corea del Sur) | **LA LEY, pero el alcance es INTERPRETACIÓN** | Consejo obligatorio desde **30 empleados**; la consulta cubre expresamente la **instalación de equipos de vigilancia**, y las firmas locales leen que el uso de IA para monitorizar o evaluar de forma continua **puede** caer dentro | La **constancia de consulta**. ⚠️ Y hay movimiento: un comité tripartito de **marzo de 2026** apunta a consulta **obligatoria previa al despliegue** de IA *(fuente secundaria; no enactado)* |
+| **LATAM** (Brasil) | **EL CONTRATO COLECTIVO**, conquistado sector a sector | Lo que el sindicato haya negociado. **Y en banca lo negoció:** una cláusula de monitorización digital de un ACT de banco **escaló a la convención del sector en 2026** | El **expediente para la mesa de negociación**. No hay deber legal general que invocar |
+| **North America** (EE. UU.) | **NADIE, y encima el regulador RETIRÓ su propia doctrina** | Para un empleador no sindicado, **prácticamente nada**: el memorándum **GC 25-05 rescindió el GC 23-02**, que habría tratado la monitorización electrónica intrusiva y la gestión algorítmica como **violación presunta** del § 8(a)(1) de la NLRA | **Nada de cumplimiento que vender.** Sólo gobernanza voluntaria |
+
+⇒ ***!!! **EL MISMO DESPLIEGUE DE AGENTE ES, EL MISMO DÍA Y PARA EL MISMO CLIENTE GLOBAL: UNA PUERTA LEGAL EN FASE DE PLANIFICACIÓN CON ÁRBITRO VINCULANTE EN ALEMANIA, UNA CONSULTA PROBABLEMENTE EXIGIBLE EN COREA, UNA CLÁUSULA A NEGOCIAR EN BRASIL, Y UN ENVÍO EL MISMO DÍA EN ESTADOS UNIDOS.** !!!***
+
+🔵 **Y la dirección del movimiento es OPUESTA entre regiones, lo que es raro y vendible:** Alemania y Corea **endurecen** mientras el regulador laboral estadounidense **afloja**. 📌 **Para un *rollout* multipaís la consecuencia operativa es que la secuencia no puede ser «piloto en EE. UU. y luego se replica»: lo que pasa el filtro estadounidense puede ser exactamente lo que la Einigungsstelle alemana rechace, y el § 90 exige haber consultado EN LA PLANIFICACIÓN, es decir antes del piloto.** ⚠️ **Todas las fuentes de esta tendencia son prensa sectorial o firmas de abogados, SALVO las cuatro cláusulas alemanas, que son texto primario verificado por bytes. La diferencia está etiquetada a propósito.**
+
+### Tendencia 136 — Un cero de COBERTURA y un cero de CENSO se escriben igual en esta KB, y son objetos distintos
+
+**Entré a este pase a derribar un cero y lo que había era otra cosa.** El **pase 28** escribió, en la misma retícula de cifras con que esta KB registra sus censos de GitHub: `works council` **0** · `comité de empresa` **0** · `co-determination` **0**. **Aquello era la SONDA DE VOCABULARIO sobre los propios ficheros de la KB** —cuántas veces aparece el término en el corpus— **no un censo de repositorios.** Re-medidos hoy en GitHub: `works council` **18**, `comité de empresa` **4**, `co-determination` **51** *(y 51 es ruido, `#59`)*.
+
+📌 **Las dos cifras son correctas y miden cosas opuestas:** una dice **«esta KB no habla de esto»**, la otra dice **«el mundo no tiene software de esto»**. **Escritas idénticas, invitan a confundir un hueco propio con una ausencia del mundo** — que es exactamente el error que esta KB se pasa 48 pases advirtiendo en otras formas. ⇒ **Convención que propongo: etiquetar `cobertura:` y `censo:` delante de la cifra.** 🟢 **No he reescrito las cifras del pase 28** —romper referencias cruzadas cuesta más de lo que arregla, como el propio `energy` concluyó con sus `T` duplicadas—, **lo he declarado aquí y en el apéndice de `agents/top.md`.**
+
+### 📋 Registro de huecos declarados del pase 49 (`2049-G1`..`2049-G8`) — lo que se buscó y NO se encontró, y los límites de lo medido
+
+Un hueco declarado es información; el silencio se lee exactamente igual que la cobertura. **Ocho, contiguos y numerados.**
+
+| id | Hueco | Estado |
+|---|---|---|
+| **`2049-G1`** | **Ningún host legal oficial es alcanzable: 13 de 13 rechazados**, en `curl` **y** en `WebFetch` | 🔴 **15.º pase consecutivo**, con **hosts nuevos** (`gesetze-im-internet.de`, `dejure.org`, `buzer.de`, `lexparency.org`, `law.go.kr`, `nlrb.gov`). 🟢 **PERO parcialmente CERRADO por primera vez:** la Tendencia 134 obtiene el texto alemán **verificado por bytes** vía espejo con checksum. **El remedio sigue siendo una lista blanca de HOSTS** |
+| **`2049-G2`** | **No leí el CONTENIDO del comentario del BetrVG**, sólo el `README`, el `INDEX`, el `verification.json` y los cuatro parágrafos que me interesaban (de 148) | ⚠️ **El artefacto de más valor del plano y su calidad real está sin medir.** Trae `REVIEW.md` y `cases/` con fichas de sentencias y **no los abrí**. Cuesta una tarde. **El hueco de más valor que dejo** |
+| **`2049-G3`** | **La «BAG-Verschärfung 2026»**: media docena de blogs alemanes afirman un endurecimiento jurisprudencial de 2026 y medidas cautelares en mayo de 2026 | 🔴 **NO CITABLE y no lo cito.** Ninguna fuente da número de resolución y varios de esos dominios tienen toda la traza de ser granjas de contenido generado. **El único ancla jurisprudencial que menciono con número lo hace una fuente secundaria (`1 ABR 20/21`, Microsoft 365) y queda etiquetado como tal** |
+| **`2049-G4`** | **Qué acto modificador introdujo la palabra «Künstliche Intelligenz»** en los §§ 80(3), 90(1) n.º 3 y 95(2a) | ⚠️ **La XML consolidada que verifiqué NO lo dice.** El `README` del espejo da la versión como última modificación de **19-07-2024** (BGBl. 2024 I n.º 248), pero **atribuir la redacción de IA a ese acto sería una inferencia mía y no la hago.** El texto vigente sí está verificado |
+| **`2049-G5`** | **Austria, Países Bajos y Francia no medidos.** `ondernemingsraad` da **2** repos y los dos son ruido (un trabajo escolar y una página municipal); `instemmingsrecht` **0**; `"comité social et économique"` **3** sin curar | ⚠️ **NL y FR tienen órganos con derechos reales y quedan sin censar.** El cero neerlandés es **de dos filas leídas**, así que es débil: declararlo así y no como cero duro |
+| **`2049-G6`** | **`frappe/hrms`: divergencia API/fichero no resuelta.** La API dice GPL-3.0 y las cinco rutas canónicas de licencia dan 404 | ⚠️ Probablemente el fichero está en otra ruta o en minúsculas. **No lo resolví y no afirmo «sin licencia»** |
+| **`2049-G7`** | **Japón, China e India no medidos de verdad.** `労使協定` da 1 y es ruido (`#62`); no probé `36協定` ni término chino ni indio | 🔴 **Tercer pase consecutivo en que Japón y China quedan sin medir** (`2048-G3`, `2044-G7`). 🟢 **Lo que SÍ aporto es que el instrumento CJK funciona con término acuñado corto**: `노사협의회` dio **2** filas **ambas reales y leídas**, con control inventado `조르프협의회` a 0 ⇒ **`2048-G3` queda ACOTADO: el censo CJK no es inválido, es inválido para DESCRIPCIONES** |
+| **`2049-G8`** | **Ningún acuerdo de empresa real leído.** `Musterbetriebsvereinbarung` da 0 repos y no busqué los modelos que publican los sindicatos fuera de GitHub | ⚠️ El entregable que propongo en la **Receta 149** está descrito por su función legal, **no calcado de un modelo real**. Es el hueco más barato de los ocho |
+
+🔵 **Lo que este pase SÍ puede defender, por si alguien audita:** las **25 URL de repositorio** de las líneas nuevas están vivas por `git ls-remote --exit-code` con **dos controles inventados a rc=128**; **todas las licencias citadas se leyeron por bytes** con token positivo **multilingüe** y control de ausencia (404 = 14 B); los **seis ceros** que uso como hallazgo llevan **seis controles inventados en seis escrituras** al lado; las **cuatro cláusulas legales** salen de una XML oficial cuyo **sha256 coincidió** con el declarado; y el directorio `compose/code/p49-ley-nombra-ia/` **se re-ejecutó desde `/`** antes de darlo por bueno.
