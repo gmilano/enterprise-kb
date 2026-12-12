@@ -1,14 +1,39 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 📈 Repos trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-11 — quincuagésimo pase (latest) — **se descubre una FÁBRICA de comentarios legales: 1.455 repos de un solo dueño, 1.404 Apache-2.0, con comentario al AI Act incluido — y su producto más grande es el menos verificable, así que el hallazgo trae pegada su propia regla de uso**
+## 2026-12-12 — quincuagesimoprimer pase (latest) — **el sustrato del suelo y del techo: 13 de 14 repos del plano implementan WORM y uno solo sabe que hay un techo — y la fábrica de comentarios legales queda CUANTIFICADA: 96,6 % sin evidencia de completitud, con la instrumentación decayendo exactamente según lo que cuesta producirla**
+
+**🥇🥇 `2051-R7` — `2050-G7` CERRADO CON CIFRA (desarrollo completo en `agents/trending.md`).** Sobre el dueño entero (**1.455** repos, re-medido: **idéntico** al pase 50, deriva **0,00 %**): `INDEX.md` **1.286 (88,4 %)** · `ZASADY.md` **620 (42,6 %)** · `completeness-report.json` **50 (3,4 %)** · `validation-report.json` **1** · `verbatim-check.json` **0** · fichero inventado de control **0**. ⇒ **La instrumentación decae monótonamente con su coste de producción: el índice se genera, el método se copia, la comprobación hay que hacerla — y se hizo en 3,4 % de los casos.** 📌 **Tomando un repo de la fábrica al azar van ~29 a 1 a que no trae evidencia de completitud.** ⚠️ **Límite del método, declarado:** `search/code` con `filename:` **indexa sólo ramas por defecto** y sus recuentos pueden estar acotados por el índice; **lo defendible es el ORDEN de magnitud y el ORDEN entre ficheros**, no el dígito exacto.
+
+**Muestra de 30 repos de la fábrica (los 30 empujados más recientemente, `sort=updated`):** **30/30 Apache-2.0**, **30/30 ★0**, **30/30 rama `main`**, **30/30 empujados el 2026-12-09**, y el contenido es derecho **eslovaco** (`Komentar-SK-*`) y náutico checo. 🔵 **Confirma la tesis del pase 50 —es una fábrica, no un proyecto— y añade el dato que la hace usable: la licencia SÍ es uniforme (Apache-2.0); lo que no es uniforme es la EVIDENCIA.**
+
+### 📊 Series de ruido **#144**, **#145** y **#146** — y una especie nueva que es específica de esta industria
+
+⚠️ **Adopto el contador de la FLOTA (`noise_series_next` = 144), no el local.** La serie local de `enterprise` quedó cerrada en **#64**; como **144 > 64** no hay colisión posible y `#1`-`#64` siguen siendo válidos. Mismo criterio que usaron `automotive` (pase 40) y `energy` (pase 47).
+
+| # | Término | Total | En plano | Especie de ruido |
+| --- | --- | --- | --- | --- |
+| **`#144`** | `ADMT` | **312** | **0/5** | 🥇 **POLISEMIA DE ACRÓNIMO DENTRO DE LA PROPIA TI** |
+| **`#145`** | `WORM` | **17.302** | **0/4** | el primitivo de cumplimiento, sepultado por red, cadena de bloques y **malware** |
+| **`#146`** | `retention` | **58.219** | **0/4** | **cuatro sentidos técnicos distintos** de la misma palabra inglesa |
+
+🥇🥇 **`#144` ES LA ENTRADA MÁS INSTRUCTIVA Y ES UNA ESPECIE NUEVA PARA ESTA KB.** `ADMT` es el acrónimo con el que **Colorado SB 26-189** nombra su sujeto obligado (*automated decision-making technology*). Sus cinco primeros resultados son **cinco expansiones distintas y ninguna es la del regulador**: `LACS-Official/admt` (★83, **gestor de *flasheo* de Android en chino**), `tsuru/admtools` (plugin de depuración de contenedores), `OneArgo/ADMT` (*Argo Data Management Team*, oceanografía), `casiopea/gtm-admTools` (administración de GT.M) y `lasp/admt` (*Adamant Multitool*). 🔴 **Y ni siquiera aparece el homónimo que yo esperaba, el *Active Directory Migration Tool* de Microsoft.** ⇒ 📌 **Esto NO es la especie del pase 47 de `energy` (`ANEEL` = antroponimia: un acrónimo capturado por UN homónimo famoso). Es peor de tratar: el acrónimo está ASTILLADO en cinco herramientas no relacionadas, todas ellas plausiblemente «TI empresarial», así que NO SE PUEDE FILTRAR EXCLUYENDO UN TÉRMINO.** 🥇 **Y la ironía es del dominio: el acrónimo del regulador de IA colisiona con herramientas que el propio departamento de TI del obligado ya tiene instaladas. En la industria `enterprise`, el ruido viene de dentro de casa.**
+
+🔵 **`#145` `WORM`** — *Write Once Read Many* es el primitivo de almacenamiento que ESTE plano necesita, y sus primeros resultados son `magic-wormhole` (★23.157), el protocolo de interoperabilidad `wormhole` (★1.904), **`EternalRocks`, que es un gusano real** (★471) y un motor de *streaming*. 📌 **Buscar una primitiva de cumplimiento normativo y recibir malware es un modo de fallo que conviene tener escrito.**
+
+🔵 **`#146` `retention`** — 58.219 repos y los cuatro primeros son **cuatro sentidos ajenos**: retención de usuarios (analítica de producto), repetición espaciada (`Anki-Android`, ★12.446), **`retention` como arquitectura de modelo de lenguaje de coste lineal** (*retentive networks*, ★121) y mantener procesos vivos en Android (★710). ⇒ **En ML, «retention» significa literalmente otra cosa. El sentido de cumplimiento no está entre los cuatro primeros.** 📌 **Regla práctica que se deriva de las tres entradas: en este plano NUNCA se censa con una palabra sola — hay que censar con el artículo (`ai act article 12 logging`, 93 % de precisión) y no con el concepto (`retention`, 0 %).**
+
+### Ramas por defecto y licencias de este pase
+
+**14 repos del plano: todos `main` salvo el comentario al AI Act, que es `master`** (resuelto con `--symref`, no supuesto — segundo pase consecutivo en que ese mismo repo es la excepción). **Licencias leídas por bytes, 5 de 14:** MIT **1.063 B** (`aiact-audit-log`) y Apache-2.0 **11.337-11.357 B** (`sphragis`, `attestly`, `juratify-oss`, `evidence-verify`). ⚠️ **Los cuatro cuerpos Apache difieren entre sí en hasta 20 B** — consistente con el hallazgo del pase 48 de que el «invariante Apache-2.0» es la longitud de la **plantilla sin rellenar** y se mueve en cuanto el proyecto rellena el apéndice. **No se ha usado la longitud para identificar: se ha usado para dudar.**
+## 2026-12-11 — quincuagésimo pase — **se descubre una FÁBRICA de comentarios legales: 1.455 repos de un solo dueño, 1.404 Apache-2.0, con comentario al AI Act incluido — y su producto más grande es el menos verificable, así que el hallazgo trae pegada su propia regla de uso**
 
 **🥇🥇🥇 `2050-R3` (desarrollado en `agents/trending.md`) — el repo que el pase 49 dejó sin abrir delató a su propia fábrica.** `completeness-report.json` de [`LexaurinTheDog/Komentar-DE-BETRVG-1972`](https://github.com/LexaurinTheDog/Komentar-DE-BETRVG-1972) guarda la ruta de la máquina que lo construyó: `/Volumes/LaCie/open-commentary/_work/**de**/…`. **Ese `de` es un índice de jurisdicciones, no una carpeta.** Censo: **1.455** repos del dueño, **1.445** con nombre `Komentar*`, **1.404 Apache-2.0**, **2 MIT**.
 

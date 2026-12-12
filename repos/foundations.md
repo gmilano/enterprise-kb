@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 🏗️ Repos fundacionales — Enterprise
@@ -5210,3 +5210,33 @@ Este plano no necesita un sustrato de **cómputo**: necesita un sustrato de **te
 ### Ramas por defecto de este pase
 
 **7 de 8 son `main`; `Komentar-AIA-2024-1689` es `master`.** Resuelto con `--symref`, no supuesto.
+
+## Puerta 25 — el sustrato del suelo y del techo (quincuagesimoprimer pase, 2026-12-12) — **NUEVE filas reales y 120.627★, y el reparto vuelve a ser el del pase 49: el sustrato de las DOS mitades está completo, maduro y mayoritariamente permisivo, y lo que no existe es la LIGADURA entre la mitad técnica y la cifra legal**
+
+**El sustrato de esta puerta no hay que construirlo: está construido dos veces.** La mitad del **SUELO** (registros verificables, inmutables, encadenados) y la mitad del **TECHO** (detección y redacción de dato personal) tienen cada una proyectos de primer orden con años de rodaje. **Ninguno de los nueve nombra una norma ni un plazo.**
+
+| Repo | Licencia | ★ | Último empuje | Rama | Mitad | Para qué sirve en este plano |
+| --- | --- | --- | --- | --- | --- | --- |
+| [`grafana/loki`](https://github.com/grafana/loki) | **AGPL-3.0** 🔴 | **29.644** | 2026-12-12 | `main` | SUELO | Agregación de *logs* a escala. 🔴 **AGPL: si el entregable es un servicio, la licencia alcanza a los usuarios por red. Techo de licencia de esta fila** |
+| [`getsops/sops`](https://github.com/getsops/sops) | **MPL-2.0** | **24.023** | 2026-12-11 | `main` | TECHO | Cifrado por campo de ficheros estructurados: el camino para que el objeto conservado **no contenga** el dato en claro |
+| [`vectordotdev/vector`](https://github.com/vectordotdev/vector) | **MPL-2.0** | **23.160** | 2026-12-12 | `master` | **AMBAS** | Tubería de observabilidad: **enruta, transforma y redacta en tránsito**. El sitio natural donde implementar «suelo para unos campos, techo para otros» |
+| [`data-privacy-stack/presidio`](https://github.com/data-privacy-stack/presidio) | **MIT** | **12.282** | 2026-12-07 | `main` | **TECHO** | 🥇 **La pieza clave del techo y es MIT:** detección, redacción, enmascarado y anonimización de PII. Es lo que hace realizable el `pii.hashInputs` de `2051-R4` a escala |
+| [`openbao/openbao`](https://github.com/openbao/openbao) | **MPL-2.0** | **9.579** | 2026-12-11 | `main` | TECHO | Gestión de secretos y claves: la bóveda que guarda la clave con la que el *hash* es reversible, o no lo es |
+| [`codenotary/immudb`](https://github.com/codenotary/immudb) | `NOASSERTION` ⚠️ | **9.064** | 2026-12-08 | `master` | SUELO | Base de datos **inmutable** de confianza cero. ⚠️ **Licencia sin resolver por la API: comprobar por bytes antes de proponerla** |
+| [`open-telemetry/opentelemetry-collector`](https://github.com/open-telemetry/opentelemetry-collector) | **Apache-2.0** | **7.863** | 2026-12-11 | `main` | **AMBAS** | El colector estándar: sus *processors* son el punto de inserción tanto del encadenado como de la redacción |
+| [`google/trillian`](https://github.com/google/trillian) | **Apache-2.0** | **3.768** | 2026-12-08 | `master` | SUELO | Almacén **criptográficamente verificable** de propósito general. El suelo «de verdad»: no sólo *append-only*, **demostrable** |
+| [`sigstore/rekor`](https://github.com/sigstore/rekor) | **Apache-2.0** | **1.245** | 2026-12-11 | `main` | SUELO | Registro de transparencia en producción construido sobre esa idea: el modelo de referencia de un log público verificable |
+
+**Total: 120.627★. Licencias: 3 Apache-2.0, 3 MPL-2.0, 1 MIT, 1 AGPL-3.0, 1 sin resolver.** Los 9 verificados vivos con `git ls-remote --exit-code`.
+
+### 🥇 El hallazgo del sustrato: 120.627★ de capacidad y CERO cifras legales
+
+**Ninguno de los nueve menciona el art. 19, ni los seis meses, ni los 5 años coreanos, ni los 3 años de Colorado.** Son motores sin velocímetro: hacen *append-only* y hacen redacción, y **no saben hasta cuándo ni por qué.** ⇒ 📌 **Tercer pase consecutivo de esta KB con la misma forma (`2048`: inventario sin contrato; `2050`: detector de deriva sin perímetro pactado; `2051`: motor de retención sin plazo). La forma ya es un patrón de tres y merece nombre: EL SUSTRATO TRAE LA CAPACIDAD Y NUNCA TRAE LA CIFRA.** La cifra vive en la ley, y ligar las dos cosas es trabajo de días — es la **Receta 161**.
+
+### 🔴 El techo de licencia de este plano, dicho con precisión
+
+**El repo más estrellado del sustrato es el único copyleft fuerte.** `loki` (29.644★) es **AGPL-3.0**: para un entregable que sea **servicio**, la obligación alcanza a los usuarios por red. ⇒ **Ruta permisiva completa y medida, sin tocar AGPL:** `opentelemetry-collector` (Apache-2.0) para captar → `vector` (MPL-2.0) para enrutar y redactar en tránsito → `presidio` (**MIT**) para detectar PII → `trillian` o `rekor` (Apache-2.0) para el suelo verificable → `aiact-audit-log` (**MIT**) para la cifra legal y el detector de conflicto. 🔵 **MPL-2.0 es copyleft de fichero, no de obra: obliga a publicar los ficheros modificados, no el producto. Para un estudio es aceptable y conviene decirlo en la propuesta en vez de evitar la pieza.**
+
+### ⚠️ Deriva de *handles*, medida sin buscarla — y confirma el pase 49
+
+**`microsoft/presidio` está MUERTO**: devuelve `422 Validation Failed` en `search/repositories` y no resuelve. El proyecto vive hoy en **[`data-privacy-stack/presidio`](https://github.com/data-privacy-stack/presidio)**, MIT, 12.282★, empujado el 2026-12-07. 🔴 **Era un handle de MI memoria, no de esta KB, y falló — exactamente el patrón que el pase 49 midió («mis propios handles de memoria fallan al TRIPLE que los curados por la KB»). Tercera confirmación, y esta vez sobre un proyecto de 12 k estrellas, no sobre uno marginal.** 📌 **Ningún handle recordado entra en una tabla sin `ls-remote`. El de Microsoft habría pasado cualquier revisión humana por plausibilidad.**

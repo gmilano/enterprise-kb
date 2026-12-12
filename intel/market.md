@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 🗺️ Mapa de mercado — Enterprise
@@ -1680,6 +1680,18 @@ Ninguna de las dos magnitudes es descubrible desde el equipo. Por eso **`ISO/IEC
 📌 **Oportunidad:** el entregable vendible es la **cláusula de control de cambios** (Receta 155) en la mesa de negociación, no una herramienta de cumplimiento. **En EEUU el comprador del artefacto puede ser el sindicato tanto como el empleador** — es la única región medida donde ambos lados contratan asesoría externa para esto.
 
 🔴 **Canadá: QUINTO pase consecutivo sin medir** (`2048-G5`). **En este pase «North America» significa EEUU, y se dice en vez de agregarse.**
+
+### 🔵 El deber de conservar frente al de borrar — North America (added 2026-12-12, pase 51)
+
+**Suelo de 3 años, y sobre el objeto que el pase 50 declaró sin hogar jurídico.** **Colorado SB 26-189**, firmada el **14 de mayo de 2026**, en vigor el **1 de enero de 2027**, impone a desarrolladores y *deployers* de **ADMT** (*automated decision-making technology*) una **retención de 3 años** de registros que incluyen expresamente **identificadores de versión del modelo, *change logs* y documentación de modificaciones materiales**.
+
+🥇 **Eso ACOTA el hallazgo central del pase 50 sin falsarlo.** El pase 50 concluyó que el deber de **advertir el cambio de modelo** no existe en ley en ninguna de las cuatro regiones; **sigue siendo cierto como deber de RE-PACTAR**. Pero en Norteamérica el cambio de modelo es **legalmente REGISTRABLE** aunque no sea legalmente **NEGOCIABLE** (`T143`). 📌 **La diferencia no es cosmética: convierte el objeto de la Puerta 24 en algo con deber de conservación, y por tanto en algo auditable.** Y el objeto es el **tercero** distinto de este plano: ni la traza europea ni el expediente coreano, sino **la historia del cambio**.
+
+⚠️ **Dos cautelas que no se ocultan:** SB 26-189 **derogó y sustituyó** a SB 24-205 (la ley «histórica» que muchas guías siguen citando con fecha de 30 de junio de 2026 — están desactualizadas), y un **tribunal federal suspendió la ejecución el 27 de abril de 2026**, suspensión que según lectura de despacho alcanza también a la legislación sucesora ⇒ **ejecución práctica improbable antes de finales de 2027**. 🔵 **Comercialmente eso no anula la venta: la obligación de retención es de TRES AÑOS hacia atrás, así que quien empiece a registrar tarde no puede recuperar el histórico. El argumento es «empieza ahora porque este dato no se puede reconstruir», no «te van a multar».**
+
+**Oportunidad.** `colorado ai act` **28** repos · `ADMT records retention` **0** · control inventado **0**. ⇒ **Hay 48 veces menos código abierto que para la UE y CERO para el objeto concreto.** Punto de partida: ninguno de los 19 artefactos del plano menciona Colorado, y el único con tabla sectorial la tiene en marco europeo/británico. **Es construcción.**
+
+🔴 **Canadá: SEXTO pase consecutivo sin medir** (`2048-G5` sigue abierto). **«Norteamérica» en este pase significa EEUU, y en concreto UN ESTADO.** No se agrega para disimularlo. **No hay marco federal estadounidense**: los legisladores estatales son los arquitectos primarios, y eso hace de este plano un problema de **colcha de retazos por estado**, no de norma única.
 
 ### EMEA
 
@@ -3465,6 +3477,18 @@ Y el resto: **Polonia** con medidas parciales en vigor; **Irlanda** notificó fo
 
 🔴 **Y lo que falta es el registro: no existe registro público de acuerdos de empresa en Alemania.** A diferencia de la Puerta 19 de `energy`, que tenía la *Einheitenzertifikate-Datenbank*, **esta puerta no es inspeccionable**: se activa por litigio o por *Einigungsstelle*. **La región con la mejor regla es la que menos permite comprobar si se cumple.**
 
+### 🔵 El deber de conservar frente al de borrar — EMEA (added 2026-12-12, pase 51)
+
+🥇 **La única región con el deber leído VERBATIM en texto auténtico, y el suelo MÁS SOMERO de los tres del mundo.** Art. **19(1)** (proveedores) y art. **26(6)** (*deployers*) del AI Act: los *logs* del art. 12(1) se conservan *«for a period appropriate to the intended purpose of the high-risk AI system, **of at least six months, unless provided otherwise in the applicable Union or national law, in particular in Union law on the protection of personal data**»*, **en la medida en que estén bajo su control**.
+
+🔴🔴 **EL HALLAZGO QUE REORDENA EL PLANO: el techo está escrito DENTRO del suelo.** El AI Act **se subordina al RGPD en la misma frase**. No hay colisión de normas que resolver: hay **una** regla con cláusula de cesión, y el que cede es el AI Act (`2051-R1`). ⇒ **Toda propuesta que venda «resolver el conflicto AI Act / RGPD» está vendiendo un problema que el legislador ya resolvió.** El conflicto real es técnico: **`S3 Object Lock` en modo `COMPLIANCE` no cede ante nadie, ni ante la cuenta raíz**, así que una supresión del art. 17 RGPD **no se satisface borrando** — y **Object Lock sólo se habilita al CREAR el *bucket***, nunca después (`2051-R2`).
+
+🥇 **Y la puerta sectorial que casi nadie cita, el art. 19(2):** los proveedores **que sean entidades financieras** sujetas a gobernanza interna del derecho financiero de la Unión conservan los *logs* **como parte de la documentación del derecho financiero sectorial** (el art. 26(6)-II dice lo mismo para *deployers*). ⇒ **Para un banco el plazo NO es seis meses: es el de MiFID II. El AI Act no fija el plazo de la mitad del mercado empresarial regulado — lo delega.**
+
+**Oportunidad, y es la única billable hoy en este plano.** `eu ai act compliance` **1.356** repos y la capa del deber **poblada por primera vez en esta KB** (`ai act article 12 logging` **14**, precisión 93 %). **Existe exactamente UN repositorio en el mundo que implementa la intersección suelo+techo con cita normativa de ambos lados**, y es **MIT**: [`systima-ai/aiact-audit-log`](https://github.com/systima-ai/aiact-audit-log) (★9, licencia 1.063 B leída por bytes), con `retention.minimumDays: 180` citado al art. 19(1), `pii.hashInputs` citado al art. 5(1)(c) RGPD, y un *health check* (`lifecycle_policy_exists`) **que falla cuando el techo configurado perfora el suelo legal**. 🔴 **Fijar `>=0.2.0`: las versiones anteriores aceptaban `objectLock` y NUNCA lo aplicaban** (`2051-R10`) — un informe verde sin protección es el peor estado de este plano.
+
+⚠️ **Límites:** `eur-lex` sigue inalcanzable (**18 pases**) y el texto se ha leído a través de un comentario Apache-2.0 de ★2 **sin informe de completitud** (`2051-G2`); la frase operativa **coincide literalmente** con la citada por fuentes secundarias de otra familia, lo que es corroboración y **no** custodia oficial. **La fecha de aplicación y el «Digital Omnibus» (aparece un 2 de diciembre de 2027 en fuente secundaria) NO se citan**: sigue valiendo la regla de esta KB de no citar fechas del AI Act. **Las filas sectoriales no generales** (MiFID II 7 años, sanidad 10, empleo 3) **son recomendación de un repo, no derecho verificado** (`2051-G3`).
+
 ### APAC
 
 - **Regulatory shape: diverging, and binding in several markets.** South Korea's **AI Basic
@@ -5111,6 +5135,18 @@ Lo que sí se ubicó, todo de grado secundario y **todo del eje de IA, no del ej
 🔵 **Japón, medido por primera vez en cuatro pases:** JILPT nº 299 (marzo 2026) estudia dos empresas y **en una de las dos no hubo consulta alguna** al introducir IA generativa. ⚠️ **n=2: estudio de casos, no prevalencia.** **China e India siguen sin medir, cuarto pase consecutivo.**
 
 📌 **Oportunidad:** Corea es **el único sitio donde el entregable de la Receta 156 tiene comprador inmediato en ambos lados** — 69 empresas con obligación contractual de evaluación conjunta y **ningún artefacto abierto** que la soporte. ⚠️ No cito cláusula literal: es prensa especializada, no el texto del acuerdo.
+
+### 🔵 El deber de conservar frente al de borrar — APAC (added 2026-12-12, pase 51)
+
+🥇 **La región con el suelo MÁS PROFUNDO del mundo medido, y con la menor oferta abierta — 7 repos.** Corea: **Ley Marco de IA (Act No. 20676)**, en vigor el **22 de enero de 2026**, con **Decreto de Ejecución art. 27**: los operadores de **IA de alto impacto** conservan **5 años** la documentación de las medidas del **art. 34(1)** —plan de gestión de riesgos, plan de explicación, medidas de protección del usuario y supervisión humana—, **retención electrónica incluida**.
+
+🔴 **Y el objeto NO es el mismo que en Europa.** El art. 19 del AI Act conserva **la traza que emite la máquina**; el art. 27 coreano conserva **el expediente que escriben las personas**. ⇒ **Subir `retention.minimumDays` de 180 a 1.825 no produce el expediente coreano, porque ese objeto no lo escribe ninguna biblioteca de *logging*** (ver `T141`). **Es una obligación documental, no de observabilidad, y se vende a un comprador distinto.**
+
+**Singapur:** cinco años de conservación de libros por la **Securities and Futures Act** para titulares de licencia de servicios de mercados de capitales, **pero NO es específico de IA** — aplica el deber general; y la guía de riesgos de IA de **MAS seguía en consulta no cerrada en agosto de 2026**.
+
+**Oportunidad.** `korea ai basic act` → **7 repos** frente a **1.356** de `eu ai act compliance`: **194 a 1 contra la jurisdicción más estricta.** ⇒ 🥇 **No hay punto de partida abierto para Corea. Un *engagement* coreano es construcción desde cero, y eso debe cotizarse como construcción y no como integración** — es la lectura comercial más accionable del pase, y es exactamente la contraria a la que sugiere el recuento de estrellas.
+
+⚠️ **Límites de este bloque, dichos por su nombre:** el art. 27 y los 5 años vienen de **fuentes secundarias concordantes**, no de `law.go.kr`, y **hay discrepancia de fecha sin resolver** entre el 22-01-2026 (mayoría) y el 21-07-2026 (una fuente) para la entrada en vigor de las obligaciones de alto impacto (`2051-G4`). 🔴 **Japón, China e India: SIN MEDIR** (`2051-G5`); Japón no mejora respecto al estudio de n=2 del pase 50.
 
 ### LATAM
 
@@ -7066,6 +7102,16 @@ Diez, y se escriben porque **un hueco declarado es información y el silencio pa
 
 🔴 **Hueco honesto (`2050-G2`):** **no he consultado el `Mediador`.** El host está rechazado por la política de egreso de esta sesión, así que **no sé si es consultable por máquina**, y eso decide si la Receta 159 es un *scraper* o una negociación de acceso.
 
+### 🔵 El deber de conservar frente al de borrar — LATAM (added 2026-12-12, pase 51)
+
+**La única de las cuatro regiones SIN suelo, y el cero es de ley, no de medición.** Brasil **no tiene ley de IA vigente**: el **PL 2338/2023** pasó el Senado en diciembre de 2024 y **sigue en la Cámara de Diputados**, esperando informe del relator en comisión especial; el relator declaró el **24 de agosto de 2026** que la votación iría tras las elecciones de octubre, y las fuentes consultadas sitúan la vigencia realista en **2027-2029**. Lo que obliga hoy es la **LGPD**, cuyo precepto más cercano —**art. 20**, decisiones automatizadas— **no fija plazo de conservación alguno**. La autoridad pasa a llamarse **Agência** Nacional de Proteção de Dados en febrero de 2026.
+
+**Censo, con el instrumento sano:** `lgpd artigo 20 decisao automatizada` → **0 repos**; control inventado **0**; control positivo del plano `ai act article 12 logging` **14**. ⇒ **Es el único cero de este pase que es sano en los dos sentidos: no hay deber que programar, y no hay programa que lo haga.**
+
+**Oportunidad, dicha sin inflarla.** No hay deber que vender. Lo que hay es **ventana de anticipación**: un cliente brasileño con operación en la UE o en Corea ya está obligado **por esas** jurisdicciones, y la arquitectura que lo resuelva allí le sirve cuando el PL 2338 entre. 📌 **La venta en LATAM en este plano es extraterritorial, no doméstica — y eso cambia el interlocutor: no es *compliance* local, es la unidad que exporta.**
+
+⚠️ **Lo que NO se midió, y sostiene el cero:** **México y Chile sin medir** (`2051-G6`). **El cero regional está apoyado únicamente en Brasil.** 📌 **Y conviene decir una cosa más: en los pases 46 y 50 LATAM INVIRTIÓ el patrón regional y aportó la capacidad institucional que EMEA no tenía. Aquí no invierte nada. Lo registro porque la inversión se había convertido en una expectativa de esta KB, y confirmarla por inercia sería el error más fácil del pase.**
+
 ## Posicionamiento Globant
 
 - **Assets in hand.** Multi-year **Anthropic alliance (30 Jun 2026)** with Claude-powered
@@ -7476,3 +7522,7 @@ Registro completo y numerado en tabla al final de `intel/trends.md` (**`2050-G1`
 5. 🥇 **RE-MIDE ANTES DE CITAR, QUE ESTA VEZ SALIÓ A FAVOR DEL DATO PREVIO.** La autoauditoría de este pase (`P7`) intentó refutar los «5.031 repos» del pase 49 y obtuvo **5.007**, un **0,48 %** de desviación. ⚠️ **Pero con un solo día de intervalo la prueba es débil y así se declaró.** Objetivo para el 51: una cifra de esta KB con **más de dos pases** sin re-medirse.
 
 **También abierto y barato:** `2050-G1` (leer un acuerdo real), `2050-G3` (la guía de Bitkom, que sostiene media T124), `2050-G6` (NL/FR/AT), `2050-G5` (China e India, cuarto pase). **Y FLEET-WIDE, SIN TOCAR EN DIECISIETE PASES: el informe FINOS/Linux Foundation 2026.**
+
+### 📊 Sobre sellado del pase 51 — resumen de una página (puntuación completa en `agents/trending.md`)
+
+**`compose/predictions_pase51.md`, 5.090 B / `6d11b932b504`, sellado a las `04:34:22Z` ANTES de la primera búsqueda: 2 aciertos (`P7a`, `P7b`, `P8`), 2 parciales (`P4`, `P6`) y 4 fallos (`P1`, `P2`, `P3`, `P5`).** 🔴 **Lo que importa no es el marcador sino que los cuatro fallos van EN LA MISMA DIRECCIÓN: las cuatro eran predicciones de cero o de escasez, y las cuatro fallaron por exceso.** Subestimé sistemáticamente cuánto de este plano ya existe. ⇒ 🥇 **No es mala suerte: es un prior mal calibrado, heredado de las Puertas 17-24, donde la capa del deber estaba vacía porque el deber era PRIVADO (un contrato). La condición que separa los dos casos queda escrita en `2051-R3`: la capa del deber se puebla cuando el deber es PÚBLICO Y NUMÉRICO, porque una cifra cabe en un campo de configuración y un «vuelve a pactar» no cabe en ninguno.** 📌 **Y por TERCER pase consecutivo en la flota, la cláusula de inmedibilidad (`P6`) es la predicción que más paga, incluso con su mecanismo falsado: acertó el ENTREGABLE (una matriz de quién conserva qué) habiéndose equivocado sobre la razón. Debe seguir siendo obligatoria en todos los sobres.**

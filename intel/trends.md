@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 📡 Tendencias — Enterprise
@@ -4594,3 +4594,81 @@ Las cláusulas existen y son concretas: la **CCT nacional de banca** incorporó 
 | **`2050-G8`** | **El informe FINOS/Linux Foundation 2026, sin tocar en DIECISIETE pases** de toda la flota. |
 
 ⛔ **NO CITABLE, declarado en vez de promediado:** (a) **toda cifra de adopción** de este plano, que es de consultora o patrocinada (TechRepublic patrocinado, Veeam, Lenovo, WWT); (b) **las cláusulas coreanas y brasileñas en su texto literal** — se conoce su contenido por prensa sindical y especializada, **no por el documento**; (c) **las pautas de Sindpd-SP y Sinttec como derecho vigente**: son **propuestas de negociación**; (d) **la prevalencia japonesa**, que es un estudio de **dos** casos; (e) **cualquier afirmación sobre la calidad de los 1.453 repos no medidos** de la fábrica. 🔵 **Lo que SÍ es defendible: el art. 26(7) y el § 77 en su texto primario con hash coincidente, los censos con control inventado y control positivo medido, las licencias leídas por bytes, y las 148 unidades del comentario contadas una por una.**
+
+## Puerta 25 — tendencias del deber de CONSERVAR frente al deber de BORRAR (quincuagesimoprimer pase, 2026-12-12)
+
+### T137 — Global: 🥇🥇🥇 LA LEY NO SE CONTRADICE CONSIGO MISMA — EL AI ACT SE SUBORDINA AL RGPD EN LA MISMA FRASE, Y ESO TUMBA LA PREMISA DEL PLANO
+
+Leído **verbatim** el art. 19(1) y el art. 26(6) del AI Act en su **texto inglés auténtico** (`2051-R1`), la cláusula de conservación dice: *«the logs shall be kept for a period appropriate to the intended purpose of the high-risk AI system, **of at least six months, unless provided otherwise in the applicable Union or national law, in particular in Union law on the protection of personal data**»*. 🔴 **El techo está escrito DENTRO del suelo.** No hay colisión de normas: hay **una** regla con cláusula de cesión incorporada, y el que cede es el AI Act. ⇒ **La premisa que da nombre a esta puerta —«un deber te obliga a conservar lo que otro te obliga a borrar»— es FALSA SOBRE EL TEXTO**, y lo es tanto en mi propio sobre sellado como en la literatura de cumplimiento que la repite. 📌 **Esta es la primera vez en veinticinco puertas que el hallazgo consiste en DESMONTAR el plano en lugar de medirlo.**
+
+### T138 — Global: 🥇🥇🥇 EL CONFLICTO EXISTE, PERO NO ES ENTRE DOS NORMAS: ES ENTRE UNA NORMA Y UNA PRIMITIVA DE ALMACENAMIENTO
+
+Si la ley cede, ¿de dónde sale el conflicto que todo el mundo describe? **De la tecnología.** `S3 Object Lock` en modo `COMPLIANCE` **no cede ante nadie, ni ante la cuenta raíz**, hasta la fecha de retención. ⇒ Una petición de supresión del art. 17 RGPD **no se puede satisfacer borrando el objeto**. 🥇 **La norma es flexible y la primitiva es absoluta: el conflicto es un artefacto de implementación, no de derecho.** Y es **irreversible en los dos sentidos**, porque Object Lock **sólo se puede habilitar al CREAR el *bucket***, nunca después. 📌 **Consecuencia comercial, y es la de más valor del pase: la decisión que determina si el cliente podrá cumplir el art. 17 se toma UNA VEZ, al crear el *bucket*, y hoy la toma un ingeniero sin saber que es una decisión jurídica.** Las dos únicas salidas documentadas: *hashear* entradas y salidas para que el objeto bloqueado no contenga dato personal, o usar modo `GOVERNANCE`, donde un principal privilegiado puede borrar **y ese borrado queda auditado**.
+
+### T139 — Global: 🥇🥇 PRIMERA PUERTA DE ESTA KB CON LA CAPA DEL DEBER **POBLADA**, Y LA LEY QUE EXPLICA POR QUÉ
+
+`ai act article 12 logging` → **14 repos, 13 de ellos en plano (precisión 13/14 ≈ 93 %, leídos uno a uno)**. Control positivo `audit log` **26.306**; control inventado **0**. 🔴 **Las Puertas 22, 23 y 24 dieron CERO en la capa del deber. Ésta da catorce.** ⇒ **LA META-LEY DEL PASE, contrastada contra la propia historia de esta KB: la capa del deber está VACÍA cuando el deber es PRIVADO (un contrato — Puertas 22, 23, 24) y POBLADA cuando el deber es PÚBLICO Y NUMÉRICO (una ley con una cifra — Puerta 25).** El mecanismo es banal y por eso fiable: **`180` es un número que cabe en un campo de configuración; «volver a pactar cuando cambie el modelo» no cabe en ninguno.** ⚠️ **Pero la capa es RECIÉN NACIDA: todo el plano vive entre ★0 y ★9, con una sola excepción (`el1ght/aulite`, ★221).**
+
+### T140 — Global: 🥇🥇 EXISTE EXACTAMENTE **UN** REPOSITORIO EN EL MUNDO QUE IMPLEMENTA LA INTERSECCIÓN, Y ES MIT
+
+[`systima-ai/aiact-audit-log`](https://github.com/systima-ai/aiact-audit-log) (**MIT**, licencia leída por bytes: **1.063 B**, ★9): `retention.minimumDays: 180` **citado a «Article 19(1) floor»**, y `pii.hashInputs`/`pii.hashOutputs` **citado a «GDPR Article 5(1)(c) data minimisation»**. 🥇 **Y trae lo que ninguno de los otros trece tiene: un detector de conflicto suelo-techo.** El *health check* `lifecycle_policy_exists` **falla cuando la regla de ciclo de vida expira los objetos ANTES de `retention.minimumDays`** — es decir, comprueba que el techo que tú mismo has configurado no perfore el suelo legal. 📌 **De los 14 artefactos del plano, 13 implementan el SUELO (append-only, *hash-chain*, *tamper-evident*, WORM) y uno solo sabe que hay un techo.** ⚠️ Un segundo repo, [`sphragis-oss/sphragis`](https://github.com/sphragis-oss/sphragis) (**Apache-2.0**, 11.357 B, ★9), enuncia la tensión **literalmente** —*«The EU AI Act and GDPR pull you two ways at once»*— y es el más fuerte del plano en el lado del techo (19 marcas de redacción/minimización), **pero NO conoce el plazo: cero menciones de los seis meses, del art. 19 o del 26(6).** ⇒ **El que sabe de suelo no sabe de techo y el que sabe de techo no sabe de plazo. La intersección completa es uno de catorce.**
+
+### T141 — Global: 🥇🥇 LOS TRES SUELOS DEL MUNDO NO SON COMPARABLES, PORQUE CADA UNO GOBIERNA UN **OBJETO DISTINTO**
+
+| Región | Suelo | Instrumento | **Objeto que conserva** |
+| --- | --- | --- | --- |
+| **EMEA** | **6 meses** (180 d) | AI Act art. 19(1) / 26(6) | **la traza de ejecución** — los *logs* que la máquina emite sola |
+| **North America** | **3 años** (1.095 d) | Colorado SB 26-189 | **la historia del cambio** — identificadores de versión, *change logs*, modificaciones materiales |
+| **APAC** | **5 años** (1.825 d) | Corea, Decreto de Ejecución art. 27 | **el expediente de gobernanza** — la documentación de las medidas del art. 34(1) |
+| **LATAM** | — | ninguno vigente | — |
+
+🔴 **El error que este plano invita a cometer, y que yo mismo iba a cometer: creer que el problema se arregla subiendo `minimumDays` de 180 a 1.825.** No se arregla. **Subir el número no produce el expediente coreano ni el *change log* de Colorado, porque esos objetos NO LOS ESCRIBE NUNCA una biblioteca de *logging*.** ⇒ **El entregable del plano es una MATRIZ DE TRES OBJETOS, no un número de retención** — y el único repo que implementa la intersección tiene campo para **uno** de los tres. 📌 **Es la tercera vez en la flota que «el mismo deber en cuatro regiones» resulta ser cuatro deberes distintos; es la primera en que la diferencia está en el OBJETO y no en el plazo ni en el sujeto.**
+
+### T142 — Global: 🥇 LA OFERTA ABIERTA SIGUE A LA REGULACIÓN MÁS **RUIDOSA**, NO A LA MÁS **ESTRICTA** — 194 A 1
+
+`eu ai act compliance` **1.356** repos · `colorado ai act` **28** · `korea ai basic act` **7** · `ADMT records retention` **0** · `lgpd artigo 20 decisao automatizada` **0** · control inventado **0**. ⇒ **La región con el suelo MÁS PROFUNDO (Corea, 5 años) tiene 194 veces menos código abierto que la del suelo MÁS SOMERO (UE, 6 meses).** 📌 **La oferta abierta no mide severidad: mide volumen de conversación.** 🔵 **Lectura comercial directa: un *engagement* coreano o de Colorado no tiene punto de partida abierto, y ahí es donde un estudio aporta más — exactamente lo contrario de lo que sugiere el recuento de estrellas.** ⚠️ Contrasta y **acota** la ley del pase 47 de `energy` («la capa abierta sigue a quien puede LEER el corpus»): aquí no hay corpus que leer, y lo que la predice es la **saliencia**.
+
+### T143 — North America: COLORADO **ACOTA** EL HALLAZGO CENTRAL DEL PASE 50, SIN FALSARLO
+
+El pase 50 concluyó que el deber de **advertir el cambio de modelo** no existe en la ley de ninguna de las cuatro regiones. **Sigue siendo cierto como deber de RE-PACTAR.** Pero Colorado **SB 26-189** (firmada el **14 de mayo de 2026**, en vigor **1 de enero de 2027**) impone a desarrolladores y *deployers* de ADMT una **retención de 3 años** que incluye expresamente **identificadores de versión del modelo, *change logs* y documentación de modificaciones materiales**. ⇒ **El cambio de modelo es legalmente REGISTRABLE en Norteamérica aunque no sea legalmente NEGOCIABLE.** 📌 **La diferencia no es cosmética: convierte el objeto de la Puerta 24, que el pase 50 declaró sin hogar jurídico, en un objeto con deber de conservación — y por tanto en algo auditable.** ⚠️ **Con dos cautelas que no oculto:** la ley **derogó y sustituyó** a SB 24-205, y un tribunal federal **suspendió la ejecución el 27 de abril de 2026**, suspensión que según fuente de despacho alcanza también a la legislación sucesora ⇒ **ejecución práctica improbable antes de finales de 2027.** 🔴 **Canadá: SEXTO pase consecutivo sin medir** (`2048-G5`). «Norteamérica» aquí significa **EEUU, y en concreto un estado**.
+
+### T144 — EMEA: EL AI ACT YA TRAE SU PROPIA PUERTA SECTORIAL, Y ESTABA EN EL APARTADO 2 QUE NADIE CITA
+
+El art. 19(**2**), leído verbatim: los proveedores **que sean entidades financieras** sujetas a requisitos de gobernanza interna del derecho financiero de la Unión **conservan los *logs* como parte de la documentación del derecho financiero sectorial**. El art. 26(6), párrafo segundo, dice lo mismo para los *deployers*. ⇒ **Para un banco, el plazo del AI Act no es seis meses: es el que diga MiFID II, y el único repo del plano lo tabula en 2.555 días (7 años).** 📌 **El AI Act no fija el plazo de la mitad del mercado empresarial regulado: lo delega.** 🔵 La tabla sectorial de ese repo —general 180, financiero 2.555 (MiFID II), sanitario 3.650, empleo 1.095 (plazos de prescripción ante tribunales)— **es el artefacto más reutilizable del pase**, y es MIT. ⚠️ **Es una recomendación de un repo de ★9, no una fuente normativa: las tres filas no generales no están verificadas contra texto primario** (`2051-G3`).
+
+### T145 — APAC: COREA VUELVE A SER EL CONTRAEJEMPLO, DOS PASES SEGUIDOS, Y YA NO ES CASUALIDAD
+
+**Ley Marco de IA (Act No. 20676), en vigor el 22 de enero de 2026**, con **Decreto de Ejecución art. 27**: los operadores de IA de alto impacto **conservan 5 años** la documentación de las medidas del **art. 34(1)** (plan de gestión de riesgos, plan de explicación, medidas de protección del usuario, supervisión humana), **retención electrónica incluida**. 🔴 **El pase 50 predijo que APAC no produciría nada y falló por el acuerdo sectorial del metal; el pase 51 predijo lo mismo y ha fallado por la Ley Marco. Dos pases, dos fallos, el mismo país.** ⇒ 📌 **REGLA PARA LA FLOTA: deja de sellar «APAC no tendrá instrumento». Corea legisla IA antes que casi nadie y esta KB lo ha descubierto dos veces por la vía de equivocarse.** ⚠️ **Discrepancias que registro en vez de promediar:** la mayoría de fuentes datan las obligaciones el **22-01-2026** y una las lleva al **21-07-2026**; la numeración del deber se cita como art. 27 del Decreto pero **no la he verificado contra `law.go.kr`** (`2051-G4`). 🔵 **Singapur: 5 años por la Securities and Futures Act, pero NO es específico de IA**, y la guía de MAS seguía en consulta no cerrada en agosto de 2026. 🔴 **Japón, China e India: sin medir** (`2051-G5`).
+
+### T146 — LATAM: CUARTA REGIÓN SIN SUELO, Y ESTA VEZ EL CERO ES DE LEY, NO DE MEDICIÓN
+
+**Brasil no tiene ley de IA vigente.** **PL 2338/2023** pasó el Senado en diciembre de 2024 y **sigue en la Cámara de Diputados**, esperando el informe del relator en comisión especial; el relator (dip. Aguinaldo Ribeiro) dijo el **24 de agosto de 2026** que la votación llegaría tras las elecciones de octubre, y las fuentes sitúan la vigencia realista en **2027-2029**. Lo que obliga hoy es la **LGPD**, y el precepto más cercano es el **art. 20** (decisiones automatizadas), que **no fija plazo de conservación**. La **ANPD** pasa a llamarse *Agência* Nacional de Proteção de Dados en febrero de 2026. **Censo: `lgpd artigo 20 decisao automatizada` = 0 repos.** ⇒ **Es el único cero del pase que es sano en los dos sentidos: no hay deber que programar y no hay programa que lo haga.** ⚠️ **México, Chile: sin medir** (`2051-G6`). 📌 **A diferencia del pase 50 —donde LATAM aportó la capacidad institucional que EMEA no tenía— aquí LATAM no invierte nada: no hay instrumento. Lo digo porque la inversión se había vuelto una expectativa de esta KB y conviene no confirmarla por inercia.**
+
+### 📋 Registro de huecos declarados del pase 51 (`2051-G1`..`2051-G8`)
+
+| Hueco | Qué falta, y qué costaría |
+| --- | --- |
+| **`2051-G1`** | **Ningún `bucket` con Object Lock probado de verdad.** `T138` describe la irreversibilidad por la documentación del repo, **no por un experimento**. Montar un *bucket* en modo `GOVERNANCE` y comprobar que el borrado queda auditado cuesta una hora y convertiría el hallazgo central en una demostración. **El más barato de los ocho.** |
+| **`2051-G2`** | **El art. 19 leído a través de un comentario, no del Diario Oficial.** `eur-lex` sigue inalcanzable (**18 pases**). El texto inglés coincide literalmente con el citado por fuentes secundarias independientes, pero **la cadena de custodia es un repo de ★2 sin instrumentación de completitud** (ver `2051-R7`). |
+| **`2051-G3`** | **Las tres filas no generales de la tabla sectorial** (MiFID II 7 años, sanidad 10, empleo 3) **sin verificar contra texto primario.** Son recomendación de un repo de ★9. **No se citan como derecho.** |
+| **`2051-G4`** | **Corea sin texto primario:** art. 27 del Decreto y los 5 años vienen de fuentes secundarias concordantes; `law.go.kr` no consultado. **Y hay discrepancia de fecha sin resolver** (22-01-2026 vs 21-07-2026). |
+| **`2051-G5`** | **Japón, China e India sin medir.** Japón se midió en el pase 50 con n=2 y **este pase no lo toca**: no hereda mejora. |
+| **`2051-G6`** | **México y Chile sin medir** en un plano donde LATAM da cero: el cero regional está sostenido **sólo por Brasil**. |
+| **`2051-G7`** | **De los 14 repos del plano, 10 READMEs leídos y 5 licencias leídas por bytes.** Los otros 4 (`infrarails`, `actward`, `agent-audit`, `arcaeon-audit`) están **censados y vivos pero no clasificados** suelo/techo. |
+| **`2051-G8`** | **El informe FINOS/Linux Foundation 2026, sin tocar en DIECIOCHO pases** de toda la flota. Hereda `2050-G8` sin cerrarlo. |
+
+⛔ **NO CITABLE, declarado en vez de promediado:** (a) **toda cifra de adopción** de este pase — IDC 9 %, Gartner 22 %, Deloitte 2/3, Creatio, RSM, Veeam, Lenovo: consultora, patrocinada o de encuesta de proveedor; (b) **las tres filas sectoriales** de `T144` como derecho; (c) **el art. 27 coreano y sus 5 años** como texto literal; (d) **la fecha de aplicación del AI Act y el «Digital Omnibus»**: aparece una fecha de **2 de diciembre de 2027** en fuente secundaria y **no la he verificado** — sigue valiendo la regla de esta KB de no citar fechas del AI Act; (e) **la suspensión de Colorado** como alcanzando a la legislación sucesora: es lectura de un despacho, no del auto judicial. 🔵 **Lo que SÍ es defendible: el art. 19(1), 19(2) y 26(6) en su texto inglés auténtico, los censos con control inventado y control positivo medidos, las 5 licencias leídas por bytes, los 22 `ls-remote` con 2 controles muertos, y la cobertura de instrumentación de la fábrica medida con fichero inventado a 0.**
+
+### 🔧 Defecto HEREDADO detectado en este pase, no corregido a propósito
+
+**La serie de tendencias de este fichero tiene DOS grafías y colisionan.** El pase 50
+escribió `### T124`..`### T131`, pero los pases 48-49 ya habían usado
+`### Tendencia 124`..`### Tendencia 136` con la grafía larga. ⇒ **Los números 124-131
+están DUPLICADOS entre las dos grafías, y el máximo real de la serie era 136, no 131.**
+Este pase ha abierto en **`T137`** para no agravarlo, y los diez nuevos (`T137`..`T146`)
+**no colisionan con nada**. 🔴 **No renumero lo heredado: reescribir las cabeceras de dos
+pases rompería toda referencia cruzada que ya apunte a ellas, y el daño sería mayor que
+el defecto.** 📌 **Para el próximo pase: el máximo es `T146`, y hay que medirlo sobre
+AMBAS grafías (`^### T[0-9]+` y `^### Tendencia [0-9]+`) antes de abrir numeración.**
+Este fichero arrastra además un hueco heredado en `T101`-`T123` para la grafía corta,
+que es exactamente el rango que la grafía larga sí usa.

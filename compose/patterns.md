@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 🧩 Patrones de composición — Enterprise
@@ -6052,3 +6052,96 @@ Las fuentes de asesoría coinciden en que, cuando el contrato **no nombra** a lo
 8. ⚠️ **No presentes las pautas de Sindpd-SP ni de Sinttec como vigentes:** son **propuestas de negociación** para la CCT 2026/2027.
 9. ⚠️ **No presentes Japón como medido:** es un estudio de **dos** empresas (JILPT nº 299, marzo 2026), y en una de las dos no hubo consulta.
 10. ⚠️ **No publiques un cero alemán medido sobre la forma de diccionario** (`2050-R4`): `technische Einrichtung` da 0 y `technischen Einrichtungen` da 1. La flexión fabrica ceros.
+
+## Receta 161 — La matriz de tres objetos: ligar el motor a la cifra
+
+**El problema, medido:** el sustrato de este plano suma **120.627★** de capacidad y **cero cifras legales** (`repos/foundations.md`, pase 51). Los motores saben hacer *append-only* y saben redactar; **no saben hasta cuándo ni por qué.** Y los tres suelos del mundo **gobiernan tres objetos distintos**, así que un solo número no sirve (`T141`).
+
+**La receta, concreta:**
+
+1. **Declara los tres objetos por separado**, en un YAML versionado en el repo del cliente:
+   - `traza_ejecucion` → suelo **180 d** · base: **AI Act art. 19(1) / 26(6)** · región **EMEA**
+   - `historia_cambio` → suelo **1.095 d** · base: **Colorado SB 26-189** (versión de modelo, *change log*, modificación material) · región **North America**
+   - `expediente_gobernanza` → suelo **1.825 d** · base: **Corea, Decreto art. 27** (medidas del art. 34(1)) · región **APAC**
+2. **Para cada objeto, nombra quién lo ESCRIBE.** Es el paso que la gente se salta: `traza_ejecucion` la escribe [`open-telemetry/opentelemetry-collector`](https://github.com/open-telemetry/opentelemetry-collector) (Apache-2.0); **`historia_cambio` y `expediente_gobernanza` NO LOS ESCRIBE NINGUNA BIBLIOTECA** — salen de tu registro de modelos y de tu gestor documental. ⚠️ **Subir `retention.minimumDays` de 180 a 1.825 NO produce los otros dos. Es el error central del plano.**
+3. **Liga cifra y objeto en un solo sitio**: [`systima-ai/aiact-audit-log`](https://github.com/systima-ai/aiact-audit-log) (**MIT**) ya tiene el campo `retention.minimumDays` **citado a artículo** y una tabla sectorial. **Tiene campo para UNO de los tres objetos: añadir los otros dos es la aportación.**
+4. **Pon el techo donde el dato nace, no donde muere:** [`data-privacy-stack/presidio`](https://github.com/data-privacy-stack/presidio) (**MIT**, 12.282★) delante del almacén, para que el objeto conservado **no contenga** PII y el suelo largo no choque con el art. 17.
+
+⇒ **Entregable: un fichero de política de tres objetos + el *binding* al campo del repo MIT. Días, no meses.**
+
+## Receta 162 — La ruta permisiva completa, medida, sin tocar AGPL
+
+**El techo de licencia del plano es el repo más estrellado:** `grafana/loki` **29.644★** es **AGPL-3.0**, y si el entregable es un **servicio**, la obligación alcanza a los usuarios por red. **Ruta alternativa, con cada licencia leída o verificada:**
+
+| Paso | Pieza | Licencia | Papel |
+| --- | --- | --- | --- |
+| 1 · captar | [`open-telemetry/opentelemetry-collector`](https://github.com/open-telemetry/opentelemetry-collector) | **Apache-2.0** | *processors* como punto de inserción |
+| 2 · enrutar y redactar en tránsito | [`vectordotdev/vector`](https://github.com/vectordotdev/vector) | **MPL-2.0** | suelo para unos campos, techo para otros |
+| 3 · detectar PII | [`data-privacy-stack/presidio`](https://github.com/data-privacy-stack/presidio) | **MIT** | el techo realizable a escala |
+| 4 · suelo verificable | [`google/trillian`](https://github.com/google/trillian) o [`sigstore/rekor`](https://github.com/sigstore/rekor) | **Apache-2.0** | no sólo *append-only*: **demostrable** |
+| 5 · la cifra legal | [`systima-ai/aiact-audit-log`](https://github.com/systima-ai/aiact-audit-log) `>=0.2.0` | **MIT** | plazo citado a artículo + detector de conflicto |
+| 6 · repositorio documental | [`mayan-edms/mayan-edms`](https://github.com/mayan-edms/mayan-edms) | **Apache-2.0** (585 B, leída por bytes) | el expediente coreano y el *change log* de Colorado |
+
+🔵 **MPL-2.0 es copyleft de FICHERO, no de obra: obliga a publicar los ficheros modificados, no el producto.** Para un estudio es aceptable, y **conviene decirlo en la propuesta en lugar de evitar la pieza por miedo.** ⚠️ **`codenotary/immudb` queda FUERA de esta ruta hasta leer su licencia por bytes: la API devuelve `NOASSERTION`.**
+
+## Receta 163 — El detector de conflicto suelo-techo, portado a cualquier almacén
+
+**Lo único que ningún otro repo del plano tiene** (`2051-R4`): `aiact-audit-log` comprueba con `lifecycle_policy_exists` que **ninguna regla de ciclo de vida expire los objetos ANTES de `retention.minimumDays`**. Es decir: **comprueba que el techo que tú mismo configuraste no perfore el suelo legal.**
+
+**Portarlo es trivial y vale para cualquier nube.** El invariante es una desigualdad: `dias_expiracion_configurados >= suelo_legal_del_objeto`, evaluada **por objeto** de la Receta 161 y **por región**. Se implementa como prueba de arranque que **falla el despliegue**, no como aviso en un panel. 📌 **Un informe verde con el suelo perforado es el peor estado posible de este plano, y es el estado por omisión** — porque las reglas de ciclo de vida las pone normalmente el equipo de costes, que no conoce la cifra legal. **Esta receta es, literalmente, poner a hablar a finanzas con *legal* mediante una aserción.**
+
+## Receta 164 — La decisión que hay que tomar ANTES de crear el *bucket*
+
+🔴 **Es la receta más barata y la de mayor consecuencia del pase.** `S3 Object Lock` **sólo se puede habilitar al CREAR el *bucket***, nunca después; y en modo **`COMPLIANCE`** no cede **ante ningún principal, ni ante la cuenta raíz**, hasta la fecha de retención ⇒ **una supresión del art. 17 RGPD no se puede satisfacer borrando el objeto** (`2051-R2`).
+
+**Checklist, en este orden, ANTES del `create-bucket`:**
+
+1. ¿El objeto va a contener **dato personal**? Si sí → **hashea entrada y salida** (`pii.hashInputs`/`pii.hashOutputs`) para que el objeto bloqueado no contenga dato en claro. **Primera salida documentada.**
+2. ¿Necesitas poder atender supresión sobre el objeto? Si sí → **modo `GOVERNANCE`**, donde un principal privilegiado puede borrar **y ese borrado queda auditado**. **Segunda salida documentada.**
+3. ¿El cliente es **entidad financiera**? Entonces el plazo **no es** el del AI Act: lo fija el derecho financiero sectorial por el **art. 19(2)** y el **26(6)-II**. Resuélvelo **antes** de fijar `retainDays`.
+4. Sólo entonces, crea el *bucket*.
+
+📌 **La consecuencia comercial, que es la frase para el cliente: hoy esta decisión la toma un ingeniero que no sabe que está tomando una decisión jurídica, y es irreversible en los dos sentidos.** Es el mismo patrón que la `T124` del pase 50 (la lista de herramientas en el cuerpo o en el anexo) en un plano completamente distinto: **la decisión barata y temprana nunca es la técnica.** ⚠️ **`2051-G1`: esto está tomado de la documentación del repo, NO de un experimento. Montar un *bucket* en `GOVERNANCE` y comprobar que el borrado queda auditado cuesta una hora y convertiría la receta en demostración.**
+
+## Receta 165 — Censar un plano por ARTÍCULO, nunca por concepto
+
+**Resultado medido en este pase, con el mismo plano y el mismo día:**
+
+| Consulta | Repos | Precisión |
+| --- | --- | --- |
+| `ai act article 12 logging` | 14 | **13/14 ≈ 93 %** |
+| `ai act logging compliance` | 70 | con ruido |
+| `retention` | **58.219** | **0/4** |
+| `WORM` | 17.302 | **0/4** |
+| `ADMT` | 312 | **0/5** |
+
+⇒ **Censar por el ARTÍCULO (`article 12`) da 93 % de precisión; censar por el CONCEPTO (`retention`) da 0 %.** 📌 **Y es coherente con la regla de la flota: `education` dijo nombra el PRODUCTO, no el concepto; `automotive` añadió nunca el NÚMERO DE INSTRUMENTO; `energy` añadió tampoco la ABREVIATURA OFICIAL si es corta. Este pase añade el caso positivo: NOMBRA EL ARTÍCULO JUNTO AL INSTRUMENTO (`ai act` + `article 12`). La pareja instrumento+artículo es el mejor localizador medido en 51 pases.**
+
+⚠️ **Y el aviso de ruido más caro de esta industria:** `ADMT`, el acrónimo con el que **Colorado** nombra a su sujeto obligado, tiene **cinco expansiones distintas** en sus cinco primeros resultados —*flasheo* de Android, depuración de contenedores, oceanografía, administración de GT.M y una multiherramienta— **y ninguna es la del regulador**. **No se puede filtrar excluyendo un término**, porque está astillado, no capturado. 📌 **En `enterprise`, el ruido viene de dentro de casa: el acrónimo del regulador colisiona con herramientas que el propio departamento de TI del cliente ya tiene instaladas.**
+
+## Receta 166 — Resolver un `NOASSERTION` por bytes, y por qué cambia la recomendación
+
+**Caso real de este pase, con consecuencia material** (`2051-R8`): la vertical de este plano parecía **copyleft 4 de 4**, lo que habría llevado a recomendar **no partir de ninguna**. Leído el fichero por bytes, **Mayan EDMS (853★, la más estrellada) es Apache-2.0** — **585 B**, con la concesión presente y el cuerpo referenciado por URL. **Es 3 de 4, y la cuarta es permisiva.**
+
+**El procedimiento:**
+
+1. **Nunca aceptes `NOASSERTION` como «sin licencia».** Esta KB tiene documentadas **siete causas** y ninguna significa eso.
+2. **Sondea los 11 nombres** (`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING`, `COPYING.md`, `LICENCE`, `LICENSE-MIT`, `LICENSE-APACHE`, `COPYRIGHT`, `NOTICE`, `UNLICENSE`). **`LICENSE-MIT`/`LICENSE-APACHE` son imprescindibles**: sin ellos un repo **dual** (convención Rust) devuelve «sin licencia» **en silencio**.
+3. **Lee los bytes con `raw.githubusercontent.com`**, que está **vivo y es discriminante** (404 para un repo inventado) aunque `gh api repos/{owner}/{repo}` dé **403** en repo no adjunto (**21ª confirmación**).
+4. **Reconoce el MODO AVISO:** un fichero de **500-700 B** que diga *«Licensed under the … you may obtain a copy at …»* **es una concesión válida con el cuerpo ausente.** Apache a 585 B (este pase) y GPL a 643 B (`energy`, pase 47) son el mismo fenómeno.
+5. **Usa las bandas de tamaño para DUDAR, nunca para identificar.** El cuerpo Apache canónico ronda **11.337-11.357 B** y los cuatro medidos aquí **difieren entre sí hasta 20 B**.
+
+🥇 **Y el cierre con el pase 48:** ese pase descubrió que el apéndice de Apache rompe el «invariante de longitud». **Aquí, el apéndice usado SOLO rompe el clasificador entero: un proyecto que sigue al pie de la letra la instrucción oficial de Apache acaba marcado por GitHub como «sin licencia determinada».**
+
+## Avisos de este pase — lo que NO hay que prometer
+
+1. ⚠️ **No vendas «resolver el conflicto AI Act / RGPD».** No existe en el texto: el art. 19(1) **se subordina al RGPD en la misma frase** (`2051-R1`). Prometerlo es el error más fácil de este plano y el más caro de retirar delante de un cliente que tenga abogado.
+2. ⚠️ **No prometas supresión del art. 17 si el *bucket* ya existe con Object Lock `COMPLIANCE`.** No se puede, y **no se arregla después** (Receta 164).
+3. ⚠️ **No prometas «cumplimiento del AI Act» a un banco** sin resolver antes el art. 19(2) / 26(6)-II: el plazo lo fija el derecho financiero sectorial, no los seis meses.
+4. ⚠️ **No cites las tres filas no generales de la tabla sectorial** (MiFID II 7 años, sanidad 10, empleo 3) **como derecho**: son recomendación de un repo de ★9 (`2051-G3`).
+5. ⚠️ **No cites el art. 27 coreano ni sus 5 años como texto literal**, ni des por resuelta su fecha de entrada en vigor: hay discrepancia 22-01-2026 / 21-07-2026 sin cerrar (`2051-G4`).
+6. ⚠️ **No cites fechas del AI Act ni el «Digital Omnibus»**: aparece un 2 de diciembre de 2027 en fuente secundaria **sin verificar**, y `eur-lex` sigue inalcanzable (18 pases).
+7. ⚠️ **No presentes Colorado como ejecutable hoy:** derogó SB 24-205 y está **suspendida desde el 27-04-2026**. El argumento de venta es **«este histórico no se puede reconstruir»**, no la multa.
+8. ⚠️ **No fijes `aiact-audit-log` sin versión:** **`<0.2.0` aceptaba `objectLock` y no lo aplicaba** (`2051-R10`).
+9. ⚠️ **No presentes LATAM como «sin medir» ni como «sin deber» indistintamente:** Brasil **no tiene ley vigente** (eso está medido); **México y Chile no se han mirado** (`2051-G6`).
+10. ⚠️ **No cites ninguna cifra de adopción de este pase** (IDC 9 %, Gartner 22 %, Deloitte, Creatio, RSM, Veeam, Lenovo): consultora, patrocinada o encuesta de proveedor.

@@ -1,0 +1,9 @@
+# escenario	region	objeto	expiry_dias	lock_mode	hash_pii	sector
+c1-eu-sano	EMEA	traza_ejecucion	365	GOVERNANCE	si	general
+c2-eu-techo-perfora-suelo	EMEA	traza_ejecucion	30	GOVERNANCE	si	general
+c3-eu-art17-imposible	EMEA	traza_ejecucion	365	COMPLIANCE	no	general
+c4-eu-banco-plazo-delegado	EMEA	traza_ejecucion	365	COMPLIANCE	si	financiero
+c5-korea-default-180-insuficiente	APAC	expediente_gobernanza	180	GOVERNANCE	si	general
+c6-colorado-default-180-insuficiente	North America	historia_cambio	180	GOVERNANCE	si	general
+c7-latam-sin-suelo	LATAM	ninguno	30	GOVERNANCE	si	general
+c8-eu-compliance-con-hash	EMEA	traza_ejecucion	365	COMPLIANCE	si	general

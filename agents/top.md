@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 🎯 Agentes AI — Enterprise
@@ -2785,3 +2785,50 @@ Y enfrente, la misma pregunta por el lado técnico: `change control` **9.459**, 
 3. **Si el cliente es alemán, el reloj no lo pone el AI Act**: el art. 26(7) se agota al encender. Lo pone el § 77(5)/(6) del BetrVG, es decir **el plazo de denuncia y la *Nachwirkung* que su propio acuerdo haya pactado** — y las fuentes de la práctica **se contradicen** sobre si conviene excluirla (T125).
 4. **Si el cliente es coreano, el reloj ya está en marcha** y no es consultivo: acuerdo sectorial del metal de octubre de 2026, **69 empresas**, con preaviso y medidas pactadas **antes** de adoptar (T126).
 5. **No cites la fábrica de comentarios en bloque.** 1.455 repos, 1.404 Apache-2.0, **instrumentación desigual**: comprueba `validation.json` y `REVIEW.md` del repo concreto antes de ponerlo en una propuesta (`2050-R3`).
+
+## Puerta 25 — la capa agéntica del deber de CONSERVAR frente al de BORRAR (quincuagesimoprimer pase, 2026-12-12) — **DIECINUEVE filas reales, y por primera vez en esta KB la capa del deber NO está vacía: el eje que importa es DE QUÉ LADO DE LA VENTANA está el repo, y sale 13 de suelo contra 1 de intersección**
+
+🥇 **Primera puerta de las nueve medidas en que el vocabulario del deber devuelve repositorios en plano.** `ai act article 12 logging` → **14 repos, 13 en plano (93 % de precisión, leídos uno a uno)**, con control positivo `audit log` **26.306** y control inventado **0**. Las Puertas 22, 23 y 24 dieron **cero** aquí. La explicación está en `2051-R3`: **el deber de esta puerta es PÚBLICO y NUMÉRICO, y `180` cabe en un campo de configuración.**
+
+**Las 19 filas. `lado` = qué mitad de la ventana legal implementa: `SUELO` = conservar (append-only, hash-chain, WORM); `TECHO` = borrar/minimizar (redacción, *hashing*, TTL); `AMBOS` = la intersección con cita normativa de las dos.**
+
+| Agente / artefacto | Repo | Licencia | ★ | Último empuje | Lado | Qué hace |
+| --- | --- | --- | --- | --- | --- | --- |
+| **aiact-audit-log** | [`systima-ai/aiact-audit-log`](https://github.com/systima-ai/aiact-audit-log) | **MIT** 🔬 1.063 B | **9** | 2026-09-28 | 🥇 **AMBOS** | *Logging* a prueba de manipulación con `retention.minimumDays: 180` citado al art. 19(1) **y** `pii.hashInputs` citado al art. 5(1)(c) RGPD. **Único con detector de conflicto suelo-techo** |
+| **aulite** | [`el1ght/aulite`](https://github.com/el1ght/aulite) | `NOASSERTION` ⚠️ | **221** | 2026-06-14 | SUELO | *Proxy* HTTP de cumplimiento del AI Act: observa cada interacción con el modelo. **El único del plano fuera del rango ★0-9** |
+| **sphragis** | [`sphragis-oss/sphragis`](https://github.com/sphragis-oss/sphragis) | **Apache-2.0** 🔬 11.357 B | 9 | 2026-12-06 | **TECHO** | Pasarela que **redacta** PII y secretos en petición y respuesta, con bóveda y rehidratación. **19 marcas de minimización; CERO menciones del plazo** |
+| **infrarails** | [`policyrails/infrarails`](https://github.com/policyrails/infrarails) | `NOASSERTION` ⚠️ | 5 | 2026-09-04 | SUELO | Escáner estático de Terraform para huecos de los arts. 9 y 12 sobre AWS Bedrock |
+| **Zero-Trust-AI-Flight-Recorder** | [`Vigneas/Zero-Trust-AI-Flight-Recorder`](https://github.com/Vigneas/Zero-Trust-AI-Flight-Recorder) | **sin fichero** 🔴 | 3 | 2026-09-13 | SUELO | *Logging* criptográfico híbrido post-cuántico, 100 % *air-gapped*, **nombra el art. 19** |
+| **aie-audit-chain** | [`AI-Engineering-at/aie-audit-chain`](https://github.com/AI-Engineering-at/aie-audit-chain) | `NOASSERTION` ⚠️ | 3 | 2026-08-12 | SUELO | Rastro de auditoría Ed25519 + Merkle O(log n), orientado a consultoría de PYME |
+| **trust-openclaw** | [`komafon/trust-openclaw`](https://github.com/komafon/trust-openclaw) | `NOASSERTION` ⚠️ | 2 | 2026-10-13 | TECHO | Cumplimiento del AI Act para agentes OpenClaw en TypeScript: *logging* + **tokenización de PII** |
+| **evidence-verify** | [`Rmasood1122/evidence-verify`](https://github.com/Rmasood1122/evidence-verify) | **Apache-2.0** 🔬 11.356 B | 1 | 2026-11-20 | SUELO | **Verifica** rastros ajenos: integridad de cadena, detección de manipulación y la prueba de independencia |
+| **kubernetes-compliance** | [`itdrills/kubernetes-compliance-zum-anfassen`](https://github.com/itdrills/kubernetes-compliance-zum-anfassen) | **MIT** | 1 | 2026-12-04 | SUELO | Código acompañante de un curso de ingeniería de cumplimiento CRA + AI Act sobre Kubernetes |
+| **agenttrace** | [`skillshield-hq/agenttrace`](https://github.com/skillshield-hq/agenttrace) | `NOASSERTION` ⚠️ | 0 | 2026-10-26 | SUELO | Rastros de auditoría de decisiones de agentes, encadenados por *hash*, citando el art. 12 |
+| **attestly** | [`attestly/attestly`](https://github.com/attestly/attestly) | **Apache-2.0** 🔬 11.350 B | 0 | 2026-07-13 | SUELO | Biblioteca **Rust** de infraestructura de verificación abierta para evidencia del art. 12 |
+| **juratify-oss** | [`Saab77/juratify-oss`](https://github.com/Saab77/juratify-oss) | **Apache-2.0** 🔬 11.337 B | 0 | 2026-07-22 | SUELO | SDK + **especificación de formato de evidencia** + verificador *offline* |
+| **VouchRail** | [`VouchRail/VouchRail`](https://github.com/VouchRail/VouchRail) | **Apache-2.0** | 0 | 2026-08-01 | SUELO | *Logs* encadenados y firmados, **propiedad del cliente** |
+| **actward** | [`Rmkrs/actward`](https://github.com/Rmkrs/actward) | **MIT** | 0 | 2026-08-22 | SUELO | Rastro de auditoría + **interruptor de parada** y puertas de política para agentes |
+| **agent-audit** | [`RLASAF12/agent-audit`](https://github.com/RLASAF12/agent-audit) | **MIT** | 0 | 2026-10-04 | SUELO | Panel en tiempo real de cumplimiento del art. 12 sobre decisiones de agentes |
+| **skill-agent-audit-trail** | [`theCAMML/skill-agent-audit-trail`](https://github.com/theCAMML/skill-agent-audit-trail) | **sin fichero** 🔴 | 0 | 2026-05-08 | SUELO | *Log* de auditoría *append-only* encadenado por *hash* para agentes |
+| **arcaeon-audit** | [`Arcaeon-io/arcaeon-audit`](https://github.com/Arcaeon-io/arcaeon-audit) | **sin fichero** 🔴 | 0 | 2026-08-15 | SUELO | *Logs append-only* sobre `arcaeon-ledger`, orientados a SOC 2 / ISO |
+| **agent-compliance-kit** | [`erron-ai/agent-compliance-kit`](https://github.com/erron-ai/agent-compliance-kit) | **MIT** | 0 | 2026-03-18 | SUELO | Clasificación de riesgo + *logging* + gobernanza. **El más antiguo del plano** |
+| **spring-aiact** | [`iambilotta/spring-aiact`](https://github.com/iambilotta/spring-aiact) | `NOASSERTION` ⚠️ | 0 | 2026-08-31 | SUELO | Cumplimiento **por anotación** en Spring Boot: *evidence-as-code* para el Anexo IV |
+
+🔬 = **licencia leída por bytes** (5 de 19). ⚠️ `NOASSERTION` = **el campo de la API no resuelve**; esta KB ha documentado **seis causas distintas** de ese valor y **ninguna** significa «sin licencia». 🔴 **sin fichero** = no se encontró fichero de licencia bajo ninguno de los 11 nombres del sondeo de la flota.
+
+### 🔴 El reparto, que es el hallazgo de esta capa
+
+**13 de 19 son SUELO puro. 2 son TECHO. 1 es AMBOS. 3 no clasificados** (`2051-G7`). ⇒ 🥇 **La capa agéntica de esta puerta sabe CONSERVAR y casi no sabe BORRAR** — y eso es coherente con `2051-R1`: como el AI Act se subordina al RGPD **en la misma frase**, el programador que lee sólo el AI Act **nunca ve el techo.** 📌 **El techo no está ausente por difícil: está ausente por invisible en la fuente que esta capa lee.**
+
+### ⚠️ Lo que NO hay en esta capa, y conviene decirlo antes de que lo pregunte el cliente
+
+- **Ningún repo cubre los tres objetos de `T141`.** Todos conservan la **traza de ejecución**; **ninguno** produce el **expediente de gobernanza** coreano ni la **historia de cambio** de Colorado.
+- **Ninguno conoce un suelo que no sea el europeo.** Cero menciones de Corea o de Colorado en los 10 READMEs leídos. El único con tabla sectorial (`aiact-audit-log`) tiene filas de **MiFID II, sanidad y empleo** — las tres de marco europeo/británico.
+- 🔴 **Y el riesgo de versión silencioso:** `aiact-audit-log` **< 0.2.0 aceptaba `objectLock` y nunca lo aplicaba** (`2051-R10`). **Fijar `>=0.2.0`.** Una biblioteca que acepta el ajuste y lo ignora **produce un informe verde sin protección**, que es el peor estado posible de este plano.
+
+### Cómo vender esta capa sin prometer lo que no hay
+
+1. **Sí se puede prometer la mitad del suelo, hoy, y en MIT.** `aiact-audit-log` es el punto de partida y está citado a artículo.
+2. **No prometas «cumplimiento del AI Act» a un banco** sin leer antes el art. 19(**2**)/26(6)-II: para una entidad financiera el plazo **no es** seis meses, **lo fija el derecho financiero sectorial** (`T144`).
+3. **No prometas supresión del art. 17 si el *bucket* ya existe con Object Lock `COMPLIANCE`.** No se puede. Y **no se puede arreglar después**: Object Lock sólo se habilita al crear el *bucket* (`2051-R2`).
+4. **Para Corea y Colorado no hay punto de partida abierto** (7 y 28 repos frente a 1.356 de la UE, `T142`): es construcción, y conviene cotizarla como tal.

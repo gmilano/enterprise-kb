@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 🏭 Verticales de partida — Enterprise
@@ -2324,3 +2324,34 @@ La Puerta 24 es la primera de esta serie cuyo cierre **no pasa por una plataform
 ### La frontera común, y es la que vende
 
 La frontera de este plano está **entre el anexo y el registro de modelos.** A la izquierda, un documento firmado que nombra versiones; a la derecha, un `model registry` que ya las nombra (`model registry governance approval` 13 repos, `model drift` 5.217). **Nadie ha unido los dos lados**, y unirlos es un trabajo de días, no de meses: es la Receta 156.
+
+## Puerta 25 — qué vertical toca el deber de conservar (quincuagesimoprimer pase, 2026-12-12) — **VIGESIMOQUINTA comprobación, y por una vez la respuesta es SÍ: la vertical de este plano EXISTE, es madura, y lleva cuarenta años haciendo exactamente lo que el AI Act pide — sólo que sobre papel. Y la pieza que parecía copyleft resulta PERMISIVA por 585 bytes**
+
+🥇 **A diferencia de la Puerta 24, aquí sí hay «Odoo del plano».** La gestión documental y de **archivo con calendario de conservación y disposición** (*records management*) es una categoría de software de décadas, con proyectos vivos, y **el calendario de retención es su objeto nativo** — no un añadido. ⇒ **El cliente que tenga que cumplir el art. 19 probablemente ya tiene instalado algo que sabe conservar y expurgar por política; lo que no sabe es que el AI Act le acaba de dar un plazo nuevo para un objeto nuevo.**
+
+| Plataforma | Repo | Licencia | ★ | Último empuje | Rama | Qué aporta a este plano |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Mayan EDMS** | [`mayan-edms/mayan-edms`](https://github.com/mayan-edms/mayan-edms) | 🥇 **Apache-2.0** 🔬 **585 B** | **853** | 2026-05-23 | `master` | Gestión documental con metadatos, flujos e **índices**. **La ÚNICA permisiva de las cuatro** — y el campo de la API no lo decía (ver abajo) |
+| **Archivematica** | [`artefactual/archivematica`](https://github.com/artefactual/archivematica) | **AGPL-3.0** 🔴 | **535** | 2026-12-09 | `qa/1.x` | **Preservación digital** con paquetes de información conformes a OAIS: el que mejor entiende «conservar N años y probarlo» |
+| **OpenKM** | [`openkm/document-management-system`](https://github.com/openkm/document-management-system) | **GPL-2.0** 🔴 | **844** | 2026-02-23 | `master` | DMS con retención y auditoría. ⚠️ **El menos activo: sin empuje desde 2026-02-23** |
+| **Alfresco Community** | [`Alfresco/alfresco-community-repo`](https://github.com/Alfresco/alfresco-community-repo) | **LGPL-3.0** 🟡 | **247** | 2026-12-11 | `master` | El repositorio de contenido con el módulo de *records management* más usado en empresa grande |
+
+🔬 = leída por bytes. Las 4 verificadas vivas con `git ls-remote --exit-code`.
+
+### 🥇🥇 `2051-R8` — SÉPTIMA CAUSA DE `NOASSERTION` PARA ESTA FLOTA, Y CAMBIA LA RECOMENDACIÓN
+
+`license.spdx_id` de Mayan EDMS devuelve **`NOASSERTION`**. Leído el fichero por bytes son **585 B** y contienen **la concesión entera**:
+
+> Copyright 2011 Roberto Rosario — *Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0* […]
+
+⇒ **Es Apache-2.0 EN MODO AVISO: la concesión está presente y el CUERPO está ausente, referenciado por URL.** Es el hermano exacto del caso `finnus/ee-status` de `energy` (pase 47: GPL *notice-only*, 643 B), **ahora en su versión Apache y a 585 B** — y **cause #7** de la serie. 🔴 **El impacto es material, no taxonómico: sin leer los bytes, la conclusión de este pase habría sido «la vertical es COPYLEFT 4 DE 4» y la recomendación habría sido no partir de ninguna. Es 3 de 4, y la cuarta es la más estrellada y es PERMISIVA.**
+
+🥇 **Y cierra un círculo con el pase 48.** Ese pase descubrió que el «invariante de longitud» de Apache-2.0 se rompe **cuando un proyecto hace lo que el apéndice de Apache le manda hacer**. Aquí el proyecto hizo **exactamente eso y nada más**: usó la plantilla del apéndice *como fichero de licencia completo*. ⇒ 📌 **El apéndice de Apache no sólo rompe la longitud: usado solo, rompe el CLASIFICADOR. Un proyecto que sigue al pie de la letra la instrucción oficial de Apache acaba marcado como «sin licencia determinada» por GitHub.**
+
+### 🔴 Lo que la vertical NO trae, y es justo lo que el plano necesita
+
+**El calendario de retención legible por máquina no existe como objeto abierto.** `records management retention schedule` → los resultados son un proyecto de estudiante a **★0** y un perfil personal. ⇒ **Las cuatro plataformas implementan el MECANISMO de retención (política, disposición, expurgo) y ninguna trae el CONTENIDO** — ni los 180 días del art. 19, ni los 5 años coreanos, ni los 3 de Colorado. 📌 **Tercera vez en este pase que aparece la misma forma: motor sin cifra** (`T141`, sustrato, vertical). **La cifra es el entregable, y es pequeño.**
+
+### ⇒ De qué partir, en una línea
+
+**Si el cliente ya tiene Alfresco o OpenKM, no se sustituye: se le añade el calendario.** Si no tiene nada y el entregable es un **servicio**, la ruta limpia es **Mayan EDMS (Apache-2.0)** como repositorio + la cifra del art. 19 inyectada como política, **evitando Archivematica (AGPL) salvo que el cliente acepte la licencia o el despliegue sea interno.** ⚠️ **Y no se propone Archivematica por error de lectura: es el que mejor hace preservación de los cuatro, y en un despliegue *on-premise* la AGPL no muerde. La decisión es de forma de entrega, no de calidad.**
