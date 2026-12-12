@@ -8,7 +8,50 @@ updated: 2026-12-12
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-12 — quincuagesimoprimer pase (latest) — **el sustrato del suelo y del techo: 13 de 14 repos del plano implementan WORM y uno solo sabe que hay un techo — y la fábrica de comentarios legales queda CUANTIFICADA: 96,6 % sin evidencia de completitud, con la instrumentación decayendo exactamente según lo que cuesta producirla**
+## 2026-12-12 — quincuagesimosegundo pase (latest) — **el sustrato de los siete relojes: 6 repos clonados y medidos por `grep`, y el orden del mercado sale INVERTIDO respecto de su publicidad — más `DORA`, que es el peor acrónimo que esta KB ha censado: 18.133 repos y CINCO sentidos distintos en el top-5**
+
+**🥇🥇 `2052-R11` — LA MEDIDA DE SUSTRATO DEL PASE SE HACE CON UNA ORDEN DE UN SEGUNDO.** Clonados `--depth 1` los seis repos de cabecera del plano (6/6 `rc=0`, 6/6 rama `main` resuelta y no supuesta) y medidos sin ejecutar nada de ellos:
+
+| Repo | Ficheros | Ficheros de código | KB | `aware` en código | Plazos en código |
+| --- | --- | --- | --- | --- | --- |
+| [`CVasilopoulos/dora-incident-desk`](https://github.com/CVasilopoulos/dora-incident-desk) | 24 | 12 | 680 | **24 ×** | `24 h` 9 · `6h` 6 · `4 h` 6 · `2h` 6 · `72 h` 3 |
+| [`CSOAI-ORG/ai-incident-reporting-mcp`](https://github.com/CSOAI-ORG/ai-incident-reporting-mcp) | 42 | 13 | 468 | 4 × | `72 h` 3 · `24h` 3 · `15 days` 1 |
+| [`CSOAI-ORG/agent-incident-relay-mcp`](https://github.com/CSOAI-ORG/agent-incident-relay-mcp) | 38 | 10 | 472 | **0 ×** | `72h` 4 · `4h` 3 · `15 days` 3 |
+| [`NISD2/nis2-incident-notification-schema`](https://github.com/NISD2/nis2-incident-notification-schema) | 25 | 22 | 176 | 3 × | `72h` 12 · `24h` 6 |
+| [`ToolOracle/incidentoracle`](https://github.com/ToolOracle/incidentoracle) | 6 | 1 | 28 | **0 ×** | `72h` 1 · `4h` 1 |
+| [`Ansvar-Systems/incident-reporting-navigator-skill`](https://github.com/Ansvar-Systems/incident-reporting-navigator-skill) | 3 | 0 | 40 | **0 ×** | `72 hours` 1 |
+
+🔴 **El que más promete es el penúltimo de la tabla.** `agent-incident-relay-mcp` se anuncia como difusor de cinco regímenes y tiene **cero** ocurrencias del hecho generador; `dora-incident-desk` cubre **una** norma y tiene veinticuatro. 📌 **`grep -c aware` sobre un clon superficial ordena este mercado mejor que cualquier README, y el desarrollo completo está en `agents/trending.md` (`2052-R2`).** ⚠️ **`Ansvar-Systems/incident-reporting-navigator-skill` tiene TRES ficheros y CERO de código: es una *agent skill* en prosa, bajo **CC BY 4.0** — licencia de contenido, no de software.**
+
+**🔵 `2052-R12` — y un repo del plano que SÍ es un proyecto, no inventario.** [`NISD2/nis2-incident-notification-schema`](https://github.com/NISD2/nis2-incident-notification-schema) (★4) es **22 ficheros de código sobre 25**: un esquema Zod tipado para las notificaciones del art. 23 de NIS 2, con mapeo a portales nacionales. **Licencia DUAL de 3.133 B** —`CC BY 4.0` para el contenido normativo (campos, citas, mapeos) y licencia de software aparte para el código—, que es exactamente por lo que GitHub le pone `NOASSERTION`. 🥇 **Es la pieza más reutilizable del plano para un encargo EMEA, y la que el campo de licencia esconde.**
+
+### 📊 Series de ruido **#241**–**#247** — y el peor acrónimo censado por esta KB
+
+⚠️ **Adopto el contador de la FLOTA (`noise_series_next` = 241), no el local.** La serie local de `enterprise` quedó en **#146** en el pase 51; como **241 > 146** no hay colisión posible y `#1`–`#146` siguen siendo válidos. Mismo criterio que el pase 51, `automotive` (pase 40) y `energy` (pase 47).
+
+| # | Término | Total | En plano | Especie de ruido |
+| --- | --- | --- | --- | --- |
+| **`#241`** | `DORA` | **18.133** | **1/5** | 🥇🥇 **ACRÓNIMO ASTILLADO EN CINCO SENTIDOS, UNO DE ELLOS LA MÉTRICA MÁS FAMOSA DE LA PROPIA TI** |
+| **`#242`** | `EBA` | **60.722** | 0/5 | **hexadecimal válido** + acrónimo de tres letras |
+| **`#243`** | `relay` | **91.087** | 0/5 | sustantivo común de infraestructura |
+| **`#244`** | `early warning` | **14.014** | 0/5 | el término de NIS2 art. 23, capturado por clima y catástrofes |
+| **`#245`** | `NIS2` | **1.334** | — | 🟢 **el único acrónimo SANO del plano: numeral pegado al acrónimo** |
+| **`#246`** | `incident clock` | **74** | — | término construido, estrecho y útil |
+| **`#247`** | `ZZQX-ruido-inventado-control` | **0** | — | control inventado |
+
+🥇🥇 **`#241` `DORA` ES LA ENTRADA MÁS INSTRUCTIVA Y SUPERA A `#144 ADMT`.** Sus cinco primeros resultados son **cinco sentidos distintos y sólo uno toca el régimen**: `intuitem/ciso-assistant-community` (★4.753, plataforma GRC que **sí** cubre DORA/NIS2 — el único en plano), `dora-rs/dora` (★4.139, **Dataflow-Oriented Robotic Architecture**, *middleware* de robótica), `doramart/DoraCMS` (★3.554, gestor de contenidos chino), `apache/devlake` (★3.221, **métricas DORA = DevOps Research and Assessment**) y `oss-review-toolkit/ort` (★2.129, cumplimiento de licencias).
+
+🔴 **Por qué es peor que `ADMT`:** `ADMT` estaba astillado en cinco herramientas **oscuras**. `DORA` colisiona con **el conjunto de métricas más citado de la ingeniería de software empresarial** —frecuencia de despliegue, *lead time*, MTTR—, que es vocabulario corriente en el mismo departamento del sujeto obligado. ⇒ 📌 **No se puede filtrar excluyendo un término (hay cinco), ni por popularidad (el homónimo tiene más estrellas que el régimen), ni por dominio (los dos son «TI empresarial»). El único censo útil es con el ARTÍCULO: `dora ict incident` da 12 y `dora incident reporting` 25, frente a 18.133.** 🥇 **Confirma por tercera vez la ley `2049`/`2051` del vocabulario referencial: el nombre propio del artefacto normativo acierta; el acrónimo del régimen no.**
+
+🟢 **`#245` `NIS2` es el control que prueba la regla por el lado contrario.** 1.334 repos, y el acrónimo **no está astillado**: el numeral pegado (`NIS2`, no `NIS`) lo hace casi unívoco. ⇒ 📌 **Un acrónimo con dígito incorporado es un vocabulario de arranque barato. `NIS2` sirve; `DORA` no; y la diferencia es un carácter.**
+
+🔵 **`#242` `EBA`** — 60.722 repos. Es **hexadecimal válido** (comprobado en el arnés, no supuesto) **y** es la Autoridad Bancaria Europea, destinataria real de los informes DORA. **Doble causa de basura en el mismo token.** ⚠️ **`DORA`, `NIS2`, `CERT`, `CSIRT`, `ANPD`, `MAS` y `METI` NO son hex: comprobado.**
+
+### Ramas por defecto y licencias de este pase
+
+**6 repos clonados: `main` 6/6.** **Licencias leídas POR BYTES, 9 de 9 intentadas:** MIT **734 B** (`agent-incident-relay-mcp`), MIT **1.090 B** (`ai-incident-reporting-mcp`), MIT **1.078 B** (`dora-incident-desk`), **«MIT» 214 B MUTILADO** (`incidentoracle`), dual **3.133 B** (`NISD2`), CC BY 4.0 **1.272 B** (`Ansvar-Systems`), AGPL-3.0 **964 B** (`ciso-assistant-community`, en `LICENSE.md`), **Elastic 4.912 B** (`gigachad-grc`), AGPL-3.0 **1.014 B** (`AegisAI`). 🔴 **Tres cuerpos MIT y los tres miden distinto (214 / 734 / 1.078 B), lo que vuelve a confirmar que la longitud sirve para DUDAR y nunca para IDENTIFICAR** (ley del pase 48 de `energy`, cuarta confirmación). **Aquí la longitud señaló el único que estaba vaciado.**
+
+## 2026-12-12 — quincuagesimoprimer pase — **el sustrato del suelo y del techo: 13 de 14 repos del plano implementan WORM y uno solo sabe que hay un techo — y la fábrica de comentarios legales queda CUANTIFICADA: 96,6 % sin evidencia de completitud, con la instrumentación decayendo exactamente según lo que cuesta producirla**
 
 **🥇🥇 `2051-R7` — `2050-G7` CERRADO CON CIFRA (desarrollo completo en `agents/trending.md`).** Sobre el dueño entero (**1.455** repos, re-medido: **idéntico** al pase 50, deriva **0,00 %**): `INDEX.md` **1.286 (88,4 %)** · `ZASADY.md` **620 (42,6 %)** · `completeness-report.json` **50 (3,4 %)** · `validation-report.json` **1** · `verbatim-check.json` **0** · fichero inventado de control **0**. ⇒ **La instrumentación decae monótonamente con su coste de producción: el índice se genera, el método se copia, la comprobación hay que hacerla — y se hizo en 3,4 % de los casos.** 📌 **Tomando un repo de la fábrica al azar van ~29 a 1 a que no trae evidencia de completitud.** ⚠️ **Límite del método, declarado:** `search/code` con `filename:` **indexa sólo ramas por defecto** y sus recuentos pueden estar acotados por el índice; **lo defendible es el ORDEN de magnitud y el ORDEN entre ficheros**, no el dígito exacto.
 

@@ -1693,6 +1693,16 @@ Ninguna de las dos magnitudes es descubrible desde el equipo. Por eso **`ISO/IEC
 
 🔴 **Canadá: SEXTO pase consecutivo sin medir** (`2048-G5` sigue abierto). **«Norteamérica» en este pase significa EEUU, y en concreto UN ESTADO.** No se agrega para disimularlo. **No hay marco federal estadounidense**: los legisladores estatales son los arquitectos primarios, y eso hace de este plano un problema de **colcha de retazos por estado**, no de norma única.
 
+### 🔵 El deber de notificar un incidente grave — North America (added 2026-12-12, pase 52)
+
+**La región donde el reloj lo arranca EL PROPIO OBLIGADO, y eso cambia el entregable.** El instrumento firme es federal y sectorial-financiero-bursátil: la **SEC** exige el **formulario 8-K, Item 1.05**, en **4 días hábiles** — y el cómputo **no arranca al descubrir el incidente, sino al DETERMINAR que es material**. 🥇 **Es el único de los siete hechos generadores del plano cuyo instante lo fija el sujeto obligado.** ⇒ **El documento más sensible del expediente no es el informe: es la fecha de la determinación y la firma de quien la tomó.**
+
+🔴 **No hay reloj federal de incidente de IA.** La política federal de 2026 va en dirección habilitadora, no restrictiva (un plan de acción federal y una orden que crea un grupo de trabajo para revisar las leyes estatales de IA), lo que deja a las legislaturas estatales como arquitectas principales — y por tanto **fragmentadas**. ⚠️ **`Colorado SB 26-189`, que el pase 51 citó como el instrumento que nombra el `ADMT`, NO se pudo verificar en este pase**: una búsqueda dedicada no encontró el proyecto ni ningún deber estatal de notificación de incidente de IA. **No se propaga como dato** (`2052-G5`).
+
+**Contexto de adopción, etiquetado como cifra de consultora:** cerca de **nueve de cada diez** empresas declaran usar IA en alguna función, pero sólo alrededor del **31 %** de las iniciativas llega a producción plena; una encuesta de responsables jurídicos y de negocio norteamericanos encuentra que **pocas organizaciones tienen un sistema de gestión de IA integrado y auditable**, con huecos en uso de datos de terceros, atribución de responsabilidad y propiedad intelectual.
+
+🟢 **Oportunidad, y es la más limpia de las cuatro regiones porque el deber es ESTRECHO y el obligado es GRANDE:** vender el **expediente de la determinación de materialidad** — procedimiento, umbral, quién decide, con qué prueba, y el sello temporal — a cotizadas que ya tienen el ITSM. **No es un panel de incidentes: es el campo que no existe** (`verticals/solutions.md`, pase 52). ⚠️ **Y la advertencia comercial del pase: la plataforma GRC más estrellada del plano es AGPL y la segunda es Elastic; en un cliente norteamericano que exija IP limpia, la única base medida empotrable es `UnicisTech/unicis-platform-ce` (Apache-2.0) o capa propia MIT por encima** (`Receta 169`). 🔴 **Canadá: SEXTO pase consecutivo sin medir.** «Norteamérica» en este pase significa **EEUU**, y se dice en lugar de callarlo.
+
 ### EMEA
 
 - **Regulatory shape: one regime, and the deadline moved.** The **Digital Omnibus on AI,
@@ -3489,6 +3499,25 @@ Y el resto: **Polonia** con medidas parciales en vigor; **Irlanda** notificó fo
 
 ⚠️ **Límites:** `eur-lex` sigue inalcanzable (**18 pases**) y el texto se ha leído a través de un comentario Apache-2.0 de ★2 **sin informe de completitud** (`2051-G2`); la frase operativa **coincide literalmente** con la citada por fuentes secundarias de otra familia, lo que es corroboración y **no** custodia oficial. **La fecha de aplicación y el «Digital Omnibus» (aparece un 2 de diciembre de 2027 en fuente secundaria) NO se citan**: sigue valiendo la regla de esta KB de no citar fechas del AI Act. **Las filas sectoriales no generales** (MiFID II 7 años, sanidad 10, empleo 3) **son recomendación de un repo, no derecho verificado** (`2051-G3`).
 
+### 🔵 El deber de notificar un incidente grave — EMEA (added 2026-12-12, pase 52)
+
+**La región con el apilamiento más denso del mundo, y el único plazo medido con DOS hechos generadores sobre UN vencimiento.** Un solo incidente en una entidad financiera europea puede arrancar, a la vez:
+
+| Instrumento | Plazos | Hecho generador |
+| --- | --- | --- |
+| **AI Act art. 73** | **15 días** general · **10 días** si hay fallecimiento · **2 días** si hay infracción generalizada o perturbación de infraestructura crítica | tomar conocimiento |
+| **DORA art. 19** + Rgto. Delegado (UE) **2025/301** | **4 h** inicial · **72 h** intermedio · **1 mes** final | 🥇 **DOBLE: 4 h desde CLASIFICAR como grave, y en todo caso ≤24 h desde TOMAR CONOCIMIENTO** |
+| **NIS2 art. 23** | **24 h** alerta temprana · **72 h** notificación · **~1 mes** informe final | tomar conocimiento |
+| **RGPD art. 33** | **72 h** | tomar conocimiento |
+
+🥇 **El hallazgo técnico de la región: DORA obliga a `min(clasificación+4 h, conocimiento+24 h)`, con la excepción de que una clasificación TARDÍA (más de 24 h) devuelve el mando a la clasificación.** Es la única forma de doble disparador medida en todo el plano, y **existe exactamente un repo en el mundo que la implementa correctamente** — [`CVasilopoulos/dora-incident-desk`](https://github.com/CVasilopoulos/dora-incident-desk), **MIT, ★0, una app de Jira** (`2052-R2`).
+
+⚠️ **Dos avisos sobre el apilamiento, declarados como interpretación y no como texto leído** (`2052-G2`): las fuentes de practicante sostienen que **DORA desplaza a NIS2** por el art. 4 de ésta para obligaciones equivalentes, y que **cumplir las 4 h de DORA satisface de paso las 24 h de NIS2**; también que la transposición nacional puede **endurecer** los plazos (se cita Chipre con un aviso inicial de **seis horas**). 🔴 **Ni un texto primario leído: `eur-lex.europa.eu` lleva DIECIOCHO pases inalcanzable.** El método que lo resolvería es el de la `Receta 154` —comentario abierto Apache-2.0 que transcribe el articulado— y **no se aplicó a este plano**, siendo el hueco más barato de los ocho.
+
+**Contexto de adopción, etiquetado:** IDC mide que sólo el **9 %** de las organizaciones EMEA ha obtenido resultados medibles de la mayoría de sus proyectos de IA en dos años; una investigación de proveedor sitúa el **88 %** operando ya agentes de IA frente a un **7 %** que se considera preparado para gestionarlos; Gartner proyecta **492 M USD** de gasto en gobierno de IA en 2026 mientras sólo el **12 %** tiene estructuras dedicadas. 📌 **Agentes en producción sin estructura de gobierno + cuatro relojes simultáneos = el perfil exacto del cliente que descubre el deber el día del incidente.**
+
+🟢 **Oportunidad, y es la de mayor valor de las cuatro:** la **matriz `(número, unidad, dirección, hecho_generador, sujeto)`** de los cuatro regímenes, cableada con la `Receta 167`, más el **campo de decisión humana** que ninguno de los cuatro regala (clasificar como grave). **Entidad financiera europea con operación en varios Estados miembros es el comprador natural**, porque es la única que tiene los cuatro relojes a la vez y el supervisor que pregunta por el motivo del vencimiento. 🔴 **Austria, Países Bajos y Francia siguen sin censar, cuarto pase** (hereda `2051-G6`, `2050-G6`).
+
 ### APAC
 
 - **Regulatory shape: diverging, and binding in several markets.** South Korea's **AI Basic
@@ -5147,6 +5176,25 @@ Lo que sí se ubicó, todo de grado secundario y **todo del eje de IA, no del ej
 **Oportunidad.** `korea ai basic act` → **7 repos** frente a **1.356** de `eu ai act compliance`: **194 a 1 contra la jurisdicción más estricta.** ⇒ 🥇 **No hay punto de partida abierto para Corea. Un *engagement* coreano es construcción desde cero, y eso debe cotizarse como construcción y no como integración** — es la lectura comercial más accionable del pase, y es exactamente la contraria a la que sugiere el recuento de estrellas.
 
 ⚠️ **Límites de este bloque, dichos por su nombre:** el art. 27 y los 5 años vienen de **fuentes secundarias concordantes**, no de `law.go.kr`, y **hay discrepancia de fecha sin resolver** entre el 22-01-2026 (mayoría) y el 21-07-2026 (una fuente) para la entrada en vigor de las obligaciones de alto impacto (`2051-G4`). 🔴 **Japón, China e India: SIN MEDIR** (`2051-G5`); Japón no mejora respecto al estudio de n=2 del pase 50.
+
+### 🔵 El deber de notificar un incidente grave — APAC (added 2026-12-12, pase 52)
+
+**La región con los relojes MÁS CORTOS del mundo medido, y con el vocabulario más disperso.**
+
+| Jurisdicción | Plazo | Hecho generador | Estado de la medición |
+| --- | --- | --- | --- |
+| **Singapur** (MAS, notificaciones TRM) | 🥇 **1 hora** · informe de causa raíz **14 días** | **descubrimiento** de un incidente relevante | medido en fuente secundaria; las fuentes discrepan sobre la notificación aplicable (`FSM-N05` / `N21` / `N03`) y señalan consulta de modificación en junio de 2026 |
+| **India** (CERT-In, Directivas 2022) | **6 horas**, con información parcial admitida | **percatarse** | medido; sin modificación de 2026 encontrada |
+| **Corea** (Ley Marco de IA, vigente 22-01-2026) | 🔴 **EN CONFLICTO** | — | **fuentes contradictorias, sin resolver** (`2052-G4`) |
+| **Japón** | 🔴 **SIN MEDIR, quinto pase** | — | dos búsquedas dedicadas a METI, **cero resultados** sobre notificación (`2052-G3`) |
+
+🥇 **El dato que ordena la región: 1 hora (Singapur) y 6 horas (India) frente a las 4 h de DORA y las 72 h del RGPD.** Un producto calibrado para Europa **llega tarde por defecto** en Singapur. ⇒ 📌 **Y el corolario de diseño: con un plazo de una hora, la notificación no puede depender de una decisión humana en el camino crítico. Es el único sub-plano donde la automatización del envío no es una comodidad, es la única forma de cumplir.**
+
+🔴 **El conflicto coreano merece decirse entero porque cambia el mapa:** guías secundarias afirman que los operadores deben notificar incidentes graves de IA de alto impacto en un plazo determinado y que el deber recae en el *deployer* coreano aun cuando un tercero construyera el modelo; el rastreador `LexLint` afirma lo contrario — que **ni la Ley Marco ni su Decreto exigen notificar un incidente concreto al ministerio ni a ningún otro órgano, y que ninguna disposición fija plazo contado desde el conocimiento**. **No se leyó `law.go.kr`.** ⚠️ **Con cuatro jurisdicciones en juego, es el conflicto que más cambia la región por menos trabajo, y se declara sin resolver en vez de elegir la fuente que convenga.**
+
+**Contexto de adopción, etiquetado:** Forrester mide uso de IA generativa en el **63 %** de las empresas APAC y de IA predictiva en operaciones de TI en el **53 %**, **por encima** de Norteamérica y Europa; Lenovo sitúa al **96 %** de las organizaciones aumentando inversión un **15 %** de media en 2026; IDC describe el gobierno unificado de IA pasando de opcional a obligatorio; y la soberanía de datos condiciona la elección de infraestructura para la mitad de las empresas de la región. **El Índice de Preparación en IA del BAD muestra una brecha clara entre economías avanzadas y mercados en desarrollo de la propia región.**
+
+🟢 **Oportunidad:** **la notificación de UNA HORA, automatizada de punta a punta**, para instituciones financieras singapurenses — un alcance estrecho, un plazo inequívoco, un destinatario único y un comprador que ya está regulado. **Es el encargo más acotado de las cuatro regiones y el que menos depende de interpretación jurídica.** ⚠️ **Y el aviso de alcance: `dora-incident-desk` y el resto del sustrato están calibrados para Europa; para APAC no hay sustrato abierto medido — los censos del plano son europeos.** 🔴 **China sin medir, quinto pase** (`2052-G7`).
 
 ### LATAM
 
@@ -7112,6 +7160,22 @@ Diez, y se escriben porque **un hueco declarado es información y el silencio pa
 
 ⚠️ **Lo que NO se midió, y sostiene el cero:** **México y Chile sin medir** (`2051-G6`). **El cero regional está apoyado únicamente en Brasil.** 📌 **Y conviene decir una cosa más: en los pases 46 y 50 LATAM INVIRTIÓ el patrón regional y aportó la capacidad institucional que EMEA no tenía. Aquí no invierte nada. Lo registro porque la inversión se había convertido en una expectativa de esta KB, y confirmarla por inercia sería el error más fácil del pase.**
 
+### 🔵 El deber de notificar un incidente grave — LATAM (added 2026-12-12, pase 52)
+
+🥇🥇 **La región que ROMPE el patrón de los dos pases anteriores: no da cero, y aporta el hallazgo CONCEPTUAL del pase.**
+
+**Brasil tiene plazo, y tiene una propiedad que no tiene ningún otro de los catorce medidos.** La **Resolución CD/ANPD nº 15, de 24 de abril de 2024** fija **3 días hábiles** para notificar a la ANPD y a los titulares, contados desde que el controlador **sabe que hay datos personales afectados**, y sólo cuando el incidente **pueda causar riesgo o daño relevante** (con criterios enumerados: datos sensibles, de niños, adolescentes o personas mayores, financieros, de autenticación, protegidos por secreto, o a gran escala). Información adicional admitida, de forma motivada, en **20 días hábiles**. Registro de **todos** los incidentes —incluidos los **no** notificados— conservado **5 años**.
+
+🥇🥇🥇 **Y lo que convierte esto en aportación a toda la flota: la resolución DUPLICA el plazo a 6 días hábiles para agentes de tratamiento de PEQUEÑO PORTE.** ⇒ **Mismo hecho generador, misma norma, misma unidad, misma dirección — y el plazo mide EL DOBLE según quién seas.** 📌 **REGLA AMPLIADA PARA LA FLOTA ENTERA: `energy` (pase 48) dejó la regla de parsear a `(número, unidad, dirección, hecho_generador)`. Brasil obliga a un QUINTO campo: el SUJETO. No compares dos plazos que no coincidan en los CUATRO últimos.** Implementado y afirmado en el arnés de este pase (`scaled_for_subject`, con la aserción `not comparable(anpd, small)`).
+
+⚠️ **Fuentes en desacuerdo sobre el disparador exacto**: unas dicen que el reloj arranca cuando el controlador **confirma** o **toma conocimiento**, otras cuando **sabe que hubo datos afectados**. **No se leyó el texto primario** (el host de la ANPD no se intentó en este pase). Para un encargo, ese matiz es el que decide el vencimiento.
+
+🔴 **No hay deber doméstico de IA vigente.** El **PL 2338/2023** sigue en la Cámara de Diputados. Lo que obliga hoy es la **LGPD**. La región no tiene ningún país con régimen de IA plenamente maduro y armonizado, y la literatura señala que el modelo seguido es el europeo; Uruguay fue el primero en firmar el convenio del Consejo de Europa, y Perú publicó reglamento de su ley de IA.
+
+**Contexto de adopción, etiquetado:** **menos de 1 de cada 5** organizaciones latinoamericanas declara marcos formales de gobierno de IA, mientras **más de dos tercios** de quienes ya la adoptan planean escalar en 12 meses.
+
+🟢 **Oportunidad, dicha con la corrección de rumbo que este pase se debe a sí mismo.** En los pases 46 y 50, LATAM **invirtió** el patrón regional aportando capacidad institucional; en el 51 **no invirtió nada** y se registró así. **En el 52 vuelve a aportar, pero de otra forma: no capacidad institucional, sino una DISTINCIÓN DE MODELO DE DATOS que Europa no tiene.** ⇒ **La venta brasileña es doméstica y real** (hay deber, hay plazo, hay sanción), y además **el cliente brasileño con operación en la UE o Singapur ya está obligado por esas jurisdicciones**, así que la matriz de la `Receta 167` le sirve dos veces. 📌 **Y el argumento regional preciso: Brasil es la única jurisdicción medida que reconoce en la propia norma que un obligado pequeño no puede responder tan rápido como uno grande. Un producto que no modele el sujeto está mal en Brasil por diseño, no por configuración.** 🔴 **México y Chile sin medir: el cero regional —y el hallazgo— se apoyan únicamente en Brasil** (`2052-G7`).
+
 ## Posicionamiento Globant
 
 - **Assets in hand.** Multi-year **Anthropic alliance (30 Jun 2026)** with Claude-powered
@@ -7526,3 +7590,34 @@ Registro completo y numerado en tabla al final de `intel/trends.md` (**`2050-G1`
 ### 📊 Sobre sellado del pase 51 — resumen de una página (puntuación completa en `agents/trending.md`)
 
 **`compose/predictions_pase51.md`, 5.090 B / `6d11b932b504`, sellado a las `04:34:22Z` ANTES de la primera búsqueda: 2 aciertos (`P7a`, `P7b`, `P8`), 2 parciales (`P4`, `P6`) y 4 fallos (`P1`, `P2`, `P3`, `P5`).** 🔴 **Lo que importa no es el marcador sino que los cuatro fallos van EN LA MISMA DIRECCIÓN: las cuatro eran predicciones de cero o de escasez, y las cuatro fallaron por exceso.** Subestimé sistemáticamente cuánto de este plano ya existe. ⇒ 🥇 **No es mala suerte: es un prior mal calibrado, heredado de las Puertas 17-24, donde la capa del deber estaba vacía porque el deber era PRIVADO (un contrato). La condición que separa los dos casos queda escrita en `2051-R3`: la capa del deber se puebla cuando el deber es PÚBLICO Y NUMÉRICO, porque una cifra cabe en un campo de configuración y un «vuelve a pactar» no cabe en ninguno.** 📌 **Y por TERCER pase consecutivo en la flota, la cláusula de inmedibilidad (`P6`) es la predicción que más paga, incluso con su mecanismo falsado: acertó el ENTREGABLE (una matriz de quién conserva qué) habiéndose equivocado sobre la razón. Debe seguir siendo obligatoria en todos los sobres.**
+
+### 📌 Registro de huecos declarados del pase 52 (`2052-G1`..`2052-G8`)
+
+Ocho, y se escriben porque **un hueco declarado es información y el silencio parece cobertura.** Registro completo con su coste en `agents/trending.md`.
+
+| Hueco | Qué falta |
+| --- | --- |
+| **`2052-G1`** | El pase 51 **no dejó nominación** para el 52; este pase eligió su propio plano. Primera rotura de la cadena en nueve pases. |
+| **`2052-G2`** | **Ni un texto primario leído.** `eur-lex` lleva 18 pases inalcanzable. **El hueco más barato y más rentable: el comentario Apache-2.0 del pase 51 probablemente transcribe el art. 73 literal.** |
+| **`2052-G3`** | **Japón, QUINTO pase sin medir.** Cero de BÚSQUEDA, no cero medido. |
+| **`2052-G4`** | **Corea: fuentes en CONFLICTO sin resolver.** `law.go.kr` no leído. |
+| **`2052-G5`** | **`Colorado SB 26-189` NO VERIFICADO** — posible cita heredada mala del pase 51. |
+| **`2052-G6`** | De los **544** repos de `CSOAI-ORG` se midieron 20; de los 86 de `ToolOracle`, uno. |
+| **`2052-G7`** | **China, India (más allá de CERT-In), México y Chile** sin medir. LATAM se apoya sólo en Brasil. |
+| **`2052-G8`** | 🔴 **FLEET-WIDE: el informe FINOS/Linux Foundation 2026, sin tocar en DIECINUEVE pases.** |
+
+### 📌 Nominaciones para el pase 53 de enterprise
+
+**Este pase SÍ deja nominación, porque `2052-G1` demostró lo que cuesta no dejarla: elegir plano es la decisión más cara del pase.**
+
+1. 🥇🥇🥇 **CIERRA `2052-G2` CON EL INSTRUMENTO QUE YA ESTÁ EN ESTA KB, Y ES MEDIA TARDE.** El pase 51 descubrió [`LexaurinTheDog/Komentar-AIA-2024-1689`](https://github.com/LexaurinTheDog/Komentar-AIA-2024-1689) (Apache-2.0, rama **`master`**), que transcribe el AI Act en inglés auténtico y del que ya se leyó `04-kap3-odd3-povinnosti.md` para los arts. 19 y 26(6). **El art. 73 está en el mismo corpus.** ⇒ **Convierte los tres plazos del art. 73 de «comentario secundario» en TEXTO TRANSCRITO, y con ellos toda la `Receta 167`. Es el mayor salto de defendibilidad disponible por el menor trabajo, y la herramienta ya está identificada, clonable y con la rama resuelta.**
+2. 🥇🥇🥇 **LA PUERTA 27, YA IDENTIFICADA POR ESTE PASE: el deber de RECTIFICAR lo que notificaste mal.** Los siete relojes producen informes **iniciales** que admiten corrección: DORA tiene informe intermedio y final, el art. 73 admite **informe inicial incompleto seguido de uno completo**, la ANPD admite información adicional a **20 días hábiles**. ⇒ **Nadie ha preguntado quién puede rectificar un informe ya presentado, en cuánto tiempo, y si la rectificación tiene su propio plazo.** 🥇 **Es la misma puerta que `energy` nominó para su pase 49 desde el otro extremo (rectificar un asiento registral), así que un pase que la haga produce hallazgo CRUZADO entre dos industrias.** Vocabulario de arranque, probado como productivo: nombres de campo y de artefacto, no conceptos — `initial report`, `intermediate report`, `informe complementar`, `Berichtigung`, `amended filing`, `8-K/A`.
+3. 🥇🥇 **CENSA EL DUEÑO ANTES DE CITAR EL REPO, Y HAZLO PARTE DE LA PLANTILLA.** `2052-R3` encontró tres fábricas (544 + 151 + 86) entre los doce repos de cabecera. **Una sola llamada `search/repositories` con `user:<dueño>` lo revela, y cambia la lectura de todo el censo.** Que entre en el procedimiento de todos los pases, como ya entró la cláusula de inmedibilidad.
+4. 🥇🥇 **DECLARA EN EL SOBRE CUÁL ES LA PREDICCIÓN QUE PUEDE PERDER CON GANANCIA.** En este pase era `P5`, estaba declarada como tal, perdió, y produjo el titular (`2052-R2`). Las ocho que acertaron no enseñaron casi nada. ⇒ **Una predicción que sólo puede acertar no es información. Que el sobre nombre su propia línea falsable.**
+5. 🥇 **AFIRMA TUS PROPIOS RECUENTOS CONTRA EL CÓDIGO QUE LOS CALCULA** (`2052-R9`). El arnés cazó que yo había contado **ocho** hechos generadores donde hay **siete**, y ese número iba camino de la prosa como titular. **Un recuento a mano en el texto no tiene quien lo refute; uno dentro de una aserción sí.**
+
+**También abierto y barato:** `2052-G5` (verificar `Colorado SB 26-189`, que es una posible cita mala heredada y se está propagando), `2052-G4` (Corea, `law.go.kr`), `2052-G6` (muestreo de 30 repos con `grep -c aware`). **Y FLEET-WIDE, SIN TOCAR EN DIECINUEVE PASES: el informe FINOS/Linux Foundation 2026 — `energy` ya pidió PROGRAMAR UN PASE QUE NO ELIJA PLANO NUEVO, o se saltará una sexta vez.**
+
+### 📊 Sobre sellado del pase 52 — resumen de una página (puntuación completa en `agents/trending.md`)
+
+**`compose/predictions_pase52.md`, `4.949 B` / `sha256₁₂ ea1231b10628`, sellado `2026-12-12T17:35:01Z` ANTES de la primera búsqueda: 8 aciertos, 1 parcial (`P9`, porque LATAM no dio el cero predicho) y 1 fallo (`P5`).** 🔴 **Y la lectura honesta es que el fallo vale más que los ocho aciertos.** `P5` decía que no existiría ningún orquestador multi-régimen; existen al menos cuatro, **y el que se anuncia como «difusor de 5 relojes» es justo el que tiene cero ocurrencias de `aware` en su código.** De esa derrota sale `2052-R2`, el titular del pase. Las ocho acertadas estaban **corregidas hacia arriba** gracias a que el pase 51 descubrió que sus propios cuatro fallos eran predicciones de escasez: **acerté porque el pase anterior se equivocó y dejó la corrección escrita.** ⇒ 🥇 **El valor de un sobre no está en su tasa de acierto sino en cuántas de sus líneas podían perder produciendo hallazgo — y hay que nombrarlas antes de abrirlo.**

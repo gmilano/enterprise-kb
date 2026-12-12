@@ -5240,3 +5240,27 @@ Este plano no necesita un sustrato de **cómputo**: necesita un sustrato de **te
 ### ⚠️ Deriva de *handles*, medida sin buscarla — y confirma el pase 49
 
 **`microsoft/presidio` está MUERTO**: devuelve `422 Validation Failed` en `search/repositories` y no resuelve. El proyecto vive hoy en **[`data-privacy-stack/presidio`](https://github.com/data-privacy-stack/presidio)**, MIT, 12.282★, empujado el 2026-12-07. 🔴 **Era un handle de MI memoria, no de esta KB, y falló — exactamente el patrón que el pase 49 midió («mis propios handles de memoria fallan al TRIPLE que los curados por la KB»). Tercera confirmación, y esta vez sobre un proyecto de 12 k estrellas, no sobre uno marginal.** 📌 **Ningún handle recordado entra en una tabla sin `ls-remote`. El de Microsoft habría pasado cualquier revisión humana por plausibilidad.**
+
+## Puerta 26 — sustrato de cumplimiento y GRC sobre el que apoyar los siete relojes (pase 52, 2026-12-12)
+
+**Los repos del plano no bastan**: los seis agentes de `agents/top.md` son, salvo dos, inventario de fábrica (`2052-R3`). Lo que sí existe es **sustrato de GRC y de política como código**, maduro y estrellado — pero **su licencia hay que resolverla por bytes, porque 3 de 3 `NOASSERTION` resultaron NO empotrables** (`2052-R6`).
+
+| Repo | Licencia (verificada por bytes) | ★ | Por qué está aquí | ¿Empotrable por Globant? |
+| --- | --- | --- | --- | --- |
+| [`kyverno/kyverno`](https://github.com/kyverno/kyverno) | **Apache-2.0** (11.356 B) | 8.440 | Política como código unificada. Es el punto donde se ATAN los controles de acceso del agente antes de que haya incidente que notificar. | ✅ **Sí** |
+| [`intuitem/ciso-assistant-community`](https://github.com/intuitem/ciso-assistant-community) | 🔴 **AGPL-3.0** (`LICENSE.md`, 964 B) — el campo dice `NOASSERTION` | 4.753 | Plataforma GRC completa; **el único de los cinco sentidos de `DORA` que toca el régimen** (ruido `#241`). Cubre DORA y NIS2 como marcos. | ❌ **No empotrable** — ✅ pero **ejecutable tal cual** en el patrimonio del cliente |
+| [`apache/devlake`](https://github.com/apache/devlake) | **Apache-2.0** | 3.221 | Plataforma de datos de ingeniería. ⚠️ **Es el homónimo de `DORA`** (métricas DevOps). Aquí sirve para lo que de verdad sirve: la **línea de tiempo** de despliegues con la que se reconstruye *cuándo se supo* — el dato que los siete relojes necesitan. | ✅ **Sí** |
+| [`oss-review-toolkit/ort`](https://github.com/oss-review-toolkit/ort) | **Apache-2.0** | 2.129 | Automatiza comprobaciones de cumplimiento de licencias. 🥇 **Es el instrumento que convierte `2052-R5` y `2052-R6` en un control automático** en vez de en una lectura manual de bytes. | ✅ **Sí** |
+| [`aws-cloudformation/cloudformation-guard`](https://github.com/aws-cloudformation/cloudformation-guard) | **Apache-2.0** | 1.397 | DSL de política como código sobre infraestructura. Es donde se afirma, antes de crear nada, la decisión irreversible que el pase 51 identificó (`2051-R2`). | ✅ **Sí** |
+| [`chainloop-dev/chainloop`](https://github.com/chainloop-dev/chainloop) | **Apache-2.0** | 623 | Recoge señales y **atestaciones** del ciclo de vida. La prueba de *qué se supo y cuándo* es el entregable que ninguna de las nueve normas regala. | ✅ **Sí** |
+| [`UnicisTech/unicis-platform-ce`](https://github.com/UnicisTech/unicis-platform-ce) | **Apache-2.0** (10.946 B) | 116 | GRC todo-en-uno. 🥇 **La única plataforma GRC medida con licencia PERMISIVA**, lo que la hace la base natural si hay que empotrar módulos propios. | ✅ **Sí** |
+
+🔴 **Y los que hay que descartar explícitamente, porque se anuncian como lo que no son:**
+
+| Repo | Se anuncia como | Es realmente | Consecuencia |
+| --- | --- | --- | --- |
+| [`grcengineering/gigachad-grc`](https://github.com/grcengineering/gigachad-grc) | *«Open-source GRC platform for modern security teams»*, ★175 | 🔴 **Elastic License** (4.912 B) | **NO es open source.** No se puede ofrecer a un cliente como base abierta. |
+| [`SdSarthak/AegisAI`](https://github.com/SdSarthak/AegisAI) | *«Open-source AI Governance, Risk & Compliance platform»*, ★103 | **AGPL-3.0** (1.014 B) | Abierto sí, **empotrable no**. Ejecutable tal cual. |
+| [`MarkAC007/scf-controls-platform-oss`](https://github.com/MarkAC007/scf-controls-platform-oss) | GRC nativo de SCF, ★19 | **AGPL-3.0** (campo) | Ejecutable tal cual, no empotrable. |
+
+📌 **El patrón de licencia de este plano, en una línea, y es la que va en la diapositiva:** **la política como código es Apache-2.0 y se puede empotrar; la plataforma GRC es AGPL o Elastic y no.** ⇒ **La arquitectura que la licencia dicta es: plataforma GRC copyleft corriendo TAL CUAL en el patrimonio del cliente + capa de agentes propia MIT/Apache por encima.** Es la misma asimetría que `verticals/solutions.md` viene midiendo, ahora medida sobre el plano del incidente.

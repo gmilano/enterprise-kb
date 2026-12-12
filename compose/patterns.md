@@ -6145,3 +6145,54 @@ Las fuentes de asesoría coinciden en que, cuando el contrato **no nombra** a lo
 8. ⚠️ **No fijes `aiact-audit-log` sin versión:** **`<0.2.0` aceptaba `objectLock` y no lo aplicaba** (`2051-R10`).
 9. ⚠️ **No presentes LATAM como «sin medir» ni como «sin deber» indistintamente:** Brasil **no tiene ley vigente** (eso está medido); **México y Chile no se han mirado** (`2051-G6`).
 10. ⚠️ **No cites ninguna cifra de adopción de este pase** (IDC 9 %, Gartner 22 %, Deloitte, Creatio, RSM, Veeam, Lenovo): consultora, patrocinada o encuesta de proveedor.
+
+## Receta 167 — El reloj de siete disparadores: calculadora de plazos de notificación, auditable y con el motivo firmado
+
+**Problema que resuelve.** Un incidente en un cliente europeo regulado arranca hasta cuatro regímenes a la vez, con **siete hechos generadores distintos** (`T147`), y el sustrato abierto medido calcula **cero** de ellos correctamente salvo una app de Jira para una sola norma (`T148`).
+
+**Piezas, todas verificadas por bytes en el pase 52:**
+- **Núcleo de cálculo:** `compose/code/p52-cinco-relojes/incident_clocks.py` de esta KB (sin dependencias, 85 aserciones verdes). Aporta `Deadline` de cinco campos, `comparable()`, `due_date()`, `add_business_days()`, `add_months()`, `dora_initial_due()` y `earliest_binding()`.
+- **El doble disparador de DORA, ya resuelto por un tercero:** [`CVasilopoulos/dora-incident-desk`](https://github.com/CVasilopoulos/dora-incident-desk) (**MIT**, 1.078 B). **Empótrese `src/dora.js`**: es la única implementación medida del `min(clasificación+4 h, conocimiento+24 h)` con el caso de clasificación tardía, y trae pruebas.
+- **El formato de salida de NIS2:** [`NISD2/nis2-incident-notification-schema`](https://github.com/NISD2/nis2-incident-notification-schema) (dual, 3.133 B). ⚠️ **Úsese el CÓDIGO bajo su licencia de software y cítese el CONTENIDO bajo CC BY 4.0 con la atribución que el propio fichero sugiere.** Son dos obligaciones distintas sobre un repo.
+- **Transporte a agentes:** [`CSOAI-ORG/ai-incident-reporting-mcp`](https://github.com/CSOAI-ORG/ai-incident-reporting-mcp) (**MIT**, 1.090 B) **sólo como capa MCP**. 🔴 **No se use su aritmética de plazos.**
+- **Atestación de «qué se supo y cuándo»:** [`chainloop-dev/chainloop`](https://github.com/chainloop-dev/chainloop) (Apache-2.0).
+- **Política previa:** [`kyverno/kyverno`](https://github.com/kyverno/kyverno) (Apache-2.0).
+
+**Cableado, en orden:**
+1. **Crea el campo que no existe.** Una tabla `trigger_events(incident_id, trigger_name, occurred_at, decided_by, evidence_ref)` con los siete nombres del censo como vocabulario CERRADO. **`decided_by` no es opcional**: tres de los siete hechos (clasificación, determinación de materialidad, conocimiento de datos afectados) son **decisiones humanas**, y la SEC convierte la fecha de la determinación en el documento más sensible del expediente (`T152`).
+2. **Registra los plazos como datos, no como código.** Un `Deadline` por norma, con sus cinco campos, a partir de `fixtures/deadlines.py`.
+3. **Nunca compares plazos.** Llama a `earliest_binding(deadlines, events)`: calcula el vencimiento de cada plazo **contra su propio hecho** y ordena los instantes. `comparable()` **lanza** si alguien intenta comparar 4 días hábiles con 15 naturales.
+4. **Firma el motivo.** `dora_initial_due()` devuelve `(vencimiento, motivo)`. **Persiste el motivo**: lo que el supervisor pregunta no es la fecha, es por qué ésa.
+5. **Atesta con `chainloop`** cada transición de `trigger_events`.
+
+**Cómo se sabe que funciona:** `python3 -I incident_clocks_test.py` ⇒ `PASS=85 FAIL=0`, exit `0`, offline. Incluye el caso de la SEC (4 hábiles desde viernes = jueves, no martes) y los tres casos de borde de DORA.
+
+⚠️ **Lo que esta receta NO resuelve, declarado:** no lee texto primario (`2052-G2`), no modela festivos nacionales, y los plazos de APAC y LATAM están tomados de fuente secundaria. **Para un encargo real, los cinco campos de cada plazo se validan con el abogado del cliente antes de cablear nada.** Lo que la receta aporta es que **la validación tenga una forma rellenable** en vez de una conversación.
+
+## Receta 168 — Diligencia de licencia en un plano donde `spdx_id` miente de tres maneras distintas
+
+**Problema.** En el plano del incidente, **3 de 3 `NOASSERTION` resultaron no empotrables** (AGPL ×2, **Elastic** ×1) y **un `MIT` resultó MUTILADO** (`2052-R5`, `2052-R6`). Un ★175 que se autodenomina *«open-source GRC platform»* lleva licencia Elastic.
+
+**Piezas:** [`oss-review-toolkit/ort`](https://github.com/oss-review-toolkit/ort) (**Apache-2.0**, ★2.129) + `licence_text_is_complete()` y `vendorable()` del arnés de esta KB.
+
+**Cableado:**
+1. **Pide `default_branch` ANTES de leer bytes**, con `gh api -X GET search/repositories -f q='repo:owner/name'` (`gh api repos/{owner}/{repo}` sigue rechazado). En este pase salió `main` 6/6, pero el pase 51 encontró `master` en el repo más importante de su plano **dos pases seguidos**.
+2. **Resuelve el cuerpo por bytes**, probando los nombres en orden: `LICENSE`, `LICENSE.txt`, `LICENSE.md`, `LICENSES/<SPDX>.txt`, `COPYING`. 📌 **`ciso-assistant-community` sólo responde a `LICENSE.md`** y su contenido son **964 B de REFERENCIA** a la AGPL, no el cuerpo de 34.520 B — de ahí el `NOASSERTION`.
+3. **Aplica los tres predictores gratuitos acumulados por la flota**, que se leen del árbol sin descargar nada: `REUSE.toml` o `.reuse/dep5` ⇒ no fiable (`energy` p48) · `Cargo.toml` ⇒ licencia doble · **`LICENSE.md` de menos de ~2 KB ⇒ referencia, no cuerpo ⇒ no fiable** (nuevo en este pase).
+4. 🔴 **Comprueba CLÁUSULAS, no longitud ni nombre.** `licence_text_is_complete(body)` exige los ocho derechos enumerados (`use, copy, modify, merge, publish, distribute, sublicense, sell`) **y** la condición de conservar el aviso. **La longitud sirve para DUDAR y nunca para IDENTIFICAR:** los tres MIT de este pase miden 214, 734 y 1.078 B y sólo el de 214 está vaciado.
+5. **Clasifica el resultado en tres cajones, no dos:** *empotrable* (MIT/Apache/BSD con cuerpo íntegro) · *ejecutable tal cual* (AGPL/GPL) · 🔴 *ni una cosa ni otra* (Elastic, BUSL, CC BY sobre código, MIT mutilado).
+
+**Resultado medido:** sobre los 9 repos del pase, el cajón 1 queda con 4, el 2 con 3 y el 3 con 2. **Sin este paso, los 9 habrían entrado como «abiertos».**
+
+## Receta 169 — Capa de plazos MIT sobre plataforma GRC copyleft, sin *fork* y sin contaminar
+
+**Problema.** La plataforma GRC madura es **AGPL** (`ciso-assistant`, ★4.753) o **Elastic** (`gigachad-grc`); la permisiva es pequeña (`unicis-platform-ce`, Apache-2.0, ★116). Globant necesita **IP propia permisiva** sin renunciar al sustrato maduro.
+
+**Arquitectura que la licencia dicta** (misma asimetría que esta KB mide desde el pase 48, ahora sobre el plano del incidente):
+1. **`ciso-assistant-community` (AGPL-3.0) corre TAL CUAL** en el patrimonio del cliente, **sin modificar y sin *fork***, como registro de incidentes y marcos. **No se distribuye, se despliega** ⇒ la obligación de la AGPL se satisface entregando su fuente sin tocar, que es la que ya está publicada.
+2. **La capa de plazos es un servicio SEPARADO, MIT, propiedad del cliente/Globant**, construido con la `Receta 167`. Se comunica con la plataforma por **su API HTTP**, nunca por enlace de proceso.
+3. **El pegamento de datos es `apache/devlake`** (Apache-2.0) para reconstruir la línea de tiempo de despliegues — **el dato con el que se defiende *cuándo se supo***. ⚠️ **Es el homónimo de `DORA`** (ruido `#241`): al buscarlo, `apache/devlake` aparece por las métricas DevOps, no por el régimen.
+4. **Si el cliente exige una plataforma permisiva de extremo a extremo**, la única medida es **`UnicisTech/unicis-platform-ce`** (Apache-2.0, 10.946 B) — menos madura, pero **empotrable**, y la decisión se toma con esa compensación explícita delante.
+5. **Para patrimonio con ERP abierto**, [Odoo](https://github.com/odoo/odoo) (LGPL-3.0, permite empotrar módulos propios sin contaminar) como anfitrión del expediente. ⚠️ **Odoo no trae nada del plano del incidente**: el módulo de plazos es a medida, y por eso va encima y no dentro.
+
+🔴 **La frontera que NO se cruza:** no se enlaza código AGPL con la capa MIT en el mismo proceso. **Dos servicios, dos licencias, un contrato de API.** Es la única configuración medida que deja a Globant IP permisiva sobre sustrato maduro.

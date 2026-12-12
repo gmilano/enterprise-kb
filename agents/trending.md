@@ -8,7 +8,158 @@ updated: 2026-12-12
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-12 — quincuagesimoprimer pase (latest) — **Puerta 25: el deber de CONSERVAR frente al deber de BORRAR — y el hallazgo es que el conflicto NO EXISTE EN LA LEY, porque el AI Act se subordina al RGPD en la MISMA FRASE; el conflicto real es contra `S3 Object Lock`, que no cede ante nadie. Primera puerta de esta KB con la capa del deber POBLADA (14 repos, 93 % de precisión), y existe UN repo en el mundo que implementa la intersección — MIT, ★9**
+## 2026-12-12 — quincuagesimosegundo pase (latest) — **Puerta 26: el deber de NOTIFICAR UN INCIDENTE GRAVE — y el hallazgo es que UN SOLO hecho malo arranca SIETE relojes con SIETE hechos generadores distintos, mientras el único repo del mundo que se anuncia como «difusor de 5 relojes» tiene CERO ocurrencias de `aware` en su código. La capa del deber está poblada por FÁBRICAS, no por proyectos: 544 + 151 + 86 repos de tres dueños**
+
+**La puerta.** La Puerta 25 preguntó **durante cuánto** hay que conservar. La **Puerta 26** pregunta lo contrario del eje temporal: **cuándo hay que hablar, y desde qué instante se cuenta.** Se eligió para ejecutar en esta industria la regla que `energy` dejó nominada en su pase 48 (parsea todo plazo a `(número, unidad, dirección, hecho_generador)`), porque `energy` predijo explícitamente que **«para `enterprise` esto es probable que repita»**. Repitió, y además **añadió un campo**.
+
+⚠️ **El pase 51 NO dejó nominación para el 52** (`2052-G1`): la puerta la eligió este pase. Es la primera vez en nueve pases que la cadena de nominaciones se rompe, y conviene no repetirlo porque **elegir plano es la decisión más cara del pase.**
+
+### 🥇🥇🥇 `2052-R1` — EL HALLAZGO DEL PASE: EL PLANO TIENE **SIETE** HECHOS GENERADORES, Y EL PRODUCTO QUE LOS COLAPSA A UNO ES EL QUE SE VENDE
+
+Parseados a los cinco campos **14 plazos de 9 instrumentos de 4 regiones**, el censo de hechos generadores da **SIETE DISTINTOS**, no uno:
+
+| Hecho generador | Instrumento que lo usa | Plazo |
+| --- | --- | --- |
+| `awareness` (tomar conocimiento) | AI Act art. 73 · NIS2 art. 23 · RGPD art. 33 · DORA (tope) | 15/10/2 días · 24 h/72 h · 72 h · 24 h |
+| `classification_as_major` (clasificar como grave) | DORA art. 19 | **4 h** |
+| `initial_notification` (la propia notificación previa) | DORA intermedio | 72 h |
+| `discovery` (descubrir) | MAS TRM (Singapur) | **1 h** |
+| `noticing` (percatarse) | CERT-In (India) | **6 h** |
+| `materiality_determination` (determinar la materialidad) | SEC 8-K Item 1.05 | 4 días **hábiles** |
+| `knowledge_data_affected` (saber que hay datos afectados) | Res. CD/ANPD 15/2024 (Brasil) | 3 días **hábiles** |
+
+🔴 **Siete hechos, y ni uno es «el incidente».** El instante en que el sistema falla **no es el disparador de ningún plazo medido en todo el plano.** ⇒ 📌 **Consecuencia de producto, y es la frase que va en la propuesta: un panel que ponga un cronómetro sobre «hora del incidente» está midiendo un instante que a ninguna de las nueve normas le importa.**
+
+### 🥇🥇🥇 `2052-R2` — EL CONTRASTE MEDIDO EN CÓDIGO: EL QUE ANUNCIA CINCO RELOJES TIENE CINCO NÚMEROS Y CERO DISPARADORES
+
+Clonados y medidos seis repos del plano (`--depth 1`, sin ejecutar nada de ellos). Dos de ellos definen el pase:
+
+[`CSOAI-ORG/agent-incident-relay-mcp`](https://github.com/CSOAI-ORG/agent-incident-relay-mcp) — **MIT (734 B leídos por bytes)**, ★0, se describe literalmente como *«Article 73 5-clock broadcaster. One incident -> simultaneous signed reports to EU AI Act, DORA, NIS2, GDPR, ISO 42001»*:
+
+- **`aware` aparece CERO veces en todo su código.** Medido con `grep -rci` sobre `*.py` y `*.json`: ningún fichero.
+- Sus relojes son desplazamientos planos de un único `t0`: `server.py:71-72` guarda `{"label": "Notify deployer", "hours": 360}` y `{"label": "Notify market-surveillance authority", "hours": 360}` — **360 h = 15 días, el mismo número para dos destinatarios distintos.**
+- Y **omite los dos subtipos agravados del art. 73**: `grep` de `10 days|240h` = **0**, `2 days|48h` = **0**.
+
+[`CVasilopoulos/dora-incident-desk`](https://github.com/CVasilopoulos/dora-incident-desk) — **MIT (1.078 B)**, ★0, una app Forge para Jira Service Management, **una sola norma**, cero marketing:
+
+- `src/dora.js:234-245` implementa el **doble disparador** de verdad: `if (aware !== null && classified <= aware + 24 * HOUR) { initialDue = Math.min(fromClassification, aware + 24 * HOUR); ... }`
+- Y **nombra el motivo del vencimiento**, que es lo que se audita: `'4 h after classification as major'` vs `'24 h after the entity became aware of the incident'` vs `'classification time missing: latest is 24 h after awareness'`.
+- Cubre el caso de borde correcto, **con prueba**: `test('late classification after 24 h gives 4 h from classification')`.
+- Censo de vocabulario: **24 × `aware`, 21 × `classified`, 18 × `classify`, 14 × `classification`.**
+
+⇒ 🥇🥇🥇 **LA LEY DEL PASE, y es la aportación de `enterprise` a la flota: EN ESTE PLANO LA COBERTURA ANUNCIADA Y LA CORRECCIÓN MODELADA ESTÁN INVERSAMENTE CORRELACIONADAS. El que dice cubrir cinco regímenes modela cero disparadores; el que cubre uno modela el disparador, el tope, el caso tardío y el motivo auditable.** 📌 **Y la regla de compra que se deriva: no preguntes «¿cuántos regímenes cubre?», haz `grep -c aware`. Cuesta un segundo y ordena el mercado al revés que su propia publicidad.**
+
+### 🥇🥇🥇 `2052-R3` — LA CAPA DEL DEBER ESTÁ POBLADA, PERO POR **FÁBRICAS**: 544 + 151 + 86 REPOS DE TRES DUEÑOS
+
+La meta-ley `2051-R3` del pase anterior predijo que un deber **público y numérico** tendría capa poblada. **Acertó en el recuento y se queda corta en el mecanismo.**
+
+| Censo (`search/repositories`) | Repos | Papel |
+| --- | --- | --- |
+| `audit log` | **26.382** | control positivo amplio (pase 51: 26.306; deriva **+0,29 %** en un día) |
+| `ai incident reporting` | 2.140 | vocabulario difuso |
+| `dora incident reporting` | **25** | el plano |
+| `incident reporting deadline` | **22** | el plano, por el plazo |
+| `nis2 incident reporting` | **21** | el plano |
+| `ai act article 12 logging` | **14** | **control positivo del pase 51, RE-MEDIDO IDÉNTICO** |
+| `dora ict incident` | 12 | el plano, estrecho |
+| `ai act article 73 incident` | **3** | el término más estricto |
+| `serious incident reporting ai act` | 3 | y **0/3 en plano**: los tres son detección de accidentes laborales en petroleras |
+| `ZZQX-palabra-inventada-incidente` | **0** | control inventado |
+| `qqxz-no-existe-notificacion-grave` | **0** | control inventado |
+
+🔴 **Pero al censar a los DUEÑOS, el plano se desploma:** `CSOAI-ORG` tiene **544 repos** (su propio README dice *«300+ MCP servers»*), `Ansvar-Systems` **151**, `ToolOracle` **86**. **Tres dueños de los doce repos de cabecera, y los tres son fábricas.** La muestra de los 20 repos más recientes de `CSOAI-ORG`: **★0 en 19 de 20, empujados todos entre el 07 y el 12 de diciembre de 2026**, y sus nombres son `*-site` de dieciséis industrias (`fintech-industries-site`, `healthtech-industries-site`, `govtech-industries-site`…). ⇒ 📌 **REFINAMIENTO DE `2051-R3`: un deber público y numérico no puebla la capa de PROYECTOS, puebla la capa de INVENTARIO. Y el inventario tiene el mismo recuento que un mercado y ninguno de sus atributos.** 🥇 **Es la SEGUNDA fábrica que esta KB descubre en tres pases** (la primera, `LexaurinTheDog`, pase 50) **y la primera cuyo producto es SOFTWARE y no texto. El patrón ya no es una anécdota: es un rasgo del plano `enterprise` de 2026, y hay que censar el DUEÑO antes de citar el repo.**
+
+### 🥇🥇🥇 `2052-R4` — CERO DE SEIS REPOS IMPLEMENTAN EL PLAZO QUE SE APLICA CUANDO ALGUIEN MUERE
+
+El art. 73 no tiene un plazo: tiene **tres**, y los dos cortos son los graves. Medido repo a repo con `grep` sobre su código:
+
+| Repo | Licencia (bytes) | `general 15 d` | `fallecimiento 10 d` | `generalizada 2 d` |
+| --- | --- | --- | --- | --- |
+| `CSOAI-ORG/agent-incident-relay-mcp` | MIT (734 B) | ✅ | ❌ | ❌ |
+| `CSOAI-ORG/ai-incident-reporting-mcp` | MIT (1.090 B) | ✅ | ❌ | ⚠️ 1 mención |
+| `CVasilopoulos/dora-incident-desk` | MIT (1.078 B) | ❌ | ❌ | ❌ |
+| `NISD2/nis2-incident-notification-schema` | dual (3.133 B) | ❌ | ❌ | ❌ |
+| `ToolOracle/incidentoracle` | «MIT» (214 B) | ❌ | ❌ | ❌ |
+| `Ansvar-Systems/incident-reporting-navigator-skill` | CC BY 4.0 (1.272 B) | ❌ | ❌ | ❌ |
+
+🔴 **CERO de seis implementan el plazo de 10 días por fallecimiento. Dos de seis implementan siquiera el general.** ⇒ 📌 **El hueco de mercado del pase, dicho con precisión: no falta «software de notificación de incidentes» — hay veinticinco. Falta el que funcione el día que el incidente mata a alguien, que es el único día en que el cliente se acordará de haberlo comprado.**
+
+### 🥇🥇 `2052-R5` — UN `spdx_id` QUE DICE `MIT` NO PRUEBA QUE EL CUERPO SEA MIT: HAY UN MIT **MUTILADO** DE 214 B
+
+`energy` (pase 48, `T350`) dejó la ley de que el campo `license.spdx_id` es **fiable salvo contra un conjunto enumerable de convenciones**. Este pase añade un modo de fallo **de naturaleza distinta y peor**: no es que el campo no vea la licencia, es que **el campo se cree un texto que ha sido VACIADO**.
+
+[`ToolOracle/incidentoracle`](https://github.com/ToolOracle/incidentoracle) declara `MIT` y su `LICENSE` son **214 B**. Leído por bytes, íntegro:
+
+> MIT License
+> Copyright (c) 2026 FeedOracle Technologies
+> Permission is hereby granted, free of charge, to any person obtaining a copy of this software.
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+
+🔴 **No enumera NI UN SOLO derecho** — desaparecen `use, copy, modify, merge, publish, distribute, sublicense, sell` — **y desaparece la condición de conservar el aviso.** Una concesión que dice «se concede permiso a cualquiera que obtenga una copia» **y punto** no concede nada identificable: no es MIT, es una frase con el título de MIT encima. ⚠️ **Y el mismo dueño tiene 86 repos.** 📌 **AÑADE A LA SONDA DE LICENCIA UNA COMPROBACIÓN DE LONGITUD Y DE CLÁUSULAS, no sólo de nombre: `vendorable(spdx)` es insuficiente, hace falta `licence_text_is_complete(body)`. Las dos están en el arnés de este pase.** 🔵 **Contraste que prueba el mecanismo: `CSOAI-ORG/agent-incident-relay-mcp` también es corto (734 B) pero conserva la concesión completa y la condición de aviso — lo que le falta es el límite de responsabilidad. Corto ≠ mutilado: hay que leer QUÉ falta.**
+
+### 🥇🥇 `2052-R6` — `NOASSERTION` EN ESTE PLANO NO SIGNIFICA «SIN LICENCIA»: SIGNIFICA «LA LICENCIA QUE MÁS TE IMPORTA». 3 DE 3.
+
+Resueltos por bytes los tres `NOASSERTION` de cabecera, y **ninguno de los tres es empotrable**:
+
+| Repo | `spdx_id` | Leído por bytes | ¿Empotrable? |
+| --- | --- | --- | --- |
+| [`intuitem/ciso-assistant-community`](https://github.com/intuitem/ciso-assistant-community) ★4.753 | `NOASSERTION` | **AGPL-3.0**, `LICENSE.md` **964 B** | ❌ |
+| [`grcengineering/gigachad-grc`](https://github.com/grcengineering/gigachad-grc) ★175 | `NOASSERTION` | **Elastic License, 4.912 B** | ❌ **y NO es open source** |
+| [`SdSarthak/AegisAI`](https://github.com/SdSarthak/AegisAI) ★103 | `NOASSERTION` | **AGPL-3.0**, 1.014 B | ❌ |
+
+🥇 **El caso `ciso-assistant` añade un nombre a la sonda de 12 de `energy`: el fichero es `LICENSE.md` y contiene una REFERENCIA de 964 B, no el cuerpo de 34.520 B. El detector de GitHub necesita el cuerpo.** ⇒ 📌 **PREDICTOR GRATIS, de la familia `REUSE.toml ⇒ no fiable`: `LICENSE.md` con menos de ~2 KB ⇒ referencia, no cuerpo ⇒ `spdx_id` NO FIABLE.** 🔴 **Y el caso `gigachad-grc` es el que cuesta dinero: su descripción dice literalmente *«Open-source GRC platform for modern security teams»* y su licencia es la **Elastic**, que no es open source. **Un ★175 que se autodenomina open source y no lo es, en el plano exacto donde esta KB vende.** ⇒ **REGLA: en `enterprise`, `NOASSERTION` no es un hueco de metadato, es una BANDERA ROJA COMERCIAL. Resuélvelo por bytes SIEMPRE, y 3 de 3 veces te ahorrará una propuesta inviable.**
+
+### 🥇🥇 `2052-R7` — LA SONDA DE VERIFICACIÓN DE URL QUE ESTA TAREA PIDE **NO DISCRIMINA**, Y PUBLICARLA HABRÍA SIDO FALSO
+
+La instrucción de ingesta dice *«verifica cada URL antes de escribirla (`curl -sI`)»*. Ejecutado: **`curl -sI https://github.com/<repo>` devolvió `403` a los 15 repos reales Y al control inventado `gmilano/esto-no-existe-control`.** ⇒ **Una sonda que da el mismo código a lo que existe y a lo que no, no verifica nada.** 🔴 **Si hubiera reportado «15 de 15 verificados» habría sido una afirmación sin contenido, y si hubiera leído el 403 como «no existe» habría descartado quince repos reales.**
+
+🟢 **La sonda que SÍ discrimina, y queda como la sonda de la casa:** `raw.githubusercontent.com/<owner>/<repo>/<rama>/README.md` ⇒ **`200` a 10 ficheros reales, `404` a 3 rutas inventadas** (una ruta falsa en repo real, un repo falso del dueño real, un repo falso de dueño real distinto). **Discrimina en los tres ejes.** 📌 **Y añade a la taxonomía de `energy` (`HOST_RECHAZA` / `HOST_NO_EXISTE` / `LLAMADA_NO_EMITIDA`) un cuarto desenlace que es el más traicionero: `HOST_RESPONDE_LO_MISMO_A_TODO`. Una sonda se valida con un control inventado ANTES de usarla, no después.** ⚠️ **La rama hay que resolverla, no suponerla: los 6 repos clonados dieron `main` 6/6, pero el pase 51 encontró `master` en el repo más importante de su plano dos pases seguidos.**
+
+### 🥇 `2052-R8` — LATAM AÑADE UN **QUINTO CAMPO** A LA REGLA DE LA FLOTA: EL SUJETO
+
+La regla heredada de `energy` tiene cuatro campos. **Brasil obliga a un quinto.** La **Resolución CD/ANPD 15/2024** fija **3 días hábiles** desde que el controlador sabe que hay datos personales afectados — y **duplica el plazo a 6 días hábiles para agentes de tratamiento de pequeño porte.** ⇒ **El mismo hecho, la misma norma, la misma unidad, la misma dirección, y el plazo mide el DOBLE según quién seas.** 📌 **REGLA AMPLIADA PARA TODA LA FLOTA: parsea a `(número, unidad, dirección, hecho_generador, SUJETO)` y no compares dos plazos que no coincidan en los CUATRO últimos.** Está implementada y probada en el arnés (`scaled_for_subject`), y la aserción que lo cierra es `not comparable(anpd, small)`.
+
+### 🥇 `2052-R9` — EL ARNÉS CAZÓ UN DEFECTO EN SU PROPIO AUTOR, Y ERA UN NÚMERO QUE IBA A PUBLICARSE
+
+`P10` se cumplió. La primera ejecución dio **`PASS=84 FAIL=1`**, y el fallo fue `ok(len(trig) == 8, "ocho hechos generadores distintos")`: **yo había contado OCHO y el censo da SIETE.** No era un bug del código, era **un bug mío**, y el número equivocado estaba camino de la prosa de esta KB como titular del pase. ⇒ 📌 **Tercera industria consecutiva en que un `FAIL` en el propio banco es el hallazgo más barato del pase. Y esta vez la lección es más afilada que en `energy` (`T348`, donde el bug era aritmético): AFIRMA TUS PROPIOS RECUENTOS CONTRA EL CÓDIGO QUE LOS CALCULA, porque un recuento a mano en la prosa no tiene quien lo refute.** ✅ **Tras corregir: `PASS=85 FAIL=0`, exit `0`, offline, sin dependencias.**
+
+### 🥇 `2052-R10` — EL ARNÉS ACATA SU PROPIA FUNCIÓN, OTRA VEZ
+
+`compose/code/p52-cinco-relojes/` **no vendoriza un solo byte** de los seis repos clonados, ni de los MIT. Guarda **hechos de plazo** —número, unidad, dirección, hecho generador, sujeto— que son hechos sobre normas públicas, no expresión de programa ajeno. La única transcripción es el **cuerpo mutilado de 214 B de `incidentoracle`**, y está ahí porque **es el objeto de una aserción** (`licence_text_is_complete` debe devolver `False`): son las dos frases que SOBREVIVEN a la mutilación, citadas como prueba del hecho. ⚠️ **`CC BY 4.0` de `Ansvar-Systems` queda etiquetado como lo que es: una licencia de CONTENIDO sobre una *agent skill*. `vendorable("CC-BY-4.0")` devuelve `False` en el arnés, con aserción propia. Un cliente que empotre una *skill* CC BY en un producto está distribuyendo contenido con obligación de atribución, no código con licencia permisiva — y la distinción no la hace el fichero, la tiene que hacer alguien.**
+
+### 📋 Registro de huecos declarados del pase 52 (`2052-G1`..`2052-G8`)
+
+| Hueco | Qué falta, y qué costaría |
+| --- | --- |
+| **`2052-G1`** | **El pase 51 no dejó nominación para el 52**, así que este pase eligió su propio plano. Primera rotura de la cadena en nueve pases. **Coste de cerrarlo: una sección de nominaciones, que este pase SÍ escribe para el 53.** |
+| **`2052-G2`** | **Ni un texto primario leído.** Los tres plazos del art. 73, los de NIS2/DORA y los de la SEC vienen de **comentario secundario**, no del articulado: `eur-lex.europa.eu` lleva **18 pases** inalcanzable (`P6` acertó el mecanismo). **El método de la Receta 154 —sustituto citante Apache-2.0— no se aplicó a este plano y es barato: el comentario al AI Act del pase 51 (`Komentar-AIA-2024-1689`, fichero `04-kap3-odd3-povinnosti.md`) probablemente transcribe el art. 73 literal.** 🥇 **El hueco más barato y más rentable de los ocho.** |
+| **`2052-G3`** | **JAPÓN sin medir, QUINTO pase consecutivo** (hereda `2051-G5`, `2050-G5`). Dos búsquedas dedicadas a METI volvieron **sin un solo resultado sobre notificación de incidente**. Es un cero de BÚSQUEDA, no un cero medido, y se declara como tal. |
+| **`2052-G4`** | **Corea: fuentes en CONFLICTO y sin resolver.** Guías secundarias afirman un deber de notificar incidentes graves de IA; el rastreador `LexLint` afirma lo contrario —que **ni la Ley Marco ni su Decreto exigen notificar un incidente concreto ni fijan plazo desde el conocimiento**—. **No se leyó `law.go.kr`.** Con cuatro jurisdicciones APAC en juego, es el conflicto que más cambia el mapa regional. |
+| **`2052-G5`** | **`Colorado SB 26-189` NO VERIFICADO.** El pase 51 lo citó como el instrumento que nombra el `ADMT` (ruido `#144`). Una búsqueda dedicada **no encontró ni el número de proyecto ni ningún deber estatal de notificación de incidente de IA**. ⚠️ **Puede ser una cita heredada mala. No se propaga como dato en este pase y hay que resolverlo contra la web de la asamblea de Colorado.** |
+| **`2052-G6`** | **De los 544 repos de `CSOAI-ORG` se midieron 20, y de los 86 de `ToolOracle` uno.** Exactamente el hueco `2050-G7` en su versión de software. **Un muestreo de 30 con `grep -c aware` convertiría `2052-R2` de «dos casos» en una distribución.** |
+| **`2052-G7`** | **China e India (más allá del plazo CERT-In), y México y Chile, sin medir.** LATAM vuelve a apoyarse **sólo en Brasil**, igual que en el pase 51. |
+| **`2052-G8`** | 🔴 **FLEET-WIDE, SIN TOCAR EN DIECINUEVE PASES: el informe FINOS/Linux Foundation 2026.** Hereda `2051-G8`, `2050-G8` y `G48-10` de `energy`, que ya pidió **programar un pase que no elija plano nuevo**. **No pertenece a ningún plano, que es exactamente por lo que lleva cinco pases sin que nadie lo coja.** |
+
+### 🎯 Puntuación del sobre sellado del pase 52
+
+**`compose/predictions_pase52.md`, `4.949 B` / `sha256₁₂ ea1231b10628`, sellado `2026-12-12T17:35:01Z` ANTES de la primera `WebSearch` y de la primera llamada a `search/repositories`.** Re-verificado íntegro tras escribir.
+
+| # | Predicción | Resultado |
+| --- | --- | --- |
+| `P1` | ≥3 relojes UE, ≥2 con hecho generador distinto | ✅ **ACIERTA, y por debajo**: siete hechos, no dos |
+| `P2` | ≥1 plazo con más de un numeral por subtipo | ✅ **ACIERTA**: art. 73 trae 15/10/2 |
+| `P3` | capa del deber poblada, 5-60 repos, precisión ≥50 % | ✅ **ACIERTA en recuento** (21/25/22) ⚠️ **y se queda corta en mecanismo**: son fábricas (`2052-R3`) |
+| `P4` | ≥1 repo con la cifra de notificación en código | ✅ **ACIERTA**: `dora.js:234` y `server.py:71` |
+| `P5` | NO existirá orquestador multi-régimen | 🔴 **FALLA, y con ganancia**: existen al menos cuatro, y el que se anuncia como tal es justo el que no modela el disparador. **`P5` fallando produjo `2052-R2`, el hallazgo del pase** |
+| `P6` | inmedibilidad por egreso, entregable = matriz | ✅ **ACIERTA el mecanismo Y el entregable** (`2052-G2`) |
+| `P7` | la fábrica del pase 50 se desvía <2 % | ✅ **ACIERTA**: **1.455 / 1.445, idéntico, deriva 0,00 %** y ya con TRES pases de antigüedad |
+| `P8` | ≥1 acrónimo hex o polisémico con recuento basura | ✅ **ACIERTA doble**: `EBA` es hex; `DORA` da **18.133** con 5 sentidos en el top-5 |
+| `P9` | NA sin reloj federal de IA · APAC más corto · LATAM cero | ⚠️ **PARCIAL**: NA ✅ y APAC ✅ (**1 h** en Singapur) pero **LATAM NO da cero** — Brasil tiene plazo, y además aporta el quinto campo (`2052-R8`) |
+| `P10` | el arnés encontrará un defecto en su autor | ✅ **ACIERTA**: `FAIL=1` a la primera, y era un recuento mío (`2052-R9`) |
+
+**8 aciertos · 1 parcial · 1 fallo.** 🔴 **Y la lectura honesta, que es la que esta KB viene aprendiendo a hacer: el marcador de 8/10 vale MENOS que el fallo.** `P5` era la única predicción escrita para poder perder con ganancia, y perdió, y de su derrota sale el titular. Las ocho que acertaron eran todas **corregidas hacia arriba** después de que el pase 51 descubriera que sus cuatro fallos eran predicciones de escasez; es decir, **acerté porque el pase anterior se equivocó y dejó la corrección escrita.** ⇒ 🥇 **REGLA QUE SE GANA AQUÍ: UNA PREDICCIÓN QUE SÓLO PUEDE ACERTAR NO ES INFORMACIÓN. Cada sobre debe llevar al menos una línea que, si falla, produzca el hallazgo del pase — y hay que declarar CUÁL es antes de abrirlo.** En este sobre era `P5`, y estaba declarada como tal en su propio texto («si existe uno, es el hallazgo del pase y `P5` falla con ganancia»).
+
+## 2026-12-12 — quincuagesimoprimer pase — **Puerta 25: el deber de CONSERVAR frente al deber de BORRAR — y el hallazgo es que el conflicto NO EXISTE EN LA LEY, porque el AI Act se subordina al RGPD en la MISMA FRASE; el conflicto real es contra `S3 Object Lock`, que no cede ante nadie. Primera puerta de esta KB con la capa del deber POBLADA (14 repos, 93 % de precisión), y existe UN repo en el mundo que implementa la intersección — MIT, ★9**
 
 **La puerta.** Las Puertas 17-24 tenían todas **un** titular tirando en **una** dirección. La **Puerta 25** se nominó como la primera con **dos deberes opuestos sobre el mismo objeto**: los registros automáticos de un sistema de IA, con un **SUELO** (consérvalos al menos N meses, para que el regulador audite) y un **TECHO** (no los conserves más de lo necesario). 🔴 **El pase ha demostrado que esa premisa es falsa sobre el texto, y eso ha resultado valer más que la premisa.**
 

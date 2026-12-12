@@ -2355,3 +2355,30 @@ La frontera de este plano está **entre el anexo y el registro de modelos.** A l
 ### ⇒ De qué partir, en una línea
 
 **Si el cliente ya tiene Alfresco o OpenKM, no se sustituye: se le añade el calendario.** Si no tiene nada y el entregable es un **servicio**, la ruta limpia es **Mayan EDMS (Apache-2.0)** como repositorio + la cifra del art. 19 inyectada como política, **evitando Archivematica (AGPL) salvo que el cliente acepte la licencia o el despliegue sea interno.** ⚠️ **Y no se propone Archivematica por error de lectura: es el que mejor hace preservación de los cuatro, y en un despliegue *on-premise* la AGPL no muerde. La decisión es de forma de entrega, no de calidad.**
+
+## Puerta 26 — la frontera del incidente: la plataforma GRC no es el producto, el RELOJ lo es (pase 52, 2026-12-12)
+
+El pase 51 situó la frontera de este plano **entre el anexo y el registro de modelos**. El pase 52 la mueve: la frontera está **entre la plataforma que REGISTRA el incidente y el reloj que calcula CUÁNDO hay que hablar de él.** Todo el sustrato vertical medido hace lo primero. **Nada del sustrato vertical hace lo segundo.**
+
+### Lo que existe, y qué capa cubre
+
+| Plataforma | Licencia (por bytes) | ★ | ¿Registra el incidente? | ¿Calcula el plazo desde su propio hecho generador? |
+| --- | --- | --- | --- | --- |
+| [`intuitem/ciso-assistant-community`](https://github.com/intuitem/ciso-assistant-community) | AGPL-3.0 (964 B) | 4.753 | ✅ y mapea DORA/NIS2 como marcos | ❌ |
+| [`UnicisTech/unicis-platform-ce`](https://github.com/UnicisTech/unicis-platform-ce) | **Apache-2.0** (10.946 B) | 116 | ✅ | ❌ |
+| [`SdSarthak/AegisAI`](https://github.com/SdSarthak/AegisAI) | AGPL-3.0 (1.014 B) | 103 | ✅ (orientada a IA) | ❌ |
+| [`grcengineering/gigachad-grc`](https://github.com/grcengineering/gigachad-grc) | 🔴 **Elastic** (4.912 B) | 175 | ✅ | ❌ |
+| [`NISD2/nis2-incident-notification-schema`](https://github.com/NISD2/nis2-incident-notification-schema) | dual (3.133 B) | 4 | ✅ el **formato** del art. 23 | ⚠️ codifica `24h`/`72h` pero no el disparador |
+| [`CVasilopoulos/dora-incident-desk`](https://github.com/CVasilopoulos/dora-incident-desk) | **MIT** (1.078 B) | 0 | ⚠️ depende de Jira | ✅ **el único, y para UNA norma** |
+
+🔴 **La fila con la licencia mejor y la cobertura peor está arriba; la fila con la cobertura buena y cero adopción está abajo.** Eso es el hueco, dicho como tabla.
+
+### Por qué un ERP o un ITSM no resuelve esto (y es la objeción que saldrá en la reunión)
+
+El cliente dirá que ya tiene ServiceNow o Jira y que el incidente ya se registra. **Es cierto y es irrelevante**, y hay una prueba empírica dentro del propio plano: [`ericprcgi/dora-reporting`](https://github.com/ericprcgi/dora-reporting) existe precisamente para *«DORA major incident reports (Initial) for Finansinspektionen, generated from ServiceNow»* — **alguien con ServiceNow instalado tuvo que escribir un repo aparte para poder notificar.** ⇒ 📌 **El ITSM guarda el TICKET; ninguno de los siete hechos generadores del plano es «se abrió el ticket».** El ITSM sabe cuándo se abrió el ticket; no sabe cuándo el *financial entity* **clasificó** el incidente como grave, ni cuándo el registrante **determinó la materialidad**, ni cuándo el controlador **supo que había datos personales afectados**. **Esos tres instantes son decisiones humanas registradas en ningún campo**, y de ellos cuelgan los plazos de DORA, la SEC y la ANPD respectivamente.
+
+🥇 **La venta vertical del pase, en una frase: el producto no es un panel de incidentes, es el CAMPO QUE NO EXISTE — el sello temporal de la decisión que arranca cada reloj, y quién lo firmó.** Es lo mismo que el pase 51 encontró sobre el `S3 Object Lock` (`2051-R2`): la decisión barata y temprana la toma hoy alguien que no sabe que está tomando una decisión jurídica.
+
+### Odoo, Dolibarr y el resto del sustrato grande
+
+Para encargos donde el cliente opera sobre ERP abierto, la base sigue siendo la que esta KB mide desde el pase 48: **[Odoo](https://github.com/odoo/odoo) (LGPL-3.0, que permite empotrar módulos propios sin contaminar — la licencia más favorable de todas las verticales grandes) y [Dolibarr](https://github.com/Dolibarr/dolibarr) (GPL-3.0)**. ⚠️ **Ninguno de los dos trae nada del plano del incidente**: el módulo de plazos es desarrollo a medida, y por eso la `Receta 169` lo monta como capa MIT por encima y no como *fork*.
