@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 🏭 Verticales de partida — Enterprise
@@ -2382,3 +2382,31 @@ El cliente dirá que ya tiene ServiceNow o Jira y que el incidente ya se registr
 ### Odoo, Dolibarr y el resto del sustrato grande
 
 Para encargos donde el cliente opera sobre ERP abierto, la base sigue siendo la que esta KB mide desde el pase 48: **[Odoo](https://github.com/odoo/odoo) (LGPL-3.0, que permite empotrar módulos propios sin contaminar — la licencia más favorable de todas las verticales grandes) y [Dolibarr](https://github.com/Dolibarr/dolibarr) (GPL-3.0)**. ⚠️ **Ninguno de los dos trae nada del plano del incidente**: el módulo de plazos es desarrollo a medida, y por eso la `Receta 169` lo monta como capa MIT por encima y no como *fork*.
+
+---
+
+## Pase 53 (2026-12-13) — dónde vive el expediente que hay que rectificar
+
+La Puerta 27 no se implementa en una herramienta de IA: se implementa **donde ya vive el expediente**. Medido en este pase, el sustrato real es de tres tipos, y **ninguno de los tres trae el reloj de la enmienda**.
+
+| Plataforma | Repo / fuente | Licencia | Qué aporta al plano | Qué NO trae |
+| --- | --- | --- | --- | --- |
+| **SIGA** (expediente electrónico del gobierno brasileño) | [`projeto-siga/siga`](https://github.com/projeto-siga/siga) | — | 🥇 **Implementa la petición intercorrente**, el canal literal por el que la ANPD recibe la complementación del §3 | El cómputo de los 20 días hábiles |
+| **Apache OFBiz** (ERP/CRM de suite completa) | [`apache/ofbiz-framework`](https://github.com/apache/ofbiz-framework) ★1.182, rama **`trunk`** | **Apache-2.0** (campo) | La única suite ERP/CRM grande con licencia **permisiva**: automatización de procesos, SCM, MRP, e-commerce | Nada del plano regulatorio |
+| **ERPNext** | [`frappe/erpnext`](https://github.com/frappe/erpnext) ★42.124, rama **`develop`** | **GPL-3.0** (campo) | ERP maduro y muy implantado; su fichero de licencia va en **minúsculas** (`license.txt`) | Nada del plano |
+| **Odoo** | [`odoo/odoo`](https://github.com/odoo/odoo) ★56.465, rama **`20.0`** | `NOASSERTION` (campo) → **LGPL-3.0** por lectura | Permite empotrar módulos propios **sin contaminar**: la licencia más favorable del sustrato grande | Nada del plano |
+| **Krayin CRM** | [`krayin/laravel-crm`](https://github.com/krayin/laravel-crm) ★24.341, rama **`2.2`** | **MIT** (campo) | CRM permisivo; útil cuando el expediente a rectificar es comercial y no regulatorio | Nada del plano |
+
+🔴 **La frontera de este plano, y es nueva respecto del pase 52: está entre el CANAL y el RELOJ.** El pase 52 situó la frontera entre el anexo y el registro de modelos. Aquí el reparto es más limpio y más vendible: **el canal de la rectificación YA EXISTE** (la petición intercorrente de `siga`, el portal de la ANPD, EDGAR para el `8-K/A`, los Formularios 1-3 japoneses del 2026-09-15), **y el RELOJ no existe en ninguna parte.** ⇒ 📌 **No se vende un canal nuevo: se vende el cálculo del vencimiento sobre el canal que el cliente ya usa.** Es más barato de implantar y mucho más difícil de discutir.
+
+🔴🔴 **Y LA MEDICIÓN MÁS DURA DE LA TABLA, QUE NO ES SOBRE LICENCIAS SINO SOBRE LA SONDA QUE LAS LEE: `5 de 5` de estos sustratos viven en una rama por defecto NO ESTÁNDAR.** Medido con `git ls-remote --symref`, una orden, cero clones:
+
+| Plataforma | Rama por defecto REAL |
+| --- | --- |
+| `apache/ofbiz-framework` | **`trunk`** |
+| `frappe/erpnext` | **`develop`** |
+| `odoo/odoo` | **`20.0`** |
+| `krayin/laravel-crm` | **`2.2`** |
+| `projeto-siga/siga` | **`develop`** |
+
+⇒ 🔴 **Una sonda de licencias que pruebe `main` o `master` declara «sin licencia» a los CINCO sustratos empresariales de esta tabla — 124.000 estrellas combinadas.** `energy` midió este fallo en su pase 49 sobre **un** repo (`odoo/odoo` en `20.0`) y lo dejó como caso particular. **Medido aquí sobre cinco de cinco, no es un caso particular: es la norma del sustrato empresarial maduro, donde la rama por defecto es una RAMA DE RELEASE o de integración, no `main`.** 📌 **Resuelve la rama con `git ls-remote --symref` SIEMPRE, y trata `main` como la conjetura menos probable en este segmento.**

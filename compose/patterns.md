@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 🧩 Patrones de composición — Enterprise
@@ -6196,3 +6196,53 @@ Las fuentes de asesoría coinciden en que, cuando el contrato **no nombra** a lo
 5. **Para patrimonio con ERP abierto**, [Odoo](https://github.com/odoo/odoo) (LGPL-3.0, permite empotrar módulos propios sin contaminar) como anfitrión del expediente. ⚠️ **Odoo no trae nada del plano del incidente**: el módulo de plazos es a medida, y por eso va encima y no dentro.
 
 🔴 **La frontera que NO se cruza:** no se enlaza código AGPL con la capa MIT en el mismo proceso. **Dos servicios, dos licencias, un contrato de API.** Es la única configuración medida que deja a Globant IP permisiva sobre sustrato maduro.
+
+---
+
+## Receta 170 — El motor de plazos de RECTIFICACIÓN con ancla declarada (Puerta 27, pase 53)
+
+**El problema del cliente, en una frase:** notificó un incidente a tiempo, el informe iba **incompleto**, y hoy nadie en la casa sabe **cuándo vence el que lo corrige** — ni siquiera si vence.
+
+**Por qué no se compra:** medido en el pase 53, **no existe** una biblioteca abierta de plazos regulatorios con **ancla declarada**. Lo que hay son calculadoras de días hábiles (que no saben de qué pende el plazo) y motores de reglas genéricos (que no traen los plazos). Y los parsers que sí existen tratan la enmienda como **una cadena en una lista de tipos de formulario**: `if item_type in ("8-K", "8-K/A")`.
+
+### La arquitectura, y la licencia la dicta
+
+```
+[ Expediente del cliente — corre STOCK, donde ya vive el caso ]
+   · BR: projeto-siga/siga (rama develop) → petición intercorrente
+   · NA: EDGAR            → 8-K/A
+   · EMEA: portal de la autoridad / canal DORA de la ESA
+   · JP: Formularios 1-3 comunes (cerrados 2026-09-15)
+                ↓ expuesto como herramienta, nunca como base de datos
+[ Parsers MIT empotrados — rsljr/edgarParser lee isAmendment/amendmentType ]
+                ↓
+[ 🥇 MOTOR DE PLAZOS CON `AnchorClass` — IP DE GLOBANT, MIT ]
+   compose/code/p53-reloj-de-la-enmienda/amendment_clocks.py
+                ↓ y aquí está todo el valor
+[ Consola humana: LISTA DE INFORMES INICIALES INCOMPLETOS ABIERTOS ]
+```
+
+### Las piezas, nombradas y verificadas
+
+| Pieza | Repo / artefacto | Licencia | Función exacta |
+| --- | --- | --- | --- |
+| Lectura del flag de enmienda | [`rsljr/edgarParser`](https://github.com/rsljr/edgarParser) | **MIT** | `isAmendment` / `amendmentType` de la portada |
+| Analizador 8-K en vivo | [`andersonvc/alpha-pulse`](https://github.com/andersonvc/alpha-pulse) | **MIT** | Detecta el 8-K que abrirá una enmienda |
+| Decisión multi-jurisdicción | [`beeristasty/breach-notification-decision-tool`](https://github.com/beeristasty/breach-notification-decision-tool) | **MIT** | Evalúa el escenario contra CA/NY/TX/AR |
+| Canal brasileño | [`projeto-siga/siga`](https://github.com/projeto-siga/siga) (rama `develop`) | — | Petición intercorrente en el mismo expediente |
+| Texto del articulado | [`LexaurinTheDog/Komentar-AIA-2024-1689`](https://github.com/LexaurinTheDog/Komentar-AIA-2024-1689) (rama `master`) | **Apache-2.0** | Art. 73 verbatim. ⚠️ **Dueño con 1.455 repos: `2053-G1`** |
+| **El motor** | `compose/code/p53-reloj-de-la-enmienda/` | **propio** | `AnchorClass` × 8, `PASS=46 FAIL=0` |
+
+### Cómo se cablea, en cinco pasos y sin ambigüedad
+
+1. **Clasifica el deber ANTES de calcular nada.** ¿Periódico o disparado por un hecho? **Si es periódico (Corea), PARA: no hay enmienda que modelar y decirlo es lo que hace creíble el resto.**
+2. **Parsea cada plazo a los CINCO ejes**, no a cuatro: `(número, unidad, dirección, hecho, **AnchorClass**)`. El quinto es el que falta en todo producto censado.
+3. **Implementa la aritmética con las dos trampas cerradas.** Mes natural con `calendar.monthrange` y recorte a fin de mes — **nunca `timedelta(days=30)`, que vence DOS DÍAS TARDE** —, y días hábiles con **calendario de festivos del país** (el arnés declara que no lo trae y que por eso sus fechas son un límite superior).
+4. **Haz que el ancla rearmable REARME.** `rolling_due()` ancla en `max(filings)`. 🔴 **Es el defecto demostrable en treinta segundos delante del cliente: pregunta qué pasa con la fecha del informe final de DORA cuando presentan una actualización.**
+5. **Propaga lo que no se puede calcular, no lo normalices.** `UNNUMBERED` devuelve `None` **y el deber sigue vivo**; `UNRESOLVED_ANCHOR` **lanza** en vez de inventar una fecha. 🔴 **Un `0` por «sin numeral» produce «vencimiento inmediato», lo CONTRARIO de la norma** — el modo de fallo que `energy` midió en su pase 49.
+
+### El entregable que se factura primero
+
+**No es el motor: es el INVENTARIO.** La lista de informes iniciales incompletos que el cliente tiene abiertos y sin fecha de cierre. Es de una semana, sale de sus propios registros, y **nadie lo ha hecho porque no hay numeral que meter en un panel** (`intel/trends.md` tendencia 18). El motor se vende después, cuando la lista existe y asusta.
+
+🔴 **La frontera que NO se cruza, igual que en las Recetas 167-169:** no se enlaza código AGPL con la capa MIT en el mismo proceso — y aquí tiene nombre, [`stefanoamorelli/sec-edgar-toolkit`](https://github.com/stefanoamorelli/sec-edgar-toolkit) (**AGPL-3.0**), que es el más capaz del grupo y el que **no se empotra**. **Dos servicios, dos licencias, un contrato de API.**

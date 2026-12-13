@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 📡 Tendencias — Enterprise
@@ -4701,3 +4701,27 @@ La **Resolución CD/ANPD 15/2024** de Brasil fija **3 días hábiles** desde que
 
 ### T155 — Global: dos unidades y un signo, y la horquilla que abren sobre el mismo numeral
 Las **tres** unidades del plano aparecen simultáneamente —horas (1, 4, 6, 24, 72), días naturales (2, 10, 14, 15) y **días hábiles** (3 en Brasil, 4 en la SEC)— y los días hábiles **no son convertibles** sin calendario: 4 días hábiles desde el viernes 11-dic-2026 vencen el **jueves 17**, mientras contar 4 naturales da el **martes 15**. 🔴 **Dos días de diferencia = un incumplimiento falso o un incumplimiento real, según en qué dirección te equivoques.** 🟢 **Y una diferencia con `energy`, medida y no supuesta: en este plano los 14 plazos son TODOS de dirección `after`. `energy` encontró plazos `before` (30 días ANTES del hecho) y una horquilla de 60 días por el signo. Aquí el eje del signo está VACÍO, y eso es información: el arnés conserva la puerta de dirección y la afirma, con un caso sintético, precisamente para que el día en que aparezca un `before` no pase inadvertido.** ⚠️ **Los festivos nacionales NO están modelados, y se declara en lugar de inventar un calendario.**
+
+## 18. La ley numera la prisa y deja sin numerar la verdad
+
+Medido sobre **9 instrumentos de 4 regiones** en el pase 53: los regímenes que obligan a notificar un incidente numeran con precisión el **primer** informe y dejan **sin cifra** el informe que lo **corrige**. El AI Act es el caso de libro — art. 73 fija **15 días** en general, **2 días** en infracción generalizada y **10 días** si hay un fallecimiento, y su apartado 5 autoriza *«an initial report that is incomplete, followed by a complete report»* **sin plazo alguno para el completo**. El RGPD hace lo mismo en su art. 33(4): por fases, *«without undue further delay»*, sin número.
+
+**So what:** el cliente que ya pasó el pánico de las primeras 72 horas tiene **un deber abierto y sin fecha** colgando de cada incidente que notificó incompleto. Nadie lo está midiendo porque no hay numeral que meter en un panel. **Pregunta cuántos informes iniciales incompletos tiene abiertos hoy: la respuesta normal es que no lo saben, y encontrarlo es un entregable de una semana.**
+
+## 19. El ancla del plazo vale más que el plazo, y el mercado sólo vende el plazo
+
+El hallazgo central del pase 53: en **7 de 9** deberes de rectificación medidos, el plazo **no pende de un hecho del mundo** sino de un artefacto del procedimiento — de **otro plazo** (SEC 8-K item 9.01(b)(2): 71 días naturales desde la fecha en que *vencía* el original, no desde la que se presentó), de **otra presentación** (ANPD: 20 días hábiles desde la comunicación), o de **la última** presentación (DORA: un mes desde el intermedio **actualizado**, que **rearma** la fecha). Sólo **2 de 9** cuelgan de algo que pasa en el mundo.
+
+🔴 **Y sólo `5 de 9` se pueden convertir en una fecha sin inventarla.** Dos no tienen numeral, uno tiene numeral sin ancla conocida (Japón, 30 días) y uno no admite enmienda porque el deber es periódico (Corea).
+
+**So what:** todo producto de cumplimiento que esta KB ha censado modela `(plazo, unidad)` y ninguno modela el **ancla**. Un sistema que calcula el vencimiento del informe final de DORA **una sola vez** queda mal en cuanto el cliente presenta una actualización — y las ESAs **esperan una actualización al mes**. **Es un defecto demostrable en treinta segundos delante del cliente, y es la mejor puerta de entrada técnica que este plano ofrece.**
+
+### T351 — Global: un mes natural no son 30 días, y el error va en la dirección que sanciona
+
+Las guías de DORA advierten expresamente que **un mes natural no se convierte a 30 días**, y el arnés del pase 53 lo cuantifica con signo: `31-ene + 1 mes` vence el **28-feb** (recorte a fin de mes), mientras `31-ene + 30 días` da el **2-mar**. 🔴 **La aritmética ingenua vence DOS DÍAS MÁS TARDE, de modo que te hace presentar fuera de plazo creyendo que vas sobrado.** En año bisiesto la horquilla es de un día. ⇒ 📌 **Convención: `calendar.monthrange` y recorte a fin de mes, nunca `timedelta(days=30)`.** Es el gemelo exacto del hallazgo de `energy` sobre intervalos semiabiertos: **una convención de calendario mal elegida no da un error de redondeo, da un incumplimiento.**
+
+### T352 — APAC: el deber PERIÓDICO no tiene enmienda, y por eso aquí no hay nada que vender
+
+Corea resuelve el conflicto que el pase 52 dejó abierto: ni la Ley Marco de IA (vigente 2026-01-22, Decreto 36053) ni su decreto exigen notificar un **incidente concreto**, ni fijan reloj desde el conocimiento. Lo que existe es un **informe periódico** a MSIT confirmando que hay un sistema interno. ⇒ 🥇 **Donde el deber es periódico, la rectificación no existe como figura: el error lo absorbe el ciclo siguiente.** Japón, en cambio, sí tiene la forma de dos fases (primer informe en 3-5 días desde el conocimiento, **informe detallado a 30 días**, Active Cyber Defense law vigente desde el **2026-10-01**), ⚠️ **pero ninguna fuente dice de qué penden esos 30 días.**
+
+**So what:** la primera pregunta de cualquier *engagement* de rectificación es **«¿el deber es periódico o disparado por un hecho?»**. Si es periódico, **no hay motor de plazos que vender**, y decirlo es exactamente lo que hace creíble el resto de la propuesta.

@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 🏗️ Repos fundacionales — Enterprise
@@ -5264,3 +5264,23 @@ Este plano no necesita un sustrato de **cómputo**: necesita un sustrato de **te
 | [`MarkAC007/scf-controls-platform-oss`](https://github.com/MarkAC007/scf-controls-platform-oss) | GRC nativo de SCF, ★19 | **AGPL-3.0** (campo) | Ejecutable tal cual, no empotrable. |
 
 📌 **El patrón de licencia de este plano, en una línea, y es la que va en la diapositiva:** **la política como código es Apache-2.0 y se puede empotrar; la plataforma GRC es AGPL o Elastic y no.** ⇒ **La arquitectura que la licencia dicta es: plataforma GRC copyleft corriendo TAL CUAL en el patrimonio del cliente + capa de agentes propia MIT/Apache por encima.** Es la misma asimetría que `verticals/solutions.md` viene midiendo, ahora medida sobre el plano del incidente.
+
+---
+
+## Pase 53 (2026-12-13) — el sustrato de la enmienda: lo que hay que traer de fuera porque el plano no lo tiene
+
+El plano de la **Puerta 27** no necesita un sustrato de **parseo** —eso existe y es MIT— sino un sustrato de **aritmética de calendario con ancla declarada**. Las filas se dividen en lo que **existe y sirve** y lo que **existe y engaña**.
+
+| Capa | Repo | Licencia | ★ | Por qué está aquí |
+| --- | --- | --- | --- | --- |
+| Texto legal primario (espejo) | [`LexaurinTheDog/Komentar-AIA-2024-1689`](https://github.com/LexaurinTheDog/Komentar-AIA-2024-1689) | **Apache-2.0** | 2 | Única vía de la KB al articulado del AI Act; el art. 73 en `10-kap9-odd1-3-monitorovani-dozor.md`, rama `master`. 🔴 **Dueño con 1.455 repos: ver `2053-G1`** |
+| Expediente electrónico / canal de rectificación | [`projeto-siga/siga`](https://github.com/projeto-siga/siga) | — (sistema de gobierno BR) | — | Implementa la **petición intercorrente**, el canal exacto del §3 de la ANPD. Rama **`develop`** |
+| Parseo de formularios con enmienda | [`rsljr/edgarParser`](https://github.com/rsljr/edgarParser) | **MIT** | 105 | El único que lee el flag `isAmendment`/`amendmentType` |
+| Corpus jurídico de contraste (BR) | [`legal-nlp/oab-exams`](https://github.com/legal-nlp/oab-exams) | — | — | Corpus real donde el vocabulario procesal brasileño aparece en uso |
+| Jurisprudencia BR a granel | [`lexifina/brazil-stj-monocraticas-primeira-secao-2021-2023-caselaw`](https://github.com/lexifina/brazil-stj-monocraticas-primeira-secao-2021-2023-caselaw) | — | — | Volcado del STJ; sirve para medir si un término procesal es vivo o doctrinal |
+| Agente de incidentes (LATAM) | [`Piero-design/sistema-multiagente`](https://github.com/Piero-design/sistema-multiagente) | — | — | Agente de incidentes y brechas con evidencias fechadas y cierre |
+| 🔴 Contraejemplo: el repo vacío | [`smohture/DORA`](https://github.com/smohture/DORA) | — | 0 | **Cero commits.** Está aquí para que el censo recuerde que la descripción no es contenido |
+
+🔴 **El hueco de sustrato del plano, declarado y no rellenado con filler: NO EXISTE una biblioteca abierta de PLAZOS REGULATORIOS CON ANCLA DECLARADA.** Lo que hay son dos cosas que no sirven: calculadoras de días hábiles (que no saben de qué pende el plazo) y motores de reglas genéricos (que no traen los plazos). ⇒ **Por eso `compose/code/p53-reloj-de-la-enmienda/` no envuelve nada de terceros: lo escribe.** Las piezas que sí se reutilizan son la aritmética de fecha de la biblioteca estándar y el `calendar.monthrange` para el **recorte a fin de mes**, que es lo que impide convertir un mes natural en 30 días.
+
+📌 **El patrón de licencia de este plano, en una línea:** **el parseo es MIT y se empotra; la plataforma GRC completa es AGPL o Elastic y no.** ⇒ **Arquitectura dictada por la licencia: parsers MIT empotrados + motor de plazos propio (IP de Globant) + plataforma GRC del cliente corriendo TAL CUAL detrás de una API.** Es la misma asimetría que esta KB mide desde el pase 48, ahora sobre el plano de la enmienda — con la diferencia de que **aquí la pieza central no se compra: se escribe, porque no existe.**

@@ -1,14 +1,71 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 📈 Repos trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-12 — quincuagesimosegundo pase (latest) — **el sustrato de los siete relojes: 6 repos clonados y medidos por `grep`, y el orden del mercado sale INVERTIDO respecto de su publicidad — más `DORA`, que es el peor acrónimo que esta KB ha censado: 18.133 repos y CINCO sentidos distintos en el top-5**
+## 2026-12-13 — quincuagesimotercer pase (latest) — **el sustrato de la enmienda MIDE CERO: 6 repos clonados, `71` aparece 0 veces, y la única ocurrencia de `8-K/A` en código ejecutable del mundo medido lo trata como SINÓNIMO de `8-K`. Más tres contaminaciones nuevas del canal de censo: el repo VACÍO, el lockfile y el abanico del paquete de *skills***
+
+**🥇🥇 `2053-R12` — EL CENSO DE SUSTRATO DEL PASE, Y LA ORDEN SIGUE COSTANDO UN SEGUNDO.** Clonados `--depth 1` seis repos de cabecera del plano de la enmienda (**rama resuelta por `ls-remote --symref` en 6/6, nunca supuesta**) y medidos **sin ejecutar nada de ellos** (18.º pase de política):
+
+| Repo | Licencia | ★ | Ficheros | Código | KB | `amend` | `8-K/A` | `71` |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`rsljr/edgarParser`](https://github.com/rsljr/edgarParser) | **MIT** | 105 | 12 | 5 | 128 | 2 | **0** | **0** |
+| [`andersonvc/alpha-pulse`](https://github.com/andersonvc/alpha-pulse) | **MIT** | 8 | 70 | 57 | 836 | **0** | **0** | 11 ⚠️ |
+| [`henrysouchien/edgar-parser`](https://github.com/henrysouchien/edgar-parser) | **MIT** | 2 | 15 | 12 | 332 | **0** | 1 | **0** |
+| [`beeristasty/breach-notification-decision-tool`](https://github.com/beeristasty/breach-notification-decision-tool) | **MIT** | 0 | 10 | 4 | 2.068 | **0** | **0** | **0** |
+| [`ericprcgi/dora-reporting`](https://github.com/ericprcgi/dora-reporting) | sin fichero | 0 | 36 | 27 | 224 | **0** | **0** | **0** |
+| [`smohture/DORA`](https://github.com/smohture/DORA) | sin fichero | 0 | **0** | **0** | 4 | **0** | **0** | **0** |
+
+🔴 **Las 11 ocurrencias de `71` en `alpha-pulse` están TODAS en `uv.lock`**, en rutas de hash de PyPI (`packages/71/64/…`). **Cero son el plazo de 71 días.** ⇒ 📌 **Excluye `uv.lock`, `package-lock.json`, `go.sum` y `yarn.lock` ANTES de censar un numeral, o publicarás un plazo que es un trozo de SHA-256.** Es la contaminación más barata de evitar y la más fácil de publicar sin darse cuenta.
+
+🔴 **La única ocurrencia de `8-K/A` en código ejecutable de toda la muestra** (`henrysouchien/edgar-parser`, `edgar_parser/earnings_8k.py:175`) es `if item_type in ("8-K", "8-K/A"):` — **la enmienda tratada como sinónimo exacto del original**. Y `rsljr/edgarParser` lee `isAmendment` / `amendmentType` **de la portada del 13F**: copia el booleano que el documento declara y **no hace nada con el tiempo**. ⇒ 📌 **En este plano el artefacto está en 16.320 ficheros y la REGLA en ninguno. `grep -c amend` sobre el código ordena el mercado; `grep` sobre el README no.**
+
+**🔴 `2053-R13` — EL REPO VACÍO, Y ROMPE LA MÉTRICA DE PRECISIÓN DEL PASE 52.** [`smohture/DORA`](https://github.com/smohture/DORA) aparece en `search/repositories` con descripción impecable y **no tiene ni un commit** (`fatal: your current branch 'main' does not have any commits yet`; 0 ficheros, 4 KB de `.git`). El pase 52 midió la precisión de la capa del deber por **coincidencia de descripción** (21/25/22): **esta métrica habría contado este repo como acierto.** ⇒ 📌 **Una descripción es gratis; un commit no. La precisión se mide sobre CONTENIDO (≥1 commit, ≥1 fichero de código), y el filtro cuesta cero porque ya lo tienes: `ls-remote` vacío ES la señal.**
+
+**🥇 `2053-R14` — DISCRIMINADOR DE TRES ESTADOS CON UNA SOLA ORDEN, y corrige un error que yo cometí en este mismo pase.** Mi primera verificación declaró `smohture/DORA` **MUERTO**; está **VACÍO**. `ls-remote` no los distingue por su salida:
+
+| `rc` | bytes | Estado |
+| --- | --- | --- |
+| `0` | `>0` | existe con refs |
+| `0` | `0` | **existe y VACÍO** |
+| `128` | `>0` | no encontrado o privado |
+
+⇒ 📌 **Hay que leer `rc` Y longitud, nunca uno solo.** Verificación de este pase: **21/21 correctamente clasificados (20 con refs · 1 vacío · 0 muertos)** + **control negativo inventado muerto con `rc=128`** (`sha256₁₂` del token: `42e9e76e8421`; **se publica el hash, nunca el token** — la regla que `automotive` aprendió autocontaminándose). ⚠️ **[`projeto-siga/siga`](https://github.com/projeto-siga/siga) vive en `develop`**: la regla de resolver rama vuelve a pagar.
+
+**🔴 `2053-R15` — EL ABANICO DEL PAQUETE DE *SKILLS*, Y EL CANAL YA CONTIENE TEXTO DE MODELOS.** `"updated intermediate report"` da **126** hits y la muestra de 10 cae en **tres repos que vendorizan el MISMO paquete `dora-readiness`**:
+
+| Repo | Dueño: repos | Qué aporta |
+| --- | --- | --- |
+| [`alirezarezvani/claude-skills`](https://github.com/alirezarezvani/claude-skills) | 19 | el paquete `dora-readiness`, **DUPLICADO dentro del propio repo** (`ra-qm-team/skills/…` y `ra-qm-team/dora-readiness/skills/…`) |
+| [`LeoYeAI/agent-master-skills`](https://github.com/LeoYeAI/agent-master-skills) | 28 | el mismo paquete, misma estructura |
+| [`Sushegaad/Claude-Skills-Governance-Risk-and-Compliance`](https://github.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance) | — | ⚠️ uno de los hits es `grc-workspace/rerun-2026-11/dora-evals/eval-408/**without_skill/response.txt**` |
+
+⇒ 🔴 **Ese último hit es una TRANSCRIPCIÓN DE SALIDA DE UN LLM commiteada al repo.** Un censo de GitHub de 2026 mide, en parte, **lo que otros modelos escribieron**. ⇒ 📌 **Deduplica por CONTENIDO (hash del fichero), no por repo ni por ruta — porque la duplicación ocurre también DENTRO de un repo — y marca los corpus de evaluación como lo que son: salida, no fuente.**
+
+**🟢 `2053-R16` — LO QUE SÍ EXISTE Y ES NUEVO EN ESTA KB: EL CANAL BRASILEÑO DE LA RECTIFICACIÓN, IMPLEMENTADO EN SOFTWARE DE GOBIERNO.** `"petição intercorrente"` da **146** hits con **precisión alta**, y el nombre no es doctrinal: es el **canal exacto** por el que la ANPD recibe la complementación del §3. Aparece implementado en [`projeto-siga/siga`](https://github.com/projeto-siga/siga) (sistema de expediente electrónico del gobierno brasileño, rama `develop`), y en corpus jurídicos reales — [`legal-nlp/oab-exams`](https://github.com/legal-nlp/oab-exams), [`franklinbaldo/skills`](https://github.com/franklinbaldo/skills) (`jus-br/cli_peticao.py`) y los volcados de jurisprudencia del STJ de [`lexifina`](https://github.com/lexifina/brazil-stj-monocraticas-primeira-secao-2021-2023-caselaw). 🥇 **Y un artefacto LATAM del plano: [`Piero-design/sistema-multiagente`](https://github.com/Piero-design/sistema-multiagente) lleva un agente de incidentes y brechas con evidencias fechadas (`INC-20261008-…/04-respuesta-y-cierre.md`).** ⇒ 📌 **El canal de la rectificación en Brasil está en el sustrato de expediente electrónico PRE-IA, no en herramientas de cumplimiento de IA. Para un encargo brasileño se integra con `siga`, no se construye de cero.**
+
+**🔵 `2053-R17` — EL CENSO DE DUEÑO, YA COMO PROCEDIMIENTO (nominación nº 3 del pase 52).** Nueve dueños censados con una llamada `user:<dueño>` antes de citar un solo repo:
+
+| Dueño | Repos | Lectura |
+| --- | --- | --- |
+| **`LexaurinTheDog`** | **1.455** | 🔴🔴 **FÁBRICA, y es la fuente de texto legal primario de esta KB** (`2053-G1`) |
+| `LeoYeAI` | 28 | vendoriza paquetes de *skills* ajenos |
+| `henrysouchien` | 22 | normal |
+| `alirezarezvani` | 19 | vendoriza paquetes de *skills* ajenos |
+| `andersonvc` | 17 | normal |
+| `smohture` | 12 | 🔴 su repo del plano está **vacío** |
+| `rsljr` | 5 | normal |
+| `beeristasty` | 4 | normal |
+| `ericprcgi` | 3 | normal |
+
+⇒ 📌 **El pase 52 inventó esta sonda para descartar repos ajenos. Apuntada hacia dentro encuentra algo mucho más grave: de qué fábrica depende tu propia cadena de custodia.** **Que el censo de dueño se haga SIEMPRE, y empezando por las fuentes que ya citas.**
+
+## 2026-12-12 — quincuagesimosegundo pase — **el sustrato de los siete relojes: 6 repos clonados y medidos por `grep`, y el orden del mercado sale INVERTIDO respecto de su publicidad — más `DORA`, que es el peor acrónimo que esta KB ha censado: 18.133 repos y CINCO sentidos distintos en el top-5**
 
 **🥇🥇 `2052-R11` — LA MEDIDA DE SUSTRATO DEL PASE SE HACE CON UNA ORDEN DE UN SEGUNDO.** Clonados `--depth 1` los seis repos de cabecera del plano (6/6 `rc=0`, 6/6 rama `main` resuelta y no supuesta) y medidos sin ejecutar nada de ellos:
 

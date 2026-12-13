@@ -1,14 +1,201 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 📈 Agentes trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-12 — quincuagesimosegundo pase (latest) — **Puerta 26: el deber de NOTIFICAR UN INCIDENTE GRAVE — y el hallazgo es que UN SOLO hecho malo arranca SIETE relojes con SIETE hechos generadores distintos, mientras el único repo del mundo que se anuncia como «difusor de 5 relojes» tiene CERO ocurrencias de `aware` en su código. La capa del deber está poblada por FÁBRICAS, no por proyectos: 544 + 151 + 86 repos de tres dueños**
+## 2026-12-13 — quincuagesimotercer pase (latest) — **Puerta 27: el deber de RECTIFICAR lo que notificaste mal — y el hallazgo es que el reloj de la enmienda NO PENDE DE UN HECHO DEL MUNDO: en 7 de 9 instrumentos pende de un artefacto del PROCEDIMIENTO (otro plazo, otra presentación, un papel de un tercero), así que la tupla de la Puerta 26 y el cuarto eje de `energy` NO PUEDEN EXPRESARLO. Y sólo 5 de 9 se pueden convertir en una fecha sin inventarla**
+
+**La puerta.** La **Puerta 26** (pase 52) preguntó **cuándo hay que hablar y desde qué instante se cuenta**, y midió **siete hechos generadores distintos**. La **Puerta 27**, nominada explícitamente por el pase 52 (nominación nº 2), pregunta lo que viene después: **una vez presentado el informe, quién puede corregirlo, en cuánto tiempo, y si la rectificación tiene su PROPIO plazo o hereda el del hecho original.** Es la misma puerta que `energy` nominó para su pase 49 desde el otro extremo (rectificar un asiento registral), así que lo que sigue es **hallazgo cruzado entre dos industrias**.
+
+🟢 **Y por primera vez en tres pases, la cadena de nominaciones funcionó como debía: el plano no se eligió en este pase, se heredó, y el pase pudo gastar su primer cuarto de hora en medir en vez de en decidir.** El `2052-G1` se paga solo cuando alguien lo cobra.
+
+### 🥇🥇🥇 `2053-R1` — EL HALLAZGO DEL PASE: EL ANCLA DE LA ENMIENDA NO ES UN HECHO, ES UNA POSICIÓN EN EL PROCEDIMIENTO
+
+Parseados **9 instrumentos de 4 regiones** al quinto eje, el censo de **clases de ancla** da **OCHO distintas**, y la lectura que importa es ésta:
+
+| Clase de ancla | De qué pende | Instrumento medido | Numeral |
+| --- | --- | --- | --- |
+| `PRIOR_FILING` | la presentación anterior, fija | ANPD Res. CD/ANPD nº 15/2024 §3 | **20 días hábiles** |
+| `PRIOR_FILING_ROLLING` | la **última** presentación: **se rearma** | DORA, art. 5(1)(c) Reg. Del. (UE) 2025/301 | **1 mes natural** |
+| `NORM_DEADLINE` | la **fecha en que VENCÍA** el original | SEC Form 8-K item 9.01(b)(2) | **71 días naturales** |
+| `NEW_AVAILABILITY` | que el dato pase a estar disponible | SEC Form 8-K item 5.02(c)/(d) | **4 días hábiles** |
+| `THIRD_PARTY_RECEIPT` | recibir el papel de un tercero | SEC Form 8-K, carta del auditor/consejero | **2 días hábiles** |
+| `UNNUMBERED` | el deber existe **sin numeral** | AI Act art. 73(5) · RGPD art. 33(4) | **ninguno** |
+| `UNRESOLVED_ANCHOR` | **hay** numeral y **no se sabe** de qué pende | JP Active Cyber Defense, informe detallado | **30 días** |
+| `PERIODIC_SUPERSEDES` | no hay enmienda: la absorbe el ciclo | KR Ley Marco de IA + Decreto 36053 | **ninguno** |
+
+🔴 **Sólo DOS de los nueve anclan en un hecho del mundo** (`NEW_AVAILABILITY` y `THIRD_PARTY_RECEIPT`). **Los otros SIETE anclan en el procedimiento**: en otro plazo, en otra presentación, o en nada. ⇒ 📌 **La tupla `(número, unidad, dirección, hecho_generador)` que el pase 52 adoptó de `energy` NO TIENE CAMPO PARA ESTO, y el cuarto eje de `energy` (`RELATIVO | ABSOLUTO | SIN NUMERAL`) tampoco: un plazo que cuelga de *la fecha en que vencía otro plazo* es relativo, numerado, y sin embargo no pende de ningún hecho.** 🥇 **Quinto eje, y es la aportación de esta industria a la flota: `AnchorClass`.**
+
+🔴 **Y el número que va a la diapositiva: sólo `5 de 9` son COMPUTABLES.** Cuatro no se pueden convertir en una fecha sin inventarla — dos porque no tienen numeral, uno porque tiene numeral y no ancla, y uno porque no existe la enmienda. **Un motor de cumplimiento que devuelva fecha para los nueve está mintiendo en cuatro.**
+
+### 🥇🥇🥇 `2053-R2` — `P2` ESTABA DECLARADA COMO PERDIBLE Y PERDIÓ: LA ENMIENDA **SÍ** TIENE NUMERALES PROPIOS, Y EL PEOR ES EL QUE **SE REARMA**
+
+`P2` predijo que ningún régimen daría a la corrección un plazo numérico propio. **Falla, y de su derrota sale el plano entero.** Los numerales exclusivos de la enmienda, medidos:
+
+- **SEC Form 8-K item 9.01(b)(2) — `71 días naturales`,** y la sutileza es la que vende: cuentan **desde la fecha en que el original DEBÍA presentarse**, no desde la fecha en que se presentó. ⇒ 🔴 **Presentar el original ANTES no te da más tiempo para la enmienda, y presentarlo TARDE no te lo quita. El ancla la fija la norma, no tu conducta.** Es la clase `NORM_DEADLINE`, y es la primera vez que esta KB mide un plazo que pende de **otro plazo**.
+- **SEC Form 8-K item 5.02(c)/(d) — `4 días hábiles`** desde que el dato *se determina o pasa a estar disponible*: un **hecho nuevo**, distinto del hecho original.
+- **SEC Form 8-K, carta del auditor o del consejero — `2 días hábiles` desde la RECEPCIÓN** del documento de un tercero. **El reloj lo arranca el correo de otro.**
+- **ANPD (Brasil) Res. CD/ANPD nº 15/2024 §3 — `20 días hábiles`** desde la fecha de la comunicación, y **con canal nombrado: petición intercorrente en el mismo expediente.**
+- **DORA — `1 mes natural`** desde el informe intermedio **o desde el último intermedio ACTUALIZADO**, art. 5(1)(c) del Reg. Del. (UE) 2025/301.
+
+🔴🔴 **Y aquí está el defecto comercial del plano, que es concreto, barato de explicar y caro de tener: el ancla de DORA SE REARMA.** Cada informe intermedio actualizado **mueve el vencimiento del informe final**. ⇒ **Un sistema que calcula el vencimiento del final UNA VEZ, con el primer intermedio, queda mal en el instante en que se presenta una actualización** — y las instrucciones de las ESAs esperan **al menos un intermedio al mes** hasta el final, así que la actualización no es el caso raro: **es el caso normal.** 📌 **Regla de descubrimiento para un *engagement*: no preguntes «¿calculáis el plazo del informe final?». Pregunta «¿qué pasa con esa fecha cuando presentáis una actualización?». La respuesta correcta es "se mueve", y casi nadie la da.**
+
+⚠️ **Segundo defecto, y lo advierte la propia guía de DORA: un mes natural NO se convierte a 30 días.** Medido en el arnés: `31-ene + 1 mes` = **28-feb**; `31-ene + 30 días` = **2-mar**. 🔴 **La versión ingenua vence DOS DÍAS MÁS TARDE, es decir, te hace presentar fuera de plazo creyendo que vas sobrado.** La dirección del error es la peligrosa.
+
+### 🥇🥇🥇 `2053-R3` — `2052-G2` CERRADO: EL ART. 73 LEÍDO VERBATIM — Y LA MITAD DEL TEXTO QUE IMPORTA SE APOYA EN **UNA SOLA FUENTE, PROPIEDAD DE UNA FÁBRICA DE 1.455 REPOS**
+
+Ejecutada la nominación nº 1 del pase 52 por el método de la Receta 154. En [`LexaurinTheDog/Komentar-AIA-2024-1689`](https://github.com/LexaurinTheDog/Komentar-AIA-2024-1689) (Apache-2.0, rama **`master`** resuelta por `ls-remote --symref`, no supuesta), el art. 73 **no está** en `04-kap3-odd3-povinnosti.md` como la nominación suponía, **sino en `10-kap9-odd1-3-monitorovani-dozor.md`** (188.255 B) — el art. 73 es Capítulo IX, no Capítulo III. 📌 **Corrección menor a la nominación, y vale escribirla: el pase 52 adivinó el fichero y se equivocó; el `grep -c "Article 73" *.md` costó un segundo y acertó.**
+
+**Texto inglés auténtico (CELEX 32024R1689), lo que el plano necesitaba:**
+
+> **Article 73(5).** Where necessary to ensure timely reporting, the provider or, where applicable, the deployer, may submit an **initial report that is incomplete, followed by a complete report**.
+
+🔴 **Y el hallazgo está en lo que el artículo NO dice: el informe COMPLETO no tiene plazo.** El art. 73 numera minuciosamente el **primer** informe —**15 días** en general (apdo. 2), **2 días** en infracción generalizada o incidente del art. 3(49)(b) (apdo. 3), **10 días** en caso de **fallecimiento** (apdo. 4)— y para el que **corrige** no pone ningún numeral. ⇒ 📌 **La ley numera la prisa y deja sin numerar la verdad.** Idéntico patrón en el **RGPD art. 33(4)**: por fases, *«without undue further delay»*, sin cifra.
+
+🥇 **NUMERAL NUEVO EN ESTA KB, y es un reloj que corre contra el REGULADOR, no contra el obligado: art. 73(8) — la autoridad de vigilancia del mercado debe adoptar las medidas del art. 19 del Reg. (UE) 2019/1020 en `SIETE DÍAS` desde que recibió la notificación.** `grep` sobre los 8 ficheros de esta KB: **cero ocurrencias previas**. Es el primer plazo que esta KB mide **en el lado de la administración**, y cambia la conversación de venta: **el cliente puede preguntar qué pasa si el regulador incumple SU plazo.**
+
+🔴🔴 **LA ADVERTENCIA, Y ES CONTRA MI PROPIA FUENTE.** Ejecutada la nominación nº 3 del pase 52 (censar al dueño antes de citar el repo), aplicada honestamente, **cae sobre el repo del que esta KB más depende**: **`LexaurinTheDog` tiene `1.455` repositorios.** Es la **fábrica** más grande que esta KB ha censado, y es **la única vía que la KB tiene al texto legal primario** desde que `eur-lex` se declaró inalcanzable. Verificación independiente hecha, y **el resultado es ASIMÉTRICO y hay que escribirlo así**:
+
+- 🟢 **El art. 73(5) está CONFIRMADO por fuentes secundarias independientes**, con la frase palabra por palabra. **Dos fuentes.**
+- 🔴 **El art. 73(8) y su plazo de siete días NO aparecen en ninguna fuente secundaria consultada.** Una búsqueda dedicada volvió explícitamente sin él. ⇒ **Ese numeral descansa HOY sobre el espejo de la fábrica y nada más.** Se marca `FUENTE ÚNICA` y **no se propaga como dato establecido** (AGENTS.md M8: `source_completeness` viaja con el dato). **`2053-G1`.**
+
+📌 **La regla que generaliza, y es para la flota entera: censar al dueño no sirve para descartar repos ajenos — sirve para descubrir de qué fábrica depende tu propia cadena de custodia.** El pase 52 apuntó la nominación hacia fuera; apunta hacia dentro y encuentra más.
+
+### 🥇🥇 `2053-R4` — EL ARTEFACTO MEJOR POBLADO DEL MUNDO (`8-K/A`, 16.320 hits) Y LA ENMIENDA NO ESTÁ IMPLEMENTADA EN NINGUNA PARTE: ES UNA **CADENA**, NO UNA **REGLA**
+
+`P4` acertó el recuento por un factor de 300 (predijo ≥50, midió **16.320** hits de código para `"8-K/A"`). **Y el recuento no significaba lo que yo creía.** Clonados `--depth 1` seis repos de cabecera del plano (rama resuelta en 6/6, **cero código de terceros ejecutado**, 18.º pase de política) y medidos por `grep`:
+
+| Repo | Ficheros | Código | KB | Ficheros con `amend` | `8-K/A` en código |
+| --- | --- | --- | --- | --- | --- |
+| [`andersonvc/alpha-pulse`](https://github.com/andersonvc/alpha-pulse) (MIT, ★8) | 70 | 57 | 836 | **0** | **0** |
+| [`henrysouchien/edgar-parser`](https://github.com/henrysouchien/edgar-parser) (MIT, ★2) | 15 | 12 | 332 | **0** | 1 |
+| [`rsljr/edgarParser`](https://github.com/rsljr/edgarParser) (MIT, ★105) | 12 | 5 | 128 | 2 | **0** |
+| [`beeristasty/breach-notification-decision-tool`](https://github.com/beeristasty/breach-notification-decision-tool) (MIT, ★0) | 10 | 4 | 2.068 | **0** | **0** |
+| [`ericprcgi/dora-reporting`](https://github.com/ericprcgi/dora-reporting) (sin licencia, ★0) | 36 | 27 | 224 | **0** | **0** |
+| [`smohture/DORA`](https://github.com/smohture/DORA) (sin licencia, ★0) | **0** | **0** | 4 | **0** | **0** |
+
+🔴 **La única ocurrencia de `8-K/A` en código ejecutable de toda la muestra, y es demoledora** — `henrysouchien/edgar-parser`, `edgar_parser/earnings_8k.py:175`:
+
+```python
+if item_type in ("8-K", "8-K/A"):
+```
+
+⇒ 🥇 **La enmienda es un MIEMBRO DE UNA TUPLA, tratado como SINÓNIMO EXACTO del original.** No tiene semántica propia, ni plazo propio, ni se distingue de lo que corrige. Y el otro caso (`rsljr/edgarParser`) lee `isAmendment` y `amendmentType` **de la portada del propio 13F**: registra **que** es una enmienda porque el documento lo dice, y **no hace nada con el tiempo**. ⇒ 📌 **`71` —el numeral de la enmienda— aparece CERO veces en los seis repos.** 📌 **La enmienda existe en estos corpus como CADENA DE TEXTO en una lista de tipos de formulario, nunca como REGLA que calcule un vencimiento.** Y la misma medición en DORA: `grep -iE '1 month|final report|intermediate'` sobre los dos repos DORA de la muestra ⇒ **cero ocurrencias.** **El ancla rearmable no está modelada en ningún sitio.**
+
+🟢 **Eso ES el hueco vendible, y es grande:** el artefacto está en todas partes y el comportamiento en ninguna. **Globant no compite aquí con un producto, compite con un `if` dentro de una tupla.**
+
+### 🥇🥇 `2053-R5` — TRES CONTAMINACIONES NUEVAS DEL CANAL DE CENSO, Y LAS TRES CAMBIAN RECUENTOS QUE ESTA FLOTA YA HA PUBLICADO
+
+El pase 52 encontró las **fábricas** (dueños de 544/151/86 repos). Este pase encuentra **tres mecanismos distintos**, y ninguno es una fábrica:
+
+1. 🔴 **EL REPO VACÍO.** [`smohture/DORA`](https://github.com/smohture/DORA) aparece en `search/repositories` con descripción perfecta («DORA Register of Information and DORA Incident Reporting») y **no tiene ni un commit**: `fatal: your current branch 'main' does not have any commits yet`. ⇒ 📌 **Una precisión medida sobre DESCRIPCIONES sobrestima la capa del deber, porque una descripción es gratis y un commit no.** El pase 52 midió precisión «21/25/22» por coincidencia de descripción; **esa métrica habría contado este repo como acierto.** **La precisión debe medirse sobre CONTENIDO.**
+2. 🔴 **EL `grep` DE NUMERALES CONTAMINADO POR LOCKFILES.** `alpha-pulse` daba **11 ocurrencias de `71`** y **las once están en `uv.lock`**, dentro de rutas de hash de PyPI (`packages/71/64/...`). ⇒ 📌 **Un lockfile contiene todos los números del mundo. Excluye `uv.lock`, `package-lock.json`, `go.sum`, `yarn.lock` ANTES de censar un numeral**, o publicarás un plazo que es un fragmento de SHA-256.
+3. 🔴 **EL ABANICO DEL PAQUETE DE *SKILLS*.** `"updated intermediate report"` da 126 hits, y la muestra de 10 cae en **tres repos que vendorizan el MISMO paquete** `dora-readiness` ([`alirezarezvani/claude-skills`](https://github.com/alirezarezvani/claude-skills), [`LeoYeAI/agent-master-skills`](https://github.com/LeoYeAI/agent-master-skills), [`Sushegaad/Claude-Skills-Governance-Risk-and-Compliance`](https://github.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance)) — **y uno de ellos lo tiene DUPLICADO DENTRO DE SÍ MISMO** (`ra-qm-team/skills/dora-readiness/…` y `ra-qm-team/dora-readiness/skills/dora-readiness/…`). ⚠️ **Y uno de los diez hits es `without_skill/response.txt`: una TRANSCRIPCIÓN DE SALIDA DE UN LLM commiteada a un repo.** ⇒ 📌 **La deduplicación tiene que ser por CONTENIDO, no por repo ni por ruta. Y el canal ya contiene texto generado por modelos: un censo de GitHub de 2026 mide, en parte, lo que otros modelos escribieron.**
+
+### 🥇 `2053-R6` — EL DISCRIMINADOR DE TRES ESTADOS, Y CORRIGE UNA REGLA QUE YO MISMO ESTABA A PUNTO DE PUBLICAR
+
+Mi primera pasada de verificación clasificó `smohture/DORA` como **MUERTO** porque `git ls-remote --symref` no devolvió rama. **Es falso: existe y está vacío.** Un repo inexistente y un repo vacío **son indistinguibles por la salida** de `ls-remote`. Medido el discriminador, y es de una sola orden:
+
+| `rc` | bytes de salida | Estado |
+| --- | --- | --- |
+| `0` | `> 0` | **existe y tiene refs** |
+| `0` | `0` | **existe y está VACÍO** |
+| `128` | `> 0` (mensaje de error) | **no encontrado o privado** |
+
+⇒ 📌 **`rc` y longitud de salida juntos, nunca uno de los dos.** Con eso, la verificación de este pase es **21/21 handles correctamente clasificados: 20 con refs, 1 vacío, 0 muertos**, más el **control negativo inventado, muerto con `rc=128`** (`sha256₁₂` del token de control: `42e9e76e8421` — se publica el hash y **nunca el token**, por la regla que `automotive` se autocontaminó al no seguir). ⚠️ **Y una rama que confirma la regla de no adivinar: [`projeto-siga/siga`](https://github.com/projeto-siga/siga) vive en `develop`.**
+
+### 🥇🥇 `2053-R7` — APAC DEJA DE SER EL HUECO PERPETUO, Y PAGA CON **DOS CLASES DE ANCLA QUE NINGUNA OTRA REGIÓN TIENE**
+
+El `2052-G3` (Japón, **cinco** pases sin medir) y el `2052-G4` (Corea, fuentes en conflicto) se pagan aquí, y resulta que **eran el mejor hueco abierto de la KB**:
+
+🥇 **JAPÓN — hay deber duro, y es de DOS FASES, que es exactamente la forma de la Puerta 27.** La **Active Cyber Defense law** está **vigente desde el 2026-10-01**: los operadores designados notifican *specified intrusion events* con un **primer informe** —lo antes posible en DDoS, **3 a 5 días** desde el conocimiento en ransomware y otros ataques— **y un informe DETALLADO a los 30 DÍAS**. Formularios 1-3 y el reparto interministerial, cerrados el **2026-09-15**. ⚠️ **Y el numeral llega SIN ANCLA: ninguna fuente dice si los 30 días penden del CONOCIMIENTO o del PRIMER INFORME.** Se clasifica `UNRESOLVED_ANCHOR` y **el arnés se NIEGA a calcular esa fecha**, porque calcularla sería inventarla. **`2053-G2`.** 🔵 **La IA japonesa, en cambio, sigue blanda: las AI Guidelines for Business de METI van por la v1.2 (2026-03-31) y son VOLUNTARIAS, sin multa.** Un proyecto de ley añadiría deber de notificar incidentes graves a los proveedores de IA de alto rendimiento más usados en Japón — **sigue siendo proyecto**.
+
+🥇 **COREA — el conflicto del `2052-G4` se RESUELVE, y a favor de `LexLint`, que era la fuente que decía lo contrario que todas las demás.** Ni la Ley Marco de IA (vigente **2026-01-22**, Decreto de Aplicación **nº 36053**, promulgado 2026-01-21, con enmiendas posteriores 36506 y 36580) **ni su decreto exigen notificar un incidente concreto, ni fijan reloj desde el conocimiento**. Lo que hay es un **informe PERIÓDICO** a MSIT confirmando que existe un sistema interno. Las multas (hasta **30 M KRW**) cuelgan de la transparencia, del agente domiciliado y de desobedecer una orden correctiva, **no de notificar**. Periodo de gracia de MSIT al menos hasta **2027-01-22**. ⇒ 🥇 **Y de ahí sale la octava clase de ancla, que es conceptual y vale para cualquier industria: `PERIODIC_SUPERSEDES`. Donde el deber es PERIÓDICO, la Puerta 27 NO EXISTE: un informe periódico no se rectifica, se vuelve a presentar, y el ciclo siguiente absorbe el error.** 📌 **Antes de vender un motor de rectificación, pregunta si el deber es periódico o disparado. En el primer caso no hay nada que vender, y decirlo es lo que hace creíble el resto.**
+
+⚠️ **`law.go.kr` NO se ha leído**: el conflicto se resuelve sobre fuente secundaria cualificada, no sobre texto primario. **`2053-G3`.**
+
+### 🔵 `2053-R8` — `2052-G5` CERRADO Y LA CITA HEREDADA ERA **BUENA**: `Colorado SB 26-189` EXISTE, Y LO QUE HIZO FUE **QUITAR** EL INFORME
+
+`P7` predijo que `Colorado SB 26-189` no se verificaría y que era una cita heredada mala que la KB estaba propagando. 🔴 **`P7` FALLA, y conviene que falle.** El proyecto es real: **firmado por el gobernador Polis el 2026-05-14**, **deroga y sustituye** la Colorado AI Act (SB 24-205), **en vigor el 2027-01-01**, y regula *automated decision-making technology* (**ADMT**) en decisiones consecuentes. ⇒ 📌 **El pase 52 lo declaró no verificado con UNA búsqueda. Era un cero de BÚSQUEDA, no un cero medido — y la propia doctrina de esta KB lo dice desde el `2052-G3`. La lección es que un «no verificado» hay que reintentarlo con otra formulación antes de dejarlo escrito como duda.**
+
+🥇 **Y el contenido es ORO para este plano, porque va en dirección contraria a lo que todo el mundo asume:** SB 26-189 **ELIMINA** el deber de *risk management programs*, las evaluaciones de impacto, las revisiones anuales **y los informes al Attorney General**. Conserva el aviso previo, la **explicación del resultado adverso en 30 días**, la **corrección de datos** y la revisión humana. Ejecución **exclusiva** del AG, **sin acción privada**. ⇒ 🔴 **En North America el deber de informar al regulador sobre IA no se endureció en 2026: SE DEROGÓ. Donde no hay informe, no hay enmienda, y la Puerta 27 se queda sin objeto en el eje de IA.** ⚠️ **Dos cautelas: las reglas finales del AG (`4 CCR 904-6`, adoptadas 2026-11-19) aparecen en UNA sola fuente (`2053-G4`), y el litigio de x.AI sigue pendiente, aunque SB 26-189 elimina buena parte de lo impugnado.** 📌 **Y la distinción fina que no hay que colapsar: la "corrección de datos" de Colorado es el derecho del CONSUMIDOR a corregir el dato de ENTRADA. No es el deber del obligado de rectificar un INFORME. Son dos puertas distintas y esta KB va a tener las dos escritas, así que se separan ahora.**
+
+### 🔵 `2053-R9` — `P10` ACIERTA DOBLE, Y EL MISMO *HANDLE* DA BASURA DISTINTA EN CADA ÍNDICE
+
+| Consulta | Índice | Recuento | Veredicto |
+| --- | --- | --- | --- |
+| `"Berichtigung"` | `search/code` | **144.128** | 🔴 basura: palabra común del corpus jurídico y fiscal alemán |
+| `8-K/A` | `search/repositories` | **55.959** | 🔴🔴 **basura absoluta: el top-6 es TODO Kubernetes** (`awesome-k8s-*`, `amazon-vpc-cni-k8s`…) |
+| `"amended filing"` | `search/code` | **47.360** | 🔴 basura: colocación genérica |
+| `"8-K/A"` | `search/code` | **16.320** | 🟢 útil **entrecomillado**, y aun así casi todo listas de tipos de formulario |
+| `"Nachmeldung"` | `search/code` | **4.944** | 🔴 basura |
+| `"informe complementar"` | `search/code` | **1.496** | 🟡 mezcla |
+| `"intermediate report" DORA` | `search/code` | **1.356** | 🟡 mezcla |
+| `"petição intercorrente"` | `search/code` | **146** | 🟢 **precisión alta**: corpus jurídico brasileño real |
+| `"updated intermediate report"` | `search/code` | **126** | 🟡 real pero **inflado por vendorizado** (`2053-R5`) |
+
+🥇 **El hallazgo de método: `8-K/A` sin comillas en `search/repositories` devuelve Kubernetes, y entrecomillado en `search/code` devuelve el formulario.** ⇒ 📌 **El mismo handle no tiene la misma polisemia en los dos índices. Un recuento sin decir EN QUÉ ÍNDICE se tomó no es un dato.** Es `2052-R12` (`DORA` = 18.133 con cinco sentidos) llevado un paso más allá: **no basta elegir bien el término, hay que declarar el índice.**
+
+### 🥇 `2053-R10` — EL ARNÉS LE CAZÓ **DOS** RECUENTOS A SU PROPIO AUTOR, Y LOS DOS IBAN CAMINO DE ESTA PÁGINA
+
+`compose/code/p53-reloj-de-la-enmienda/`, **`PASS=46 FAIL=0`**, nominación nº 5 del pase 52 ejecutada. Las dos capturas:
+
+1. El *docstring* del módulo decía **«7 instrumentos de 4 regiones»** cuando el censo tenía **TRES** (EMEA 3, North America 3, LATAM 1): **APAC estaba a cero y yo había escrito 4.** La aserción de reparto regional lo puso rojo. ⇒ **Y la consecuencia fue buena: por eso se fue a pagar `2052-G3` y `2052-G4`, y APAC terminó aportando dos clases de ancla (`2053-R7`).** 📌 **Un recuento mal no sólo es un error: es una señal de dónde está el hueco.**
+2. Tras añadir Japón y Corea, la aserción «NO anclan en un hecho del mundo» seguía diciendo **5** cuando eran **7** (9 − 2). **Un número derivado que no se recalcula es un número muerto.**
+
+**Tres mutaciones comprobadas (3/3 ponen rojo):** ancla rearmable → `min(filings)` (**3 rojas**); mes natural → `timedelta(days=30)` (**6 rojas**); `due()` deja de negarse sobre `UNRESOLVED_ANCHOR` (**1 roja**). 📌 **Una puerta que nunca ha dicho NO no está probada** — y estas tres lo han dicho.
+
+### 🔵 `2053-R11` — `2052-G8` PAGADO TRAS **VEINTE PASES**: EL INFORME FINOS/LINUX FOUNDATION 2026
+
+Hereda `2051-G8`, `2050-G8` y el `G48-10` de `energy`, que ya pidió **programar un pase que no eligiera plano nuevo**. **Se paga aquí sin dejar de hacer el plano, porque costaba UNA búsqueda.** Es la **sexta edición anual** de *State of Open Source in Financial Services* (FINOS + LF Research, con GitHub y Scott Logic; patrocinio de BrightQuery), PDF alojado en `linuxfoundation.org` (ruta `hubfs/Research Reports/FINOS_2026_Report_083126.pdf`) ⚠️ **no verificada por este pase: el host está RECHAZADO por la política de red de la sesión (`HTTP 403 connect_rejected`), que es una etiqueta de PROCEDENCIA y no de disponibilidad** — la ruta llega por el índice del buscador, no por `curl`:
+
+- 🥇 **La IA encabeza la lista de tecnologías abiertas más valiosas para el futuro del sector**, y la IA agéntica ya está en producción en un número creciente de firmas.
+- 🥇 **+63 % interanual de commits a GitHub desde instituciones financieras.**
+- **Los estándares del sector siguen siendo el primer área de valor colaborativo (47 %)**, y los datos abiertos emergen como área nueva.
+- 🔴 **52 % señala seguridad y privacidad como barrera principal para llevar la IA a producción, y el informe concluye que la restricción es de GOBIERNO, no de tecnología.**
+
+⇒ 📌 **Esto corrobora desde fuera la tesis con la que esta KB abre `repos/foundations.md` desde el pase 2 («el comprador no compra un agente, compra un agente GOBERNADO») y, para el plano de hoy, dice algo más preciso: el cuello de botella declarado por el propio sector es exactamente la capa donde vive la Puerta 27.** ⚠️ **Fechas en conflicto entre fuentes (boletín de LF de noviembre de 2026 frente a nota de prensa japonesa del 2026-12-08) y el PDF no se ha leído al completo: se cita por resumen, no por lectura íntegra.** **`2053-G5`.**
+
+### 📋 Registro de huecos declarados del pase 53 (`2053-G1`..`2053-G8`)
+
+Ocho, y se escriben porque **un hueco declarado es información y el silencio parece cobertura.**
+
+| Hueco | Qué falta | Coste de cerrarlo |
+| --- | --- | --- |
+| **`2053-G1`** | 🔴 **El art. 73(8) y su plazo de 7 días descansan en FUENTE ÚNICA**, el espejo de una fábrica de 1.455 repos. El 73(5) sí tiene dos fuentes. | Una transcripción independiente del art. 73, o el DOUE. **El hueco más importante de los ocho: es la cadena de custodia de la KB, no un dato.** |
+| **`2053-G2`** | **El ancla de los 30 días japoneses no está resuelta** (¿conocimiento o primer informe?). El arnés se niega a calcular. | Una fuente primaria japonesa o los Formularios 1-3 del 2026-09-15. |
+| **`2053-G3`** | **`law.go.kr` no leído**: Corea se resuelve sobre secundaria cualificada. Decreto 36506 pudo cambiar lo relevante. | Lectura del texto consolidado. |
+| **`2053-G4`** | **`4 CCR 904-6` (reglas finales del AG de Colorado, 2026-11-19) en UNA sola fuente.** | La web del AG de Colorado. |
+| **`2053-G5`** | **El informe FINOS/LF 2026 se cita por resumen, no leído**, las fuentes discrepan en su fecha y 🔴 **`linuxfoundation.org` está RECHAZADO por la política de red de la sesión (`403 connect_rejected`)**, así que ni la ruta del PDF está verificada. | **Permitir el host.** Es el sexto de la lista de `2053-G6`. |
+| **`2053-G6`** | 🔴 **VIGÉSIMO PASE SIN FUENTE PRIMARIA DIRECTA.** `eur-lex` volvió a no leerse: el art. 5(1)(c) de DR 2025/301 y el art. 73 llegan por espejo y por secundaria. | **Permitir los hosts ANTES de empezar el pase.** La lista medida por la flota ya son cinco: `eur-lex.europa.eu`, `unece.org`, `gesetze-im-internet.de`, `energidataservice.dk`, `law.go.kr`. |
+| **`2053-G7`** | **Conflictos no resueltos contra primaria:** DORA intermedio 72 h / final 1 mes (mayoría + ELI) **frente a** 24 h / 5 días hábiles de `sota.io`; y la ANPD, 20 días hábiles «desde la comunicación» frente a «desde el protocolo». **No se promedian: se declaran.** | El DOUE y el texto de la Resolución 15/2024. |
+| **`2053-G8`** | **China, India, México y Chile sin medir** en el eje de la enmienda. LATAM se apoya **sólo en Brasil**, tercer pase consecutivo (hereda `2052-G7`). | Cuatro búsquedas dedicadas. |
+
+### 🎯 Puntuación del sobre sellado del pase 53
+
+**`compose/predictions_pase53.md`, `3.655 B` / `sha256₁₂ fce471eeea2f`, sellado `2026-12-13T05:34:05Z`** ANTES de la primera `WebSearch`, de la primera `search/code` y de clonar el espejo. Copia fuera del repo, re-verificada tras escribir.
+
+| # | Predicción | Resultado |
+| --- | --- | --- |
+| `P1` | art. 73 verbatim + ≥1 numeral nuevo | ✅ **ACIERTA**: 73(5) verbatim y **73(8) con 7 días, cero ocurrencias previas** |
+| `P2` | **(declarada perdible)** ninguna enmienda con numeral propio | 🔴 **FALLA, y es el titular**: 71 d · 4 dh · 2 dh · 20 dh · 1 mes rearmable (`2053-R2`) |
+| `P3` | capa más pobre: <10 repos, precisión <50 % | ⚠️ **PARCIAL**: `amended filing` a nivel repo da **0** ✅, pero `dora incident reporting` da **25** ✗. **Y mi predicado era ambiguo** |
+| `P4` | `8-K/A` ≥50 hits, literal en parsers | ✅ **ACIERTA el recuento** (16.320) ⚠️ **y el mecanismo lo refuta**: es miembro de tupla, no regla (`2053-R4`) |
+| `P5` | inmedibilidad; entregable = matriz | ✅ **ACIERTA las dos mitades** (`2053-G6`, y la matriz es `2053-R1`) |
+| `P6` | ≥1 fábrica entre los dueños citados | ✅ **ACIERTA, y duele**: `LexaurinTheDog` **1.455**, mi propia fuente |
+| `P7` | `Colorado SB 26-189` no se verificará | 🔴 **FALLA**: existe, firmado 2026-05-14 — **y su derrota cierra `2052-G5`** |
+| `P8` | el arnés cazará un recuento del autor | ✅ **ACIERTA doble**: dos recuentos, los dos camino de la prosa |
+| `P9` | LATAM única con numeral · APAC la más delgada | ⚠️ **PARCIAL**: LATAM sí tiene numeral ✅ pero **no es la única** ✗, y **APAC no fue la más delgada: aportó DOS clases** ✗ |
+| `P10` | ≥1 acrónimo con recuento basura | ✅ **ACIERTA doble**: `Berichtigung` 144.128 y **`8-K/A` → 55.959 repos de Kubernetes** |
+
+**6 aciertos · 2 parciales · 2 fallos.** 🥇 **Y la lectura honesta, que esta KB ya sabe hacer: LAS DOS QUE FALLARON PAGARON EL PASE.** `P2` estaba **declarada** como la línea perdible-con-ganancia (nominación nº 4 del pase 52) y perdió: de ahí sale `2053-R1` y `2053-R2`, el plano entero. `P7` perdió y **cerró un hueco heredado corrigiendo una duda que esta KB estaba propagando**. ⇒ 📌 **Segunda confirmación consecutiva de la nominación nº 4: nombra la línea perdible ANTES de abrir el sobre, y el sobre paga aunque el marcador baje.** 🔴 **Y la autocrítica que me cuesta una puntuación: `P3` cayó a PARCIAL por MI redacción, no por el mundo — «consultas tipo `amended filing`» admite dos lecturas con veredictos opuestos, exactamente el defecto que `energy` registró en su pase 49. DECLARA EL PREDICADO CON EL NÚMERO.**
+
+## 2026-12-12 — quincuagesimosegundo pase — **Puerta 26: el deber de NOTIFICAR UN INCIDENTE GRAVE — y el hallazgo es que UN SOLO hecho malo arranca SIETE relojes con SIETE hechos generadores distintos, mientras el único repo del mundo que se anuncia como «difusor de 5 relojes» tiene CERO ocurrencias de `aware` en su código. La capa del deber está poblada por FÁBRICAS, no por proyectos: 544 + 151 + 86 repos de tres dueños**
 
 **La puerta.** La Puerta 25 preguntó **durante cuánto** hay que conservar. La **Puerta 26** pregunta lo contrario del eje temporal: **cuándo hay que hablar, y desde qué instante se cuenta.** Se eligió para ejecutar en esta industria la regla que `energy` dejó nominada en su pase 48 (parsea todo plazo a `(número, unidad, dirección, hecho_generador)`), porque `energy` predijo explícitamente que **«para `enterprise` esto es probable que repita»**. Repitió, y además **añadió un campo**.
 

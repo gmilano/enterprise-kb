@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 🎯 Agentes AI — Enterprise
@@ -2849,3 +2849,30 @@ Y enfrente, la misma pregunta por el lado técnico: `change control` **9.459**, 
 🔴 **Lo que NINGUNO de los seis hace, y es el hueco vendible del pase:** **cero de seis implementan el plazo de 10 días del art. 73 por fallecimiento**, y sólo dos implementan siquiera el general de 15 días (`2052-R4`). **Falta el agente que funcione el día en que el incidente mata a alguien.**
 
 📌 **Regla de compra que sale de esta tabla y cuesta un segundo:** `git clone --depth 1 <repo> && grep -rci aware` sobre el código. En este plano **ordena el mercado al revés que su publicidad** (`2052-R2`).
+
+---
+
+## Pase 53 (2026-12-13) — la capa de la ENMIENDA: cuatro agentes/parsers permisivos, y ninguno modela la corrección
+
+Censo del plano de la **Puerta 27** (rectificar un informe ya presentado). **Las cuatro filas son MIT y las cuatro están verificadas por `ls-remote` con rama resuelta**; la quinta y sexta se incluyen **porque son el contraejemplo**, no la recomendación.
+
+| Agente / parser | Repo | Licencia | ★ | Qué hace en el plano | `amend` en código |
+| --- | --- | --- | --- | --- | --- |
+| edgarParser | [`rsljr/edgarParser`](https://github.com/rsljr/edgarParser) | **MIT** | 105 | Parsea EDGAR; **lee `isAmendment` y `amendmentType`** de la portada del 13F | 2 ficheros (sólo el flag) |
+| alpha-pulse | [`andersonvc/alpha-pulse`](https://github.com/andersonvc/alpha-pulse) | **MIT** | 8 | Analizador de 8-K en tiempo real para modelado financiero | **0** |
+| edgar-parser | [`henrysouchien/edgar-parser`](https://github.com/henrysouchien/edgar-parser) | **MIT** | 2 | Datos estructurados de 10-Q/10-K/8-K | **0** — pero es el único con `8-K/A` |
+| breach-notification-decision-tool | [`beeristasty/breach-notification-decision-tool`](https://github.com/beeristasty/breach-notification-decision-tool) | **MIT** | 0 | CLI que evalúa un escenario de brecha contra CA, NY, TX y AR | **0** |
+| py-sec-edgar | [`ryansmccoy/py-sec-edgar`](https://github.com/ryansmccoy/py-sec-edgar) | `NOASSERTION` (campo) | 127 | Descarga y extrae estructura de EDGAR | no medido |
+| sec-edgar-toolkit | [`stefanoamorelli/sec-edgar-toolkit`](https://github.com/stefanoamorelli/sec-edgar-toolkit) | **AGPL-3.0** | 43 | Acceso a datos financieros de EDGAR (Python/TS) | no medido |
+
+🔴 **Lo que NINGUNO de los seis hace, y es el hueco vendible del pase: ninguno calcula el vencimiento de una enmienda.** El numeral `71` —los 71 días naturales del item 9.01(b)(2)— aparece **cero veces** en los cuatro repos medidos por `grep`, y la única ocurrencia de `8-K/A` en código ejecutable (`henrysouchien/edgar-parser:edgar_parser/earnings_8k.py:175`) lo mete en una tupla **junto al `8-K` original y lo trata igual**:
+
+```python
+if item_type in ("8-K", "8-K/A"):
+```
+
+⇒ 📌 **La enmienda, en el ecosistema abierto, es una CADENA en una lista de tipos de formulario. Nunca una REGLA.** Un agente que sepa *que* un documento es una enmienda no sabe **cuándo vencía**, **de qué pendía** ni **a qué informe corrige**. **Las tres cosas son el producto.**
+
+⚠️ **Y la advertencia de licencia que decide la arquitectura, igual que en los pases 48-52: `stefanoamorelli/sec-edgar-toolkit` es AGPL-3.0** — el más capaz del grupo y el que **no se empotra**. Corre tal cual, detrás de una API. **`ryansmccoy/py-sec-edgar` da `NOASSERTION` en el campo y su `LICENSE` no se ha leído en este pase: no se afirma su familia (`2053-G7` de licencias).**
+
+📌 **Regla de compra del plano, y cuesta un segundo:** `git clone --depth 1 <repo> && grep -rci amend --include='*.py' --include='*.js'` **excluyendo lockfiles**. En este plano **no ordena el mercado: lo declara vacío**, que es un resultado más útil que un ranking.
