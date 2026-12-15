@@ -1,14 +1,80 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 📈 Repos trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-13 — quincuagesimotercer pase (latest) — **el sustrato de la enmienda MIDE CERO: 6 repos clonados, `71` aparece 0 veces, y la única ocurrencia de `8-K/A` en código ejecutable del mundo medido lo trata como SINÓNIMO de `8-K`. Más tres contaminaciones nuevas del canal de censo: el repo VACÍO, el lockfile y el abanico del paquete de *skills***
+## 2026-12-15 — quincuagesimocuarto pase (latest) — **el censo de sustrato que se mide sobre CONTENIDO da 1/6 donde la descripción daba 6/6 — y el canal regala un sobrerrecuento de 634× por una frontera de palabra que las comillas NO anclan. Más: `difflib.ratio()` dice 60 % de dos textos que difieren en 2 BYTES sobre 4.014**
+
+**🥇🥇🥇 `2054-R1` — PRECISIÓN POR DESCRIPCIÓN 6/6, PRECISIÓN POR CONTENIDO 1/6.** La
+nominación nº 3 del pase 53 prohibió volver a publicar recuentos de precisión medidos sobre
+descripciones. Aplicada por primera vez, y el resultado justifica la prohibición. Seis repos
+EDGAR de cabecera, **rama resuelta por `ls-remote --symref` en 6/6, nunca supuesta**, y
+medidos **sin ejecutar nada de ellos** (19.º pase de política):
+
+| Repo | Licencia | ★ | `filer` | `8-K/A` | `8-K12B` | `power of attorney` | ¿Lleva el plano? |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [`dgunning/edgartools`](https://github.com/dgunning/edgartools) | **MIT** | 2.969 | **809** | **46** | **15** | **18** | ✅ **sí, el único** |
+| [`sec-edgar/sec-edgar`](https://github.com/sec-edgar/sec-edgar) | **Apache-2.0** | 1.429 | 3 | 2 | 2 | 0 | ❌ no |
+| [`jadchaar/sec-edgar-downloader`](https://github.com/jadchaar/sec-edgar-downloader) | **MIT** | 730 | 1 | 2 | 2 | 0 | ❌ no |
+| [`stefanoamorelli/sec-edgar-mcp`](https://github.com/stefanoamorelli/sec-edgar-mcp) | **AGPL-3.0** 🔴 | 397 | 3 | 0 | 0 | 0 | ❌ no |
+| [`lefterisloukas/edgar-crawler`](https://github.com/lefterisloukas/edgar-crawler) | **GPL-3.0** 🔴 | 556 | **0** | **0** | **0** | **0** | ❌ **cero en los cuatro** |
+| [`Pierre-Bouquet/pibou-filings`](https://github.com/Pierre-Bouquet/pibou-filings) | `NOASSERTION` | 107 | 2 | 0 | 0 | 0 | ❌ no |
+
+⇒ 🥇 **Los seis se anuncian como herramientas EDGAR y los seis lo son. Sólo uno sabe que
+existe la LEGITIMACIÓN.** Y el que la lleva es también el único que conoce el formulario de
+**sucesión** (`8-K12B`), que es la pieza que el pase 53 no pudo encontrar.
+
+**🥇🥇🥇 `2054-R2` — ENTRECOMILLAR NO ANCLA FRONTERAS DE PALABRA. SOBRERRECUENTO MEDIDO: 634×.**
+Modo de fallo de canal **número siete** de esta flota, y no es polisemia:
+
+| Consulta | `search/code` | `search/repositories` | Discordancia entre índices |
+| --- | --- | --- | --- |
+| `"profiler agent"` | **203.776** | — | — |
+| `"filer agent"` | **201.728** | 250 | **807×** |
+| `"filer agent" NOT profiler` | **318** | — | — |
+| `"authorized representative"` | 168.813 | 13 | **12.985×** |
+| `"authorised representative"` (grafía UE) | 39.616 | 5 | 7.923× |
+| `"filing agent"` | 12.608 | — | — |
+| `"EDGAR filer"` | 1.648 | — | — |
+| `"on behalf of the provider"` | 5.535 | **0** | — |
+
+🔴 **El 99,0 % del recuento de `"filer agent"` es la supercadena `profiler agent`.** En 30
+resultados muestreados, **0** tratan de representación legal: `jvm-profiler`,
+`async-profiler`, `intel/gprofiler`, `stackimpact`, `riemann-jvm-profiler`. 🔧 **El remedio
+no es entrecomillar más —ya estaba entrecomillado—: es MEDIR LA SUPERCADENA SOSPECHOSA Y
+RESTAR.** Y nótese que `"authorised representative"` con grafía británica, que es la del
+Reglamento, da **4,3× menos** que la americana: **la grafía del legislador es la minoritaria
+en el índice.**
+
+**🥇🥇 `2054-R3` — `difflib.SequenceMatcher.ratio()` DICE 60,45 % DE DOS TEXTOS QUE DIFIEREN
+EN 2 BYTES SOBRE 4.014.** El ratio se calcula sobre BLOQUES coincidentes, y dos bloques
+desplazados por un byte insertado al principio leen como desajuste masivo. **Publicar «60 %
+de similitud» habría sido un error de 40 puntos salido de una llamada de una línea.**
+🔧 **Publica el DELTA EN BYTES y el diff de opcodes, nunca el ratio de similitud de una
+librería.** Es el mismo defecto de forma que `2054-R2`: una primitiva cómoda que responde a
+una pregunta parecida pero distinta a la que se le hizo.
+
+**🥇 `2054-R4` — LA CORRECCIÓN DE UNA FUENTE SECUNDARIA POR BYTES: Huly NO es Apache-2.0.**
+La búsqueda del plano de verticales afirma que *«the Huly platform is fully open-source under
+the Apache License 2.0»*. Medido: [`hcengineering/platform`](https://github.com/hcengineering/platform)
+reporta **`EPL-2.0`** en el índice y su `LICENSE` empieza *«Eclipse Public License - v 2.0»*.
+🔴 **EPL-2.0 es copyleft débil con cláusula de patentes y obligación de fuente por fichero
+modificado: no es Apache.** Para Globant la diferencia **decide la arquitectura**, no la
+etiqueta del README.
+
+**🥇 `2054-R5` — Y LA SONDA DE LICENCIA SE AMPLÍA A CUATRO ESTADOS.** De los ocho espejos del
+articulado: **1 `FOUND_GRANT`** (MIT por bytes, donde el campo decía `NOASSERTION`),
+**1 `FOUND_BUT_NOT_A_GRANT`** (un `LICENSE` que contiene procedencia, no concesión),
+**4 `NOT_FOUND`**, **2 con campo `NOASSERTION` sin resolver por falta de nombre de fichero
+conocido.** El estado nuevo **corre OPTIMISTA** y por eso es el caro. Implementado con
+aserciones en `compose/code/p54-quien-rectifica/standing.py`.
+
+## 2026-12-13 — quincuagesimotercer pase — **el sustrato de la enmienda MIDE CERO: 6 repos clonados, `71` aparece 0 veces, y la única ocurrencia de `8-K/A` en código ejecutable del mundo medido lo trata como SINÓNIMO de `8-K`. Más tres contaminaciones nuevas del canal de censo: el repo VACÍO, el lockfile y el abanico del paquete de *skills***
 
 **🥇🥇 `2053-R12` — EL CENSO DE SUSTRATO DEL PASE, Y LA ORDEN SIGUE COSTANDO UN SEGUNDO.** Clonados `--depth 1` seis repos de cabecera del plano de la enmienda (**rama resuelta por `ls-remote --symref` en 6/6, nunca supuesta**) y medidos **sin ejecutar nada de ellos** (18.º pase de política):
 

@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 🎯 Agentes AI — Enterprise
@@ -2876,3 +2876,42 @@ if item_type in ("8-K", "8-K/A"):
 ⚠️ **Y la advertencia de licencia que decide la arquitectura, igual que en los pases 48-52: `stefanoamorelli/sec-edgar-toolkit` es AGPL-3.0** — el más capaz del grupo y el que **no se empotra**. Corre tal cual, detrás de una API. **`ryansmccoy/py-sec-edgar` da `NOASSERTION` en el campo y su `LICENSE` no se ha leído en este pase: no se afirma su familia (`2053-G7` de licencias).**
 
 📌 **Regla de compra del plano, y cuesta un segundo:** `git clone --depth 1 <repo> && grep -rci amend --include='*.py' --include='*.js'` **excluyendo lockfiles**. En este plano **no ordena el mercado: lo declara vacío**, que es un resultado más útil que un ranking.
+
+## Puerta 28 — la capa de la LEGITIMACIÓN: quién puede presentar por cuenta de otro (quincuagesimocuarto pase, 2026-12-15)
+
+El pase 53 midió **cuándo** se rectifica. Éste mide **quién puede hacerlo**, y el censo
+arranca con una medición que cambia cómo se lee la tabla: 🔴 **el art. 73 del AI Act nombra
+CINCO actores y NINGUNO de ellos es un representante.** Medido sobre el espejo con
+procedencia declarada: `provider` ×10, `deployer` ×5, `market surveillance authorit*` ×3,
+`notified body` ×1, `Commission` ×2 — y `authorised representative` **×0**, `on behalf of`
+**×0**, `successor` **×0**, `importer` **×0**, `distributor` **×0**.
+
+⇒ 🥇🥇🥇 **LA LEGITIMACIÓN NO ESTÁ COLOCADA JUNTO AL DEBER.** El equipo que implementa el
+art. 73 lee el art. 73, encuentra cinco actores, ninguno es un apoderado, y concluye «lo
+presenta el *provider*». Para un *provider* de tercer país eso es operativamente imposible
+sin su representante — y **el Reglamento no dice cómo se salva ese hueco.** El hueco está en
+la ley, no en la lectura.
+
+| Agente | Repo | Licencia (verificada por bytes) | ★ | Qué hace, y qué NO hace |
+| --- | --- | --- | --- | --- |
+| edgartools | [`dgunning/edgartools`](https://github.com/dgunning/edgartools) | **MIT** | 2.969 | 🥇 **El ÚNICO de seis repos EDGAR censados que modela la legitimación y no sólo la descarga:** `filer` ×809, `8-K/A` ×46, **`8-K12B` ×15**, **`power of attorney` ×18**. Es el único que sabe que el formulario de SUCESIÓN existe. No presenta: lee. |
+| eu-ai-act-mcp | [`lexbeam-software/eu-ai-act-mcp`](https://github.com/lexbeam-software/eu-ai-act-mcp) | **MIT** | 4 | Servidor MCP con herramientas deterministas sobre el articulado del AI Act; sirve el texto a un agente sin que el agente lo alucine. **No modela el mandato del art. 22** — ningún repo censado lo hace. |
+| eu-ai-act-toolkit | [`AbdelStark/eu-ai-act-toolkit`](https://github.com/AbdelStark/eu-ai-act-toolkit) | **MIT** | 8 | Clasificación de riesgo y cumplimiento del AI Act. Útil como esqueleto de clasificación; **la capa de quién presenta está ausente**, que es precisamente el hueco de esta Puerta. |
+| EU AI Act Knowledge Graph | [`mcekikj/eu-ai-act-knowledge-graph`](https://github.com/mcekikj/eu-ai-act-knowledge-graph) | **MIT** (bytes; GitHub reportaba `NOASSERTION`) | 0 | El articulado como grafo navegable con `duty_bearers` **tipados en el frontmatter** — el único del censo que declara el sujeto obligado como DATO y no como prosa. Base natural para la matriz de legitimación. |
+| VerifyWise | [`verifywise-ai/verifywise`](https://github.com/verifywise-ai/verifywise) | `NOASSERTION` (campo) 🔴 | 382 | Plataforma de gobierno de IA y evaluaciones con seguimiento de controles del AI Act. **La licencia decide la arquitectura: va DEBAJO por API, nunca enlazada**, hasta resolver los bytes. |
+| awesome-eu-ai-act | [`morganrcu/awesome-eu-ai-act`](https://github.com/morganrcu/awesome-eu-ai-act) | **sin fichero de licencia** | 34 | Índice curado de herramientas y estándares del AI Act. Sirve como mapa de entrada al plano; **no es sustrato**, y sin concesión no se vendoriza. |
+
+**Seis filas, seis repos reales, seis licencias leídas.** No hay una séptima porque no la
+hay: la capa del *apoderamiento* en IA no tiene producto abierto, y eso se dice en vez de
+rellenarse.
+
+🔴 **Y la medición que invalida un recuento entero, propio y ajeno.** `"filer agent"` da
+**201.728** resultados en `search/code`. En una muestra de **30**, los que tratan de la
+representación legal son **0**: son *proFILER AGENTs* de JVM — `jvm-profiler`,
+`async-profiler`, `gprofiler`, `stackimpact`. 🥇🥇🥇 **ENTRECOMILLAR NO ANCLA FRONTERAS DE
+PALABRA: `"filer agent"` ⊂ `profiler agent`.** Medido: `"profiler agent"` = **203.776**, y
+`"filer agent" NOT profiler` = **318**. ⇒ **Un sobrerrecuento de 634×, que muere con un solo
+operador.** Es un modo NUEVO, distinto de la polisemia (`DORA`, `8-K/A`): allí un token
+tenía dos sentidos; aquí **el token ni siquiera es un token, es un subcadena de una palabra
+más larga.** 🔧 **El remedio no es entrecomillar más: es medir la SUPERCADENA sospechosa y
+restar.**

@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 📡 Tendencias — Enterprise
@@ -4725,3 +4725,102 @@ Las guías de DORA advierten expresamente que **un mes natural no se convierte a
 Corea resuelve el conflicto que el pase 52 dejó abierto: ni la Ley Marco de IA (vigente 2026-01-22, Decreto 36053) ni su decreto exigen notificar un **incidente concreto**, ni fijan reloj desde el conocimiento. Lo que existe es un **informe periódico** a MSIT confirmando que hay un sistema interno. ⇒ 🥇 **Donde el deber es periódico, la rectificación no existe como figura: el error lo absorbe el ciclo siguiente.** Japón, en cambio, sí tiene la forma de dos fases (primer informe en 3-5 días desde el conocimiento, **informe detallado a 30 días**, Active Cyber Defense law vigente desde el **2026-10-01**), ⚠️ **pero ninguna fuente dice de qué penden esos 30 días.**
 
 **So what:** la primera pregunta de cualquier *engagement* de rectificación es **«¿el deber es periódico o disparado por un hecho?»**. Si es periódico, **no hay motor de plazos que vender**, y decirlo es exactamente lo que hace creíble el resto de la propuesta.
+
+## 20. La ley coloca el deber y la legitimación en artículos que no se citan, y el equipo sólo lee uno
+
+El hallazgo central del pase 54, medido en primario sobre el espejo con `CELEX:32024R1689`
+declarado: el **art. 73** del AI Act crea el deber de informar un incidente grave y nombra
+cinco actores —`provider` ×10, `deployer` ×5, autoridad de vigilancia ×3, organismo
+notificado ×1, Comisión ×2— y **ninguno es un apoderado** (`authorised representative` ×0,
+`on behalf of` ×0). El **art. 22** crea al apoderado, nombra `mandate` ×8, y **no contiene
+`report`, `incident` ni `Article 73` ni una sola vez.**
+
+🔴 **Los dos artículos no se referencian en ninguna dirección.** La legitimación no está
+colocada junto al deber.
+
+**So what:** el equipo que implementa notificación de incidentes abre el art. 73, encuentra
+cinco actores, ninguno es un apoderado, y concluye «lo presenta el *provider*». Para un
+*provider* de tercer país eso es **operativamente imposible** sin su representante — y el
+Reglamento **no dice cómo se salva el hueco**. ⇒ 📌 **La primera pregunta de cualquier
+*engagement* de notificación deja de ser «¿cuál es el plazo?» y pasa a ser «¿quién de los
+vuestros puede firmar esto, y está escrito en algún sitio que pueda?».**
+
+### T353 — EMEA: el apoderado tiene buzón, no pluma, y su único acto propio es dimitir
+
+El art. 22(3), subpárrafo final, faculta al representante **«to be addressed, in addition to
+or instead of the provider, by the competent authorities»** — **entrante**. De las cinco
+tareas del mandato (a)-(e), **una sola es de corrección**, la (e), y recae sobre el **asiento
+registral** (Anexo VIII, Sección A, punto 3), **no sobre el informe de incidente**. Y el
+art. 22(4) le impone **terminar el mandato** e informar al regulador con los motivos si
+considera que el proveedor incumple.
+
+🥇 **La respuesta del Reglamento a «el que notificó está mal y no lo arregla» no es «que lo
+corrija otro»: es «que el apoderado se vaya y diga por qué».** Corrección por **salida con
+aviso**, no por sustitución.
+
+**So what:** todo producto de cumplimiento censado por esta KB modela al representante como
+un delegado con permiso de escritura sobre el expediente, que el Reglamento **no autoriza**, y
+ninguno modela el evento `terminate_mandate(motivo)`, que **sí exige**.
+
+### T354 — LATAM: la única región que convierte la legitimación en carga probatoria DENTRO del reloj
+
+La **Res. CD/ANPD n.º 15/2024** exige (§ 5.º) que la comunicación la haga el controlador *por
+medio del* encarregado **con documento que acredite el vínculo**, o por **representante
+constituído** con instrumento de poderes ante la ANPD — y (§ 6.º) que **esos documentos se
+presenten junto con la comunicación y dentro del plazo** (3 días hábiles; 6 para pequeño
+porte).
+
+🥇🥇 **Tercera vez (pases 46, 50, 54) que LATAM invierte el patrón que esta KB le supone.**
+En EMEA la legitimación está **sin responder**; aquí está respondida **con prueba y con
+reloj**.
+
+**So what:** la presentación ante la ANPD **no es un `POST /incident`**: el artefacto de
+autorización es **campo obligatorio** y el reloj cubre los dos. 🔴 **Modelarlo como adjunto
+opcional hace llegar tarde el expediente por un motivo ajeno al incidente**, y el defecto se
+descubre el día del primer incidente real.
+
+### T355 — APAC: el regulador DECLINÓ crear el deber, y una negativa fechada vale más que un silencio
+
+La MAS de Singapur, en su respuesta a la consulta de las *Guidelines on AI Risk Management*
+(guías publicadas el 7 de octubre de 2026), **declinó expresamente** introducir notificación
+de incidentes específica de IA: las firmas siguen usando los canales existentes de riesgo
+tecnológico. El *taskforce* MAS-ABS (28 de julio de 2026) tampoco añade obligación.
+
+**So what:** sin deber de IA no hay regla de legitimación de IA que medir, y por eso la región
+sale delgada — **pero la delgadez tiene causa declarada y fechada, que dice cuándo volver a
+mirar.** 🥇 **Un «no» del regulador en su propio papel es un dato de planificación; el
+silencio no es nada.** ⇒ Aquí se vende **arquitectura** (un esquema de apoderamiento que
+acepte la figura el día que aparezca), no cumplimiento.
+
+### T356 — Global: la convergencia es invariante bajo daño aplicado uniformemente
+
+Ocho espejos del art. 73, cinco con el articulado completo. Bajo el normalizador honesto,
+**4 de 5 son idénticos byte a byte** (`sha256₁₂ df36d63fb3ba`, 4.014 B) y el quinto difiere en
+**2 bytes sobre 4.014 (99,95 %)**. Al añadir una cuarta corrección que cierra el último byte,
+la convergencia sube a **5/5** — **dañando `point (49)(b)` → `point(49)(b)` en los cinco
+espejos por igual.** Serie completa del pase, sobre un corpus que nunca cambió:
+**3/5 → 4/5 → 4/5 → 4/5 → 5/5.**
+
+🔴 **Un defecto del normalizador que golpea a todas las entradas del mismo modo no reduce la
+convergencia: la FABRICA.**
+
+**So what:** la ley de tres miembros queda cerrada entre tres industrias.
+`automotive`/`R1086-1`: *publica el normalizador, no el número*. `energy`/pase 50: *la
+convergencia mide acuerdo, no vigencia*. **`enterprise`/pase 54: no mide ni acuerdo mientras
+no se demuestre que el normalizador no destruye lo que compara.** ⇒ 📌 **Todo informe de
+convergencia lleva desde hoy un control negativo: una cadena canónica que el normalizador no
+debe alterar.**
+
+### T357 — Global: un espejo es citable por declarar procedencia, nunca por coincidir con sus vecinos
+
+De ocho espejos, **uno solo** declara su versión (`CELEX:32024R1689`, EUR-Lex Cellar,
+`eli-subdivision`, *fetched 2026-10-04*). **Cuatro no declaran nada** —clase `UNDATED`, cuya
+obsolescencia sería indetectable— y uno declara procedencia **a un agregador secundario**, no
+a EUR-Lex. 🔴 **De los cuatro que convergen byte a byte con el ancla, tres no declaran nada: y
+habrían «confirmado» igual de bien un texto derogado.**
+
+**So what:** la condición de cita de esta KB pasa a ser **procedencia primaria declarada**, no
+acuerdo entre espejos. Y la sonda de licencia gana un cuarto estado, `FOUND_BUT_NOT_A_GRANT`
+—un fichero `LICENSE` que contiene procedencia en vez de concesión—, que **corre OPTIMISTA**:
+`T381` de `energy` hacía descartar corpus libre, éste hace **publicar sobre corpus no
+concedido.** Signos opuestos, la misma sonda de dos estados.

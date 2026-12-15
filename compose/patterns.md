@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 🧩 Patrones de composición — Enterprise
@@ -6246,3 +6246,71 @@ Las fuentes de asesoría coinciden en que, cuando el contrato **no nombra** a lo
 **No es el motor: es el INVENTARIO.** La lista de informes iniciales incompletos que el cliente tiene abiertos y sin fecha de cierre. Es de una semana, sale de sus propios registros, y **nadie lo ha hecho porque no hay numeral que meter en un panel** (`intel/trends.md` tendencia 18). El motor se vende después, cuando la lista existe y asusta.
 
 🔴 **La frontera que NO se cruza, igual que en las Recetas 167-169:** no se enlaza código AGPL con la capa MIT en el mismo proceso — y aquí tiene nombre, [`stefanoamorelli/sec-edgar-toolkit`](https://github.com/stefanoamorelli/sec-edgar-toolkit) (**AGPL-3.0**), que es el más capaz del grupo y el que **no se empotra**. **Dos servicios, dos licencias, un contrato de API.**
+
+## Receta 171 — El registro de LEGITIMACIÓN con ciclo de vida de mandato (Puerta 28, pase 54)
+
+**El problema que resuelve, y que el cliente no sabe que tiene.** Todo producto de
+cumplimiento que esta KB ha censado modela *«quién está obligado»* y *«en cuánto tiempo»*. Lo
+que **ninguno** modela es *«quién puede firmar materialmente esta presentación, por cuenta de
+quién, con qué papel encima, y qué pasa cuando ese papel se extingue a mitad de un reloj»*.
+Y en las cuatro regiones esa es la pieza que decide si la presentación entra o rebota.
+
+**La pieza central: `Standing`, no `Deadline`.** La tupla del pase 53 era
+`(número, unidad, dirección, hecho_generador, sujeto)`. La Puerta 28 le añade cuatro campos
+que no son derivables de los anteriores:
+
+```
+(filer, on_behalf_of, before, proof_required_with_filing,
+ third_party_autonomous, succession_traceable)
+```
+
+Y la consulta que paga el proyecto es un método de dos líneas,
+`blocks_on_authorisation_artefact()`: **¿va la prueba de poderes DENTRO del mismo plazo?** Si
+sí, el artefacto de autorización es **ruta crítica**, no adjunto.
+
+**Cómo se cablea, con los repos y las licencias medidos en este pase:**
+
+1. **Sustrato de texto citable** —
+   [`xerj-org/corpus-eurlex-core`](https://github.com/xerj-org/corpus-eurlex-core) como
+   **ancla de cita**, porque es el único de ocho espejos que declara `CELEX:32024R1689`,
+   fuente EUR-Lex Cellar y fecha de captura. Los otros cuatro que convergen byte a byte entran
+   **sólo como testigos de convergencia**, jamás como cita: tres son clase `UNDATED`.
+   🔴 **Y antes de publicar cualquier convergencia, el control negativo del punto 5.**
+2. **Modelo de partes y poderes** —
+   [`apache/ofbiz-framework`](https://github.com/apache/ofbiz-framework) (**Apache-2.0**,
+   ★1.184). Su `Party` / `PartyRole` / `PartyRelationship` ya expresa «X actúa por cuenta de
+   Y con el rol Z durante este intervalo», que es **exactamente** la forma de un mandato del
+   art. 22. **Se extiende, no se reimplementa:** el mandato es una `PartyRelationship` con
+   fecha de alta, las cinco tareas (a)-(e) como `PartyRole`, y la dimisión como cierre del
+   intervalo.
+3. **Tipado del sujeto obligado** —
+   [`mcekikj/eu-ai-act-knowledge-graph`](https://github.com/mcekikj/eu-ai-act-knowledge-graph)
+   (**MIT** por bytes, el campo decía `NOASSERTION`) aporta `duty_bearers` **como dato** en el
+   frontmatter. Es la única fuente censada que no obliga a inferir el sujeto desde la prosa.
+4. **Lectura del expediente presentado (NA)** —
+   [`dgunning/edgartools`](https://github.com/dgunning/edgartools) (**MIT**, ★2.969) para
+   responder *quién presentó, bajo qué CIK*, y **detectar la ruptura de cadena por sucesión**:
+   es el único de seis repos censados que conoce `8-K12B` (×15) y `power of attorney` (×18).
+5. **El arnés, que es de esta casa** — `compose/code/p54-quien-rectifica/standing.py`
+   (**29 aserciones, exit 0, cero dependencias**). Lleva el normalizador con sus cuatro
+   correcciones —**la cuarta detrás de una bandera, porque DAÑA el texto oficial**—, la sonda
+   de licencia de cuatro estados, y la matriz de los cinco regímenes.
+
+**El evento que nadie construye y que es obligatorio.** Art. 22(4): el representante
+**debe terminar el mandato** si considera que el proveedor incumple, e informar
+inmediatamente a la autoridad de vigilancia del mercado y al organismo notificado **con los
+motivos**. ⇒ 🥇 **`terminate_mandate(motivo) -> notifica al regulador` es un requisito
+escrito, y no aparece en ningún producto censado por esta KB en 54 pases.** Es, por sí solo,
+un entregable vendible al representante autorizado europeo.
+
+🔴 **La frontera que NO se cruza, igual que en las Recetas 167-170:** `edgar-crawler`
+(**GPL-3.0**) y `sec-edgar-mcp` (**AGPL-3.0**) **no se enlazan** con la capa MIT/Apache en el
+mismo proceso — y en este plano la tentación es mayor que nunca, porque son los dos repos con
+mejor descripción del censo. **Y son también dos de los cinco que midieron 0 en el plano
+real.** La licencia decide la arquitectura; el contenido decide si el repo sirve para algo.
+
+🔴 **Y el aviso de procedencia, que en esta receta no es decorativo:**
+[`lexifina/european-union-law`](https://github.com/lexifina/european-union-law) **tiene un
+fichero `LICENSE` que no concede nada** —declara procedencia—. Su texto es citable por ser
+acto oficial de la UE; **su curación no es vendorizable.** Una sonda de dos estados dice
+«licencia encontrada» y te deja publicando sobre algo que nadie te concedió.

@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 🏗️ Repos fundacionales — Enterprise
@@ -5284,3 +5284,32 @@ El plano de la **Puerta 27** no necesita un sustrato de **parseo** —eso existe
 🔴 **El hueco de sustrato del plano, declarado y no rellenado con filler: NO EXISTE una biblioteca abierta de PLAZOS REGULATORIOS CON ANCLA DECLARADA.** Lo que hay son dos cosas que no sirven: calculadoras de días hábiles (que no saben de qué pende el plazo) y motores de reglas genéricos (que no traen los plazos). ⇒ **Por eso `compose/code/p53-reloj-de-la-enmienda/` no envuelve nada de terceros: lo escribe.** Las piezas que sí se reutilizan son la aritmética de fecha de la biblioteca estándar y el `calendar.monthrange` para el **recorte a fin de mes**, que es lo que impide convertir un mes natural en 30 días.
 
 📌 **El patrón de licencia de este plano, en una línea:** **el parseo es MIT y se empotra; la plataforma GRC completa es AGPL o Elastic y no.** ⇒ **Arquitectura dictada por la licencia: parsers MIT empotrados + motor de plazos propio (IP de Globant) + plataforma GRC del cliente corriendo TAL CUAL detrás de una API.** Es la misma asimetría que esta KB mide desde el pase 48, ahora sobre el plano de la enmienda — con la diferencia de que **aquí la pieza central no se compra: se escribe, porque no existe.**
+
+## El sustrato de la Puerta 28 — los espejos del articulado, y la sonda de licencia que necesita un cuarto estado (quincuagesimocuarto pase, 2026-12-15)
+
+Este plano no necesita un sustrato de *cómputo* ni de *plazos*: necesita un sustrato de
+**TEXTO CITABLE**, porque la pregunta de la Puerta 28 —quién está legitimado— sólo se
+responde leyendo el articulado y contando qué sujetos aparecen y cuáles no. Y la condición
+de uso de ese sustrato la fija la procedencia, no el acuerdo.
+
+| Capa | Repo | Licencia (sonda de 4 estados) | ★ | Qué aporta, y con qué condición |
+| --- | --- | --- | --- | --- |
+| 🥇 Espejo con procedencia declarada | [`xerj-org/corpus-eurlex-core`](https://github.com/xerj-org/corpus-eurlex-core) | **`NOT_FOUND`** (8 nombres probados) — contenido = acto oficial de la UE | 0 | **EL ÚNICO DE OCHO QUE DECLARA SU VERSIÓN:** `CELEX:32024R1689`, *Source: EUR-Lex (Cellar XHTML, `eli-subdivision id="art_73"`)*, *fetched 2026-10-04*. Cinco actos nucleares (RGPD, AI Act, DSA, DMA, NIS2). **Es el ancla de cita de esta KB a partir de este pase.** |
+| 🔴 Espejo `FOUND_BUT_NOT_A_GRANT` | [`lexifina/european-union-law`](https://github.com/lexifina/european-union-law) | **`FOUND_BUT_NOT_A_GRANT`** 🔴 | 0 | El Derecho de la UE como historia de `git`. Byte a byte idéntico al anterior en el art. 73. **Tiene `LICENSE` y ese fichero no concede nada: declara PROCEDENCIA.** Citable por el contenido (acto oficial), **no vendorizable por la curación.** |
+| Espejo tipado | [`mcekikj/eu-ai-act-knowledge-graph`](https://github.com/mcekikj/eu-ai-act-knowledge-graph) | **MIT** (bytes; el campo decía `NOASSERTION`) | 0 | El único que declara **`duty_bearers` como DATO** en el frontmatter, no como prosa. Base directa de la matriz de legitimación. Su art. 73 lleva aparato propio, así que **no entra en la comparación de convergencia**: no es un espejo, es una edición. |
+| Espejo sin declarar (clase `UNDATED`) | [`AveryM-code/Shepard`](https://github.com/AveryM-code/Shepard) | **sin fichero de licencia** | 0 | Art. 73 **idéntico byte a byte** al ancla. 🔴 **Y sin `celex`, sin fuente, sin fecha: su obsolescencia sería INDETECTABLE.** Sirve como testigo de convergencia, **nunca como cita.** |
+| Espejo sin declarar (clase `UNDATED`) | [`nyelugo/LAB-Agents-that-speak-MCP-fluently`](https://github.com/nyelugo/LAB-Agents-that-speak-MCP-fluently) | **sin fichero de licencia** | 0 | Art. 73 idéntico al ancla **más un caption estructural pegado** (`SECTION 3 Enforcement`), que es por qué el normalizador tiene que recortar por anclaje y no por longitud. |
+| Espejo de segunda mano | [`msidhartha7/eu-ai-act`](https://github.com/msidhartha7/eu-ai-act) | **sin fichero de licencia** | 1 | 🟡 **Declara procedencia… a un AGREGADOR SECUNDARIO** (`artificialintelligenceact.eu`, `scraped_at: 2026-04-16`), no a EUR-Lex. Difiere del ancla en **2 bytes sobre 4.014**, los dos introducidos por su propio *scraper*. **Declarar la fuente no basta: hay que declarar una fuente PRIMARIA.** |
+| Fragmento (no es espejo) | [`DTMC-marketplace/governance`](https://github.com/DTMC-marketplace/governance) | **Apache-2.0** | 0 | Art. 73 **truncado en el numeral 3** (853 B). Entra en la tabla como contraejemplo: **un fragmento que coincide consigo mismo no es convergencia.** El informe de convergencia lo descarta por no contener el numeral 11. |
+| Mapeo de control (no es texto) | [`secure-agentic-framework/saf-k8s`](https://github.com/secure-agentic-framework/saf-k8s) | `NOASSERTION` (campo) | 10 | Mapea `art. 73(1)` a controles de Kubernetes. 🥇 **Y es honesto donde casi nadie lo es:** su propia nota dice *«Confirm the real authority, applicable trigger, actual submission and required timing separately»*. **Un mapeo que declara que no es la norma vale más que un espejo que no declara nada.** |
+| Legitimación en NA | [`dgunning/edgartools`](https://github.com/dgunning/edgartools) | **MIT** | 2.969 | El único sustrato medido que conoce la **sucesión** como objeto distinto de la enmienda: `8-K12B` ×15, `power of attorney` ×18, `8-K/A` ×46. |
+
+**Nueve filas, nueve repos reales, nueve licencias resueltas por bytes.** Tres de ellas son
+contraejemplos deliberados (`UNDATED`, fragmento, mapeo) porque **el censo sólo sirve si
+registra también lo que NO es citable.**
+
+🔧 **LA REGLA DE CITA QUE SALE DE AQUÍ, Y ES LA QUE ESTA KB ADOPTA:** un espejo es citable
+porque **DECLARA PROCEDENCIA PRIMARIA** (`celex` / fuente / fecha de captura), jamás porque
+coincida con sus vecinos. De ocho espejos, **uno** cumple. De los cuatro que convergen byte a
+byte con él, **tres no declaran nada** — y habrían «confirmado» igual de bien un texto
+derogado.

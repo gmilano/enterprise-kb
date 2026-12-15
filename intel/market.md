@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 🗺️ Mapa de mercado — Enterprise
@@ -1716,6 +1716,36 @@ Ninguna de las dos magnitudes es descubrible desde el equipo. Por eso **`ISO/IEC
   - ⚠️ **Y el resto de enmiendas del 8-K NO tienen plazo fijo**, sólo el deber general de enmendar «con prontitud»: el mismo patrón sin numeral que el art. 73(5) europeo.
 - 🔴 **El sustrato abierto de esta región no implementa nada de lo anterior.** Cuatro parsers MIT de EDGAR medidos por `grep`: **`71` aparece cero veces** y la única ocurrencia de `8-K/A` en código ejecutable lo trata como **sinónimo de `8-K`** (`2053-R4`).
 - **Contexto de mercado 2026:** EE. UU. captó **159.000 M$, el 79 % de la inversión global en IA** de 2025, y el mercado norteamericano de IA se estima en **254.860 M$** para 2026. La fragmentación regulatoria —no la severidad— es lo que frena el escalado, y una encuesta de Dentons halla que **pocas organizaciones han implantado un sistema de gestión de IA integrado y auditable**. ⇒ 🟢 **Oportunidad: el motor de plazos de enmienda se vende aquí sobre SOX/ITGC y sobre el calendario de la SEC, NO sobre ley de IA — igual que el pase 47 midió para el expediente de cambio.**
+
+
+#### Puerta 28 — quién está legitimado para rectificar, en North America (pase 54, 2026-12-15): **la región con el artefacto MEJOR POBLADO del plano y, aun así, la que demuestra que la SUCESIÓN NO ES UNA RECTIFICACIÓN**
+
+**Lo medido.** El canal de EDGAR exige que un **filing agent** solicite acceso con el
+**Form ID** para presentar «in another capacity», es decir, **el apoderamiento se acredita
+EX ANTE ante la SEC, no se adjunta al expediente.** Y el ejemplo real del plano
+(BioTelemetry / CardioNet, 2013) muestra **dos `8-K/A` paralelos, cada uno bajo su propio
+CIK**: la corrección la firma cada registrante por sí mismo.
+
+🥇🥇 **Y aquí la región paga el contraejemplo cruzado que `energy` pidió (`P8`): en EDGAR, el
+cambio de titular NO se rectifica — se presenta OTRO TIPO DE FORMULARIO.** El manual del
+declarante lista `8-K12B` y `8-K12G3` (con sus propias enmiendas) como notificaciones de
+**emisor sucesor**, distintas del `8-K/A`. ⇒ 🔴 **La rectificación por sucesión es
+INTRAZABLE COMO RECTIFICACIÓN, exactamente igual que en CertiQ (NL): allí se da de baja y se
+vuelve a inscribir; aquí se cambia de formulario. Dos regímenes sin relación, el mismo
+agujero en la trazabilidad.**
+
+🔴 **No hay deber federal de IA.** La legitimación que esta región sabe modelar es la del
+**valor mobiliario**, no la del sistema de IA. El `8-K/A` es el artefacto mejor poblado del
+plano —y no cubre la pregunta de la Puerta 28 para IA.
+
+🟢 **Oportunidad, y es la más técnica de las cuatro porque el canal es legible por máquina:**
+el **registro de legitimación** sobre un expediente ya presentado — *quién* presentó, *bajo
+qué CIK*, *con qué capacidad acreditada*, y **si la cadena se rompió por sucesión**. Se
+construye sobre [`dgunning/edgartools`](https://github.com/dgunning/edgartools) (**MIT**,
+★2.969), que es el único de seis repos censados que conoce `8-K12B` (×15) y
+`power of attorney` (×18). **Se vende al secretario del consejo y al despacho que firma, no
+al CISO**, porque el riesgo que cubre es de *continuidad de la cadena de firma* en una
+operación corporativa.
 
 ### EMEA
 
@@ -3544,6 +3574,46 @@ Y el resto: **Polonia** con medidas parciales en vigor; **Irlanda** notificó fo
 - **Contexto de mercado:** el AI Act es plenamente aplicable a la mayoría de sistemas de alto riesgo desde el **2026-08-02**, con sanciones de hasta **35 M€ o el 7 %** del volumen global. IDC mide que **sólo el 9 % de las organizaciones EMEA** ha obtenido resultados de negocio medibles de la mayoría de sus proyectos de IA, y Veeam que **el 88 % ya opera agentes de IA mientras sólo el 7 % se considera preparado para gobernarlos**. Dinamarca supera ya la media de adopción empresarial de EE. UU.
 - ⇒ 🟢 **Oportunidad EMEA, y es la más nítida del plano: el motor de plazos con ANCLA REARMABLE.** Es la única región donde el defecto tiene fuente primaria citable, fecha de aplicación cerrada y sanción cuantificada. **Entregable de entrada: auditar cuántos informes finales de DORA tiene el cliente calculados sobre el PRIMER intermedio en vez del último.**
 
+
+#### Puerta 28 — quién está legitimado para rectificar, en EMEA (pase 54, 2026-12-15): **la región que ESCRIBIÓ la figura del apoderado y NO LA CONECTÓ con el deber de informar — el hueco está en la ley, y es vendible**
+
+**Lo medido, en primario, sobre el espejo con `CELEX:32024R1689` declarado.** El art. 73
+nombra cinco actores y **cero apoderados** (`authorised representative` ×0, `on behalf of`
+×0, `successor` ×0). El art. 22, que crea al apoderado, nombra `mandate` ×8 y **`report` ×0,
+`incident` ×0, `Article 73` ×0.** 🔴 **Los dos artículos no se citan en ninguna dirección.**
+
+**Lo que el mandato SÍ contiene** (art. 22(3), tareas (a)-(e)): verificar la declaración UE
+de conformidad y la documentación técnica; **conservar 10 años**; entregar información a
+requerimiento motivado; cooperar; y (e) **«ensure that the information referred to in point 3
+of Section A of Annex VIII is correct»**. ⇒ 🥇 **La ÚNICA obligación de corrección del
+representante recae sobre el ASIENTO REGISTRAL, no sobre el informe de incidente. El poder
+de corregir y el deber de informar viven en actores distintos sobre objetos distintos.**
+
+Y el subpárrafo final, que zanja una discrepancia viva entre dos fuentes de asesoría —una
+sostiene que el art. 73 «sigue siendo responsabilidad del *provider*», la otra que el
+representante «es el canal por el que los *providers* de tercer país notifican»— **sin que
+ninguna de las dos lo cite**:
+
+> «The mandate shall empower the authorised representative **to be addressed**, in addition
+> to or instead of the provider, by the competent authorities …»
+
+🔧 **ENTRANTE. UN BUZÓN, NO UNA PLUMA.** La segunda lectura no tiene base textual.
+
+🥇🥇🥇 **Y el acto autónomo, que es el hallazgo de la región:** art. 22(4) — el representante
+**«shall terminate the mandate»** si considera que el proveedor incumple, e **informará
+inmediatamente a la autoridad de vigilancia del mercado** y al organismo notificado, **con
+los motivos**. ⇒ 🔴 **La respuesta del Reglamento a «el que notificó está mal y no lo
+arregla» no es «que lo corrija otro»: es «que el apoderado DIMITA y lo cuente».**
+
+🟢 **Oportunidad, y es la de mayor valor de las cuatro porque es un deber escrito que nadie
+implementa:** el **ciclo de vida del mandato del art. 22** como artefacto de software — alta
+por mandato escrito, inventario de las cinco tareas con su reloj de 10 años, la obligación
+de corrección del Anexo VIII punto 3, y sobre todo **el evento `terminate_mandate(motivo)`
+dirigido al regulador.** Ningún producto de cumplimiento censado por esta KB lo construye, y
+**todos construyen en su lugar «el representante presenta por cuenta del proveedor», que el
+Reglamento no autoriza.** Se vende al representante autorizado —que es una empresa europea,
+responsable, y hoy sin herramienta—, no al proveedor de tercer país.
+
 ### APAC
 
 - **Regulatory shape: diverging, and binding in several markets.** South Korea's **AI Basic
@@ -5232,6 +5302,36 @@ Se pagan aquí el `2052-G3` (Japón, **cinco** pases sin medir) y el `2052-G4` (
 - **Singapur — hueco DECLARADO, y es un cero de búsqueda.** El deber inicial está claro (PDPA: notificar a la PDPC **a más tardar 3 días naturales** desde la evaluación, con **30 días naturales** para evaluar, por el portal `eservice.pdpc.gov.sg`), ⚠️ **pero una búsqueda dedicada a enmendar o corregir una notificación YA presentada volvió sin nada, y tampoco se midió MAS.** No es cobertura: es silencio medido.
 - **Contexto de mercado:** Lenovo mide que el **96 % de las organizaciones APAC** aumentará su inversión en IA (**+15 %** de media en 2026); Forrester sitúa el uso empresarial de IA predictiva en TI en el **53 %** y de genIA en el **63 %**, y afirma que **Singapur, Australia, Nueva Zelanda y Corea del Sur superan a la mayoría de países norteamericanos y europeos** en adopción empresarial. El programa nacional chino «AI Plus» combina objetivos de adopción con gobernanza extensa. IDC: la gobernanza unificada de IA pasa de opcional a obligatoria.
 - ⇒ 🟢 **Oportunidad APAC: la región compra GOBERNANZA con presupuesto creciente y su plano de rectificación es el MENOS maduro de los cuatro.** El entregable de entrada no es un motor: es **resolver el ancla de los 30 días japoneses** y **decir en Corea que no hay nada que construir**. 🔴 **China, India, México y Chile siguen sin medir en este eje (`2053-G8`).**
+
+
+#### Puerta 28 — quién está legitimado para rectificar, en APAC (pase 54, 2026-12-15): **la región más delgada del plano, y por primera vez la delgadez tiene CAUSA DECLARADA Y FECHADA por el propio regulador**
+
+**Lo medido.** La MAS de Singapur publicó sus *Guidelines on Artificial Intelligence Risk
+Management* (7 de octubre de 2026) y, en el documento de respuesta a la consulta, **declinó
+expresamente crear un deber de notificación específico de IA**: las firmas deben seguir
+usando los canales existentes de riesgo tecnológico y continuidad de negocio. El *taskforce*
+MAS-ABS de IA y ciberseguridad (28 de julio de 2026) **tampoco añade obligación de
+presentar**.
+
+⇒ 🥇 **Esto NO es un hueco de información: es una DECISIÓN de no legislar, declarada y
+fechada por el regulador en su propio papel.** Y es mucho mejor dato que el silencio: dice
+*cuándo* volver a mirar y *a quién* preguntar. Como no hay deber de IA, **no hay regla de
+legitimación de IA que medir** — la legitimación la fija el canal genérico de riesgo
+tecnológico, donde presenta la institución financiera por sí misma y no hay figura de
+apoderado.
+
+🔴 **HUECO DECLARADO Y NO RELLENADO (`2054-G3`):** se buscó la regla de legitimación para
+Japón y Corea —quién puede presentar por cuenta de otro, y si existe la figura del
+representante— y **la búsqueda no devolvió nada utilizable**. No se escribe una fila
+inventada. Es el vocabulario de arranque que el pase 55 debe probar en japonés y coreano, no
+en inglés.
+
+🟢 **Oportunidad, y es la de *timing*, no la de cumplimiento:** la región está en la ventana
+en la que **el esquema de apoderamiento se puede DISEÑAR antes de que una norma lo fije**.
+Para un cliente multinacional con filial en Singapur, el entregable es el **mapa de quién
+puede presentar en cada jurisdicción del grupo** bajo el canal genérico vigente, construido
+de modo que **acepte una figura de representante el día que aparezca**. Se vende como
+arquitectura de gobierno, no como cumplimiento: aquí no hay nada que incumplir todavía.
 
 ### LATAM
 
@@ -7222,6 +7322,43 @@ Diez, y se escriben porque **un hueco declarado es información y el silencio pa
 - **Contexto de mercado 2026:** la región captó **8.200 M$ de los 190.000 M$** de inversión privada mundial en IA de 2025 (**1,12 % del gasto mundial** según Thomson Reuters); RSM mide que **más de dos tercios de los adoptantes planean escalar en 12 meses mientras menos de uno de cada cinco tiene un marco formal de gobernanza de IA**; McKinsey y el WEF estiman **1,1-1,7 billones de $ anuales** de valor potencial. En lo normativo la región **sigue el modelo europeo**: Uruguay fue el primer país latinoamericano en firmar el convenio marco del Consejo de Europa (2025) y Perú publicó el reglamento de su ley de IA (nº 31814) en septiembre de 2025.
 - ⇒ 🟢 **Oportunidad LATAM, y es la de mejor relación esfuerzo/credibilidad del pase: el hueco no es el deber ni el canal —los dos existen— es la GOBERNANZA que menos de uno de cada cinco tiene.** El entregable es el cómputo de los 20 días hábiles **con calendario de festivos brasileño**, enganchado a la petición intercorrente de `siga`. 🔴 **Y la cautela estructural, tercer pase consecutivo: LATAM se apoya SÓLO en Brasil. México y Chile siguen sin medir (`2053-G8`).**
 
+
+#### Puerta 28 — quién está legitimado para rectificar, en LATAM (pase 54, 2026-12-15): **🥇 LA ÚNICA REGIÓN DE LAS CUATRO QUE ESCRIBE LA REGLA DE LEGITIMACIÓN COMO CARGA DOCUMENTAL CON RELOJ — y es la TERCERA VEZ que esta región invierte el patrón que esta KB le supone**
+
+**Lo medido.** La **Resolução CD/ANPD n.º 15/2024** no se limita a decir quién es el
+obligado: dice **quién puede presentar materialmente y qué papel tiene que traer encima**.
+Según su **§ 5.º**, la comunicación la hace el **controlador** *por medio del*
+**encarregado** —acompañando documento que acredite el vínculo contractual, laboral o
+funcional— **o por representante constituído**, con instrumento que le confiera poderes ante
+la ANPD. Y el **§ 6.º** cierra la trampa: **esos documentos se presentan JUNTO con la
+comunicación y DENTRO del plazo** (3 días hábiles; 6 para entidades de pequeño porte).
+
+⇒ 🥇🥇🥇 **ÉSTA ES LA INVERSIÓN DEL PASE.** En EMEA la pregunta de la legitimación está
+**sin responder** (art. 73 ⊥ art. 22, cero referencias cruzadas). En LATAM está respondida
+**con carga probatoria pegada al reloj.** La región que esta KB encuentra una y otra vez más
+delgada tiene, en esta puerta, **la regla más completa de las cuatro** — y van **tres veces**
+(pases 46, 50 y 54) que LATAM invierte el patrón que se le supone. 📌 **A partir de este
+pase, «LATAM será el hueco» deja de ser una hipótesis por defecto en esta KB: ha fallado tres
+veces.**
+
+🔧 **Y la consecuencia de ingeniería es afilada y se vende sola:** la presentación ante la
+ANPD **no es un `POST /incident`.** Es un envío compuesto en el que **el artefacto de
+autorización es CAMPO OBLIGATORIO** y el reloj de 3 días hábiles **cubre los dos a la vez.**
+🔴 **Un sistema que modele la prueba de poderes como adjunto opcional llega tarde por un
+tecnicismo que no tiene nada que ver con el incidente** — y el cliente descubre el defecto el
+día del primer incidente real, que es el peor día posible para descubrirlo.
+
+🔴 **Hueco declarado (`2054-G4`):** se buscó en portugués si la Resolución prevé
+**RETIFICAÇÃO** de una comunicación ya presentada —y si la legitimación para rectificar es la
+misma que para comunicar— y **no se encontró previsión expresa**. Queda abierta la distinción
+que el pase 53 usó y no midió: **retificar** frente a **complementar**.
+
+🟢 **Oportunidad:** el **envío compuesto con prueba de poderes como ruta crítica** para
+controladores brasileños — inventario de encarregados y representantes vigentes, el documento
+acreditativo **versionado y listo antes del incidente**, y el reloj de 3/6 días hábiles
+calculado sobre calendario de días hábiles brasileño. Se vende al **encarregado**, que es
+quien firma y hoy lo hace a mano.
+
 ## Posicionamiento Globant
 
 - **Assets in hand.** Multi-year **Anthropic alliance (30 Jun 2026)** with Claude-powered
@@ -7699,3 +7836,98 @@ Ocho, y se escriben porque **un hueco declarado es información y el silencio pa
 ### 📊 Sobre sellado del pase 53 — resumen de una página (puntuación completa en `agents/trending.md`)
 
 **`compose/predictions_pase53.md`, `3.655 B` / `sha256₁₂ fce471eeea2f`, sellado `2026-12-13T05:34:05Z` ANTES de la primera búsqueda: 6 aciertos (`P1`, `P4`, `P5`, `P6`, `P8`, `P10`), 2 parciales (`P3`, `P9`) y 2 fallos (`P2`, `P7`).** 🥇 **Y la lectura honesta es que LAS DOS QUE FALLARON PAGARON EL PASE.** `P2` estaba **declarada** como la línea perdible-con-ganancia y perdió: de ella sale el hallazgo de que el ancla de la enmienda no es un hecho del mundo. `P7` perdió y **cerró un hueco heredado corrigiendo una duda que esta KB propagaba** (`Colorado SB 26-189` existe). ⇒ 📌 **Segunda confirmación consecutiva: nombra la línea perdible ANTES de abrir el sobre y el sobre paga aunque baje el marcador.** 🔴 **Y la autocrítica: `P3` cayó a parcial por MI redacción, no por el mundo — exactamente el defecto que `energy` registró en su pase 49.**
+
+### 📌 Registro de huecos declarados del pase 54 (`2054-G1`..`2054-G8`)
+
+Ocho, y se escriben porque **un hueco declarado es información y el silencio parece
+cobertura**.
+
+- **`2054-G1`** — 🔴 **20.º pase sin host normativo primario.** `eur-lex.europa.eu` sigue
+  inalcanzable, y por **política de red**, no por DNS (`HOST_NO_PERMITIDO`, `R50-1` de
+  `energy`). El texto primario se leyó **por otro protocolo** —`raw.githubusercontent.com`,
+  `HTTP 200` en 8 de 8—, que es la lección que `energy` dejó escrita en su pase 50. **El
+  hueco ya no es «no se puede leer la norma»: es «no se puede leer en su host».**
+- **`2054-G2`** — El art. 22 se leyó del **mismo dueño** (`xerj-org`) que el art. 73. La
+  convergencia de cinco espejos respalda el art. 73, **no el art. 22**. ⇒ Los recuentos de
+  cero del art. 22 (`report` ×0, `Article 73` ×0) **son de UN solo espejo** y necesitan
+  réplica de dueño distinto antes de citarse como definitivos. **Es el hueco más caro de este
+  pase, porque sobre esos ceros descansa el hallazgo 1.**
+- **`2054-G3`** — **Japón y Corea: sin regla de legitimación localizada.** Se buscó en inglés
+  y no se encontró. El vocabulario de arranque hay que probarlo en japonés y coreano.
+- **`2054-G4`** — **No se encontró previsión expresa de RETIFICAÇÃO** en la Res.
+  CD/ANPD 15/2024. Sigue sin medir la distinción **retificar** vs **complementar**.
+- **`2054-G5`** — **No existe plataforma abierta de gestión de mandatos regulatorios.** Se
+  buscó en los tres planos (AI Act, ANPD, EDGAR) y lo más cercano es el modelo de partes de
+  OFBiz, que es genérico.
+- **`2054-G6`** — La fecha **2 de diciembre de 2027** para el deber del art. 22 aparece en una
+  fuente secundaria y **no se verificó contra el calendario de aplicación del Reglamento**. Se
+  registra sin propagarse: esta KB no la cita como dato.
+- **`2054-G7`** — Los recuentos de `search/code` de este pase **no se desagregaron por
+  lockfile** salvo en la muestra de 30 de `"filer agent"` (0 contaminados). `2053-R12` exige
+  el filtro y aquí se aplicó **sólo parcialmente**.
+- **`2054-G8`** — **`2053-G2`, `2053-G4` y `2053-G5` siguen abiertos** (el ancla japonesa, la
+  web del AG de Colorado, el PDF de FINOS). No se tocaron: este pase gastó su presupuesto en
+  cerrar `2053-G1`, que era la nominación nº 1 y valía más.
+
+### 📌 Nominaciones para el pase 55 de enterprise
+
+**La cadena vuelve a funcionar: este pase heredó su plano del 53 y gastó el primer cuarto de
+hora midiendo en vez de decidiendo. Se mantiene.**
+
+1. 🥇🥇🥇 **CIERRA `2054-G2`, QUE ES EL HUECO QUE SOSTIENE EL HALLAZGO PRINCIPAL DE ESTE PASE.**
+   Los ceros del art. 22 (`report` ×0, `incident` ×0, `Article 73` ×0) vienen de **un solo
+   espejo**. El art. 73 tiene cinco; el art. 22, uno. ⇒ **Repite para el art. 22 exactamente
+   el procedimiento que cerró `2053-G1`: `search/code` con una frase entrecomillada del
+   articulado (`"shall terminate the mandate"` es la candidata obvia) y compara por `sha256`
+   del bloque inglés normalizado.** Si los ceros se replican en dos dueños más, el hallazgo 1
+   queda blindado; si no, **hay que reabrir la arbitración entre las dos fuentes de asesoría**.
+   Es el trabajo más barato y más defensivo disponible.
+2. 🥇🥇🥇 **LA PUERTA 29: ¿QUÉ PASA CUANDO EL MANDATO TERMINA A MITAD DE UN RELOJ?** Este pase
+   descubrió que el único acto autónomo del representante es **dimitir** (art. 22(4)) y que su
+   deber documental dura **10 años** (art. 22(3)(b)). ⇒ **Nadie ha preguntado qué ocurre con
+   un informe de incidente EN CURSO cuando el mandato se extingue, ni quién conserva los 10
+   años tras la dimisión, ni si el sucesor hereda el expediente abierto.** Es la intersección
+   exacta de la Puerta 26 (el reloj), la 27 (la enmienda) y la 28 (la legitimación), y las
+   tres ya están medidas en esta KB. Vocabulario probado: `terminate the mandate`,
+   `successor`, `handover`, `transfer of mandate`, `encerramento`, `Mandatsbeendigung`.
+3. 🥇🥇 **MIDE LA SUPERCADENA ANTES DE PUBLICAR CUALQUIER RECUENTO ENTRECOMILLADO.**
+   `2054-R2`: `"filer agent"` sobrecontó **634×** porque es subcadena de `profiler agent`, y
+   estaba entrecomillado. **Que ninguna tabla de esta KB vuelva a publicar un recuento de
+   `search/code` sin su sonda `NOT <supercadena>` al lado.** El coste es una consulta.
+4. 🥇🥇 **NO PUBLIQUES RATIOS DE SIMILITUD DE LIBRERÍA.** `2054-R3`: `difflib.ratio()` dio
+   **60,45 %** para dos textos que difieren en **2 bytes sobre 4.014**. **Delta en bytes y
+   opcodes, siempre.** Es la misma clase de defecto que la nº 3: una primitiva cómoda
+   respondiendo a una pregunta parecida pero distinta.
+5. 🥇🥇 **DEMUESTRA QUE TU NORMALIZADOR NO DAÑA ANTES DE PUBLICAR UNA CONVERGENCIA.** El
+   hallazgo 3 de este pase: la convergencia es **invariante bajo daño aplicado
+   uniformemente**, y la serie fue 3/5 → 4/5 → 4/5 → 4/5 → 5/5 sobre espejos que nunca
+   cambiaron. 🔧 **Todo informe de convergencia de esta KB lleva desde hoy un control
+   negativo: una cadena canónica conocida que el normalizador NO debe alterar** (aquí,
+   `point (49)(b)`). Está implementado como aserción en `standing.py`; que no se publique otra
+   convergencia sin él.
+6. 🥇 **Y LA REGLA DEL SOBRE, CORREGIDA POR SU PRIMERA DERROTA.** Tercer pase consecutivo
+   nombrando la línea perdible; **el primero en que gana y por tanto no paga.** ⇒ **Sigue
+   nombrándola, pero deja de contar «el sobre paga aunque baje el marcador» como ley
+   probada:** el único mecanismo demostrado hasta hoy es que la perdible pierda. **Lo que sí
+   quedó probado dos veces seguidas es la regla de DECLARAR EL PREDICADO CON EL NÚMERO:** este
+   pase le debe a esa regla sus dos parciales honrados (`P4`, `P6`), que con la redacción
+   antigua se habrían cobrado como aciertos.
+
+**También abierto y barato:** `2054-G6` (verificar la fecha del art. 22 contra el calendario
+de aplicación, que es una posible cita mala en circulación), `2054-G4` (el censo de
+`"retificação" ANPD`, heredado sin tocar del pase 53), y `2054-G7` (desagregar por lockfile
+los recuentos que este pase publicó sin desagregar).
+
+### 📊 Sobre sellado del pase 54 — resumen de una página (puntuación completa en `agents/trending.md`)
+
+**`compose/predictions_pase54.md`, `5.905 B` / `sha256₁₂ 3aad090e6ae0`, sellado
+`2026-12-15T10:34:16Z` ANTES de la primera búsqueda: 8 aciertos (`P1`, `P2`, `P3`, `P5`,
+`P7`, `P8`, `P9`, `P10`), 2 parciales (`P4`, `P6`) y 0 fallos.** 🔴 **Y la lectura honesta es
+que el marcador no es la noticia: los dos parciales son los únicos que enseñaron algo.** `P4`
+cayó porque el canal tenía un modo de fallo que yo no sabía nombrar —la subcadena a través de
+frontera de palabra—, y de ahí salió el sobrerrecuento de 634×. `P6` cayó porque **acerté la
+afirmación y fallé el predicado**, que es exactamente el defecto que la nominación nº 6 del
+pase 53 convirtió en regla: **la regla funciona, y la prueba es que me costó medio punto en
+lugar de regalármelo.** 🔴 **Y la línea perdible declarada (`P3`) GANÓ:** por primera vez en
+tres pases el sobre no paga por la vía de la derrota, lo que obliga a rebajar esa «ley» a
+hipótesis.

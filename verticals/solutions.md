@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 🏭 Verticales de partida — Enterprise
@@ -2410,3 +2410,28 @@ La Puerta 27 no se implementa en una herramienta de IA: se implementa **donde ya
 | `projeto-siga/siga` | **`develop`** |
 
 ⇒ 🔴 **Una sonda de licencias que pruebe `main` o `master` declara «sin licencia» a los CINCO sustratos empresariales de esta tabla — 124.000 estrellas combinadas.** `energy` midió este fallo en su pase 49 sobre **un** repo (`odoo/odoo` en `20.0`) y lo dejó como caso particular. **Medido aquí sobre cinco de cinco, no es un caso particular: es la norma del sustrato empresarial maduro, donde la rama por defecto es una RAMA DE RELEASE o de integración, no `main`.** 📌 **Resuelve la rama con `git ls-remote --symref` SIEMPRE, y trata `main` como la conjetura menos probable en este segmento.**
+
+## Puerta 28 — la vertical de la REPRESENTACIÓN, y una corrección de licencia que decide la arquitectura (quincuagesimocuarto pase, 2026-12-15)
+
+Para encargos donde el cliente necesita que **un tercero presente por su cuenta** —un
+*provider* de tercer país ante una autoridad de la UE, un controlador brasileño ante la
+ANPD, un emisor ante la SEC— la plataforma de partida no es la de incidentes: es la de
+**gestión de poderes**. Y el censo de este pase da un resultado incómodo: **esa plataforma
+no existe en abierto.** Lo que existe es sustrato de back-office sobre el que construirla.
+
+| Plataforma | Repo | Licencia (bytes) | ★ | Por qué entra, y por dónde se corta |
+| --- | --- | --- | --- | --- |
+| Apache OFBiz | [`apache/ofbiz-framework`](https://github.com/apache/ofbiz-framework) | **Apache-2.0** | 1.184 | ERP/CRM con modelo de **`Party` + `PartyRelationship` + `PartyRole`** ya en el núcleo: es la única base abierta censada que modela nativamente «X actúa por cuenta de Y con el rol Z y en este intervalo». 🥇 **La legitimación es un problema de modelo de partes, y OFBiz ya lo tiene resuelto.** |
+| Krayin CRM | [`krayin/laravel-crm`](https://github.com/krayin/laravel-crm) | **MIT** | 24.350 | CRM MIT sobre Laravel. Entra por la licencia, que es la más limpia del plano, y porque la capa de contactos/organizaciones es extensible sin *fork*. **No modela apoderamiento:** eso se añade. |
+| 🔴 Huly — **CORRECCIÓN DE LICENCIA** | [`hcengineering/platform`](https://github.com/hcengineering/platform) | **`EPL-2.0`**, NO Apache-2.0 🔴 | 28.339 | La fuente secundaria del plano afirma Apache-2.0. **Sus bytes dicen «Eclipse Public License - v 2.0».** Copyleft débil, con obligación de fuente por fichero modificado. **Se queda en la tabla como aviso:** si el encargo contaba con Apache, el encargo contaba mal. |
+| Lectura de expediente (NA) | [`dgunning/edgartools`](https://github.com/dgunning/edgartools) | **MIT** | 2.969 | La capa de lectura del expediente ya presentado, con el formulario de sucesión incluido. Es la pieza que convierte «quién presentó» en dato consultable. |
+
+**Cuatro filas, y una de ellas es una corrección, no una recomendación.**
+
+🔴 **EL HUECO DE VERTICAL DE ESTE PASE, DICHO EN VEZ DE RELLENADO (`2054-G5`):** se buscó una
+plataforma abierta de **gestión de mandatos regulatorios** —alta, vigencia, revocación,
+prueba documental, notificación al regulador— y **no existe**. Ni en el plano del AI Act, ni
+en el de la ANPD, ni en el de EDGAR. Lo más cercano es el modelo de partes de OFBiz, que es
+genérico, y la gestión de códigos de acceso de EDGAR, que es propietaria de la SEC.
+⇒ 🥇 **Y ahí está el encargo: el `terminate_mandate` del art. 22(4) no lo implementa nadie, y
+es obligatorio.**
