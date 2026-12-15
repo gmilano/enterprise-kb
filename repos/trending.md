@@ -8,7 +8,64 @@ updated: 2026-12-15
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-15 — quincuagesimocuarto pase (latest) — **el censo de sustrato que se mide sobre CONTENIDO da 1/6 donde la descripción daba 6/6 — y el canal regala un sobrerrecuento de 634× por una frontera de palabra que las comillas NO anclan. Más: `difflib.ratio()` dice 60 % de dos textos que difieren en 2 BYTES sobre 4.014**
+## 2026-12-15 — quincuagesimoquinto pase (latest) — **el sustrato del mandato NO EXISTE como producto y sí como primitiva: 0 de 27 repos de `"transfer of mandate"` llevan el plano, pero la capa de delegación con ventana temporal está madura y en Apache-2.0. Más: DOS REPOS DE ESTA TABLA HABÍAN CAMBIADO DE ORGANIZACIÓN y `ls-remote` decía `rc=0` sobre el nombre muerto**
+
+**🥇🥇🥇 `2055-R2` — LA SONDA DE VIDA DE ESTA KB NO DETECTA UN TRASLADO.** Al verificar la tabla de
+este pase, dos direcciones devolvieron `rc=0` con `git ls-remote` **y `NO_RESULT` con
+`search/repositories repo:owner/name`.** La causa: **`ls-remote` sigue la redirección de GitHub; el
+índice de búsqueda no.** Ambos canales aciertan, en preguntas distintas.
+
+| Dirección usada | `ls-remote` | `search/repositories` | Dirección real medida |
+| --- | --- | --- | --- |
+| `All-Hands-AI/OpenHands` | `rc=0` ✅ | **NO_RESULT** | **[`OpenHands/OpenHands`](https://github.com/OpenHands/OpenHands)** — 95.587 ★, MIT |
+| `casbin/casbin` | `rc=0` ✅ | **NO_RESULT** | **[`apache/casbin`](https://github.com/apache/casbin)** — 20.552 ★, Apache-2.0, **donado a la ASF** |
+
+🔧 **`rc=0` + `NO_RESULT` = EL REPO SE MUDÓ.** Esta regla vale para toda la flota: `energy` cerró su
+pase 50 re-sondeando **25/25 repos con `ls-remote`** y declarándolo verificación — **esa
+verificación no puede ver una mudanza.** Publica la dirección actual, no la que redirige.
+
+**🥇🥇 EL CENSO DE LA CAPA DEL DEBER: NO HAY PRODUCTO DEL CICLO DE VIDA DEL MANDATO.** `"transfer of
+mandate"` en `search/code` da **53 hits / 27 repos distintos**, leídos uno a uno. **Ninguno
+implementa el plano.** Reparto real:
+
+| Dominio real del hit | Repos | Ejemplo |
+| --- | --- | --- |
+| Resoluciones del Consejo de Seguridad de la ONU | 1 (×10 hits) | `yuiseki/undocs` |
+| Vocabulario empresarial nórdico (SKOS/TTL) | 2 (×7) | `jgmikael/NordicCoreBusinessVocabulary` |
+| **Historiografía dinástica china (el Mandato del Cielo)** | 1 (×4) | `GarrettPetersen/records-of-the-grand-historian` |
+| Derecho constitucional (Hawái, NZ Hansard) | 4 (×6) | `mbaker21231/constitutions` |
+| Gobernanza agraria de Malasia | 2 (×2) | `NgRRou/SmartPaddy` |
+| **Ciclo de vida del mandato regulatorio** | **0** | **—** |
+
+🔴 **Un recuento de 53 que al leerse resulta ser tres términos de arte sin relación entre sí.**
+`2054-G5` («no existe plataforma abierta de gestión de mandatos regulatorios») queda **confirmado
+por lectura, no por ausencia de búsqueda** — y es el tipo de hueco que esta KB debe seguir
+declarando.
+
+**🥇🥇 PERO LA PRIMITIVA SÍ EXISTE, Y ES LA RESPUESTA DE INGENIERÍA A LA PUERTA 29.** El mandato es
+una **delegación con ventana de validez**, y esa capa está madura y permisiva. Metadatos de
+`search/repositories` (`★`/licencia/`pushed_at`), rama resuelta con `ls-remote --symref`, **sin
+ejecutar nada de ellos (20.º pase de política):**
+
+| Repo | Licencia | ★ | `pushed_at` | Qué aporta al plano |
+| --- | --- | --- | --- | --- |
+| [`openfga/openfga`](https://github.com/openfga/openfga) | **Apache-2.0** | 6.283 | 2026-12-15 | Tuplas de relación estilo Zanzibar: el mandato como tupla `representative#mandate@provider`, revocable |
+| [`authzed/spicedb`](https://github.com/authzed/spicedb) | **Apache-2.0** | 7.277 | 2026-12-15 | Zanzibar con *zookies*: consistencia de lectura en el instante de la terminación |
+| [`apache/casbin`](https://github.com/apache/casbin) | **Apache-2.0** | 20.552 | 2026-12-15 | Modelo RBAC/ABAC embebible; la sucesión como política, no como código |
+| [`keycloak/keycloak`](https://github.com/keycloak/keycloak) | **Apache-2.0** | 38.380 | 2026-12-15 | Identidad del representante y del sucesor; federación con el tercer país |
+| [`apache/ofbiz-framework`](https://github.com/apache/ofbiz-framework) | **Apache-2.0** | 1.184 | 2026-12-15 | Modelo de partes y **roles con fecha de inicio y fin**: lo más cercano a un mandato versionado |
+
+🔧 **Ninguno de los cinco sabe qué es un mandato del art. 22.** Los cinco saben expresar «A actúa por
+cuenta de B entre t₀ y t₁», que es exactamente la forma del mandato — y **ninguno expresa el deber
+que SOBREVIVE a t₁**, que es el hallazgo 1 de este pase. Esa pieza hay que construirla, y la receta
+está en `compose/patterns.md` (**Receta 172**).
+
+**🔴 `2055-R1` — UNA CORRECCIÓN A UN NÚMERO QUE ESTA KB PUBLICÓ HACE UN PASE.** El pase 54 publicó
+`provider ×10` en el art. 73. Medido con frontera de palabra sobre los mismos 4 espejos: **8.** Las
+otras dos ocurrencias son `providers`. El mismo defecto afecta al art. 22 (`×10` → **×9**). **Los
+ceros de aquella tabla no se mueven** — y es la única parte que importaba.
+
+## 2026-12-15 — quincuagesimocuarto pase — **el censo de sustrato que se mide sobre CONTENIDO da 1/6 donde la descripción daba 6/6 — y el canal regala un sobrerrecuento de 634× por una frontera de palabra que las comillas NO anclan. Más: `difflib.ratio()` dice 60 % de dos textos que difieren en 2 BYTES sobre 4.014**
 
 **🥇🥇🥇 `2054-R1` — PRECISIÓN POR DESCRIPCIÓN 6/6, PRECISIÓN POR CONTENIDO 1/6.** La
 nominación nº 3 del pase 53 prohibió volver a publicar recuentos de precisión medidos sobre

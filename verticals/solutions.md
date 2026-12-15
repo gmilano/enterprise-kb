@@ -2435,3 +2435,32 @@ en el de la ANPD, ni en el de EDGAR. Lo más cercano es el modelo de partes de O
 genérico, y la gestión de códigos de acceso de EDGAR, que es propietaria de la SEC.
 ⇒ 🥇 **Y ahí está el encargo: el `terminate_mandate` del art. 22(4) no lo implementa nadie, y
 es obligatorio.**
+
+---
+
+## 🚪 Puerta 29 (pase 55, 2026-12-15) — dónde se implementa realmente un mandato que caduca
+
+La Puerta 29 **no se implementa en una herramienta de IA**: se implementa donde ya vive el registro
+de quién representa a quién — la suite ERP/CRM. Licencias y `★` medidos este pase en
+`search/repositories` (`2026-12-15`), verificados también con `ls-remote`.
+
+| Plataforma | Repo | Licencia | ★ | Encaje con el plano de la Puerta 29 |
+| --- | --- | --- | --- | --- |
+| **Apache OFBiz** | [`apache/ofbiz-framework`](https://github.com/apache/ofbiz-framework) | **Apache-2.0** | 1.184 | 🥇 **El encaje real.** Su modelo de partes da `PartyRelationship` con `fromDate`/`thruDate` y `roleTypeId`: **el mandato y su terminación ya son datos de primera clase.** Es la única suite permisiva de la lista |
+| **ERPNext** | [`frappe/erpnext`](https://github.com/frappe/erpnext) | **GPL-3.0** 🔴 | 42.184 | Suite más completa y comunidad mayor, pero **copyleft fuerte: condiciona lo que Globant puede entregar cerrado** |
+| **Odoo (Community)** | [`odoo/odoo`](https://github.com/odoo/odoo) | **NOASSERTION** 🔴 | 56.506 | El índice **no resuelve un SPDX**: el repo mezcla LGPL-3.0 (Community) con licencia propietaria (Enterprise). ⚠️ **No tratar como permisivo sin leer el `LICENSE` del módulo concreto** |
+| **Twenty** | [`twentyhq/twenty`](https://github.com/twentyhq/twenty) | **NOASSERTION** 🔴 | 62.274 | CRM moderno «diseñado para IA», pero **el índice no resuelve SPDX** — mismo cuidado que Odoo |
+| **Krayin CRM** | [`krayin/laravel-crm`](https://github.com/krayin/laravel-crm) | **MIT** | 24.350 | **La opción permisiva en CRM puro.** Laravel: rápido de extender con un modelo de representación |
+| **EspoCRM** | [`espocrm/espocrm`](https://github.com/espocrm/espocrm) | **AGPL-3.0** 🔴 | 3.729 | AGPL: contamina el servicio en red. Se registra por completitud, **no se recomienda como base** |
+
+🔴 **El dato accionable de esta tabla no son las ★: son las DOS `NOASSERTION`.** Las dos plataformas
+más estrelladas de la lista (118.780 ★ sumadas) **no tienen licencia resoluble en el índice**, y el
+pase 54 ya registró ese estado para `ryansmccoy/py-sec-edgar` (`2053-G7`). 🔧 **`NOASSERTION` no es
+«sin licencia»: es «el índice no pudo decidir», y obliga a leer el fichero.** Cuando el cliente
+pregunte «¿podemos construir encima de Odoo?», la respuesta honesta empieza por *«depende del
+módulo»*.
+
+🥇 **Recomendación de estudio, y se sostiene en lo medido, no en popularidad: OFBiz para el plano del
+mandato** (es el único que ya modela relaciones entre partes con ventana temporal **y** es
+Apache-2.0), **Krayin si el encargo es CRM puro y permisivo.** La receta concreta —cómo colgar la
+custodia de 10 años de un `PartyRelationship` que ya caducó— es la **Receta 172**.

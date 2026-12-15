@@ -6314,3 +6314,63 @@ real.** La licencia decide la arquitectura; el contenido decide si el repo sirve
 fichero `LICENSE` que no concede nada** —declara procedencia—. Su texto es citable por ser
 acto oficial de la UE; **su curación no es vendorizable.** Una sonda de dos estados dice
 «licencia encontrada» y te deja publicando sobre algo que nadie te concedió.
+
+---
+
+## Receta 172 — Custodia que sobrevive al mandato (Puerta 29)
+
+**Problema, medido y no supuesto.** El deber de conservar 10 años (AI Act art. 22(3)(b), y su gemelo
+GPAI art. 54(3)(b)) está escrito **dentro de la lista de tareas que el mandato confiere**. El art.
+22(4) **obliga** a terminar ese mandato cuando el proveedor incumple. Y `successor`, `handover`,
+`transfer of mandate`, `assign` y `resign` dan **×0 en 12 espejos de 7 dueños distintos**. ⇒ **Si
+atas la custodia al ciclo de vida de la delegación, la custodia muere con ella — y muere justo en el
+caso en que hace falta.**
+
+**El error que esta receta evita** es de una línea, y es invisible en las pruebas: modelar el mandato
+como la tupla de autorización **y** como el ancla de retención. En las pruebas funciona, porque
+mientras el mandato vive ambas cosas coinciden.
+
+### Piezas (todas verificadas este pase en `ls-remote` + `search/repositories`)
+
+| Pieza | Repo | Licencia | Papel |
+| --- | --- | --- | --- |
+| Tuplas de delegación | [`openfga/openfga`](https://github.com/openfga/openfga) | Apache-2.0 | `provider#mandate@representative`, revocable |
+| Lectura en el instante | [`authzed/spicedb`](https://github.com/authzed/spicedb) | Apache-2.0 | *zookie* del momento de la terminación |
+| Roles fechados | [`apache/ofbiz-framework`](https://github.com/apache/ofbiz-framework) | Apache-2.0 | `PartyRelationship` con `fromDate`/`thruDate` |
+| Identidad | [`keycloak/keycloak`](https://github.com/keycloak/keycloak) | Apache-2.0 | Representante, sucesor y proveedor de tercer país |
+| Política de sucesión | [`apache/casbin`](https://github.com/apache/casbin) | Apache-2.0 | La sucesión como política editable, no recompilable |
+
+### Cableado
+
+1. **Separa las dos entidades desde el primer día.** `Mandate` (quién puede actuar, con `from`/`thru`)
+   y `CustodyObligation` (qué debe conservarse, anclada a `placed_on_market_at`, **nunca** a
+   `mandate_id` como propietario). El art. 22(3)(b) cuenta desde la puesta en el mercado; **el plazo
+   y el titular penden de cosas distintas** (`T358`).
+2. **OFBiz lleva el registro.** `PartyRelationship` con `roleTypeId = AUTHORISED_REPRESENTATIVE` y
+   `thruDate` al terminar. **No borres la fila**: la terminación es un hecho con fecha, y el art.
+   22(4) obliga a informar de ella *y de sus razones* a la autoridad de vigilancia (o a la **AI
+   Office** en el art. 54(5)).
+3. **OpenFGA/SpiceDB resuelven «¿quién podía actuar el día D?»**, no «¿quién puede hoy?». En SpiceDB,
+   guarda el *zookie* del instante de la terminación junto al registro: es lo que permite reconstruir
+   la autorización vigente cuando llegue la inspección, años después.
+4. **La custodia vive en almacenamiento WORM, con retención `placed_on_market_at + 10 años`**, y con
+   un titular que es **la organización**, no el mandato. Esta KB ya midió en el pase 51 que
+   `S3 Object Lock` no cede ante nadie: aquí eso es exactamente lo que quieres.
+5. **Al terminar el mandato, dispara tres cosas, no una:** (a) revocar la tupla; (b) emitir la
+   notificación del art. 22(4)/54(5) con sus razones; (c) **reasignar explícitamente la custodia a la
+   organización**, porque la norma no lo hace. El paso (c) es el que no está en ningún producto.
+6. **Para el cliente brasileño, usa la figura que ya existe:** la Res. CD/ANPD 18/2024 obliga a un
+   **`encarregado substituto`**. 🥇 Modela el sustituto como un segundo `PartyRelationship` **abierto
+   antes** de que el primero cierre — y vende esa misma estructura en la UE, donde la norma **no** la
+   exige y el hueco está abierto (`T360`).
+
+### Prueba de aceptación (la que delata el error)
+
+> Termina el mandato en `t₁`, con `placed_on_market_at = t₁ − 2 años`. **La `CustodyObligation` debe
+> seguir activa, con titular la organización, y con vencimiento `t₁ + 8 años`.** Si tu `DELETE` en
+> cascada se la llevó, acabas de reproducir el hueco del Reglamento en tu esquema — y ninguna prueba
+> funcional te lo iba a decir, porque mientras el mandato vivía los dos objetos coincidían.
+
+🔧 **Se vende al responsable de cumplimiento del proveedor de tercer país y al despacho que actúa como
+representante autorizado** —que es una empresa europea, responsable, y hoy con un deber cuyo titular
+el Reglamento no nombra—, no al CISO.

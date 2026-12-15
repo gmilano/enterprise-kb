@@ -8,7 +8,222 @@ updated: 2026-12-15
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-15 — quincuagesimocuarto pase (latest) — **Puerta 28: ¿QUIÉN puede rectificar? — y el hallazgo es que el AI Act NO LO DICE: el art. 73 nombra cinco actores y ninguno es un apoderado, el art. 22 nombra ocho veces el mandato y CERO veces «report», y los dos artículos NO SE CITAN EL UNO AL OTRO EN NINGUNA DIRECCIÓN. Lo único que el representante puede hacer por su cuenta es DIMITIR. Más: `2053-G1` CERRADO con cinco espejos de cinco dueños, y la convergencia resulta ser INVARIANTE BAJO DAÑO APLICADO UNIFORMEMENTE**
+## 2026-12-15 — quincuagesimoquinto pase (latest) — **Puerta 29: el mandato termina a mitad del reloj — y el hallazgo es que el AI Act EXTINGUE LA CUSTODIA DEL EXPEDIENTE EXACTAMENTE EN EL CASO EN QUE EL EXPEDIENTE IMPORTA: el deber de 10 años es una TAREA DEL MANDATO (art. 22(3)(b)), el art. 22(4) obliga a terminar el mandato cuando el proveedor incumple, y `successor`/`handover`/`transfer of mandate` dan CERO en 7 espejos del art. 22 y 5 del art. 54. Y la inversión regional del pase: BRASIL TIENE LA REGLA DE SUCESIÓN QUE LA UE NO TIENE**
+
+**La puerta.** La **Puerta 28** (pase 54) midió *quién* está legitimado y descubrió que el único
+acto autónomo del representante es **dimitir**. La **Puerta 29**, nominada explícitamente por el
+pase 54 (nominación nº 2), pregunta lo que quedó fuera: **¿qué pasa con un informe de incidente
+EN CURSO cuando el mandato se extingue? ¿Quién conserva los 10 años tras la dimisión? ¿Hereda el
+sucesor el expediente abierto?**
+
+---
+
+### 🥇🥇🥇 HALLAZGO 1 — EL DEBER DE 10 AÑOS ES UNA *TAREA DEL MANDATO*, Y NADA LO REASIGNA CUANDO EL MANDATO MUERE
+
+Medido sobre **7 espejos del art. 22 de 7 dueños distintos** y **5 del art. 54** (el gemelo GPAI),
+todos `HTTP 200` por `raw.githubusercontent.com`. Recuentos con **frontera de palabra**, no por
+subcadena (véase el hallazgo 4):
+
+| Término | art. 22 (n=7) | art. 54 (n=5) | art. 73 (n=4) | Acuerdo |
+| --- | --- | --- | --- | --- |
+| `successor` | **0** | **0** | **0** | idéntico en los 16 espejos |
+| `handover` | **0** | **0** | **0** | idéntico en los 16 espejos |
+| `transfer of mandate` | **0** | **0** | — | idéntico en los 12 espejos |
+| `assign` | **0** | **0** | — | idéntico en los 12 espejos |
+| `resign` | **0** | **0** | — | idéntico en los 12 espejos |
+| `terminate` / `termination` | **1 / 1** | **1 / 1** | **0 / 0** | idéntico |
+| `10 years` | **1** | **1** | — | idéntico |
+| `mandate` | **8** | **8** | **0** | idéntico |
+
+🔴 **La estructura, leída en el articulado y no inferida:** el art. 22(3) dice *«the mandate shall
+empower the authorised representative to carry out the following tasks»* y **dentro de esa lista**,
+en la letra (b), coloca el deber de conservar la documentación **10 años**. El deber **no es del
+representante: es del mandato.** El art. 22(4) obliga a **terminar** el mandato y a informar
+*inmediatamente* a la autoridad de vigilancia de mercado (en el art. 54(5), a la **AI Office**).
+
+⇒ **Cuando el mandato se extingue, se extingue el instrumento que crea el deber, y el Reglamento
+no lo reasigna a nadie.** No al ex-representante (la tarea venía del mandato que ya no existe), no
+al sucesor (`successor` ×0 en 16 espejos), y no al proveedor, que está en un tercer país.
+
+### 🥇🥇🥇 HALLAZGO 2 — Y LA INVERSIÓN: EL DISPARADOR DE LA TERMINACIÓN ES PRECISAMENTE EL INCUMPLIMIENTO DEL PROVEEDOR
+
+El art. 22(4) no da al representante una facultad discrecional de renuncia: le **obliga** a
+terminar *«if it considers or has reason to consider the provider to be acting contrary to its
+obligations»*. 🔴 **Es decir: el Reglamento ordena extinguir la custodia del expediente de
+conformidad exactamente en el único escenario en que ese expediente es la prueba que hará falta
+—un proveedor incumplidor en un tercer país.**
+
+🥇 **Cuanto mejor hace su trabajo el representante (detectar y terminar), más completamente pierde
+su guardián la evidencia.** Es la misma forma lógica que el hallazgo de `energy` en su pase 50
+(oponerse al borrado **extiende** la inscripción de 3 a 24 meses): **el acto diligente produce el
+resultado contrario al que el equipo que lo implementa espera.**
+
+### 🥇🥇 HALLAZGO 3 — PERO EL RELOJ DEL ART. 73 NO SE ROMPE, PORQUE NUNCA FUE DEL REPRESENTANTE
+
+La otra mitad de la Puerta 29, y la respuesta es tranquilizadora por una razón incómoda. Dentro
+del art. 73 (4 espejos): **`authorised representative` ×0, `mandate` ×0, `Article 22` ×0.** El
+obligado a notificar es el `provider` (**×8** con frontera de palabra) y el `deployer` (**×5**).
+
+⇒ **A un informe de incidente en curso no le pasa NADA cuando el mandato termina: nunca fue el
+informe del representante.** Lo que la terminación destruye es el art. 22(3) *in fine* —el mandato
+que habilita al representante a **ser destinatario** *«in addition to or instead of the provider»*—.
+
+🔧 **La terminación del mandato no rompe el DEBER: rompe la DIRECCIÓN.** La autoridad conserva su
+plazo y pierde a su interlocutor. Para un cliente: el riesgo no es el informe que no llega, es el
+**proveedor que ya no es alcanzable** mientras el plazo corre.
+
+### 🥇🥇🥇 HALLAZGO 4 — EL CANAL DE CENSO NO ANCLA PALABRAS: LAS COMILLAS AGRUPAN, NO DELIMITAN
+
+`2054-R2` diagnosticó un sobrerrecuento de 634× en `"filer agent"` y la nominación nº 3 ordenó
+poner una sonda `NOT <supercadena>` junto a cada recuento. **Este pase midió el mecanismo y la
+nominación resulta ser insuficiente en principio.** Control del canal, sobre `search/code`:
+
+| Consulta | `total_count` | Palabra completa equivalente | Veredicto |
+| --- | --- | --- | --- |
+| `"rofiler agent"` | **203.776** | `"profiler agent"` = **203.776** | **IDÉNTICO** |
+| `"andatory"` | **25.886.720** | `"mandatory"` = **25.886.720** | **IDÉNTICO** |
+| `"andated"` | **1.687.552** | `"mandated"` = **1.695.744** | 99,5 % |
+| `"andate"` | **8.093.696** | `"mandate"` = **7.118.848** | **el fragmento da MÁS** |
+| `"ilty of the provider"` | **3** | — | fragmento largo, aún con hits |
+
+🔴 **El entrecomillado de `search/code` es BÚSQUEDA DE SUBCADENA LITERAL, sin ningún anclaje de
+frontera de palabra.** Por eso `"andate"` supera a `"mandate"`: lo contiene.
+
+⇒ **Todo recuento entrecomillado publicado por esta KB en 55 pases es una COTA SUPERIOR, no un
+recuento.** Y la sonda `NOT <supercadena>` **no puede completarse**: las supercadenas de un token
+no son enumerables (`mandate` ⊂ `mandated`, `mandates`, `mandatee`, …).
+
+🥇 **Pero hay una clase inmune, y es justo sobre la que descansa el hallazgo del pase 54: EL CERO.**
+Si la subcadena no aparece, la palabra tampoco. **Los ceros son exactos; los positivos son cotas.**
+El hallazgo 1 del pase 54 era sólido por una razón que su autor no enunció.
+
+🔧 **Regla: publica recuentos positivos como `≤ N`, o mídelos con `grep` de frontera sobre bytes
+clonados —que es lo que esta KB ya hace para el sustrato—.** Aplicado aquí: pase 54 publicó
+`provider ×10` en el art. 73; **el recuento real con frontera de palabra es 8** (`2055-R1`).
+
+### 🥇🥇🥇 HALLAZGO 5 — SE PUEDE MEDIR LA VIGENCIA, Y LA LEY DE `energy` QUEDA COMPLETADA
+
+`energy`/pase 50: *la convergencia mide acuerdo, no vigencia*. **Este pase encontró cómo medir la
+vigencia, y no es contando espejos que concuerdan: es encontrando UNO que declare un CELEX
+CONSOLIDADO y diferenciarlo contra el original.**
+
+De los 8 espejos del art. 22, **`mleiwe/ox_alpha_ait_hackathon_2026` declara
+`celex: 02024R1689-20260727`** (texto **consolidado** a 27-07-2026, `source_url` a
+`publications.europa.eu`, `retrieved: 2026-09-12`). El ancla que esta KB usa desde hace doce pases,
+`xerj-org/corpus-eurlex-core`, declara **`CELEX:32024R1689`** — el prefijo `3` es el **acto
+original**; el `0`, el **consolidado**.
+
+**Resultado, con la maquetación eliminada:**
+
+| Artículo | Original `32024R1689` | Consolidado `02024R1689-20260727` | Delta sustantivo |
+| --- | --- | --- | --- |
+| **art. 22** | 2.469 chars | 2.464 chars | **5 chars = los marcadores `(a)`–`(e)`** |
+| **art. 54** | 1.834 chars | 1.830 chars | **4 chars = los marcadores `(a)`–`(d)`** |
+| **art. 73** | 3.255 chars | 3.255 chars | **0** |
+
+🥇 **Los tres artículos son SUSTANTIVAMENTE IDÉNTICOS entre el acto original y la consolidación de
+27-07-2026: ninguna enmienda los tocó.** Doce pases de citar el `32024R1689` quedan **respaldados**
+—y sólo ahora, y sólo porque un espejo declaró su consolidación—.
+
+### 🥇🥇🥇 HALLAZGO 6 — LA TRAMPA, Y ES LA MÁS CARA DEL PASE: LA MÉTRICA DE CONVERGENCIA SEÑALA EN CONTRA DEL ESPEJO CITABLE
+
+**El espejo consolidado era el DISIDENTE.** Con el normalizador honesto, la convergencia del art. 22
+da **3/7**, y los tres que coinciden byte a byte son `lexifina`, `shepard` y `xerj`. **De esos tres,
+`lexifina` y `shepard` no declaran absolutamente nada** (clase `UNDATED` de `T357`). El único
+espejo con procedencia primaria, consolidada y fechada **quedaba fuera de la mayoría, por cinco
+caracteres de maquetación.**
+
+Y la simétrica, en el art. 73: `xerj` aparecía como disidente (`be5939c1ecc6`, 3.428 chars frente a
+3.255 de los demás) **porque su bloque de procedencia estaba dentro de la región comparada.** Al
+anclar el cuerpo y excluir la cabecera: **4/4 idénticos.**
+
+🔴 **Las dos disidencias aparentes eran artefactos del instrumento, y las dos cayeron sobre los dos
+espejos de mejor procedencia. Una métrica de convergencia calculada sobre el fichero entero premia
+sistemáticamente a los espejos que BORRAN SU PROPIA PROCEDENCIA.** Es una presión de selección
+hacia la fuente no citable.
+
+🔧 **La ley de cuatro miembros queda cerrada:** `automotive`/`R1086-1` *publica el normalizador, no
+el número* · `energy`/pase 50 *la convergencia mide acuerdo, no vigencia* · `enterprise`/pase 54
+*ni eso, mientras no pruebes que el normalizador no destruye lo que compara* · **`enterprise`/pase
+55: y la región comparada debe EXCLUIR el bloque de procedencia, porque si no la métrica castiga
+justo a los espejos que vale la pena citar — y la vigencia sí se puede medir, con un espejo
+consolidado.**
+
+### 🥇🥇 HALLAZGO 7 — EL CONTROL NEGATIVO NECESITA DOS LECTURAS, NO UNA
+
+La nominación nº 5 del pase 54 ordenó llevar un control negativo: una cadena canónica que el
+normalizador no debe alterar. **Declarado antes de medir: `point (b) of this subparagraph`,
+`Article 74(10)`, `Article 12(1)`, `Article 49(1)`.** Falló en 2 de 7 espejos
+(`msidhartha7/eu-ai-act`, `mvdbastos/mb-skills`).
+
+🔴 **Pero las cadenas faltaban YA EN EL CRUDO: el normalizador no las tocó.** `msidhartha` envuelve
+cada referencia cruzada en un enlace markdown a un agregador secundario.
+
+🔧 **Un control negativo medido sólo sobre la salida no distingue «mi normalizador lo rompió» de
+«la fuente nunca lo tuvo». El veredicto es el PAR (crudo, normalizado):** ausente en ambos ⇒
+`FUENTE`; presente en crudo y ausente en salida ⇒ `NORMALIZADOR`. Implementado como tres estados
+en `compose/code/p55-mandato-huerfano/`.
+
+🥇 **Y el control resultó portante por donde no lo esperaba:** el art. 22 contiene un `(b)` *en
+prosa* dentro de `point (b) of this subparagraph`, que no es marcador de lista y **no** debe
+eliminarse. Es exactamente la cadena que declaré como control.
+
+### 🥇🥇 HALLAZGO 8 — `ls-remote` SIGUE REDIRECCIONES Y POR ESO NO PUEDE DETECTAR UN TRASLADO
+
+Esta KB —y toda la flota— verifica la vida de un repo con `git ls-remote`. **Dos repos de la tabla
+de este pase habían cambiado de organización:**
+
+| Dirección antigua | `ls-remote` | `search/repositories repo:…` | Dirección real |
+| --- | --- | --- | --- |
+| `All-Hands-AI/OpenHands` | **rc=0** ✅ | **NO_RESULT** | **`OpenHands/OpenHands`** (95.587 ★) |
+| `casbin/casbin` | **rc=0** ✅ | **NO_RESULT** | **`apache/casbin`** (20.552 ★, ahora en la ASF) |
+
+🔴 **`ls-remote` devuelve `rc=0` sobre el nombre viejo porque GitHub redirige; `search/repositories`
+no redirige y lo reporta ausente.** Cada canal acierta en una pregunta distinta.
+
+🔧 **`rc=0` + `NO_RESULT` = EL REPO SE MUDÓ.** Una KB que use sólo `ls-remote` como sonda de vida
+publicará direcciones muertas indefinidamente, **con `rc=0` como falsa tranquilidad** (`2055-R2`).
+
+### 🥇 HALLAZGO 9 — `"transfer of mandate"` ES TÉRMINO DE ARTE EN TRES DOMINIOS SIN RELACIÓN
+
+Los **53** hits, **27 repos distintos, y ninguno lleva el plano**: resoluciones del Consejo de
+Seguridad de la ONU (`yuiseki/undocs`, ×10), el *Nordic Core Business Vocabulary* (×5), la
+constitución de Hawái, el Hansard neozelandés y **los *Registros del Gran Historiador* (×4), donde
+«transfer of mandate» es el Mandato del Cielo.** 🔧 **Tres dominios, un solo recuento: el canal no
+puede separarlos y el número no significa nada sin su muestra leída.**
+
+---
+
+### 📊 PUNTUACIÓN DEL SOBRE SELLADO DEL PASE 55
+
+**`compose/predictions_pase55.md`, `6.293 B` / `sha256₁₂ eb6e57487ab7`, sellado
+`2026-12-15T11:35:12Z` ANTES de la primera búsqueda** (copia fuera del repo verificada con `cmp`
+después de cada edición). **6 aciertos, 2 parciales, 2 fallos.**
+
+| | Veredicto | Lo medido |
+| --- | --- | --- |
+| **`P1`** | ✅ **ACIERTO** | `2054-G2` **CERRADO**: no uno, sino **7 espejos del art. 22 de 7 dueños distintos**; los ceros del pase 54 se replican en **7/7**. |
+| **`P2`** | ⚠️ **PARCIAL** | Primer miembro ✅: **4 de 8 espejos no declaran nada** (`UNDATED`). **Segundo miembro ❌: la vigencia SÍ era medible** (hallazgo 5). Es el parcial más instructivo del pase. |
+| **`P3`** | ⚠️ **PARCIAL** | **Línea declarada como perdible.** El predicado exacto (`successor`/`handover`/`transfer of mandate` = 0 en el art. 22) ✅ en 7/7. **La afirmación amplia «ningún régimen del plano» ❌: Brasil la tiene** (hallazgo regional). |
+| **`P4`** | ✅ **ACIERTO** | `Article 22` ×0 en el art. 73 (4 espejos) **y** `Article 73` ×0 en el art. 22 (7 espejos). Extra no predicho: `Article 22` ×0 también en el art. 54. |
+| **`P5`** | ✅ **ACIERTO** | `"transfer of mandate"` = **53** (<100) y **0 repos llevan el plano**, sobre 27 repos leídos uno a uno. |
+| **`P6`** | ⚠️ **PARCIAL** | La contaminación existe y **el mecanismo quedó establecido** (subcadena literal), pero mi predicado nombró `mandatory`, **que NO es supercadena de `mandate`**. El factor ≥2× se sostiene vía `mandated`+`mandates`. |
+| **`P7`** | ✅ **ACIERTO** | Normalizador probado no destructivo; el control resultó portante (hallazgo 7). |
+| **`P8`** | 🔴 **FALLO** | **Corea SÍ tiene deber de representante nacional**, AI Basic Act en vigor **22-01-2026**, designación reportada al MSIT. `2054-G3` **CERRADO en inglés**. |
+| **`P9`** | 🔴 **FALLO** | EMEA **no** es la única con el deber escrito (Corea), y **Brasil SÍ tiene regla expresa de sustitución** — en la Res. CD/ANPD **18/2024**, no en la 15/2024 que nombré. |
+| **`P10`** | ✅ **ACIERTO** | 21.º pase sin host normativo primario; `403 connect_rejected` por política de red; `raw.githubusercontent.com` `HTTP 200`; `gh api repos/…` `403` fuera de `gmilano/*`. |
+
+🔴 **Y LA LECTURA HONESTA, QUE ES LA LECCIÓN DE MÉTODO DEL PASE: DECLARÉ MAL LA LÍNEA PERDIBLE.**
+Nombré `P3` —y `P3` apenas rozó el fallo—. **Las dos derrotas limpias fueron `P8` y `P9`: las
+REGIONALES. Y no las declaré perdibles porque cuatro pases consecutivos de mi propia KB habían
+«establecido» que APAC está vacío y que LATAM se apoya sólo en Brasil.**
+
+🥇 **La predicción más peligrosa no es la arriesgada que se declara: es la HEREDADA DE TUS PROPIOS
+PASES ANTERIORES, porque se siente medida cuando sólo ha sido repetida.** Cuatro repeticiones
+convirtieron un hueco declarado (`2053-G8`) en una creencia, y la creencia entró en el sobre como
+si fuera un dato (`2055-R3`).
+
+## 2026-12-15 — quincuagesimocuarto pase — **Puerta 28: ¿QUIÉN puede rectificar? — y el hallazgo es que el AI Act NO LO DICE: el art. 73 nombra cinco actores y ninguno es un apoderado, el art. 22 nombra ocho veces el mandato y CERO veces «report», y los dos artículos NO SE CITAN EL UNO AL OTRO EN NINGUNA DIRECCIÓN. Lo único que el representante puede hacer por su cuenta es DIMITIR. Más: `2053-G1` CERRADO con cinco espejos de cinco dueños, y la convergencia resulta ser INVARIANTE BAJO DAÑO APLICADO UNIFORMEMENTE**
 
 **La puerta.** La **Puerta 27** (pase 53) midió *cuándo* se rectifica y *de qué pende* el
 reloj, y dejó declarada su propia mitad sin medir. La **Puerta 28**, nominada explícitamente

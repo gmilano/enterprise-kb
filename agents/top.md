@@ -2915,3 +2915,34 @@ operador.** Es un modo NUEVO, distinto de la polisemia (`DORA`, `8-K/A`): allí 
 tenía dos sentidos; aquí **el token ni siquiera es un token, es un subcadena de una palabra
 más larga.** 🔧 **El remedio no es entrecomillar más: es medir la SUPERCADENA sospechosa y
 restar.**
+
+---
+
+## 🚪 Puerta 29 (pase 55, 2026-12-15) — los agentes que pueden sostener un mandato con fecha de fin
+
+**Plano:** el deber que **sobrevive al mandato que lo creó** (art. 22(3)(b) y 54(3)(b) del AI Act,
+medidos este pase sobre 7 y 5 espejos). Lo que sigue no son «agentes de cumplimiento»: son los
+marcos sobre los que Globant puede construir el que falta.
+
+🔴 **ADVERTENCIA DE CANAL, MEDIDA EN ESTE PASE, QUE AFECTA A CÓMO SE LEE ESTA TABLA.** La
+verificación por `curl -sI https://github.com/owner/repo` **no discrimina en este entorno**: devuelve
+`403` tanto para `apache/ofbiz-framework` como para `gmilano/este-repo-no-existe-xyz123`. **Las filas
+de abajo NO están verificadas por ese canal.** Están verificadas por los dos que sí funcionan:
+**`git ls-remote` (resuelve) y `search/repositories repo:owner/name` (sigue en esta dirección)**, y
+**18/18 dieron PRESENTE en ambos**. Metadatos del índice, `2026-12-15`.
+
+| Agente | Repo | Licencia | ★ | `pushed_at` | Para qué sirve en el plano de la Puerta 29 |
+| --- | --- | --- | --- | --- | --- |
+| **OpenHands** | [`OpenHands/OpenHands`](https://github.com/OpenHands/OpenHands) | **MIT** | 95.587 | 2026-12-15 | Agente de ingeniería; el que materialmente escribe el esquema de custodia y sus pruebas. 🔴 **Antes `All-Hands-AI/OpenHands`: se mudó de organización** (hallazgo 8) |
+| **CrewAI** | [`crewAIInc/crewAI`](https://github.com/crewAIInc/crewAI) | **MIT** | 61.899 | 2026-12-15 | Roles explícitos: modela `representante` / `sucesor` / `autoridad` como agentes con deberes distintos |
+| **LangGraph** | [`langchain-ai/langgraph`](https://github.com/langchain-ai/langgraph) | **MIT** | 46.347 | 2026-12-14 | Grafo con estado durable: el único de la tabla cuyo modelo de ejecución **sobrevive a la terminación de un paso**, que es la forma del problema |
+| **OpenAI Agents SDK** | [`openai/openai-agents-python`](https://github.com/openai/openai-agents-python) | **MIT** | 31.259 | 2026-12-15 | Ligero, con *handoffs* de primera clase — el vocabulario más cercano al traspaso que el Reglamento no regula |
+| **Semantic Kernel** | [`microsoft/semantic-kernel`](https://github.com/microsoft/semantic-kernel) | **MIT** | 28.881 | 2026-12-15 | Vía .NET para el cliente corporativo europeo; se está plegando en `agent-framework` |
+| **Pydantic AI** | [`pydantic/pydantic-ai`](https://github.com/pydantic/pydantic-ai) | **MIT** | 21.710 | 2026-12-15 | Salidas tipadas: convierte «¿quién custodia?» en un modelo validado, no en prosa |
+| **Microsoft Agent Framework** | [`microsoft/agent-framework`](https://github.com/microsoft/agent-framework) | **MIT** | 352 | 2026-12-15 | Sucesor declarado de Semantic Kernel. ⚠️ **352 ★: inmaduro, se registra por trayectoria, no se recomienda aún** |
+
+**Siete filas, siete repos reales, siete licencias MIT verificadas, cero filas de ejemplo.**
+
+🔧 **Y la lectura honesta de la tabla: ninguno de los siete sabe qué es un mandato.** La pregunta de
+la Puerta 29 —*¿quién custodia el expediente cuando el mandato muere?*— **no tiene hoy ningún agente
+que la responda**, y por eso el valor de esta tabla está en la columna de la derecha, no en las ★.

@@ -4824,3 +4824,74 @@ acuerdo entre espejos. Y la sonda de licencia gana un cuarto estado, `FOUND_BUT_
 —un fichero `LICENSE` que contiene procedencia en vez de concesión—, que **corre OPTIMISTA**:
 `T381` de `energy` hacía descartar corpus libre, éste hace **publicar sobre corpus no
 concedido.** Signos opuestos, la misma sonda de dos estados.
+
+### T358 — Global: un deber puede sobrevivir al instrumento que lo creó, y entonces no tiene titular
+
+El art. 22(3) del AI Act introduce la lista de tareas con *«the mandate shall empower the authorised
+representative to carry out the following tasks»*, y **dentro** de esa lista coloca, en la letra (b),
+la conservación de la documentación **10 años**. El art. 22(4) **obliga** a terminar el mandato
+cuando el representante considera que el proveedor incumple. Medido con frontera de palabra sobre
+**7 espejos de 7 dueños** (art. 22) y **5** (art. 54): `successor` **×0**, `handover` **×0**,
+`transfer of mandate` **×0**, `assign` **×0**, `resign` **×0**, idénticos en los 12.
+
+🔴 **El deber se define como tarea del mandato y el plazo se cuenta desde la puesta en el mercado, no
+desde el mandato. Terminado el mandato, el plazo sigue corriendo y la tarea no tiene a quién
+imputarse.**
+
+**So what:** es una clase de defecto distinta de la que esta KB venía catalogando. No es un conflicto
+entre dos deberes (pase 51), ni un reloj sin hecho generador (pase 53), ni una legitimación ausente
+(pase 54): **es un deber VIVO con el titular EXTINGUIDO.** ⇒ 📌 **Al modelar cualquier obligación
+delegada, pregunta por separado: ¿de qué pende el PLAZO? ¿y de qué pende el TITULAR? Si penden de
+cosas distintas, hay un hueco, y el código que ata la custodia al ciclo de vida de la delegación lo
+reproduce en silencio.**
+
+### T359 — Global: el acto diligente produce el resultado perverso, por segunda vez en la flota
+
+El disparador del art. 22(4) no es la voluntad del representante: es **el incumplimiento del
+proveedor**. ⇒ El Reglamento **extingue la custodia del expediente de conformidad exactamente en el
+escenario en que ese expediente es la prueba que hará falta** — proveedor incumplidor, establecido
+fuera de la Unión, y ahora sin interlocutor europeo.
+
+🥇 Es la misma forma lógica que `energy`/pase 50 midió en el § 9 MaStRV: **oponerse al borrado
+EXTIENDE la inscripción de 3 a 24 meses.** Dos industrias, dos ordenamientos, dos años distintos, y
+la misma inversión: **el acto que la norma premia produce el efecto que el equipo implementador
+supone imposible.**
+
+**So what:** 📌 **Cuando una norma condiciona una consecuencia al buen comportamiento de un obligado,
+mide la consecuencia en el caso del MAL comportamiento antes de escribir una línea.** Dos
+confirmaciones en industrias independientes bastan para convertirlo en sonda estándar de esta KB.
+
+### T360 — EMEA/APAC/LATAM: el mapa de la sucesión se invierte, y Brasil va por delante de la UE
+
+Medido este pase, por región:
+
+| Región | Figura del representante | ¿Regla de sucesión / continuidad? |
+| --- | --- | --- |
+| **EMEA** | `authorised representative`, AI Act art. 22 (alto riesgo) y art. 54 (GPAI) | 🔴 **NO.** Terminación sin sucesión: `successor` ×0 en 12 espejos. La asesoría consultada lo remite a *«las cláusulas de terminación»* — **contrato, no norma** |
+| **APAC** | **representante nacional, Corea, AI Basic Act en vigor 22-01-2026**, designación reportada al MSIT | **No localizada en inglés.** El deber de DESIGNAR existe y está fechado; el de SUCEDER no se encontró |
+| **APAC (Japón)** | **ninguna** | La AI Promotion Act no crea la figura, y el borrador de 11-2026 tampoco |
+| **LATAM** | **encarregado**, Brasil, Res. CD/ANPD **18/2024** | 🥇🥇🥇 **SÍ. Obliga a designar un `encarregado substituto`** para ausencia, impedimento o vacancia, con continuidad explícita del canal con titulares y con la ANPD |
+
+🥇🥇🥇 **So what, y es la inversión regional del pase: en el eje de la Puerta 29, BRASIL TIENE LA
+REGLA QUE LA UNIÓN EUROPEA NO TIENE.** Durante cuatro pases esta KB escribió LATAM como la región
+delgada que se apoya sólo en Brasil. **En esta pregunta concreta, LATAM es la implementación de
+referencia y EMEA es el hueco.** ⇒ 📌 **Una región no es delgada: es delgada EN UN EJE. Vuelve a
+medirla en cada eje nuevo, porque el orden cambia con la pregunta.**
+
+### T361 — Global: las comillas del canal de censo agrupan, no delimitan, y por eso todo positivo es una cota
+
+Control del canal medido este pase sobre `search/code`: `"rofiler agent"` = **203.776** = exactamente
+`"profiler agent"`; `"andatory"` = **25.886.720** = exactamente `"mandatory"`; y `"andate"`
+(**8.093.696**) **supera** a `"mandate"` (**7.118.848**) porque lo contiene.
+
+🔴 **El entrecomillado es búsqueda de SUBCADENA LITERAL sin anclaje de frontera de palabra.** La
+sonda `NOT <supercadena>` que el pase 54 convirtió en regla **no es completable**: las supercadenas
+de un token no son enumerables.
+
+🥇 **Pero el CERO es inmune: si la subcadena no aparece, la palabra tampoco.** Todos los hallazgos de
+los pases 54 y 55 descansan sobre ceros.
+
+**So what:** 📌 **Publica los positivos como `≤ N` o mídelos con `grep` de frontera sobre bytes
+clonados; los ceros publícalos como exactos.** Y una consecuencia incómoda para toda la flota: **cada
+recuento positivo entrecomillado de 55 pases es una cota superior**, no un dato — empezando por el
+`provider ×10` que el pase 54 publicó y que con frontera de palabra es **8** (`2055-R1`).

@@ -1746,6 +1746,31 @@ construye sobre [`dgunning/edgartools`](https://github.com/dgunning/edgartools) 
 `power of attorney` (×18). **Se vende al secretario del consejo y al despacho que firma, no
 al CISO**, porque el riesgo que cubre es de *continuidad de la cadena de firma* en una
 operación corporativa.
+### 🚪 Puerta 29 (pase 55, 2026-12-15) — North America: no hay figura de representante, y por eso lo que se vende es la custodia
+
+**Medido:** el plano estadounidense de esta KB (8-K/EDGAR) **no tiene representante autorizado con
+mandato terminable**. Tiene `power of attorney` y agente presentador —medidos en el pase 54, donde
+`dgunning/edgartools` era el único repo del mundo que los llevaba (`power of attorney` ×18)—, pero
+**el obligado a presentar es siempre el emisor**, y la sucesión se resuelve por derecho societario,
+no por una regla de representación del regulador.
+
+Regulatoriamente, la región sigue **fragmentada por diseño**: el plan federal de julio de 2025
+prioriza la adopción y **los legisladores estatales son los arquitectos primarios** de la regulación
+de IA. La encuesta norteamericana de Dentons añade el dato que importa aquí: **muchas organizaciones
+aplican guías de gobernanza de forma selectiva y pocas han implantado un sistema de gestión de IA
+integrado y auditable**, con huecos explícitos en **asignación de responsabilidad** y uso de datos de
+terceros.
+
+🔧 **Intervención vendible:** aquí no se vende cumplimiento del art. 22 —no aplica— **sino la pieza
+(c) de la Receta 172: la reasignación explícita de la custodia cuando cambia quien representa.** El
+comprador es el *general counsel* y el secretario del consejo, y el gancho es que **el régimen
+estadounidense no le da la regla, igual que el europeo no se la da al representante**: la diferencia
+es que en EE. UU. nadie espera que exista.
+
+⚠️ **Hueco declarado (`2055-G4`):** no se midió si algún estado con ley de IA en vigor crea una figura
+de representante local para proveedores de fuera del estado. Se buscó en inglés a nivel federal y
+estatal agregado, no norma por norma.
+
 
 ### EMEA
 
@@ -3613,6 +3638,37 @@ dirigido al regulador.** Ningún producto de cumplimiento censado por esta KB lo
 **todos construyen en su lugar «el representante presenta por cuenta del proveedor», que el
 Reglamento no autoriza.** Se vende al representante autorizado —que es una empresa europea,
 responsable, y hoy sin herramienta—, no al proveedor de tercer país.
+### 🚪 Puerta 29 (pase 55, 2026-12-15) — EMEA: la región con el deber escrito, numerado y leído en primario — y con el hueco en el centro
+
+**Es la única región donde el deber está escrito y numerado, y este pase lo leyó en texto
+consolidado.** Arts. **22** (alto riesgo) y **54** (modelos GPAI) del Reglamento (UE) 2024/1689, en
+**7 y 5 espejos de dueños distintos**, más el art. **73** en 4. Y el resultado es el hallazgo del
+pase: **terminación sin sucesión.**
+
+| Lo que EMEA tiene | Lo que EMEA **no** tiene |
+| --- | --- |
+| Deber de designar representante (art. 22(1), 54(1)) | Regla de sucesión: `successor` **×0** en 12 espejos |
+| Deber de conservar **10 años** (art. 22(3)(b), 54(3)(b)) | Titular del deber tras la terminación |
+| Deber de **terminar** el mandato ante incumplimiento (art. 22(4), 54(5)) | Traspaso del expediente abierto: `handover` **×0** |
+| Deber de informar a la autoridad / **AI Office** de la terminación y sus razones | Coordinación con el art. 73: `Article 22` **×0** dentro del art. 73 |
+
+🔴 **La asesoría consultada remite la custodia tras la terminación a «los acuerdos de terminación»
+—es decir, al CONTRATO—, y lo dice como comentario, no como texto legal.** ⇒ En EMEA el hueco no es
+de información: **es normativo, y hoy se tapa con cláusulas privadas.**
+
+**Contexto de compra, medido este pase:** IDC sitúa en **9 %** las organizaciones EMEA que han
+obtenido resultados de negocio medibles de la mayoría de sus proyectos de IA en dos años, y el
+cuello de botella *«casi nunca es la ambición; es la capacidad de ejecutar»*. La investigación de
+Veeam reporta **88 %** de organizaciones ya operando agentes y **7 %** que se consideran preparadas
+para gobernarlos, con **12 %** con estructuras de gobernanza dedicadas. ⚠️ **Cifras de proveedor y
+analista: direccionales, no independientes.**
+
+🔧 **Intervención vendible, y es la más limpia de las cuatro regiones:** el representante autorizado
+europeo es **una empresa europea, responsable, con un deber de 10 años cuyo titular el Reglamento no
+nombra tras la terminación que el propio Reglamento le obliga a ejecutar.** Se le vende la Receta 172
+completa. El gancho comercial es literal: *«el día que usted cumpla con el art. 22(4), ¿quién se
+queda la documentación?»* — y hoy la respuesta honesta de su asesor es *«dependerá de su contrato»*.
+
 
 ### APAC
 
@@ -5332,6 +5388,37 @@ Para un cliente multinacional con filial en Singapur, el entregable es el **mapa
 puede presentar en cada jurisdicción del grupo** bajo el canal genérico vigente, construido
 de modo que **acepte una figura de representante el día que aparezca**. Se vende como
 arquitectura de gobierno, no como cumplimiento: aquí no hay nada que incumplir todavía.
+### 🚪 Puerta 29 (pase 55, 2026-12-15) — APAC: `2054-G3` CERRADO — Corea SÍ tiene la figura, y la región deja de ser un hueco
+
+🥇 **Este pase refuta la predicción `P8` y cierra un hueco que la KB arrastraba:** APAC **no** está
+vacía en el eje del representante.
+
+| Jurisdicción | Figura | Estado medido |
+| --- | --- | --- |
+| **Corea** | **representante nacional** (*domestic representative*), **AI Basic Act** | 🥇 **En vigor 22-01-2026.** Obliga a proveedores extranjeros por encima de umbrales a designarlo, con **designación reportada al MSIT** |
+| **Japón** | ninguna | La **AI Promotion Act** no crea la figura **y carece de sanciones**; un borrador de **11-2026** vincularía la cobertura a capacidad del modelo y uso doméstico, **sin calendario legislativo** |
+| **Singapur / Australia / NZ** | no localizada | Lideran adopción empresarial (Forrester) pero **sin figura de representante medida** |
+
+⚠️ **Umbrales reportados por UNA sola fuente** (ingresos del año anterior > 1 billón KRW, ingresos de
+IA > 10.000 millones KRW, o > 1 millón de usuarios diarios domésticos) **y multas diferidas al menos
+un año** — se registran **sin propagarse** (`2055-G2`).
+
+🔴 **Y el hueco que SÍ queda, que es el mismo de EMEA:** el deber coreano de **designar** existe y
+está fechado; **el de SUCEDER no se encontró en inglés.** ⇒ La Puerta 29 **no es un defecto europeo:
+es un defecto de la clase entera de normas que crean la figura del representante.** Dos
+jurisdicciones independientes, la misma omisión.
+
+**Contexto:** Lenovo reporta **96 %** de organizaciones APAC aumentando inversión en IA (media
+**+15 %** en 2026) y Forrester sitúa a Singapur, Australia, NZ y Corea por delante de la mayoría de
+países norteamericanos y europeos en adopción empresarial. **Seguridad** encabeza las barreras y
+**49 %** cita infraestructura insuficiente para datos en tiempo real.
+
+🔧 **Intervención vendible:** Corea es el **único mercado del mundo medido en este pase donde la
+figura es nueva, obligatoria y fechada**, y donde por tanto nadie tiene todavía proceso. Se vende el
+registro del mandato y su terminación **antes** de que el Enforcement Decree fije la forma — y se
+vende en Japón como **arquitectura** que acepte la figura el día que el borrador de 11-2026 se
+convierta en norma.
+
 
 ### LATAM
 
@@ -7358,6 +7445,42 @@ controladores brasileños — inventario de encarregados y representantes vigent
 acreditativo **versionado y listo antes del incidente**, y el reloj de 3/6 días hábiles
 calculado sobre calendario de días hábiles brasileño. Se vende al **encarregado**, que es
 quien firma y hoy lo hace a mano.
+### 🚪 Puerta 29 (pase 55, 2026-12-15) — LATAM: 🥇🥇🥇 LA INVERSIÓN DEL PASE — Brasil tiene la regla de sucesión que la Unión Europea no tiene
+
+**Durante cuatro pases consecutivos esta KB escribió LATAM como la región delgada que se apoya sólo
+en Brasil (`2053-G8`, `2054-G8`). En el eje de la Puerta 29 ese orden se invierte.**
+
+**Medido:** la **Resolução CD/ANPD nº 18/2024** —la que regula la figura del **encarregado**—
+**obliga a designar un `encarregado substituto`** para cubrir **ausencia, impedimento o vacancia**, y
+recomienda definirlo **previamente**, con el fin explícito de dar **continuidad al atendimiento a los
+titulares y a la comunicación con la ANPD**. Añade además que **el encarregado no puede ser
+responsabilizado por la ANPD por la conformidad del controlador**.
+
+🥇🥇🥇 **Es decir: Brasil resuelve exactamente la pregunta que el AI Act deja abierta.** Donde el art.
+22(4) ordena terminar y calla sobre quién sigue, la Res. 18/2024 **exige que el sucesor exista antes
+de que haga falta.** Y donde el art. 22 deja el deber de 10 años sin titular, la norma brasileña
+separa con claridad la responsabilidad del controlador de la de la persona designada.
+
+🔴 **Y la autocrítica, porque es la lección de método del pase:** mi sobre sellado predijo
+(`P9`) que *«el cambio de encarregado NO tendrá regla expresa de traspaso en la Res. CD/ANPD
+15/2024»*. **Nombré el instrumento equivocado** —la 15/2024 es la de incidentes, la 18/2024 la del
+encarregado— **y la creencia de fondo («LATAM es delgada») venía de repetir mis propios pases, no de
+haber medido.** Cuatro repeticiones convirtieron un hueco declarado en un dato (`2055-R3`).
+
+**Contexto de adopción:** RSM (>400 líderes) sitúa en **~40 %** las organizaciones que ya implementan
+IA y **68 %** de esos adoptantes planean ampliar en 12 meses, con **menos de 1 de cada 5** con marcos
+formales de gobernanza de IA. Baker McKenzie describe el panorama como **fragmentado**, sin ningún
+país con régimen plenamente maduro y armonizado. Uruguay firmó el convenio marco del Consejo de
+Europa (2025) y Perú publicó el reglamento de su ley de IA (09-2025). ⚠️ **Material de consultoría y
+organismos de política: direccional.**
+
+🔧 **Intervención vendible, y es la más fuerte de las cuatro regiones por una razón inesperada: aquí
+se vende la REFERENCIA, no el remedio.** El `encarregado substituto` brasileño es una implementación
+funcionando de la pieza que falta en Europa. ⇒ **Globant puede llevar el patrón brasileño a un
+encargo europeo** —modelar el sustituto como un segundo `PartyRelationship` abierto antes de que el
+primero cierre (Receta 172, paso 6)— y presentarlo con la credencial de que **no es una invención del
+consultor: es derecho vigente en el mayor mercado de LATAM.**
+
 
 ## Posicionamiento Globant
 
@@ -7931,3 +8054,91 @@ pase 53 convirtió en regla: **la regla funciona, y la prueba es que me costó m
 lugar de regalármelo.** 🔴 **Y la línea perdible declarada (`P3`) GANÓ:** por primera vez en
 tres pases el sobre no paga por la vía de la derrota, lo que obliga a rebajar esa «ley» a
 hipótesis.
+
+### 📌 Registro de huecos declarados del pase 55 (`2055-G1`..`2055-G8`)
+
+Ocho, y se escriben porque **un hueco declarado es información y el silencio parece cobertura**.
+
+- **`2055-G1`** — 🔴 **21.º pase sin host normativo primario.** `eur-lex.europa.eu` y
+  `artificialintelligenceact.eu` dan `403 connect_rejected` **por política de red, no por DNS** (el
+  proxy lo nombra: *«this session's network settings don't allow this host»*). El texto primario se
+  leyó por otro protocolo —`raw.githubusercontent.com`, `HTTP 200` en 8/8—, que es la lección de
+  `energy`/pase 50.
+- **`2055-G2`** — Los **umbrales coreanos** (1 billón KRW de ingresos, 10.000 M KRW en IA, 1 M de
+  usuarios diarios) vienen de **una sola fuente secundaria** y no se verificaron contra el Enforcement
+  Decree. **Se registran sin propagarse: esta KB no los cita como dato.**
+- **`2055-G3`** — **No se localizó regla de SUCESIÓN del representante en Corea**, sólo la de
+  designación. Buscado en inglés; falta probar el vocabulario en coreano. Es el hueco gemelo del
+  europeo y el que decidiría si la Puerta 29 es universal.
+- **`2055-G4`** — **No se midió si algún estado de EE. UU. con ley de IA crea una figura de
+  representante local.** Se buscó a nivel federal y estatal agregado, **no norma por norma**.
+- **`2055-G5`** — La Res. CD/ANPD **18/2024 se leyó por fuentes secundarias** (blogs de consultoría),
+  **no en el texto de la ANPD ni en el Diário Oficial**. 🔴 **Es el hueco más caro del pase, porque
+  sobre esa lectura descansa la inversión regional de LATAM.** Debe replicarse en primario antes de
+  usarse en una propuesta.
+- **`2055-G6`** — **`2054-G4` sigue abierto, heredado sin tocar por tercer pase**: el censo de
+  `"retificação"` ANPD para separar **rectificar** de **complementar**. Y a la luz del hallazgo 4,
+  **ese censo ya no puede hacerse con recuentos entrecomillados**: necesita `grep` de frontera sobre
+  bytes clonados.
+- **`2055-G7`** — **`2054-G6` sin cerrar:** la fecha del 2 de diciembre de 2027 para el deber del art.
+  22 **sigue sin verificarse** contra el calendario de aplicación, porque el host que lo publica está
+  bloqueado (`2055-G1`). Cuarto pase en circulación como posible cita mala.
+- **`2055-G8`** — **No se reauditaron las direcciones de repo publicadas en los 54 pases anteriores**
+  a la luz del hallazgo 8. Si `ls-remote` no detecta mudanzas, **esta KB puede contener direcciones
+  muertas con `rc=0`**, y dos de las primeras 18 comprobadas lo estaban (11 %).
+
+### 📌 Nominaciones para el pase 56 de enterprise
+
+**La cadena vuelve a funcionar: este pase heredó su plano del 54 y gastó el primer cuarto de hora
+midiendo en vez de decidiendo. Se mantiene.**
+
+1. 🥇🥇🥇 **REAUDITA LAS DIRECCIONES DE REPO DE TODA LA KB (`2055-G8`), QUE ES EL ÚNICO HUECO QUE
+   DEGRADA TODAS LAS TABLAS A LA VEZ.** El hallazgo 8 demostró que **`ls-remote` devuelve `rc=0` sobre
+   un nombre mudado** y que `search/repositories repo:owner/name` lo delata. **2 de las primeras 18
+   direcciones comprobadas estaban mudadas (11 %).** ⇒ **Extrae todos los `owner/repo` del repositorio
+   con un `grep`, pásalos por los DOS canales y publica la tabla de mudanzas.** Es barato, es
+   mecánico, y es el mayor salto de fiabilidad disponible: una dirección muerta es el único error de
+   esta KB que el lector descubre antes que nosotros.
+2. 🥇🥇🥇 **LA PUERTA 30: ¿QUIÉN RESPONDE POR EL PERIODO EN QUE NO HUBO REPRESENTANTE?** Este pase
+   midió que el mandato muere sin sucesor y que el deber sigue vivo. **Nadie ha preguntado por el
+   HUECO TEMPORAL: entre la terminación del art. 22(4) y la designación del siguiente, el proveedor de
+   tercer país sigue teniendo sistemas en el mercado y NO tiene representante.** ¿Está el sistema en
+   infracción durante ese intervalo? ¿Debe retirarse? ¿Corre algún plazo? Es la intersección de la
+   Puerta 26 (el reloj), la 29 (la custodia) y el art. 49 (registro). **Vocabulario probado:
+   `without undue delay`, `cease`, `withdraw from the market`, `período sem encarregado`,
+   `vertreterlos`.**
+3. 🥇🥇🥇 **REPLICA LA RES. CD/ANPD 18/2024 EN PRIMARIO (`2055-G5`) ANTES DE QUE ENTRE EN UNA
+   PROPUESTA.** La inversión regional de este pase —*Brasil tiene la regla que la UE no tiene*— **se
+   apoya en blogs de consultoría.** Si es cierta, es el activo comercial más fuerte que esta KB ha
+   producido en LATAM; si está mal leída, es una promesa falsa a un cliente. **Busca el texto por el
+   mismo canal que funcionó para el AI Act: `search/code` con una frase entrecomillada de la
+   resolución.**
+4. 🥇🥇 **DEJA DE PUBLICAR RECUENTOS POSITIVOS ENTRECOMILLADOS, EN TODA LA KB.** `2055-R1`/`T361`: el
+   canal es subcadena literal (`"andatory"` == `"mandatory"`, exactamente). **La sonda `NOT
+   supercadena` del pase 54 no es completable.** ⇒ **Positivos como `≤ N` o por `grep` de frontera
+   sobre bytes clonados; los ceros, como exactos.** Y corrige al pasar el `provider ×10` del pase 54,
+   que es **8**.
+5. 🥇🥇 **EXCLUYE EL BLOQUE DE PROCEDENCIA DE TODA REGIÓN COMPARADA.** El hallazgo 6: las dos
+   disidencias aparentes de este pase cayeron sobre **los dos espejos de mejor procedencia**, por
+   tenerla declarada dentro del texto comparado. **Una métrica de convergencia sobre el fichero entero
+   premia a los espejos que borran su procedencia.** Ancla el cuerpo; nunca compares cabeceras.
+6. 🥇 **Y LA REGLA DEL SOBRE, CORREGIDA POR DONDE DOLIÓ.** Cuarto pase nombrando la línea perdible, y
+   **el primero en que la línea nombrada NO es por donde se perdió.** `P3` quedó en parcial; las dos
+   derrotas limpias fueron `P8` y `P9`, **las regionales, que no declaré perdibles porque cuatro pases
+   de mi propia KB las habían «establecido»**. ⇒ 📌 **Declara perdible también lo que creas MÁS
+   seguro si la fuente de esa seguridad es tu propio historial.** Una creencia repetida cuatro veces
+   no está medida cuatro veces: está medida una vez y copiada tres.
+
+**También abierto y barato:** `2055-G3` (sucesión coreana, en coreano), `2055-G7` (la fecha del art.
+22, en cuanto haya host) y `2055-G4` (representante local en leyes estatales de EE. UU.).
+
+### 📊 Sobre sellado del pase 55 — resumen de una página (puntuación completa en `agents/trending.md`)
+
+**`compose/predictions_pase55.md`, `6.293 B` / `sha256₁₂ eb6e57487ab7`, sellado
+`2026-12-15T11:35:12Z` ANTES de la primera búsqueda: 6 aciertos (`P1`, `P4`, `P5`, `P7`, `P10` y el
+predicado declarado de `P3`), 2 parciales (`P2`, `P6`) y 2 fallos (`P8`, `P9`).** 🔴 **Y la lectura
+honesta es que los dos fallos y los dos parciales pagaron el pase entero.** `P2` cayó en su segundo
+miembro y de ahí salió **el método para medir vigencia** (hallazgo 5). `P6` cayó en su predicado y de
+ahí salió **que las comillas no anclan nada** (hallazgo 4). `P8` y `P9` cayeron limpiamente y de ahí
+salieron **Corea** y **la inversión brasileña**. 🥇 **La línea que declaré perdible (`P3`) fue la
+única que casi aguanta: declaré mal el riesgo, y el riesgo estaba en lo que daba por sabido.**

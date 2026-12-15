@@ -5313,3 +5313,46 @@ porque **DECLARA PROCEDENCIA PRIMARIA** (`celex` / fuente / fecha de captura), j
 coincida con sus vecinos. De ocho espejos, **uno** cumple. De los cuatro que convergen byte a
 byte con él, **tres no declaran nada** — y habrían «confirmado» igual de bien un texto
 derogado.
+
+---
+
+## 🚪 Puerta 29 (pase 55, 2026-12-15) — el sustrato de la delegación con ventana de validez
+
+**El mandato del art. 22 es, en forma, una delegación acotada en el tiempo: «A actúa por cuenta de B
+entre t₀ y t₁».** Esa capa existe, es madura y es permisiva. Lo que **no** existe es la pieza que
+este pase descubrió que hace falta: **el deber que sobrevive a t₁.**
+
+Verificado en **los dos canales que funcionan** (`ls-remote` + `search/repositories repo:…`),
+**no** por `curl -sI`, que en este entorno devuelve `403` para todo (control negativo incluido en
+`agents/top.md`). **Sin ejecutar nada de estos repos: 20.º pase de política.**
+
+| Repo | Licencia | ★ | `pushed_at` | Papel en el plano |
+| --- | --- | --- | --- | --- |
+| [`keycloak/keycloak`](https://github.com/keycloak/keycloak) | **Apache-2.0** | 38.380 | 2026-12-15 | Identidad federada del proveedor de tercer país y de su representante en la Unión |
+| [`apache/casbin`](https://github.com/apache/casbin) | **Apache-2.0** | 20.552 | 2026-12-15 | Política embebible RBAC/ABAC. 🔴 **Antes `casbin/casbin`: donado a la ASF y mudado** (hallazgo 8) |
+| [`authzed/spicedb`](https://github.com/authzed/spicedb) | **Apache-2.0** | 7.277 | 2026-12-15 | Zanzibar con *zookies*: permite leer «quién estaba autorizado **en el instante** de la terminación» |
+| [`openfga/openfga`](https://github.com/openfga/openfga) | **Apache-2.0** | 6.283 | 2026-12-15 | Tuplas de relación: el mandato como `provider#mandate@representative`, revocable y auditable |
+| [`apache/ofbiz-framework`](https://github.com/apache/ofbiz-framework) | **Apache-2.0** | 1.184 | 2026-12-15 | **Modelo de partes con roles fechados (`fromDate`/`thruDate`)**: lo más cercano del mundo abierto a un mandato versionado |
+| [`dgunning/edgartools`](https://github.com/dgunning/edgartools) | **MIT** | 2.969 | 2026-12-11 | El plano estadounidense: `power of attorney` y agente presentador en EDGAR (único que lo lleva, pase 54) |
+
+**Seis filas, seis repos reales, seis licencias permisivas verificadas, cero filas de ejemplo.**
+
+### 📎 El corpus normativo primario, y cuál de sus espejos es citable
+
+Este pase leyó el articulado en **8 espejos de 8 dueños** por `raw.githubusercontent.com`
+(`HTTP 200`, 8/8), y los clasificó **por procedencia declarada, no por acuerdo** (`T357`):
+
+| Espejo | Procedencia declarada | Clase | ¿Citable? |
+| --- | --- | --- | --- |
+| [`mleiwe/ox_alpha_ait_hackathon_2026`](https://github.com/mleiwe/ox_alpha_ait_hackathon_2026) | `celex: 02024R1689-20260727` + `publications.europa.eu` + `retrieved: 2026-09-12` | **PRIMARIA CONSOLIDADA Y FECHADA** | 🥇 **sí — la mejor de las ocho** |
+| [`xerj-org/corpus-eurlex-core`](https://github.com/xerj-org/corpus-eurlex-core) | `CELEX:32024R1689`, EUR-Lex Cellar, `fetched 2026-10-04` | primaria, **acto ORIGINAL** | sí, sabiendo que **no es el consolidado** |
+| [`mcekikj/eu-ai-act-knowledge-graph`](https://github.com/mcekikj/eu-ai-act-knowledge-graph) | `OJ L, 2024/1689, 12.7.2024` | cita del DOUE, sin consolidación | con reservas |
+| [`msidhartha7/eu-ai-act`](https://github.com/msidhartha7/eu-ai-act) | `artificialintelligenceact.eu` | **agregador SECUNDARIO** | no como primario |
+| [`lexifina/european-union-law`](https://github.com/lexifina/european-union-law) | — | **`UNDATED`** | no |
+| [`AveryM-code/Shepard`](https://github.com/AveryM-code/Shepard) | — | **`UNDATED`** | no |
+| [`alessandrocubic/AICompass`](https://github.com/alessandrocubic/AICompass) | — | **`UNDATED`** | no |
+| [`mvdbastos/mb-skills`](https://github.com/mvdbastos/mb-skills) | — | **`UNDATED`** | no |
+
+🔴 **Cuatro de ocho no declaran nada. Y los tres que convergían byte a byte en el art. 22 incluyen a
+dos de esos cuatro.** La mayoría estaba construida con espejos no citables, y el único con
+procedencia consolidada quedaba **fuera** de ella por cinco caracteres de maquetación (hallazgo 6).
