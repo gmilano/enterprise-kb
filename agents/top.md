@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 🎯 Agentes AI — Enterprise
@@ -737,7 +737,7 @@ porque estén maduros.
 |---|---|---|---|---|
 | [mlco2/agentic-footprint](https://github.com/mlco2/agentic-footprint) | MIT | 8 | 2026-11-23 | Rust. De la organización que mantiene CodeCarbon (1951★): huella específica de flujos agénticos. El único con una organización seria detrás |
 | [VeiledTee/agent-energy-profiler](https://github.com/VeiledTee/agent-energy-profiler) | MIT | 0 | 2026-10-24 | Python. Perfila energía **por operación** en un flujo multi-paso y —lo valioso— **separa lo medido de lo estimado** |
-| [Enterprise-DNA-OS/carbon-accounting-for-claude-code](https://github.com/Enterprise-DNA-OS/carbon-accounting-for-claude-code) | MIT | 0 | 2026-10-18 | Contabilidad de carbono de sesiones de agente de código sobre Postgres. Interesante como *forma*, no como dependencia |
+| [Enterprise-DNA-OS/carbon-accounting-for-claude-code](https://github.com/Enterprise-DNA-OS/carbon-accounting-for-claude-code) | MIT | 0 | 2026-10-18 | Contabilidad de carbono de sesiones de agente de código sobre Postgres. Interesante como *forma*, no como dependencia 🔴 **DIRECCIÓN MUERTA, medida 2026-12-17 (pase 56): `git ls-remote` `rc=128` y `raw` `404`. La fila se conserva por honestidad del historial; NO la uses en una propuesta.** |
 
 ### Por qué estas filas llevan 0★ y se publican igual
 
@@ -1354,7 +1354,7 @@ sobre piezas permisivas que sí existen (Receta 46).
 |---|---|---|
 | [varops/signed-md](https://github.com/varops/signed-md) | **AGPL-3.0** (`LICENSE` **34.020 B**, byte a byte) · **2026-11-24** · `develop` | **El único de la capa cuyo diseño coincide con el reparto firma/sello del Reglamento**, y lo dice en su propio README (12.754 B, leído en primario): *«Your agents handle the paperwork. **People approve and sign**»*; *«Only a person approves a template, and an agent can only send the exact revision a person saw»*; y la frase que importa: *«**Guardrails the agent can't talk its way around. These live in the server, not in a prompt**»*. Plantillas en Markdown, **16 herramientas MCP** sobre Streamable HTTP, y *«there is no AI inside Signed.md itself»*. **AGPL-3.0 ⇒ no proponible como base de producto cerrado**, pero es el **plano de referencia** de cómo se pone la puerta humana. |
 | [imagine-ai-inc/sign](https://github.com/imagine-ai-inc/sign) | **MIT** (`LICENSE` **1.072 B**) · 2026-11-16 · `main` | **La única pieza agéntica permisiva de la capa.** Firma estilo DocuSign con servidor MCP para que un agente cree, envíe y siga sobres. **Es la base proponible**, y es también la que **no trae puerta humana documentada**: hay que construirla (Receta 49). |
-| [hanzoai/sign](https://github.com/hanzoai/sign) | **AGPL-3.0** (`LICENSE` **34.523 B**) · 2026-11-21 · `main` | Alternativa autoalojada a DocuSign. Catalogada para saber qué es y **por qué no**: misma AGPL, y sin capa agéntica visible en los resultados. |
+| [hanzoai/sign](https://github.com/hanzoai/sign) | **AGPL-3.0** (`LICENSE` **34.523 B**) · 2026-11-21 · `main` | Alternativa autoalojada a DocuSign. Catalogada para saber qué es y **por qué no**: misma AGPL, y sin capa agéntica visible en los resultados. 🔴 **DIRECCIÓN MUERTA, medida 2026-12-17 (pase 56): `git ls-remote` `rc=128` y `raw` `404`. La fila se conserva por honestidad del historial; NO la uses en una propuesta.** |
 | [signbee/skill](https://github.com/signbee/skill) | **MIT** (`LICENSE` **1.064 B**) · 2026-10-31 · `main` | **No es un servidor: es una *skill* de agente** para flujos de NDA y contrato. Importa como forma de entrega —el agente trae la habilidad, el servicio es de un tercero— y por eso **traslada el límite al proveedor**, no lo resuelve. |
 
 ### La pieza que firma lo que el agente **pide**, que es otro acto distinto
@@ -1906,7 +1906,7 @@ Licencia **leída byte a byte** del fichero en la **rama por defecto real**; `Co
 | opcua-mcp (kukapay) | [kukapay/opcua-mcp](https://github.com/kukapay/opcua-mcp) | MIT (1.064 B) | 31 | 2025-10-30 | El MCP de OPC UA **más estrellado** del registro — y **trece meses sin commit**. Expone lectura **y escritura** de nodos. |
 | opcua-mcp (mwieczorkiewicz) | [mwieczorkiewicz/opcua-mcp](https://github.com/mwieczorkiewicz/opcua-mcp) | MIT (1.080 B) | 7 | 2026-10-28 | Cuarta parte de las estrellas del anterior y **un mes de antigüedad en lugar de trece**: en plano vacío el orden por estrellas es **inverso** al orden por mantenimiento. Huso **+01:00** (EMEA). |
 | node-opcua modeler MCP | [node-opcua/node-opcua-modeler-mcp-server](https://github.com/node-opcua/node-opcua-modeler-mcp-server) | Apache-2.0 (11.358 B) | 2 | 2026-11-21 | **Publicado por la propia organización `node-opcua`**, es decir el mantenedor de la pila OPC UA abriendo su propio MCP — misma forma que el conector Apache-2.0 de Workday del pase 28. |
-| mcp-maintenance-log | [zovo-one/mcp-maintenance-log](https://github.com/zovo-one/mcp-maintenance-log) | MIT (1.071 B) | 0 | 2026-10-25 | El **único** MCP del registro cuyo objeto es el **registro de mantenimiento** y no el protocolo. Huso **+07:00** (APAC). |
+| mcp-maintenance-log | [zovo-one/mcp-maintenance-log](https://github.com/zovo-one/mcp-maintenance-log) | MIT (1.071 B) | 0 | 2026-10-25 | El **único** MCP del registro cuyo objeto es el **registro de mantenimiento** y no el protocolo. Huso **+07:00** (APAC). 🔴 **DIRECCIÓN MUERTA, medida 2026-12-17 (pase 56): `git ls-remote` `rc=128` y `raw` `404`. La fila se conserva por honestidad del historial; NO la uses en una propuesta.** |
 | mcp-scada | [zavora-ai/mcp-scada](https://github.com/zavora-ai/mcp-scada) | ⚠️ Apache-2.0 **por referencia** (738 B, **no es el texto**) | 3 | 2026-08-13 | Ver **T115**: sirve el *boilerplate* de «cómo aplicar la licencia», no la licencia. |
 | predictive-maintenance | [kokikwbt/predictive-maintenance](https://github.com/kokikwbt/predictive-maintenance) | MIT (1.070 B) | 177 | 2026-11-10 | Conjuntos de datos y modelos de mantenimiento predictivo mantenidos al día; la capa de ML del plano es la única con historia. |
 
@@ -2071,7 +2071,7 @@ Un plan de salida es **una aserción frente a un regulador** (APRA pide que est�
 
 | Agente / herramienta | Repo | Licencia (bytes + sha256[0:12]) | ★ | Último commit (rama por defecto) | Qué hace, medido en el árbol |
 |---|---|---|---|---|---|
-| pillar-two-tool | https://github.com/GAN-jun-jpg/pillar-two-tool | **MIT** (1.068 B · `032712e69f86`) | 0 | 2026-11-20 | **El único motor GloBE completo y permisivo del plano.** `calculator.py` define `calc_etr`, `calc_topup_tax`, `substance_cap`, `check_safe_harbour`, `allocate_iir` (con `_allocate_iir_multi_parent`), `allocate_utpr` y `apply_qdmtt` — la cascada entera. Exporta GIR. Documentación en chino |
+| pillar-two-tool | https://github.com/GAN-jun-jpg/pillar-two-tool | **MIT** (1.068 B · `032712e69f86`) | 0 | 2026-11-20 | **El único motor GloBE completo y permisivo del plano.** `calculator.py` define `calc_etr`, `calc_topup_tax`, `substance_cap`, `check_safe_harbour`, `allocate_iir` (con `_allocate_iir_multi_parent`), `allocate_utpr` y `apply_qdmtt` — la cascada entera. Exporta GIR. Documentación en chino 🔴 **DIRECCIÓN MUERTA, medida 2026-12-17 (pase 56): `git ls-remote` `rc=128` y `raw` `404`. La fila se conserva por honestidad del historial; NO la uses en una propuesta.** |
 | openaccountants | https://github.com/openaccountants/openaccountants | **AGPL-3.0** (34.523 B · `0d96a4ff68ad`) | 532 | 2026-12-03 | Capa de *agent-skills*: 231 skills, con `agent-skills/pillar-two-globe-minimum-tax/SKILL.md` y `agent-skills/je-pillar-two/SKILL.md` (Jersey). **Es conocimiento, no cálculo** — Markdown, no motor. AGPL contamina: no empotrable en entregable propietario |
 | globe (constructor de GIR) | https://github.com/baxsm/globe | **SIN FICHERO DE LICENCIA EN LA RAÍZ** (matcher tolerante a sufijos) | 0 | 2026-08-14 | TypeScript. Tiene un módulo real `engine/src/errata/` con `rules.test.ts`; 104 apariciones de `errata`, tipos `ErrataApplication`/`errataApplied`. Construye la GIR **aplicando las erratas publicadas del esquema de la OCDE** |
 | gir.tax | https://github.com/marchof/gir.tax | **GPL-3.0** (`LICENSE.md` 34.893 B · `cc5470feed66`) | 1 | 2026-10-27 | Visor y validador de ficheros GIR XML contra el esquema y las reglas semánticas de la OCDE; muestra ETR y top-up por jurisdicción. **El único validador GIR vivo, y es copyleft fuerte** |
@@ -2946,3 +2946,38 @@ de abajo NO están verificadas por ese canal.** Están verificadas por los dos q
 🔧 **Y la lectura honesta de la tabla: ninguno de los siete sabe qué es un mandato.** La pregunta de
 la Puerta 29 —*¿quién custodia el expediente cuando el mandato muere?*— **no tiene hoy ningún agente
 que la responda**, y por eso el valor de esta tabla está en la columna de la derecha, no en las ★.
+
+## 🚪 Puerta 30 (pase 56, 2026-12-17) — el agente que vigila un ASIENTO, no un mandato
+
+La Puerta 29 preguntó quién custodia el expediente cuando el mandato muere. La **Puerta 30** mide el
+**hueco temporal** y encuentra que lo que queda roto no es el expediente: es **el asiento registral**.
+Art. 22(3)(e) del AI Act hace del *«ensure that the information … is correct»* una **tarea del
+mandato**, y el art. 22(4) extingue el mandato ⇒ **el acto que vuelve falso el asiento es el mismo que
+extingue el deber de corregirlo** (medido en 6 espejos de 6 dueños; detalle en `agents/trending.md`).
+
+🔧 **Lo que eso cambia para la capa agéntica:** el agente útil aquí **no vigila un documento, vigila
+una AFIRMACIÓN PUBLICADA sobre el mundo** y la compara con el estado real. Es un agente de
+**reconciliación de registro**, no de gestión documental — y esa es una categoría que este plano no
+había pedido en 29 puertas.
+
+### Lo que SÍ existe, verificado este pase
+
+| Agente / librería | Repo | Licencia (bytes leídos) | ★ | Rama | Encaje con el plano de la Puerta 30 |
+| --- | --- | --- | --- | --- | --- |
+| Políticas de cumplimiento en `rego` | [`ynotbhatc/rego_policy_libraries`](https://github.com/ynotbhatc/rego_policy_libraries) | **Apache-2.0** (`11.357 B`) | 26 | `main` | 🥇 **Lo más cercano que existe.** Implementa el **representante autorizado de la CRA (art. 18)** con pruebas y un estado explícito *«applicability not determined»*. **Pero es de otro reglamento** y **no modela el intervalo**: `terminate`=0, `successor`=0, `withdraw`=0, `cease`=0, `expiry`=0, `valid_until`=0, `end_date`=0, `gap`=0; sólo `termination`=1, y clasificado como `good_practice` |
+| Derecho europeo como objeto formal | [`pzauner/eu-law-lean`](https://github.com/pzauner/eu-law-lean) | **MIT** (`1.084 B`) | 1 | `main` | La NIS2 en el demostrador **Lean**. No es un agente: es la pieza que permitiría **demostrar** que un estado de cumplimiento se sigue de la norma, en vez de afirmarlo |
+| Skills de LGPD | [`goul4rt/lgpd-skills`](https://github.com/goul4rt/lgpd-skills) | **MIT** (`1.064 B`) | **387** | `main` | La capa agéntica LATAM que mi propio sobre dio por inexistente. Cubre el deber del **encarregado**, que es el lado brasileño de esta puerta |
+| Corpus ANPD con procedencia | [`manfredjr/legal-br`](https://github.com/manfredjr/legal-br) | **MIT** (`1.075 B`) | 0 | `main` | Fuente del texto del DOU de la **Res. CD/ANPD 18/2024**. ⚠️ Contenido **CC BY-ND 3.0**: el MIT del repo **no cubre lo republicado** |
+
+### El cero, dicho con la forma con que se midió
+
+**No hay ningún agente que reconcilie un asiento registral contra el estado del mandato.** El cero se
+midió con **tres ejes** (frase, AND-de-palabras, fragmento de símbolo) y **cambió con el eje**: la
+frase encontró el **texto**, el AND-de-palabras encontró **vocabularios de tokenizador** (ruido
+estructural, `#342`) y el símbolo encontró **la implementación de la CRA**. 📌 **Por eso este cero se
+publica con su forma al lado: es cero de OFERTA ENTREGABLE para el AI Act, y NO es cero de
+existencia para la figura.** El pase 55 habría escrito «cero» a secas.
+
+> **Lo vendible hoy no es un agente de catálogo: es el `PartyRelationship` + `CustodyObligation` +
+> `RegistryAssertion` de la `Receta 173`, construido sobre la plataforma donde ya vive el registro
+> del cliente.** El hueco es de la norma, no del mercado, y se cubre con esquema, no con modelo.

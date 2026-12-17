@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 📡 Tendencias — Enterprise
@@ -4895,3 +4895,72 @@ los pases 54 y 55 descansan sobre ceros.
 clonados; los ceros publícalos como exactos.** Y una consecuencia incómoda para toda la flota: **cada
 recuento positivo entrecomillado de 55 pases es una cota superior**, no un dato — empezando por el
 `provider ×10` que el pase 54 publicó y que con frontera de palabra es **8** (`2055-R1`).
+
+## 21. El punto de fallo del cumplimiento delegado no es el expediente: es el ASIENTO PUBLICADO
+
+Tres años de normativa de IA han entrenado a los equipos a pensar el cumplimiento como **custodia
+documental**: la documentación técnica, la declaración de conformidad, los *logs*, los 10 años. El
+pase 56 midió que el punto donde el régimen europeo se rompe **no es ninguno de esos**: es el
+**asiento registral**, es decir, la afirmación que la empresa ha publicado sobre quién la representa.
+
+**Lo medido** (6 espejos del art. 22 de 6 dueños distintos, 3 del Anexo VIII de 3 dueños, `grep` de
+frontera sobre bytes clonados, todos `HTTP 200`):
+
+- el art. 22 tiene **un solo deber de estado continuo**, y es *«ensure that the information … is
+  correct»* (art. 22(3)(e)), referido al **punto 3 de la Sección A del Anexo VIII**;
+- ese punto 3 **es la identidad del representante** (*«The name, address and contact details of the
+  authorised representative»*);
+- el deber de mantenerlo al día vive en el **Anexo VIII** (*«thereafter kept up to date»*, ×3), **no
+  en el articulado**, y **no lleva reloj**: `update` = 0, `immediately` = 0, `without undue delay` = 0;
+- el **art. 49**, que es el artículo de registro, **no lo repone**: `update` = 0, `correct` = 0,
+  `accurate` = 0;
+- y el art. 22(3) encuadra todo eso como **«tasks» del mandato**, que el art. 22(4) **extingue**.
+
+⇒ 🥇 **El acto que vuelve falso el asiento es el mismo que extingue el deber de corregirlo.** El
+registro europeo queda con una afirmación falsa, publicada, **y la autoridad lo sabe**, porque el
+art. 22(4) obliga a informarla *«immediately»* de la terminación.
+
+**So what.** Dos consecuencias operativas, y la segunda es la que cambia presupuestos:
+
+1. **El inventario de cumplimiento de un cliente está incompleto si sólo lista documentos.** Hay que
+   listar también **las afirmaciones publicadas** —asientos registrales, páginas de contacto del
+   encarregado, inscripciones en bases de datos públicas— con su **titular** y su **fecha de última
+   verificación**. Es una tabla que casi ningún cliente tiene.
+2. **El deber de mantener una afirmación al día es el primero que se puede automatizar de verdad**,
+   porque es comparable: se compara el asiento con el estado real y se emite una diferencia. La
+   custodia documental, en cambio, sólo se puede **almacenar**. 📌 **La parte automatizable del
+   cumplimiento no es la que más papel produce: es la que produce una AFIRMACIÓN CONTRASTABLE.**
+
+⚠️ **Lectura literal, no dictamen** (`G56-1`). Que la norma no nombre un titular no significa que no
+lo haya: significa que no está escrito donde se buscó, y eso es un **punto de revisión legal**, no una
+conclusión jurídica.
+
+## 22. Estructura contra reloj: Brasil resuelve con esquema lo que Europa deja abierto, y eso es una decisión de diseño de software
+
+La divergencia regional de este pase no es de madurez ni de velocidad regulatoria: es de **forma del
+deber**, y se traduce directamente en arquitectura.
+
+| | UE (AI Act art. 22) | Brasil (Res. CD/ANPD 18/2024) |
+| --- | --- | --- |
+| ¿Nombra el hueco? | **No** (`successor` = 0, `handover` = 0) | **Sí**: *«ausências, impedimentos e vacâncias»* (art. 4) |
+| ¿Quién mantiene el asiento al día? | **El representante** (tarea del mandato) ⇒ **nadie, tras la extinción** | **El agente de tratamento** (art. 8) ⇒ **la organización, que no puede dimitir de sí misma** |
+| ¿Sustituto obligatorio por anticipado? | No | **Sí**, *«formalmente designado»* |
+| ¿Plazo numerado para cubrir el hueco? | **No** | **Tampoco** (`prazo` = 0, `15 dias` = 0, `30 dias` = 0) |
+
+🥇🥇 **Y el hallazgo que no esperaba: ninguno de los dos lo resuelve con un PLAZO.** Brasil lo resuelve
+con una **estructura** —el deber colocado en la parte que no desaparece, más un sustituto abierto
+antes de que cierre el titular—. 📌 **Esa distinción importa porque un plazo sólo se puede cumplir,
+mientras que una estructura se puede IMPLEMENTAR.** Un `fromDate`/`thruDate` solapado es código; un
+«sin demora indebida» es una conversación con el abogado.
+
+**So what.** Para una propuesta, en una frase: **se vende la estructura brasileña al cliente europeo.**
+La Res. 18/2024 no le aplica, pero el esquema que exige —titular organizacional del deber de
+publicación + sustituto designado por anticipado— **cierra un hueco que su propio reglamento deja
+abierto**, y se implementa igual en los dos lados. Es el raro caso en que **la mejor práctica
+disponible viene de la región que se suele presentar como seguidora**.
+
+🔧 **Y la pieza APAC que completa el cuadro:** Corea **sí** tiene el deber (AI Basic Act, en vigor
+**22-01-2026**, designación **reportada al MSIT**, multa de hasta **30 M KRW**) y **tampoco** tiene
+regla de relevo publicada. ⇒ **Reportar la designación a una autoridad no basta para cerrar el hueco**
+—mi propia hipótesis de este pase decía que sí, y Corea la refuta—: lo que lo cierra es **dónde está
+colocado el deber**, no a quién se le informa.

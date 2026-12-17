@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 🧩 Patrones de composición — Enterprise
@@ -6374,3 +6374,79 @@ mientras el mandato vive ambas cosas coinciden.
 🔧 **Se vende al responsable de cumplimiento del proveedor de tercer país y al despacho que actúa como
 representante autorizado** —que es una empresa europea, responsable, y hoy con un deber cuyo titular
 el Reglamento no nombra—, no al CISO.
+
+## Receta 173 — El asiento que no puede quedar huérfano (Puerta 30, pase 56)
+
+**El problema del cliente, en una frase.** Un proveedor de tercer país tiene sistemas de alto riesgo
+en el mercado de la UE; su representante autorizado **dimite** (art. 22(4), y la norma le obliga a
+dimitir precisamente cuando el proveedor incumple). A partir de ese instante **el asiento del art. 49
+/ Anexo VIII afirma públicamente algo falso** —quién le representa— y **el deber de corregirlo se
+extinguió con el mandato**, porque el art. 22(3) lo encuadra como *tarea del mandato*.
+
+**A quién se le vende.** Al **despacho europeo que actúa de representante autorizado** (es una empresa
+europea, responsable, y hoy sostiene un deber cuyo titular el Reglamento no nombra tras la
+terminación) y al responsable de cumplimiento del proveedor. **No al CISO.**
+
+### Las piezas, todas verificadas en el pase 56
+
+| Capa | Pieza | Licencia | Por qué ésta |
+| --- | --- | --- | --- |
+| Registro de partes y vigencias | [`apache/ofbiz-framework`](https://github.com/apache/ofbiz-framework) (rama **`trunk`**) | **Apache-2.0** | `PartyRelationship` con `fromDate`/`thruDate` **ya es** la forma del mandato |
+| Esquema del asiento | [`CommonAccord/Cmacc-Org`](https://github.com/CommonAccord/Cmacc-Org) (rama **`master`**) | **MIT** | El Anexo VIII parametrizado (`{_authorised_representative}`): los 13 campos de la Sección A, sin teclearlos |
+| Juicio (política) | [`ynotbhatc/rego_policy_libraries`](https://github.com/ynotbhatc/rego_policy_libraries) | **Apache-2.0** | El patrón de estado **ternario** que esta receta necesita: `compliant` / `good_practice` / **`applicability not determined`** |
+| Texto normativo citable | [`lexifina/european-union-law`](https://github.com/lexifina/european-union-law) + [`xerj-org/corpus-eurlex-core`](https://github.com/xerj-org/corpus-eurlex-core) | `STRATIFIED_GRANT` / `NOASSERTION` | Art. 22, 49 y Anexo VIII con **procedencia declarada** (`CELEX`, `eli-subdivision`, fecha) |
+| Lado LATAM | [`manfredjr/legal-br`](https://github.com/manfredjr/legal-br) + [`goul4rt/lgpd-skills`](https://github.com/goul4rt/lgpd-skills) | **MIT** / **MIT** | Res. CD/ANPD 18/2024 en texto del DOU, y la capa de *skills* del encarregado |
+| El modelo de la puerta | `compose/code/p56-el-asiento-huerfano/` | — | `PASS=18 FAIL=0`, ejecutado este pase |
+
+### El cableado
+
+```
+[ ERP del cliente — OFBiz/Odoo/Dolibarr, STOCK, copyleft, su despliegue ]
+        │  PartyRelationship(mandato)  fromDate ──────── thruDate
+        ▼
+[ RegistryAssertion  (NUESTRO, repo aparte, Apache-2.0/MIT = IP de Globant) ]
+        │   campo: Anexo VIII Sección A punto 3  ←── el que se vuelve falso
+        │   titular_del_deber: calculado, NO copiado del mandato
+        ▼
+[ Política rego: compliant / good_practice / APPLICABILITY_NOT_DETERMINED ]
+        │   regla dura: asiento falso ∧ titular = ∅  ⇒  HUÉRFANO
+        ▼
+[ Consola humana: el huérfano NO se autocorrige; se escala al despacho ]
+```
+
+**Los cinco pasos, y el tercero es el que no está en ningún producto:**
+
+1. **Modela el mandato como relación con vigencia**, no como atributo del representante. En OFBiz es
+   `PartyRelationship` con `fromDate`/`thruDate`; en Odoo, `res.partner` con un modelo de vigencia
+   encima. **Nunca un campo `representative_id` en la ficha del sistema**: un campo no tiene fecha de
+   fin, y todo este plano trata de fechas de fin.
+2. **Modela el ASIENTO como entidad separada del mandato.** Mientras el mandato vive, los dos objetos
+   coinciden y parecen redundantes. **Esa apariencia de redundancia es la trampa**: el día que el
+   mandato muere, el asiento debe seguir existiendo —falso— para que alguien pueda verlo.
+3. 🥇 **Calcula el titular del deber; no lo heredes.** `titular_del_deber_tras_la_extinción` es una
+   **función del régimen**, no un campo del mandato: en la UE devuelve **∅** (el deber era tarea del
+   mandato), en Brasil devuelve **la organización** (art. 8), en Corea devuelve la organización con un
+   deber de reporte al MSIT. Es exactamente lo que implementa `asiento_huerfano.py`. **Si lo heredas
+   del mandato, el `DELETE` en cascada se lleva el deber y reproduces el hueco del Reglamento dentro
+   de tu esquema.**
+4. **Dispara tres cosas al terminar el mandato, no una:** (a) cierra la relación; (b) emite la
+   notificación *«immediately»* del art. 22(4) con sus razones; (c) 🔴 **marca el asiento como
+   HUÉRFANO y escálalo a una persona** — porque (c) es el paso que la norma no ordena y ningún
+   producto trae.
+5. **Para el cliente brasileño, usa la figura que ya existe** (art. 4: `substituto formalmente
+   designado`): una **segunda relación abierta ANTES de que cierre la primera**. Y **véndele esa misma
+   estructura al cliente europeo**, donde la norma **no** la exige y el hueco está abierto.
+
+### Prueba de aceptación (la que delata el error)
+
+> Termina el mandato en `t₁`. **El asiento debe quedar en estado `HUÉRFANO`: campo falso y titular
+> `∅`** — visible, escalado, y **NO** autocorregido. Si tu sistema lo marca «conforme» porque ya no
+> hay mandato que incumplir, o lo borra con el mandato, **acabas de ocultar el único hallazgo de esta
+> puerta.** Y corre la misma prueba con el régimen brasileño: **ahí el resultado correcto NO es
+> huérfano**, es *falso pero con titular*. Si tu código devuelve lo mismo en los dos, no has
+> modelado el régimen, has modelado el mandato.
+
+⚠️ **Límite declarado.** Esto **no es un dictamen** (`G56-1`): que el titular no esté escrito donde se
+buscó no prueba que no exista en otra parte del Reglamento o en la transposición nacional. Se entrega
+como **punto de revisión legal con la cita exacta al lado**, que es más valioso para un despacho que
+una conclusión, y menos peligroso para el cliente.

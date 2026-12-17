@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 🏗️ Repos fundacionales — Enterprise
@@ -4606,7 +4606,7 @@ El art. 10 de la Directiva (UE) 2023/970 no pide una brecha: pide la parte **inj
 
 | Repo | ★ | Licencia | Rama | Papel |
 |---|---|---|---|---|
-| `github.com/cabinetoffice/gender-pay-gap` | 5 | ⚠️ **SIN FICHERO DE LICENCIA** | `main` | **El servicio de brecha salarial del Gobierno del Reino Unido**, el registro público que realmente funciona en Europa — y **no está licenciado** |
+| `github.com/cabinetoffice/gender-pay-gap` | 5 | ⚠️ **SIN FICHERO DE LICENCIA** | `main` | **El servicio de brecha salarial del Gobierno del Reino Unido**, el registro público que realmente funciona en Europa — y **no está licenciado** 🔴 **DIRECCIÓN MUERTA, medida 2026-12-17 (pase 56): `git ls-remote` `rc=128` y `raw` `404`. La fila se conserva por honestidad del historial; NO la uses en una propuesta.** |
 | `github.com/urbanodx/eu-pay-transparency-data` | 0 | **CC-BY-4.0** (18.659 B) | ⚠️ **`pro`** | Dataset semanal de divulgación salarial en ofertas de los 27. **Commit de HOY (2026-12-04).** Segunda rama no-`main` del pase |
 | `github.com/zenbuffy/irishGenderPayGap` | 9 | **CC0-1.0** (7.048 B) | `main` | Brecha irlandesa **tal como la reportan las empresas**, recopilada por la sociedad civil porque el Estado no centralizaba el registro. Commit 2026-11-30 |
 | `github.com/hiring-lab/pay-transparency` | 1 | **CC-BY-4.0** (18.658 B) | `main` | Indeed Hiring Lab: proporción de ofertas con salario explícito. La única serie temporal del art. 5 que existe |
@@ -5356,3 +5356,40 @@ Este pase leyó el articulado en **8 espejos de 8 dueños** por `raw.githubuserc
 🔴 **Cuatro de ocho no declaran nada. Y los tres que convergían byte a byte en el art. 22 incluyen a
 dos de esos cuatro.** La mayoría estaba construida con espejos no citables, y el único con
 procedencia consolidada quedaba **fuera** de ella por cinco caracteres de maquetación (hallazgo 6).
+
+## 🚪 Puerta 30 (pase 56, 2026-12-17) — el sustrato del ASIENTO: quién sostiene una afirmación publicada
+
+La Puerta 30 necesita por debajo algo que las 29 anteriores no pedían: **un registro de afirmaciones
+publicadas con titular del deber de mantenerlas**, no un gestor documental. Lo medido es que el
+sustrato existe **a trozos** y que la pieza que falta es siempre la misma: **el titular**.
+
+| Repo | Licencia (bytes leídos) | ★ | Rama | `pushed_at` | Capa que aporta |
+| --- | --- | --- | --- | --- | --- |
+| [`ynotbhatc/rego_policy_libraries`](https://github.com/ynotbhatc/rego_policy_libraries) | **Apache-2.0** (`11.357 B`, `c71d239df917`) | 26 | `main` | 2026-12-17 | **Política como código con cobertura declarada por regla.** 53 ficheros CRA + 2 NIS2. El patrón reutilizable es el estado ternario: `compliant` / `good_practice` / **`applicability not determined`** — que es justo lo que un asiento huérfano necesita para no contarse como «conforme» |
+| [`pzauner/eu-law-lean`](https://github.com/pzauner/eu-law-lean) | **MIT** (`1.084 B`, `89acf7e0b803`) | 1 | `main` | 2026-12-11 | **Formalización en Lean de la NIS2.** Capa nueva en esta KB: la norma como teoría, no como corpus |
+| [`CommonAccord/Cmacc-Org`](https://github.com/CommonAccord/Cmacc-Org) | **MIT** (`LICENSE.md`, `1.083 B`) | 50 | **`master`** | 2026-12-15 | El **Anexo VIII** como plantilla con variables (`{_authorised_representative}`): el esquema del asiento, ya parametrizado |
+| [`manfredjr/legal-br`](https://github.com/manfredjr/legal-br) | **MIT** (`1.075 B`, `473fa420f363`) | 0 | `main` | 2026-08-22 | Corpus **ANPD** de 13 ficheros con URL oficial dentro del texto. ⚠️ Contenido **CC BY-ND 3.0** |
+| [`goul4rt/lgpd-skills`](https://github.com/goul4rt/lgpd-skills) | **MIT** (`1.064 B`, `0e2a60d70047`) | **387** | `main` | 2026-11-30 | La capa de *skills* LGPD más adoptada del canal |
+| [`LexaurinTheDog/Komentar-DE-INSO-1994`](https://github.com/LexaurinTheDog/Komentar-DE-INSO-1994) | **Apache-2.0** | 0 | `main` | 2026-10-23 | Comentario de insolvencia alemana: el sentido **societario** de «sin representante» (persona jurídica sin órgano), que es el análogo más cercano al hueco europeo |
+
+### 🥇 Una causa nueva de `NOASSERTION`, y es la única buena de las siete: `STRATIFIED_GRANT`
+
+[`lexifina/european-union-law`](https://github.com/lexifina/european-union-law) sale `NOASSERTION`.
+Su `LICENSE` (**2.320 B**, `sha256₁₂ fad236940f22`, **leído entero**) concede **dos licencias a dos
+estratos del mismo repositorio**: el **texto legal** bajo la **Decisión 2011/833/UE** (con los arts. 3
+y 6 citados y el disclaimer de autenticidad del DO) y **la disposición y las herramientas** bajo
+**CC0 1.0** — más una **lista declarada de las transformaciones aplicadas**.
+
+🔴 **El clasificador dice «sin licencia» sobre la postura mejor documentada de todo el plano.** Y el
+contraste lo remata: `manfredjr/legal-br` lleva **MIT** y republica contenido **CC BY-ND 3.0**.
+**Misma estratificación; uno la declara y el otro no.** ⇒ 📌 **Regla para toda la flota: en un repo de
+textos legales, el `LICENSE` gobierna el ARREGLO, no el TEXTO. Hay que leer las dos capas, y
+`spdx_id` no tiene forma de expresarlo.**
+
+### Lo que falta, dicho como hueco y no rellenado
+
+- **Ningún repo implementa la reconciliación asiento ↔ mandato** (`2056-G3`). La pieza existe como
+  esquema (`Cmacc-Org`), como política (`rego_policy_libraries`, otro reglamento) y como texto
+  (los seis espejos), **nunca junta**.
+- **La CRA art. 18 no se ha leído en primario** (`2056-G2`): la comparación de fuerza normativa con el
+  AI Act se apoya en el comentario del autor de la librería y en un resumen secundario alemán.

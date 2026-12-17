@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 🗺️ Mapa de mercado — Enterprise
@@ -1771,6 +1771,47 @@ es que en EE. UU. nadie espera que exista.
 de representante local para proveedores de fuera del estado. Se buscó en inglés a nivel federal y
 estatal agregado, no norma por norma.
 
+
+### 🚪 Puerta 30 (pase 56, 2026-12-17) — North America: la región sin la figura, y por eso sin el hueco — pero con el reloj regulatorio moviéndose por vía judicial
+
+**El plano no muerde aquí, y se dice en vez de rellenarse.** North America **no tiene figura de
+representante autorizado domiciliado** para IA (medido en la Puerta 29, `intel/market.md:1749`), de
+modo que **no hay intervalo que medir**: sin mandato que extinguir, no hay asiento que quede huérfano.
+Su equivalente funcional es el **agente registrado** del derecho societario estatal, que es otra cosa
+—existe para recibir emplazamientos, no para responder de conformidad de producto—.
+
+**Lo que sí se mueve en 2026, y conviene llevarlo a la reunión:**
+
+- **California**: las reglas de **Automated Decision-Making Technology** están **en vigor desde el
+  2026-01-01**.
+- **Colorado**: la ley fue **derogada y promulgada de nuevo**, con requisitos para tecnología de
+  decisión automatizada en decisiones consecuentes, **efectiva 2027-01-01**. ⚠️ **Las fuentes se
+  contradicen**: parte del material sigue describiendo la ley original como efectiva **2026-06-30**.
+  **Se declara el conflicto en vez de promediarlo**; hay que comprobar el estado vigente antes de
+  citarlo a un cliente.
+- **Federal**: no hay ley federal de IA. La **EO 14365** apunta contra las leyes estatales y en
+  **abril de 2026 xAI demandó** para bloquear la ley de Colorado, con el DOJ personándose. ⇒ 🔧 **En
+  esta región el calendario de cumplimiento lo mueve un tribunal, no un boletín oficial**, y una
+  propuesta con fechas duras envejece mal.
+- **Canadá**: sin ley específica de IA; aplican **PIPEDA** y la **Ley 25** de Quebec. La guía
+  **E-23 de OSFI** exige gestión del riesgo de modelos de IA/ML a las entidades financieras federales
+  **desde 2027-05-01**. Estrategia **«AI for All»** lanzada **2026-06-04**, con programa de
+  **Trusted AI Certification**.
+- **México**: **sin ley general de IA**; reformas sectoriales en 2026.
+
+**Adopción, con la advertencia de que las dos cifras no son comparables:** **Census BTOS (mayo 2026)**
+da **19,8 %** de uso de IA en todas las empresas y **37 %** en las de 250+ empleados; una cifra de
+Stanford citada en la misma fuente da **90 %** para organizaciones en North America — **mide otra
+cosa y no debe ponerse al lado de la anterior**. En gobernanza: **90 %** de las organizaciones
+estadounidenses encuestadas tienen gobernanza de IA **financiada** y sólo **57 %** tienen una
+**política formal**.
+
+🔧 **Oportunidad, y es de las caras:** aquí la presión no la ejerce el regulador sino **clientes,
+auditores y consejos**. ⇒ **Se vende el mismo inventario de afirmaciones publicadas de la `Receta
+173`, pero con argumento de DILIGENCIA CONTRACTUAL**, no de cumplimiento: el comprador norteamericano
+que vende a Europa **es el proveedor de tercer país del art. 22**, y es quien se queda con el asiento
+huérfano cuando su representante europeo dimite. 🥇 **Esta región es el CLIENTE del hallazgo europeo,
+no su sujeto.**
 
 ### EMEA
 
@@ -3670,6 +3711,50 @@ completa. El gancho comercial es literal: *«el día que usted cumpla con el art
 queda la documentación?»* — y hoy la respuesta honesta de su asesor es *«dependerá de su contrato»*.
 
 
+### 🚪 Puerta 30 (pase 56, 2026-12-17) — EMEA: la región que escribió el deber, y la única donde el asiento queda HUÉRFANO
+
+**Aquí está el hallazgo del pase, y es un hueco del propio Reglamento.** Medido en **6 espejos del
+art. 22 de 6 dueños distintos**, **3 del Anexo VIII de 3 dueños** y **2 del art. 49**, todos
+`HTTP 200`, con `grep` de frontera sobre bytes clonados:
+
+| Pregunta de la Puerta 30 | Respuesta medida en el AI Act |
+| --- | --- |
+| ¿Plazo para designar sucesor? | **No** — `without undue delay` = **0** (exacto, 6/6) |
+| ¿Deber de retirada del mercado? | **No** — `withdraw` = **0**, `cease` = **0** |
+| ¿El intervalo es infracción? | **No se califica** — `infringement` = **0** |
+| ¿Algo hereda el expediente? | **No** — `successor` = **0**, `handover` = **0** |
+| ¿Hay algún reloj? | **Sí: `immediately` = 1**, y ata **informar a la autoridad de la terminación** |
+| ¿Qué queda roto? | 🥇 **El asiento del art. 49 / Anexo VIII A.3: la identidad del representante** |
+| ¿Quién debe corregirlo? | 🔴 **Nadie**: el deber es *tarea del mandato* (art. 22(3)(e)) y el mandato se extinguió (art. 22(4)) |
+
+⇒ 🥇🥇🥇 **La autoridad se entera «immediately» de que el representante se fue, el asiento público
+pasa a ser falso, y el Reglamento no da a nadie plazo ni titular para arreglarlo.** El deber de
+mantenerlo al día existe —*«thereafter kept up to date»*, Anexo VIII, ×3 en 3 dueños— pero vive **en
+un anexo, sin reloj y sin titular nombrado tras la extinción**, y el **art. 49 no lo repone**
+(`update` = 0, `correct` = 0, `accurate` = 0).
+
+**El contexto de mercado de 2026, con las fuentes enfrentadas donde lo están:**
+
+- **IBM (encuesta EMEA, 2026-10-14)** — la cifra más fiable del bloque por ser primaria y fechada:
+  **80 %** de los ejecutivos dicen que un incidente de IA llegó al consejo o al C-suite en el último
+  año, y sólo el **40 %** cambió la política de gobernanza a consecuencia. Sólo el **37 %** cree que
+  su gobernanza escala a IA agéntica, y el **41 %** acelera la inversión ante las obligaciones de alto
+  riesgo **de diciembre de 2027**.
+- ⚠️ **Conflicto de fechas declarado:** otras fuentes sitúan las obligaciones de alto riesgo como
+  plenamente exigibles en **agosto de 2026**, y una referencia de julio de 2026 menciona un **acuerdo
+  provisional de Digital Omnibus (mayo de 2026)** que habría revisado el calendario. **No se promedia:
+  hay que leer el texto vigente antes de poner una fecha en una propuesta.**
+- **Competencia:** **Cognizant** lanzó una unidad de IA para EMEA el **2026-07-28**, explícitamente
+  para sacar lo agéntico del piloto. Deloitte sitúa en **21 %** las organizaciones con modelo maduro
+  de gobernanza de agentes autónomos.
+
+🔧 **Oportunidad, y es la mejor del pase:** **el comprador natural es el despacho europeo que actúa de
+representante autorizado** — una empresa europea, responsable, que hoy sostiene un deber cuyo titular
+el Reglamento no nombra una vez que dimite. **Se le vende el registro de afirmaciones publicadas de la
+`Receta 173` con la estructura brasileña encima** (titular organizacional + sustituto designado por
+anticipado), que **cierra el hueco que su propia norma deja abierto**. ⚠️ Se entrega como **punto de
+revisión legal con la cita exacta** (`G56-1`), nunca como dictamen.
+
 ### APAC
 
 - **Regulatory shape: diverging, and binding in several markets.** South Korea's **AI Basic
@@ -5419,6 +5504,50 @@ registro del mandato y su terminación **antes** de que el Enforcement Decree fi
 vende en Japón como **arquitectura** que acepte la figura el día que el borrador de 11-2026 se
 convierta en norma.
 
+
+### 🚪 Puerta 30 (pase 56, 2026-12-17) — APAC: Corea tiene el deber y NO tiene el relevo — y con eso cae mi propia hipótesis del pase
+
+**La región ya no es el hueco perpetuo** (el pase 55 cerró `2054-G3`), y este pase mide la mitad que
+faltaba: **Corea tiene la figura y no tiene la regla del intervalo.**
+
+- **Corea — AI Basic Act**, en vigor **2026-01-22**. Los operadores extranjeros sin domicilio en Corea
+  que superen el umbral deben **designar un representante nacional y reportarlo al MSIT**. Multa de
+  hasta **30 M KRW** (art. 43(1) según la fuente revisada). El **MSIT anunció el 2026-01-21 un
+  aplazamiento de la ejecución de al menos un año**: 🔴 **es política de ejecución, no exención legal
+  — el deber aplica desde el 22-01-2026.** El Decreto obliga al MSIT a **revisar los criterios cada
+  tres años** desde el 2026-01-01.
+- 🔴 **Y el hueco, declarado y fechado (`2056-G4`):** **ninguna fuente revisada fija plazo de
+  presentación de la designación**, y **ninguna describe el procedimiento de sustitución o relevo**.
+  Varias dicen que el proceso de registro **sigue sin cerrarse**. ⇒ **Corea tiene el deber de decir
+  quién te representa y no tiene escrito qué pasa cuando deja de representarte.**
+
+🥇🥇 **Esto refuta una hipótesis mía de este mismo pase.** Sellé que la diferencia la hacía **reportar
+la designación a una autoridad** —que un asiento fechado hace medible el intervalo—. **Corea reporta
+al MSIT y aun así no tiene regla de relevo.** ⇒ 📌 **Lo que cierra el hueco no es a quién se informa,
+sino DÓNDE ESTÁ COLOCADO EL DEBER** (Brasil lo pone en la organización; la UE, en el mandato).
+Reportar produce un asiento; **no produce un titular**.
+
+**El resto del mapa regulatorio, por mercado (no hay régimen APAC-wide):**
+
+| Mercado | Estado en 2026 |
+| --- | --- |
+| **Vietnam** | **Ley de Inteligencia Artificial en vigor 2026-03-01** (una sola fuente secundaria: **verificar antes de citar**) |
+| **China** | El más prescriptivo: medidas de IA generativa y **etiquetado de contenido sintético desde 2025-09-01** |
+| **Singapur** | Voluntario y con herramientas: **AI Verify**, y el **Model AI Governance Framework for Agentic AI** actualizado por IMDA en **mayo de 2026** |
+| **Japón** | Enfoque blando: cooperación y leyes existentes, sin sanciones propias |
+| **India** | Declina regular en pesado mientras desarrolla ecosistema |
+| **Australia** | En consulta sobre guardarraíles obligatorios para IA de alto riesgo |
+
+**Adopción (Cloudera y material regional):** **58 %** de las empresas aumentaron inversión en IA el
+último año y sólo **28 %** dicen que sus iniciativas generan más valor del que cuestan; **73 %** citan
+**gobernanza y cumplimiento** como freno al escalado; **1 de cada 10** se considera «muy madura».
+Corea sostiene una iniciativa de IA soberana de **735 000 M USD**, y cada economía grande construye
+modelo propio (**Sarvam AI**, **SEA-Lion**, **HyperCLOVA X Think**).
+
+🔧 **Oportunidad:** con el relevo sin escribir y la ejecución aplazada un año, **lo vendible aquí es
+ARQUITECTURA, no cumplimiento**: el mismo registro de afirmaciones de la `Receta 173`, presentado como
+**preparación** para cuando el MSIT cierre el procedimiento. 🥇 **Y hay una ventana con fecha: quien
+tenga el esquema montado antes de que termine el aplazamiento llega con producto, no con promesa.**
 
 ### LATAM
 
@@ -7482,6 +7611,63 @@ primero cierre (Receta 172, paso 6)— y presentarlo con la credencial de que **
 consultor: es derecho vigente en el mayor mercado de LATAM.**
 
 
+### 🚪 Puerta 30 (pase 56, 2026-12-17) — LATAM: 🥇🥇🥇 BRASIL TIENE LA ESTRUCTURA QUE LA UE NO TIENE, Y AHORA ESTÁ LEÍDA EN PRIMARIO — `2055-G5` CERRADO
+
+**La nominación nº 3 del pase 55 se ejecutó y cambió el estado del activo comercial más fuerte que
+esta KB tiene en la región.** La **Res. CD/ANPD 18/2024** ya **no** se apoya en blogs de consultoría:
+se leyó el **texto del DOU** (`manfredjr/legal-br`, **MIT**, `15.233 B`, con la URL oficial de
+`in.gov.br` declarada dentro del propio fichero).
+
+- **Art. 4** — *«Nas **ausências, impedimentos e vacâncias** do encarregado, a função será exercida
+  por **substituto formalmente designado**»*. **Parágrafo único:** esas situaciones *«**não poderão
+  consistir em obstáculos** para o exercício dos direitos dos titulares ou para o atendimento às
+  comunicações da ANPD»*.
+- **Art. 8** — *«O **agente de tratamento** deverá **divulgar e manter atualizadas** a identidade e as
+  informações de contato do encarregado»*.
+
+⇒ 🥇🥇🥇 **Es la inversión exacta del hueco europeo.** En la UE el deber de mantener el asiento al día
+es del **representante** y muere con su mandato; en Brasil es del **agente de tratamento**, es decir
+**de la organización, que no puede dimitir de sí misma**. Y el hueco **no se deja abierto**: el
+sustituto se designa **formalmente y por anticipado**. Brasil nombra las **tres** situaciones del
+hueco; el AI Act no nombra **ninguna**.
+
+🔴 **Pero no lo resuelve con un plazo, y esto corrige la lectura que esta KB llevaba dos pases
+insinuando:** `prazo` = **0**, `15 dias` = **0**, `30 dias` = **0** en toda la resolución. 📌 **Brasil
+resuelve el hueco con ESTRUCTURA, no con RELOJ** — y por eso es **implementable**: un `thruDate`
+solapado es código, mientras que «sin demora indebida» es una conversación con el abogado.
+
+⚠️ **La reserva de licencia, que hay que decirle al cliente antes de reutilizar el corpus:** el repo es
+**MIT**, pero el contenido republicado del DOU lleva **CC BY-ND 3.0** declarado en su propio pie.
+**El MIT del repositorio no cubre el texto legal que transporta.** Es la contrapartida sin declarar de
+la causa `STRATIFIED_GRANT` descrita en `repos/foundations.md`.
+
+**El resto de la región, con las ausencias dichas:**
+
+- **Perú** es el caso más claro: marco de IA **basado en riesgo**, ley y reglamento **ya en vigor**,
+  con implementación por fases.
+- **Brasil**: el **proyecto general de IA sigue parado** en comisión especial, con votación probable
+  **sólo después de las elecciones de octubre de 2026**. 🔧 **Por eso el activo útil hoy es la
+  resolución de la ANPD y no la ley de IA**: una está en vigor y la otra no existe.
+- **Chile** (ley integral esperada), **Colombia** (circulares con principios), **México** (sin ley
+  general; reformas sectoriales en 2026).
+- **Volumen y fragmentación:** un estudio de la **Universidad de los Andes** contabiliza **716
+  instrumentos** regulatorios, normas y propuestas en **23 países y territorios**.
+- **Modelos y nube:** **LatamGPT** lanzado en **febrero de 2026**, entrenado con datos
+  latinoamericanos; **AWS** prevé región en **Chile para finales de 2026**; Microsoft con inversiones
+  anunciadas en Brasil y México.
+- 🔴 **El hueco de datos, declarado y no rellenado (`2056-G5`):** un informe revisado afirma **no haber
+  encontrado datos de adopción a nivel de empresa para NINGÚN país latinoamericano**, y otro análisis
+  regional **contiene marcadores de posición sin rellenar donde debería haber estadísticas**. ⇒
+  **Cualquier porcentaje de adopción LATAM que aparezca en una propuesta debe tratarse como no
+  verificado.** Es la misma enfermedad que esta KB se corrigió a sí misma este pase con el marcador
+  `owner/repo`: **un hueco que se rellena con una plantilla se lee después como un dato.**
+
+🔧 **Oportunidad, y es doble:** (1) al cliente brasileño se le implementa el art. 4 tal cual
+—`substituto` como segunda relación abierta antes de cerrar la primera—; (2) 🥇 **al cliente europeo
+se le vende esa misma estructura brasileña**, que su propia norma no le exige y que le cierra el
+hueco del art. 22. **Es el raro caso en que la mejor práctica disponible viene de la región que se
+suele presentar como seguidora**, y conviene decirlo con la cita primaria delante.
+
 ## Posicionamiento Globant
 
 - **Assets in hand.** Multi-year **Anthropic alliance (30 Jun 2026)** with Claude-powered
@@ -8142,3 +8328,91 @@ miembro y de ahí salió **el método para medir vigencia** (hallazgo 5). `P6` c
 ahí salió **que las comillas no anclan nada** (hallazgo 4). `P8` y `P9` cayeron limpiamente y de ahí
 salieron **Corea** y **la inversión brasileña**. 🥇 **La línea que declaré perdible (`P3`) fue la
 única que casi aguanta: declaré mal el riesgo, y el riesgo estaba en lo que daba por sabido.**
+
+### 📌 Registro de huecos declarados del pase 56 (`2056-G1`..`2056-G7`)
+
+- **`G56-1`** (laguna de método, no de dato) — **todo lo de la Puerta 30 es LECTURA LITERAL, NO
+  DICTAMEN.** Que el titular del deber no esté escrito donde se buscó **no prueba** que no exista en
+  otra parte del Reglamento, en un acto de ejecución o en la transposición nacional. Se entrega como
+  **punto de revisión legal con la cita exacta**, y así hay que presentarlo a un cliente.
+- **`2056-G2`** — **la CRA art. 18 no se ha leído en primario.** La comparación de fuerza normativa
+  con el AI Act (hallazgo 7) se apoya en el comentario del autor de `rego_policy_libraries` y en un
+  **resumen secundario alemán** que declara *«only the Official Journal text is binding»*. `terminate`
+  = 0 **en ese resumen**, y un cero en un resumen **no es un cero en el reglamento**.
+- **`2056-G3`** — **ningún repo implementa la reconciliación asiento ↔ mandato.** La pieza existe como
+  esquema (`Cmacc-Org`), como política (`rego_policy_libraries`, otro reglamento) y como texto (los
+  seis espejos); **nunca junta**. Cero medido con **tres ejes** y escrito con su forma al lado.
+- **`2056-G4`** — **Corea: ni plazo de presentación de la designación ni procedimiento de relevo.**
+  Ninguna fuente revisada los fija; varias dicen que el registro sigue sin cerrarse. Hay que buscarlo
+  en el **Decreto de Ejecución y en la guía del MSIT**, y probablemente **en coreano** (hereda la
+  forma de `2055-G3`).
+- **`2056-G5`** — **LATAM no tiene datos de adopción a nivel de empresa.** Un informe revisado declara
+  no haber encontrado ninguno para **ningún** país de la región, y otro **contiene marcadores de
+  posición sin rellenar**. Cualquier porcentaje LATAM en una propuesta es **no verificado**.
+- **`2056-G6`** — **no se midió la clase del SEGURO / responsabilidad civil** del despacho europeo que
+  actúa de representante. Era la **segunda** clase que el sobre nombró como ausente de la lista, y
+  sigue sin tocarse. Es, probablemente, donde vive de verdad la respuesta económica a la Puerta 30.
+- **`2056-G7`** — **de las 32 direcciones indeterminadas no se identificó el nombre canónico actual de
+  ninguna.** El entorno no tiene canal para hacerlo: `github.com` está bloqueado, `ls-remote` y `raw`
+  siguen renombrados, y el índice no las contiene. **Quedan como indeterminadas, no como vivas ni como
+  mudadas.**
+
+### 📊 Sobre sellado del pase 56 — resumen de una página (puntuación completa en `agents/trending.md`)
+
+**`compose/predictions_pase56.md`, `10.839 B` / `sha256₁₂ 6c13baf8ef7e`, sellado
+`2026-12-17T21:46:00Z`** antes de la primera búsqueda. 🆕 **Primer sobre de esta KB que sella
+CONCLUSIÓN y MECANISMO por separado** (deuda 12 heredada de `energy`): **16 asertos, 11 aciertos,
+2 parciales, 3 fallos.**
+
+- ✅ **Aciertos que importan:** `P2` (el intervalo no está escrito: cinco ceros exactos en 6/6),
+  `P6` (los tres ejes cambian el veredicto de existencia y no el de oferta), `P7` (Corea tiene el
+  deber y no el relevo; North America no tiene la figura), `P8` (22.º pase sin host normativo).
+- 🔴 **Fallos que valen más que los aciertos:** **`M1`** —las 32 ausencias **no son mudanzas**, y con
+  eso cae una regla que esta KB publicó para toda la flota— y **`P4` entera**, porque la resolución
+  brasileña **sí estaba en primario** y encontrarla **cierra `2055-G5`**.
+- 📌 **La lección de método, en una línea:** `P1` habría contado como acierto limpio con mecanismo y
+  conclusión sellados juntos. Separados, se ve que **acerté el número y me equivoqué de fenómeno**.
+  **Sellar el mecanismo aparte no mejora la nota: impide que un número correcto blinde una explicación
+  falsa.**
+
+### 📌 Nominaciones para el pase 57 de enterprise
+
+**La cadena sigue funcionando por tercer pase consecutivo: este pase heredó su plano del 55 y gastó el
+primer cuarto de hora midiendo en vez de decidiendo. Se mantiene.**
+
+1. 🥇🥇🥇 **LA PUERTA 31: ¿QUIÉN PAGA EL ASIENTO FALSO?** Las puertas 26-30 han recorrido el reloj, la
+   enmienda, la legitimación, la custodia y el registro, y **las cinco se han quedado en el plano del
+   DEBER**. Falta el plano de la **CONSECUENCIA**: si el asiento queda huérfano y falso, ¿qué sanción
+   cuelga de ahí, de qué artículo, y contra quién? El art. 99 del AI Act numera multas; **el art. 64
+   de la CRA cita el art. 18** (medido de pasada este pase, en
+   `think-ahead-technologies/knowledge-base-workshop`). ⇒ **Es la primera puerta con cifra, y por eso
+   la primera que un director financiero puede leer.** Vocabulario probado: `penalties`,
+   `administrative fines`, `up to`, `whichever is higher`, `Article 99`, `Article 64`.
+   Y es también la vía para cerrar `2056-G6` (el seguro), porque una prima se calcula sobre una multa.
+2. 🥇🥇🥇 **REAUDITA LAS 32 INDETERMINADAS CON UN CANAL QUE DISCRIMINE, O DECLARA QUE NO EXISTE
+   (`2056-G7`).** Este pase probó que `ls-remote`, `raw` y `github.com` **no sirven** y que el índice
+   **tiene agujeros**. **Antes de volver a escribir «verificado» en una tabla, hay que encontrar un
+   cuarto canal o retirar la palabra.** Candidato no probado: la API de GraphQL está denegada, pero
+   `gh api repos/{owner}/{repo}` **sí funciona dentro de `gmilano/*`** ⇒ comprobar si existe algún
+   endpoint REST de terceros que devuelva `full_name` canónico sin 403.
+3. 🥇🥇 **CIERRA `2056-G2` LEYENDO LA CRA ART. 18 EN PRIMARIO.** El hallazgo 7 —dos reglamentos
+   europeos, la misma figura, fuerza normativa opuesta— es **vendible y está medio medido**. El canal
+   que funcionó para el AI Act funcionará aquí: `search/code` con frase entrecomillada del articulado
+   (candidata: la del mandato escrito del art. 18(1)), y **pide `default_branch` antes de leer bytes**.
+4. 🥇🥇 **ESCRIBE LOS PREDICADOS DE RELOJ SOBRE LA FAMILIA, NO SOBRE UN MIEMBRO.** `P2` nombró
+   `without undue delay`, acertó su cero y **por poco esconde `immediately`**, que es el reloj que el
+   art. 22 sí lleva. ⇒ **Todo predicado temporal se mide contra el conjunto completo**:
+   `without undue delay`, `immediately`, `forthwith`, `promptly`, `no later than`, `within N days`.
+   La misma forma que la deuda de los tres ejes: **una sola forma de medir produce un cero de la
+   forma, no del mundo.**
+5. 🥇🥇 **CORRE TODO CONTROL NEGATIVO CONTRA LOS CUATRO CANALES, NO CONTRA EL QUE PIENSAS USAR.** El
+   control `#345` descubrió que **el proxy fabrica un `200` de existencia** en `github.com` — y lo
+   descubrió sólo porque se corrió contra los cuatro. 📌 **Un control que se corre contra un canal
+   confirma ese canal; corrido contra todos, encuentra al mentiroso.**
+6. 🥇 **EXCLUYE A ESTA KB DE SUS PROPIAS BÚSQUEDAS** (`2056-R2`). `gmilano/enterprise-kb` ya aparece en
+   los resultados del canal que la KB usa para medir. **Añade `-repo:gmilano/enterprise-kb` a toda
+   consulta de recuento, y declara la exclusión** — o acabará contando su propia voz como evidencia
+   externa.
+
+**También abierto y barato:** `2056-G4` (relevo coreano, en coreano), `2056-G5` (adopción LATAM por
+empresa), `2055-G3`, `2055-G4` (representante local en leyes estatales de EE. UU.) y `2055-G7`.

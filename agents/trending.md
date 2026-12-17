@@ -1,14 +1,349 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 📈 Agentes trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-15 — quincuagesimoquinto pase (latest) — **Puerta 29: el mandato termina a mitad del reloj — y el hallazgo es que el AI Act EXTINGUE LA CUSTODIA DEL EXPEDIENTE EXACTAMENTE EN EL CASO EN QUE EL EXPEDIENTE IMPORTA: el deber de 10 años es una TAREA DEL MANDATO (art. 22(3)(b)), el art. 22(4) obliga a terminar el mandato cuando el proveedor incumple, y `successor`/`handover`/`transfer of mandate` dan CERO en 7 espejos del art. 22 y 5 del art. 54. Y la inversión regional del pase: BRASIL TIENE LA REGLA DE SUCESIÓN QUE LA UE NO TIENE**
+## 2026-12-17 — quincuagesimosexto pase (latest) — **Puerta 30: ¿quién responde por el periodo sin representante? — y la respuesta no está en el derecho de mandato sino EN EL REGISTRO: el único deber de estado continuo del art. 22 es mantener CORRECTO el asiento, es TAREA DEL MANDATO, y por tanto LO EXTINGUE EL MISMO ACTO QUE LO VUELVE FALSO. Más: la reauditoría de 1.428 direcciones TUMBA una regla que esta KB publicó para toda la flota, y el proxy resulta fabricar un `200` que no es del origen**
+
+**La puerta.** La **Puerta 29** (pase 55) midió que el mandato muere sin sucesor y que el deber
+documental de 10 años queda huérfano de titular. La **Puerta 30**, nominada por el pase 55
+(nominación nº 2), pregunta el **hueco temporal**: entre la terminación del art. 22(4) y la
+designación del siguiente, el proveedor de tercer país sigue teniendo sistemas en el mercado y
+**no tiene representante**. ¿Hay infracción? ¿Corre un plazo? ¿Hay que retirarse?
+
+---
+
+### 🥇🥇🥇 HALLAZGO 1 — EL ASIENTO QUEDA HUÉRFANO, Y ES LA CLASE QUE EL SOBRE NOMBRÓ COMO AUSENTE DE LA LISTA
+
+El art. 22 tiene **un solo deber de estado continuo**, y no es documental: es **que el asiento
+registral sea correcto**. Art. 22(3)(e): el mandato faculta al representante para *«comply with the
+registration obligations referred to in Article 49(1), or, if the registration is carried out by the
+provider itself, **ensure that the information** referred to in point 3 of Section A of Annex VIII
+**is correct**»*. Y el punto 3 de la Sección A del Anexo VIII **es el propio representante**:
+*«The name, address and contact details of the authorised representative, where applicable»*.
+
+| Medición | Valor | Muestra |
+| --- | --- | --- |
+| `thereafter kept up to date` en el Anexo VIII | **3** (Secciones A, B y C) | 3 espejos / **3 dueños** |
+| `authorised representative` en el Anexo VIII | **2** (campo A.3 y campo B.3) | 3 espejos / 3 dueños |
+| `update` · `immediately` · `without undue delay` en el Anexo VIII | **0 · 0 · 0** (exactos) | 3 espejos / 3 dueños |
+| `update` · `correct` · `accurate` en el **art. 49** | **0 · 0 · 0** (exactos) | 2 espejos / 2 dueños |
+| `Article 49` dentro del art. 22 | **1** | 6 espejos / **6 dueños** |
+
+🔧 **La cadena, y cada eslabón está medido en bytes clonados:** el campo que se vuelve falso al
+terminar el mandato **es la identidad del representante**; el deber de mantenerlo al día vive en el
+**Anexo VIII**, no en el articulado; el art. 49 **no lo repone**; y el único actor dentro de la Unión
+que lo soportaba lo soportaba **como tarea del mandato**. ⇒ 📌 **El acto que vuelve falso el asiento
+es el mismo que extingue el deber de corregirlo.** El asiento queda publicado, falso, y sin titular.
+
+🥇 **Y la nota de método que vale más que el hallazgo: la deuda 4 (*preguntar qué clase NO está en la
+lista antes de sellar*) ACERTÓ POR PRIMERA VEZ.** El sobre nombró el **registro** —«un asiento de base
+de datos que queda obsoleto»— frente a las cuatro clases que este plano llevaba 29 puertas usando
+(texto normativo, repos, plataformas, licencias). `energy` hizo la misma pregunta en su pase 51 y
+**falló**. Dos intentos, un acierto: la pregunta se hace igual, y acertarla no está garantizada.
+
+---
+
+### 🥇🥇🥇 HALLAZGO 2 — NO HAY REGLA DEL INTERVALO, Y EL ÚNICO RELOJ DEL ARTÍCULO APUNTA AL REVÉS
+
+Medido por `grep` de frontera sobre los bytes de **6 espejos del art. 22 de 6 dueños distintos**,
+todos `HTTP 200`. **Los ceros son exactos** (nominación nº 4 del pase 55):
+
+| Término | art. 22 | Lectura |
+| --- | --- | --- |
+| `without undue delay` | **0** | no hay plazo de designación |
+| `withdraw` | **0** | no hay deber de retirada del mercado |
+| `cease` | **0** | no hay deber de cesar la comercialización |
+| `successor` · `handover` | **0 · 0** | nada hereda el expediente (replica el pase 55) |
+| `infringement` | **0** | el intervalo **no** se califica como infracción |
+| `immediately` | **1** | 🔴 **sí hay reloj, y ata la NOTIFICACIÓN** |
+| `mandate` · `terminate` · `period` | 8 · 1 · 1 | idénticos en 6/6 |
+
+🔴🔴 **EL RELOJ EXISTE Y SEÑALA AL LADO CONTRARIO.** Art. 22(4): el representante *«shall terminate
+the mandate»* y *«shall **immediately** inform the relevant market surveillance authority … about the
+termination of the mandate and the reasons therefor»*. ⇒ **La autoridad se entera inmediatamente de
+que el representante se ha ido, y el Reglamento no da a nadie un plazo para reemplazarlo.** La única
+urgencia que la norma conoce es la de **anunciar** la ausencia; el asiento falso que ese anuncio
+produce no tiene reloj ninguno. 📌 **El registro queda falso POR NOTIFICACIÓN: la autoridad lo sabe.**
+
+🔴 **Y la autocrítica, que es la lección de método: mi predicado nombró UNA sola palabra-reloj.**
+`P2` fijó `without undue delay` y acertó su cero, pero **por poco esconde `immediately`**, que es el
+reloj que el artículo sí lleva. ⇒ 📌 **Un predicado de reloj se escribe sobre la FAMILIA de
+palabras-reloj, no sobre un miembro** (`without undue delay`, `immediately`, `forthwith`, `promptly`,
+`no later than`). Nominación nº 4 de este pase.
+
+---
+
+### 🥇🥇🥇 HALLAZGO 3 — BRASIL INVIERTE LA ESTRUCTURA, Y AHORA EN PRIMARIO: `2055-G5` CERRADO
+
+**Nominación nº 3 del pase 55 EJECUTADA.** La Res. CD/ANPD **18/2024** se leyó en el texto del **DOU**
+(`manfredjr/legal-br`, **MIT**, `15.233 B`, con la URL oficial `in.gov.br` declarada dentro del
+fichero). Ya no se apoya en blogs de consultoría — era el activo comercial más fuerte de esta KB en
+LATAM y era el peor sostenido.
+
+- **Art. 4**: *«Nas **ausências, impedimentos e vacâncias** do encarregado, a função será exercida por
+  **substituto formalmente designado**»*. Parágrafo único: esas situaciones *«**não poderão consistir
+  em obstáculos** para o exercício dos direitos dos titulares ou para o atendimento às comunicações da
+  ANPD»*.
+- **Art. 8**: *«O **agente de tratamento** deverá **divulgar e manter atualizadas** a identidade e as
+  informações de contato do encarregado»*.
+
+🥇🥇🥇 **LA INVERSIÓN EXACTA DEL HALLAZGO 1.** En la UE el deber de mantener el asiento al día es del
+**representante** (y muere con él); en Brasil es del **agente de tratamento**, es decir **de la
+organización, que no puede dimitir de sí misma**. Y el hueco no se deja abierto: el sustituto se
+designa **formalmente y por anticipado**. ⇒ **Brasil coloca el deber en la parte que no puede
+desaparecer.**
+
+🔴 **Pero NO lo resuelve con un plazo, y eso corrige mi propia hipótesis:** `prazo` = **0**,
+`15 dias` = **0**, `30 dias` = **0** en toda la resolución. 📌 **Ninguno de los tres regímenes medidos
+resuelve el hueco con un RELOJ. Brasil lo resuelve con una ESTRUCTURA** — y una estructura es
+precisamente lo que un equipo de software puede implementar, mientras que un plazo sólo se puede
+cumplir. **`P4` FALLA, y es la mejor noticia del pase.**
+
+---
+
+### 🔴🔴🔴 HALLAZGO 4 — LA REAUDITORÍA DE 1.428 DIRECCIONES TUMBA UNA REGLA QUE ESTA KB PUBLICÓ PARA TODA LA FLOTA
+
+**Nominación nº 1 ejecutada entera**, no por muestreo: `grep` de todas las direcciones
+`github.com/<owner>/<repo>` del repositorio → **1.433 distintas**, **1.428** consultables, pasadas por
+**los dos canales** (197 lotes de `search/repositories` + `git ls-remote` sobre cada ausente).
+
+| Clase | N | % de 1.428 |
+| --- | --- | --- |
+| **Viva y canónica**, confirmada por el índice | **1.388** | **97,2 %** |
+| **Indeterminada** (`ls-remote rc=0` + `NO_RESULT` en el índice) | **32** | **2,24 %** |
+| **Muerta** (`rc≠0`, confirmada en **dos** canales) | **8** | **0,56 %** |
+
+🔴🔴🔴 **Y AQUÍ CAE LA REGLA.** El pase 55 publicó, *«para toda la flota»*, que
+**`rc=0` + `NO_RESULT` = el repo se mudó** (`2055-R2`). Estaba inferida de **2 casos**. Medida sobre
+**32**: **cero mudanzas confirmadas**, y **al menos 4 son repos VIVOS Y NO INDEXADOS**. La prueba es
+que el índice devuelve a sus **hermanas** y no a ellas:
+
+| Sonda | Lo que el índice devuelve | Lo que NO devuelve |
+| --- | --- | --- |
+| `gvisor user:google` | `gvisor-containerd-shim`, `gvisor-website` | **`google/gvisor`** |
+| `oncall user:grafana` | `amixr-api-go-client` | **`grafana/oncall`** |
+| `llamafile user:Mozilla-Ocho` | `llamafile-rag-example`, `llamafile-llamaindex-examples` | **`Mozilla-Ocho/llamafile`** |
+| `safetensors user:huggingface` | — (**0**) | **`huggingface/safetensors`** |
+
+⇒ 📌 **`rc=0` ∧ `NO_RESULT` es condición NECESARIA Y NO SUFICIENTE de una mudanza.** Los dos casos del
+pase 55 (`OpenHands`, `casbin`) siguen siendo mudanzas verificadas por evidencia independiente; lo que
+no vale es la **inferencia general**. Y el **11 %** que el pase 55 publicó era **artefacto de muestreo
+de las primeras 18**: la tasa real de direcciones no resolubles es **2,8 %**, cinco veces menor.
+
+🔴 **Consecuencia que alcanza a `energy`:** su pase 50 cerró re-sondeando **25/25 repos con
+`ls-remote`** y lo declaró *verificación*. `ls-remote` **sigue renombrados** y `raw.githubusercontent`
+**también** (medido aquí: `All-Hands-AI/OpenHands` y `casbin/casbin`, ambos mudados, dan `rc=0` y
+`HTTP 200`). ⇒ **Ningún canal de este entorno certifica que una dirección publicada siga siendo la
+canónica. Las afirmaciones de la forma «N/N verificadas» no están soportadas por el entorno.**
+
+**Las 8 muertas, leídas una a una** (deuda 6), con `ls-remote rc=128` **y** `raw` `404`:
+
+| Dirección | Dónde se publicó | Nota |
+| --- | --- | --- |
+| [`Arid-carrotpudding634/Freequick-Suite`](https://github.com/Arid-carrotpudding634/Freequick-Suite) | `agents/trending.md:3461` | ya detectada por un pase anterior ✅ |
+| [`Enterprise-DNA-OS/carbon-accounting-for-claude-code`](https://github.com/Enterprise-DNA-OS/carbon-accounting-for-claude-code) | `agents/top.md:740` | fila de tabla, **marcada ahora** |
+| [`GAN-jun-jpg/pillar-two-tool`](https://github.com/GAN-jun-jpg/pillar-two-tool) | `agents/top.md:2074` | fila de tabla, **marcada ahora** |
+| [`cabinetoffice/gender-pay-gap`](https://github.com/cabinetoffice/gender-pay-gap) | `repos/foundations.md:4609` | fila de tabla, **marcada ahora** |
+| [`hanzoai/sign`](https://github.com/hanzoai/sign) | `agents/top.md:1357` | fila de tabla, **marcada ahora** |
+| [`zovo-one/mcp-maintenance-log`](https://github.com/zovo-one/mcp-maintenance-log) | `agents/top.md:1909` | fila de tabla, **marcada ahora** |
+| `owner/repo` | `agents/top.md:2928` | 🟢 **falso positivo DE MI EXTRACTOR**: es una URL de ejemplo **en prosa**, no una fila. El `grep` no distingue plantilla de dato |
+| `this-definitely-does-not-exist-xyz123/nope` | control deliberado de un pase anterior | ✅ sigue muerto, como debe |
+
+🥇 **Una muerta de cada 238 direcciones publicadas, y cinco filas de tabla corregidas.** La KB
+contenía **0,42 %** de direcciones realmente muertas — mucho menos de lo que el pase 55 temía, y el
+hueco `2055-G8` se cierra con número en vez de con sospecha.
+
+---
+
+### 🔴🔴🔴 HALLAZGO 5 — EL PROXY FABRICA LIVENESS: UN `200` QUE NO ES DEL ORIGEN (`2056-R1`)
+
+Para distinguir mudanza de ausencia probé los **redirects** de `github.com/<owner>/<repo>` con
+`curl -D -`. Devolvió **`200` sin `Location` para las 32** direcciones. Conclusión aparente: ninguna
+está mudada. **Conclusión real: la primera línea del volcado de cabeceras era el
+`HTTP/1.1 200 Connection established` del CONNECT del proxy, no la respuesta del origen.**
+
+Repetido con `-w '%{http_code}'`, el origen contesta **`403` a TODO**, incluidas:
+
+| Dirección | `%{http_code}` |
+| --- | --- |
+| `langchain-ai/langchain` (vivísima) | **403** |
+| `google/gvisor` | **403** |
+| `this-definitely-does-not-exist-xyz123/nope` | **403** |
+| `qwzflarnek/jamas-existio-56` (inventada en el acto) | **403** |
+
+⇒ 🔴 **`github.com` está bloqueado por política de red, y su modo de fallo a través del proxy
+FABRICA EXISTENCIA.** Es el primer canal de este plano que miente en la dirección peligrosa: los otros
+callan o niegan; éste **afirma**. 🟢 **Crédito a quien lo midió antes: que `curl -sI` sobre
+`github.com` devuelve `403` indistintamente ya estaba escrito en `agents/top.md:2928` por un pase
+anterior, y `energy` lo tenía en su nota de entorno. Lo nuevo de este pase es el MECANISMO del
+disfraz** —que con `-D -` el `200` del CONNECT del proxy ocupa la primera línea del volcado y se lee
+como estado del origen—, **que es lo que convierte un canal mudo en un canal mentiroso.** 📌 **Lo delató el control negativo con nombre inventado, y nada
+más** — la nominación nº 5 del pase 54 (*toda convergencia lleva control negativo*) acaba de pagarse
+sola. Y el corolario operativo: **`-D -` no sirve para leer el estado del origen detrás de un proxy;
+hay que pedir `%{http_code}`.**
+
+---
+
+### 🥇🥇 HALLAZGO 6 — TRES EJES, TRES CORPUS, Y EL AND-DE-PALABRAS ES ESTRUCTURALMENTE INÚTIL EN INGLÉS JURÍDICO
+
+Ejecutada la deuda 11/13 heredada de `energy` (emparejar cada frase con su AND-de-palabras **y** con
+el fragmento de símbolo, **en los dos sentidos**). Misma pregunta, tres formas:
+
+| Eje | Consulta | `total_count` | Qué indexa, leído fila a fila |
+| --- | --- | --- | --- |
+| Frase | `"shall terminate the mandate"` | **169** | 🥇 **el TEXTO** — el top-25 es casi todo espejo del art. 22/54 |
+| AND-de-palabras | `terminate mandate authorised representative provider` | **23.552** | 🔴 **el DICCIONARIO** — el top-11 son `vocab.txt` y vocabularios BPE |
+| Símbolo | `authorised_representative` | **1.128** | 🥇 **la IMPLEMENTACIÓN** — `ynotbhatc/rego_policy_libraries`, políticas rego de la CRA |
+
+🔴🔴 **ESPECIE NUEVA DE RUIDO, Y ES ESTRUCTURAL, NO ACCIDENTAL (`#342`).** Un fichero de vocabulario
+de tokenizador **contiene todas las palabras del idioma**, así que **satisface cualquier AND de
+palabras inglesas corrientes**. ⇒ **El eje AND-de-palabras no está «sucio» en inglés jurídico: está
+DERROTADO POR CONSTRUCCIÓN**, porque el corpus de GitHub contiene objetos que son, literalmente, la
+lista de todas las palabras. Ningún refinamiento del término lo arregla.
+
+🥇 **Y `P6` acertó con su mecanismo:** el eje de símbolo **cambió el veredicto sobre la EXISTENCIA**
+—encontró una implementación permisiva y viva del deber de representante que la frase no alcanzó— y
+**no lo cambió sobre la oferta entregable del plano**, porque implementa la **CRA**, no el AI Act, y
+**no modela el intervalo** (`terminate`=0, `successor`=0, `withdraw`=0, `cease`=0, `expiry`=0,
+`valid_until`=0, `end_date`=0, `gap`=0; sólo `termination`=1). 📌 **El cero de una KB es siempre
+«cero bajo la forma con que se midió», y hay que escribir la forma al lado del cero.**
+
+---
+
+### 🥇🥇 HALLAZGO 7 — DOS REGLAMENTOS EUROPEOS, LA MISMA FIGURA, FUERZA NORMATIVA OPUESTA
+
+[`ynotbhatc/rego_policy_libraries`](https://github.com/ynotbhatc/rego_policy_libraries) —
+**Apache-2.0** (`LICENSE` **11.357 B** leído, `sha256₁₂ c71d239df917`), **26 ★**, rama `main`, push
+**2026-12-17 (hoy)**, **53 ficheros de CRA** y 2 de NIS2— implementa el **art. 18 de la CRA**
+(representante autorizado) como política `rego` con pruebas. Y clasifica la terminación del mandato
+por incumplimiento del fabricante como **`good_practice`**, con este comentario literal:
+*«Good practice (not a requirement of the regulation)»*.
+
+| | AI Act art. 22(4) | CRA art. 18 |
+| --- | --- | --- |
+| Terminar el mandato ante incumplimiento | **`shall terminate`** — obligación | **no es requisito** (según el autor de la implementación) |
+| Implementación abierta del deber | **ninguna medida** | **Apache-2.0, con pruebas, viva hoy** |
+
+⇒ 🔴 **La implementación abierta existe para el reglamento donde el acto NO es obligatorio, y no
+existe para aquel donde SÍ lo es.** Para una propuesta: si un cliente pide *«cumplimiento de
+representante autorizado»*, **la pregunta que decide la arquitectura es cuál de los dos reglamentos
+le aplica** — en uno el agente puede limitarse a avisar, en el otro **tiene que actuar**.
+⚠️ **Reserva declarada (`2056-G2`):** la lectura de la CRA se apoya en el comentario del propio autor
+y en un **resumen secundario alemán** (`think-ahead-technologies/knowledge-base-workshop`, que declara
+*«only the Official Journal text is binding»*); `terminate`=0 y `termination`=0 **en ese resumen**, y
+un cero en un resumen **no es un cero en el reglamento**. Falta el art. 18 en primario.
+
+---
+
+### 🥇 HALLAZGO 8 — UNA SÉPTIMA CAUSA DE `NOASSERTION`, Y POR UNA VEZ ES LA BUENA: `STRATIFIED_GRANT`
+
+[`lexifina/european-union-law`](https://github.com/lexifina/european-union-law) sale `NOASSERTION` en
+el índice. Su `LICENSE` (**2.320 B**, `sha256₁₂ fad236940f22`, leído entero) declara **dos
+concesiones para dos estratos del mismo repositorio**:
+
+1. **El texto legal** — © Unión Europea, reutilización autorizada por la **Decisión 2011/833/UE**, con
+   los arts. 3 y 6 citados literalmente, más el disclaimer de autenticidad (*«only the legislation …
+   published in the paper editions of the Official Journal … is deemed authentic»*).
+2. **La disposición y las herramientas** (el troceado por artículo, el historial en commits fechados
+   por el día de entrada en vigor, las tablas) — **CC0 1.0**.
+3. Y una **lista declarada de transformaciones**: *«Changes made by Lexifina: … spacing, quotation
+   marks and dashes were normalised … The wording of the law was not changed.»*
+
+🥇 **El clasificador dice «sin licencia» sobre la mejor postura documentada de todo el plano.** Y el
+contraste lo cierra: `manfredjr/legal-br` es **MIT** y el contenido que republica —la página del
+DOU— es **CC BY-ND 3.0**, declarado en el pie del propio texto. **Misma estratificación, sin
+declarar.** ⇒ 📌 **En corpus jurídicos la estratificación es la norma y declararla es la excepción.
+El `LICENSE` de un repositorio de leyes NO gobierna el texto que republica**, y `spdx_id` no tiene
+forma de decirlo. Séptima causa de la sonda: **`STRATIFIED_GRANT`** (las seis anteriores, en `energy`
+pase 51 y en los pases 45-50 de aquí).
+
+---
+
+### 🔴 HALLAZGO 9 — LA KB SE MIDE A SÍ MISMA (`2056-R2`)
+
+`"terminate the mandate" "Cyber Resilience"` → **12 hits**, y uno es
+**`gmilano/enterprise-kb`, `agents/trending.md`**. Este KB es público y está indexado, así que **su
+propia prosa ha entrado en el canal que usa para medir.** ⇒ Vale para toda la flota: a partir de
+cierto número de pases, **una KB que publica sus mediciones acaba encontrándose a sí misma**, y un
+recuento que la incluya está contando su propia voz como evidencia externa. **Se excluye con
+`-repo:gmilano/enterprise-kb` y, mejor, se declara.**
+
+---
+
+### 🔵 HALLAZGO 10 — `path:` SE ANCLA EN LA RAÍZ, Y UN PREFIJO ANIDADO DEVUELVE 0 (`2056-R3`)
+
+`path:fontes-md/anpd` → **0**. `path:legal-br-skill/legal-br/fontes-md/anpd` → **13**. El mismo
+repositorio, el mismo directorio, y la diferencia es que el primer prefijo no arranca en la raíz. 🔴
+**Un prefijo mal anclado devuelve cero, que se lee EXACTAMENTE igual que una ausencia** — y de hecho
+estuve a punto de cerrar la nominación nº 3 como *«no está en primario»*. **Así se encontró la Res.
+18/2024.** 📌 Es el mismo patrón que el hallazgo 5 y que `T384`: en este entorno, **el cero barato es
+casi siempre un cero del canal, no del mundo.**
+
+---
+
+### 🥇 HALLAZGO 11 — `vertreterlos`: LAS 18 FILAS, LEÍDAS UNA A UNA
+
+`P5` predijo que `vertreterlos` sería el token más limpio del pase por no nombrar ninguna primitiva de
+software. **Acertó el mecanismo y el plano sigue vacío:**
+
+| Sentido | Filas | Ejemplo |
+| --- | --- | --- |
+| Procesal (parte sin representación en juicio) | **7** | OGH austriaco, BGE/BGer suizo (`lexifina/*-caselaw`) |
+| Insolvencia / societario (persona jurídica sin órgano) | **6** | `LexaurinTheDog/Komentar-DE-INSO-1994` (**Apache-2.0**) |
+| Ruido de software | **3** | `Heumayr/Quizzer` — `Stellvertreter` como patrón en C# |
+| Ruido de texto | **1** | interlineal de Salmos |
+| 🥇 **Hallazgo lateral** | **1** | [`pzauner/eu-law-lean`](https://github.com/pzauner/eu-law-lean) — **MIT** (`1.084 B`), **la NIS2 formalizada en el demostrador Lean** |
+| **Del plano (representante de producto)** | **0** | — |
+
+⇒ 📌 **`T385` de `energy` se repite en alemán**: una palabra, **tres sentidos jurídicos**, y el del
+plano es justo el que no existe. Lo nuevo es que aquí los tres sentidos conviven **en el mismo
+idioma y el mismo canal**, así que ni siquiera cambiar de idioma los separa. Y `pzauner/eu-law-lean`
+abre una categoría que esta KB no tenía: **derecho europeo como objeto formal verificable**.
+
+---
+
+### 📊 PUNTUACIÓN DEL SOBRE SELLADO DEL PASE 56
+
+**`compose/predictions_pase56.md`, `10.839 B` / `sha256₁₂ 6c13baf8ef7e`, sellado
+`2026-12-17T21:46:00Z` ANTES de la primera búsqueda** (copia fuera del repo verificada con `cmp`).
+🆕 **Primer pase que puntúa CONCLUSIÓN (`C`) y MECANISMO (`M`) por separado** (deuda 12 heredada de
+`energy` pase 51, donde dos predicciones acertaron el *qué* y fallaron el *porqué* por llevarlos
+sellados juntos). **Resultado: 8 conclusiones y 8 mecanismos = 16 asertos — 11 aciertos, 2 parciales,
+3 fallos.**
+
+| | Conclusión | Mecanismo | Lo medido |
+| --- | --- | --- | --- |
+| **`P1`** | ✅ **ACIERTO** | 🔴 **FALLO** | `C1`: tasa no resoluble **2,24 %**, dentro del 1-11 % predicho, sobre **1.428** direcciones (no 40). `M1`: **refutado** — no son mudanzas sino repos **no indexados**; y el 11 % del pase 55 era artefacto de muestreo. **El mecanismo fallado vale más que la conclusión acertada.** |
+| **`P2`** | ✅ **ACIERTO** | ✅ **ACIERTO** | `C2`: `without undue delay`/`withdraw`/`cease` = **0 exactos en 6/6**. `M2`: el deber está redactado como condición previa del **proveedor** (*«Prior to making … available»*), no como estado continuo. ⚠️ **Acierto con reserva: el predicado nombró una sola palabra-reloj y por poco esconde `immediately`.** |
+| **`P3`** | ✅ **ACIERTO** | ⚠️ **PARCIAL** | `C3`: Brasil tiene el intervalo nombrado (art. 4). `M3`: predije que la diferencia la hacía **reportar a una autoridad**; lo medido es que la hace **colocar el deber en la organización** (art. 8). Corea **reporta al MSIT y aun así no tiene regla de relevo** ⇒ reportar no basta. |
+| **`P4`** | 🔴 **FALLO** | 🔴 **FALLO** | `C4`: **la resolución SÍ está en primario** (DOU, 15.233 B, repo MIT). `M4`: mi mecanismo («la ANPD no tiene comunidad de desarrolladores») **es falso**: hay un corpus ANPD de 13 ficheros y una skill LGPD de **387 ★**. 🥇 **El mejor fallo del pase: cierra `2055-G5`.** |
+| **`P5`** | ⚠️ **PARCIAL** | ✅ **ACIERTO** | `C5`: el orden predicho (`cease` más sucio … `vertreterlos` más limpio) **se sostiene**, pero los positivos entrecomillados resultaron **inmedibles** (8,4 M y 19,1 M: no se pueden leer fila a fila, se publican como `≤ N`). `M5`: ✅ la contaminación va con la **popularidad del token como concepto de software**. |
+| **`P6`** | ✅ **ACIERTO** | ✅ **ACIERTO** | Cambió el veredicto sobre **existencia** (la librería rego) y **no** sobre la oferta entregable (CRA, no AI Act; 8 de 9 términos del intervalo en cero). |
+| **`P7`** | ✅ **ACIERTO** | ✅ **ACIERTO** | `C7`: APAC no sale delgada **y** Corea no tiene plazo del intervalo —ninguna fuente revisada lo fija, y el **procedimiento de relevo no está publicado**—; North America sigue sin la figura. `M7`: su equivalente funcional es el **agente registrado** societario, no una figura de IA. |
+| **`P8`** | ✅ **ACIERTO** | ✅ **ACIERTO** | **22.º pase sin host normativo primario.** `raw.githubusercontent.com` `200`; `gh api repos/{owner}/{repo}` `403` fuera de `gmilano/*`. 🆕 **Y un modo de fallo nuevo que el sobre no previó: `github.com` da `403` y el proxy lo disfraza de `200`** (hallazgo 5). |
+
+🥇🥇🥇 **RESULTADO DE MÉTODO, Y JUSTIFICA LA DEUDA 12 EN UN SOLO PASE.** `P1` habría contado como
+**acierto limpio** con mecanismo y conclusión sellados juntos: la tasa cayó dentro del rango
+predicho. Separados, se ve que **acerté el número y me equivoqué de fenómeno** — y el fenómeno
+equivocado (*«hay mudanzas»*) es justo el que esta KB había publicado como regla para toda la flota.
+📌 **Sellar el mecanismo aparte no mejora la puntuación: impide que un número correcto blinde una
+explicación falsa.**
+
+🔴 **Y LA LÍNEA PERDIBLE, POR FIN BIEN DECLARADA.** El pase 55 aprendió que la predicción peligrosa es
+la **heredada del propio historial**, y mandó declarar perdible *«lo que creas MÁS seguro si la fuente
+de esa seguridad es tu propio historial»*. Declaré `P2` por esa razón y **`P2` acertó**. Las dos
+derrotas limpias fueron **`P4`** (que daba por imposible lo que una nominación de mi propio pase 55
+ordenaba intentar) y **`M1`** (que repetía una regla de mi propio pase 55). ⇒ 📌 **La regla acertó de
+pleno en el DIAGNÓSTICO y falló en el OBJETIVO: lo peligroso no era lo que yo creía más seguro, sino
+TODO LO QUE VENÍA DEL PASE ANTERIOR, incluido lo que el pase anterior declaró como hueco.**
+
+## 2026-12-15 — quincuagesimoquinto pase — **Puerta 29: el mandato termina a mitad del reloj — y el hallazgo es que el AI Act EXTINGUE LA CUSTODIA DEL EXPEDIENTE EXACTAMENTE EN EL CASO EN QUE EL EXPEDIENTE IMPORTA: el deber de 10 años es una TAREA DEL MANDATO (art. 22(3)(b)), el art. 22(4) obliga a terminar el mandato cuando el proveedor incumple, y `successor`/`handover`/`transfer of mandate` dan CERO en 7 espejos del art. 22 y 5 del art. 54. Y la inversión regional del pase: BRASIL TIENE LA REGLA DE SUCESIÓN QUE LA UE NO TIENE**
 
 **La puerta.** La **Puerta 28** (pase 54) midió *quién* está legitimado y descubrió que el único
 acto autónomo del representante es **dimitir**. La **Puerta 29**, nominada explícitamente por el

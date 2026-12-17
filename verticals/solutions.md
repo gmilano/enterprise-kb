@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 🏭 Verticales de partida — Enterprise
@@ -2464,3 +2464,38 @@ módulo»*.
 mandato** (es el único que ya modela relaciones entre partes con ventana temporal **y** es
 Apache-2.0), **Krayin si el encargo es CRM puro y permisivo.** La receta concreta —cómo colgar la
 custodia de 10 años de un `PartyRelationship` que ya caducó— es la **Receta 172**.
+
+## 🚪 Puerta 30 (pase 56, 2026-12-17) — dónde vive de verdad un asiento que puede quedar falso
+
+La Puerta 30 **no se implementa en una herramienta de IA**, y esta vez ni siquiera en un gestor
+documental: se implementa **donde el cliente ya guarda a sus contrapartes y sus vigencias**. El
+asiento que se vuelve falso al extinguirse el mandato es un **registro de partes con fechas**, y eso
+ya existe en la plataforma que el cliente tiene instalada.
+
+| Plataforma | Repo | Licencia | Encaje con el plano de la Puerta 30 |
+| --- | --- | --- | --- |
+| **Apache OFBiz** | [`apache/ofbiz-framework`](https://github.com/apache/ofbiz-framework) | **Apache-2.0** · `trunk` · 1.186 ★ | 🥇 **El `PartyRelationship` con `fromDate`/`thruDate` es exactamente la forma del mandato.** Un sustituto a la brasileña se modela como **una segunda relación abierta ANTES de que cierre la primera**, y el hueco europeo se hace visible como un intervalo sin relación activa |
+| **Odoo** | [`odoo/odoo`](https://github.com/odoo/odoo) | **LGPL-3.0** — `LICENSE` **43.529 B** leído (`sha256₁₂ abc09dad5f84`); el índice dice `NOASSERTION` · `20.0` · 56.554 ★ | `res.partner` + campos de vigencia; la capa agéntica va **encima vía API**, nunca en un *fork* |
+| **Dolibarr** | [`Dolibarr/dolibarr`](https://github.com/Dolibarr/dolibarr) | **GPL-3.0** · `develop` · 7.986 ★ | ERP/CRM de PyME europea, que es exactamente el perfil del **despacho que actúa de representante autorizado** |
+| **EspoCRM** | [`espocrm/espocrm`](https://github.com/espocrm/espocrm) | **AGPL-3.0** · `master` · 3.735 ★ | Entidades a medida con historial de cambios: sirve para el **asiento** y su auditoría |
+| Políticas `rego` encima | [`ynotbhatc/rego_policy_libraries`](https://github.com/ynotbhatc/rego_policy_libraries) | **Apache-2.0** · `main` · 26 ★ | La capa **permisiva** donde ponemos el juicio, con la base copyleft corriendo **stock** por debajo |
+
+🔴 **DATO DE ENTORNO QUE SE LLEVA UNA FILA ENTERA, Y ES DE LOS QUE AHORRAN UNA TARDE: de las cuatro
+plataformas base, NINGUNA está en `main`** — `trunk`, `20.0`, `develop` y `master`. Las cuatro
+respondieron `pushed_at` **2026-12-17**, así que están las cuatro vivas; lo que habría fallado es
+**suponer la rama**. 📌 Séptimo pase consecutivo en que la deuda 7 (*pedir `default_branch` SIEMPRE
+antes de leer bytes*) evita una ausencia falsa, y el primero en que la evita **cuatro veces a la vez**.
+🔧 **Y el badge de Odoo miente en la dirección cara:** `NOASSERTION` sobre un `LICENSE` que dice
+*«Odoo is published under the GNU LESSER GENERAL PUBLIC LICENSE, Version 3»* en su cuarta línea. El
+fichero lleva un preámbulo delante del texto canónico — misma forma que el caso del pase 45 de
+`automotive`, y **recuperable leyendo**, al revés que el `GRANT_BY_REFERENCE` de `energy`.
+
+🔧 **La asimetría comercial de este fichero, otra vez y más nítida que nunca:** la base es copyleft, el
+juicio es permisivo. En la Puerta 30 eso se traduce en una frase para la propuesta: **el `thruDate`
+va en el ERP del cliente; la regla que decide si ese `thruDate` deja un asiento falso va en nuestro
+repo Apache-2.0.**
+
+⚠️ **Y el aviso de alcance, que es de este plano y no de la plataforma:** ninguna de estas
+plataformas sabe que un asiento puede quedar **sin titular del deber de corregirlo**. Eso **no es un
+defecto del producto**: es que la norma europea tampoco lo dice. Se implementa como **regla
+explícita** (`Receta 173`), y se le dice al cliente que la está añadiendo él, no cumpliéndola.

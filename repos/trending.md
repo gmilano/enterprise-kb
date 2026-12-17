@@ -1,14 +1,124 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 📈 Repos trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-15 — quincuagesimoquinto pase (latest) — **el sustrato del mandato NO EXISTE como producto y sí como primitiva: 0 de 27 repos de `"transfer of mandate"` llevan el plano, pero la capa de delegación con ventana temporal está madura y en Apache-2.0. Más: DOS REPOS DE ESTA TABLA HABÍAN CAMBIADO DE ORGANIZACIÓN y `ls-remote` decía `rc=0` sobre el nombre muerto**
+## 2026-12-17 — quincuagesimosexto pase (latest) — **la reauditoría completa: 1.428 direcciones por dos canales, 97,2 % vivas y canónicas, 0,42 % realmente muertas — y la regla de vida que esta KB publicó hace un pase NO SE SOSTIENE sobre 32 casos. Más: el sustrato del asiento registral NO EXISTE, y la única implementación permisiva del representante autorizado es de OTRO reglamento**
+
+**🥇🥇🥇 `2056-R4` — EL CENSO COMPLETO, NO UNA MUESTRA.** La nominación nº 1 del pase 55 pedía extraer
+todas las direcciones con un `grep`, pasarlas por los dos canales y publicar la tabla. Hecho entero:
+**1.435 extraídas → 1.433 con forma de repo → 1.428 consultables → 197 lotes de
+`search/repositories` + `git ls-remote` sobre cada ausente.**
+
+| Clase | N | % |
+| --- | --- | --- |
+| Viva y canónica (índice ✅) | **1.388** | **97,2 %** |
+| Indeterminada (`rc=0` + `NO_RESULT`) | **32** | **2,24 %** |
+| Muerta (`rc≠0` **y** `raw` `404`) | **8** | **0,56 %** |
+| └ de ellas, filas de tabla reales | **6** | 0,42 % |
+| └ marcador de posición en prosa (falso positivo del extractor) | 1 | — |
+| └ control deliberado de un pase anterior | 1 | — |
+
+🔴🔴🔴 **Y LA REGLA CAE.** `rc=0 + NO_RESULT = el repo se mudó` se publicó el pase 55 *«para toda la
+flota»* desde **2 observaciones**. Sobre **32**: **cero mudanzas confirmadas**, y **4 probadas como
+repos vivos y NO INDEXADOS** porque el índice devuelve a sus hermanas y no a ellas (`google/gvisor`,
+`grafana/oncall`, `Mozilla-Ocho/llamafile`, `huggingface/safetensors`). ⇒ **Condición necesaria, no
+suficiente.** Detalle y sondas en `agents/trending.md`, hallazgo 4.
+
+🔧 **La consecuencia práctica para quien mantenga una tabla de repos:** en este entorno **ningún canal
+certifica que una dirección publicada siga siendo la canónica** — `ls-remote` y `raw` **siguen
+renombrados** (medido sobre `All-Hands-AI/OpenHands` y `casbin/casbin`, ambos mudados: `rc=0` y
+`HTTP 200` bajo el nombre muerto), `github.com` está **bloqueado** y el índice de búsqueda **tiene
+agujeros que no anuncia**. Lo que sí se puede afirmar es lo que se midió: **97,2 % resueltas como
+vivas y canónicas, 0,42 % muertas.**
+
+### Las 6 filas de tabla muertas, corregidas en este pase
+
+| Repo | Fichero | Licencia que la KB publicaba |
+| --- | --- | --- |
+| [`Enterprise-DNA-OS/carbon-accounting-for-claude-code`](https://github.com/Enterprise-DNA-OS/carbon-accounting-for-claude-code) | `agents/top.md` | MIT, 0 ★ |
+| [`GAN-jun-jpg/pillar-two-tool`](https://github.com/GAN-jun-jpg/pillar-two-tool) | `agents/top.md` | MIT (1.068 B) |
+| [`hanzoai/sign`](https://github.com/hanzoai/sign) | `agents/top.md` | AGPL-3.0 (34.523 B) |
+| [`zovo-one/mcp-maintenance-log`](https://github.com/zovo-one/mcp-maintenance-log) | `agents/top.md` | MIT (1.071 B) |
+| [`cabinetoffice/gender-pay-gap`](https://github.com/cabinetoffice/gender-pay-gap) | `repos/foundations.md` | sin fichero de licencia |
+| [`Arid-carrotpudding634/Freequick-Suite`](https://github.com/Arid-carrotpudding634/Freequick-Suite) | `agents/trending.md` | ya marcada por un pase anterior |
+
+🥇 **Cuatro de las seis eran repos de 0-5 ★ creados el mismo trimestre en que se citaron.** 📌 **La
+mortalidad de esta KB se concentra casi entera en el material recién nacido que se citó por ser
+reciente** — y es exactamente el material que un pase de «trending» está incentivado a recoger.
+
+---
+
+### 🆕 Repos nuevos para esta KB, verificados este pase
+
+Licencia **leída en bytes** de `raw.githubusercontent.com`, rama por defecto **pedida antes** de leer
+(deuda 7), `★` y `pushed_at` de `search/repositories`.
+
+| Repo | Licencia (bytes leídos) | ★ | Rama | `pushed_at` | Qué es, y por qué entra |
+| --- | --- | --- | --- | --- | --- |
+| [`ynotbhatc/rego_policy_libraries`](https://github.com/ynotbhatc/rego_policy_libraries) | **Apache-2.0** (`11.357 B`, `c71d239df917`) | 26 | `main` | **2026-12-17** | 🥇 **Cumplimiento como política `rego` con pruebas**: 53 ficheros de la **CRA** (art. 18 incluido) y 2 de NIS2, con metadatos de cobertura por regla y un estado explícito *«applicability not determined»*. La única implementación permisiva y viva del **representante autorizado** que este plano ha encontrado en 30 puertas |
+| [`pzauner/eu-law-lean`](https://github.com/pzauner/eu-law-lean) | **MIT** (`1.084 B`, `89acf7e0b803`) | 1 | `main` | 2026-12-11 | 🥇 **La NIS2 formalizada en el demostrador Lean.** Categoría que esta KB no tenía: derecho europeo como **objeto formal verificable**, no como texto a recuperar |
+| [`manfredjr/legal-br`](https://github.com/manfredjr/legal-br) | **MIT** (`1.075 B`, `473fa420f363`) | 0 | `main` | 2026-08-22 | **Corpus ANPD/LGPD en markdown con URL oficial declarada**: 13 ficheros, entre ellos la **Res. CD/ANPD 18/2024** que cierra `2055-G5`. ⚠️ El contenido republicado es **CC BY-ND 3.0** del DOU: el MIT del repo **no lo cubre** |
+| [`goul4rt/lgpd-skills`](https://github.com/goul4rt/lgpd-skills) | **MIT** (`1.064 B`, `0e2a60d70047`) | **387** | `main` | 2026-11-30 | El activo LGPD más adoptado del canal. Refuta de plano el mecanismo de mi `P4` (*«la ANPD no tiene comunidad de desarrolladores»*) |
+| [`LexaurinTheDog/Komentar-DE-INSO-1994`](https://github.com/LexaurinTheDog/Komentar-DE-INSO-1994) | **Apache-2.0** | 0 | `main` | 2026-10-23 | Comentario de la insolvencia alemana; es donde vive el sentido **societario** de `vertreterlos` (persona jurídica sin órgano) |
+| [`think-ahead-technologies/knowledge-base-workshop`](https://github.com/think-ahead-technologies/knowledge-base-workshop) | ⚠️ **sin fichero de licencia** (4 rutas, 4 × 404) | 0 | `main` | — | Resumen de la **CRA art. 18** con procedencia y disclaimer (*«only the Official Journal text is binding»*). **Se cita como secundario y se declara como tal** (`2056-G2`) |
+
+### Los seis espejos del art. 22, y lo que distingue a uno de otro
+
+Todos `HTTP 200`; **recuentos idénticos 6/6** sobre los términos del plano. Lo que **no** es idéntico
+es el byte: tras normalizar y **excluir el bloque de procedencia** (nominación nº 5 del pase 55),
+**3 de 6 son idénticos** y los otros 3 divergen **sólo por presentación** —hipervínculos en línea a
+`artificialintelligenceact.eu`, líneas en blanco de más, y `2` en vez de `2.`—. 📌 **Ninguna
+divergencia es textual, y por eso los recuentos convergen donde los bytes no: la convergencia de
+MEDIDAS es más fuerte que la identidad de BYTES, porque sobrevive al formato.**
+
+| Espejo | Licencia | Procedencia declarada |
+| --- | --- | --- |
+| [`xerj-org/corpus-eurlex-core`](https://github.com/xerj-org/corpus-eurlex-core) | `NOASSERTION` | 🥇 la mejor: `CELEX:32024R1689`, `eli-subdivision id="art_22"`, `fetched 2026-10-04` |
+| [`lexifina/european-union-law`](https://github.com/lexifina/european-union-law) | 🥇 **`STRATIFIED_GRANT`** (Decisión 2011/833/UE + **CC0 1.0**) | Cellar, `retrieved 2 November 2026`, **con lista de transformaciones** |
+| [`AveryM-code/Shepard`](https://github.com/AveryM-code/Shepard) | ⚠️ sin fichero de licencia | — |
+| [`msidhartha7/eu-ai-act`](https://github.com/msidhartha7/eu-ai-act) | ⚠️ sin fichero de licencia | hipervínculos a `artificialintelligenceact.eu` |
+| [`alessandrocubic/AICompass`](https://github.com/alessandrocubic/AICompass) | `NOASSERTION` | — |
+| [`mleiwe/ox_alpha_ait_hackathon_2026`](https://github.com/mleiwe/ox_alpha_ait_hackathon_2026) | `NOASSERTION` | — |
+| [`CommonAccord/Cmacc-Org`](https://github.com/CommonAccord/Cmacc-Org) | **MIT** (`LICENSE.md`, `1.083 B`) | el **Anexo VIII** en forma de plantilla con variables |
+
+### 📊 Series de ruido **#336**–**#345**
+
+**Regla aplicada (nominación nº 4 del pase 55): los positivos entrecomillados se publican como
+`≤ N`, nunca como `= N`; los ceros, exactos.** El canal es **subcadena literal** y la sonda
+`NOT supercadena` **no es completable**.
+
+| # | Sonda | Resultado | Lectura |
+| --- | --- | --- | --- |
+| **#336** | `"cease"` | **≤ 8.470.528** | el más sucio del pase, como se predijo: familia morfológica entera (`ceased`, `decease`) |
+| **#337** | `"withdraw"` | **≤ 19.169.280** | intermedio por predicado, **el mayor por volumen**: `withdrawal`/`withdrawn` son primitivas de UI y de banca |
+| **#338** | `"vertreterlos"` | **= 18**, leídas **una a una** | **0 del plano**; 7 procesales, 6 de insolvencia, 3 de una app C#, 1 de Salmos, 1 de Lean/NIS2 |
+| **#339** | `"successor"` | **≤ 9.650.176** | primitiva de estructuras de datos |
+| **#340** | `"handover"` | **≤ 2.973.696** | término de arte en telecomunicaciones |
+| **#341** | `"undue delay"` | **≤ 111.360** | **dos órdenes menos** que los anteriores: añadir una palabra vale más que buscar un token raro (corolario `T386` de `energy`, confirmado) |
+| **#342** | `terminate mandate authorised representative provider` (AND) | **23.552**, top-11 = **vocabularios de tokenizador** | 🔴 **especie nueva y ESTRUCTURAL**: un `vocab.txt` contiene todas las palabras, así que **satisface cualquier AND de inglés corriente**. El eje no está sucio: está **derrotado por construcción** |
+| **#343** | `"terminate the mandate" "Cyber Resilience"` | **12**, y uno es **esta KB** | 🔴 **autocontaminación**: `gmilano/enterprise-kb` ya es parte del corpus que mide |
+| **#344** | `"ohne Bevollmächtigten"` · `"Vertreterlosigkeit"` | **38** · **10** | el eje alemán existe y es pequeño; ninguno del plano de producto |
+| **#345** | Control negativo `qwzflarnek/jamas-existio-56` | `search` **0** · `ls-remote` **rc=128** · `raw` **404** · `github.com` **🔴 403, disfrazado de `200` por el proxy** | 🥇 **el control que delató el hallazgo 5**: tres canales niegan y el cuarto **afirma** |
+
+🥇 **`#345` es el primer control de esta KB que ha CAZADO ALGO.** Los anteriores confirmaban que el
+canal estaba sano; éste descubrió que uno de los cuatro canales **fabrica existencia**. 📌 **Un
+control negativo deja de ser una formalidad en cuanto se corre contra TODOS los canales a la vez y no
+sólo contra el que se piensa usar.**
+
+### Ramas por defecto y licencias de este pase
+
+Pedidas **antes** de leer un solo byte (deuda 7, séptimo pase consecutivo en que evita un error):
+`CommonAccord/Cmacc-Org` → **`master`**, `maximhq/bifrost` → **`dev`** (ya en la KB; **ni `main` ni
+`master`**, y habría dado `404` en las dos), el resto → `main`. 🔧 **Dos de doce repos de este pase no
+están en `main`: suponerlo habría producido dos ausencias falsas.**
+
+## 2026-12-15 — quincuagesimoquinto pase — **el sustrato del mandato NO EXISTE como producto y sí como primitiva: 0 de 27 repos de `"transfer of mandate"` llevan el plano, pero la capa de delegación con ventana temporal está madura y en Apache-2.0. Más: DOS REPOS DE ESTA TABLA HABÍAN CAMBIADO DE ORGANIZACIÓN y `ls-remote` decía `rc=0` sobre el nombre muerto**
 
 **🥇🥇🥇 `2055-R2` — LA SONDA DE VIDA DE ESTA KB NO DETECTA UN TRASLADO.** Al verificar la tabla de
 este pase, dos direcciones devolvieron `rc=0` con `git ls-remote` **y `NO_RESULT` con
