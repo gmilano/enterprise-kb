@@ -1,10 +1,44 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # 🏭 Verticales de partida — Enterprise
+
+> ## 🔄 Pase 57, 2026-12-18 — **pulso y licencia de las plataformas base, remedidos hoy: la asimetría de esta página se CONFIRMA con cifras**
+>
+> La tesis de este fichero —*las plataformas base son copyleft, la capa de agentes es permisiva, y por
+> eso la IP de Globant vive arriba*— se remidió contra la API el 2026-12-18. **Se sostiene, y además
+> aparece un tercer estado que la tesis original no contemplaba: la plataforma cuya licencia la
+> insignia NO SABE NOMBRAR.**
+>
+> | Plataforma | Repo | SPDX de la API | ★ | Último push | Qué hacer con ella |
+> |---|---|---|---|---|---|
+> | Odoo | [odoo/odoo](https://github.com/odoo/odoo) | 🔴 **NOASSERTION** (byte-read en pases previos: **LGPL-3.0** Community) | 56.554 | 2026-12-18 | ERP de referencia. **La insignia no sirve aquí**: hay que leer el `LICENSE`, y el resultado (LGPL) es el que permite enlazar desde fuera. |
+> | Twenty | [twentyhq/twenty](https://github.com/twentyhq/twenty) | 🔴 **NOASSERTION** (AGPL-3.0 + términos propios en pases previos) | 62.374 | 2026-12-18 | CRM moderno. **Copyleft de red**: integrar por API, nunca forkear. |
+> | ERPNext | [frappe/erpnext](https://github.com/frappe/erpnext) | **GPL-3.0** | 42.245 | 2026-12-18 | ERP completo, **origen APAC (Frappe, Mumbai)**. |
+> | Frappe Framework | [frappe/frappe](https://github.com/frappe/frappe) | ✅ **MIT** | 11.264 | 2026-12-18 | 🥇 **La capa permisiva bajo ERPNext: aquí es donde se construye y la licencia MIT viaja con el código.** |
+> | Dolibarr | [Dolibarr/dolibarr](https://github.com/Dolibarr/dolibarr) | **GPL-3.0** | 7.987 | 2026-12-18 | ERP+CRM de mediana y pequeña. El más rápido de levantar para un piloto. |
+> | Frappe CRM | [frappe/crm](https://github.com/frappe/crm) | **AGPL-3.0** | 4.147 | 2026-12-18 | CRM sobre Frappe. Copyleft de red, pero **el framework de debajo es MIT**. |
+> | EspoCRM | [espocrm/espocrm](https://github.com/espocrm/espocrm) | **AGPL-3.0** | 3.736 | 2026-12-17 | CRM con API REST limpia. |
+> | Apache OFBiz | [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | ✅ **Apache-2.0** | 1.186 | 2026-12-17 | 🥇 **La respuesta cuando el departamento jurídico del cliente rechaza el copyleft de plano.** Menos estrellas, única suite ERP+CRM+SCM enteramente permisiva. |
+> | CiviCRM | [civicrm/civicrm-core](https://github.com/civicrm/civicrm-core) | **AGPL-3.0** | 801 | 2026-12-18 | CRM de sector social / asociativo. |
+> | iDempiere | [idempiere/idempiere](https://github.com/idempiere/idempiere) | 🔴 **NOASSERTION** (familia GPL/Mozilla; leer el fichero) | 685 | 2026-12-16 | Suite ERP/CRM/MFG/SCM/POS Java. |
+> | Apache Superset | [apache/superset](https://github.com/apache/superset) | ✅ **Apache-2.0** | 76.010 | 2026-12-18 | La capa de lectura permisiva que se pone **encima** de cualquiera de las de arriba. |
+> | Metabase | [metabase/metabase](https://github.com/metabase/metabase) | 🔴 **NOASSERTION** (open-core: AGPL + licencia comercial) | 50.991 | 2026-12-18 | Alternativa a Superset, **pero no es permisiva**: si el cliente necesita permisivo, Superset. |
+>
+> 🥇🥇 **LA REGLA, AHORA CON TRES ESTADOS Y NO DOS.** No es *«base copyleft / agente permisivo»*: es
+> **base copyleft, base de licencia ilegible-por-insignia, y agente permisivo**. **4 de las 12
+> plataformas de arriba (33 %) devuelven `NOASSERTION`**, y entre ellas están **las dos más grandes de
+> su categoría** (Odoo y Twenty). 🔧 **Consecuencia práctica en una propuesta: el trabajo de
+> licenciamiento no es consultar una columna, es abrir cuatro ficheros.** Y las dos salidas
+> permisivas limpias siguen siendo las mismas: **Apache OFBiz** abajo y **Frappe Framework** como capa
+> de construcción.
+>
+> ✅ **Nada de lo anterior cambia la arquitectura recomendada**: plataforma base **sin forkear**, en el
+> despliegue del cliente, expuesta como herramientas por MCP; el código de Globant en repo aparte
+> MIT/Apache. La novedad es sólo **cuánto cuesta averiguar la licencia de la base**.
 
 > Real, running platforms a client already recognises, that can be customised with an
 > agentic layer on top. The model: **start from something that already works, add agents
@@ -882,7 +916,7 @@ layer.
 | [mozilla/pontoon](https://github.com/mozilla/pontoon) | **BSD-3-Clause** | 1,679★ | 2026-11-24 | Mozilla's own platform, running Mozilla's own localisation at scale for over a decade. Translation memory, per-locale permissions, reviewer workflow | ✅ **The recommendation.** The only fully permissive TMS in this layer — embeddable, extendable, re-licensable, no copyleft and no `ee/` |
 | [WeblateOrg/weblate](https://github.com/WeblateOrg/weblate) | **GPL-3.0** (byte-read) | 6,180★ | 2026-11-24 | The category leader: widest file-format coverage, tight git integration, large self-hosted install base — **the one a client most likely already runs** | ⚠️ **Fine to run and integrate, not to embed.** Hosting it internally and calling its API is not distribution; linking its code into a client product is |
 | [tolgee/tolgee-platform](https://github.com/tolgee/tolgee-platform) | **Apache-2.0 *except* `ee/` = non-commercial** (byte-read) | 4,162★ | 2026-11-24 | In-context editing of UI strings — genuinely the best developer experience in the layer | ❌ **Do not quote it.** See the carve-out below |
-| [ever-co/ever-traduora](https://github.com/ever-co/ever-traduora) | **AGPL-3.0** | 2,140★ | 2026-11-24 | API-first and light — the easiest to drive programmatically | ⚠️ **AGPL network clause.** Exposing it as a service to the client's users triggers source obligations. Internal-only, or not at all |
+| [ever-co/traduora](https://github.com/ever-co/traduora) | **AGPL-3.0** | 2,140★ | 2026-11-24 | API-first and light — the easiest to drive programmatically | ⚠️ **AGPL network clause.** Exposing it as a service to the client's users triggers source obligations. Internal-only, or not at all |
 | [translate/translate](https://github.com/translate/translate) | **GPL-3.0** | 988★ | 2026-11-24 | Translate Toolkit: format conversion **plus `pofilter`** — programmatic QA checks over translated files | ⚠️ Use as a **CLI in a pipeline** (a separate process, invoked, not linked), which is how its copyleft stays contained |
 
 ### The carve-out to read before quoting Tolgee — the onyx pattern, second occurrence
@@ -1467,7 +1501,7 @@ de datos, y el agente vive en su propio repositorio permisivo.
 
 | Plataforma | Repo | Licencia | ★ | Estado medido |
 |-----------|------|----------|---|---------------|
-| Grafana OnCall | [grafana/oncall](https://github.com/grafana/oncall) | **AGPL-3.0** | 3,9k | **ARCHIVADO.** Último commit **2026-03-24** (rama `dev`). Grafana remite a **Cloud IRM** — es decir, **la ruta de salida es SaaS, no autoalojada.** |
+| Grafana OnCall | [grafana-cold-storage/oncall](https://github.com/grafana-cold-storage/oncall) | **AGPL-3.0** | 3,9k | **ARCHIVADO.** Último commit **2026-03-24** (rama `dev`). Grafana remite a **Cloud IRM** — es decir, **la ruta de salida es SaaS, no autoalojada.** |
 | Netflix Dispatch | [Netflix/dispatch](https://github.com/Netflix/dispatch) | Apache-2.0 | 6,5k | **ARCHIVADO.** Último commit **2025-09-02**. Su README **invita a forkear**: permisiva, viable, **pero es asumir el mantenimiento y hay que cotizarlo.** |
 
 > **Para una propuesta de respaldo humano del agente:** la respuesta es **Keep**, y conviene
@@ -1608,7 +1642,7 @@ tiene** es `openmeterio/openmeter`, Apache-2.0 — ver la Receta de este pase.)
 | [flexprice/flexprice](https://github.com/flexprice/flexprice) | **AGPL-3.0** (34.590 B) | 6.875 | Igual. Origen **India** (SQUIRRELLY TECHNOLOGIES PVT LTD) |
 | [meteroid-oss/meteroid](https://github.com/meteroid-oss/meteroid) | **AGPL-3.0** (34.523 B) | 1.372 | Igual |
 | [billabear/billabear](https://github.com/billabear/billabear) | **FCL-1.0-ALv2** (4.236 B) | 760 | 🔴 **Fuente disponible, NO open source** |
-| [ever-co/ever-gauzy](https://github.com/ever-co/ever-gauzy) | **AGPL-3.0** | 8.909 | Suite ERP/CRM/HRM con facturación. Copyleft de red |
+| [ever-co/gauzy](https://github.com/ever-co/gauzy) | **AGPL-3.0** | 8.909 | Suite ERP/CRM/HRM con facturación. Copyleft de red |
 
 🔴 **EL DATO ESTRUCTURAL DEL TIER, Y ES EL INVERSO DEL RESTO DE ESTA KB: aquí la cabeza del mercado
 es COPYLEFT y lo permisivo es la minoría.** Suma de estrellas del tier: **~20.000 ★ en AGPL/GPL/FCL

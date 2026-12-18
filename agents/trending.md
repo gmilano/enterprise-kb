@@ -1,14 +1,236 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # 📈 Agentes trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-17 — quincuagesimosexto pase (latest) — **Puerta 30: ¿quién responde por el periodo sin representante? — y la respuesta no está en el derecho de mandato sino EN EL REGISTRO: el único deber de estado continuo del art. 22 es mantener CORRECTO el asiento, es TAREA DEL MANDATO, y por tanto LO EXTINGUE EL MISMO ACTO QUE LO VUELVE FALSO. Más: la reauditoría de 1.428 direcciones TUMBA una regla que esta KB publicó para toda la flota, y el proxy resulta fabricar un `200` que no es del origen**
+## 2026-12-18 — quincuagesimoséptimo pase (latest) — **Puerta 31: ¿quién paga el asiento falso? — la multa EXISTE, está numerada (15 M € / 3 %, art. 99(4)(b)) y está PROCESALMENTE HUÉRFANA, porque el único domicilio en la Unión por el que se puede ejecutar ES PRECISAMENTE EL QUE LA INFRACCIÓN HACE DESAPARECER. Más: la CRA EXIME DE MULTA AL CUSTODIO DE SOFTWARE ABIERTO, y nueve pases de «hueco del índice» resultan ser DOS MUDANZAS que el índice sabía contestar**
+
+**La puerta.** Las puertas 26-30 recorrieron el reloj, la enmienda, la legitimación, la custodia y el
+registro, y **las cinco se quedaron en el plano del DEBER**. La **Puerta 31**, nominación nº 1 del
+pase 56, es la primera con **cifra**: si al extinguirse el mandato el asiento registral queda
+publicado y falso (`agents/trending.md:21`), **¿de qué artículo cuelga la sanción, de cuánto es, y
+contra quién se dirige?**
+
+---
+
+### 🥇🥇🥇 HALLAZGO 1 — LA MULTA ESTÁ NUMERADA Y SE DIRIGE A UNA CLASE QUE LA PROPIA INFRACCIÓN VACÍA
+
+`C1` del sobre acertó: el art. 99 **sí** alcanza al representante autorizado, en el tramo medio.
+
+| Elemento | Valor | Grado de fuente |
+| --- | --- | --- |
+| Artículo que numera la multa | **art. 99(4)(b)** AI Act | ⚠️ **SECUNDARIA** (AI Act Service Desk de la Comisión + comentario de despacho) |
+| Cuantía del tramo | **15.000.000 €** o **3 %** del volumen de negocios anual mundial total, **el que sea MAYOR** | ⚠️ SECUNDARIA |
+| Obligación sancionada, literal | *«obligations of authorised representatives pursuant to Article 22»* | ⚠️ SECUNDARIA |
+| Tramo superior (35 M / 7 %) | reservado a las **prácticas prohibidas del art. 5** — **no** alcanza al art. 22 | ⚠️ SECUNDARIA |
+| ¿El representante puede ser multado él mismo? | **Sí** — queda cubierto por el término **`operator`** | ⚠️ SECUNDARIA |
+
+🔴🔴🔴 **Y AQUÍ ESTÁ LA PUERTA, QUE NO ES DE CUANTÍA SINO DE EJECUCIÓN.** Encadenando lo que los
+pases 55 y 56 ya midieron en bytes con lo que este pase mide de la sanción:
+
+1. El art. 22(4) **obliga** al representante a terminar el mandato *«if it considers … the provider
+   to be acting contrary to its obligations»* (`agents/trending.md:385`).
+2. El mismo apartado le obliga a informar **`immediately`** a la autoridad de vigilancia de mercado
+   (`agents/trending.md:67`). ⇒ **La autoridad SABE que el asiento es falso.**
+3. `successor` · `handover` · `transfer of mandate` = **0 exactos en 16 espejos** (pases 55 y 56).
+   ⇒ **Nadie hereda.**
+4. La multa del art. 99(4)(b) se dirige a *«authorised representatives»*. **Extinguido el mandato no
+   hay incumbente de esa clase.**
+5. El deudor que queda es **el proveedor de tercer país**, que por definición **no está domiciliado
+   en la Unión** — y la figura que existía para darle un domicilio en la Unión **es la que acaba de
+   irse**.
+
+🥇🥇🥇 **LA RESPUESTA DE LA PUERTA 31, EN UNA FRASE: la sanción no falta, falta la PUERTA POR LA QUE
+NOTIFICARLA. El art. 99 pone la cifra y el art. 22(4) retira el buzón, y los dos actos son el mismo
+hecho.** Cuanto mejor cumple el representante su único deber autónomo —detectar al proveedor
+incumplidor y marcharse—, **más completamente deja a la autoridad con una infracción cuantificada y
+sin destinatario al que servirla.** 📌 Es la misma forma del hallazgo de la Puerta 29 (*cuanto mejor
+hace su trabajo, más pierde su guardián la evidencia*), **ahora con cifra encima**: 15 M € o 3 %.
+
+🔴 **`M1` ESTABA DECLARADA PERDIBLE Y SE PUNTÚA PARTIDA, NO ACERTADA.** Predije *«la infracción se
+queda sin destinatario»*. Lo medido es **más preciso y menos cómodo**: el destinatario **existe** (el
+proveedor, y el propio ex-representante en tanto que `operator`), lo que no existe es **el punto de
+notificación en la Unión**. 📌 **La diferencia importa porque cambia el consejo: no es «nadie paga»,
+es «cobrar exige cooperación internacional», que es otra factura y otro calendario.** Declararlo
+perdible fue correcto; **lo que falló fue la palabra, no la dirección.**
+
+---
+
+### 🥇🥇 HALLAZGO 2 — LA REGLA DE CUANTÍA TIENE DOS MITADES Y EL MERCADO CITA SIEMPRE LA PEOR
+
+`C2` acertó entero, y con una extensión que el sobre no previó.
+
+| Cadena | Presencia en art. 99 | Para quién opera |
+| --- | --- | --- |
+| `whichever is higher` | **≥ 1** | régimen general: la multa es el **mayor** de la cifra fija y el porcentaje |
+| `whichever is lower` | **≥ 1** (art. 99(6)) | 🥇 **PYME y start-up: el selector se INVIERTE y la fórmula pasa de suelo a TECHO** |
+| 🆕 Extensión no prevista | **`small mid-cap enterprises`** | el **Digital Omnibus** extendió la regla invertida a las *small mid-caps* en los tramos 99(4) y 99(5) |
+
+⇒ 📌 **Un resumen que cita «hasta el 7 % del volumen mundial» está describiendo la mitad peor de una
+regla de dos mitades.** Para el cliente mediano europeo la pregunta operativa **no** es la cuantía:
+es **en qué lado del selector cae**, y eso lo decide su clasificación de empresa, no su sistema de IA.
+
+🔴 **Y la advertencia de vigencia, que vale más que la cifra: el art. 99 está MODIFICADO.** Las
+páginas oficiales lo marcan como enmendado y las fuentes citan el **Digital Omnibus on AI**, en vigor
+como **Reglamento (EU) 2026/1744 el 27-07-2026**. **Toda cifra de este hallazgo es de TEXTO
+SECUNDARIO sobre un articulado que ha cambiado en 2026**, y se publica así.
+
+---
+
+### 🥇🥇🥇 HALLAZGO 3 — LA CRA EXIME DE MULTA AL CUSTODIO DE SOFTWARE ABIERTO, Y ESO ES LO ÚNICO DE ESTE PASE QUE CAMBIA UNA DECISIÓN DE ARQUITECTURA
+
+`C3` acertó la dirección y casi la cifra: **la misma figura, dos reglamentos, dos cuantías.**
+
+| | **AI Act** | **Cyber Resilience Act** |
+| --- | --- | --- |
+| Artículo de sanción | art. 99(4)(b) | **art. 64(3)** |
+| Obligaciones del representante autorizado | art. 22 | **arts. 18-23** |
+| Cuantía | **15 M € / 3 %**, el mayor | **10 M € / 2 %**, el mayor |
+| Tramo superior | 35 M / 7 % (prácticas prohibidas, art. 5) | **15 M / 2,5 %** (art. 64(2) — deber de notificación de vulnerabilidades del art. 14) |
+
+🥇🥇🥇 **Y EL HALLAZGO QUE NO ESTABA EN EL SOBRE NI EN NINGUNA PUERTA ANTERIOR.** Un **corrigendum**
+modificó el **art. 64(10)(b)** de la CRA de modo que **las multas administrativas de los apartados
+64(2) a 64(9) NO se aplican a los *open-source software stewards*.** ⚠️ **SECUNDARIA**, y pendiente
+de leer en el Diario Oficial.
+
+🔧 **Lo que eso significa para un estudio, dicho sin adorno:** en la CRA **la misma pieza de software
+cae en dos regímenes de sanción distintos según el PAPEL con el que se publique**. Publicada por un
+*steward* de software abierto, está fuera del cuadro de multas; incorporada a un producto comercial
+con marcado CE, dentro. 📌 **Es la primera vez que esta KB encuentra una norma europea que premia
+explícitamente el rol de custodio abierto, y encaja exactamente con el patrón de mudanza del
+hallazgo 4: los proyectos que salen a una org epónima o a una fundación están, además, mejorando su
+posición regulatoria bajo la CRA.** 🔴 **No se afirma que una u otra pieza concreta lo cumpla: el
+estatus de *steward* tiene definición propia y no se presume. Lo que se afirma es que la EXENCIÓN
+EXISTE y que conviene mirarla antes de decidir dónde vive el código.**
+
+---
+
+### 🥇🥇🥇 HALLAZGO 4 — LAS MUDANZAS NO SON RUIDO: SON UN INDICADOR DE GOBERNANZA CON TRES DIRECCIONES
+
+Reauditadas **1.444 direcciones** distintas (`repos/trending.md` lleva la tabla completa), **12 filas
+de esta KB apuntaban a un nombre que ya no resuelve**, y las mudanzas **se ordenan en tres clases
+que significan cosas opuestas**:
+
+| Dirección | Lectura | N |
+| --- | --- | --- |
+| **→ org epónima** (el proyecto sale del paraguas del patrocinador a una org con su propio nombre) | **graduación / independencia** — baja el riesgo de abandono unilateral | **6** |
+| **→ fundación o consorcio** | **transferencia de gobernanza** — más previsibilidad, menos velocidad | **4** |
+| **→ `*-cold-storage`** | 🔴 **ocaso declarado en el propio nombre del dueño** | **1** |
+| **→ mismo dueño, nombre nuevo** (rebranding de producto) | neutro; sólo rompe enlaces | **3** |
+
+🥇 **La regla, y es para la flota entera: el prefijo del dueño de una dependencia es INFORMACIÓN DE
+GOBERNANZA, no una cadena de texto.** Un cambio de dueño llega **antes** que el archivado, antes que
+la caída del ritmo de commits y antes que el anuncio. **Es la señal de alerta temprana más barata que
+existe en una tabla de dependencias**, y se lee con una sola consulta.
+
+🔴 **El caso que lo prueba por el lado feo:** `grafana/oncall` → **`grafana-cold-storage/oncall`**.
+Grafana no lo archivó en silencio: **lo movió a un espacio de nombres que dice «almacén frío» en el
+propio nombre**. Esta KB ya lo tenía marcado como ARCHIVADO desde un pase anterior, **pero bajo la
+dirección vieja**: la fila era correcta en su juicio y muerta en su enlace.
+
+---
+
+### 🥇🥇🥇 HALLAZGO 5 — NUEVE PASES DE «HUECO DEL ÍNDICE» ERAN DOS MUDANZAS, Y EL CONTROL NEGATIVO LO PRUEBA EN UNA LÍNEA
+
+🔴🔴🔴 **La corrección más cara de este pase es contra esta misma KB.** Durante **nueve pases**
+`repos/foundations.md` publicó que `ossf/gemara` *«no está indexado por la API de búsqueda, así que
+no se cita cifra de estrellas»*, y el pase 56 generalizó esa lectura a **32 direcciones** y la
+publicó **para toda la flota** como *«repos vivos y NO INDEXADOS»*, refutando con ella la regla del
+pase 55 (*`rc=0` + sin resultado = mudanza*).
+
+**Las tres cosas medidas hoy, en este orden:**
+
+| Sonda | Resultado | Qué prueba |
+| --- | --- | --- |
+| `search/repositories q=repo:gmilano/zzz-no-such-repo-57` (**repo INVENTADO, control negativo**) | **HTTP 422**, texto idéntico | 🥇 **el `422` es la respuesta a «ese nombre no resuelve», no a «no indexado»** |
+| `q=repo:vllm-project/vllm`, `repo:langchain-ai/langchain`, `repo:gmilano/enterprise-kb` (**controles positivos**) | `1`, `1`, `1` | el canal **sí** responde cuando el nombre resuelve |
+| Consulta por **nombre desnudo** de los 4 «no indexados» del pase 56 | **4 de 4 con sucesor canónico** | **eran mudanzas, no huecos** |
+
+**Las cuatro, resueltas:** `google/gvisor` → **`gvisor/gvisor`** (20.342 ★, Apache-2.0) ·
+`huggingface/safetensors` → **`safetensors/safetensors`** (4.085 ★, Apache-2.0) ·
+`Mozilla-Ocho/llamafile` → **`mozilla-ai/llamafile`** (26.928 ★) · `grafana/oncall` →
+**`grafana-cold-storage/oncall`** (3.873 ★, AGPL-3.0).
+
+🥇🥇 **EL CUARTO CANAL EXISTE Y NO ES EL QUE PREDIJE.** `C8` apostó por `search/code` con `repo:`:
+**devolvió `0` en los cuatro — FALLO LIMPIO.** El canal que discrimina es
+**`search/repositories` por NOMBRE DESNUDO, leyendo el `full_name` del primer resultado**. 📌 **Y el
+pase 56 tenía ese dato delante: escribió que «el índice devuelve a sus hermanas y no a ellas».
+No eran hermanas. Era el nombre nuevo.** La diferencia entre un hueco y una mudanza estaba a una
+lectura de `full_name`.
+
+⇒ 📌 **LEY DE INSTRUMENTO, y subsume la del pase 56: un canal que devuelve ERROR y un canal que
+devuelve VACÍO dicen cosas distintas, y sin control negativo no se distinguen. El pase 56 corrió sus
+controles contra cuatro canales y acertó a encontrar un mentiroso; no corrió el control del
+REPOSITORIO INVENTADO, que es el que desmonta la conclusión entera.** La nominación nº 5 del pase 56
+pedía *«todo control negativo contra los cuatro canales»*; **le faltaba la otra mitad: y contra un
+referente que se sabe FALSO.**
+
+---
+
+### 🔴 HALLAZGO 6 — SIETE DIRECCIONES QUE ESTA KB PUBLICÓ Y QUE NINGÚN CANAL RESUELVE
+
+Clasificación honesta de las 44 direcciones que no resolvieron por su nombre publicado, tras restar
+**6 artefactos del extractor** (`owner/repo`, `repos/`, tres `orgs/*`) y **1 control deliberado de un
+pase anterior** (`this-definitely-does-not-exist-xyz123/nope`, que **cumplió su función**):
+
+| Clase | N |
+| --- | --- |
+| **Mudanza con sucesor canónico identificado** | **13** |
+| Sucesor **plausible pero no probado** (nombre coincidente, identidad no verificada) | **12** |
+| 🔴 **Sin ningún resultado ni siquiera por nombre desnudo** | **7** |
+| Artefactos del extractor + control deliberado | 7 |
+| **(resto: forma de repo válida, homónimos sin relación)** | 5 |
+
+🔴 **Las 7 irresolubles, nombradas:** `enterprise-dna-os/carbon-accounting-for-claude-code`,
+`gan-jun-jpg/pillar-two-tool`, `italia/eudi-wallet-it-docs`, `joychin/tender-writing-suite`,
+`skupriienko/cra-csaf-openvex-linter`, `zovo-one/mcp-maintenance-log`,
+`arid-carrotpudding634/freequick-suite`. **Se publican por su nombre y sin excusa: son direcciones
+que esta KB escribió y que hoy no se pueden comprobar por ningún canal disponible.** 📌 Todas
+proceden de pases que buscaban nichos muy estrechos, **que es exactamente donde una tabla se llena de
+filas que nadie vuelve a mirar**. ⇒ **El coste de una fila de relleno no se paga el día que se
+escribe: se paga el día que un cliente la abre.**
+
+---
+
+### 📊 PUNTUACIÓN DEL SOBRE SELLADO DEL PASE 57
+
+**`compose/predictions_pase57.md`, `10.638 B` / `sha256₁₂ 691eaf25aaed`, sellado
+`2026-12-18T05:35:00Z` ANTES de la primera `WebSearch` y de la primera llamada a la API de GitHub**
+(copia fuera del repo, verificada con `cmp`). **8 conclusiones + 8 mecanismos = 16 asertos.**
+
+| | Conclusión | Mecanismo | Lo medido |
+| --- | --- | --- | --- |
+| **`P1`** | ✅ **ACIERTO** | ⚠️ **PARTIDO** (estaba declarada perdible) | `C1`: art. 22 en el tramo **15 M / 3 %** del art. 99(4)(b), con 35 M / 7 % reservado al art. 5. `M1`: el destinatario **sí existe** (proveedor, y el ex-representante como `operator`); lo que falta es **el punto de notificación en la Unión**. **Acerté la dirección y erré la palabra.** |
+| **`P2`** | ✅ **ACIERTO** | ✅ **ACIERTO** | `whichever is higher` **y** `whichever is lower` presentes; la inversión es la regla de PYME del art. 99(6) y **el Digital Omnibus la extendió a las *small mid-caps*** — extensión que el sobre no previó y que refuerza el mecanismo. |
+| **`P3`** | ✅ **ACIERTO** | ✅ **ACIERTO** | CRA **10 M / 2 %** (art. 64(3), arts. 18-23) frente a AI Act **15 M / 3 %**. Fallé el detalle del tramo alto (predije arts. 13/14; es el art. 14 vía art. 64(2), **15 M / 2,5 %**) y acerté que es inferior y que sigue a la naturaleza de la figura. |
+| **`P4`** | ✅ **ACIERTO** | ✅ **ACIERTO** | **Corea: cuantía FIJA, 30 M KRW**, sin porcentaje. **Brasil: porcentual (2 % del facturamento en Brasil, tope R$ 50 M por infracción) y en la LGPD, no en una ley de IA.** **NA: sin figura y sin porcentaje** — disolución administrativa / pérdida de *good standing*. El mecanismo (*la multa porcentual es un instrumento de diseño europeo exportado por la GDPR*) **se sostiene en las tres regiones**. |
+| **`P5`** | ⚠️ **PARCIAL** | ✅ **ACIERTO** | No se pudo leer fila a fila el recuento de `Article 99` en este pase (presupuesto de canal gastado en la reauditoría de 1.444 direcciones) ⇒ **el orden predicho se publica como NO MEDIDO, no como acertado.** El mecanismo (*la contaminación escala con la genericidad del localizador*) sí queda apoyado por los homónimos del hallazgo 6. |
+| **`P6`** | ✅ **ACIERTO** | ✅ **ACIERTO** | **Cero** artefactos permisivos que **cuantifiquen** la multa; lo que existe es **mapeo de obligaciones**. El mecanismo lo explica: *una multa no obliga a producir artefacto comprobable — se sufre, no se documenta.* |
+| **`P7`** | ⚠️ **PARCIAL** | ✅ **ACIERTO** | **23.º pase sin host normativo primario** ✅ (`eur-lex.europa.eu` y `artificialintelligenceact.eu` = `connect_rejected` por política de red; `raw.githubusercontent.com` `200`). 🔴 **Falla la parte nueva: `github.com` NO fabricó un `200` este pase — devolvió `403` tanto para un repo vivo como para uno inventado.** El modo de fallo del pase 56 **no se reproduce**, y se dice. |
+| **`P8`** | 🔴 **FALLO** | 🔴 **FALLO** | `C8`: `search/code` con `repo:` dio **0 de 4**. `M8`: los dos índices no se comportan como predije. **Y el fallo paga el pase entero**, porque buscando el cuarto canal equivocado apareció el correcto: **nombre desnudo + `full_name`**, más el control negativo que desmonta la conclusión del pase 56. |
+
+**Resultado: 11 aciertos · 3 parciales · 2 fallos.**
+
+🥇🥇🥇 **LA LECCIÓN DE MÉTODO, Y ES LA SEGUNDA VEZ CONSECUTIVA QUE LA DA UNA DERROTA.** `P8` era una
+de las dos declaradas perdibles y **perdió por completo**. De esa derrota salen los hallazgos 4, 5 y
+6 — es decir, **la mitad del pase**. 📌 **La regla del pase 56 decía: declara perdible lo que viene
+del pase anterior. Este pase añade la otra mitad: declara perdible también LO QUE INVENTAS TÚ Y NO
+TIENES CÓMO SOSTENER, porque es ahí donde una derrota es barata y un acierto no enseña nada.**
+
+🔴 **Y la autocrítica que cuesta puntuación: `P5` se puntúa PARCIAL por una decisión MÍA de
+presupuesto, no por el mundo.** Gasté el canal de búsqueda en reauditar 1.444 direcciones en vez de
+en contar la contaminación de `Article 99`. **Fue la decisión correcta y aun así el predicado queda
+sin medir: se escribe NO MEDIDO y no se cobra.** 📌 *Un predicado que el pase decide no medir no es
+un acierto barato: es una deuda.*
+
+---
+
+## 2026-12-17 — quincuagesimosexto pase — **Puerta 30: ¿quién responde por el periodo sin representante? — y la respuesta no está en el derecho de mandato sino EN EL REGISTRO: el único deber de estado continuo del art. 22 es mantener CORRECTO el asiento, es TAREA DEL MANDATO, y por tanto LO EXTINGUE EL MISMO ACTO QUE LO VUELVE FALSO. Más: la reauditoría de 1.428 direcciones TUMBA una regla que esta KB publicó para toda la flota, y el proxy resulta fabricar un `200` que no es del origen**
 
 **La puerta.** La **Puerta 29** (pase 55) midió que el mandato muere sin sucesor y que el deber
 documental de 10 años queda huérfano de titular. La **Puerta 30**, nominada por el pase 55

@@ -1,3 +1,9 @@
+---
+industry: enterprise
+region: Global
+updated: 2026-12-12
+---
+
 # `p51-suelo-y-techo` — ¿tu techo de borrado perfora tu suelo legal?
 
 Producido en el **pase 51 (Puerta 25)**. Un sistema de IA de alto riesgo tiene un

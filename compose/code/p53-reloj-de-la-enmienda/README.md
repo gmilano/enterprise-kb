@@ -1,3 +1,9 @@
+---
+industry: enterprise
+region: Global
+updated: 2026-12-13
+---
+
 # `p53-reloj-de-la-enmienda` — el ancla de la corrección (Puerta 27)
 
 Arnés del **pase 53** de `enterprise`. Modela el deber de **RECTIFICAR un informe ya

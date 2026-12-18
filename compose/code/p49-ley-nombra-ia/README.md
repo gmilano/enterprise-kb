@@ -1,3 +1,9 @@
+---
+industry: enterprise
+region: Global
+updated: 2026-12-11
+---
+
 # `p49-ley-nombra-ia` — ¿quién implementa el deber que la ley nombra?
 
 Producido en el **pase 49 (Puerta 23)**. Cruza las cláusulas del

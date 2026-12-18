@@ -1,3 +1,9 @@
+---
+industry: enterprise
+region: Global
+updated: 2026-12-17
+---
+
 # `p56-el-asiento-huerfano` — el instrumento de la Puerta 30
 
 **Qué decide.** Dado un régimen y un asiento registral, si al extinguirse el mandato el

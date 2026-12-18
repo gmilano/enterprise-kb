@@ -1,3 +1,9 @@
+---
+industry: enterprise
+region: Global
+updated: 2026-12-15
+---
+
 # `p55-mandato-huerfano` — la herramienta del pase 55 (Puerta 29)
 
 Tres instrumentos que este pase necesitó y que las nominaciones de los pases 53 y 54 exigen que

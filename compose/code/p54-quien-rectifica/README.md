@@ -1,3 +1,9 @@
+---
+industry: enterprise
+region: Global
+updated: 2026-12-15
+---
+
 # `p54-quien-rectifica` — Puerta 28: la LEGITIMACIÓN para rectificar
 
 Arnés del **quincuagesimocuarto pase** (2026-12-15). Tres instrumentos, **29 aserciones**,

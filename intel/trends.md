@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # 📡 Tendencias — Enterprise
@@ -4964,3 +4964,70 @@ disponible viene de la región que se suele presentar como seguidora**.
 regla de relevo publicada. ⇒ **Reportar la designación a una autoridad no basta para cerrar el hueco**
 —mi propia hipótesis de este pase decía que sí, y Corea la refuta—: lo que lo cierra es **dónde está
 colocado el deber**, no a quién se le informa.
+
+---
+
+## 23. La sanción de IA ya está numerada en tres regiones, y las tres cuantías miden de qué familia normativa copió cada una
+
+La Puerta 31 (pase 57) buscaba **la consecuencia** y lo que encontró es **un mapa de cuantías**. Es la
+primera tendencia de este fichero que un director financiero puede leer sin traducción, y la primera
+en la que las tres regiones con regla **se pueden poner en la misma tabla**:
+
+| Régimen | Instrumento | Cuantía por el incumplimiento del representante / apoderado | Forma |
+| --- | --- | --- | --- |
+| **EMEA** — AI Act | art. **99(4)(b)** | **15.000.000 €** o **3 %** del volumen de negocios **mundial** anual, el **mayor** | porcentaje mundial |
+| **EMEA** — Cyber Resilience Act | art. **64(3)** (arts. 18-23) | **10.000.000 €** o **2 %** mundial, el mayor | porcentaje mundial |
+| **APAC** — Corea, AI Basic Act | art. 43 (según fuentes secundarias) | **30.000.000 KRW** (≈ 20 k €), **cuantía FIJA** | importe fijo |
+| **LATAM** — Brasil, LGPD | art. 52 | **2 %** del *facturamento* **en Brasil**, tope **R$ 50 M por infracción** | porcentaje **nacional** con tope |
+| **North America** | — | **no existe la figura** ⇒ no existe la multa | pérdida de *good standing* / disolución administrativa |
+
+🥇🥇 **La lectura, y es contraintuitiva: la cuantía no mide la severidad del país, mide de qué familia
+normativa copió.** El porcentaje sobre volumen **mundial** es un instrumento de diseño europeo
+exportado por la GDPR; donde no hubo una GDPR-like, no hay porcentaje. Brasil copió la **forma**
+(porcentaje) y **acotó la base al facturamento nacional con tope por infracción** — que es
+sustancialmente más predecible para un cliente multinacional que el 3 % mundial europeo. Corea no
+copió la forma en absoluto: **puso un importe fijo**, y 30 M KRW no es un incentivo, es un trámite.
+
+🔧 **So what, para una propuesta.** La pregunta *«¿cuánto me puede costar esto?»* tiene **respuestas de
+órdenes de magnitud distintos según la región, y la diferencia no está en el riesgo técnico sino en la
+BASE DE CÁLCULO**. Para un cliente con operación global, el número que gobierna el presupuesto de
+cumplimiento es siempre el europeo, y **la variable que lo decide no es su sistema de IA sino su
+clasificación de empresa** (ver trend 24). ⚠️ **Todas las cifras de esta sección son de FUENTE
+SECUNDARIA** — despachos, la mesa de ayuda de la Comisión y prensa especializada. Ningún texto
+normativo primario se leyó: **23.º pase consecutivo con ese defecto**, y las causas están medidas en
+`repos/trending.md`.
+
+---
+
+## 24. La misma fórmula de multa sirve de suelo y de techo, y la mitad que se publica siempre es la peor
+
+El art. 99 del AI Act contiene **las dos** cadenas: `whichever is higher` **y** `whichever is lower`.
+No es un error de redacción.
+
+- **Régimen general:** la multa es **el mayor** de la cifra fija y el porcentaje. La fórmula actúa de
+  **suelo** — una empresa grande no se libra con la cifra fija.
+- **Art. 99(6), PYME y start-ups:** el selector **se invierte** y pasa a ser **el menor**. La misma
+  fórmula actúa de **techo** — una pyme no se arruina con el porcentaje.
+- 🆕 **El Digital Omnibus extendió la regla invertida a las *small mid-cap enterprises*** en los tramos
+  99(4) y 99(5). ⇒ **La franja protegida acaba de ensancharse en 2026**, y esa es la novedad del año en
+  materia de exposición sancionadora.
+
+🔴 **Y el aviso de vigencia, que vale más que las cifras: el art. 99 está MODIFICADO.** El *Digital
+Omnibus on AI* entró en vigor como **Reglamento (EU) 2026/1744 el 27-07-2026**, y las páginas oficiales
+marcan el artículo como enmendado. **Cualquier cifra citada de memoria o de un artículo de 2024 está
+describiendo un texto que ya cambió.**
+
+🥇🥇🥇 **LA PIEZA QUE DE VERDAD CAMBIA UNA DECISIÓN DE ARQUITECTURA, Y ESTÁ EN LA CRA, NO EN EL AI
+ACT.** Un *corrigendum* modificó el **art. 64(10)(b)** de la Cyber Resilience Act de modo que **las
+multas administrativas de los apartados 64(2) a 64(9) no se aplican a los *open-source software
+stewards***. ⇒ **En la CRA, la misma pieza de software cae en dos regímenes sancionadores distintos
+según el PAPEL con el que se publique**: como custodio de software abierto, fuera del cuadro de multas;
+incorporada a un producto comercial con marcado CE, dentro.
+
+🔧 **So what.** Es la primera norma europea que esta KB encuentra que **premia explícitamente el rol de
+custodio abierto**, y encaja con el patrón de mudanzas del pase 57 (`repos/trending.md`): los proyectos
+que salen del paraguas corporativo a una org epónima o a una fundación **están además mejorando su
+posición regulatoria bajo la CRA**. 🔴 **No se afirma que ninguna pieza concreta cumpla la definición de
+*steward*: tiene definición propia y no se presume. Lo que se afirma es que la exención existe y que
+conviene mirarla ANTES de decidir dónde vive el código.** ⚠️ Fuente **secundaria**; pendiente de leer el
+corrigendum en el Diario Oficial.

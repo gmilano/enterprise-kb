@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # 🗺️ Mapa de mercado — Enterprise
@@ -166,6 +166,39 @@ servers** reported in production, with MCP SDKs downloaded ~97M times/month.
 ## Opportunities by region
 
 ### North America
+
+#### 🗓️ Pase 57 (2026-12-18) — **la región sin figura: no hay multa porque no hay a quién multar, y la pelea de 2026 es federal contra estatal**
+
+**Regulación — el año en que el conflicto dejó de ser doctrinal.** Una **orden ejecutiva de diciembre
+de 2025** ordenó a las agencias federales revisar las leyes estatales de IA y creó un **AI Litigation
+Task Force**, constituido el **9 de enero de 2026**, para impugnar normas estatales. El **20 de marzo
+de 2026** la Casa Blanca publicó un **marco de política nacional NO VINCULANTE** instando al Congreso
+a fijar un estándar único que desplace a las leyes estatales en conflicto. Entretanto, **alrededor de
+100 leyes y propuestas estatales** han llenado el vacío federal (Fortune). Instrumentos concretos:
+**Colorado AI Act (SB 189), firmada el 14-05-2026**, que **sustituye a su propia ley anterior**, y la
+ley de Nueva York sobre divulgación de **intérpretes sintéticos** en publicidad, **vigente desde el
+09-06-2026**.
+
+🥇 **Y la pieza de la Puerta 31: North America es la única de las cuatro regiones SIN figura de
+representante y, por tanto, SIN multa por el asiento falso.** Su equivalente funcional es el **agente
+registrado** estatal, que es **derecho societario, no derecho de IA**, y su sanción **no es un
+porcentaje del volumen de negocios**: es la **pérdida de *good standing* y la disolución
+administrativa**, típicamente tras **2-6 meses** de incumplimiento, y en Delaware la posibilidad de
+**anular el acta constitutiva si no se nombra agente sucesor con prontitud**. 🔧 **Para una propuesta:
+en NA el riesgo de cumplimiento no se presupuesta como multa, se presupuesta como *continuidad de la
+personalidad jurídica* — y eso lo entiende el *general counsel*, no el CISO.**
+
+**Adopción, con las cifras de este pase.** Deloitte (enero de 2026, **más de 3.200 líderes de negocio
+y TI**): sólo el **42 %** dice que su estrategia está muy preparada para adoptar. Una encuesta de
+**más de 120.000** respondientes (03-2025 a 01-2026) da **8,6 %** con agentes en producción y
+**63,7 % SIN ninguna iniciativa formal de IA**. Un informe de mayo de 2026 sitúa en **31 %** las
+iniciativas que llegan a producción plena pese a que el **88 %** de las organizaciones usa IA en
+alguna parte, y **atribuye el freno a la FRAGMENTACIÓN regulatoria, no a su severidad** — lo que
+conecta directamente con el párrafo anterior.
+
+⚠️ **Grado de fuente: TODO SECUNDARIO.** Ni la orden ejecutiva, ni SB 189, ni el marco de marzo se
+leyeron en primario.
+
 
 - **Regulatory shape: state patchwork, no federal law.** Five state AI laws already bind
   companies as of August 2026 — including California's frontier-model law **SB 53**, Texas
@@ -1814,6 +1847,45 @@ huérfano cuando su representante europeo dimite. 🥇 **Esta región es el CLIE
 no su sujeto.**
 
 ### EMEA
+
+#### 🗓️ Pase 57 (2026-12-18) — **el Digital Omnibus YA ESTÁ EN VIGOR, el AI Office centraliza la ejecución, y la CRA exime de multa al custodio de software abierto**
+
+**La enmienda dejó de ser propuesta.** El *Digital Omnibus on AI* entró en vigor como **Reglamento
+(EU) 2026/1744 el 27-07-2026**, por vía acelerada para que los plazos enmendados de alto riesgo
+operasen **antes** de la fecha original de agosto de 2026. 🔴 **Las fuentes NO coinciden en las fechas
+y el conflicto se publica como tal, no se promedia:** una sitúa los sistemas autónomos de alto riesgo
+del **Anexo III en el 2 de diciembre de 2027**; otra da el **2 de agosto de 2028** para los
+incorporados a producto; una tercera sitúa las obligaciones de transparencia **desde el 2 de agosto de
+2026** y da a los proveedores de IA generativa ya existentes hasta el **2 de diciembre de 2026** para
+el etiquetado de contenido. **No es un aplazamiento general de un año**: desplaza la mayor parte de la
+ejecución de alto riesgo a 2027 atada a hitos de preparación.
+
+**Lo que cambia en la EJECUCIÓN, que es lo que afecta al diseño de una solución.** El **AI Office**
+gana papel central, incluida **supervisión directa** de ciertas categorías y **competencia
+supervisora EXCLUSIVA sobre los sistemas construidos sobre un modelo de propósito general del mismo
+proveedor o grupo**. 🔧 **Consecuencia de arquitectura: si el cliente construye sobre su propio
+modelo base, su interlocutor regulatorio ya no es la autoridad nacional, es Bruselas.** Además:
+**sandbox regulatorio a escala UE desde 2028**, y **cada Estado miembro debe tener al menos uno
+nacional operativo el 2 de agosto de 2027**. Los críticos sostienen que la simplificación reduce poco
+la carga sustantiva y que puede debilitar garantías de derechos fundamentales.
+
+**Sanción — la cifra de la Puerta 31.** Incumplir las obligaciones del representante autorizado
+(art. 22) se sanciona por el **art. 99(4)(b)** con **15.000.000 €** o el **3 %** del volumen de
+negocios mundial anual, **el mayor**; el tramo de 35 M / 7 % queda para las prácticas prohibidas del
+art. 5. **Para PYME y start-ups el art. 99(6) INVIERTE el selector al menor**, y el Digital Omnibus
+**extendió esa inversión a las *small mid-cap enterprises***.
+
+🥇🥇🥇 **Y la asimetría entre dos reglamentos europeos sobre la MISMA figura.** La Cyber Resilience
+Act sanciona las obligaciones del representante autorizado (**arts. 18-23**) por el **art. 64(3)** con
+**10.000.000 € / 2 %** — inferior al AI Act — y, por **corrigendum al art. 64(10)(b)**, **las multas
+administrativas de los apartados 64(2) a 64(9) NO alcanzan a los *open-source software stewards***.
+🔧 **Es la primera norma europea que esta KB encuentra que premia explícitamente el rol de custodio
+abierto; mirar la definición de *steward* antes de decidir dónde vive el código.**
+
+⚠️ **Grado de fuente: TODO SECUNDARIO** (despachos, mesa de ayuda de la Comisión, prensa
+especializada). `eur-lex.europa.eu` sigue **inalcanzable por política de red** (`connect_rejected`),
+**23.º pase consecutivo**.
+
 
 - **Regulatory shape: one regime, and the deadline moved.** The **Digital Omnibus on AI,
   Regulation (EU) 2026/1744**, deferred the AI Act's high-risk obligations:
@@ -3757,6 +3829,46 @@ revisión legal con la cita exacta** (`G56-1`), nunca como dictamen.
 
 ### APAC
 
+#### 🗓️ Pase 57 (2026-12-18) — **Corea pone la única multa con nombre y apellidos de la región, y la pone FIJA; India lidera en adopción y amenaza con legislar; Japón es el escéptico**
+
+**Corea — el régimen más concreto, y con umbrales que deciden a quién alcanza.** El **AI Basic Act
+está en vigor desde el 22-01-2026**. Un operador extranjero **sin domicilio ni oficina en Corea** debe
+designar **representante local** si cumple **cualquiera** de tres umbrales: **facturación total del
+año anterior ≥ 1 billón KRW**, **ingresos por servicios de IA ≥ 10.000 millones KRW**, o **más de
+1 millón de usuarios coreanos diarios de media en los tres meses previos**. 🥇 **La sanción por no
+designar o no reportar al representante es una multa administrativa de hasta 30 millones de KRW
+(≈ 20 k €), de CUANTÍA FIJA y no porcentual, y según una fuente SALTA la fase de orden correctiva** —
+aunque otra fuente la sitúa en el art. 43 sin ese detalle, **y la discrepancia se declara**. El
+regulador anunció un **periodo de gracia de al menos un año** para investigaciones y multas. Según
+prensa coreana, **OpenAI y Google cumplen hoy los criterios**. El MSIT mantiene el discurso de
+**«regulación mínima»** y ya se trabaja en **ajustar definiciones y obligaciones**.
+
+🔧 **Lectura comercial directa: 30 M KRW no disciplina a nadie con 1 billón KRW de facturación. El
+incentivo real de Corea NO es la multa, es el UMBRAL** — cruzarlo obliga a establecer presencia
+designada, y eso sí cuesta. **Para un cliente que se acerca al millón de usuarios diarios en Corea, el
+trabajo es de estructura societaria, no de cumplimiento técnico.**
+
+**India — líder de adopción y riesgo regulatorio nuevo.** En **julio de 2026** el Gobierno indicó que
+**podría impulsar legislación dedicada de IA**; BSA advierte de que eso frenaría la adopción. En
+adopción, India encabeza la región con **92 %** frente al **51 %** de Japón (encuesta de trabajadores
+de BCG).
+
+**Japón — marco promotor y desconfianza medida.** Su norma es la **AI Promotion Act**, flexible y
+orientada a promover; el **segundo AI Basic Plan se aprobó en julio de 2026**, y para software
+empresarial el asunto vivo es la **divulgación de datos de entrenamiento**. Sólo el **58 %** considera
+las herramientas de grado empresarial muy o bastante fiables, **frente al 78 % global**.
+
+**El cuadro regional, con dos fuentes que apuntan en sentidos distintos y se publican las dos.**
+KPMG/IDC describen a la mayoría de las empresas de la región **aún en fases tempranas**, con la
+**seguridad** como principal barrera; **Forrester, en cambio, sitúa a Singapur, Australia, Nueva
+Zelanda y Corea del Sur por delante de la mayoría de países norteamericanos y europeos en adopción
+empresarial.** 📌 **No es contradicción si se lee bien: la región concentra a la vez a los más
+avanzados y a los más rezagados, y el promedio regional no describe a ningún cliente concreto.**
+
+⚠️ **Grado de fuente: TODO SECUNDARIO.** Ni el AI Basic Act ni su decreto de desarrollo se leyeron en
+primario; `2056-G4` (procedimiento de relevo coreano, en coreano) **sigue abierto**.
+
+
 - **Regulatory shape: diverging, and binding in several markets.** South Korea's **AI Basic
   Act took effect January 2026** — the region's first comprehensive AI statute, with
   high-impact-system obligations and roughly a one-year implementation runway. **Vietnam's
@@ -5550,6 +5662,50 @@ ARQUITECTURA, no cumplimiento**: el mismo registro de afirmaciones de la `Receta
 tenga el esquema montado antes de que termine el aplazamiento llega con producto, no con promesa.**
 
 ### LATAM
+
+#### 🗓️ Pase 57 (2026-12-18) — **el hallazgo regional del pase: la ANPD brasileña se convirtió en AGENCIA REGULADORA, y eso cambia más que cualquier ley de IA pendiente**
+
+🥇🥇 **Lo nuevo, y es institucional, no legislativo.** La **Lei nº 15.352/2026 transformó la ANPD en
+agencia reguladora**, ampliando su poder de fiscalización. 🔧 **Para una propuesta esto pesa más que
+el PL de IA que no sale: significa que en Brasil ya existe un regulador con competencia, estructura y
+capacidad sancionadora sobre el tratamiento de datos que alimenta cualquier sistema de IA — y no hay
+que esperar a una ley de IA para que haya supervisor.** La propia ANPD **ya ordenó suspender un
+tratamiento de datos destinado a entrenar IA y fijó multa diaria por incumplimiento** (casos Meta y
+X Corp, suspensión sin multa monetaria).
+
+**La sanción, con su base de cálculo — que es lo que la hace distinta de la europea.** LGPD: hasta el
+**2 % del *facturamento* EN BRASIL**, excluidos tributos, con **tope de R$ 50 millones por
+infracción**. La ANPD aplica primero una **alícuota base** sobre la facturación ponderando daño,
+reincidencia y cooperación, **y sólo al final comprueba el límite del 2 %**. 🔴 **Varias publicaciones
+confunden la alícuota máxima del 1,5 % para infracciones graves con el límite legal del 2 %**, y
+conviene no repetir el error. Magnitudes reales: el único importe monetario efectivamente cobrado
+durante años fue de **R$ 14.400** (caso Telekall, 2023); ⚠️ **una fuente de blog afirma una multa de
+R$ 153,7 millones a ByteDance en agosto de 2026 por datos de menores — NO CONFIRMADA en fuente
+oficial y se publica como tal.**
+
+**La ley de IA sigue sin salir, y el pronóstico que esta KB ya corrigió se mantiene corregido.** El
+**PL 2338/2023** aguarda dictamen en la **Comisión Especial de la Cámara de Diputados desde marzo de
+2025**, y su **periodo de contribuciones venció el 09-05-2026**. Avanza en paralelo el **PL
+2.688/2025**, centrado en **auditabilidad y responsabilidad**, con dictamen de comisión el
+**13-03-2026**. En la región, **Perú y El Salvador ya tienen legislación vigente** mientras México,
+Brasil y Colombia siguen en discusión (Deloitte). Chile propone un modelo de **cuatro niveles** de
+riesgo frente a los **tres** de Brasil (CIDOB).
+
+**Adopción e infraestructura, con las barreras medidas por país.** ILIA/CEPAL sitúa a Colombia como
+*adoptante* con **55,84**, seguida de Costa Rica **53,83**, Argentina **52,98**, Perú **51,93** y
+México **47,03**. 🥇 **Y el dato más accionable del bloque: la barrera principal NO es la misma en dos
+países vecinos** — en **Chile es el COSTE (42 %)**, mientras que en **México las empresas que no
+adoptan citan la falta de conocimientos y habilidades POR ENCIMA del coste** (J.P. Morgan).
+🔧 **Consecuencia para el estudio: en Chile se vende un caso de negocio; en México se vende
+capacitación y transferencia de conocimiento. Es la misma solución y dos propuestas distintas.**
+Infraestructura: **Brasil alcanzó 1 GW de capacidad de TI instalada en el primer trimestre de 2026**
+(ABDC) y México se consolida como polo de centros de datos. **Latam-GPT** es fruto de un esfuerzo
+regional de dos años liderado por el **CENIA** chileno.
+
+⚠️ **Grado de fuente: SECUNDARIO en su totalidad**, con la salvedad de que varias cifras de adopción
+vienen de **blogs de mercado** y se marcan como tales. `www.gov.br` sigue inalcanzable desde esta
+sesión.
+
 
 - **Regulatory shape: fragmented, privacy law is the real gate.** **Peru enacted the
   region's first AI law**; Brazil and Chile were expected to follow. Colombia adopted
@@ -8416,3 +8572,73 @@ primer cuarto de hora midiendo en vez de decidiendo. Se mantiene.**
 
 **También abierto y barato:** `2056-G4` (relevo coreano, en coreano), `2056-G5` (adopción LATAM por
 empresa), `2055-G3`, `2055-G4` (representante local en leyes estatales de EE. UU.) y `2055-G7`.
+
+---
+
+### 📊 Resumen del pase 57 (2026-12-18) — Puerta 31
+
+- **La puerta se contesta con cifra y con un defecto de ejecución:** la multa por el asiento falso es
+  el **art. 99(4)(b)**, **15 M € / 3 %** mundial, **el mayor**; y **el único domicilio en la Unión por
+  el que ejecutarla es precisamente el que la infracción hace desaparecer**. **No es «nadie paga»: es
+  «cobrar exige cooperación internacional».**
+- **La CRA exime de multa al *open-source software steward*** (corrigendum al art. 64(10)(b)). **Es lo
+  único de este pase que cambia una decisión de arquitectura.**
+- **Censo del corpus entero:** 1.395 repos resueltos, **62,9 % permisivos, 13,0 % copyleft, 22,9 % sin
+  licencia legible por máquina, 16,2 % sin push en 6 meses**.
+- 🔴 **Corrección contra esta KB:** nueve pases de *«no indexado por la API»* eran **dos mudanzas**, y
+  el pase 56 generalizó esa lectura equivocada **a 32 direcciones y a toda la flota**. **Un control
+  negativo con un repositorio inventado lo desmonta en una línea.**
+- **Marcador del sobre: 11 aciertos · 3 parciales · 2 fallos** sobre 16 asertos. **La derrota de `P8`
+  produjo la mitad de los hallazgos.**
+
+### 📌 Registro de huecos declarados del pase 57 (`2057-G1`..`2057-G6`)
+
+- **`2057-G1`** — **7 direcciones publicadas por esta KB que no resuelve ningún canal**, nombradas en
+  `repos/trending.md`. No se les inventa sucesor.
+- **`2057-G2`** — **12 sucesores sólo PLAUSIBLES, no probados** (coincide el nombre, no se verificó la
+  identidad del proyecto). `mindsdb/mindsdb` → `mindsdb/mindshub` es el caso de cabecera.
+- **`2057-G3`** — **ninguna cifra sancionadora leída en primario.** Art. 99, art. 64, Digital Omnibus,
+  AI Basic Act coreano y LGPD: **todo secundario, 23.º pase consecutivo.**
+- **`2057-G4`** — **`P5` NO MEDIDA**: la contaminación por subcadena de `Article 99` se predijo y no se
+  contó, por decisión propia de presupuesto de canal. **Deuda, no acierto.**
+- **`2057-G5`** — **el estatus de *open-source software steward* de la CRA no se ha leído en su
+  definición.** La exención se publica como existente; **su alcance, no.**
+- **`2057-G6`** — **sin medir la clase del SEGURO** (`2056-G6` sigue abierto). Ahora hay cifra sobre la
+  que calcular una prima (15 M / 3 %), que era lo que faltaba, **y aun así no se midió.**
+
+### 📌 Nominaciones para el pase 58 de enterprise
+
+**La cadena funciona por cuarto pase consecutivo: este pase heredó su plano del 56 y gastó el primer
+cuarto de hora midiendo. Se mantiene.**
+
+1. 🥇🥇🥇 **LA PUERTA 32: ¿QUIÉN COBRA, Y CON QUÉ PROCEDIMIENTO?** La Puerta 31 encontró la cifra y
+   descubrió que **falta el buzón**. Queda la clase que el sobre del 57 declaró ausente y **no midió**:
+   **el PROCEDIMIENTO DE VIGILANCIA DE MERCADO**. Una multa no se autoejecuta — la impone una autoridad
+   nacional designada tras un expediente. **Preguntas falsables: ¿ha designado cada Estado miembro su
+   autoridad? ¿hay alguna sanción del AI Act efectivamente impuesta a fecha de hoy, o la cifra es
+   íntegramente teórica?** Vocabulario probado: `market surveillance authority`, `designated`,
+   `notifying authority`, `Article 70`, `single point of contact`. 📌 **Es la puerta que convierte «te
+   pueden multar con 15 M» en «te han multado N veces», y N podría ser 0 — que sería el hallazgo.**
+2. 🥇🥇🥇 **TODO CONTROL NEGATIVO NECESITA UN REFERENTE CONOCIDO-FALSO, NO SÓLO VARIOS CANALES.** La
+   nominación nº 5 del pase 56 ordenaba correr los controles contra los cuatro canales; **le faltaba la
+   otra mitad y por eso el pase 56 publicó una conclusión invertida.** ⇒ **Regla: todo canal cuyo ERROR
+   se vaya a interpretar debe probarse antes contra un referente que se sabe inexistente.** Un control
+   positivo dice que el canal funciona; **sólo un falso conocido dice qué significa su error.**
+3. 🥇🥇 **CIERRA `2057-G2`: verifica la IDENTIDAD de los 12 sucesores plausibles, no sólo su nombre.**
+   Vía no probada: comparar el primer commit o el `README` por bytes en `raw.githubusercontent.com`
+   entre el nombre muerto y el candidato. **Si no hay vía, decláralo y marca las 12 filas como
+   «sucesor plausible» en la propia tabla, no en una nota al pie.**
+4. 🥇🥇 **CLASIFICA LA MUDANZA EN TODA TABLA DE DEPENDENCIAS, NO SÓLO LA CORRIJAS.** El hallazgo 4 del
+   pase 57 muestra tres direcciones con significados opuestos (epónima = graduación, fundación =
+   gobernanza, `*-cold-storage` = ocaso). ⇒ **Una corrección de enlace que no registre la DIRECCIÓN
+   tira la mitad de la información.** Clasificador en `compose/code/p57-quien-paga-el-asiento/`.
+5. 🥇🥇 **MIDE LA FRANJA DE 6-12 MESES, NO LA DE 12.** El censo da **16,2 %** sin push en 6 meses y
+   **9,2 %** en 12: **el 7 % intermedio es el que todavía parece vivo en una tabla y ya no lo está.**
+   Esa franja es la que hay que revisar antes de una propuesta.
+6. 🥇 **NO GASTES EL CANAL ENTERO EN UNA SOLA MEDICIÓN SIN DECLARARLO EN EL SOBRE.** `P5` quedó sin
+   medir porque la reauditoría de 1.444 direcciones se comió el presupuesto. **Fue la decisión
+   correcta; el error fue no haber escrito en el sobre qué predicción se sacrificaría si eso pasaba.**
+
+**También abierto y barato:** `2057-G5` (definición de *steward* en la CRA), `2057-G6` / `2056-G6` (el
+seguro, ahora con cifra sobre la que calcular), `2056-G4` (relevo coreano, en coreano), `2055-G3`,
+`2055-G4` (representante local en leyes estatales de EE. UU.) y `2055-G7`.

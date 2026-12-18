@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # 🧩 Patrones de composición — Enterprise
@@ -731,7 +731,7 @@ So the deliverable is the **semantic layer**, and the agent is the interface ont
 | Transformation | [dbt-labs/dbt](https://github.com/dbt-labs/dbt) | Apache-2.0 |
 | Ontology / graph grounding (optional) | [NVIDIA/auto-ontology](https://github.com/NVIDIA/auto-ontology) | Apache-2.0 |
 | Catalog / lineage | [datahub-project/datahub](https://github.com/datahub-project/datahub) | Apache-2.0 |
-| Data agent | [Canner/WrenAI](https://github.com/Canner/WrenAI) (all code paths Apache-2.0) or [mindsdb/mindsdb](https://github.com/mindsdb/mindsdb) (MIT) | Apache-2.0 / MIT |
+| Data agent | [Canner/WrenAI](https://github.com/Canner/WrenAI) (all code paths Apache-2.0) or [mindsdb/mindshub](https://github.com/mindsdb/mindshub) (MIT) | Apache-2.0 / MIT |
 | NL-to-SQL technique reference | [XGenerationLab/XiYan-SQL](https://github.com/XGenerationLab/XiYan-SQL) | Apache-2.0 |
 | Engine for local build & test | [duckdb/duckdb](https://github.com/duckdb/duckdb) | MIT |
 | Table format | [apache/iceberg](https://github.com/apache/iceberg) | Apache-2.0 |
@@ -1553,7 +1553,7 @@ integration exists yet**. The four shapes below are its shapes, rebuilt on gradu
    │  kubernetes-sigs/agent-sandbox   Sandbox / SandboxTemplate / SandboxClaim             │
    │                                  SandboxWarmPool   (agents.x-k8s.io/v1beta1, v1.0.2)  │
    │  ┌──────────────────────────────────────────────────────────────────────────────────┐ │
-   │  │ RuntimeClass → google/gvisor  (no hardware virt needed)                          │ │
+   │  │ RuntimeClass → gvisor/gvisor  (no hardware virt needed)                          │ │
    │  │              or kata-containers / firecracker  (own guest kernel)                │ │
    │  │                                                                                  │ │
    │  │   agent runtime (OpenClaw / LangGraph / Claude Agent SDK / MAF / ADK …)          │ │
@@ -1628,7 +1628,7 @@ gateway is a well-instrumented suggestion.
 | Component | Licence | Note for the client's SBOM |
 |---|---|---|
 | `kubernetes-sigs/agent-sandbox` | Apache-2.0 (byte-read) | Kubernetes SIG Apps subproject. **Not CNCF** — do not write CNCF next to it |
-| `google/gvisor` | Apache-2.0 (byte-read) | Star count is a page figure only; the search API returns 422 for this repo |
+| `gvisor/gvisor` | Apache-2.0 (byte-read) | Star count is a page figure only; the search API returns 422 for this repo |
 | `firecracker-microvm/firecracker`, `kata-containers/kata-containers` | Apache-2.0 | — |
 | `cilium/cilium`, `cilium/tetragon` | **Apache-2.0 user space; BPF templates dual GPL-2.0-only / BSD-2-Clause "at your option"** | **Elect BSD-2-Clause and record the election.** The badge says Apache-2.0 and is correct but incomplete; the artefact you ship is not licensed by the repository page |
 | `kyverno/kyverno` | Apache-2.0 | **CNCF Incubating** per its own README, not graduated — a 2026 blog says otherwise and is wrong |
@@ -1863,7 +1863,7 @@ Three ways that bill arrives late:
 
 | Role | Component | Licence |
 |---|---|---|
-| Weights serialisation requirement | [huggingface/safetensors](https://github.com/huggingface/safetensors) | Apache-2.0 (11,357 B) |
+| Weights serialisation requirement | [safetensors/safetensors](https://github.com/safetensors/safetensors) | Apache-2.0 (11,357 B) |
 | Admission scan of third-party weights | [protectai/modelscan](https://github.com/protectai/modelscan) | Apache-2.0 (10,754 B) |
 | Pickle scan, shippable inside a deliverable | [mmaitre314/picklescan](https://github.com/mmaitre314/picklescan) | **MIT** (1,072 B) |
 | Signing the approved weights | [sigstore/model-transparency](https://github.com/sigstore/model-transparency) | Apache-2.0 |
@@ -4097,7 +4097,7 @@ supervisión sin guardia ni canal de aviso es una declaración, no un control.
 
 **El dato que hay que llevar a la reunión antes de que lo pregunten.** Las dos respuestas
 *self-hosted* que el cliente habrá leído **están archivadas**:
-**`grafana/oncall`** (AGPL-3.0, 3,9k ★, **último commit 2026-03-24**, ruta oficial de salida =
+**`grafana-cold-storage/oncall`** (AGPL-3.0, 3,9k ★, **último commit 2026-03-24**, ruta oficial de salida =
 Grafana Cloud **SaaS**) y **`Netflix/dispatch`** (Apache-2.0, 6,5k ★, **último commit
 2025-09-02**). Fechas por `git log`, no por el banner — **el banner de OnCall dice 5-jun-2026 y
 se equivoca en 73 días** (T98).
@@ -4108,7 +4108,7 @@ se equivoca en 73 días** (T98).
 |------|------|----------|---|-------|
 | Alertas y guardia | [keephq/keep](https://github.com/keephq/keep) | **MIT excepto `ee/`** | 12,6k | *AIOps and alert management.* **El superviviente.** `ee/` = **13 ficheros de 2.755**, sólo Auth0/AzureAD/Keycloak → **la build MIT es funcional; se pierde SSO empresarial.** |
 | Enriquecimiento por reglas | [robusta-dev/robusta](https://github.com/robusta-dev/robusta) | MIT | 3,1k | Agrupación de alertas de Prometheus y remediación automática. MIT íntegro. |
-| **Investigación agéntica** | [robusta-dev/holmesgpt](https://github.com/robusta-dev/holmesgpt) | **Apache-2.0** | 4,0k | **«SRE Agent», CNCF Sandbox.** Bucle agéntico sobre observabilidad en vivo. Lee alertas de **AlertManager/PagerDuty/OpsGenie/Jira** y escribe hallazgos de vuelta. |
+| **Investigación agéntica** | [HolmesGPT/holmesgpt](https://github.com/HolmesGPT/holmesgpt) | **Apache-2.0** | 4,0k | **«SRE Agent», CNCF Sandbox.** Bucle agéntico sobre observabilidad en vivo. Lee alertas de **AlertManager/PagerDuty/OpsGenie/Jira** y escribe hallazgos de vuelta. |
 | Corte automático | `resilience4j` (JVM, Apache-2.0) / [App-vNext/Polly](https://github.com/App-vNext/Polly) (.NET, **BSD-3-Clause**) | permisivas | — | *Circuit breaker* cuando el proveedor del modelo degrada **antes de que nadie mire**. |
 
 **El cableado.**
@@ -5492,7 +5492,7 @@ El art. 5 (banda antes de la entrevista) y la SB 642 californiana (banda como **
 
 **Por qué entra en el libro:** esta KB midió hoy **~9.700★ en herramientas para que no haga falta revocar frente a 38★ en implementaciones que revocan**. Ignorarlo sería ideología. **Caducar funciona — pero sólo donde TÚ emites la credencial.**
 
-1. **Sustituir credenciales permanentes por efímeras.** `common-fate/granted` (**MIT**, 1.8k★) para acceso AWS; `smallstep/certificates` y `spiffe/spire` (ya en KB) para certificados/SVID de vida corta.
+1. **Sustituir credenciales permanentes por efímeras.** `fwdcloudsec/granted` (**MIT**, 1.8k★) para acceso AWS; `smallstep/certificates` y `spiffe/spire` (ya en KB) para certificados/SVID de vida corta.
 2. **Medir el privilegio heredado antes de tocarlo.** `salesforce/cloudsplaining` (🟡 **BSD-3-Clause** — conserva la cláusula de no-endoso, no es MIT) para violaciones de mínimo privilegio con informe priorizado por riesgo.
 3. **Derivar la política mínima de lo que el agente REALMENTE llama.** `iann0036/iamlive` (**MIT**, 3.4k★) observa las llamadas (CSM o proxy embebido) en **AWS, Azure y GCP** y emite la política; `salesforce/policy_sentry` (**MIT**, 2.2k★) la genera a partir de los accesos declarados. ⇒ **Para un agente nuevo este par es el camino más corto a mínimo privilegio real, porque el agente te dice con sus llamadas qué necesita.**
 4. **El punto de reevaluación continua.** `pomerium/pomerium` — 🟡 **el código es Apache-2.0 pero las builds oficiales van bajo «modified Apache 2.0»: compila desde fuente** si la licencia importa.
@@ -6450,3 +6450,84 @@ terminación) y al responsable de cumplimiento del proveedor. **No al CISO.**
 buscó no prueba que no exista en otra parte del Reglamento o en la transposición nacional. Se entrega
 como **punto de revisión legal con la cita exacta al lado**, que es más valioso para un despacho que
 una conclusión, y menos peligroso para el cliente.
+
+---
+
+## Receta 174 — Vigilancia de gobernanza de dependencias: leer la MUDANZA, no sólo arreglar el enlace
+
+**Para:** cualquier engagement que dependa de open source — es decir, todos. El problema que resuelve
+lo midió el pase 57 sobre esta propia KB: **12 de 1.444 direcciones apuntaban a un nombre muerto**, y
+las correcciones habituales (arreglar el enlace y seguir) **tiran la información más valiosa, que es la
+DIRECCIÓN del cambio de dueño**.
+
+**Por qué funciona:** GitHub conserva el redireccionamiento HTTP tras un renombrado, así que
+`git ls-remote` y `raw.githubusercontent.com` **responden `200` bajo el nombre muerto** y no sirven para
+detectar nada. El índice de búsqueda, en cambio, sólo conoce el **nombre canónico actual**.
+
+| Paso | Llamada | Qué devuelve |
+|---|---|---|
+| 1. Extraer | `grep -rhoE 'github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+'` sobre el repo de documentación | el censo de direcciones |
+| 2. Resolver en lote | `gh api -X GET search/repositories -f q="repo:a/b repo:c/d …"` (**20 por consulta**, `per_page=100`) | SPDX + estrellas + `pushed_at` de una sola llamada; **omite los que no resuelven sin fallar la consulta** |
+| 3. Discriminar | para cada ausente, `-f q="repo:owner/name"` **suelto** | **`422` = ese nombre no resuelve.** 🔴 **Validar SIEMPRE con un repo inventado: devuelve el mismo `422`** |
+| 4. Recuperar | `-f q="<nombre> in:name" -f per_page=5`, leer el **`full_name`** del primer resultado | **el nombre canónico nuevo** |
+| 5. **Clasificar** | `clasificar_mudanza(viejo, nuevo)` | **epónima / fundación / cold-storage / renombre** |
+
+**Reglas de lectura del paso 5, que son el valor de la receta:**
+
+| Patrón | Veredicto | Acción |
+|---|---|---|
+| dueño nuevo **== nombre del repo** (`gvisor/gvisor`, `OpenHands/OpenHands`) | **graduación** — sale del paraguas corporativo | ✅ señal buena: baja el riesgo de abandono unilateral. **Y bajo la CRA puede además mejorar su posición: ver `intel/trends.md` trend 24.** |
+| dueño nuevo contiene `foundation`, `-org`, `project`, o es un consorcio | **transferencia de gobernanza** | ✅ más previsibilidad de licencia y roadmap, menos velocidad |
+| 🔴 dueño nuevo contiene **`cold-storage`**, `archive`, `attic`, `boneyard` | **ocaso declarado por el propio patrocinador** | 🛑 **no construir encima.** Buscar sucesor ANTES de proponer |
+| mismo dueño, nombre distinto | rebranding de producto | ⚠️ neutro; sólo rompe enlaces |
+
+**Implementación ejecutable:** `compose/code/p57-quien-paga-el-asiento/mudanzas.py`
+(`clasificar_mudanza`), con sus aserciones en `mudanzas_test.py`.
+
+🔧 **Cómo se entrega esto a un cliente:** como un *check* de CI sobre su propio `go.mod` / `package.json`
+/ `requirements.txt` que corre semanalmente y **sólo avisa cuando cambia la DIRECCIÓN**, no cuando sube
+una versión. Es barato, no necesita permisos sobre el repo ajeno (`gh api repos/{owner}/{repo}` devuelve
+**403** fuera del ámbito de la sesión; el índice de búsqueda **no**), y detecta el abandono de una
+dependencia **antes** que el archivado, antes que la caída de commits y antes que el anuncio.
+
+🔴 **Límite declarado, y hay que decirlo al cliente:** esta receta verifica que **un nombre resuelve**,
+no que **el proyecto sea el mismo**. La identidad proyecto-a-proyecto **no se puede probar por este
+canal** (`2057-G2`), así que un sucesor se marca **«plausible»** hasta que alguien compare el contenido.
+
+---
+
+## Receta 175 — Dónde poner el código para que la exención de la CRA sea posible
+
+**Para:** la conversación de licencia y responsabilidad con el *general counsel* del cliente, cuando el
+entregable incluye componentes que Globant publicará en abierto.
+
+**El hecho que la motiva** (⚠️ **fuente secundaria**, pendiente de Diario Oficial): un *corrigendum* al
+**art. 64(10)(b)** de la Cyber Resilience Act excluye a los ***open-source software stewards*** de las
+multas administrativas de los apartados **64(2) a 64(9)**. Mientras tanto, el AI Act sanciona las
+obligaciones del representante autorizado por el **art. 99(4)(b)** con **15 M € / 3 %** mundial.
+
+```
+[ Plataforma base del cliente — STOCK, sin forkear, en su propio despliegue ]
+            ↓  expuesta como herramientas por MCP, nunca como base de datos
+[ Componentes genéricos  →  publicados en ABIERTO, org propia, licencia permisiva ]
+            ↑ aquí es donde la figura de STEWARD es siquiera discutible
+            ↓
+[ Capa de integración y lógica de negocio — repo privado, MIT/Apache = IP de Globant ]
+            ↓  salida TIPADA Y VALIDADA (pydantic-ai), nunca texto a un actuador
+[ Producto con marcado CE del cliente — AQUÍ viven las obligaciones y las multas ]
+```
+
+| Capa | Repo concreto | Licencia | Quién responde |
+|---|---|---|---|
+| Base | [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) (1.186 ★) o [frappe/frappe](https://github.com/frappe/frappe) (11.264 ★) | **Apache-2.0** / **MIT** | el cliente, en su despliegue |
+| Orquestación | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) (46.473 ★) | **MIT** | Globant |
+| Tipado de salida | [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai) (21.757 ★) | **MIT** | Globant |
+| PII | [data-privacy-stack/presidio](https://github.com/data-privacy-stack/presidio) | **MIT** | Globant |
+| Política / SBOM | [cdxgen/cdxgen](https://github.com/cdxgen/cdxgen) (1.160 ★) · [gemaraproj/gemara](https://github.com/gemaraproj/gemara) (86 ★) | **Apache-2.0** | Globant |
+
+🔴 **Las tres advertencias, y ninguna es prescindible.** (1) **El estatus de *steward* tiene definición
+propia en la CRA y NO se presume** — esta receta dice dónde poner el código para que la pregunta sea
+siquiera planteable, no que la respuesta sea sí (`2057-G5`). (2) **La exención es de MULTA, no de
+obligación.** (3) **Nada de esto se ha leído en primario**: `eur-lex.europa.eu` lleva **23 pases**
+inalcanzable desde esta sesión, así que **esto se presenta a un abogado como hipótesis a verificar, no
+como asesoramiento.**

@@ -1,14 +1,120 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # 📈 Repos trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-17 — quincuagesimosexto pase (latest) — **la reauditoría completa: 1.428 direcciones por dos canales, 97,2 % vivas y canónicas, 0,42 % realmente muertas — y la regla de vida que esta KB publicó hace un pase NO SE SOSTIENE sobre 32 casos. Más: el sustrato del asiento registral NO EXISTE, y la única implementación permisiva del representante autorizado es de OTRO reglamento**
+## 2026-12-18 — quincuagesimoséptimo pase (latest) — **el censo de licencias de la KB entera: 1.395 repos, 62,9 % permisivos, 13,0 % copyleft y 🔴 22,9 % SIN LICENCIA LEGIBLE POR MÁQUINA. Y el `422` resuelto: no era un hueco del índice, eran MUDANZAS, con el control negativo que lo prueba en una línea**
+
+**`2057-R1` — LA REAUDITORÍA, Y ESTA VEZ CON UN CANAL QUE DISCRIMINA.** La nominación nº 2 del pase
+56 ordenaba *«reaudita las 32 indeterminadas con un canal que discrimine, o declara que no existe»*.
+**Existe, y no es el que el sobre predijo.**
+
+| Canal | Qué devuelve ante un nombre que no resuelve | ¿Discrimina? |
+| --- | --- | --- |
+| `search/repositories` con `repo:owner/name` **suelto** | **HTTP 422** | ✅ **sí** — y el control negativo lo prueba |
+| `search/repositories` con **varios `repo:` en una consulta** | **omite el que falla, no falla la consulta** | ✅ sí, y permite **lotes de 20** |
+| 🥇 `search/repositories` por **NOMBRE DESNUDO**, leyendo `full_name` del primer resultado | **el nombre canónico ACTUAL** | ✅✅ **el canal que faltaba** |
+| `search/code` con `repo:owner/name` | `0` en los 4 casos de prueba | 🔴 **no** — `C8` del sobre falló aquí |
+| `git ls-remote` | `rc=0` bajo el nombre muerto | 🔴 no (sigue el renombrado) |
+| `raw.githubusercontent.com` | `HTTP 200` bajo el nombre muerto | 🔴 no (sigue el renombrado) |
+| `github.com` (HTML) | **`403` para todo**, vivo o inventado | 🔴 no, y **el `200` fabricado del pase 56 no se reprodujo** |
+
+🔴🔴🔴 **EL CONTROL QUE EL PASE 56 NO CORRIÓ, Y QUE CUESTA UNA CONCLUSIÓN PUBLICADA PARA TODA LA
+FLOTA.** `search/repositories -f q=repo:gmilano/zzz-no-such-repo-57` —un repositorio **inventado por
+mí**— devuelve **exactamente el mismo `422` con el mismo texto** que devolvían las 32
+«indeterminadas». ⇒ **`422` significa «ese nombre no resuelve», NO «no indexado».** La nominación nº 5
+del pase 56 pedía correr los controles negativos contra los cuatro canales; **faltaba la otra mitad:
+contra un referente que se sabe FALSO.** 📌 *Un control positivo dice que el canal funciona; sólo un
+referente conocido-falso dice qué significa su error.*
+
+### `2057-R2` — EL CENSO COMPLETO DE LA KB, POR LICENCIA Y POR PULSO
+
+**1.444 direcciones distintas extraídas por `grep` (excluida `gmilano/*`) → 1.439 distintas sin
+distinguir mayúsculas → 197 lotes → 1.395 resueltas bajo su nombre publicado (96,9 %) y 44 no
+(3,06 %).** Las 1.395 traen SPDX, estrellas y fecha de último push **de la misma llamada**, así que
+esto es el primer censo de licencias del corpus entero:
+
+| Clase de licencia (SPDX de la API) | N | % del corpus |
+| --- | --- | --- |
+| **Permisiva** (MIT · Apache-2.0 · BSD · ISC · Unlicense) | **878** | **62,9 %** |
+| 🔴 **Sin licencia legible por máquina** (`NOASSERTION` 205 + `none` 115) | **320** | **22,9 %** |
+| Copyleft (AGPL-3.0 87 · GPL-3.0 45 · LGPL · MPL · EPL · OSL · EUPL) | **181** | **13,0 %** |
+| Otras (CC-BY, BSL, etc.) | 16 | 1,1 % |
+| **Desglose de cabeza** | Apache-2.0 **431** · MIT **411** · NOASSERTION **205** · none **115** · AGPL-3.0 **87** · GPL-3.0 **45** · BSD-3-Clause **24** · MPL-2.0 **13** · LGPL-3.0 **12** | |
+
+🥇🥇 **EL NÚMERO QUE HAY QUE LLEVARSE: CASI UNA DE CADA CUATRO FILAS DE ESTA KB (22,9 %) NO SE PUEDE
+FILTRAR POR LICENCIA USANDO LA INSIGNIA.** Es la justificación cuantificada, por fin, de la regla más
+vieja de esta flota (*leer el blob, no la insignia*): no es una precaución teórica, **es el 22,9 % del
+corpus**. 🔧 **Y en una propuesta se traduce en trabajo real: 320 repositorios cuya licencia hay que
+abrir a mano antes de prometer nada.**
+
+### `2057-R3` — EL PULSO: UNA DE CADA SEIS FILAS LLEVA MEDIO AÑO QUIETA
+
+| Último push | N | % |
+| --- | --- | --- |
+| **Sin push en 6 meses** (antes de 2026-06-18) | **226** | **16,2 %** |
+| **Sin push en 12 meses** (antes de 2025-12-18) | **128** | **9,2 %** |
+
+📌 **Las dos cifras juntas dicen algo que ninguna dice sola: el 7 % del corpus está en la franja de
+6-12 meses, que es donde un proyecto todavía parece vivo en una tabla y ya no lo está en la práctica.**
+Esa franja es la que hay que mirar antes de una propuesta, no la de 12 meses, que ya se ve a simple
+vista.
+
+### `2057-R4` — LAS 12 FILAS MUDADAS, CORREGIDAS EN LOS FICHEROS VIVOS
+
+Corregidas **46 ocurrencias** en `agents/top.md`, `repos/foundations.md`, `verticals/solutions.md` y
+`compose/patterns.md`. **El historial de `*/trending.md` y el sobre sellado NO se tocan**: una
+dirección muerta citada dentro de una medición fechada **es la medición**, no un error.
+
+| Dirección publicada (muerta) | Nombre canónico hoy | ★ | SPDX | Clase de mudanza |
+| --- | --- | --- | --- | --- |
+| `All-Hands-AI/OpenHands` | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | 95.797 | MIT | epónima |
+| `google/gvisor` | [gvisor/gvisor](https://github.com/gvisor/gvisor) | 20.342 | Apache-2.0 | epónima |
+| `huggingface/safetensors` | [safetensors/safetensors](https://github.com/safetensors/safetensors) | 4.085 | Apache-2.0 | epónima |
+| `CycloneDX/cdxgen` | [cdxgen/cdxgen](https://github.com/cdxgen/cdxgen) | 1.160 | Apache-2.0 | epónima |
+| `ossf/gemara` | [gemaraproj/gemara](https://github.com/gemaraproj/gemara) | 86 | Apache-2.0 | epónima |
+| `robusta-dev/holmesgpt` | [HolmesGPT/holmesgpt](https://github.com/HolmesGPT/holmesgpt) | 4.160 | Apache-2.0 | epónima |
+| `nexb/scancode-toolkit` | [aboutcode-org/scancode-toolkit](https://github.com/aboutcode-org/scancode-toolkit) | 2.702 | NOASSERTION | fundación |
+| `openwallet-foundation/credo-ts` | [digital-credential-frameworks/credo-ts](https://github.com/digital-credential-frameworks/credo-ts) | 364 | Apache-2.0 | consorcio |
+| `rhasspy/wyoming` | [OHF-Voice/wyoming](https://github.com/OHF-Voice/wyoming) | 427 | MIT | fundación |
+| `ibm/assetopsbench` | [ibm-foundation/AssetOpsBench](https://github.com/ibm-foundation/AssetOpsBench) | 2.612 | Apache-2.0 | fundación |
+| `common-fate/granted` | [fwdcloudsec/granted](https://github.com/fwdcloudsec/granted) | 1.825 | MIT | traspaso de dueño |
+| `Mozilla-Ocho/llamafile` | [mozilla-ai/llamafile](https://github.com/mozilla-ai/llamafile) | 26.928 | 🔴 NOASSERTION | reorganización del patrocinador |
+| `grafana/oncall` | [grafana-cold-storage/oncall](https://github.com/grafana-cold-storage/oncall) | 3.873 | AGPL-3.0 | 🔴 **ocaso declarado** |
+| `ever-co/ever-gauzy` | [ever-co/gauzy](https://github.com/ever-co/gauzy) | 8.961 | AGPL-3.0 | renombre (mismo dueño) |
+| `ever-co/ever-traduora` | [ever-co/traduora](https://github.com/ever-co/traduora) | 2.140 | AGPL-3.0 | renombre (mismo dueño) |
+| `mindsdb/mindsdb` | [mindsdb/mindshub](https://github.com/mindsdb/mindshub) | 39.919 | MIT | ⚠️ renombre **PLAUSIBLE, no probado** (mismo dueño, nombre de producto nuevo) |
+
+⚠️ **La fila de MindsDB se publica como PLAUSIBLE y no como confirmada**, porque la identidad
+proyecto-a-proyecto no se puede verificar en este canal: lo medido es que `mindsdb/mindsdb` no
+resuelve y que `mindsdb/mindshub` existe, es MIT y tiene 39.919 ★. **Se dice cuál de las dos cosas
+está medida.**
+
+### 🔴 `2057-G1` — LAS 7 QUE NO RESUELVE NINGÚN CANAL
+
+`enterprise-dna-os/carbon-accounting-for-claude-code` · `gan-jun-jpg/pillar-two-tool` ·
+`italia/eudi-wallet-it-docs` · `joychin/tender-writing-suite` ·
+`skupriienko/cra-csaf-openvex-linter` · `zovo-one/mcp-maintenance-log` ·
+`arid-carrotpudding634/freequick-suite`
+
+**Cero resultados incluso por nombre desnudo.** No se inventa un sucesor para ninguna. Quedan
+nombradas como deuda abierta y **como aviso de método: las siete vienen de pases que buscaban nichos
+muy estrechos.**
+
+🥇 **Y una corrección que cierra el bucle: la palabra «verificado» SÍ se puede seguir escribiendo en
+estas tablas, pero sólo con el canal nombrado al lado.** El pase 56 mandó retirarla si no aparecía un
+cuarto canal. **Apareció.** Lo que se afirma es: *resuelto bajo su nombre canónico por
+`search/repositories`, con SPDX y último push de la misma llamada, el 2026-12-18.* Lo que **no** se
+afirma es que el contenido del repo siga siendo el que la fila describe.
+
+---
+
+## 2026-12-17 — quincuagesimosexto pase — **la reauditoría completa: 1.428 direcciones por dos canales, 97,2 % vivas y canónicas, 0,42 % realmente muertas — y la regla de vida que esta KB publicó hace un pase NO SE SOSTIENE sobre 32 casos. Más: el sustrato del asiento registral NO EXISTE, y la única implementación permisiva del representante autorizado es de OTRO reglamento**
 
 **🥇🥇🥇 `2056-R4` — EL CENSO COMPLETO, NO UNA MUESTRA.** La nominación nº 1 del pase 55 pedía extraer
 todas las direcciones con un `grep`, pasarlas por los dos canales y publicar la tabla. Hecho entero:

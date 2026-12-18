@@ -1,10 +1,34 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # 🏗️ Repos fundacionales — Enterprise
+
+> ## 🔄 Pase 57, 2026-12-18 — **el corpus entero censado por licencia: 22,9 % de estas filas NO se pueden filtrar por la insignia**
+>
+> Las **1.444 direcciones distintas** de esta KB se pasaron por `search/repositories` en lotes de 20,
+> y **1.395 resolvieron bajo su nombre publicado (96,9 %)** trayendo SPDX, estrellas y último push de
+> la misma llamada. El censo resultante es el primero del corpus completo:
+>
+> | Clase | N | % |
+> |---|---|---|
+> | Permisiva (MIT · Apache-2.0 · BSD · ISC) | **878** | **62,9 %** |
+> | 🔴 **Sin licencia legible por máquina** (`NOASSERTION` 205 + `none` 115) | **320** | **22,9 %** |
+> | Copyleft (AGPL-3.0 87 · GPL-3.0 45 · LGPL · MPL · EPL · OSL · EUPL) | **181** | **13,0 %** |
+> | Otras | 16 | 1,1 % |
+> | 🔴 **Sin push en 6 meses** | **226** | **16,2 %** |
+> | 🔴 Sin push en 12 meses | 128 | 9,2 % |
+>
+> 🥇 **El 22,9 % es la justificación cuantificada de la regla más vieja de esta flota — *leer el blob,
+> no la insignia*. Ya no es una precaución teórica: son 320 repositorios cuya licencia hay que abrir a
+> mano antes de prometer nada en una propuesta.** Y **12 direcciones estaban mudadas**: corregidas en
+> las tablas de abajo, con el linaje completo en `repos/trending.md`, pase 57.
+>
+> 🔴 **Dos advertencias de esta misma página quedan RETIRADAS por medición propia** (ver más abajo,
+> marcadas): las que decían que `ossf/gemara` y `CycloneDX/cdxgen` *«no están indexados por la API»*.
+> **No era un hueco del índice: los dos se habían mudado, y el índice sabía la respuesta.**
 
 > The layers an enterprise agent platform needs underneath the agents themselves.
 > All rows verified against the GitHub API on 2026-11-20. `NOASSERTION` badges were
@@ -800,11 +824,11 @@ auditors increasingly accept.
 | [oscal-compass/compliance-trestle](https://github.com/oscal-compass/compliance-trestle) | 292 ★ | Apache-2.0 (11,357 B) | 2026-11-17 | Authoring platform — compliance-as-code over OSCAL with CI. v5 current, OSCAL 1.2.1; PyPI 5.2.1, v4 in maintenance. |
 | [oscal-compass/compliance-trestle-mcp](https://github.com/oscal-compass/compliance-trestle-mcp) | 2 ★ | Apache-2.0 (11,357 B) | 2026-11-11 | **The keystone of Receta 17.** Trestle over MCP, registered `io.github.oscal-compass/compliance-trestle-mcp`. |
 | [oscal-compass/compliance-trestle-fedramp](https://github.com/oscal-compass/compliance-trestle-fedramp) | 3 ★ | Apache-2.0 | 2026-08-27 | FedRAMP profile. **North America only** — see the EMEA caveat below. |
-| [complytime/complyctl](https://github.com/complytime/complyctl) | 38 ★ | Apache-2.0 (11,342 B) | 2026-11-21 | **The runtime, and the correct slug.** Pulls [Gemara](https://github.com/ossf/gemara) policy layers from an **OCI registry**, scans via providers, emits **EvaluationLog, OSCAL, SARIF, Markdown**. Carries OpenSSF Best Practices and Scorecard badges. |
+| [complytime/complyctl](https://github.com/complytime/complyctl) | 38 ★ | Apache-2.0 (11,342 B) | 2026-11-21 | **The runtime, and the correct slug.** Pulls [Gemara](https://github.com/gemaraproj/gemara) policy layers from an **OCI registry**, scans via providers, emits **EvaluationLog, OSCAL, SARIF, Markdown**. Carries OpenSSF Best Practices and Scorecard badges. |
 | [complytime/complytime-providers](https://github.com/complytime/complytime-providers) | 1 ★ | Apache-2.0 | 2026-11-20 | Providers as standalone executables bridging complyctl to **OpenSCAP, Ampel and OPA**, discovered by naming convention `complyctl-provider-*`. Description notes they were *"formerly plugins"*. |
 | [complytime/complypack](https://github.com/complytime/complypack) | 1 ★ | Apache-2.0 | 2026-11-20 | Assessment-logic packaging. |
 | [complytime/complytime-collector-components](https://github.com/complytime/complytime-collector-components) | 5 ★ | Apache-2.0 | 2026-11-18 | *"A policy-driven observability toolkit for compliance monitoring"* — the continuous half, against complyctl's point-in-time scan. |
-| [ossf/gemara](https://github.com/ossf/gemara) | not measured — the repo is not indexed by the GitHub search API, so no star figure is quoted | Apache-2.0 (11,379 B) | live 2026-11-21 | The OpenSSF policy model complyctl consumes. |
+| [gemaraproj/gemara](https://github.com/gemaraproj/gemara) | **86 ★** (medido 2026-12-18) — **corregido en el pase 57: nunca fue un hueco del índice, el repo se había MUDADO de `ossf/` a `gemaraproj/`** | Apache-2.0 (11,379 B) | live 2026-11-21 | The OpenSSF policy model complyctl consumes. |
 | [ComplianceAsCode/content](https://github.com/ComplianceAsCode/content) | — | **BSD-3-Clause** (1,552 B) | — | Hardening content. The only `LICENSE` in this batch whose first line is a machine-readable SPDX identifier. |
 | [ComplianceAsCode/oscal-content](https://github.com/ComplianceAsCode/oscal-content) | 7 ★ | Apache-2.0 (11,356 B) | 2026-05-11 | OSCAL test content paired with ComplyTime, synced bidirectionally with the above. |
 
@@ -900,10 +924,16 @@ Every row verified 2026-11-24: existence and HEAD sha via `git ls-remote`, licen
 the repository's own `LICENSE`** over `raw.githubusercontent.com`, last-commit date from a shallow
 bare clone. **Stars, the `archived` flag and the SPDX badge come from `gh api search/repositories`,
 which works in this session** — unlike `gh api repos/<owner>/<repo>` and raw `api.github.com`, both of
-which return **403**. One repository, `CycloneDX/cdxgen`, is **absent from that search index** (HTTP
-422, the same blind spot the eighth pass hit on `ossf/gemara`): its figures are page-read and its
-licence byte-read, and **a repository missing from the index is not a repository that does not exist** —
-`git ls-remote` says it is live.
+which return **403**. 🔴 **CORREGIDO EN EL PASE 57, Y LA CORRECCIÓN ES CONTRA ESTA MISMA PÁGINA.** Este párrafo decía que
+`CycloneDX/cdxgen` estaba **«ausente del índice de búsqueda»** (HTTP 422) y lo llamaba *«el mismo punto
+ciego que el octavo pase encontró en `ossf/gemara`»*. **Las dos lecturas eran falsas y la causa era la
+misma: los dos repos se habían MUDADO.** `CycloneDX/cdxgen` → [`cdxgen/cdxgen`](https://github.com/cdxgen/cdxgen)
+(**1.160 ★**, Apache-2.0) y `ossf/gemara` → [`gemaraproj/gemara`](https://github.com/gemaraproj/gemara)
+(**86 ★**, Apache-2.0), ambos resueltos el 2026-12-18 por consulta de **nombre desnudo** leyendo el
+`full_name` del primer resultado. 📌 **`422` sobre `repo:owner/name` no significa «no indexado»:
+significa «ese nombre no resuelve», y el control negativo lo prueba — un repo inventado devuelve el
+MISMO 422.** La frase *«un repositorio ausente del índice no es un repositorio que no existe»* seguía
+siendo cierta y **aun así llevaba a la conclusión equivocada**, porque el repo existía con OTRO NOMBRE.
 
 | Repo | Licence (byte-read) | ★ | Last commit | Role in an agent estate |
 |---|---|---|---|---|
@@ -1127,15 +1157,16 @@ and is written up as trend 23 in `intel/trends.md`.
 | Repo | Licence | ★ | Last push | What it is, and the property that matters |
 |---|---|---|---|---|
 | [kubernetes-sigs/agent-sandbox](https://github.com/kubernetes-sigs/agent-sandbox) | Apache-2.0 | 4,703 | 2026-11-23 | **Kubernetes SIG Apps subproject — the emerging standard.** Its README states the scope exactly: *"Agent Sandbox is a sandbox orchestrator. It delegates low-level container isolation to secure 'Sandbox Runtimes' (like gVisor or Kata Containers) by managing Pods configured to use these runtimes (via `RuntimeClass`)."* CRDs `Sandbox`/`SandboxTemplate`/`SandboxClaim`/`SandboxWarmPool` on `agents.x-k8s.io/v1beta1`. **Past 1.0** — its README pins `v1.0.2` as the recommended production/GitOps version. Needs the Gateway API v1.5.0 CRD bundle for gateway-based client connections |
-| [google/gvisor](https://github.com/google/gvisor) | Apache-2.0 (byte-read; LICENSE is 14,111 B — Apache plus appendices) | ~20.1k (page figure; see caveat) | — | **"Application Kernel for Containers."** A userspace kernel that intercepts syscalls; needs **no hardware virtualisation on the host**, which is what makes it the default choice on nodes you do not control. Trade-off is syscall-compatibility coverage |
+| [gvisor/gvisor](https://github.com/gvisor/gvisor) | Apache-2.0 (byte-read; LICENSE is 14,111 B — Apache plus appendices) | ~20.1k (page figure; see caveat) | — | **"Application Kernel for Containers."** A userspace kernel that intercepts syscalls; needs **no hardware virtualisation on the host**, which is what makes it the default choice on nodes you do not control. Trade-off is syscall-compatibility coverage |
 | [firecracker-microvm/firecracker](https://github.com/firecracker-microvm/firecracker) | Apache-2.0 | 38,192 | 2026-11-23 | **"Secure and fast microVMs."** Each sandbox gets its **own guest kernel** — the stronger boundary, and the right answer when the agent's toolchain changes under you |
 | [kata-containers/kata-containers](https://github.com/kata-containers/kata-containers) | Apache-2.0 | 9,208 | 2026-11-24 | Lightweight VMs that behave like containers; the other `RuntimeClass` target Agent Sandbox names. Pairs with confidential-computing hardware where the client requires it (`Azure/kars` uses Kata with AMD SEV-SNP as an option) |
 | [dagger/container-use](https://github.com/dagger/container-use) | Apache-2.0 | 4,105 | 2026-11-14 | An MCP server **and** CLI (`cu`) that gives each coding agent a fresh container **on its own git branch**, logs its commands, and lets a human `git checkout` the agent's work to review it. Carries an **Experimental** badge and says it is *"in early development"* |
 
-> **gvisor caveat, stated rather than hidden:** `gh api search/repositories -f q=repo:google/gvisor`
-> returns **HTTP 422** (*"the listed users and repositories cannot be searched"*) in this session,
-> so its star count is the **repo-page figure (~20.1k), not an API figure**, and its last-push date
-> could not be established on this channel. Licence and existence **are** byte-read and confirmed.
+> **gvisor — la advertencia RETIRADA en el pase 57, con su causa.** Esta nota decía que
+> `q=repo:google/gvisor` devolvía **HTTP 422** y que por eso la cifra de estrellas era de página y no
+> de API. **El 422 era correcto y la inferencia no:** el repo se mudó a
+> [`gvisor/gvisor`](https://github.com/gvisor/gvisor), y bajo el nombre canónico la API responde
+> limpiamente — **20.342 ★, Apache-2.0, medido 2026-12-18**. La cifra ya **no** es de página.
 > Treat the star count as approximate; treat the licence as solid.
 
 ### Network containment — the control the isolation primitives explicitly do not provide
@@ -1503,7 +1534,7 @@ status.
 | [mmaitre314/picklescan](https://github.com/mmaitre314/picklescan) | **MIT** | `LICENSE` **1,072 bytes** | Scans pickle files for unsafe opcodes. **The permissive one** — reach for this when the scanner has to ship inside a client deliverable |
 | [trailofbits/fickling](https://github.com/trailofbits/fickling) | **LGPL** | `LICENSE` **7,652 B** at `master` (not `main`), header *"GNU LESSER GENERAL PUBLIC LICENSE"* | The better-known pickle-security tool, and **copyleft**. Fine as a standalone CI binary; a licence problem if linked into a shipped product. **The two tools in this slot are not in the same licence class** |
 | [protectai/modelscan](https://github.com/protectai/modelscan) | **Apache-2.0** | `LICENSE` **10,754 bytes** | Scans serialised models across formats for unsafe code execution on load. The permissive, pipeline-ready option for an admission gate on third-party weights |
-| [huggingface/safetensors](https://github.com/huggingface/safetensors) | **Apache-2.0** | `LICENSE` **11,357 bytes** | The serialisation format that removes the arbitrary-code-execution problem rather than scanning for it. **Prefer requiring `safetensors` over scanning pickles**, and keep the scanner for what arrives anyway |
+| [safetensors/safetensors](https://github.com/safetensors/safetensors) | **Apache-2.0** | `LICENSE` **11,357 bytes** | The serialisation format that removes the arbitrary-code-execution problem rather than scanning for it. **Prefer requiring `safetensors` over scanning pickles**, and keep the scanner for what arrives anyway |
 | [ossf/ai-ml-security](https://github.com/ossf/ai-ml-security) | **Apache-2.0** | `LICENSE` **11,356 bytes** | OpenSSF's AI/ML security working-group material. Foundation-governed, permissive, and the reference to cite when a client asks whose guidance the admission gate implements |
 | [sigstore/model-transparency](https://github.com/sigstore/model-transparency) | **Apache-2.0** | Already held in this KB from the ninth pass | **Signs the weights themselves** — Sigstore bundle → DSSE → in-toto statement listing every file as `(path, digest)`. The piece that makes "these are the approved weights" verifiable rather than asserted. Pairs directly with the licence gate in Receta 23 |
 
@@ -1991,7 +2022,7 @@ without one is generating unreviewed legal exposure in every market it ships to.
 | [mozilla/pontoon](https://github.com/mozilla/pontoon) | **BSD-3-Clause** | 1,679★ | 2026-11-24 | Mozilla's own localisation platform. **The only fully permissive TMS found in this pass** — see the licence conclusion below |
 | [WeblateOrg/weblate](https://github.com/WeblateOrg/weblate) | **GPL-3.0** (byte-read) | 6,180★ | 2026-11-24 | The category leader: widest file-format support, tight version-control integration |
 | [tolgee/tolgee-platform](https://github.com/tolgee/tolgee-platform) | **Apache-2.0 *except* `ee/`, which is non-commercial** (byte-read — see trap) | 4,162★ | 2026-11-24 | Developer-friendly platform with in-context editing of UI strings |
-| [ever-co/ever-traduora](https://github.com/ever-co/ever-traduora) | **AGPL-3.0** | 2,140★ | 2026-11-24 | API-first TMS. **Note the owner** — see the rename ledger entry |
+| [ever-co/traduora](https://github.com/ever-co/traduora) | **AGPL-3.0** | 2,140★ | 2026-11-24 | API-first TMS. **Note the owner** — see the rename ledger entry |
 | [translate/translate](https://github.com/translate/translate) | **GPL-3.0** | 988★ | 2026-11-24 | Translate Toolkit: format converters (PO/XLIFF/…) **plus `pofilter` QA checks** — the programmatic gate on translated output |
 | [translate/pootle](https://github.com/translate/pootle) | GPL-3.0 | 1,501★ | **2024-08-26** | Superseded by Weblate. Recorded so nobody adopts it from a 2019 blog post |
 
@@ -2156,7 +2187,7 @@ AGPL API wrapper, and **Pontoon** (BSD-3-Clause, 1,679★) is the TMS. In this l
 stars sorts **away** from what Globant can ship.
 
 **4. `traduora/traduora` does not exist.** The path returned by an aggregator **422s** against the
-search API. The real project is **`ever-co/ever-traduora`** (AGPL-3.0, 2,140★). Eighth addition to
+search API. The real project is **`ever-co/traduora`** (AGPL-3.0, 2,140★). Eighth addition to
 the rename ledger below.
 
 **5. `NOASSERTION`/`null` resolved in four different directions in one pass** — confirming the
@@ -2173,7 +2204,7 @@ while its root `readme.md` is a **22-byte pointer file** containing the string
 
 | Cited as | Actually | Evidence |
 |---|---|---|
-| `traduora/traduora` | **`ever-co/ever-traduora`** (AGPL-3.0, 2,140★) | search API **422** on the former; the latter resolves, pushed 2026-11-24 |
+| `traduora/traduora` | **`ever-co/traduora`** (AGPL-3.0, 2,140★) | search API **422** on the former; the latter resolves, pushed 2026-11-24 |
 
 ### Method notes from this pass — three new ways to be wrong
 
@@ -3075,9 +3106,9 @@ NIST, ahora en la capa de pesos).
 | Repo | Licencia | Papel |
 |---|---|---|
 | [speaches-ai/speaches](https://github.com/speaches-ai/speaches) | **MIT** | Servidor auto-alojado con API **compatible con OpenAI** para STT y TTS. El adaptador que permite cambiar de proveedor sin tocar el agente |
-| [rhasspy/wyoming](https://github.com/rhasspy/wyoming) | **MIT** | Protocolo de servicios de voz por sockets: desacopla STT/TTS/VAD del orquestador |
+| [OHF-Voice/wyoming](https://github.com/OHF-Voice/wyoming) | **MIT** | Protocolo de servicios de voz por sockets: desacopla STT/TTS/VAD del orquestador |
 | [OpenVoiceOS/ovos-core](https://github.com/OpenVoiceOS/ovos-core) | Apache-2.0 | Plataforma de asistente de voz on-prem (sucesor comunitario del linaje Mycroft) |
-| [Mozilla-Ocho/llamafile](https://github.com/Mozilla-Ocho/llamafile) | Apache-2.0 | Empaquetado de un modelo como binario único. Relevante para el borde telefónico sin red |
+| [mozilla-ai/llamafile](https://github.com/mozilla-ai/llamafile) | Apache-2.0 | Empaquetado de un modelo como binario único. Relevante para el borde telefónico sin red |
 
 ### Evaluación de agentes de voz — la capa que casi no existe
 
@@ -3430,7 +3461,7 @@ licencia no es la función, es el aislamiento y el aprovisionamiento entre clien
 | [eu-digital-identity-wallet/eudi-app-android-wallet-ui](https://github.com/eu-digital-identity-wallet/eudi-app-android-wallet-ui) | **AGPL-3.0** (`LICENSE.txt` **13.961 B**) · 2026-11-21 · `main` | **La cartera.** **No se forkea dentro de un producto cerrado.** |
 | [eu-digital-identity-wallet/eudi-app-ios-wallet-ui](https://github.com/eu-digital-identity-wallet/eudi-app-ios-wallet-ui) | **AGPL-3.0** (`LICENSE.txt` **13.961 B**) · **2026-11-24** · `main` | Igual en iOS. |
 | [eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework](https://github.com/eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework) | **CC-BY-4.0** (`LICENCE` —ortografía británica— **249 B**) · 2026-10-02 · `main` | El **ARF**. **Documento bajo CC-BY, no software.** El fichero de 249 B es el que delata que la sonda tiene que probar `LICENCE` y no sólo `LICENSE`. |
-| [openwallet-foundation/credo-ts](https://github.com/openwallet-foundation/credo-ts) | **Apache-2.0** (`LICENSE` **11.606 B**) · 2026-11-23 · `main` | Pila de credenciales verificables en TypeScript. **La alternativa permisiva a la app AGPL.** |
+| [digital-credential-frameworks/credo-ts](https://github.com/digital-credential-frameworks/credo-ts) | **Apache-2.0** (`LICENSE` **11.606 B**) · 2026-11-23 · `main` | Pila de credenciales verificables en TypeScript. **La alternativa permisiva a la app AGPL.** |
 | [openwallet-foundation/multipaz](https://github.com/openwallet-foundation/multipaz) | **Apache-2.0** (`LICENSE` **11.358 B**) · 2026-11-23 · `main` | mdoc/mDL (ISO 18013-5). Permisiva, y es la que permite construir cartera **propia**. |
 | [openwallet-foundation-labs/sd-jwt-python](https://github.com/openwallet-foundation-labs/sd-jwt-python) | **Apache-2.0** (`LICENSE` **11.357 B**) · 2026-08-17 · `main` | SD-JWT en Python, para el lado del agente. |
 | [italia/spid-cie-oidc-django](https://github.com/italia/spid-cie-oidc-django) | **Apache-2.0** (`LICENSE` **11.357 B**) · 2026-11-09 · `main` | Identidad nacional italiana (SPID/CIE) sobre OIDC. Permisiva. |
@@ -3769,7 +3800,7 @@ conviven en esta tabla y **sólo uno se detecta leyendo `LICENSE`**.
 |------|----------|---|---------------|--------|
 | [keephq/keep](https://github.com/keephq/keep) | **MIT excepto `ee/`** | 12,6k | 2026-11-22 | *«The open-source AIOps and alert management platform.»* **El superviviente de la capa.** Medido: `ee/` son **13 ficheros de 2.755**, y son **sólo gestores de identidad** (Auth0, AzureAD, Keycloak). **La build MIT es funcional; lo que se pierde es SSO empresarial.** Su README anuncia *«Enterprise Ready: full authentication support (SSO, SAML, OIDC, LDAP)»* **sin decir que tres de esos proveedores viven en el directorio no-MIT.** |
 | [robusta-dev/robusta](https://github.com/robusta-dev/robusta) | **MIT** | 3,1k | 2026-11-21 | *«Better Prometheus alerts for Kubernetes — smart grouping, AI enrichment, and automatic remediation.»* Rama `master`. Es **«Robusta Classic»**, el motor de **reglas**; la parte de AI está en **otro repo** (HolmesGPT). MIT íntegro. |
-| [grafana/oncall](https://github.com/grafana/oncall) | **AGPL-3.0** | 3,9k | **2026-03-24** | **ARCHIVADO.** Rama por defecto `dev`. Dos fechas contradictorias en su propia página (banner **5-jun-2026**, README **24-mar-2026**); **el commit adjudica: 24-mar-2026.** Grafana remite a Cloud IRM. **No proponer como base.** |
+| [grafana-cold-storage/oncall](https://github.com/grafana-cold-storage/oncall) | **AGPL-3.0** | 3,9k | **2026-03-24** | **ARCHIVADO.** Rama por defecto `dev`. Dos fechas contradictorias en su propia página (banner **5-jun-2026**, README **24-mar-2026**); **el commit adjudica: 24-mar-2026.** Grafana remite a Cloud IRM. **No proponer como base.** |
 | [Netflix/dispatch](https://github.com/Netflix/dispatch) | Apache-2.0 | 6,5k | **2025-09-02** | **ARCHIVADO.** Tres fechas: README anuncia 1-sep-2025, banner 3-sep-2025, commit 2-sep-2025. README invita explícitamente a **forkear** para continuar. Permisiva, así que un *fork* es viable — **pero es asumir mantenimiento, y hay que cotizarlo como tal.** |
 
 > **Para una propuesta:** *self-hosted on-call* como respaldo humano del agente → **Keep**. Las dos
@@ -4834,7 +4865,7 @@ El art. 10 de la Directiva (UE) 2023/970 no pide una brecha: pide la parte **inj
 | [`iann0036/iamlive`](https://github.com/iann0036/iamlive) | **MIT** | **3.4k** | Genera política IAM a partir de llamadas observadas en **AWS, Azure y GCP** (CSM o proxy embebido) |
 | [`salesforce/cloudsplaining`](https://github.com/salesforce/cloudsplaining) | 🟡 **BSD-3-Clause** | **2.3k** | Detecta violaciones de mínimo privilegio y emite informe priorizado por riesgo |
 | [`salesforce/policy_sentry`](https://github.com/salesforce/policy_sentry) | **MIT** | **2.2k** | «IAM Least Privilege Policy Generator» |
-| [`common-fate/granted`](https://github.com/common-fate/granted) | **MIT** | **1.8k** | Credenciales AWS de vida corta: **revocación por caducidad** |
+| [`fwdcloudsec/granted`](https://github.com/fwdcloudsec/granted) | **MIT** | **1.8k** | Credenciales AWS de vida corta: **revocación por caducidad** |
 
 ### Capa 4 — Donde la revocación aterriza (sesión y proxy)
 

@@ -1,3 +1,9 @@
+---
+industry: enterprise
+region: Global
+updated: 2026-12-12
+---
+
 # `p52-cinco-relojes` — arnés de la Puerta 26 (pase 52, 2026-12-12)
 
 Banco de aserciones del deber de **notificar un incidente grave**. Offline, sin

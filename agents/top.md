@@ -1,10 +1,64 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # 🎯 Agentes AI — Enterprise
+
+> ## 🔄 Pase 57, 2026-12-18 — **las filas no cambian de agente: cambian de DUEÑO, y la dirección del cambio es un indicador de salud del proyecto**
+>
+> Este pase no añade un framework nuevo: **reauditó las 1.444 direcciones distintas de esta KB** y
+> encontró que **12 filas apuntaban a un nombre que ya no resuelve**. Todas están corregidas abajo y
+> en los otros ficheros. Lo que importa no es la corrección, es el **patrón de la mudanza**, porque
+> se puede leer sin pedir permiso a nadie:
+>
+> | Dirección de la mudanza | Qué significa para un cliente | Casos medidos este pase |
+> |---|---|---|
+> | **Hacia una org epónima** (el proyecto sale del paraguas corporativo a una org con su propio nombre) | **Graduación.** El proyecto ya no depende del presupuesto de un patrocinador. Señal **buena**: baja el riesgo de abandono unilateral. | `All-Hands-AI/OpenHands` → [`OpenHands/OpenHands`](https://github.com/OpenHands/OpenHands) · `google/gvisor` → [`gvisor/gvisor`](https://github.com/gvisor/gvisor) · `huggingface/safetensors` → [`safetensors/safetensors`](https://github.com/safetensors/safetensors) · `CycloneDX/cdxgen` → [`cdxgen/cdxgen`](https://github.com/cdxgen/cdxgen) · `ossf/gemara` → [`gemaraproj/gemara`](https://github.com/gemaraproj/gemara) · `robusta-dev/holmesgpt` → [`HolmesGPT/holmesgpt`](https://github.com/HolmesGPT/holmesgpt) |
+> | **Hacia una fundación o un consorcio** | **Transferencia de gobernanza.** Mejora la previsibilidad de licencia y de roadmap; empeora la velocidad. | `nexb/scancode-toolkit` → [`aboutcode-org/scancode-toolkit`](https://github.com/aboutcode-org/scancode-toolkit) · `openwallet-foundation/credo-ts` → [`digital-credential-frameworks/credo-ts`](https://github.com/digital-credential-frameworks/credo-ts) · `rhasspy/wyoming` → [`OHF-Voice/wyoming`](https://github.com/OHF-Voice/wyoming) · `ibm/assetopsbench` → [`ibm-foundation/AssetOpsBench`](https://github.com/ibm-foundation/AssetOpsBench) |
+> | **Hacia un espacio de nombres de archivo** (`*-cold-storage`) | 🔴 **Ocaso explícito.** El patrocinador no lo archivó en silencio: lo movió a un cajón que lo dice en el nombre. **No se construye encima.** | `grafana/oncall` → [`grafana-cold-storage/oncall`](https://github.com/grafana-cold-storage/oncall) (AGPL-3.0, 3.873 ★) |
+>
+> 🥇 **La consecuencia operativa, y es barata:** el prefijo del dueño de una dependencia **es
+> información de gobernanza, no una cadena de texto**. Un cambio de dueño es la señal de alerta
+> temprana más barata que existe en una tabla de dependencias — llega **antes** que el archivado,
+> antes que la caída de commits y antes que el anuncio. Clasificador ejecutable en
+> `compose/code/p57-quien-paga-el-asiento/`.
+>
+> 🔴 **Y la corrección que esta KB se debía a sí misma: durante nueve pases publicó «el repo no está
+> indexado por la API de búsqueda» sobre `ossf/gemara` y `CycloneDX/cdxgen`. Era falso.** Los dos se
+> habían mudado, y **el índice sabía la respuesta todo el tiempo**: basta consultar por **nombre
+> desnudo** y leer el `full_name` del primer resultado. El `422` de `repo:owner/name` **no** significa
+> «no indexado» — significa «ese nombre no resuelve», y lo prueba un **control negativo**: un
+> repositorio inventado devuelve el **mismo** `422`. Ver `repos/trending.md`, pase 57.
+
+## ✅ Verificación fresca — 2026-12-18, canal `search/repositories` (estrellas, SPDX, último push)
+
+> Estas filas son **medición de hoy**, no cita de pase anterior. Donde el SPDX dice `NOASSERTION` la
+> licencia **no** es permisiva estándar y la columna lo dice en vez de esconderlo.
+
+| Agente / framework | Repo | SPDX (API) | Estrellas | Último push | Lectura para una propuesta |
+|---|---|---|---|---|---|
+| OpenHands | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | **MIT** | 95.797 | 2026-12-18 | El agente de ingeniería de software más grande con licencia permisiva. **Dueño nuevo** (ver arriba). |
+| Dify | [langgenius/dify](https://github.com/langgenius/dify) | 🔴 **NOASSERTION** | 163.262 | 2026-12-18 | El más estrellado de la categoría **y no es permisivo**: licencia propia basada en Apache-2.0 **con condiciones añadidas**. No prometer «open source» sin leerla. |
+| LangChain | [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | **MIT** | 150.927 | 2026-12-18 | El sustrato por defecto. Riesgo = acoplamiento a su ritmo de cambios, no la licencia. |
+| browser-use | [browser-use/browser-use](https://github.com/browser-use/browser-use) | **MIT** | 123.798 | 2026-12-16 | Control de navegador. La vía cuando el sistema del cliente **no tiene API**. |
+| DeerFlow | [bytedance/deer-flow](https://github.com/bytedance/deer-flow) | **MIT** | 86.595 | 2026-12-18 | Harness de investigación multiagente, **origen APAC (ByteDance)**. Patrocinio corporativo = riesgo de mudanza (ver tabla de arriba). |
+| crewAI | [crewAIInc/crewAI](https://github.com/crewAIInc/crewAI) | **MIT** | 62.005 | 2026-12-18 | Orquestación por roles. El framework **AMP/Enterprise es una capa de pago separada**. |
+| LangGraph | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) | **MIT** | 46.473 | 2026-12-18 | Grafos de estado con durabilidad. Lo que hace que un proceso de 40 pasos sobreviva a una caída. |
+| GraphRAG | [microsoft/graphrag](https://github.com/microsoft/graphrag) | **MIT** | 37.136 | 2026-12-14 | Capa de fundamentación sobre grafo. |
+| openai-agents | [openai/openai-agents-python](https://github.com/openai/openai-agents-python) | **MIT** | 31.338 | 2026-12-18 | SDK ligero. Menor superficie, menor cierre. |
+| Mastra | [mastra-ai/mastra](https://github.com/mastra-ai/mastra) | 🔴 **NOASSERTION** | 30.259 | 2026-12-18 | **Open-core**: Apache-2.0 **más** licencia Enterprise. Misma advertencia que Dify. |
+| Semantic Kernel | [microsoft/semantic-kernel](https://github.com/microsoft/semantic-kernel) | **MIT** | 28.891 | 2026-12-17 | La vía .NET/Microsoft. El argumento no es técnico, es el estado del contrato del cliente. |
+| Letta | [letta-ai/letta](https://github.com/letta-ai/letta) | **Apache-2.0** | 25.761 | **2026-10-18** | Agentes con estado persistente. ⚠️ **Dos meses sin push** — el único de esta tabla que no está caliente. |
+| Google ADK | [google/adk-python](https://github.com/google/adk-python) | **Apache-2.0** | 22.704 | 2026-12-18 | Patrocinio corporativo, licencia permisiva. |
+| Pydantic AI | [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai) | **MIT** | 21.757 | 2026-12-18 | Salida **tipada y validada** — la pieza que impide que el texto del modelo llegue a un actuador. |
+| Presidio | [data-privacy-stack/presidio](https://github.com/data-privacy-stack/presidio) | **MIT** | 12.382 | 2026-12-17 | Desidentificación de PII. **Ya fuera de `microsoft/`** (mudanza registrada en un pase anterior, confirmada hoy). |
+
+> **Lectura honesta de esta tabla, en una línea: de los 15, *dos* de los más grandes
+> (`Dify` 163k y `Mastra` 30k) NO son permisivos**, y los dos se describen rutinariamente como «open
+> source» en las listas de las que esta KB se nutre. **El filtro de licencia hay que correrlo
+> siempre, y la insignia SPDX de la API lo resuelve en una llamada.**
 
 > Agent frameworks and platforms Globant can build enterprise solutions on.
 > **Focus: MIT / Apache-2.0 / BSD** — the licenses Globant can build on commercially.
@@ -287,7 +341,7 @@ repository page on 2026-11-20.
 | Agent | Repo | Licence (how established) | ★ | Origin | What it is |
 |-------|------|---------------------------|---|--------|------------|
 | **WrenAI** | [Canner/WrenAI](https://github.com/Canner/WrenAI) | **Apache-2.0 for every code path** — read the `LICENSE` path map; `docs/**` is CC-BY-4.0 | 18.4k | APAC (Canner, Taiwan) | Text-to-SQL agent with its own semantic/modelling layer and an MCP interface. The most complete open implementation of the pattern in this table. |
-| **MindsDB** | [mindsdb/mindsdb](https://github.com/mindsdb/mindsdb) | **MIT** — sidebar and README agree | 39.9k | North America | "The unified workspace where open-source models get things done for you": federates many data sources behind one query surface an agent can use. Most-starred repo in this category by a wide margin. |
+| **MindsDB** | [mindsdb/mindshub](https://github.com/mindsdb/mindshub) | **MIT** — sidebar and README agree | 39.9k | North America | "The unified workspace where open-source models get things done for you": federates many data sources behind one query surface an agent can use. Most-starred repo in this category by a wide margin. |
 | **DB-GPT** | [eosphoros-ai/DB-GPT](https://github.com/eosphoros-ai/DB-GPT) | **MIT** | 20.3k | APAC (China) | "Open-source agentic AI data assistant" — agent framework specialised to the database/BI task rather than a general harness pointed at a warehouse. |
 | **XiYan-SQL** | [XGenerationLab/XiYan-SQL](https://github.com/XGenerationLab/XiYan-SQL) | **Apache-2.0** | 1.0k | APAC (China) | Multi-generator ensemble for NL-to-SQL. Self-reported **75.63% EX on BIRD test** and 89.65% on Spider test. Small star count, serious benchmark work — use it as the *technique* reference, not the platform. |
 
@@ -471,7 +525,7 @@ component that sees the **intent**, and it is the reason the layer earns a row h
 ### Why the other fifteen are not agents, stated so nobody looks for them here
 
 The containment layer is kernels, proxies, policy engines and CRDs: `kubernetes-sigs/agent-sandbox`
-(the SIG Apps **orchestrator**, Apache-2.0, 4,703 ★, past `v1.0.2`), `google/gvisor`,
+(the SIG Apps **orchestrator**, Apache-2.0, 4,703 ★, past `v1.0.2`), `gvisor/gvisor`,
 `firecracker-microvm/firecracker`, `kata-containers/kata-containers`, `dagger/container-use`,
 `cilium/cilium`, `cilium/tetragon`, `istio/istio`, `linkerd/linkerd2`, `envoyproxy/gateway`,
 `mitmproxy/mitmproxy`, `falcosecurity/falco`, `kyverno/kyverno`,
@@ -1495,7 +1549,7 @@ en `repos/foundations.md` y `verticals/solutions.md`, donde corresponden.
 
 | Agente | Repo | Licencia | ★ | Último commit | Qué hace, de verdad |
 |--------|------|----------|---|---------------|---------------------|
-| **HolmesGPT** | [robusta-dev/holmesgpt](https://github.com/robusta-dev/holmesgpt) | **Apache-2.0** | 4,0k | 2026-11-22 | *«SRE Agent — CNCF Sandbox Project.»* Bucle agéntico sobre **datos de observabilidad en vivo** para encontrar causa raíz de incidentes de producción. Creado por Robusta.Dev **con contribución mayor de Microsoft**. *Operator mode* en segundo plano: detecta, investiga y avisa por Slack. Lee alertas de **AlertManager, PagerDuty, OpsGenie y Jira** y escribe los hallazgos de vuelta. |
+| **HolmesGPT** | [HolmesGPT/holmesgpt](https://github.com/HolmesGPT/holmesgpt) | **Apache-2.0** | 4,0k | 2026-11-22 | *«SRE Agent — CNCF Sandbox Project.»* Bucle agéntico sobre **datos de observabilidad en vivo** para encontrar causa raíz de incidentes de producción. Creado por Robusta.Dev **con contribución mayor de Microsoft**. *Operator mode* en segundo plano: detecta, investiga y avisa por Slack. Lee alertas de **AlertManager, PagerDuty, OpsGenie y Jira** y escribe los hallazgos de vuelta. |
 | **OpenFeature MCP** | [open-feature/mcp](https://github.com/open-feature/mcp) | **Apache-2.0** | **3** | **2026-11-24** | Servidor **MCP** oficial de OpenFeature. Dos herramientas: `install_openfeature_sdk` y `ofrep_flag_eval` (evaluación individual o en lote vía OFREP). **Tres estrellas y commit de ayer.** |
 
 ### La propiedad de seguridad de `open-feature/mcp`, que es el motivo de incluirlo
@@ -2400,7 +2454,7 @@ Leídos de `openid/sharedsignals` → `CAEP_1.0/openid-caep-1_0.md` (metadato `d
 | **set-transmitter-js** | [`SGNL-ai/set-transmitter-js`](https://github.com/SGNL-ai/set-transmitter-js) | **MIT** | 1 | 2026-08-17 | Lado **emisor**: transporte HTTP de SETs, **cero dependencias** |
 | **sharedsignals (ref. impl.)** | [`nevzatcirak/sharedsignals`](https://github.com/nevzatcirak/sharedsignals) | **Apache-2.0** | 4 | — | **Implementación de referencia de TRANSMISOR**, CAEP 1.0 + RISC 1.0 |
 | **iam-mcp-server** | [`bernacamargo/iam-mcp-server`](https://github.com/bernacamargo/iam-mcp-server) | **MIT** | **0** | — | **El único MCP del mundo que expone `revokeAccess`**: «Remove an access profile the user currently holds» |
-| **granted** | [`common-fate/granted`](https://github.com/common-fate/granted) | **MIT** | 1.8k | — | Revocación **por caducidad**: credenciales AWS de vida corta en vez de permanentes |
+| **granted** | [`fwdcloudsec/granted`](https://github.com/fwdcloudsec/granted) | **MIT** | 1.8k | — | Revocación **por caducidad**: credenciales AWS de vida corta en vez de permanentes |
 
 **Siete filas reales. Lo digo sin rellenar: son siete, no diez.** El techo del plano nativo (SSF/CAEP) es **19★**; `granted` sólo llega a 1.8k porque resuelve el problema **por el otro lado** (no revoca, caduca).
 

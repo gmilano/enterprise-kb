@@ -1,3 +1,9 @@
+---
+industry: enterprise
+region: Global
+updated: 2026-12-11
+---
+
 # `p50-deber-de-mantener` — ¿quién tiene el deber de volver a pactar cuando el modelo cambia?
 
 Producido en el **pase 50 (Puerta 24)**. Un acuerdo de codecisión se pacta sobre
