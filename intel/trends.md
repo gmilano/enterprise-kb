@@ -5031,3 +5031,70 @@ posición regulatoria bajo la CRA**. 🔴 **No se afirma que ninguna pieza concr
 *steward*: tiene definición propia y no se presume. Lo que se afirma es que la exención existe y que
 conviene mirarla ANTES de decidir dónde vive el código.** ⚠️ Fuente **secundaria**; pendiente de leer el
 corrigendum en el Diario Oficial.
+
+## 25. La exención de multa al software abierto no es una exención del procedimiento, y confundirlas invierte la lectura
+
+La CRA hace dos cosas a la vez con el *open-source software steward*, y casi todo resumen de mercado
+cuenta sólo la primera. **Le quita la multa** —art. 64(10)(b): las sanciones administrativas *«shall
+not apply to […] any infringement of this Regulation by open-source software stewards»*, y el recital
+120 impide a los Estados rodearlo con otras penas pecuniarias— **y le deja la orden**: el art. 52(3)
+dice que la autoridad de vigilancia de mercado *«shall require the open-source software steward to
+ensure that all appropriate corrective actions are taken»*. No es una facultad discrecional: es un
+deber de la autoridad.
+
+La consecuencia práctica es que **el instrumento de ejecución contra el software abierto no es el
+dinero, es la orden**, y por eso el artefacto que hay que tener preparado no es una provisión
+contable sino un documento: la política de ciberseguridad del art. 24(1), *«put in place and document
+in a verifiable manner»*, entregable a petición motivada de la autoridad. Ni evaluación de
+conformidad, ni marcado CE, ni documentación técnica. **El estilo de ejecución que cabe esperar es de
+gobernanza y proceso** —manejo de vulnerabilidades, prácticas de publicación, mecanismos de
+coordinación— **no de defecto individual**.
+
+Para quien construye encima, eso convierte el cumplimiento de custodio en un entregable corto y
+auditable: la política bajo control de versiones en un repositorio público, con cada afirmación
+enlazada a su evidencia (proceso de divulgación publicado, avisos, vulnerabilidades corregidas y
+registradas como tales). *(Fuentes: [`orcwg/cra-hub`](https://github.com/orcwg/cra-hub), leído por
+bytes; ⚠️ secundaria respecto del texto de la CRA.)*
+
+## 26. Un cero de sanciones tiene tres causas distintas, y desde fuera las tres se ven igual
+
+A 2026-12-18 no hay ninguna sanción del AI Act con decisión identificable y citable. Pero «nadie ha
+cobrado» se produce por mecanismos que no tienen nada que ver entre sí, y el remedio de cada uno es
+el contrario del de los otros:
+
+- **Falta de instrumento.** El custodio de software abierto de la CRA no puede ser multado nunca, por
+  diseño. El cero es permanente y la presión llega por otra vía (la orden correctora).
+- **Falta de tiempo.** En la UE las facultades sancionadoras entraron en vigor el 2 de agosto de 2026
+  y el Digital Omnibus on AI —Reglamento (EU) 2026/1744, en vigor desde el 27 de julio de 2026—
+  desplazó el alto riesgo autónomo a diciembre de 2027 y el embebido a agosto de 2028. El cero es
+  transitorio y **se agota solo**.
+- **Gracia legislada.** El AI Basic Act coreano está en vigor desde el 22 de enero de 2026 con
+  sanciones de hasta 30 millones de won, y con un periodo de gracia que corre hasta cerca de enero de
+  2027. El cero está **escrito en la ley**.
+
+Leer un cero sin su causa produce las dos conclusiones erróneas simétricas: «esto no se aplica» y
+«esto es inminente». **La variable que decide no es la cuantía, es si existe instrumento para esa
+clase de operador y si hay autoridad designada con expediente** — y esas dos condiciones son
+independientes. *(⚠️ Todas las fechas y cuantías de esta sección son secundarias: 24.º pase sin host
+normativo primario alcanzable.)*
+
+## 27. En una materia cuyo hecho verdadero es un cero, el canal de información se llena de contenido fabricado
+
+Buscar «primera multa del AI Act» en diciembre de 2026 devuelve, en la misma página de resultados,
+fuentes que comprueban la página de ejecución de la Comisión y reportan **ninguna decisión
+sancionadora publicada**, y fuentes que afirman multas concretas: 15 M € a una tecnológica médica
+francesa, 22 M € a una *ad-tech* sin nombrar, 20 M € a Clearview AI, unos 67 M € repartidos en ~14
+actuaciones, 12 M € a una financiera. **Son mutuamente incompatibles, ninguna nombra fuente primaria,
+varias no llevan fecha y una fecha su multa en 2027.**
+
+El patrón no es aleatorio y conviene nombrarlo porque se repetirá en cada plano regulatorio nuevo:
+**un cero no genera titulares y una multa inventada sí**, de modo que la densidad de contenido
+fabricado es **inversamente proporcional** a la cantidad de hechos disponibles. Cuando un tema es
+nuevo, vinculante y todavía sin casos, el canal está en su punto de máxima contaminación
+precisamente porque la demanda de respuesta es máxima y la oferta de hechos es nula.
+
+La defensa que funcionó aquí es barata y se puede exigir en cualquier propuesta: **aceptar un hecho
+sólo cuando varias fuentes convergen EN CITAR LA MISMA FUENTE PRIMARIA**, y tratar la cifra concreta
+sin procedencia como señal de fabricación y no de novedad. Un cliente que pregunta «¿nos pueden
+multar?» merece saber que la respuesta de hoy es **«el instrumento existe, está numerado y no se ha
+usado nunca»** — las tres cosas, no sólo la primera.

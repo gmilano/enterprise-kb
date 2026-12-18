@@ -167,6 +167,35 @@ servers** reported in production, with MCP SDKs downloaded ~97M times/month.
 
 ### North America
 
+#### 📌 Pase 58, 2026-12-18 — **no hay autoridad de vigilancia de mercado porque no hay marcado CE: aquí la IA se persigue por derecho del CONSUMIDOR, y eso cambia el entregable**
+
+**`C4` acierta en North America.** No existe equivalente funcional de la *autoridad de vigilancia de
+mercado*: la ejecución es **fiscal general del estado + FTC §5**, es decir **litigio**, no expediente
+administrativo de producto. Ninguna de las tres economías de la región tiene ley federal/nacional
+integral de IA en vigor.
+
+| Instrumento | Estado a 2026-12-18 | Quién ejecuta | Grado |
+| --- | --- | --- | --- |
+| **Texas TRAIGA** | en vigor **1-ene-2026** | **fiscal general del estado** | ⚠️ secundaria |
+| **Illinois HB 3773** (IA en empleo) | en vigor **1-ene-2026** | proceso de derechos humanos del estado | ⚠️ secundaria |
+| **California SB 53** (modelos frontera) | vinculante | — | ⚠️ secundaria |
+| **Connecticut CART Act** | **1-oct-2026** | — | ⚠️ secundaria |
+| **CCPA, decisiones automatizadas** | cumplimiento pleno **1-ene-2027** | — | ⚠️ secundaria |
+| 🔴 **Colorado** | **EN CONFLICTO DECLARADO**: una fuente da SB 24-205 **derogada y reemplazada por SB 26-189** (firmada 14-may-2026); otra describe **litigio de xAI** contra la ley y **intervención del DOJ**. **No se resuelve: se publica el conflicto** | — | 🔴 conflicto |
+| **Preemption federal** | **sin resolver**: orden ejecutiva de dic-2025 crea un grupo del DOJ para impugnar leyes estatales, pero **no anula ninguna ley por sí misma**; el marco de la Casa Blanca de mar-2026 propuso preemption **como recomendación no vinculante** | — | ⚠️ secundaria |
+| **Canadá** | **sin estatuto de IA**; aplican PIPEDA y la Ley 25 de Quebec | — | ⚠️ secundaria |
+
+🥇 **La consecuencia de diseño, y es la que distingue una propuesta de NA de una de EMEA: sin
+autoridad de producto no hay expediente, y sin expediente el artefacto defensivo NO es un dossier
+técnico — es un REGISTRO DE PRUEBA LITIGABLE.** Lo que protege a un cliente aquí es poder enseñar a
+un jurado **qué decidió el agente, con qué datos y bajo qué control humano**, no poder enseñar a un
+inspector una política documentada. ⇒ **La misma pila (trazas + política como código) se entrega con
+distinto propósito: en EMEA se entrega para ser INSPECCIONADA, en NA para ser EXHIBIDA.**
+
+🔴 **Hueco mantenido (`2055-G4`, cuarto pase sin tocar):** no se ha medido **norma por norma** si
+algún estado de EE. UU. crea una figura de **representante local**. Se buscó a nivel agregado, no
+estatuto por estatuto.
+
 #### 🗓️ Pase 57 (2026-12-18) — **la región sin figura: no hay multa porque no hay a quién multar, y la pelea de 2026 es federal contra estatal**
 
 **Regulación — el año en que el conflicto dejó de ser doctrinal.** Una **orden ejecutiva de diciembre
@@ -1847,6 +1876,60 @@ huérfano cuando su representante europeo dimite. 🥇 **Esta región es el CLIE
 no su sujeto.**
 
 ### EMEA
+
+#### 📌 Pase 58, 2026-12-18 — **la Puerta 32 se contesta aquí: la autoridad SÍ tiene instrumento contra el software abierto, y NO es la multa. Y `N = 0` es por CALENDARIO, no por falta de buzón**
+
+**EMEA es la única región con autoridad designada por norma**, y es donde la Puerta 32 tiene
+respuesta. Lo medido este pase, por bytes sobre [`orcwg/cra-hub`](https://github.com/orcwg/cra-hub):
+
+| Precepto de la CRA | Literal | Efecto sobre el **custodio de software abierto** |
+| --- | --- | --- |
+| **art. 64(10)(b)** | las multas administrativas *«shall not apply to […] any infringement of this Regulation by open-source software stewards»* | 🥇 **no hay multa** |
+| **art. 52(3)** | la autoridad *«shall require the open-source software steward to ensure that all appropriate corrective actions are taken»* | 🔴 **la autoridad SIGUE OBLIGADA a ordenarle medidas** |
+| **recital 120** | los Estados no impondrán *«other kinds of penalties with pecuniary character»* | la exención no se rodea por vía nacional |
+| **art. 24(1)-(2)** | política de ciberseguridad *«put in place and document in a verifiable manner»*, entregable a **petición motivada** de la autoridad | **el artefacto que hay que tener listo** |
+
+🥇 **Oportunidad EMEA nº 1, y es nueva: «conformidad de custodio» como entregable de 3-4 semanas.** El
+art. 24 **no** exige evaluación de conformidad, **ni** marcado CE, **ni** documentación técnica — sólo
+una política verificable y la capacidad de entregarla. El ORC WG la traduce a algo que un estudio
+hace rápido: **la política bajo control de versiones en repositorio público, con cada afirmación
+enlazada a su evidencia** (proceso de divulgación publicado, avisos de seguridad, vulnerabilidades
+corregidas y registradas como tales). ⇒ **Es el entregable de cumplimiento con mejor relación
+alcance/precio de todo este plano, y existe porque la exención de multa NO es exención de
+procedimiento.**
+
+**El calendario, que es lo que explica `N = 0`:**
+
+| Hito | Fecha | Grado |
+| --- | --- | --- |
+| Facultades sancionadoras del AI Act operativas | **2-ago-2026** | ⚠️ secundaria |
+| **Digital Omnibus on AI — Reglamento (EU) 2026/1744** | propuesto **nov-2025**, adoptado **jun-2026**, **en vigor 27-jul-2026** (DOUE 24-jul-2026) | ⚠️ secundaria |
+| Alto riesgo **autónomo** | **2-dic-2027** | ⚠️ secundaria |
+| Alto riesgo **embebido en producto regulado** | **2-ago-2028** | ⚠️ secundaria |
+| Transparencia art. 50(2) para lo ya en mercado | **2-dic-2026** | ⚠️ secundaria |
+| Art. 70 (designación de autoridades) | plazo **2-ago-2025**; **amendado por 2026/1744** para extender orientación a *small mid-caps* | ⚠️ secundaria |
+
+🔴 **`VOID` POR INMEDIBILIDAD, con causa y fecha: no se pudo contar cuántos Estados miembros tienen
+autoridad designada.** El único rastreador localizado (`ishighriskai.com`) y **la propia Comisión**
+(`ai-act-service-desk.ec.europa.eu`) **no resuelven por política de red de esta sesión**;
+`eur-lex.europa.eu` sigue en `403 connect_rejected`. **24.º pase sin fuente primaria.** Se publica
+como `VOID`, **no** como cero ni como acierto.
+
+🔴 **`N = 0` multas del AI Act**, y el canal que lo rodea es la advertencia: las fuentes que **citan la
+página de ejecución de la Comisión** convergen en que no hay decisión sancionadora publicada; las que
+afirman multas (15 M € a una tecnológica médica francesa, 22 M € a una *ad-tech*, 20 M € a Clearview,
+~67 M € en ~14 actuaciones, 12 M € a una financiera) son **mutuamente incompatibles, sin fuente
+primaria, varias sin fecha y una fechada en 2027**. 🥇 **Donde el hecho verdadero es un CERO, el canal
+se llena de contenido fabricado: un cero no genera titulares y una multa inventada sí.**
+
+🥇 **Y una dirección EMEA que esta KB dio por muerta y está viva:**
+[`italia/eudi-wallet-it-docs`](https://github.com/italia/eudi-wallet-it-docs) — organismo público
+italiano, `HEAD 8440b8db`, **existe y no está en el índice de búsqueda de GitHub**.
+
+**Capital y estructura (secundario, sin cambios respecto al pase 57):** multas de hasta el **3 %** del
+volumen global para el tramo del representante (art. 99(4)(b): **15 M € / 3 %**, el mayor, **invertido
+a el menor para pyme y *small mid-cap*** por el art. 99(6)); alcance extraterritorial; categoría legal
+nueva de **small mid-cap (SMC)** introducida por el Omnibus.
 
 #### 🗓️ Pase 57 (2026-12-18) — **el Digital Omnibus YA ESTÁ EN VIGOR, el AI Office centraliza la ejecución, y la CRA exime de multa al custodio de software abierto**
 
@@ -3829,6 +3912,34 @@ revisión legal con la cita exacta** (`G56-1`), nunca como dictamen.
 
 ### APAC
 
+#### 📌 Pase 58, 2026-12-18 — **`C4` acierta en Corea y el `N = 0` de allí es DE DISEÑO: la ley está en vigor y el periodo de gracia también**
+
+| País | Instrumento | Estado a 2026-12-18 | Sanción | Grado |
+| --- | --- | --- | --- | --- |
+| **Corea del Sur** | **AI Basic Act** | **en vigor 22-ene-2026** | 🥇 **hasta 30 M KRW — CUANTÍA FIJA, no porcentual** | ⚠️ secundaria |
+| **Corea del Sur** | periodo de gracia | 🔴 **corre hasta ~ene-2027** | ⇒ **`N = 0` POR DISEÑO** | ⚠️ secundaria |
+| **Japón** | **AI Promotion Act** | ley marco **sin sanciones**; *AI Guidelines for Business v1.2*; 2.º *AI Basic Plan* aprobado en Consejo de Ministros el **14-jul-2026** | **ninguna** | ⚠️ secundaria |
+| **India** | sin ley específica de IA | DPDP Act y reglas; **FREE-AI** del RBI para financiero; reglas TI enmendadas (etiquetado de contenido generado) **en vigor 20-feb-2026**; informe de jul-2026 apunta a legislación dedicada, probablemente basada en riesgo | vía DPDP | ⚠️ secundaria |
+| **Vietnam** | ley de IA | **en vigor 1-mar-2026** | — | ⚠️ secundaria |
+
+🥇 **`C4` acierta doble en Corea: sanción NOMBRADA y en cuantía FIJA en won, no porcentual** — lo que
+confirma `M4`: *la multa porcentual sobre volumen mundial es un instrumento de diseño europeo
+exportado por la GDPR; donde no hubo GDPR-like, no hay porcentaje.* **La cuantía no mide la severidad
+del país: mide de qué familia normativa copió.**
+
+🥇 **Y APAC aporta la tercera forma de `N = 0` que este pase encuentra, distinta de las otras dos:**
+no es **falta de instrumento** (el custodio de la CRA), ni **falta de tiempo transcurrido** (la UE):
+es **gracia legislada**. ⇒ **Tres industrias de cero con tres remedios opuestos, y desde fuera las
+tres se ven igual.** Es exactamente lo que `cobrable()` separa en
+`compose/code/p58-quien-cobra/vigilancia.py`.
+
+**Procedencia abierta de la región, medida este pase:** [`bytedance/deer-flow`](https://github.com/bytedance/deer-flow)
+**MIT, 86.597 ★, push 2026-12-18** — la pieza APAC más fuerte del plano de agentes, y **permisiva**.
+
+🔴 **Huecos mantenidos:** `2055-G2` (umbrales coreanos de una sola fuente secundaria, **no** citados
+como dato), `2055-G3` / `2056-G4` (**regla de SUCESIÓN del representante en Corea, en coreano** — sin
+tocar, quinto pase).
+
 #### 🗓️ Pase 57 (2026-12-18) — **Corea pone la única multa con nombre y apellidos de la región, y la pone FIJA; India lidera en adopción y amenaza con legislar; Japón es el escéptico**
 
 **Corea — el régimen más concreto, y con umbrales que deciden a quién alcanza.** El **AI Basic Act
@@ -5662,6 +5773,40 @@ ARQUITECTURA, no cumplimiento**: el mismo registro de afirmaciones de la `Receta
 tenga el esquema montado antes de que termine el aplazamiento llega con producto, no con promesa.**
 
 ### LATAM
+
+#### 📌 Pase 58, 2026-12-18 — **`C4` acierta en Brasil: la autoridad se diseña como SISTEMA, no como agencia única — y el proyecto SIGUE SIN SER LEY**
+
+| Elemento | Estado a 2026-12-18 | Grado |
+| --- | --- | --- |
+| **PL 2338/2023** | 🔴 **NO es ley.** Aprobado por el Senado en **dic-2024**; en la **comisión especial de IA de la Cámara de Diputados**, **sin fecha de votación** y a la espera del dictamen del relator | ⚠️ secundaria |
+| **PL del Gobierno (dic-2025)** | enviado para **subsanar un vicio de iniciativa** del texto del Senado; hace a la **ANPD** responsable de las reglas generales y de regular y supervisar los sectores **sin regulador propio** | ⚠️ secundaria |
+| **SIA — Sistema de gobernanza de IA** | 🥇 bajo el texto del Senado la **ANPD COORDINA un sistema** con reguladores sectoriales (banco central, ANVISA, ANATEL), **no es autoridad única** | ⚠️ secundaria, **con discrepancia entre fuentes sobre el papel exacto** |
+| **ANPD, supervisión** | IA incluida entre sus **áreas prioritarias 2026-2027**; **sandbox regulatorio** de IA y protección de datos con **primer informe parcial el 2-jul-2026** | ⚠️ secundaria |
+| **LGPD art. 52** | **2 % de la facturación nacional**, tope **R$ 50 M por infracción** — **sin suelo fijo** | ⚠️ secundaria |
+
+🥇 **`C4` acierta: Brasil diseña un SISTEMA de autoridades sectoriales coordinado por la ANPD, no una
+autoridad única.** ⇒ **Consecuencia directa para una propuesta LATAM: el interlocutor regulatorio de
+un cliente NO es «la autoridad de IA» sino SU regulador sectorial**, y el entregable de cumplimiento
+tiene que hablar el vocabulario del banco central, de ANVISA o de ANATEL — **no el del AI Act**. Es la
+diferencia de diseño más cara de la región y la más fácil de pasar por alto desde Europa.
+
+**Adopción empresarial (fuentes en CONFLICTO, se publican las cuatro y no se promedian):**
+
+| Medición | Cifra | Fuente |
+| --- | --- | --- |
+| Empresas que pagaron ≥ 1 herramienta de IA (nov-2026) | **36,7 %** · sector tecnológico de Brasil **56,5 %** | monitor de Clara |
+| Organizaciones ya implementando IA | **~40 %**, de las cuales **68 %** planean ampliar | encuesta RSM (> 400 líderes) |
+| 🔴 Organizaciones con **marco formal de gobernanza de IA** | **18 %** | encuesta RSM |
+| Adopción empresarial por país | Brasil **19,1 %**, Colombia **24,5 %** | comparativa por país |
+| Estimación alta y menos rigurosa | 47 % | VuraOS |
+
+🥇 **El dato que importa para vender aquí no es la adopción, es la BRECHA: ~40 % implementa y 18 %
+gobierna.** ⇒ **La oportunidad LATAM nº 1 es gobernanza retroactiva sobre despliegues que ya están en
+producción** — no habilitación de IA, que ya ocurrió sin nosotros.
+
+🔴 **Hueco mantenido y caro (`2055-G5`):** la Res. CD/ANPD **18/2024** sigue leída **sólo por fuentes
+secundarias** (blogs de consultoría), **no** en el texto de la ANPD ni en el Diário Oficial. **Debe
+replicarse en primario antes de usarse en una propuesta.** `2055-G7` sigue abierto.
 
 #### 🗓️ Pase 57 (2026-12-18) — **el hallazgo regional del pase: la ANPD brasileña se convirtió en AGENCIA REGULADORA, y eso cambia más que cualquier ley de IA pendiente**
 
@@ -8642,3 +8787,99 @@ cuarto de hora midiendo. Se mantiene.**
 **También abierto y barato:** `2057-G5` (definición de *steward* en la CRA), `2057-G6` / `2056-G6` (el
 seguro, ahora con cifra sobre la que calcular), `2056-G4` (relevo coreano, en coreano), `2055-G3`,
 `2055-G4` (representante local en leyes estatales de EE. UU.) y `2055-G7`.
+
+### 📊 Sobre sellado del pase 58 — puntuación completa
+
+**`compose/predictions_pase58.md`, `11.483 B` / `sha256₁₂ f043a3694d84`, sellado
+`2026-12-18T06:34:53Z` ANTES de la primera `WebSearch`, de la primera `search/code` y de la primera
+`search/repositories`.** Orden real declarado en el propio sobre: antes de sellar sólo se leyó el
+corpus local ya versionado y **se adelantó y verificó el puntero** en `origin/main`.
+
+**Marcador: 3 aciertos · 2 parciales · 3 falsificadas · 1 `VOID` por inmedibilidad.**
+
+| Predicción | Veredicto | Lectura |
+| --- | --- | --- |
+| **`P1`** — designación de autoridades | 🔴 **`VOID` por inmedibilidad, con causa y fecha** | ni el rastreador localizado ni **la propia Comisión** resuelven por política de red. **No se cobra como acierto ni como cero** |
+| **`M1`** — la línea **declarada perdible** | 🔴 **PIERDE, como el sobre avisó** | `N = 0` **no** es por fallo de designación: es por **CALENDARIO**. ⇒ el «hueco procesal» del pase 57 se reinterpreta: **no falta el buzón, falta el tiempo** |
+| **`C2`** — `N = 0` | ✅ **ACIERTO** | cero sanciones del art. 99 con decisión citable, y el canal alrededor **lleno de multas fabricadas e incompatibles** |
+| **`C3`** — calendario | ⚠️ **PARCIAL** | acierta la dirección; **falla la fecha y el estado**: el Omnibus se propuso en **nov-2025**, se adoptó en **jun-2026** y está **en vigor desde jul-2026**, no «propone» nada |
+| **`C4`** — regiones | ✅ **ACIERTO en las cuatro** | NA sin autoridad de producto (fiscal general + FTC); EMEA única con autoridad por norma; Corea **30 M KRW fija**; Brasil **SIA coordinado por la ANPD**, no autoridad única |
+| **`C5`** — contaminación | ⚠️ **PARCIAL** | acierta `Article 70` **por encima de su cota** (20/20 fuera del plano); 🔴 **falla `single point of contact`**, predicho «el más limpio» y medido **20/20 sucio** |
+| **`M5`** — mecanismo de la contaminación | 🔴 **CORREGIDO** | no escala con la **genericidad** sino con la **pertenencia a la lengua común**. Lo que discrimina es ser **término de arte**, no ser largo |
+| **`C6`** — la clase ausente | 🔴 **FALSIFICADA** | **sí** existe capa permisiva del procedimiento, y es **ontología/grafo**, no calculadora. `M6` (`T388` de `energy`) **sobrevive** y por fin nombra su artefacto: la política del **art. 24(1) CRA** |
+| **`C7`** — entorno | ⚠️ **ACIERTA el 24.º pase sin primaria, FALLA el mecanismo** | `github.com` **no** fabrica un `200`: devuelve `403` para todo, **conocido-falso incluido** ⇒ **ausencia total de señal**, no señal falsa |
+| **`C8`/`M8`** — los sucesores | 🔴 **FALSIFICADA, con prueba** | **16 de 16 son el mismo objeto git**, MindsDB —el caso que nominé como fallo— incluido. **Pero la predicción cae y el pase gana el CANAL**, que vale más |
+
+🥇 **La sacrificable se declaró por adelantado (`P6` → `P5` → `P3`) y no hizo falta usarla: las ocho
+se midieron.** Es la primera vez que esta KB escribe el orden de sacrificio **antes** de necesitarlo,
+que era la nominación nº 6 del pase 57.
+
+### 📌 Registro de huecos declarados del pase 58 (`2058-G1`..`2058-G8`)
+
+Ocho, y se escriben porque **un hueco declarado es información y el silencio parece cobertura**.
+
+- **`2058-G1`** — 🔴 **24.º pase sin host normativo primario, y con DOS hosts nuevos caídos por
+  política de red**: `ishighriskai.com` (único rastreador de autoridades designadas localizado) y
+  **`ai-act-service-desk.ec.europa.eu`, que es la propia Comisión**. `eur-lex.europa.eu` sigue en
+  `403 connect_rejected`. **Ninguna cifra sancionadora ni fecha de calendario de este pase es
+  primaria.**
+- **`2058-G2`** — **El recuento de Estados miembros con autoridad designada NO EXISTE en esta KB.**
+  `P1` quedó `VOID`. Es el hueco que define la Puerta 33.
+- **`2058-G3`** — **`2057-G5` cerrado A MEDIAS**: las consecuencias para el custodio están leídas
+  (64(10)(b) + 52(3) + recital 120); **la DEFINICIÓN de *open-source software steward* sigue sin
+  leerse.** Qué proyecto cuenta como custodio es la pregunta que decide a quién aplica todo lo
+  anterior.
+- **`2058-G4`** — **Nada de lo medido en `orcwg/cra-hub` es primario**: es un *hub* comunitario
+  excelente (con `canonical-id`, estado y *issues*), **pero cita a la CRA, no la es**. Se publica con
+  su grado.
+- **`2058-G5`** — 🔴 **Ningún repositorio ubicado por geografía de dueño. `gh api repos/{o}/{r}`
+  sigue en `403` fuera de `gmilano/*`: 12.ª consecutiva.** Y **no se infiere país del sufijo del
+  handle**.
+- **`2058-G6`** — **La franja de 6-12 meses se midió sobre 39 direcciones, no sobre las 1.444 del
+  corpus**, y el conjunto está **sesgado hacia lo vivo**. **No es comparable** con el 16,2 % / 9,2 %
+  del pase 57 y no se presenta como si lo fuera.
+- **`2058-G7`** — **La capa agéntica DE PAGO de las plataformas base no se verificó en fuente
+  primaria del fabricante** (Odoo con créditos IAP, Twenty con nube ≠ autoalojado). Todo secundario;
+  **no se cita como dato**.
+- **`2058-G8`** — 🔴 **`2057-G6` / `2056-G6` (el SEGURO) sigue SIN MEDIR, tercer pase consecutivo**,
+  pese a que desde el pase 57 hay cifra sobre la que calcular una prima. **Deuda, no acierto.**
+
+### 📌 Nominaciones para el pase 59 de enterprise
+
+**La cadena funciona por quinto pase consecutivo: este pase heredó su plano del 57 y gastó el primer
+cuarto de hora midiendo. Se mantiene.**
+
+1. 🥇🥇🥇 **LA PUERTA 33: ¿QUIÉN CUENTA COMO CUSTODIO?** Este pase encontró que al custodio de
+   software abierto **no se le multa pero se le ORDENA**, y que el artefacto es la política del art.
+   24(1). Falta **la pregunta que decide a quién se aplica todo eso**: `2058-G3`. **Preguntas
+   falsables: ¿la CRA define *steward* por FORMA JURÍDICA (fundación, asociación) o por FUNCIÓN
+   (quien sostiene el desarrollo)? ¿una empresa que mantiene un proyecto abierto es custodio o
+   fabricante? ¿puede un proyecto NO tener custodio?** Vocabulario probado y con cabeza limpia:
+   `open-source software steward`, `Article 24`, `Recital 19`, `natural or legal person`,
+   `sustained basis`. 📌 **Es la puerta que convierte «al software abierto no se le multa» en «a ESTE
+   proyecto, sí o no», que es lo único que un cliente pregunta.**
+2. 🥇🥇🥇 **TODA AFIRMACIÓN DE NO-EXISTENCIA SE HACE CON `git ls-remote`, Y SÓLO CON ÉL.** Esta KB
+   publicó «no resuelve» nueve pases con evidencia de «no indexado», y este pase refutó **3 de 7**.
+   ⇒ **Regla: `search/repositories` sostiene «no indexado»; sólo el protocolo git sostiene «no
+   existe»; y las dos frases se escriben distintas.** El `422` se desambigua con
+   `identidad.py:veredicto()`.
+3. 🥇🥇 **TODA FILA CON LICENCIA PARTICIONADA LO DICE EN LA CELDA.** Cinco repos de este pase no caben
+   en un campo SPDX, y tres ejes distintos los parten (directorio, marca de fichero, **procedencia de
+   la contribución**). **Una sola columna de licencia por fila es lossy por construcción, esta KB
+   incluida.** `expresable_en_un_campo_spdx()` lo decide.
+4. 🥇🥇 **LA FAMILIA DE LICENCIA SE LEE EN TRES ESCALONES Y EL ESCALÓN SE PUBLICA.** La línea 1 falló
+   en 3 de 3 casos nuevos (línea 4 en Odoo, **línea 59** en Twenty, **ninguna** en crewAI). Primera
+   línea que **nombra**; si ninguna, **cláusula de concesión**; nunca el blob entero. **Y la familia
+   hallada por concesión es evidencia más débil: no se presentan como la misma cosa.**
+5. 🥇🥇 **LA SONDA `NOT <supercadena>` NO VALE PARA SUPERCADENAS NUMÉRICAS.** `"Article 700"` sola da
+   **265.728** y `"Article 7"` da **943.104**: no hay operador de frase (`media` 124) **dentro de la
+   reparación que esta KB creía tener**. ⇒ Para supercadenas léxicas, sigue siendo obligatoria; para
+   las numéricas, **medir la cabeza a mano y decirlo**.
+6. 🥇 **LEE LA DIRECCIÓN DE LA MUDANZA CONTRA LA FECHA DEL ÚLTIMO PUSH.** `FoundationAgents/MetaGPT`
+   es el primer caso medido de **mudanza a fundación + 331 días sin push**: no es una graduación, es
+   **un traspaso que no cuajó**, y la tabla lo sigue enseñando sano.
+
+**También abierto y barato:** `2058-G8` / `2057-G6` / `2056-G6` (**el seguro, tercer pase sin
+medir**), `2058-G2` (el recuento de autoridades designadas, si algún canal se abre), `2056-G4` /
+`2055-G3` (relevo coreano, **en coreano**), `2055-G4` (representante local en leyes estatales de EE.
+UU., **norma por norma**), `2055-G5` (Res. CD/ANPD 18/2024 en primario) y `2055-G7`.

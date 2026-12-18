@@ -6531,3 +6531,139 @@ siquiera planteable, no que la respuesta sea sí (`2057-G5`). (2) **La exención
 obligación.** (3) **Nada de esto se ha leído en primario**: `eur-lex.europa.eu` lleva **23 pases**
 inalcanzable desde esta sesión, así que **esto se presenta a un abogado como hipótesis a verificar, no
 como asesoramiento.**
+
+## Receta 176 — El paquete «conformidad de custodio»: 3-4 semanas, porque la exención de multa NO es exención de procedimiento
+
+**Cuándo.** Un cliente sostiene un proyecto abierto (o lo va a sostener) y pregunta qué le expone la
+CRA. La respuesta corta que circula —*«al software abierto no se le multa»*— es cierta y lleva a la
+decisión equivocada: **no se paga, pero se obedece**, y la autoridad está *obligada* a ordenar medidas
+(art. 52(3)) aunque no pueda multar (art. 64(10)(b), recital 120).
+
+**Qué se entrega, y es corto porque el art. 24 pide poco:** ni evaluación de conformidad, ni marcado
+CE, ni documentación técnica. Sólo una **política de ciberseguridad «documentada de forma
+verificable»** y la capacidad de entregarla a petición motivada, en un idioma que la autoridad
+entienda (art. 24(1)-(2)).
+
+**Cómo se cablea, con lo verificado el 2026-12-18:**
+
+1. **La política, bajo control de versiones en un repositorio público.** Estructura copiada de
+   [`ossf/wg-globalcyberpolicy`](https://github.com/ossf/wg-globalcyberpolicy) (**Apache-2.0**, 150 ★)
+   — su `OSS_Stewards_Obligations_Checklist.md` es la lista de comprobación, y es la única pieza
+   **permisiva de software** de esta capa.
+2. **Cada afirmación de la política, enlazada a su evidencia.** Es lo que vuelve «verificable» algo
+   que ni la CRA ni la Comisión definen: la política existe, con fecha e historial, en un sitio al que
+   se puede mandar a la autoridad; y el proyecto hace lo que la política dice, lo cual lo enseña su
+   registro público.
+3. **La evidencia, generada por la pila que ya está en `repos/foundations.md`:**
+   [`anchore/syft`](https://github.com/anchore/syft) (Apache-2.0) para el SBOM,
+   [`aquasecurity/trivy`](https://github.com/aquasecurity/trivy) (Apache-2.0) para las
+   vulnerabilidades sobre ese SBOM, y avisos de seguridad del propio repositorio para el proceso de
+   divulgación.
+4. **El vocabulario y las respuestas, citadas de**
+   [`orcwg/cra-hub`](https://github.com/orcwg/cra-hub) (**CC-BY-4.0**, 180 ★): cada respuesta trae su
+   `canonical-id`, su estado (`✅ Approved` / `⚠️ Draft`) y los *issues* donde se discutió. 🔴 **Es
+   CC-BY: se puede citar y redistribuir con atribución, NO incorporar como código.**
+
+🔴 **Las tres advertencias que van en la primera página del entregable.** (1) 🔴 **No se ha leído la
+DEFINICIÓN de *steward*** (`2058-G3`): esta receta dice qué hacer **si** el cliente es custodio, no
+que lo sea. (2) El art. 24 obliga, además, a **cooperar con la autoridad**, así que el entregable
+incluye quién contesta y en cuánto tiempo. (3) 🔴 **Nada de esto es primario** — 24.º pase con
+`eur-lex.europa.eu` inalcanzable. **Se presenta a un abogado como hipótesis a verificar, no como
+asesoramiento.**
+
+## Receta 177 — Antes de prometer una dependencia: desambiguar el `422` y leer la licencia por el camino, no por la insignia
+
+**Cuándo.** Cualquier propuesta que nombre repositorios de terceros, que son todas. Esta receta existe
+porque este pase encontró **tres errores propios** que habrían llegado a un cliente: direcciones
+publicadas como muertas que están vivas, una licencia leída por la insignia que descartaba un
+framework usable, y un sucesor publicado como «plausible» que era demostrable.
+
+**Paso 1 — existencia, con el único canal que discrimina.**
+
+```sh
+git ls-remote https://github.com/OWNER/NAME HEAD        # SHA => existe; prompt de credenciales => no
+```
+
+Los otros cuatro canales **no son oráculos de existencia** y hay que dejar de usarlos como tales:
+`search/repositories` contesta desde un **índice** (`422` tanto para un nombre mudado como para uno
+inexistente), `gh api repos/{o}/{r}` desde la capa de **permisos** (`403` para todo lo de fuera de
+alcance: cero información), `github.com` desde el **proxy** (`403` para todo, **conocido-falso
+incluido**), y `raw` desde un **CDN** (sí sigue mudanzas, pero depende de rama y fichero).
+⚠️ **Y el control que lo hace interpretable: pasa primero un referente CONOCIDO-FALSO por los cinco.**
+Un control positivo dice que el canal funciona; **sólo un falso conocido dice qué significa su error.**
+
+**Paso 2 — si el índice da `422`, desambiguar.** `identidad.py:veredicto()` en
+`compose/code/p58-quien-cobra/`: `MUDADO` (existe por git + el nombre desnudo devuelve otro
+`full_name`), `NO_INDEXADO` (existe por git, sin sucesor), `INEXISTENTE` (ni por git).
+**Y si hay sucesor, se PRUEBA, no se supone:** `mismo_objeto(sha_viejo, sha_nuevo)` — mismo `HEAD`,
+mismo objeto git. Así se cerraron 16 de 16 este pase.
+
+**Paso 3 — rama por defecto ANTES del primer byte.**
+
+```sh
+gh api -X GET search/repositories -f q='repo:odoo/odoo' --jq '.items[0].default_branch'   # => 20.0
+```
+
+🔴 **No es `main`.** `raw.githubusercontent.com/odoo/odoo/main/LICENSE` devuelve **`404`**, y suponer
+`main` publica *«sin licencia»* sobre el ERP abierto más usado del mundo.
+
+**Paso 4 — familia de licencia en tres escalones, y se publica el escalón.** `licencia.py:familia()`
+devuelve `(familia, escalón, línea)`: **(1)** primera línea que **nombra** una familia —línea 4 en
+Odoo, **línea 59** en Twenty porque la excepción del art. 7 se imprime antes de la licencia que
+modifica—; **(2)** si ninguna nombra, la **cláusula de concesión** (`crewAIInc/crewAI` no nombra
+ninguna); **(3)** nunca un sondeo sobre el blob entero, que sigue contaminado por el propio articulado
+(GPL-3.0 §13 nombra a la AGPL). **Una familia hallada por concesión es evidencia más débil y se dice.**
+
+**Paso 5 — comprobar si la licencia cabe en un campo.** `expresable_en_un_campo_spdx()` → si es
+`False`, **la celda de la tabla lleva la partición escrita**, no una nota al pie:
+
+| Si el repo es… | …lo que hay que escribir en la propuesta |
+| --- | --- |
+| [`microsoft/autogen`](https://github.com/microsoft/autogen) | **el CÓDIGO es MIT** (`LICENSE-CODE`); la insignia dice `CC-BY-4.0` porque leyó la licencia de los **docs** |
+| [`Significant-Gravitas/AutoGPT`](https://github.com/Significant-Gravitas/AutoGPT) | 🔴 `autogpt_platform/` es **Polyform Shield**; sólo lo de fuera es MIT |
+| [`modelcontextprotocol/servers`](https://github.com/modelcontextprotocol/servers) | 🥇 **MIT y Apache-2.0 y CC-BY-4.0 a la vez**, repartidas **por procedencia de contribución** |
+| [`twentyhq/twenty`](https://github.com/twentyhq/twenty) | AGPL-3.0 **+ excepción del art. 7** (que es lo que lo hace usable) + ficheros `@license Enterprise` |
+| [`Arize-ai/phoenix`](https://github.com/Arize-ai/phoenix) · [`el1ght/aulite`](https://github.com/el1ght/aulite) | 🔴 **ELv2 / BUSL-1.1: *source-available*, NO abiertas.** Fuera del conjunto MIT/Apache/BSD |
+
+**Paso 6 — dirección de la mudanza × fecha del último push.** El clasificador del pase 57 lee la
+dirección; **esta receta exige leerla contra el push**.
+[`FoundationAgents/MetaGPT`](https://github.com/FoundationAgents/MetaGPT) se mudó a una fundación
+**y lleva 331 días sin push**: no es una graduación, es **un traspaso que no cuajó** — y con 71.786 ★
+sigue pareciendo sano en cualquier tabla.
+
+## Receta 178 — Consultar el articulado como grafo en vez de leerlo: la capa que contesta «quién», no «cuánto»
+
+**Cuándo.** Hace falta saber **qué actor tiene qué deber frente a quién** —representante, autoridad de
+vigilancia, autoridad notificante, custodio— y el texto corrido no se deja consultar así. Esta capa
+existe, es la que el sobre de este pase dio por inexistente, y **modela actores, no fórmulas**.
+
+**Cómo se cablea:**
+
+1. **Ontología formal, consultable con SPARQL.**
+   [`w3c-cg/dpv`](https://github.com/w3c-cg/dpv) (**W3C Software and Document License**, 88 ★, push
+   2026-12-09): `2.3/legal/eu/aiact/modules/roles-owl.omn` y `roles.n3` traen los roles del AI Act
+   como clases. Es lo que permite preguntar *«¿qué obligaciones cuelgan del rol X?»* sin releer nada.
+2. **Bóveda navegable, un fichero por actor.**
+   [`mcekikj/eu-ai-act-knowledge-graph`](https://github.com/mcekikj/eu-ai-act-knowledge-graph)
+   (**MIT**, pero 🔴 **con exclusión de ámbito en el propio fichero de licencia**): el MIT cubre
+   `tools/` y el contenido editorial generado; **NO cubre el texto del Reglamento reproducido en
+   `EU-AI-Act-Vault/`**, que es © Unión Europea bajo la política de reutilización de la Comisión.
+   ⇒ **Quien copie el *vault* no está copiando MIT**, y eso hay que decirlo antes de empaquetarlo.
+3. **Procedimiento y respuestas, con trazabilidad de discusión.**
+   [`orcwg/cra-hub`](https://github.com/orcwg/cra-hub) (**CC-BY-4.0**, 180 ★) para la CRA.
+4. **Mapeo entre regímenes.**
+   [`OWASP/DevSecOpsGuideline`](https://github.com/OWASP/DevSecOpsGuideline) (**CC-BY-SA-4.0**,
+   1.190 ★): `Regulatory-Mapping-CRA-NIS2-SSDF.md`. 🔴 **CC-BY-SA obliga a compartir igual**: sirve
+   para orientarse, **no** para incrustar en un entregable cerrado.
+
+🔴 **La advertencia de licencia que gobierna toda la receta: en esta capa la licencia dominante NO ES
+UNA LICENCIA DE SOFTWARE.** CC-BY, CC-BY-SA, W3C. Sirven para **citar y redistribuir texto**, no para
+incorporar código, y **`NOASSERTION` en la API no es un estado**: este pase lo partió en cinco leyendo
+bytes (CC-BY-4.0, CC-BY-SA-4.0, W3C, BUSL-1.1 y **MIT mal detectada**). La única Apache-2.0 del grupo
+es `ossf/wg-globalcyberpolicy`.
+
+🥇 **Y por qué esta capa es de mapas y no de calculadoras:** la ley `T388` de `energy` —*el software
+abierto de cumplimiento nace donde el deber obliga a producir un artefacto comprobable por un
+tercero*— se sostiene, y el artefacto es **la política del art. 24(1) CRA**. Una **multa** no obliga a
+producir artefacto alguno: se sufre, no se documenta. Por eso hay ontologías del **quién** y ninguna
+calculadora del **cuánto**.

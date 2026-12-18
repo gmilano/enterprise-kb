@@ -6,6 +6,61 @@ updated: 2026-12-18
 
 # 🏗️ Repos fundacionales — Enterprise
 
+> ## 🔄 Pase 58, 2026-12-18 — **la capa que contesta la Puerta 32 existe, es permisiva a medias, y NO es software: son MAPAS DE LA AUTORIDAD**
+>
+> El sobre de este pase predijo **cero** repositorios permisivos modelando el **procedimiento** de
+> vigilancia de mercado (frente a los que modelan la obligación). **Predicción falsificada**, y lo que
+> aparece en su lugar es una capa fundacional que esta KB no tenía censada: **ontologías y grafos del
+> articulado, donde la unidad no es la función sino el ACTOR.**
+>
+> | Repositorio | ★ | Licencia **por bytes** (insignia API) | Qué aporta a una propuesta |
+> |---|---|---|---|
+> | [`orcwg/cra-hub`](https://github.com/orcwg/cra-hub) | 180 | **CC-BY-4.0** (`NOASSERTION`) | 🥇 **el procedimiento de la CRA respuesta a respuesta**, cada una con `canonical-id`, estado (`✅ Approved` / `⚠️ Draft`) y los *issues* donde se discutió. Es lo más cercano a fuente citable que este plano ha tenido en 24 pases |
+> | [`ossf/wg-globalcyberpolicy`](https://github.com/ossf/wg-globalcyberpolicy) | 150 | **Apache-2.0** (Apache-2.0) | fichas de una página y **lista de comprobación de obligaciones del custodio** |
+> | [`w3c-cg/dpv`](https://github.com/w3c-cg/dpv) | 88 | **W3C Software and Document License 2023** (`NOASSERTION`) | 🥇 **ontología formal de los ROLES del AI Act** (`2.3/legal/eu/aiact/modules/roles-owl.omn`): autoridad de vigilancia, autoridad notificante, representante. Se puede **consultar con SPARQL** |
+> | [`mcekikj/eu-ai-act-knowledge-graph`](https://github.com/mcekikj/eu-ai-act-knowledge-graph) | 0 | **MIT con exclusión de ámbito** (`NOASSERTION`) | el articulado como bóveda, **un fichero por actor** (`06 Actors/Market surveillance authority.md`) |
+> | [`OWASP/DevSecOpsGuideline`](https://github.com/OWASP/DevSecOpsGuideline) | 1.190 | **CC-BY-SA-4.0** (`NOASSERTION`) | mapeo **CRA ↔ NIS2 ↔ SSDF** en una tabla |
+>
+> 🔴 **Y la advertencia de licencia que hay que leer ANTES de reutilizar nada de aquí: en esta capa la
+> licencia dominante NO ES UNA LICENCIA DE SOFTWARE.** CC-BY, CC-BY-SA, W3C. Sirven para **citar y
+> redistribuir texto**, no para incorporar código, y **CC-BY-SA obliga a compartir igual**. La única
+> Apache-2.0 del grupo es `ossf/wg-globalcyberpolicy`.
+>
+> 🥇 **`NOASSERTION` deja de ser un estado: este pase lo parte en CINCO leyendo bytes** —
+> **CC-BY-4.0**, **CC-BY-SA-4.0**, **W3C**, **BUSL-1.1** y **MIT mal detectada**. Cuatro de los cinco
+> repos de arriba llevan `NOASSERTION` y **ninguno de los cuatro significa lo mismo**.
+>
+> 🥇 **Y la ley `T388` de `energy` sobrevive al pase con el artefacto POR FIN NOMBRADO:** *el software
+> abierto de cumplimiento nace donde el deber obliga a producir un artefacto comprobable por un
+> tercero*, y el artefacto es **la política de ciberseguridad del art. 24(1) CRA, «documentada de
+> forma verificable»** — que el ORC WG traduce a algo entregable: **la política bajo control de
+> versiones en un repositorio público, con cada afirmación enlazada a su evidencia.** Por eso la capa
+> produce **mapas**, no calculadoras: modela **quién**, no **cuánto**.
+
+## 🧱 Fundacionales verificados hoy — 2026-12-18, pase 58
+
+> Existencia por `git ls-remote` (**41 de 41 vivas, 0 muertas**), estrellas y push por
+> `search/repositories`, **licencia por bytes sobre la rama por defecto MEDIDA**.
+
+| Repo | Licencia **por bytes** (insignia) | ★ | Último push | Papel en la pila de un *engagement* |
+| --- | --- | --- | --- | --- |
+| [`open-policy-agent/opa`](https://github.com/open-policy-agent/opa) | **Apache-2.0** (Apache-2.0) | 12.600 | 2026-12-18 | el motor de política donde se escribe *«qué puede hacer este agente»* como código evaluable |
+| [`osohq/oso`](https://github.com/osohq/oso) | **Apache-2.0** (Apache-2.0) | 3.478 | 2026-10-22 | autorización por relación; alternativa a OPA cuando el modelo es de permisos y no de admisión |
+| [`a2aproject/A2A`](https://github.com/a2aproject/A2A) | **Apache-2.0** (Apache-2.0) | 26.995 | 2026-12-16 | el protocolo agente-a-agente, ya bajo gobernanza de fundación |
+| [`modelcontextprotocol/servers`](https://github.com/modelcontextprotocol/servers) | 🥇 **MIT + Apache-2.0 + CC-BY-4.0, por PROCEDENCIA DE CONTRIBUCIÓN** (`NOASSERTION`) | 92.982 | 2026-12-18 | las implementaciones de referencia de MCP; **declarar la partición al cliente** |
+| [`open-telemetry/opentelemetry-python`](https://github.com/open-telemetry/opentelemetry-python) | **Apache-2.0** (Apache-2.0) | 2.759 | 2026-12-18 | la traza: sin esto no hay expediente que enseñar a una autoridad |
+| [`anchore/syft`](https://github.com/anchore/syft) | **Apache-2.0** (Apache-2.0) | 10.084 | 2026-12-18 | SBOM — el artefacto que la CRA convierte en obligación |
+| [`aquasecurity/trivy`](https://github.com/aquasecurity/trivy) | **Apache-2.0** (Apache-2.0) | 40.898 | 2026-12-17 | análisis de vulnerabilidades sobre ese SBOM |
+| [`cloudflare/pingora`](https://github.com/cloudflare/pingora) | **Apache-2.0** (Apache-2.0) | 28.422 | 2026-12-07 | proxy programable: el punto donde se interpone política a tráfico de agentes |
+| [`guardrails-ai/guardrails`](https://github.com/guardrails-ai/guardrails) | **Apache-2.0** (Apache-2.0) | 7.699 | 2026-12-15 | validación de esquema de entrada y salida |
+| [`NVIDIA-NeMo/Guardrails`](https://github.com/NVIDIA-NeMo/Guardrails) | 🥇 **Apache-2.0** (**`NOASSERTION`**) | 7.717 | 2026-12-17 | barandillas de diálogo; **nombre nuevo tras mudanza** |
+| [`trailofbits/semgrep-rules`](https://github.com/trailofbits/semgrep-rules) | **AGPL-3.0** (AGPL-3.0) | 557 | ⚠️ 2026-05-07 | reglas de análisis estático; **copyleft fuerte y en la franja de 6-12 meses** |
+
+🔴 **Lo que falta y se declara:** de los 11 fundacionales, **10 son Apache-2.0 o MIT y 1 es AGPL-3.0**,
+pero **ninguno modela el PROCEDIMIENTO** — eso sigue viviendo sólo en la capa documental de arriba, y
+**esa capa no se puede enlazar como código.** Es el hueco real de esta página y no se tapa con
+ninguna de estas filas.
+
 > ## 🔄 Pase 57, 2026-12-18 — **el corpus entero censado por licencia: 22,9 % de estas filas NO se pueden filtrar por la insignia**
 >
 > Las **1.444 direcciones distintas** de esta KB se pasaron por `search/repositories` en lotes de 20,
@@ -5327,7 +5382,7 @@ de uso de ese sustrato la fija la procedencia, no el acuerdo.
 | --- | --- | --- | --- | --- |
 | 🥇 Espejo con procedencia declarada | [`xerj-org/corpus-eurlex-core`](https://github.com/xerj-org/corpus-eurlex-core) | **`NOT_FOUND`** (8 nombres probados) — contenido = acto oficial de la UE | 0 | **EL ÚNICO DE OCHO QUE DECLARA SU VERSIÓN:** `CELEX:32024R1689`, *Source: EUR-Lex (Cellar XHTML, `eli-subdivision id="art_73"`)*, *fetched 2026-10-04*. Cinco actos nucleares (RGPD, AI Act, DSA, DMA, NIS2). **Es el ancla de cita de esta KB a partir de este pase.** |
 | 🔴 Espejo `FOUND_BUT_NOT_A_GRANT` | [`lexifina/european-union-law`](https://github.com/lexifina/european-union-law) | **`FOUND_BUT_NOT_A_GRANT`** 🔴 | 0 | El Derecho de la UE como historia de `git`. Byte a byte idéntico al anterior en el art. 73. **Tiene `LICENSE` y ese fichero no concede nada: declara PROCEDENCIA.** Citable por el contenido (acto oficial), **no vendorizable por la curación.** |
-| Espejo tipado | [`mcekikj/eu-ai-act-knowledge-graph`](https://github.com/mcekikj/eu-ai-act-knowledge-graph) | **MIT** (bytes; el campo decía `NOASSERTION`) | 0 | El único que declara **`duty_bearers` como DATO** en el frontmatter, no como prosa. Base directa de la matriz de legitimación. Su art. 73 lleva aparato propio, así que **no entra en la comparación de convergencia**: no es un espejo, es una edición. |
+| Espejo tipado | [`mcekikj/eu-ai-act-knowledge-graph`](https://github.com/mcekikj/eu-ai-act-knowledge-graph) | **MIT CON EXCLUSIÓN DE ÁMBITO** (bytes; el campo decía `NOASSERTION`) — cubre `tools/` y lo generado; **NO cubre el articulado reproducido en `EU-AI-Act-Vault/`** (© UE) | 0 | El único que declara **`duty_bearers` como DATO** en el frontmatter, no como prosa. Base directa de la matriz de legitimación. Su art. 73 lleva aparato propio, así que **no entra en la comparación de convergencia**: no es un espejo, es una edición. |
 | Espejo sin declarar (clase `UNDATED`) | [`AveryM-code/Shepard`](https://github.com/AveryM-code/Shepard) | **sin fichero de licencia** | 0 | Art. 73 **idéntico byte a byte** al ancla. 🔴 **Y sin `celex`, sin fuente, sin fecha: su obsolescencia sería INDETECTABLE.** Sirve como testigo de convergencia, **nunca como cita.** |
 | Espejo sin declarar (clase `UNDATED`) | [`nyelugo/LAB-Agents-that-speak-MCP-fluently`](https://github.com/nyelugo/LAB-Agents-that-speak-MCP-fluently) | **sin fichero de licencia** | 0 | Art. 73 idéntico al ancla **más un caption estructural pegado** (`SECTION 3 Enforcement`), que es por qué el normalizador tiene que recortar por anclaje y no por longitud. |
 | Espejo de segunda mano | [`msidhartha7/eu-ai-act`](https://github.com/msidhartha7/eu-ai-act) | **sin fichero de licencia** | 1 | 🟡 **Declara procedencia… a un AGREGADOR SECUNDARIO** (`artificialintelligenceact.eu`, `scraped_at: 2026-04-16`), no a EUR-Lex. Difiere del ancla en **2 bytes sobre 4.014**, los dos introducidos por su propio *scraper*. **Declarar la fuente no basta: hay que declarar una fuente PRIMARIA.** |

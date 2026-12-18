@@ -6,6 +6,73 @@ updated: 2026-12-18
 
 # 🎯 Agentes AI — Enterprise
 
+> ## 🔄 Pase 58, 2026-12-18 — **la columna «licencia» de esta tabla es insuficiente por construcción, y aquí se dice en qué filas**
+>
+> Este pase no añade un framework nuevo: **leyó por bytes la licencia de los que ya estaban** y
+> encontró que **seis de los repositorios más usados de esta industria no tienen UNA licencia, sino
+> un MAPA de licencias**. Una sola columna SPDX no puede expresarlos, así que desde hoy **la
+> partición va escrita en la celda**, no en una nota al pie.
+>
+> | Eje de partición | Fila afectada | Lo que la insignia SPDX esconde |
+> |---|---|---|
+> | **por DIRECTORIO** | `Significant-Gravitas/AutoGPT` | 🔴 `autogpt_platform/` es **Polyform Shield** (*source-available*); sólo lo de fuera es MIT |
+> | **por DIRECTORIO** | `microsoft/autogen` | 🥇 la insignia dice **`CC-BY-4.0`** porque escogió `LICENSE` (los docs); **`LICENSE-CODE` es MIT** |
+> | **por DIRECTORIO** | `langfuse/langfuse` | *«Portions of this software…»*, y el copyright es de **ClickHouse, Inc.** |
+> | **por MARCA DE FICHERO** | `twentyhq/twenty` | AGPL-3.0 **+ excepción del art. 7** + ficheros `/* @license Enterprise */` |
+> | **por PROCEDENCIA** | `modelcontextprotocol/servers` | 🥇 transición **MIT → Apache-2.0 consentida contribución a contribución**: es MIT **y** Apache-2.0 **y** CC-BY-4.0 a la vez |
+>
+> 🥇 **Y la regla para leerlas, corregida contra `travel` 77 y medida en 3 de 3 fallos de la línea 1:**
+> decide **la primera línea que NOMBRA una familia** (línea 4 en Odoo, **línea 59** en Twenty porque
+> la excepción del art. 7 se imprime antes de la licencia que modifica) y, **si ninguna nombra**, la
+> **cláusula de concesión** (`crewAIInc/crewAI` no nombra ninguna: sólo *«Permission is hereby
+> granted, free of charge»* lo identifica como MIT). Ejecutable en
+> `compose/code/p58-quien-cobra/licencia.py`, con el control negativo de la GPL-3.0 §13.
+>
+> 🔴 **Y la rama importa tanto como la línea: la rama por defecto de `odoo/odoo` es `20.0`, y
+> `/main/LICENSE` devuelve `404`.** Suponer `main` publica «sin licencia» sobre el ERP abierto más
+> usado del mundo.
+>
+> 🥇 **Dos filas CAMBIAN DE DIRECCIÓN este pase**, encontradas con el canal de identidad nuevo
+> (`git ls-remote`, que sigue la redirección de mudanza donde el índice devuelve `422`):
+> `geekan/MetaGPT` → [`FoundationAgents/MetaGPT`](https://github.com/FoundationAgents/MetaGPT)
+> (**fundación**) y `NVIDIA/NeMo-Guardrails` →
+> [`NVIDIA-NeMo/Guardrails`](https://github.com/NVIDIA-NeMo/Guardrails) (**reorganización del
+> patrocinador**). Ver `agents/trending.md`, pase 58.
+
+## ✅ Verificación fresca — 2026-12-18, pase 58 · canal `search/repositories` + **licencia leída por bytes**
+
+> Estas filas son **medición de hoy**. La columna de licencia dice **lo que dicen los bytes**, y
+> cuando la insignia de la API discrepa, **se escriben las dos**. Existencia comprobada con
+> `git ls-remote` (el único de los cinco canales que discrimina): **41 de 41 vivas, 0 muertas.**
+
+| Agente / framework | Repo | Licencia **por bytes** (insignia API) | ★ | Último push | Lectura para una propuesta |
+| --- | --- | --- | --- | --- | --- |
+| **OpenHands** — agente autónomo de ingeniería de software, autoalojable | [`OpenHands/OpenHands`](https://github.com/OpenHands/OpenHands) | **MIT** (MIT) · `LICENSE` 1.096 B, nombra en línea 1 | 95.800 | 2026-12-18 | ✅ **la base más limpia del conjunto**: permisiva sin partición y con push de hoy |
+| **CrewAI** — orquestación multiagente por roles y tareas | [`crewAIInc/crewAI`](https://github.com/crewAIInc/crewAI) | **MIT** (MIT) · 🥇 **ninguna línea nombra familia; decide la cláusula de concesión** | 62.006 | 2026-12-18 | ✅ permisiva, **pero el fichero no se puede clasificar por su título**: hay producto comercial encima del núcleo abierto |
+| **LangGraph** — grafos de agentes con estado duradero | [`langchain-ai/langgraph`](https://github.com/langchain-ai/langgraph) | **MIT** (MIT) | 46.475 | 2026-12-18 | ✅ el más usado cuando hace falta **control explícito del estado** y reanudación |
+| **AutoGen** — conversación multiagente (Python y .NET) | [`microsoft/autogen`](https://github.com/microsoft/autogen) | 🥇 **MIT para el CÓDIGO** (`LICENSE-CODE`, 1.141 B) · **CC-BY-4.0 para los docs** (`LICENSE`, 18.650 B) · insignia: **`CC-BY-4.0`** | 62.007 | 2026-11-12 | 🥇 **NO descartar por la insignia: el código es MIT.** La insignia escogió la licencia documental |
+| **Microsoft Agent Framework** — sucesor de producción de AutoGen/Semantic Kernel | [`microsoft/agent-framework`](https://github.com/microsoft/agent-framework) | **MIT** (MIT) | 409 | 2026-12-18 | ⚠️ **joven (409 ★)** pero es la vía declarada de Microsoft a producción; push diario |
+| **AutoGPT** — el agente autónomo original + plataforma | [`Significant-Gravitas/AutoGPT`](https://github.com/Significant-Gravitas/AutoGPT) | 🔴 **DOS: `autogpt_platform/` = Polyform Shield · resto = MIT** (insignia `NOASSERTION`) | **188.591** | 2026-12-18 | 🔴 **el nº 1 por estrellas y su PLATAFORMA no es software libre.** Sólo el agente original es MIT |
+| **Gemini CLI** — agente de terminal de Google | [`google-gemini/gemini-cli`](https://github.com/google-gemini/gemini-cli) | **Apache-2.0** (Apache-2.0) | 110.049 | 2026-12-18 | ✅ permisiva y con patente; atado al proveedor de modelo |
+| **MetaGPT** — compañía de software simulada por roles | [`FoundationAgents/MetaGPT`](https://github.com/FoundationAgents/MetaGPT) | **MIT** (MIT) | 71.786 | 🔴 **2026-01-21** | 🔴 **331 días sin push Y mudado a una fundación.** Parece vivo en cualquier tabla; **no lo está** |
+| **DeerFlow** — harness multiagente de investigación (ByteDance) | [`bytedance/deer-flow`](https://github.com/bytedance/deer-flow) | **MIT** (MIT) | 86.597 | 2026-12-18 | ✅ permisiva, APAC, muy activo |
+| **OpenAI Agents SDK (Python)** | [`openai/openai-agents-python`](https://github.com/openai/openai-agents-python) | **MIT** (MIT) | 31.340 | 2026-12-18 | ✅ el más simple de auditar; atado al proveedor |
+| **LlamaIndex** — ingesta y recuperación para agentes | [`run-llama/llama_index`](https://github.com/run-llama/llama_index) | **MIT** (MIT) | 53.289 | 2026-12-17 | ✅ la capa de datos por defecto del conjunto |
+| **MCP servers** — implementaciones de referencia del protocolo | [`modelcontextprotocol/servers`](https://github.com/modelcontextprotocol/servers) | 🥇 **EN TRANSICIÓN: Apache-2.0 (nuevo y consentido) + MIT (sin consentir) + CC-BY-4.0 (docs)** (insignia `NOASSERTION`) | **92.982** | 2026-12-18 | 🥇 **no es un valor, es un mapa por contribución.** Para un cliente que exige SPDX único, **esto hay que declararlo** |
+| **A2A** — protocolo agente-a-agente | [`a2aproject/A2A`](https://github.com/a2aproject/A2A) | **Apache-2.0** (Apache-2.0) | 26.995 | 2026-12-16 | ✅ gobernanza de fundación, permisiva |
+| **NeMo Guardrails** — barandillas programables de diálogo | [`NVIDIA-NeMo/Guardrails`](https://github.com/NVIDIA-NeMo/Guardrails) | 🥇 **Apache-2.0 por bytes** (insignia **`NOASSERTION`**) · `LICENSE.md` 654 B, nombra en línea 4 | 7.717 | 2026-12-17 | 🥇 **la insignia la descarta por error: es permisiva y usable.** Nombre nuevo tras mudanza |
+| **Guardrails AI** — validadores de entrada/salida | [`guardrails-ai/guardrails`](https://github.com/guardrails-ai/guardrails) | **Apache-2.0** (Apache-2.0) | 7.699 | 2026-12-15 | ✅ complementa a NeMo: valida esquema, no diálogo |
+| **Langfuse** — trazas y evaluación de agentes | [`langfuse/langfuse`](https://github.com/langfuse/langfuse) | 🔴 **particionada: «Portions of this software…»** · copyright **ClickHouse, Inc.** (insignia `NOASSERTION`) | 38.779 | 2026-12-18 | 🔴 **leer qué porción antes de autoalojar**, y saber que el proyecto cambió de dueño corporativo |
+| **Phoenix** — observabilidad de LLM y agentes (Arize) | [`Arize-ai/phoenix`](https://github.com/Arize-ai/phoenix) | 🔴 **Elastic License 2.0** (insignia `NOASSERTION`) | 12.709 | 2026-12-18 | 🔴 ***source-available*, NO abierta.** Fuera del conjunto MIT/Apache/BSD |
+| **LLM Guard** — saneado de prompts y salidas | [`protectai/llm-guard`](https://github.com/protectai/llm-guard) | **MIT** (MIT) | 3.229 | 2026-07-08 | ⚠️ permisiva; **en el borde de la franja de 6 meses**, vigilar |
+
+🔴 **Lo que esta tabla NO dice, y se escribe porque un hueco declarado es información:** ninguna de
+estas 18 filas está **ubicada por geografía de dueño** — `gh api repos/{o}/{r}` sigue devolviendo
+`403` fuera de `gmilano/*` (**12.ª vez consecutiva**) y **no se infiere país del sufijo del handle**.
+Lo único ubicable con evidencia es la **procedencia declarada del patrocinador** (`bytedance` →
+APAC, `microsoft`/`google-gemini`/`openai`/`NVIDIA-NeMo` → North America), y eso **no es la
+geografía del repositorio**.
+
 > ## 🔄 Pase 57, 2026-12-18 — **las filas no cambian de agente: cambian de DUEÑO, y la dirección del cambio es un indicador de salud del proyecto**
 >
 > Este pase no añade un framework nuevo: **reauditó las 1.444 direcciones distintas de esta KB** y
@@ -2951,7 +3018,7 @@ la ley, no en la lectura.
 | edgartools | [`dgunning/edgartools`](https://github.com/dgunning/edgartools) | **MIT** | 2.969 | 🥇 **El ÚNICO de seis repos EDGAR censados que modela la legitimación y no sólo la descarga:** `filer` ×809, `8-K/A` ×46, **`8-K12B` ×15**, **`power of attorney` ×18**. Es el único que sabe que el formulario de SUCESIÓN existe. No presenta: lee. |
 | eu-ai-act-mcp | [`lexbeam-software/eu-ai-act-mcp`](https://github.com/lexbeam-software/eu-ai-act-mcp) | **MIT** | 4 | Servidor MCP con herramientas deterministas sobre el articulado del AI Act; sirve el texto a un agente sin que el agente lo alucine. **No modela el mandato del art. 22** — ningún repo censado lo hace. |
 | eu-ai-act-toolkit | [`AbdelStark/eu-ai-act-toolkit`](https://github.com/AbdelStark/eu-ai-act-toolkit) | **MIT** | 8 | Clasificación de riesgo y cumplimiento del AI Act. Útil como esqueleto de clasificación; **la capa de quién presenta está ausente**, que es precisamente el hueco de esta Puerta. |
-| EU AI Act Knowledge Graph | [`mcekikj/eu-ai-act-knowledge-graph`](https://github.com/mcekikj/eu-ai-act-knowledge-graph) | **MIT** (bytes; GitHub reportaba `NOASSERTION`) | 0 | El articulado como grafo navegable con `duty_bearers` **tipados en el frontmatter** — el único del censo que declara el sujeto obligado como DATO y no como prosa. Base natural para la matriz de legitimación. |
+| EU AI Act Knowledge Graph | [`mcekikj/eu-ai-act-knowledge-graph`](https://github.com/mcekikj/eu-ai-act-knowledge-graph) | **MIT CON EXCLUSIÓN DE ÁMBITO** (bytes; `NOASSERTION`) — el MIT cubre `tools/` y el contenido editorial generado; **NO cubre el texto del Reglamento reproducido en `EU-AI-Act-Vault/`** (© UE, política de reutilización) | 0 | El articulado como grafo navegable con `duty_bearers` **tipados en el frontmatter** — el único del censo que declara el sujeto obligado como DATO y no como prosa. Base natural para la matriz de legitimación. |
 | VerifyWise | [`verifywise-ai/verifywise`](https://github.com/verifywise-ai/verifywise) | `NOASSERTION` (campo) 🔴 | 382 | Plataforma de gobierno de IA y evaluaciones con seguimiento de controles del AI Act. **La licencia decide la arquitectura: va DEBAJO por API, nunca enlazada**, hasta resolver los bytes. |
 | awesome-eu-ai-act | [`morganrcu/awesome-eu-ai-act`](https://github.com/morganrcu/awesome-eu-ai-act) | **sin fichero de licencia** | 34 | Índice curado de herramientas y estándares del AI Act. Sirve como mapa de entrada al plano; **no es sustrato**, y sin concesión no se vendoriza. |
 

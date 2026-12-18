@@ -8,7 +8,92 @@ updated: 2026-12-18
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-18 — quincuagesimoséptimo pase (latest) — **el censo de licencias de la KB entera: 1.395 repos, 62,9 % permisivos, 13,0 % copyleft y 🔴 22,9 % SIN LICENCIA LEGIBLE POR MÁQUINA. Y el `422` resuelto: no era un hueco del índice, eran MUDANZAS, con el control negativo que lo prueba en una línea**
+## 2026-12-18 — quincuagesimoctavo pase (latest) — **el `422` por fin desambiguado: `git ls-remote` separa «mudado» de «no existe», prueba 16 de 16 identidades por SHA y refuta TRES de las siete «direcciones muertas» que esta KB publicó el pase pasado**
+
+**Lo que cambia en la forma de medir este fichero.** El pase 57 corrigió nueve pases de «no indexado»
+y los convirtió en «mudanzas». Este pase corrige **la corrección**: el `422` de
+`search/repositories` **no distingue un nombre mudado de un nombre inexistente**, y por eso hacía
+falta un quinto canal. Lo hay, y es el protocolo git.
+
+### 🧪 Los cinco canales contra un referente CONOCIDO-FALSO, que es lo que los hace interpretables
+
+Referente fijado **en el sobre, antes de medir**: `gmilano/esto-no-existe-pase58`.
+
+| Canal | Contesta desde | Conocido-falso | Nombre **mudado** | Repo vivo | ¿Informa? |
+| --- | --- | --- | --- | --- | --- |
+| `search/repositories` `repo:o/n` | un **índice** | `422` | `422` | `1` | ⚠️ **ambiguo** |
+| `gh api repos/{o}/{r}` | capa de **permisos** | `403` | `403` | `403` | 🔴 **nada** |
+| `github.com` (HTML) | el **proxy** | `403` | `403` | `403` | 🔴 **nada** |
+| `raw.githubusercontent.com` | un **CDN** | `404` | **`200`** | `200` | ✅ sí |
+| **`git ls-remote`** | **el repositorio** | prompt de credenciales | **SHA** | SHA | ✅ **sí** |
+
+🔴 **`C7` del sobre del pase 57 FALSIFICADA, y por el control:** predijo que `github.com` *«volvería a
+devolver un 200 fabricado por el proxy»*. Devuelve **`403` para todo**, el conocido-falso incluido.
+Un `403` uniforme **no es un 200 fabricado**: es **ausencia total de señal**. Sin el falso conocido,
+esa ausencia se publica como hallazgo — que es exactamente lo que pasó.
+
+### 🔴 `2057-G1` CORREGIDO: tres de las siete existen
+
+| Dirección publicada como muerta | `git ls-remote` | `raw` README | Veredicto corregido |
+| --- | --- | --- | --- |
+| [`italia/eudi-wallet-it-docs`](https://github.com/italia/eudi-wallet-it-docs) | **`8440b8db`** | `200` | 🥇 **EXISTE, no indexado** (ni por nombre desnudo) |
+| [`joychin/tender-writing-suite`](https://github.com/joychin/tender-writing-suite) | **`41bd2f71`** | `200` | 🥇 **EXISTE, no indexado** |
+| [`skupriienko/cra-csaf-openvex-linter`](https://github.com/skupriienko/cra-csaf-openvex-linter) | **`70d0de05`** | `200` | 🥇 **EXISTE, no indexado** |
+| `enterprise-dna-os/carbon-accounting-for-claude-code` | — | — | no existe, **confirmado en 5 canales** |
+| `gan-jun-jpg/pillar-two-tool` | — | — | no existe, confirmado en 5 canales |
+| `zovo-one/mcp-maintenance-log` | — | — | no existe, confirmado en 5 canales |
+| `arid-carrotpudding634/freequick-suite` | — | — | no existe, confirmado en 5 canales |
+
+🥇 **La ley: «no indexado» y «no existe» son afirmaciones DISTINTAS y sólo el protocolo git sostiene
+la segunda.** Los cuatro ceros que sobreviven se publican **con el canal nombrado al lado**, que es
+la única forma correcta de publicar un cero. **`italia/eudi-wallet-it-docs` es, además, de un
+organismo público italiano: una dirección que esta KB dio por muerta y que es EMEA, institucional y
+está viva.**
+
+### 🧬 Las dos mudanzas NUEVAS de este pase
+
+| Nombre antiguo | Sucesor | ★ | Licencia **por bytes** | Dirección | Señal |
+| --- | --- | --- | --- | --- | --- |
+| `geekan/MetaGPT` | [`FoundationAgents/MetaGPT`](https://github.com/FoundationAgents/MetaGPT) | 71.786 | MIT | **fundación** | 🔴 **y 331 días sin push**: la mudanza NO cuajó |
+| `NVIDIA/NeMo-Guardrails` | [`NVIDIA-NeMo/Guardrails`](https://github.com/NVIDIA-NeMo/Guardrails) | 7.717 | **Apache-2.0** (insignia `NOASSERTION`) | **reorganización del patrocinador** | ✅ push 2026-12-17 |
+
+🥇 **Y la combinación es información nueva que el clasificador del pase 57 no leía: dirección de la
+mudanza × fecha del último push.** Una mudanza a fundación **con** push reciente es graduación; **sin**
+push reciente es **un traspaso que no cuajó**, que es peor que no haberse mudado, porque la tabla
+sigue pareciendo sana. MetaGPT es el primer caso medido de las dos cosas a la vez.
+
+### 📊 La franja de 6-12 meses (nominación nº 5 del pase 57)
+
+Sobre **las 39 direcciones verificadas por ESTE pase** — alcance declarado: **no** son las 1.444 de
+la KB, y este conjunto está **sesgado hacia lo vivo** por proceder de material *trending* de hoy, así
+que **no es comparable** con el 16,2 % / 9,2 % del censo completo del pase 57.
+
+**`n = 39` · ≤ 6 meses: **36** · 🔴 franja **6-12 meses: 3 (7,7 %)** · > 12 meses: **0 (0,0 %)**
+
+`FoundationAgents/MetaGPT` (331 d) · `trailofbits/semgrep-rules` (225 d) · `el1ght/aulite` (187 d).
+
+### 🔬 Y la avería del instrumento propio, declarada
+
+La sonda `NOT <supercadena>` que la **nominación nº 3 del pase 55** impuso a toda cifra entrecomillada
+**no mide lo que dice cuando la supercadena se forma con un NÚMERO**. Medido:
+
+| Sonda | `total_count` |
+| --- | --- |
+| `"Article 70"` | 321.536 |
+| `"Article 70" NOT "Article 700"` | 45.376 |
+| 🔴 `"Article 700"` **sola** | **265.728** |
+| 🔴 `"Article 7"` (la subcadena) | **943.104** |
+
+🥇 **Cifras incompatibles con un recuento de frase. En este índice `"Article 700"` NO es una
+supercadena de `"Article 70"`: es otro token.** El desplome de 321.536 → 45.376 **no midió
+contaminación; midió cuántos documentos contienen el token `700`.** Es la ley de `media` 124 —*no hay
+operador de frase*— reapareciendo **dentro de la reparación que esta KB creía tener**. ⇒ La sonda
+sigue siendo obligatoria para supercadenas **léxicas**; para las **numéricas no vale**, y hay que
+medir la cabeza a mano.
+
+---
+
+## 2026-12-18 — quincuagesimoséptimo pase — **el censo de licencias de la KB entera: 1.395 repos, 62,9 % permisivos, 13,0 % copyleft y 🔴 22,9 % SIN LICENCIA LEGIBLE POR MÁQUINA. Y el `422` resuelto: no era un hueco del índice, eran MUDANZAS, con el control negativo que lo prueba en una línea**
 
 **`2057-R1` — LA REAUDITORÍA, Y ESTA VEZ CON UN CANAL QUE DISCRIMINA.** La nominación nº 2 del pase
 56 ordenaba *«reaudita las 32 indeterminadas con un canal que discrimine, o declara que no existe»*.

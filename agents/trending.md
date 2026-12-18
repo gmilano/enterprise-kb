@@ -8,7 +8,333 @@ updated: 2026-12-18
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-18 — quincuagesimoséptimo pase (latest) — **Puerta 31: ¿quién paga el asiento falso? — la multa EXISTE, está numerada (15 M € / 3 %, art. 99(4)(b)) y está PROCESALMENTE HUÉRFANA, porque el único domicilio en la Unión por el que se puede ejecutar ES PRECISAMENTE EL QUE LA INFRACCIÓN HACE DESAPARECER. Más: la CRA EXIME DE MULTA AL CUSTODIO DE SOFTWARE ABIERTO, y nueve pases de «hueco del índice» resultan ser DOS MUDANZAS que el índice sabía contestar**
+## 2026-12-18 — quincuagesimoctavo pase (latest) — **Puerta 32: ¿quién cobra? — la CRA EXIME DE MULTA AL CUSTODIO DE SOFTWARE ABIERTO Y EN EL MISMO REGLAMENTO OBLIGA A LA AUTORIDAD A DARLE ÓRDENES, así que la exención no es del PROCEDIMIENTO sino sólo del DINERO. Más: el oráculo de existencia de GitHub que a esta KB le faltaba desde el pase 49 resulta ser `git ls-remote`, y con él se prueban 16 de 16 identidades y se refutan 3 de 7 «direcciones muertas» propias. Y la licencia deja de ser un valor del repositorio para ser una FUNCIÓN DEL CAMINO, en TRES ejes medidos**
+
+**La puerta.** El pase 57 encontró la cifra (15 M € / 3 %, art. 99(4)(b)) y descubrió que **falta el
+buzón**. La **Puerta 32**, nominación nº 1 del pase 57, pregunta lo que convierte *«te pueden multar
+con 15 M»* en *«te han multado N veces»*: **¿quién cobra, con qué procedimiento, y cuánto vale N?**
+
+---
+
+### 🥇🥇🥇 HALLAZGO 1 — LA EXENCIÓN DEL CUSTODIO ES DE DINERO, NO DE PROCEDIMIENTO, Y ESTO CORRIGE AL PASE 57
+
+El pase 57 publicó *«la CRA EXIME DE MULTA AL CUSTODIO DE SOFTWARE ABIERTO»*. Es cierto **y está
+incompleto de una manera que invierte la lectura para un cliente.** Leído este pase por bytes sobre
+[`orcwg/cra-hub`](https://github.com/orcwg/cra-hub) —el *hub* del ORC WG, con cada respuesta
+sellada con su `canonical-id` y sus *issues* de origen— los **tres** preceptos que forman la regla,
+y sólo juntos dicen lo que pasa:
+
+| Precepto | Qué dice, literal | Efecto sobre el custodio |
+| --- | --- | --- |
+| **CRA art. 64(10)(b)** | las multas administrativas *«shall not apply to […] any infringement of this Regulation by open-source software stewards»* | 🥇 **no hay multa** |
+| **CRA art. 52(3)** | la autoridad *«shall require the open-source software steward to ensure that all appropriate corrective actions are taken»* | 🔴 **la autoridad SIGUE OBLIGADA a ordenarle medidas** |
+| **CRA recital 120** | los Estados no impondrán *«other kinds of penalties with pecuniary character»* a los custodios | la exención no se puede rodear por la vía nacional |
+
+🥇 **La consecuencia operativa, y es la respuesta a la Puerta 32: el instrumento de ejecución contra
+el software abierto NO es la multa, es la ORDEN DE MEDIDA CORRECTORA.** Un estudio que lea sólo el
+art. 64(10)(b) concluye *«al software abierto no le pasa nada»* y se equivoca en lo único que
+importa: **no se paga, pero se obedece.** Y el art. 24(1) nombra el artefacto que hay que tener
+listo —una política de ciberseguridad *«put in place and document in a verifiable manner»*—, que el
+ORC WG traduce a algo que un estudio puede entregar: **la política bajo control de versiones en un
+repositorio público, con cada afirmación enlazada a su evidencia.**
+
+🔴 **Y el alcance de la exención, declarado: `2057-G5` queda CERRADO en cuanto a consecuencias
+(64(10)(b) + 52(3) + recital 120) y SIGUE ABIERTO en cuanto a la definición de *steward*** — qué
+proyecto cuenta como custodio no se ha leído en su definición, sólo sus deberes.
+
+---
+
+### 🥇🥇🥇 HALLAZGO 2 — EL ORÁCULO DE EXISTENCIA QUE FALTABA DESDE EL PASE 49, Y LOS TRES ERRORES PROPIOS QUE DESTAPA
+
+Esta KB lleva nueve pases publicando *«el repositorio no está indexado»* y *«la dirección no
+resuelve»* como si fueran la misma frase. **Son dos frases distintas y ninguno de sus cuatro canales
+podía separarlas.** El quinto canal sí: **`git ls-remote`, que pregunta al repositorio en vez de a
+un índice, a una capa de permisos, a un proxy o a un CDN** — y **sigue la redirección de mudanza**.
+
+La disciplina que lo hace interpretable es la **nominación nº 2 del pase 57**, pagada aquí en su
+forma más literal: el referente **conocido-falso** `gmilano/esto-no-existe-pase58` se pasó por los
+**cinco** canales **antes** de interpretar ningún error.
+
+| Canal | Contesta desde | Conocido-falso | Nombre **mudado** | ¿Informa? |
+| --- | --- | --- | --- | --- |
+| `search/repositories` `repo:o/n` | un **índice** | `422` | `422` | ⚠️ **ambiguo: los dos casos son el mismo código** |
+| `gh api repos/{o}/{r}` | la capa de **permisos** | `403` | `403` | 🔴 **nada** |
+| `github.com` (HTML, por el proxy) | el **proxy** | `403` | `403` | 🔴 **nada** |
+| `raw.githubusercontent.com` | un **CDN** | `404` | **`200`** | ✅ sí (con rama y fichero) |
+| **`git ls-remote`** | **el repositorio** | prompt de credenciales | **SHA de `HEAD`** | ✅ **sí** |
+
+🔴 **Error propio nº 1, y es del pase 57: `C7` predijo que `github.com` «volvería a devolver un 200
+fabricado por el proxy». FALSO. Devuelve `403` para TODO, incluido el conocido-falso.** Un `403`
+uniforme no es un `200` fabricado: es **ausencia total de señal**, y sólo el control con falso
+conocido lo distingue de un hallazgo.
+
+🔴 **Error propio nº 2: `raw.githubusercontent.com` SÍ seguía las mudanzas todo el tiempo.** El
+`README` de `All-Hands-AI/OpenHands` —el nombre que el pase 57 dio por muerto— devuelve **`200`**. El
+pase 57 nunca sondeó el nombre viejo en ese canal; midió con el que no sirve y publicó el resultado.
+
+🔴 **Error propio nº 3, el más caro: de las SIETE direcciones de `2057-G1` publicadas como «cero
+resultados incluso por nombre desnudo», TRES EXISTEN.**
+
+| Dirección de `2057-G1` | `git ls-remote` | Veredicto corregido |
+| --- | --- | --- |
+| [`italia/eudi-wallet-it-docs`](https://github.com/italia/eudi-wallet-it-docs) | **`8440b8db`** | 🥇 **EXISTE** — no indexado ni por nombre desnudo |
+| [`joychin/tender-writing-suite`](https://github.com/joychin/tender-writing-suite) | **`41bd2f71`** | 🥇 **EXISTE** — no indexado |
+| [`skupriienko/cra-csaf-openvex-linter`](https://github.com/skupriienko/cra-csaf-openvex-linter) | **`70d0de05`** | 🥇 **EXISTE** — no indexado |
+| `enterprise-dna-os/carbon-accounting-for-claude-code` | — | no existe (confirmado en 5 canales) |
+| `gan-jun-jpg/pillar-two-tool` | — | no existe (confirmado en 5 canales) |
+| `zovo-one/mcp-maintenance-log` | — | no existe (confirmado en 5 canales) |
+| `arid-carrotpudding634/freequick-suite` | — | no existe (confirmado en 5 canales) |
+
+🥇 **La ley, y es barata de aplicar: «no indexado» y «no existe» son afirmaciones DISTINTAS, y la
+segunda sólo la puede sostener el protocolo git. Esta KB publicó la segunda nueve pases seguidos con
+evidencia de la primera.** Los cuatro ceros que sobreviven sobreviven **con el canal nombrado al
+lado**, que es la forma correcta de publicar un cero.
+
+---
+
+### 🥇🥇🥇 HALLAZGO 3 — `2057-G2` CERRADO POR PRUEBA: 16 DE 16 SON EL MISMO OBJETO, Y LA PREDICCIÓN PROPIA CAE
+
+`P8` del sobre predijo que **al menos 1 de los 12 sucesores plausibles NO sería el mismo proyecto**, y
+nominó `mindsdb/mindsdb` → `mindsdb/mindshub` como el caso que más probablemente fallaba. **FALSA, y
+falsa con prueba de bytes:** el `HEAD` del nombre viejo y el del candidato **coinciden en los 16
+pares**, MindsDB incluido (`3f7d3c69`). Un *rename* dentro de GitHub **conserva el objeto git y la
+redirección**, de modo que el mecanismo `M8` («un cambio de nombre no promete nada») también cae.
+
+| Nombre antiguo | Sucesor | `HEAD` viejo | `HEAD` nuevo | Veredicto |
+| --- | --- | --- | --- | --- |
+| `All-Hands-AI/OpenHands` | [`OpenHands/OpenHands`](https://github.com/OpenHands/OpenHands) | `2ffc889e` | `2ffc889e` | ✅ **mismo objeto, PROBADO** |
+| `google/gvisor` | `gvisor/gvisor` | `5cc7bd67` | `5cc7bd67` | ✅ probado |
+| `huggingface/safetensors` | `safetensors/safetensors` | `e688fc37` | `e688fc37` | ✅ probado |
+| `CycloneDX/cdxgen` | `cdxgen/cdxgen` | `5397c575` | `5397c575` | ✅ probado |
+| `ossf/gemara` | `gemaraproj/gemara` | `c6f00e72` | `c6f00e72` | ✅ probado |
+| `robusta-dev/holmesgpt` | `HolmesGPT/holmesgpt` | `65a9a5d7` | `65a9a5d7` | ✅ probado |
+| `nexb/scancode-toolkit` | `aboutcode-org/scancode-toolkit` | `3c4fddd0` | `3c4fddd0` | ✅ probado |
+| `openwallet-foundation/credo-ts` | `digital-credential-frameworks/credo-ts` | `bd2e3e64` | `bd2e3e64` | ✅ probado |
+| `rhasspy/wyoming` | `OHF-Voice/wyoming` | `a0494c81` | `a0494c81` | ✅ probado |
+| `ibm/assetopsbench` | `ibm-foundation/AssetOpsBench` | `b63a5bc2` | `b63a5bc2` | ✅ probado |
+| `common-fate/granted` | `fwdcloudsec/granted` | `9b5e870d` | `9b5e870d` | ✅ probado |
+| `Mozilla-Ocho/llamafile` | `mozilla-ai/llamafile` | `2120a198` | `2120a198` | ✅ probado |
+| `grafana/oncall` | `grafana-cold-storage/oncall` | `af0fbd40` | `af0fbd40` | ✅ probado |
+| `ever-co/ever-gauzy` | `ever-co/gauzy` | `14100650` | `14100650` | ✅ probado |
+| `ever-co/ever-traduora` | `ever-co/traduora` | `70e86b5a` | `70e86b5a` | ✅ probado |
+| `mindsdb/mindsdb` | `mindsdb/mindshub` | **`3f7d3c69`** | **`3f7d3c69`** | 🥇 ✅ **el caso nominado como fallo: probado IDÉNTICO** |
+
+🥇 **Y el pase encuentra DOS mudanzas nuevas con el mismo canal**, las dos en repos que esta KB cita
+desde hace pases:
+
+| Nombre antiguo | Sucesor | ★ | Licencia (bytes) | Dirección (clasificador del pase 57) |
+| --- | --- | --- | --- | --- |
+| `geekan/MetaGPT` | [`FoundationAgents/MetaGPT`](https://github.com/FoundationAgents/MetaGPT) | **71.786** | MIT | **fundación** — transferencia de gobernanza |
+| `NVIDIA/NeMo-Guardrails` | [`NVIDIA-NeMo/Guardrails`](https://github.com/NVIDIA-NeMo/Guardrails) | **7.717** | **Apache-2.0** *(insignia: `NOASSERTION`)* | **reorganización del patrocinador** |
+
+---
+
+### 🥇🥇🥇 HALLAZGO 4 — LA LICENCIA NO ES UN VALOR DEL REPOSITORIO: ES UNA FUNCIÓN DEL CAMINO, EN TRES EJES
+
+Cinco de los repositorios más usados de esta industria **no tienen una licencia**. Tienen un **mapa**
+de licencias, y los tres ejes por los que lo particionan están medidos por bytes este pase:
+
+| Eje | Repositorio | Cómo se parte | Lo que un estudio necesita saber |
+| --- | --- | --- | --- |
+| **por DIRECTORIO** | [`Significant-Gravitas/AutoGPT`](https://github.com/Significant-Gravitas/AutoGPT) · **188.591 ★**, el nº 1 de casi toda lista de «mejores agentes» | *«Everything inside the `autogpt_platform` folder is under the Polyform Shield License»*; **todo lo demás, MIT** | 🔴 **la PLATAFORMA —la parte que se usa en producción— NO es software libre** |
+| **por DIRECTORIO** | [`microsoft/autogen`](https://github.com/microsoft/autogen) · 62.007 ★ | `LICENSE` = **CC-BY-4.0** (18.650 B) · `LICENSE-CODE` = **MIT** (1.141 B) | 🥇 **la insignia SPDX de la API dice `CC-BY-4.0`: escogió la licencia del DOCUMENTO y escondió la del CÓDIGO.** Un estudio que lea la insignia descarta AutoGen por error — **el código es MIT** |
+| **por DIRECTORIO** | [`langfuse/langfuse`](https://github.com/langfuse/langfuse) · 38.779 ★ | *«Portions of this software are licensed as follows»* | 🔴 Y el titular del copyright es **`ClickHouse, Inc.`**: **el fichero de licencia es un sensor de ADQUISICIÓN** |
+| **por DIRECTORIO** | [`mcekikj/eu-ai-act-knowledge-graph`](https://github.com/mcekikj/eu-ai-act-knowledge-graph) | MIT cubre `tools/`; **NO** cubre el texto del Reglamento reproducido en `EU-AI-Act-Vault/` (© Unión Europea, política de reutilización) | quien copie el *vault* **no está copiando MIT** |
+| **por MARCA DE FICHERO** | [`twentyhq/twenty`](https://github.com/twentyhq/twenty) · 62.378 ★ | AGPL-3.0 **+ excepción del art. 7** («Twenty Application Exception») **+ ficheros marcados `/* @license Enterprise */`** | la excepción es lo que lo hace **usable**; los ficheros marcados, lo que no |
+| **por PROCEDENCIA DE LA CONTRIBUCIÓN** | [`modelcontextprotocol/servers`](https://github.com/modelcontextprotocol/servers) · **92.982 ★** | 🥇 *«undergoing a licensing transition from the MIT License to the Apache License 2.0»*: Apache-2.0 **para lo nuevo y para lo relicenciado con consentimiento**, **MIT para lo de autores que aún no lo han dado**, CC-BY-4.0 para documentación | **el repositorio es MIT y Apache-2.0 y CC-BY-4.0 A LA VEZ**, y el reparto no es ni siquiera por ruta: es **por quién escribió cada línea y si contestó** |
+
+🔴 **La consecuencia que esta KB se aplica a sí misma: un único campo SPDX por repositorio NO PUEDE
+expresar estos seis repos, y toda tabla con una sola columna de licencia por fila —las de esta KB
+incluidas— es LOSSY POR CONSTRUCCIÓN.** Desde este pase las filas afectadas llevan la partición
+escrita en la propia celda, no en una nota al pie. `expresable_en_un_campo_spdx()` lo decide en
+`compose/code/p58-quien-cobra/licencia.py`.
+
+---
+
+### 🥇🥇 HALLAZGO 5 — LA REGLA DE FAMILIA DE `travel` 77 SE CORRIGE: NO ES LA LÍNEA 1, Y HAY UN TERCER ESCALÓN
+
+`travel` 77 cerró, con razón, que un sondeo de subcadena sobre el blob entero está contaminado
+**por el propio articulado** (la GPL-3.0 nombra a la AGPL en su sección 13) y que hay que mirar
+**la línea de título**. **La línea de título falló en 3 de 3 casos nuevos medidos aquí**:
+
+| Fichero (leído por bytes) | Línea 1 | Primera línea que **nombra** familia | Qué decide |
+| --- | --- | --- | --- |
+| `odoo/odoo@20.0/LICENSE` | **vacía** | **línea 4** → `GNU LESSER GENERAL PUBLIC LICENSE` | la línea que nombra |
+| `twentyhq/twenty/LICENSE` | **vacía** | **línea 59** → `GNU AFFERO GENERAL PUBLIC LICENSE` | 🥇 la excepción del art. 7 se imprime **ANTES** de la licencia que modifica |
+| `crewAIInc/crewAI/LICENSE` | `Copyright (c) 2025 crewAI, Inc.` | 🔴 **NINGUNA** | 🥇 **la CLÁUSULA DE CONCESIÓN** (*«Permission is hereby granted, free of charge»*) → MIT |
+
+🥇 **Regla corregida, de tres escalones, y SUBSUME a la de `travel` 77 en vez de contradecirla:**
+**(1)** la primera línea que **nombra** una familia —que no es la línea 1 y puede estar muy abajo;
+**(2)** si ninguna nombra, decide la **cláusula de concesión**; **(3)** nunca un sondeo sobre el blob
+entero. Y **el escalón se publica junto a la familia**, porque una familia hallada por cláusula de
+concesión es una inferencia más débil que una hallada por nombre.
+
+🔴 **Y la rama importa tanto como la línea:** la rama por defecto de `odoo/odoo` es **`20.0`**, y
+`raw.githubusercontent.com/odoo/odoo/main/LICENSE` devuelve **`404`**. Un lector que suponga `main`
+publica *«sin licencia»* sobre el ERP abierto más usado del mundo.
+
+---
+
+### 🥇🥇 HALLAZGO 6 — `N = 0`, Y EL CANAL QUE LO CONTESTA ESTÁ LLENO DE MULTAS INVENTADAS
+
+**`C2` del sobre acierta: `N = 0`.** Ninguna sanción del AI Act **identificable con decisión
+citable** a 2026-12-18, ni contra un representante autorizado ni en ningún tramo del art. 99. Pero el
+hallazgo no es el cero, **es la forma del canal que lo rodea**:
+
+| Lo que dice la fuente | Grado |
+| --- | --- |
+| *«no confirmed, primary-sourced enforcement decision imposing a fine under the AI Act»* (comprobado contra la página de ejecución de la Comisión, al 13-sep-2026) | ⚠️ secundaria, **coherente** |
+| *«no fine has been published by the AI Office or a national authority»* (al 16-sep-2026) | ⚠️ secundaria, **coherente** |
+| 🔴 «la AI Office multó a una tecnológica médica francesa con **15 M €**» · «**22 M €** a una *ad-tech* sin nombrar» · «**20 M €** a Clearview AI» · «**~67 M €** en ~14 actuaciones» · «**12 M €** a una financiera» | 🔴 **mutuamente incompatibles, sin fuente primaria, varias sin fecha, y una fecha una multa en 2027** |
+
+🥇 **La ley del canal, y vale para toda esta KB: en una materia donde el hecho verdadero es un CERO,
+el canal se llena de contenido fabricado, porque un cero no genera titulares y una multa inventada
+sí.** El cero se sostiene por **convergencia de las fuentes que citan la página de ejecución de la
+Comisión**, y se publica **como secundario**, que es lo que es.
+
+🔴 **Y `M1`, la línea declarada perdible, PIERDE — exactamente como el sobre avisó.** `N = 0` **no**
+se explica por fallo de designación: se explica por **CALENDARIO**. Las facultades sancionadoras
+entraron en vigor el **2 de agosto de 2026** y el **Digital Omnibus on AI —Reglamento (EU)
+2026/1744, en vigor desde el 27 de julio de 2026—** movió las obligaciones de alto riesgo
+autónomas a **2 de diciembre de 2027** y las embebidas en productos regulados a **2 de agosto de
+2028**. ⇒ **El «hueco procesal» del pase 57 queda reinterpretado: no falta el buzón, falta el
+tiempo.** Y la consecuencia pre-declarada se aplica: **el mecanismo cae, la conclusión `C2` se
+mantiene, y se puntúan por separado.**
+
+🔴 **`C3` acierta la dirección y FALLA LA FECHA Y EL ESTADO:** el sobre escribió *«el Digital Omnibus
+de nov-2026 PROPONE retrasar»*. Fue **propuesto en noviembre de 2025, adoptado en junio de 2026 y
+está EN VIGOR desde julio de 2026**. **Se publica como parcial**, y el error es del tipo que esta KB
+más veces se ha cobrado: **confundir la fecha de la propuesta con la de la norma.**
+
+---
+
+### 🥇 HALLAZGO 7 — LA CLASE QUE EL SOBRE DIO POR AUSENTE EXISTE, Y NO SE PARECE A LO QUE SE PREDIJO
+
+**`P6` FALSIFICADA.** El sobre predijo **cero** repositorios permisivos modelando el
+**procedimiento**. Los hay, y son el hallazgo colateral más útil del pase:
+
+| Repositorio | ★ | Licencia **por bytes** (insignia) | Qué modela |
+| --- | --- | --- | --- |
+| [`orcwg/cra-hub`](https://github.com/orcwg/cra-hub) | 180 | **CC-BY-4.0** *(`NOASSERTION`)* | 🥇 el procedimiento de la CRA respuesta a respuesta, con `canonical-id` e *issues* de origen |
+| [`ossf/wg-globalcyberpolicy`](https://github.com/ossf/wg-globalcyberpolicy) | 150 | **Apache-2.0** | fichas y listas de obligaciones del custodio |
+| [`w3c-cg/dpv`](https://github.com/w3c-cg/dpv) | 88 | **W3C Software and Document License** *(`NOASSERTION`)* | 🥇 **ontología formal de los ROLES del AI Act**, autoridad de vigilancia y notificante incluidas (`aiact/modules/roles-owl.omn`) |
+| [`mcekikj/eu-ai-act-knowledge-graph`](https://github.com/mcekikj/eu-ai-act-knowledge-graph) | 0 | **MIT** *(`NOASSERTION`)* **con exclusión de ámbito** | el articulado como grafo, un fichero por actor |
+| [`OWASP/DevSecOpsGuideline`](https://github.com/OWASP/DevSecOpsGuideline) | 1.190 | **CC-BY-SA-4.0** *(`NOASSERTION`)* | mapeo CRA ↔ NIS2 ↔ SSDF |
+
+🥇 **Y `M6` sobrevive mejor que `C6`: la ley `T388` de `energy` —el software abierto de cumplimiento
+nace donde el deber obliga a producir un artefacto comprobable por un tercero— se CONFIRMA, y este
+pase le pone nombre al artefacto: la política de ciberseguridad del art. 24(1) CRA, «documentada de
+forma verificable».** Lo que el sobre no vio es que el ecosistema **no produce calculadoras: produce
+MAPAS DE LA AUTORIDAD.** Modela **quién**, no **cuánto**.
+
+🔴 **Y la lección de licencia que viene con ello: en la capa de cumplimiento la licencia dominante NO
+ES UNA LICENCIA DE SOFTWARE.** CC-BY, CC-BY-SA, W3C. **`NOASSERTION` no es un estado: este pase lo
+parte en cinco por bytes** — CC-BY-4.0, CC-BY-SA-4.0, W3C, **BUSL-1.1** ([`el1ght/aulite`](https://github.com/el1ght/aulite), 241 ★, *source-available*, **no** abierto) y **MIT mal detectado**.
+
+---
+
+### 🥇 HALLAZGO 8 — `P5` PAGADA, Y LA CONTAMINACIÓN TIENE UNA SEGUNDA ESPECIE QUE NO ES RUIDO
+
+`2057-G4` dejó `P5` sin medir. **Este pase la mide, y la mitad predicha falla.**
+
+| Sonda (todas con `-repo:gmilano/enterprise-kb`) | `total_count` | Cabeza leída | Veredicto |
+| --- | --- | --- | --- |
+| `"Article 70"` | 321.536 | **20 / 20 fuera del plano**; 15 son articulado de **OTROS** reglamentos (`legalize-dev/legalize-be`, `-eu`, `-uk`, `legifrance`) | ✅ **`C5` acierta y por encima de su cota** (predijo > 50 %) |
+| `"single point of contact"` | 68.608 | **20 / 20 fuera del plano**: `SECURITY.md`, `README`, playbooks de soporte | 🔴 **`C5` FALSIFICADA en su segunda mitad** — se predijo «el más limpio» |
+| `"market surveillance authority"` | 5.288 | **cabeza LIMPIA**: `orcwg/cra-hub`, `ossf/wg-globalcyberpolicy`, `w3c-cg/dpv` | el verdadero localizador del plano |
+| `"notifying authority"` | 2.424 | cabeza limpia: `w3c-cg/dpv`, `eu-digital-identity-wallet` | ídem |
+
+🥇 **La corrección a `M5`, y es la parte que enseña: la contaminación NO escala con la genericidad
+del localizador, escala con su PERTENENCIA A LA LENGUA COMÚN. `single point of contact` es largo,
+específico y aun así 20/20 sucio, porque es BOILERPLATE DE SOPORTE.** Lo que discrimina es ser
+**término de arte** —`market surveillance authority`, `notifying authority`, dos órdenes de magnitud
+menos frecuentes y de cabeza limpia—, no ser largo.
+
+🔴 **Y una avería del instrumento propio, declarada: la sonda `NOT <supercadena>` que la nominación
+nº 3 del pase 55 impuso NO MIDE LO QUE DICE cuando la supercadena se forma con un NÚMERO.**
+`"Article 700"` **sola** devuelve **265.728**, y `"Article 7"` devuelve **943.104**: son cifras
+incompatibles con un recuento de frase. ⇒ En este índice `"Article 700"` **no es una supercadena de
+`"Article 70"`**: es otro token. **El desplome de 321.536 → 45.376 no midió contaminación; midió
+cuántos documentos contienen el token `700`.** Es la ley de `media` 124 (*no hay operador de frase*)
+reapareciendo donde esta KB creía tener la reparación.
+
+---
+
+### 📋 ENTORNO — `C7` acierta el 24.º pase sin fuente primaria y FALLA el mecanismo
+
+**24.º pase consecutivo sin host normativo primario**, y esta vez con **dos hosts nuevos caídos por
+política de red**, no por DNS: `ishighriskai.com` (el único rastreador de autoridades designadas que
+apareció) y **`ai-act-service-desk.ec.europa.eu`**, que es la propia Comisión. `eur-lex.europa.eu`
+sigue en `403 connect_rejected`. ⇒ **🔴 `P1` queda `VOID` POR INMEDIBILIDAD, con causa y fecha: el
+recuento de Estados miembros con autoridad designada no se pudo medir en ningún canal disponible.**
+Se publica como `VOID`, **no** como acierto ni como cero.
+
+### 📊 LA FRANJA DE 6-12 MESES (nominación nº 5 del pase 57), MEDIDA Y CON SU ALCANCE DECLARADO
+
+Sobre **las 39 direcciones que ESTE pase verifica** —no sobre las 1.444 de la KB, y la diferencia
+importa porque este conjunto está **sesgado hacia lo vivo** por venir de material *trending* de hoy:
+
+**`n = 39` · vivos (≤ 6 meses) **36** · 🔴 **franja 6-12 meses: 3 (7,7 %)** · > 12 meses: **0 (0,0 %)**
+
+| Repositorio en la franja | Último push | Días | Por qué importa |
+| --- | --- | --- | --- |
+| [`FoundationAgents/MetaGPT`](https://github.com/FoundationAgents/MetaGPT) | 2026-01-21 | **331** | 🔴 **71.786 ★ y casi once meses sin push** — y además **mudado a una fundación**. Aparece arriba en toda lista de «top agentes 2026» y **parece vivo en cualquier tabla** |
+| [`trailofbits/semgrep-rules`](https://github.com/trailofbits/semgrep-rules) | 2026-05-07 | 225 | reglas de seguridad: envejecen contra el lenguaje que analizan |
+| [`el1ght/aulite`](https://github.com/el1ght/aulite) | 2026-06-14 | 187 | **BUSL-1.1**: el reloj de conversión corre aunque el repo no |
+
+🥇 **La combinación es la señal, no cada mitad: un repositorio que se MUDA A UNA FUNDACIÓN y luego
+deja de recibir push no es una graduación, es un traspaso que no cuajó.** El clasificador del pase 57
+lee la dirección de la mudanza; **desde este pase hay que leerla CONTRA la fecha del último push.**
+MetaGPT es el primer caso medido de las dos cosas a la vez.
+
+### 🧼 HIGIENE, MEDIDA — y la puerta de este pase se delata a sí misma
+
+`compose/code/p58-quien-cobra/pase58_puerta.py`, **heredada en espíritu de las baterías de los pases
+56 y 57 (ninguna función perdida) más UNA comprobación nueva**, y la comprobación nueva **se demuestra
+que dispara**: `--autotest` corre **10 controles, 6 positivos que `FIRE` y 4 negativos que `SILENT`**.
+
+**Paga la deuda 4 de `travel` 77 en su forma exacta:** allí la puerta *imprimía* `SIN FRONTMATTER` y
+**no lo sumaba** a `total_defectos`, de modo que salía `0` sobre un corpus roto. Aquí **cada rama que
+imprime un defecto hace `+= 1` sobre el mismo contador**, y la primera aserción del programa es que
+**el corpus no está vacío** (`leidos == 0` y `filas == 0` son defectos, no silencio).
+
+🔴 **Y lo que hay que contar porque pasó: la comprobación nueva disparó 11 veces contra el corpus real
+y SÓLO 2 eran defectos del corpus.** Las otras 9 eran **defectos del instrumento**: filas que **sí**
+declaraban la partición con una redacción que mi lista de marcas no reconocía (`carve-out`, «TRES
+concesiones en un fichero», «+2 qualifications», «términos propios»), y filas que **nombran el
+repositorio sin afirmar ninguna licencia** —la cita del DOUE en `repos/foundations.md`— a las que no
+se les puede exigir que declaren nada. 🥇 **Se corrigió el INSTRUMENTO antes de tocar el corpus, que
+es el orden correcto; ahora la regla sólo aplica a filas que contienen un token de licencia.** Las
+**2 reales sí se arreglaron**: `agents/top.md` y `repos/foundations.md` publicaban **`MIT` a secas**
+para `mcekikj/eu-ai-act-knowledge-graph`, cuyo MIT **no cubre el articulado reproducido**; ahora
+ambas filas lo dicen **en la celda**.
+
+**Resultado final sobre el corpus: `ficheros leídos = 8/8` · `filas de tabla vistas = 5.670` ·
+`total_defectos = 0`.** Frontmatter en los 8 con `updated: 2026-12-18` e `industry: enterprise`;
+`region:` en vocabulario **CERRADO**; `^## Opportunities by region$` exactamente **1**, con los **4**
+bloques regionales **DENTRO** y **0 FUERA**; las 6 anclas de `intel/market.md` asertadas `== 1`
+**antes de tocar un byte** e inserción **de ABAJO ARRIBA**; contador de `intel/trends.md` medido antes
+de escribir cabecera (**24 → 27, monotónico**); append-only conservado en los dos `trending.md`
+(pase 58 arriba, 57 y 56 intactos debajo, y la marca de «sección más reciente» exactamente una vez).
+
+**`python3 -I p58_test.py` → `PASS=44 FAIL=0`** sobre `vigilancia.py`, `licencia.py` e `identidad.py`,
+con fixtures que son **fragmentos literales leídos por bytes** y con el control negativo de la
+GPL-3.0 §13 heredado de `travel` 77.
+
+**41 de 41 URLs comprobadas con el canal que discrimina (`git ls-remote`): 0 muertas.** Licencias
+leídas **POR BYTES** sobre la **rama por defecto MEDIDA** de cada repositorio, probando hasta 12 rutas
+de fichero.
+
+### 🚫 CERO acciones hacia fuera — 23.ª consecutiva, y el caso volvía a ser real
+
+`microsoft/autogen` tiene una insignia SPDX que dice `CC-BY-4.0` sobre un repositorio cuyo código es
+MIT, y basta leer `LICENSE-CODE` para verlo; `mcekikj`, `w3c-cg` y `orcwg` llevan `NOASSERTION` sobre
+licencias perfectamente nombrables. **Son acciones hacia terceros, exigen aprobación de una persona y
+NADIE MIRA EN VIVO: se DECLARAN Y NO SE TOMAN.** 0 *issues*, 0 PR, 0 comentarios, 0 contactos.
+
+---
+
+## 2026-12-18 — quincuagesimoséptimo pase — **Puerta 31: ¿quién paga el asiento falso? — la multa EXISTE, está numerada (15 M € / 3 %, art. 99(4)(b)) y está PROCESALMENTE HUÉRFANA, porque el único domicilio en la Unión por el que se puede ejecutar ES PRECISAMENTE EL QUE LA INFRACCIÓN HACE DESAPARECER. Más: la CRA EXIME DE MULTA AL CUSTODIO DE SOFTWARE ABIERTO, y nueve pases de «hueco del índice» resultan ser DOS MUDANZAS que el índice sabía contestar**
 
 **La puerta.** Las puertas 26-30 recorrieron el reloj, la enmienda, la legitimación, la custodia y el
 registro, y **las cinco se quedaron en el plano del DEBER**. La **Puerta 31**, nominación nº 1 del

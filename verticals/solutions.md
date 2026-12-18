@@ -6,6 +6,40 @@ updated: 2026-12-18
 
 # 🏭 Verticales de partida — Enterprise
 
+> ## 🔄 Pase 58, 2026-12-18 — **la tesis de esta página se sostiene y gana una EXCEPCIÓN MEDIDA: la plataforma más usada tiene su licencia donde nadie la busca, y la más moderna es copyleft CON una puerta abierta a propósito**
+>
+> La tesis —*las plataformas base son copyleft, la capa de agentes es permisiva, y por eso la IP de
+> Globant vive arriba*— se remidió por bytes el 2026-12-18. **Se sostiene.** Lo que cambia es **cómo
+> hay que leerla**, y dos de las ocho filas se habrían publicado mal con el método del pase 57.
+>
+> | Plataforma | Repo | Licencia **por bytes** (insignia API) | ★ | Último push | Lo que un lector descuidado publica mal |
+> |---|---|---|---|---|---|
+> | **Odoo** — ERP+CRM todo en uno | [`odoo/odoo`](https://github.com/odoo/odoo) | **LGPL-3.0** (`NOASSERTION`) · `LICENSE` 43.529 B, **nombra en la línea 4** | 56.556 | 2026-12-18 | 🔴 **la rama por defecto es `20.0`, NO `main`. `/main/LICENSE` da `404`** ⇒ un lector que suponga `main` publica **«sin licencia»** sobre el ERP abierto más usado del mundo |
+> | **Twenty** — CRM moderno, el más orientado a agentes | [`twentyhq/twenty`](https://github.com/twentyhq/twenty) | 🥇 **AGPL-3.0 + EXCEPCIÓN del art. 7 («Twenty Application Exception») + ficheros `/* @license Enterprise */`** (`NOASSERTION`) · nombra en la **línea 59** | 62.378 | 2026-12-18 | 🥇 **la excepción es lo que lo hace USABLE**, y va impresa **antes** de la licencia que modifica. Publicar «AGPL-3.0» a secas es la mitad de la verdad, en la mitad mala |
+> | **ERPNext** — el ERP libre más completo | [`frappe/erpnext`](https://github.com/frappe/erpnext) | **GPL-3.0** (GPL-3.0) | 42.247 | 2026-12-18 | — |
+> | **Frappe** — el framework bajo ERPNext | [`frappe/frappe`](https://github.com/frappe/frappe) | 🥇 **MIT** (MIT) | 11.266 | 2026-12-18 | 🥇 **la pieza permisiva escondida debajo de un ERP GPL: se puede construir encima sin heredar el copyleft del ERP** |
+> | **EspoCRM** | [`espocrm/espocrm`](https://github.com/espocrm/espocrm) | **AGPL-3.0** (AGPL-3.0) | 3.736 | 2026-12-17 | — |
+> | **SuiteCRM** | [`SuiteCRM/SuiteCRM`](https://github.com/SuiteCRM/SuiteCRM) | **AGPL-3.0** (AGPL-3.0) | 5.924 | 2026-12-15 | rama por defecto **`hotfix`**, otro nombre inesperado |
+> | **Dolibarr** — ERP/CRM pyme, fuerte en EMEA | [`Dolibarr/dolibarr`](https://github.com/Dolibarr/dolibarr) | **GPL-3.0** (GPL-3.0) | 7.987 | 2026-12-18 | — |
+> | **Apache OFBiz** | [`apache/ofbiz-framework`](https://github.com/apache/ofbiz-framework) | **Apache-2.0** (Apache-2.0) | 1.186 | 2026-12-17 | ✅ **el único ERP PERMISIVO del grupo**, y el más pequeño con diferencia (1.186 ★ frente a 56.556 de Odoo) |
+>
+> 🥇 **La asimetría, ahora con cifras y en una frase: en `enterprise` el ERP grande es copyleft
+> (Odoo LGPL, ERPNext GPL, Dolibarr GPL) y el único permisivo es el pequeño (OFBiz, 1.186 ★). El
+> cuadrante «permisivo Y grande» está vacío en la capa de plataforma y LLENO en la capa de agentes**
+> (OpenHands MIT 95.800 ★, Gemini CLI Apache 110.049 ★, DeerFlow MIT 86.597 ★). **Es la misma ley que
+> `travel` 77 midió en alojamiento, y aquí se confirma en la industria vecina.** ⇒ **Por eso la IP de
+> un *engagement* se coloca arriba: no por preferencia de arquitectura, sino porque es el único
+> cuadrante donde la licencia no obliga a devolver.**
+>
+> 🥇 **Y dónde está realmente la rendija: `frappe/frappe` es MIT.** El framework que sostiene ERPNext
+> es permisivo aunque el ERP no lo sea. Para un cliente que quiere ERP abierto **y** no quiere heredar
+> GPL en sus extensiones, **la pila correcta es Frappe (MIT) + módulos propios, no ERPNext + parches.**
+>
+> 🔴 **Lo que NO se midió y se declara:** la **capa agéntica de pago** de estas plataformas (Odoo pone
+> su IA agéntica en un plan de pago con créditos IAP; Twenty separa nube y autoalojado) **no se
+> verificó en fuente primaria del fabricante** — todo lo que esta KB sabe de eso es **secundario**, y
+> no se cita como dato.
+
 > ## 🔄 Pase 57, 2026-12-18 — **pulso y licencia de las plataformas base, remedidos hoy: la asimetría de esta página se CONFIRMA con cifras**
 >
 > La tesis de este fichero —*las plataformas base son copyleft, la capa de agentes es permisiva, y por
