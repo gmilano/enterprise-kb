@@ -167,6 +167,32 @@ servers** reported in production, with MCP SDKs downloaded ~97M times/month.
 
 ### North America
 
+#### 📌 Pase 59, 2026-12-18 — **la región NO tiene la figura y SIN EMBARGO exporta los custodios: el declarante mejor documentado del plano es una sociedad estadounidense sometiéndose a un reglamento europeo**
+
+**Cero figura de custodio de software abierto.** Buscado y no encontrado: ni norma federal ni norma
+estatal crea una categoría de *steward* ni impone deber alguno a quien sostiene un proyecto abierto.
+Lo más cercano sigue siendo **secure-by-design y el SBOM por vía de CONTRATACIÓN PÚBLICA**, es decir
+**deber del COMPRADOR**, no del mantenedor. En el plano general de IA, la regulación la escriben los
+estados: las leyes de transparencia de **California** y la *Responsible AI Governance Act* de
+**Texas** en vigor **1 ene 2026**, y la **Colorado AI Act** desde **30 jun 2026**; a escala federal
+el *America's AI Action Plan* (jul 2025) es de **habilitación**, no de restricción.
+
+🥇 **Y el hallazgo regional, que invierte el papel que esta KB le venía asignando:** el `SECURITY.md`
+más completo de los doce medidos es el de [`ansible/awx`](https://github.com/ansible/awx), y declara
+custodio a **Red Hat, Inc.** —*legal person* **estadounidense**— citando el **art. 3(14)** de un
+reglamento **europeo** y abriendo un buzón propio (`cra-steward@redhat.com`). Red Hat declara además
+el mismo papel sobre **Fedora**, con la propuesta tramitándose en el consejo del propio proyecto.
+⇒ 📌 **North America no es el SUJETO de esta norma: es el mayor PROVEEDOR de sujetos.** La región sin
+la figura es la que más la está usando, porque sus proyectos tienen usuarios europeos.
+
+🔧 **Oportunidad, y es distinta de la europea.** Aquí no se vende cumplimiento: se vende
+**cobertura de cartera**. La pregunta que abre la conversación es *«¿cuántos de los repositorios que
+publicáis tienen un `legal person` nombrado, y cuántos dejan la due diligence del art. 13(5) entera
+en manos de vuestros clientes europeos?»*. El entregable es la `Receta 179` corrida sobre **toda** la
+cartera pública, y el argumento es **comercial antes que regulatorio**: un componente sin custodio
+nombrado es un componente que el comprador europeo tiene que justificar él mismo.
+
+
 #### 📌 Pase 58, 2026-12-18 — **no hay autoridad de vigilancia de mercado porque no hay marcado CE: aquí la IA se persigue por derecho del CONSUMIDOR, y eso cambia el entregable**
 
 **`C4` acierta en North America.** No existe equivalente funcional de la *autoridad de vigilancia de
@@ -1876,6 +1902,52 @@ huérfano cuando su representante europeo dimite. 🥇 **Esta región es el CLIE
 no su sujeto.**
 
 ### EMEA
+
+#### 📌 Pase 59, 2026-12-18 — **la Puerta 33 se contesta aquí y en ningún otro sitio: la única región con la figura, y la que dejó SIN DEFINIR el filtro que la decide**
+
+**EMEA es la única de las cuatro regiones con una figura jurídica de custodio de software abierto**,
+y la define el **art. 3(14) de la CRA** (Reglamento (UE) 2024/2847) en cuatro patas: **(1)** *legal
+person*, **(2)** *other than a manufacturer*, **(3)** con el **propósito** de dar soporte
+sistemático y sostenido a un software abierto *intended for commercial activities*, y **(4)** que
+**asegura su viabilidad**. Las obligaciones están en el **art. 24** y son deliberadamente
+*«light-touch and tailor-made»*. La **guía de la Comisión** llegó el **27 jul 2026**
+(`C(2026) 5252 final`) y es lo que convierte la definición en aplicable: puntos **70-83**.
+
+**Los dos relojes, y no son el mismo:** notificación del **fabricante** desde **11 sep 2026**;
+obligaciones del **custodio** desde **11 dic 2027**. Una misma organización con un proyecto en cada
+casilla **reporta desde dos fechas distintas**.
+
+🥇 **El hallazgo que define la región: la categoría no tiene puerta de entrada.** No se pide, no se
+concede, no se registra, no se puede abandonar, y **ningún regulador nominará custodio** para un
+proyecto que no lo tenga, *«however important the project»*. Se extingue sola cuando el soporte cesa
+(`point 83`). **Lo único que la organización decide es su propósito.**
+
+🔴 **Y el agujero en el centro, que es `G59-3`: el filtro que decide todo es el que la Comisión NO ha
+aclarado.** La petición de guía sobre qué cuenta como *legal person* sigue en **🛑 Pending
+Guidance**, y la única respuesta publicada sobre el término está en **⚠️ Draft** y ocupa una línea.
+⇒ **Los grupos de mantenedores sin personalidad jurídica —que son muchos de los proyectos que de
+verdad importan— están en una casilla que todavía no existe.**
+
+**Declarantes europeos medidos por bytes en este pase**, con la región tomada del titular del
+copyright y del propio texto de la declaración, **no del nombre del autor ni de un sufijo de
+*handle*** (deuda 18 de `energy` 63): **AvaloniaUI OÜ** (Estonia) en
+[`AvaloniaUI/Avalonia`](https://github.com/AvaloniaUI/Avalonia), **Meetecho** (Italia) en
+[`meetecho/janus-gateway`](https://github.com/meetecho/janus-gateway), con política fechada el **14
+sep 2026** y versión **1.0.1**, y **OpenStudio** (Francia) en
+[`thelia/thelia`](https://github.com/thelia/thelia).
+
+**Contexto de mercado de la región, atribuido:** **IDC** mide que sólo el **9 %** de las
+organizaciones EMEA obtuvo resultados medibles de la mayoría de sus proyectos de IA en dos años y
+sitúa el bloqueo en **la ejecución, no en la ambición**; **WWT** da **12 %** con estructuras de
+gobernanza dedicadas; un informe de **OCDE** citado por TNW pone la **falta de competencias** como
+barrera principal para la mitad de las pymes encuestadas. El plazo de alto riesgo del AI Act (**2 ago
+2026**, hasta **35 M € / 7 %**) sigue siendo la fecha que abre presupuesto.
+
+🔧 **Oportunidad, y es la más directa de las cuatro:** el **paquete de calificación y expediente**
+(`Recetas 179` + `180`), 3-4 semanas, con el argumento exacto de que **no hay certificado que
+comprar**: lo que resiste una pregunta de la autoridad es un **expediente de conducta**, y quien no
+lo tenga no tendrá nada que enseñar porque **no existe un registro donde figurar**.
+
 
 #### 📌 Pase 58, 2026-12-18 — **la Puerta 32 se contesta aquí: la autoridad SÍ tiene instrumento contra el software abierto, y NO es la multa. Y `N = 0` es por CALENDARIO, no por falta de buzón**
 
@@ -3912,6 +3984,36 @@ revisión legal con la cita exacta** (`G56-1`), nunca como dictamen.
 
 ### APAC
 
+#### 📌 Pase 59, 2026-12-18 — **buscado y NO ENCONTRADO: cero figura de custodio, y la región entra en la CRA por la puerta del FABRICANTE, no por la del mantenedor**
+
+🔴 **Hueco informado, no cobertura (`G59-6`).** Se buscó figura equivalente al *open-source software
+steward* en los marcos de Singapur, Japón, Corea, China, Australia e India y **no se encontró
+ninguna**. Lo que existe son **esquemas de certificación de PRODUCTO** —que miran al fabricante— y
+regulación de IA por sector: Singapur consulta sobre uso de IA en entidades financieras
+(transparencia, responsabilidad, supervisión del riesgo) y China empareja su programa nacional
+**«AI Plus»** con medidas de gobernanza. **Ninguno regula a quien sostiene un proyecto abierto.**
+
+**Adopción, atribuida y con las fuentes en desacuerdo:** **Forrester** sitúa a **Singapur, Australia,
+Nueva Zelanda y Corea del Sur por delante de la mayoría de países de North America y Europa** en
+adopción empresarial de IA; **AlphaSense** mide lo contrario en urgencia —los encuestados de APAC son
+**menos** propensos a ver la adopción como línea divisoria competitiva— y describe a **Japón como
+cauto**. **No se promedian.** El *CIO Playbook 2026* de Lenovo da **96 %** de organizaciones
+aumentando inversión en IA, con una media del **+15 %** en 2026. **Confluent** cifra en **49 %** las
+empresas de APAC que señalan infraestructura insuficiente de datos en tiempo real como barrera.
+La **soberanía del dato** es el eje que ordena las decisiones de arquitectura.
+
+🥇 **La consecuencia que sí es accionable, y se sigue del Hallazgo 1:** un proveedor de APAC que
+**vende** software en el mercado europeo es **fabricante** (art. 13), con marcado CE, evaluación de
+conformidad y notificación desde **11 sep 2026** — **no** tiene el régimen ligero del art. 24. ⇒ **La
+pregunta correcta para esta región no es «¿somos custodio?» sino «¿cuál de nuestros artefactos se
+pone en el mercado europeo?»**, que es la pregunta del `point 74` leída desde fuera de la UE.
+
+🔧 **Oportunidad:** clasificación de cartera orientada a **exportación**, con la `Receta 179` corrida
+al revés —empezando por *«¿qué monetizamos en la UE?»*— y el aviso de que para esos artefactos el
+reloj ya corrió. Mercado grande, presión regulatoria local **nula** sobre el mantenedor: **se vende
+por acceso a mercado, no por cumplimiento doméstico.**
+
+
 #### 📌 Pase 58, 2026-12-18 — **`C4` acierta en Corea y el `N = 0` de allí es DE DISEÑO: la ley está en vigor y el periodo de gracia también**
 
 | País | Instrumento | Estado a 2026-12-18 | Sanción | Grado |
@@ -5773,6 +5875,39 @@ ARQUITECTURA, no cumplimiento**: el mismo registro de afirmaciones de la `Receta
 tenga el esquema montado antes de que termine el aplazamiento llega con producto, no con promesa.**
 
 ### LATAM
+
+#### 📌 Pase 59, 2026-12-18 — **buscado y NO ENCONTRADO: cero figura y cero norma en trámite que nombre al mantenedor de software abierto — y la pregunta de esta puerta apunta a la propia Globant**
+
+🔴 **Hueco informado, no cobertura (`G59-6`).** Se buscó figura equivalente al custodio en Brasil,
+México, Chile, Colombia, Argentina, Perú y Uruguay y **no se encontró ninguna**, ni vigente ni en
+trámite. Lo que hay es regulación de IA desigual: **Baker McKenzie** constata que **ningún país
+latinoamericano tiene hoy un régimen de IA maduro y armonizado** entre sectores; **Perú** publicó el
+reglamento de su ley de IA en **septiembre de 2025**, con estructura basada en riesgo y supervisión
+humana para usos de alto riesgo; **Uruguay** fue el **primer país de la región en firmar el convenio
+marco de IA del Consejo de Europa** (2025). 🔴 **La fuente que da estas dos fechas es internamente
+inconsistente en otras y se cita con ese grado.**
+
+**Adopción, atribuida y con las dos encuestas en desacuerdo:** **Creatio** (158 decisores) da **54 %**
+de organizaciones con IA más allá de la prueba y sólo **20 %** con gobernanza plenamente establecida;
+**RSM** (*AI Readiness in Latin America 2026*) da **~40 %** ya implementando y **68 % de esos
+adoptantes** preparando ampliación en 12 meses. **Miden cosas distintas y no se ponen una al lado de
+la otra.** **Thomson Reuters** sitúa a **México y Brasil** al frente por volumen de proyectos y
+financiación, seguidos de **Chile, Colombia y Argentina**.
+
+🥇🥇 **Y el hallazgo propio de la región, que es el más incómodo y el más útil: la Puerta 33 apunta a
+Globant.** Globant es una **persona jurídica de origen latinoamericano** que **publica software
+abierto** y cuyos clientes están en la UE. Por el `point 74`, la pregunta *«¿de cuál de los
+repositorios que publicamos somos custodio, de cuál fabricante y de cuál ninguno?»* **es una pregunta
+que Globant tiene sobre sí misma, y hoy no está contestada en esta KB.** ⇒ 📌 **Es la única puerta de
+las 33 cuyo primer cliente es el propio estudio**, y contestarla produce a la vez el entregable y la
+referencia que lo vende.
+
+🔧 **Oportunidad doble:** (1) **exportadores de software de la región hacia la UE**, con la misma
+clasificación por acceso a mercado que APAC; (2) **la cartera pública de la propia Globant**, corrida
+con la `Receta 179`, como caso de referencia. 🔴 **Y lo que NO se afirma: no se midió ni un solo
+repositorio de Globant en este pase.** Queda como `G59-5` ampliado y como primera tarea de la
+nominación nº 2 del pase 60.
+
 
 #### 📌 Pase 58, 2026-12-18 — **`C4` acierta en Brasil: la autoridad se diseña como SISTEMA, no como agencia única — y el proyecto SIGUE SIN SER LEY**
 
@@ -8883,3 +9018,87 @@ cuarto de hora midiendo. Se mantiene.**
 medir**), `2058-G2` (el recuento de autoridades designadas, si algún canal se abre), `2056-G4` /
 `2055-G3` (relevo coreano, **en coreano**), `2055-G4` (representante local en leyes estatales de EE.
 UU., **norma por norma**), `2055-G5` (Res. CD/ANPD 18/2024 en primario) y `2055-G7`.
+
+
+### 📊 Sobre sellado del pase 59 — resumen de una página (puntuación completa en `agents/trending.md`)
+
+**`compose/predictions_pase59.md`, `13.078 B` / `sha256₁₂ 277fda77b234`, sellado
+`2026-12-18T23:36:25Z` ANTES de la primera búsqueda: 7 aciertos (dos de ellos MECANISMOS que
+sobreviven a su propia conclusión), 1 parcial y 3 refutadas.**
+
+🥇 **Y la lectura honesta es que las TRES REFUTADAS pagan el pase entero.** `C3` («las casillas son
+excluyentes») cae y de su caída sale el hallazgo central: **el rol es del par (organización,
+proyecto), y a veces de la VERSIÓN**. La **especie** de `C5` falla —predije *data steward* y la
+contaminación real es **boilerplate de CLA y de licencias**, porque la **EPL define literalmente un
+*«Agreement Steward»***— y de ahí sale la lección de que **la colisión más cara estaba DENTRO del
+plano, no fuera de él**. Y `C6` («cero árboles de decisión permisivos») cae contra
+`cra_scope_classifier.py`, **MIT y determinista**, que además **acierta la fecha que un proyecto en
+producción falla**.
+
+🥇 **Tercera confirmación consecutiva de la regla de la línea perdible:** `M3` se declaró perdible
+antes de abrir el sobre, **sobrevivió**, y su conclusión `C3` cayó. **Mecanismo y conclusión
+puntuados por separado (deuda 12 de `energy` 51) es lo que impidió perder la mitad que sirve.**
+
+🔴 **Defecto propio de puntuación: `P8` se selló en «repositorios no-fork» y se midió en FICHEROS.**
+`search/code` cuenta ficheros; no lo convertí y no lo declaré al sellar. **Parcial con causa, no
+acierto.**
+
+### 📌 Registro de huecos declarados del pase 59 (`2059-G1`..`2059-G8`)
+
+Ocho, y se escriben porque **un hueco declarado es información y el silencio parece cobertura**.
+
+| Hueco | Qué falta |
+| --- | --- |
+| **`2059-G1`** | 🔴 **25.º pase sin host normativo primario.** `eur-lex.europa.eu` en **`403 connect_rejected` — RECHAZADO POR POLÍTICA DE RED, no caído**; `www.cyberresilienceact.eu` y `cra.orcwg.org` en **`ENOTFOUND`**, fuera del conjunto de dominios permitidos. **Todo el articulado de este pase se lee por el espejo CC-BY de `orcwg/cra-hub`, que CITA la CRA y no la ES.** |
+| **`2059-G2`** | **La guía `C(2026) 5252 final` de 27 jul 2026 NO SE LEYÓ.** Sólo se leyeron **sus puntos citados** por el hub (70-83). El documento está en `cra.orcwg.org/official-guidance/`, host rehusado. **Es el hueco más barato y más rentable del pase: un solo host permitido lo cierra.** |
+| **`2059-G3`** | 🔴 **El filtro que decide todo es el que no está definido.** `pending-guidance/legal-person-definition` sigue **🛑 Pending Guidance** y `legislation/legal-person` está **⚠️ Draft** en una línea. **Los grupos de mantenedores sin personalidad jurídica quedan sin casilla.** |
+| **`2059-G4`** | 🔴 **CONFLICTO PUBLICADO, NO RESUELTO:** la fecha del deber de notificación del custodio. `orcwg/cra-hub` dice **11 dic 2027** y que 11 sep 2026 *«is for manufacturers only»*; `thelia/thelia` dice **11 sep 2026** en su propio documento de CRA. **Las dos leídas por bytes. No se promedia y no se elige.** |
+| **`2059-G5`** | **Ninguna de las 12 declaraciones se contrastó contra el registro mercantil del declarante.** Por `stewards/opt-in`, decir *«somos custodio»* **no lo constituye**. La fila publica una **declaración**, no una **calificación**. **Y no se midió ni un repositorio de la propia Globant.** |
+| **`2059-G6`** | **APAC y LATAM: buscado y NO ENCONTRADO.** Cero figura equivalente en seis y siete jurisdicciones respectivamente. **Declarado como hueco informado, no como cobertura.** |
+| **`2059-G7`** | 🔴 **`14 de 14` vivos y `0` ejecutados.** `cra_scope_classifier.py` se leyó por bytes; **su comportamiento real está sin medir**, incluida la fecha que se le atribuye como acierto. |
+| **`2059-G8`** | 🔴 **El SEGURO (`2058-G8` / `2057-G6` / `2056-G6`) sigue SIN MEDIR, CUARTO pase consecutivo.** **Deuda, no acierto.** |
+
+### 📌 Nominaciones para el pase 60 de enterprise
+
+**La cadena funciona por sexto pase consecutivo: este pase heredó su plano del 58 y gastó el primer
+cuarto de hora midiendo. Se mantiene.**
+
+1. 🥇🥇🥇 **LA PUERTA 34: ¿QUÉ PASA CUANDO EL CUSTODIO SE VA?** Es el hueco exacto que deja ésta. La
+   guía dice que quien **deja** de dar soporte sistemático *«may no longer be a steward for that
+   project»* (`point 83`), y el hub tiene ya el vocabulario: `stewards/duties/inactive`,
+   `stewards/duties/old-projects`, `stewards/duties/obsolete-versions`,
+   `maintainers/scope/hand-to-steward`. **Preguntas falsables: ¿se puede ENTREGAR un proyecto a un
+   custodio, y el rol se transmite o se vuelve a constituir? ¿queda alguien obligado por las
+   versiones ya publicadas cuando el custodio cesa? ¿el cese se comunica a alguien, dado que el alta
+   no se comunicaba a nadie?** 📌 **Es el «asiento huérfano» del pase 56 reaplicado a una categoría
+   que ya sabemos que NO TIENE PADRÓN — y sin padrón, un cese es indistinguible de un abandono.**
+2. 🥇🥇🥇 **CORRE LA `RECETA 179` SOBRE LA CARTERA PÚBLICA DE LA PROPIA GLOBANT.** Es la única de las
+   33 puertas cuyo primer cliente es el estudio, el canal quedó probado en este pase
+   (`git clone --filter=blob:none` + `ls-tree`) y el entregable **es a la vez el producto y su
+   referencia de venta**. Cierra la mitad de `2059-G5`.
+3. 🥇🥇 **ENUMERAR VENCE A ADIVINAR, Y DESPUÉS LEER BYTES.** La regla del pase 58 (*«bytes, no
+   insignia»*) **no se retira: se le antepone un paso.** Insignia y sonda de bytes fallan en
+   **direcciones distintas** —la insignia yerra la FAMILIA, la sonda yerra la EXISTENCIA— y catorce
+   grafías a `404` con la buena en la decimoquinta (`licence.md`) lo prueban. **Ninguna ausencia de
+   fichero se sostiene ya sin `git ls-tree`.**
+4. 🥇🥇 **`-w` ES OBLIGATORIA SOBRE UNA PALABRA Y PROHIBIDA SOBRE UN PREFIJO.** `energy` 63 pagó la
+   mitad de esta regla (sin `-w`, `KES` ⊂ *makes* fabricó seis atribuciones falsas); este pase paga
+   la otra (`grep -w monetis` = **0**, `grep monetis` = **57**). **Sin `-w` el falso es POSITIVO; con
+   `-w` el falso es CERO — y un cero no se parece a un error.**
+5. 🥇🥇 **TODA FILA QUE ATRIBUYA UN ROL REGULATORIO A UNA ORGANIZACIÓN NOMBRA EL PROYECTO.** Es
+   `C23`, y es el Hallazgo 1 hecho comprobación: **el rol sin el proyecto no es un dato**, igual que
+   una columna SPDX única sobre una licencia particionada. Aplicable a `financial` (DORA: entidad vs.
+   servicio), `healthcare` (MDR: fabricante vs. distribuidor) y `energy` el mismo día.
+6. 🥇 **MIDE LA COTA DE UN CONTROL NUEVO ANTES DE ESCRIBIRLO, NO DESPUÉS.** Este pase midió
+   `custodio`=66 líneas/10 ficheros y **13 filas que atribuyen rol** *antes* de escribir `C23`, y por
+   eso la cota (`≤ 13` histórico) se escribió con el control. Es la deuda 3 de `energy` 63 pagada en
+   la dirección correcta.
+7. 🥇 **DISTINGUE `403 connect_rejected` DE `ENOTFOUND`.** El primero es **un host permitido que la
+   política rechaza**; el segundo es **un host fuera del conjunto permitido**. Son dos arreglos
+   distintos y esta KB lleva pases llamándolos igual.
+
+**También abierto y barato:** `2059-G2` (**la guía de la Comisión en su PDF, el hueco más rentable
+del pase**), `2059-G7` (**ejecutar el clasificador**, media hora), `2059-G8` / `2058-G8` /
+`2057-G6` / `2056-G6` (**el seguro, CUARTO pase sin medir**), `2058-G2` (recuento de autoridades
+designadas), `2056-G4` / `2055-G3` (relevo coreano, **en coreano**), `2055-G4` (representante local
+en leyes estatales de EE. UU.) y `2055-G5`.

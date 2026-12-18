@@ -6667,3 +6667,125 @@ abierto de cumplimiento nace donde el deber obliga a producir un artefacto compr
 tercero*— se sostiene, y el artefacto es **la política del art. 24(1) CRA**. Una **multa** no obliga a
 producir artefacto alguno: se sufre, no se documenta. Por eso hay ontologías del **quién** y ninguna
 calculadora del **cuánto**.
+
+
+---
+
+## Receta 179 — Clasificar la exposición CRA de todo lo que un cliente publica, por artefacto y no por empresa
+
+**For:** cualquier cliente con repositorios públicos — que a estas alturas son casi todos, y desde
+luego todos los que tienen un *open source program office*. Es la receta de entrada de la Puerta 33 y
+corrige de raíz la forma en que esta KB venía planteando la pregunta.
+
+**La regla que ordena todo lo demás:** el rol de la CRA **no es un atributo de la empresa**. Se
+decide **por cada software publicado**, y a veces **por cada edición** (`CRA-GUIDANCE point 72`,
+`point 74`). Una respuesta de la forma *«el cliente es custodio»* es un error de tipo, no de dato.
+
+| Capa | Componente | Licencia |
+|-------|-----------|---------|
+| Inventario de artefactos | `git clone --filter=blob:none --no-checkout` + `git ls-tree` sobre cada repo público | — (protocolo) |
+| Rama por defecto, antes del primer byte | `git ls-remote --symref <url> HEAD` | — (protocolo) |
+| Clasificación de régimen | [`alirezarezvani/claude-skills`](https://github.com/alirezarezvani/claude-skills) → `ra-qm-team/skills/cra-readiness/scripts/cra_scope_classifier.py` | **MIT** |
+| Fuente de interpretación | [`orcwg/cra-hub`](https://github.com/orcwg/cra-hub) `faq/stewards/**` | **CC-BY-4.0** (cita, **no incorporar como código**) |
+| Lista de obligaciones del custodio | [`ossf/wg-globalcyberpolicy`](https://github.com/ossf/wg-globalcyberpolicy) | **Apache-2.0** |
+
+**Wiring:**
+1. **Enumera, no adivines.** Un clon parcial por repositorio y `git ls-tree` da el índice de nombres
+   sin descargar contenidos. 🔴 **No sondees grafías de fichero con `curl`:** en este pase, catorce
+   conjeturas sobre `AvaloniaUI/Avalonia` dieron `404` y la buena era `licence.md`.
+2. **Para cada artefacto publicado, en este orden:** ¿se pone en el mercado (se monetiza)? → **es
+   fabricante**, art. 13, y el reloj de notificación es **11 sep 2026**. ¿No se monetiza pero la
+   organización lo sostiene sistemáticamente y asegura su viabilidad? → **es custodio**, art. 24, y
+   el reloj es **11 dic 2027**. ¿Sólo se aloja? → **ninguno de los dos**.
+3. **Separa las ediciones.** Comunitaria gratuita + *enterprise* de pago sobre el mismo código =
+   **custodio de una y fabricante de la otra**, con dos reloj distintos sobre el mismo repositorio.
+4. **Marca el límite de la forma jurídica.** Si quien sostiene el proyecto es **una persona física**,
+   no hay custodio posible: o está fuera, o —si monetiza— es fabricante con las obligaciones
+   completas. Una sociedad unipersonal **sí** puede serlo.
+5. **Entregable:** una tabla `(repositorio, artefacto, edición, rol, artículo, fecha de deber,
+   evidencia)`. Una fila por artefacto. **Nunca una fila por cliente.**
+
+🔴 **Lo que esta receta NO puede prometer:** la Comisión **no ha aclarado** qué cuenta como *legal
+person* a efectos del art. 3(14) (`pending-guidance/legal-person-definition`, **🛑 Pending
+Guidance**). Los casos de **grupos de mantenedores sin personalidad jurídica** quedan sin respuesta
+y se entregan como tales.
+
+---
+
+## Receta 180 — El expediente de conducta del custodio: lo que sustituye al certificado que no existe
+
+**For:** un cliente que ya sabe que es custodio de algún proyecto y pregunta *«¿cómo lo
+acredito?»*. La respuesta incómoda es que **no hay nada que acreditar ante nadie**, y por eso el
+entregable es distinto de todo lo demás de este plano.
+
+**El hecho que la determina:** no hay registro, no hay designación, no hay alta y no hay baja
+voluntaria. Lo único que la organización decide es **su propósito**, y el propósito *«shown by what
+the organisation then does, not a declaration»*. ⇒ **El artefacto no es un certificado: es un
+expediente de lo hecho.**
+
+| Capa | Componente | Licencia |
+|-------|-----------|---------|
+| Política de ciberseguridad del art. 24(1) | plantilla propia, cotejada contra `orcwg/cra-hub` `faq/stewards/duties/policy-content` | **CC-BY-4.0** (cotejo) |
+| Declaración pública del rol | `SECURITY.md` del propio repositorio — **el fichero canónico de facto: 7 de 12 proyectos medidos** | la del repo |
+| Buzón nominal | dirección dedicada, al modo de `cra-steward@<dominio>` de [`ansible/awx`](https://github.com/ansible/awx) | — |
+| Canal de vulnerabilidades | [`ossf/wg-globalcyberpolicy`](https://github.com/ossf/wg-globalcyberpolicy) (lista de obligaciones) | **Apache-2.0** |
+| Plataforma de notificación | registro en la *single reporting platform* **sólo cuando haya algo que notificar**, pero **cuentas EU Login creadas antes** | — |
+
+**Wiring:**
+1. Redacta la **política del art. 24(1)** y publícala donde se pueda leer sin pedir permiso.
+2. Pon la declaración de rol en **`SECURITY.md`**, nombrando **el *legal person*, el artículo y el
+   proyecto concreto**. El modelo medido más completo es el de `ansible/awx` (*«stewarded by Red Hat,
+   Inc., an open-source software steward as defined in Article 3(14)»* + buzón); el modelo más fino
+   es el de `AvaloniaUI/Avalonia`, que además declara **en negativo** que el software *«is not placed
+   on the market within the meaning of the…CRA»*, que es justo el test del `point 74`.
+3. Abre el **buzón nominal** y conéctalo a alguien, no a un alias muerto.
+4. **Deja rastro de las decisiones de sostenimiento** (gobierno, infraestructura, recursos de
+   ingeniería): son las cuatro formas de soporte que la guía reconoce (`point 75`) y son lo que se
+   enseña cuando alguien pregunta por el propósito.
+5. Crea las cuentas **EU Login** ahora; el registro en la plataforma se hace al notificar.
+
+🔴 **Decirlo en la primera página del entregable:** publicar un `SECURITY.md` que diga *«somos
+custodio»* **no constituye el rol** —*«A project calling a foundation its steward doesn't make it
+one»*— y publicarlo **eligiendo la casilla equivocada a favor propio** es el riesgo real, no la
+omisión. Un mantenedor individual que se declare custodio se ha declarado **fuera de la única
+casilla que podría protegerle**.
+
+---
+
+## Receta 181 — La revisión de reloj: media tarde, una página, y el cliente comprueba el defecto él mismo
+
+**For:** entrada comercial. Es la oferta más barata de colocar de este plano porque el defecto que
+busca **es sistemático, tiene dirección conocida y es verificable por el cliente en cinco minutos**.
+
+**El defecto:** hay dos fechas —**11 sep 2026** para la notificación del **fabricante** y **11 dic
+2027** para las obligaciones del **custodio**— y la primera se está aplicando al segundo. Medido de
+primera mano en este pase: `thelia/thelia` lo escribe así en su propio documento de respuesta a
+incidentes de la CRA, y el canal secundario repite la misma conflación. **Siempre adelanta el reloj,
+nunca lo atrasa**, porque la fecha de los fabricantes es la que circula.
+
+| Capa | Componente | Licencia |
+|-------|-----------|---------|
+| Clasificador determinista | `cra_scope_classifier.py` en [`alirezarezvani/claude-skills`](https://github.com/alirezarezvani/claude-skills) — 22.242 B, `sha256₁₂ 2d29903f20a5`, *stdlib only, no network* | **MIT** |
+| Referencia de fechas | `orcwg/cra-hub` `faq/stewards/duties/start-date` y `faq/cra-itself/timeline` | **CC-BY-4.0** |
+| Localización del defecto | `gh api search/code` con `"open-source software steward"` entrecomillada | — |
+
+**Wiring:**
+1. Localiza en el repositorio del cliente **toda mención del régimen** (`SECURITY.md`, `docs/`,
+   `ROADMAP.md`: las tres ubicaciones medidas).
+2. Clasifica cada artefacto con la `Receta 179`.
+3. **Cruza rol contra fecha.** Rol custodio con fecha de septiembre de 2026 = defecto. Rol
+   fabricante con fecha de diciembre de 2027 = defecto **en la dirección peligrosa**.
+4. Entrega **una página** por proyecto: rol, artículo, fecha correcta, cita de la fuente y el
+   `diff` propuesto sobre el fichero.
+
+🥇 **Por qué cierra bien con lo que esta página ya decía.** El cierre de la `Receta 178` sostenía que
+hay *«ontologías del quién y ninguna calculadora del cuánto»*. **Sigue siendo cierto** —nadie ha
+escrito la calculadora de la multa— pero este pase encontró lo que faltaba en medio: **un
+clasificador del QUÉ RÉGIMEN**, determinista y MIT. ⇒ 📌 **La ley `T388` de `energy` se afina: el
+software abierto de cumplimiento nace donde el deber obliga a producir un artefacto, y por eso hay
+clasificador (el rol decide qué artefacto debes) y no hay calculadora (la multa no obliga a producir
+nada).**
+
+🔴 **Y el límite, en la misma línea: `0 de 14` artefactos de este pase se EJECUTARON.** El
+clasificador se leyó por bytes; su comportamiento real está **sin medir** (`G59-7`), y la primera
+tarea de quien venda esta receta es correrlo contra sus propios *fixtures*.

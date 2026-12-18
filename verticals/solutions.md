@@ -6,6 +6,33 @@ updated: 2026-12-18
 
 # 🏭 Verticales de partida — Enterprise
 
+> ## 🔄 Pase 59, 2026-12-18 — **la plataforma base gana una columna que decide la propuesta antes que la licencia: QUIÉN RESPONDE DE ELLA ante la CRA**
+>
+> La tesis de esta página —*las plataformas base son copyleft, la capa de agentes es permisiva, y
+> por eso la IP de Globant vive arriba*— **se sostiene y no se toca**. Lo que este pase añade es
+> una **segunda columna de riesgo** sobre la misma fila, y es **anterior** a la licencia en el
+> orden de la conversación con el cliente: **si la plataforma base no tiene custodio, nadie
+> responde de su seguridad y la due diligence del art. 13(5) recae ENTERA sobre quien la integra
+> — es decir, sobre el cliente y sobre Globant.**
+>
+> | Plataforma base | Repo | Licencia **por bytes** | ¿Custodio declarado? | Qué significa para la propuesta |
+> |---|---|---|---|---|
+> | **AWX** — automatización, la base libre de Ansible Automation Platform | [`ansible/awx`](https://github.com/ansible/awx) | **Apache-2.0** (`NOASSERTION`) | 🥇 **SÍ — Red Hat, Inc., art. 3(14), con buzón `cra-steward@redhat.com`** | **El mejor caso del plano:** hay un *legal person* nombrado y un canal de contacto. La due diligence del integrador **tiene a quién preguntar** |
+> | **Thelia** — e-commerce/ERP ligero, fuerte en Francia | [`thelia/thelia`](https://github.com/thelia/thelia) | **GPL-3.0** (GPL-3.0) | **SÍ — OpenStudio**, con proceso de notificación escrito | 🔴 pero **su fecha de notificación discrepa del FAQ del ORC WG** (`G59-4`): la revisión de esa fecha **es trabajo facturable** |
+> | **Wekan** — gestión de tareas kanban autoalojada | [`wekan/wekan`](https://github.com/wekan/wekan) | **MIT** (MIT) · 1.075 B | parcial: cita el régimen en su mapeo de cumplimiento | MIT + régimen citado = **la fila más fácil de incorporar** de esta tabla |
+> | **Cozystack** — plataforma de nube privada (Kubernetes) | [`cozystack/cozystack`](https://github.com/cozystack/cozystack) | **Apache-2.0** (Apache-2.0) · 11.356 B | **en `ROADMAP.md`**, no en una nota legal | 🥇 **el rol como TRABAJO PLANIFICADO**: el único del plano que lo trata como entrega de ingeniería y no como texto |
+> | **Odoo**, **ERPNext**, **Twenty**, **EspoCRM**, **SuiteCRM**, **Dolibarr**, **OFBiz** | (filas del pase 58, sin cambio) | sin cambio | 🔴 **NO MEDIDO en este pase** | **Hueco declarado, no cobertura**: la pregunta *«¿quién es el custodio de tu ERP?»* queda abierta sobre las siete filas que sostienen esta página |
+>
+> 🥇 **La regla operativa, y cabe en una línea de una propuesta:** *la licencia dice si PUEDES
+> construir encima; el custodio dice QUIÉN RESPONDE si lo que hay debajo falla.* Son **dos
+> preguntas** y esta página llevaba 33 puertas haciendo sólo la primera — que es, en otro eje,
+> exactamente la lección que `energy` 63 pagó al separar *«¿cuántos hay?»* de *«¿puedo
+> embarcarlos?»*.
+>
+> 🔴 **Y la tercera columna de la tabla es `NO MEDIDO` en siete de once filas. Se dice.** Medirla
+> cuesta una tarde: es `git ls-tree` + `SECURITY.md` por cada plataforma base, y el canal quedó
+> probado en este pase.
+
 > ## 🔄 Pase 58, 2026-12-18 — **la tesis de esta página se sostiene y gana una EXCEPCIÓN MEDIDA: la plataforma más usada tiene su licencia donde nadie la busca, y la más moderna es copyleft CON una puerta abierta a propósito**
 >
 > La tesis —*las plataformas base son copyleft, la capa de agentes es permisiva, y por eso la IP de

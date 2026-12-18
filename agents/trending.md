@@ -8,7 +8,278 @@ updated: 2026-12-18
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-18 — quincuagesimoctavo pase (latest) — **Puerta 32: ¿quién cobra? — la CRA EXIME DE MULTA AL CUSTODIO DE SOFTWARE ABIERTO Y EN EL MISMO REGLAMENTO OBLIGA A LA AUTORIDAD A DARLE ÓRDENES, así que la exención no es del PROCEDIMIENTO sino sólo del DINERO. Más: el oráculo de existencia de GitHub que a esta KB le faltaba desde el pase 49 resulta ser `git ls-remote`, y con él se prueban 16 de 16 identidades y se refutan 3 de 7 «direcciones muertas» propias. Y la licencia deja de ser un valor del repositorio para ser una FUNCIÓN DEL CAMINO, en TRES ejes medidos**
+## 2026-12-18 — quincuagesimonoveno pase (latest) — **Puerta 33: ¿quién cuenta como custodio? — EL ROL NO ES UNA PROPIEDAD DE LA ORGANIZACIÓN SINO DEL PAR (ORGANIZACIÓN, PROYECTO), Y NI SE PIDE, NI SE CONCEDE, NI SE REGISTRA. Más: el buzón que faltaba desde el pase 57 existe y lo puso el privado (`cra-steward@redhat.com`); el árbol de decisión que este sobre predijo en CERO existe, es MIT y acierta la fecha que un proyecto en producción falla; y `git clone` contra un tercero público abre el canal que esta KB llevaba 13 pases dando por cerrado**
+
+**La puerta.** El pase 58 estableció que al custodio **no se le multa pero se le ORDENA** (arts.
+64(10)(b) + 52(3) + recital 120) y dejó `2058-G3`: **falta la pregunta que decide a quién se aplica
+todo eso.** La **Puerta 33**, nominación nº 1 del pase 58, la hace: *«al software abierto no se le
+multa»* convertido en *«a ESTE proyecto, sí o no»*, que es lo único que un cliente pregunta.
+
+**Sobre sellado:** `compose/predictions_pase59.md`, **13.078 B**, `sha256₁₂ 277fda77b234`, sellado
+`2026-12-18T23:36:25Z` **ANTES** de la primera `WebSearch`, del primer `gh api search/*` y del
+primer `git ls-remote` contra un tercero. Antes del sello sólo se hizo leer el corpus local y
+**adelantar y verificar el puntero** a `gaming` en `origin/main` de `globant-kb` (`b118118`).
+
+---
+
+### 🥇🥇🥇 HALLAZGO 1 — LA UNIDAD DE CLASIFICACIÓN NO ES LA ORGANIZACIÓN: ES EL PAR (ORGANIZACIÓN, PROYECTO), Y A VECES LA VERSIÓN
+
+Leído por bytes sobre [`orcwg/cra-hub`](https://github.com/orcwg/cra-hub) (**CC-BY-4.0**,
+`LICENSE.md` 13.276 B, rama `main`, `HEAD 2dc81270`, último push 2026-11-11), cuyo FAQ trae
+`canonical-id`, `Status` e *issues* de origen por respuesta:
+
+| Pregunta de la Puerta 33 | Respuesta medida por bytes | Dónde |
+|---|---|---|
+| ¿Forma o función? | 🥇 **LAS DOS, en ese orden**: filtro de **FORMA** (*legal person*) → exclusión (*other than a manufacturer*) → test de **FUNCIÓN** (*purpose of systematically providing support on a sustained basis*) → resultado (*ensures the viability*) | art. **3(14)**, no el 24 |
+| ¿Una empresa que mantiene su proyecto abierto? | **Custodio**, en la mayoría de los casos — y **fabricante** del producto que lo incorpora | `stewards/own-software` |
+| ¿Puede un proyecto no tener custodio? | **Sí, y es el caso MAYORITARIO.** *«Most open source projects will not have a steward»* | `stewards/do-all-projects-have-stewards` |
+| ¿Se pide? ¿Se concede? | 🥇 **Ni una cosa ni otra.** *«Nobody designates stewards»*, y **no hay opción de salir** | `stewards/opt-in` |
+| ¿Hay padrón? | 🔴 **No.** *«no registration, declaration or listing»* | `stewards/registration` |
+| ¿Puede una persona física serlo? | **Nunca.** Si monetiza, es **fabricante** con las obligaciones del art. 13 | `maintainers/solo-maintainer-steward` |
+
+
+🥇 **La frase que lo fija, citada por el hub desde la guía de la Comisión:** *«Being a steward for
+one specific FOSS does not mean that that legal person is necessarily also a steward for other FOSS
+that it publishes»* (`CRA-GUIDANCE point 72`). Y una misma organización puede ser **custodio de un
+proyecto, fabricante de otro, y nada de un tercero** que sólo aloja (`point 73`, `point 78`).
+
+🥇🥇 **Y el caso que rompe la intuición: puede ser las dos cosas del MISMO software.** Quien publica
+una edición comunitaria gratuita y vende una monetizada *«is deemed a steward to the free (or
+community) version, and a manufacturer to the monetised version»* (`point 76`, `point 53`). ⇒ **Las
+dos casillas no son excluyentes por organización ni por proyecto: lo son por ARTEFACTO PUESTO EN EL
+MERCADO.**
+
+📌 **Consecuencia directa sobre esta KB, y es por lo que se añade el control `C23`:** una celda que
+diga *«Red Hat: custodio»* **publica una licencia que no existe**, igual que una columna SPDX única
+sobre un repo con licencia particionada (hallazgo del pase 58). **El rol sin el proyecto no es un
+dato.**
+
+### 🥇🥇🥇 HALLAZGO 2 — LA CATEGORÍA NO SE PIDE, NO SE CONCEDE Y NO SE REGISTRA — Y AUN ASÍ UNA DE SUS CUATRO PATAS ES UNA DECISIÓN
+
+Es la clase que el sobre declaró ausente (*«LA ASUNCIÓN VOLUNTARIA: si una entidad puede
+DECLARARSE custodio sin serlo por definición, la categoría deja de ser un hecho y pasa a ser una
+elección»*) y el hub la contesta en `stewards/opt-in` (✅ Approved, *issue* 162):
+
+> *«Neither. Your organisation is an open-source software steward when it meets the definition.
+> What counts is what it does, not whether it calls itself a steward or someone names it one.»*
+> *«Nobody designates stewards. The CRA gives no authority, project or other organisation the power
+> to appoint one.»* *«There is no opting out either.»*
+
+Y `stewards/registration`: *«Becoming a steward involves no registration, declaration or listing»*.
+Y `stewards/nominations`: los reguladores **no nominarán** custodio para un proyecto que no lo
+tenga, *«however important the project»*.
+
+🥇 **Pero el mismo texto deja una rendija exacta, y es la parte vendible:** lo que la organización
+decide por sí misma es **su propósito** — *«That is as close as the CRA comes to opting in: a
+decision to sustain the project, shown by what the organisation then does, not a declaration.»*
+⇒ 📌 **El rol es un HECHO sobre la conducta que contiene una DECISIÓN sobre el propósito. No se
+declara: se constituye haciendo, y se prueba con lo hecho.** Eso es un entregable (`Receta 180`).
+
+🥇🥇 **Y es el espejo exacto del pase 58, dos puertas seguidas con la misma especie de hueco:** allí
+la multa existía y el **expediente** no; aquí la **categoría** existe y el **padrón** no. ⇒ **El
+derecho escribe el SUJETO y no escribe el PADRÓN.** `M2` del sobre, confirmada.
+
+### 🥇🥇🥇 HALLAZGO 3 — EL BUZÓN QUE FALTABA DESDE EL PASE 57 EXISTE, Y LO HA PUESTO EL PRIVADO
+
+El pase 57 publicó *«falta el buzón»* y el 58 lo reinterpretó como calendario. Este pase encuentra
+**un buzón real, leído por bytes** — y no es de la autoridad:
+
+> `ansible/awx`, `SECURITY.md`, rama `devel`: *«This project is stewarded by **Red Hat, Inc.**, an
+> open-source software steward as defined in Article 3(14)… Contact: `cra-steward@redhat.com`»*
+
+🥇 **Y el fichero canónico de la declaración ya existía: `SECURITY.md`, en 7 de los 12 proyectos
+localizados.** Nadie inventó un artefacto nuevo; se reutilizó el que GitHub ya pedía para el reporte
+de vulnerabilidades. **Tabla completa de los 12 en `repos/foundations.md`.**
+
+🔴 **Lo que esto NO prueba, y se dice en la misma línea:** por `stewards/opt-in`, *«A project calling
+a foundation its steward doesn't make it one»*. Las 12 filas publican **una declaración**, no una
+**calificación** (`G59-5`).
+
+### 🥇🥇 HALLAZGO 4 — LA LÍNEA DECLARADA PERDIBLE SE PARTE EN DOS, Y EL SOBRE PAGA PORQUE ESTABA DECLARADA
+
+El sobre nombró `M3` perdible: *«si la frontera real es la puesta a disposición en el mercado con
+independencia del cobro, M3 cae y el consejo comercial de esta KB queda mal calibrado por el lado
+peligroso»*. **Medido:**
+
+- ✅ **`M3` SOBREVIVE.** La frontera **es** la monetización: *«If you place it on the market, you are
+  its manufacturer. If you sustain it without placing it on the market, you are its steward»*
+  (`CRA-GUIDANCE point 74`), y el recital 18 excluye del *placing on the market* el software abierto
+  *«not monetized by their manufacturers»*. **El consejo comercial de esta KB está bien calibrado.**
+- 🔴 **`C3` REFUTADA.** Dije *«las dos casillas son MUTUAMENTE EXCLUYENTES»*. **No lo son**: misma
+  organización, mismo software, los dos roles por ediciones (Hallazgo 1).
+
+🥇 **Y esto es exactamente para lo que la flota separa `M` de `C` (deuda 12 de `energy` 51): el
+mecanismo acierta y la conclusión falla, y si se puntuaran juntos se perdería la mitad que sirve.**
+Tercera confirmación consecutiva de que **nombrar la línea perdible antes de abrir el sobre hace que
+el sobre pague aunque baje el marcador.**
+
+### 🥇🥇 HALLAZGO 5 — EL ÁRBOL DE DECISIÓN EXISTE, ES MIT, Y ACIERTA LA FECHA QUE EL PROYECTO EN PRODUCCIÓN FALLA
+
+`C6` predijo **cero** repositorios permisivos con un árbol de decisión *«¿soy custodio?»*.
+**REFUTADA por un artefacto**, y de la especie que esta KB cataloga: `cra_scope_classifier.py` en
+[`alirezarezvani/claude-skills`](https://github.com/alirezarezvani/claude-skills) (**MIT**, 1.071 B,
+línea 1), **22.242 B**, `sha256₁₂ 2d29903f20a5`, *«deterministic, stdlib only, no network»*, con
+`role ∈ {manufacturer, importer, distributor, own_brand, modifier, steward}` y fixture de custodio.
+
+| Fuente, **las dos leídas por bytes** | Fecha que da para la notificación del CUSTODIO |
+|---|---|
+| `cra_scope_classifier.py:203` | *«Article 24 duties apply from 11 Dec 2027»* |
+| `orcwg/cra-hub`, `stewards/start-date` | **11 dic 2027**; y *«The earlier date of 11 September 2026 … is for manufacturers only»* |
+| 🔴 [`thelia/thelia`](https://github.com/thelia/thelia), `docs/security/cra-incident-response.md` | *«The reporting obligations apply from **11 September 2026**»* |
+
+🔴 **`G59-4`: CONFLICTO PUBLICADO, NO RESUELTO.** Dos contra uno no es un método; **no se promedia y
+no se elige**. Lo que sí se dice es que **la confusión es sistemática, no un desliz**: un resumen
+secundario de este mismo pase repitió *«reporting obligations started September 11, 2026, and full
+enforcement begins December 11, 2027»* sobre el rol de custodio. ⇒ 📌 **Y eso es el producto: la
+revisión de la fecha en un documento de cumplimiento ajeno es trabajo facturable de media tarde**
+(`Receta 181`).
+
+🔴 **Y el límite: `0 de 14` ejecutados.** El clasificador se **leyó**; no se corrió (`G59-7`).
+
+### 🥇🥇🥇 HALLAZGO 6 — CANAL: `git clone` CONTRA UN TERCERO PÚBLICO FUNCIONA, Y `git ls-tree` ENUMERA DONDE `curl` ADIVINA
+
+Esta KB lleva **13 pases** declarando `gh api repos/{owner}/{repo}` en `403` fuera de `gmilano/*` y
+tratando el árbol de un tercero como ilegible. **Es falso, y el pase 58 tenía la pieza en la mano
+sin usarla:** si `git ls-remote` habla con el repositorio, `git clone` también.
+
+| Canal | Contra un tercero público | Qué da |
+|---|---|---|
+| `gh api repos/{o}/{r}` | **`403`** (13.ª consecutiva) | nada |
+| `gh api search/repositories repo:o/n` | `1` | ★, `pushed_at`, insignia SPDX |
+| `raw.githubusercontent.com/<ruta>` | `200` / `404` | **un fichero cuyo nombre hay que ADIVINAR** |
+| 🥇 **`git clone --depth 1`** | **`rc=0`** | **el árbol entero por bytes** |
+| 🥇 **`git clone --filter=blob:none --no-checkout` + `git ls-tree`** | **`rc=0`** | **EL ÍNDICE DE NOMBRES, barato** |
+
+🥇🥇🥇 **Y la prueba de por qué importa, que es un defecto PROPIO de este pase:** sobre
+`AvaloniaUI/Avalonia` probé **14 grafías** de fichero de licencia por `curl`
+(`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING`, `LICENCE.md`, `licence`, `LICENCE`, `License.md`,
+`licenses/LICENSE`, `LICENSE.TXT`, `nukit/LICENSE`, `src/LICENSE`, `.github/LICENSE`, `COPYING.txt`)
+y **las 14 dieron `404`**. `git ls-tree` devolvió la buena en una llamada: **`licence.md`** —
+minúscula **y** grafía británica **y** `.md`, 1.096 B, *«The MIT License (MIT) · Copyright (c)
+AvaloniaUI OÜ»*. ⇒ 📌 **Una sonda de grafías es una LISTA DE CONJETURAS, no un censo. Enumerar no es
+más barato que adivinar: es que adivinar no termina nunca.**
+
+🥇 **Y la corrección más incómoda, contra el propio pase 58:** aquí **la insignia SPDX acertó
+(`MIT`) y mis bytes fallaron**. El pase 58 publicó la regla *«la licencia se lee por bytes, no por
+la insignia»* sobre tres casos donde la insignia mentía. **Las dos cosas son ciertas y la regla
+estaba mal enunciada:** insignia y bytes **fallan en direcciones distintas** —la insignia yerra la
+FAMILIA, la sonda de bytes yerra la EXISTENCIA— y la regla correcta no es *«bytes vencen a
+insignia»* sino **«enumerar vence a adivinar, y después leer bytes»**.
+
+### 📊 SOBRE SELLADO DEL PASE 59 — PUNTUACIÓN COMPLETA
+
+| Predicción | Veredicto | Evidencia |
+|---|---|---|
+| **`P1`** definición híbrida, forma→función, **en el art. 3 y no en el 24** | ✅ **ACIERTA** | art. **3(14)**, cuatro patas, verificado en `stewards/what-is-a-steward` + `stewards/opt-in` |
+| **`M1`** el filtro de **FORMA** es el que de verdad decide | ✅ **ACIERTA, y REFORZADA por donde no esperaba** | el **único** extremo que la Comisión **NO** ha aclarado es `legal person`: `pending-guidance/legal-person-definition` sigue **🛑 Pending Guidance**, y la única respuesta del hub (`legislation/legal-person`) está **⚠️ Draft** y en una línea |
+| **`P2`** puede no haber custodio; no hay deber de designar; **no hay padrón**; `N = 0` en toda lista citable | ✅ **ACIERTA EXACTO** | *«Most open source projects will not have a steward»*; *«no registration, declaration or listing»*; *«Nobody designates stewards»* |
+| **`M2`** el derecho escribe el SUJETO y no el PADRÓN | ✅ **ACIERTA** | espejo del pase 58 (multa sin expediente) |
+| **`C3`** las dos casillas son mutuamente excluyentes | 🔴 **REFUTADA** | mismo software, los dos roles por ediciones (`point 76`, `point 53`) |
+| **`M3`** la **MONETIZACIÓN** es lo que mueve de casilla — **LÍNEA DECLARADA PERDIBLE** | ✅ **SOBREVIVE** | `point 74` + recital 18 |
+| **`P4`** 4 regiones, **1 figura** | ✅ **ACIERTA** | ver los cuatro bloques de `intel/market.md`; APAC y LATAM **declaradas vacías, no silenciadas** |
+| **`C5`** volumen: `steward` desnudo > **70 %** de ruido en la cabeza | ✅ **ACIERTA, y por mucho: 96,7 %** | **29 de 30** fuera de plano; `steward` desnudo = **2.756.608** ficheros |
+| **`C5`** especie: *data steward* / homonimia de dominio | 🔴 **FALLA LA ESPECIE** | la especie real es **BOILERPLATE DE LICENCIA Y CLA**: **11 de 30** son `CLA.md`/`cla.md` y 4 más son `EPL.txt`/`CPL.TXT`/`MPL.txt` — **la EPL define literalmente un *«Agreement Steward»*** |
+| **`M5`** la especie la fija **el gremio que más publica con el token** | ✅ **SOBREVIVE, y queda vindicada** | el gremio resultó ser **el de redactar licencias**, en una KB cuyo plano entero son licencias: **la colisión más cara posible, y DENTRO del plano, no fuera** |
+| **`C6`** cero árboles de decisión permisivos | 🔴 **REFUTADA** | `cra_scope_classifier.py`, MIT, 22.242 B |
+| **`C6`** la licencia dominante de la capa **no será de software** | ✅ **ACIERTA** | el hub es **CC-BY-4.0** |
+| **`P7`** entorno: 25.º pase sin host normativo primario | ✅ **ACIERTA 4 de 4** | `eur-lex` **`403 connect_rejected`**; `raw` `200`; `gh api repos` `403`; falso conocido **`rc=128`** |
+| **`P8`** signo (≥1 orden) + identidad (`orcwg/cra-hub` presente) | ◐ **PARCIAL, y la causa es mía** | signo ✅ (**968** vs **10.880** = **11,2×**) e identidad ✅ (**30 de 50**), pero **medí FICHEROS y el predicado decía «repositorios no-fork»**: el canal cuenta ficheros y yo escribí repos |
+
+**MARCADOR: 7 aciertos (2 de ellos mecanismos que sobreviven a su conclusión), 1 parcial, 3
+refutadas.** 🥇 **Y las tres refutadas pagan el pase entero**: `C3` da el Hallazgo 1, la especie de
+`C5` da la lección de colisión dentro del plano, y `C6` da el Hallazgo 5.
+
+### 🔴 TRES DEFECTOS PROPIOS, PUBLICADOS EN VEZ DE CORREGIDOS A CIEGAS
+
+1. 🔴 **`-w` SOBRE UN PREFIJO FABRICA UN CERO, que es el modo de fallo SIMÉTRICO al que `energy` 63
+   pagó.** Allí una sonda **sin** `-w` fabricó seis atribuciones falsas (`KES` ⊂ *makes*). Aquí la
+   heredé y la apliqué a un **prefijo**: `grep -w monetis` = **0**, `grep monetis` = **57**.
+   Medido: `monetise` `-w`=25 / plano=41; `monetisation` 22/22. ⇒ 📌 **La regla completa, que
+   `energy` sólo tenía a medias: `-w` es obligatoria sobre una PALABRA y prohibida sobre un
+   PREFIJO; sin `-w` el falso es POSITIVO, con `-w` el falso es CERO, y un cero no se parece a un
+   error.**
+2. 🔴 **14 grafías a `404` y la buena era la 15.ª** (Hallazgo 6). Mi sonda de licencia era una lista
+   de conjeturas con aspecto de censo.
+3. 🔴 **`P8` sellada en «repositorios no-fork» y medida en FICHEROS.** `search/code` devuelve
+   `total_count` de ficheros; no lo convertí y no lo declaré al sellar. Se puntúa **PARCIAL** con la
+   causa escrita, no como acierto.
+
+### 🧪 CANAL, RE-PROBADO NO SUPUESTO
+
+**Existencia y vida por CÓDIGO DE SALIDA de `git ls-remote` (no por el `head` de la tubería, que
+`energy` 63 descubrió que miente): `14 de 14 rc=0`; referente conocido-falso
+`gmilano/esto-no-existe-pase59` `rc=128`.** `search/repositories repo:gmilano/esto-no-existe-pase59`
+devuelve **`422`** — **el mismo `422` que un nombre mudado**, de modo que la nominación nº 2 del
+pase 58 (*«sólo el protocolo git sostiene «no existe»»*) **queda reproducida en este pase con su
+falso conocido**. `default_branch` por `--symref` **antes del primer byte**: **`devel`** en
+`ansible/awx` y **`master`** en `meetecho/janus-gateway` — **2 de 14 fuera de `main`**, y suponer
+`main` habría publicado *«sin `SECURITY.md`»* sobre la declaración de Red Hat.
+
+**Hosts rehusados, y la distinción se publica (deuda 17 de `energy` 63):** `eur-lex.europa.eu`
+**`403 connect_rejected` — RECHAZADO POR POLÍTICA DE RED**, no caído; `www.cyberresilienceact.eu` y
+`cra.orcwg.org` **`ENOTFOUND`**, es decir **fuera del conjunto de dominios permitidos de la sesión**.
+⇒ **Ningún texto normativo primario entró en este pase. 25.ª vez.**
+
+### 🧹 HIGIENE — `compose/code/p59-quien-es-custodio/`
+
+`pase59_puerta.py` hereda `C14`-`C22` y añade **`C23`**: *toda fila que atribuya un ROL de la CRA
+(custodio / fabricante) a una organización debe nombrar el PROYECTO concreto sobre el que lo
+atribuye, o declarar que no se atribuye.* Es `C23` porque es el Hallazgo 1 convertido en
+comprobación: **el rol sin el proyecto no es un dato.**
+
+🥇 **Y se paga la deuda 3 de `energy` 63 —*«el volumen esperado de un control nuevo está acotado por
+la frecuencia en el corpus del token sobre el que engancha»*— MIDIÉNDOLO ANTES de escribir el
+control, no después:** `custodio` = 66 líneas / 10 ficheros, `steward` = 78 / 13,
+`"open-source software steward"` = 23 / 8, y **filas de tabla que atribuyen un rol = 13**. ⇒ **La
+cota se escribió antes que el control: `≤ 13` sobre el corpus histórico.** Es exactamente lo que
+`energy` 63 no hizo cuando predijo >1.000 disparos para `C22` y midió 4.
+
+**Deuda 4 de `energy` 63 aplicada:** el control se corrió **contra las secciones que este pase
+acaba de escribir**, no sólo contra el corpus histórico — y **las dos clases de defecto que importan
+sólo aparecieron en el barrido nuevo**. `--autotest` = **10 controles, 3 FIRE / 7 SILENT, 0
+fallos**, con control negativo de prefijo (`monetisation` no debe disparar) y los **dos** sentidos de
+la frontera (`custodio` y `fabricante` desnudos), porque un control que vigilara una sola casilla
+publicaría media verdad.
+
+**APPORTIONAMIENTO DE LOS 16 DISPAROS INICIALES, publicado y no corregido a ciegas:** **2 defectos
+REALES míos** —`(latest)` duplicado en los dos ficheros *append-only*, cazados por la puerta
+**heredada**, corregidos—; **2 disparos heredados STALE POR CONSTRUCCIÓN**; **13 falsos positivos del
+instrumento `C23`**; y **1 colisión léxica real**. **Defectos reales de la clase `C23` en el corpus:
+0.** Reparto completo y las dos correcciones del instrumento en
+`compose/code/p59-quien-es-custodio/README.md`.
+
+🥇🥇 **Y el hallazgo que vale más que el control: `steward` colisiona DENTRO de esta KB por la misma
+especie por la que colisiona fuera.** El único disparo de `C23` sobre el corpus histórico fue
+`intel/market.md:155`, *«The one layer with no neutral **steward**»* — el sentido **ordinario
+inglés**, en un párrafo escrito **antes** de que esta KB supiera que `steward` era un término
+técnico. ⇒ 📌 **Cuando una palabra ordinaria se vuelve término legal, el corpus propio queda
+contaminado HACIA ATRÁS, y ningún control puede separar los dos usos sin mirar el SUJETO de la
+frase.** La exclusión que lo arregla es principiada, no un parche: **una aserción de AUSENCIA nunca
+es una atribución.**
+
+🔧 **Y un defecto del INSTRUMENTO HEREDADO que esta flota va a repetir en las doce industrias: una
+puerta no debe codificar en duro el ordinal de su propio pase.** La del pase 58 exige literalmente
+*«quincuagesimoctavo pase (latest)»*, de modo que **falla el pase 59 por construcción y el fallo se
+parece a un defecto del corpus**. Aquí no se reescribió (regla de flota): se **clasificó** y se
+rehízo la comprobación con el ordinal vigente. **El arreglo es leer el ordinal DEL CORPUS y
+comprobar que es el más reciente, no que es uno literal.**
+
+### 📌 HUECOS DECLARADOS DEL PASE 59 — registro completo en `intel/market.md`
+
+`G59-1` 25.º pase sin host normativo primario · `G59-2` la guía **C(2026) 5252 final de 27 jul 2026
+NO SE LEYÓ**, sólo sus puntos citados · `G59-3` **`legal person` sigue 🛑 Pending Guidance: el filtro
+que decide todo es el que no está definido** · `G59-4` **conflicto de fecha publicado, no resuelto**
+· `G59-5` ninguna de las 12 declaraciones contrastada contra el registro del declarante · `G59-6`
+**APAC y LATAM: buscado y NO ENCONTRADO, declarado como hueco informado** · `G59-7` **14 de 14 vivos
+y 0 ejecutados** · `G59-8` **el seguro sigue sin medir, CUARTO pase consecutivo — deuda, no
+acierto**.
+
+**CERO acciones hacia fuera: 0 *issues*, 0 PR, 0 comentarios, 0 contactos. 0 de 14 ejecutados.**
+Leer bytes no es ejecutar código, y la distinción se publica.
+
+---
+
+## 2026-12-18 — quincuagesimoctavo pase — **Puerta 32: ¿quién cobra? — la CRA EXIME DE MULTA AL CUSTODIO DE SOFTWARE ABIERTO Y EN EL MISMO REGLAMENTO OBLIGA A LA AUTORIDAD A DARLE ÓRDENES, así que la exención no es del PROCEDIMIENTO sino sólo del DINERO. Más: el oráculo de existencia de GitHub que a esta KB le faltaba desde el pase 49 resulta ser `git ls-remote`, y con él se prueban 16 de 16 identidades y se refutan 3 de 7 «direcciones muertas» propias. Y la licencia deja de ser un valor del repositorio para ser una FUNCIÓN DEL CAMINO, en TRES ejes medidos**
 
 **La puerta.** El pase 57 encontró la cifra (15 M € / 3 %, art. 99(4)(b)) y descubrió que **falta el
 buzón**. La **Puerta 32**, nominación nº 1 del pase 57, pregunta lo que convierte *«te pueden multar

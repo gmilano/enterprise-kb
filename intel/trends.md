@@ -5098,3 +5098,72 @@ sólo cuando varias fuentes convergen EN CITAR LA MISMA FUENTE PRIMARIA**, y tra
 sin procedencia como señal de fabricación y no de novedad. Un cliente que pregunta «¿nos pueden
 multar?» merece saber que la respuesta de hoy es **«el instrumento existe, está numerado y no se ha
 usado nunca»** — las tres cosas, no sólo la primera.
+
+
+## 28. El rol regulatorio dejó de ser un atributo de la empresa y pasó a ser un atributo del par (empresa, proyecto)
+
+Es el hallazgo de la Puerta 33 y cambia la forma de las tablas, no sólo su contenido. La CRA define
+*open-source software steward* en su **artículo 3(14)** como *«a legal person, other than a
+manufacturer, that has the purpose or objective of systematically providing support on a sustained
+basis for the development of specific products with digital elements, qualifying as free and
+open-source software and intended for commercial activities, and that ensures the viability of
+those products»*. La guía de la Comisión de **27 de julio de 2026** (`C(2026) 5252 final`) lo aplica
+**proyecto a proyecto**: *«Being a steward for one specific FOSS does not mean that that legal
+person is necessarily also a steward for other FOSS that it publishes»* (`point 72`), de modo que
+una misma organización puede ser **custodio** de unos proyectos, **fabricante** de otros y **nada**
+de los que sólo aloja (`point 73`, `point 78`). Y, en el caso que rompe la intuición, puede ser las
+dos cosas **del mismo software**: quien publica edición comunitaria y vende edición monetizada *«is
+deemed a steward to the free (or community) version, and a manufacturer to the monetised version»*
+(`point 76`, `point 53`).
+
+**So what:** toda matriz de proveedores con una columna *«rol CRA»* por empresa está mal formada, la
+de esta KB incluida hasta este pase. La unidad de análisis es **(organización, proyecto, versión)**,
+y una propuesta que prometa *«clasificamos tu exposición a la CRA»* tiene que cotizar **por
+artefacto publicado**, no por cliente. Es el mismo error de forma que una columna SPDX única sobre un
+repositorio con licencia particionada, y se detecta igual.
+
+## 29. La categoría existe sin padrón: no se pide, no se concede, no se registra — y la única parte que la empresa decide es su propósito
+
+El régimen de custodio es la primera categoría regulatoria de este plano que **no tiene mecanismo de
+entrada ni de salida**. El FAQ del Open Regulatory Compliance Working Group, leído por bytes, lo dice
+tres veces: *«Nobody designates stewards. The CRA gives no authority, project or other organisation
+the power to appoint one»*; *«Becoming a steward involves no registration, declaration or listing»*;
+y los reguladores **no nominarán** custodio para un proyecto que no lo tenga, *«however important the
+project»*. Tampoco hay salida voluntaria: *«There is no opting out either»*. A cambio, la condición
+se extingue sola — una organización que **deja** de dar soporte sistemático *«may no longer be a
+steward for that project»* (`CRA-GUIDANCE point 83`).
+
+Esto deja una rendija precisa y es donde está el trabajo: la única pata de la definición que la
+organización fija por sí misma es **el propósito** — *«That is as close as the CRA comes to opting
+in: a decision to sustain the project, shown by what the organisation then does, not a
+declaration»*. Y el mercado ya la está usando: **doce proyectos** localizados por una sola consulta
+escriben su régimen en el árbol del propio repositorio, **siete de ellos en `SECURITY.md`**, con
+casos como `ansible/awx` nombrando a **Red Hat, Inc.** y publicando el buzón `cra-steward@redhat.com`.
+
+**So what:** la declaración **no constituye el rol** —decirlo es obligatorio para no engañar al
+cliente— pero **sí es la prueba de la conducta que lo constituye**, y es lo único que un integrador
+aguas abajo puede leer cuando hace la *due diligence* del art. 13(5). El entregable no es un
+certificado: es un **expediente de conducta** (política del art. 24(1), canal de vulnerabilidades,
+registro de decisiones de sostenimiento) que resista la pregunta *«¿y qué hicisteis?»*.
+
+## 30. La fecha del deber del custodio se está publicando mal de forma sistemática, y es la revisión más barata que se puede vender hoy
+
+Hay dos fechas y se confunden en una dirección constante. El FAQ del ORC WG es explícito: las
+obligaciones del custodio **empiezan todas el 11 de diciembre de 2027**, y *«the earlier date of 11
+September 2026 for reporting is for manufacturers only»*. En el canal secundario, y también en
+documentación de proyectos reales, aparece la fecha de **septiembre de 2026** aplicada al rol de
+custodio: el propio documento de respuesta a incidentes de `thelia/thelia` —leído por bytes— dice
+*«The reporting obligations apply from 11 September 2026»* bajo un epígrafe que se declara custodio
+y no fabricante. **Las dos fuentes están leídas de primera mano y el conflicto se publica sin
+promediarse.**
+
+El error tiene dirección: **adelanta** el reloj y nunca lo atrasa, porque la fecha de los fabricantes
+es la que circula en prensa. Un proyecto que la adopta se impone un deber quince meses antes de
+tiempo; una empresa que la adopta al revés —aplicando 2027 a un producto que vende— llega tarde al
+deber que sí tiene.
+
+**So what:** revisar qué rol tiene cada artefacto publicado y qué fecha le corresponde es un trabajo
+de media tarde por proyecto, con un entregable de una página y un riesgo asimétrico claro a ambos
+lados. Es la oferta de entrada más fácil de colocar de todo este plano porque **el cliente puede
+comprobar el defecto él mismo en cinco minutos**, y porque existe ya un artefacto MIT que hace la
+clasificación de forma determinista (`cra_scope_classifier.py`, ver `## Receta 181`).

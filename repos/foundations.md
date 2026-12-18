@@ -6,6 +6,51 @@ updated: 2026-12-18
 
 # 🏗️ Repos fundacionales — Enterprise
 
+> ## 🔄 Pase 59, 2026-12-18 — **la capa que contesta la Puerta 33 no es un repositorio de cumplimiento: son los PROYECTOS MISMOS, declarando su régimen en `SECURITY.md`**
+>
+> El pase 58 encontró que la capa fundacional de la Puerta 32 eran **mapas de la autoridad**
+> (ontologías, grafos, FAQ). La Puerta 33 tiene una capa distinta y **no estaba censada en 33
+> puertas**: proyectos de software **en producción** que escriben, en su propio árbol, **qué rol
+> de la CRA tienen y quién lo asume**.
+>
+> 🥇 **Y el hallazgo de forma: el fichero canónico ya existía y es `SECURITY.md`** — **7 de los 12**
+> repositorios localizados ponen ahí la declaración, un fichero que GitHub ya pedía para otra cosa
+> (el canal de reporte de vulnerabilidades). **Nadie tuvo que inventar un artefacto: se reutilizó
+> uno.**
+> 
+| Proyecto | ★ | Licencia **por bytes** (insignia) | Quién se declara, y **de qué proyecto** | Fichero |
+|---|---|---|---|---|
+| [`ansible/awx`](https://github.com/ansible/awx) | 15.692 | **Apache-2.0** (`NOASSERTION`) · `LICENSE.md` 9.303 B, nombra en la **línea 1** | 🥇 **Red Hat, Inc.**, citando el **art. 3(14)** y publicando **buzón propio**: `cra-steward@redhat.com` | `SECURITY.md` |
+| [`AvaloniaUI/Avalonia`](https://github.com/AvaloniaUI/Avalonia) | 31.960 | **MIT** (MIT) · 🔴 el fichero es **`licence.md`** —minúscula y grafía británica—, 1.096 B | **AvaloniaUI OÜ**, y además la declaración **NEGATIVA**: *«is not placed on the market within the meaning of the…CRA»* | `SECURITY.md` |
+| [`meetecho/janus-gateway`](https://github.com/meetecho/janus-gateway) | 9.219 | **GPL-3.0** (GPL-3.0) · `COPYING` 35.694 B | **Meetecho**, art. **24**, versión **1.0.1** fechada **14 sep 2026**, y el propósito escrito: dar a las autoridades *«a single, verifiable reference document if they ever ask for one (Art. 24(2))»* | `SECURITY.md` |
+| [`thelia/thelia`](https://github.com/thelia/thelia) | 884 | **GPL-3.0** (GPL-3.0) · `LICENSE` 35.148 B | **OpenStudio**, custodio *«not as a manufacturer: no CE marking and no conformity assessment are required»* | `docs/security/cra-incident-response.md` |
+| [`wekan/wekan`](https://github.com/wekan/wekan) | 21.194 | **MIT** (MIT) · 1.075 B | cita el régimen de custodio en su propio mapeo de cumplimiento | `docs/Compliance/Sources.md` |
+| [`ChilliCream/graphql-platform`](https://github.com/ChilliCream/graphql-platform) | 5.773 | **MIT** (MIT) · 1.082 B | declara el rol en su política de seguridad | `SECURITY.md` |
+| [`cozystack/cozystack`](https://github.com/cozystack/cozystack) | 2.456 | **Apache-2.0** (Apache-2.0) · 11.356 B | lo lleva al **`ROADMAP.md`**: el rol como trabajo planificado, no como nota legal | `ROADMAP.md` |
+| [`stephanrauh/ngx-extended-pdf-viewer`](https://github.com/stephanrauh/ngx-extended-pdf-viewer) | 582 | **Apache-2.0** (Apache-2.0) | proyecto de **un solo mantenedor** que nombra el régimen — y por `maintainers/solo-maintainer-steward` **una persona física no puede ser custodio** | `SECURITY.md` |
+| [`vortex-data/vortex`](https://github.com/vortex-data/vortex) | 3.418 | **Apache-2.0** (Apache-2.0) | declara el rol en su política de seguridad | `SECURITY.md` |
+
+>
+> **Censo del canal, con el control que lo hace interpretable.** Las 12 direcciones salen de una
+> sola consulta: `"open-source software steward"` entrecomillada sobre `search/code`, **968**
+> ficheros, `-repo:gmilano/enterprise-kb` declarado. De los **50** primeros, **30 son
+> `orcwg/cra-hub`** (el hub mismo) y **2** `ossf/wg-globalcyberpolicy`, ambos ya censados por el
+> pase 58; el resto es esta tabla. **Vivos `14 de 14` por código de salida de `git ls-remote`
+> (`rc=0`), contra el referente conocido-falso `gmilano/esto-no-existe-pase59` (`rc=128`).**
+>
+> 🔴 **Advertencia que hay que leer antes de citar cualquier fila de aquí:** `stewards/opt-in`
+> dice que *«Nobody designates stewards… A project calling a foundation its steward doesn't make
+> it one»*. ⇒ **Un `SECURITY.md` que dice «somos custodio» NO constituye el rol: lo declara.**
+> Ninguna de las 12 se contrastó contra el registro mercantil del declarante (`G59-5`). La fila
+> publica **una declaración**, no una **calificación**.
+>
+> 🥇 **Y la fila que enseña el límite de la figura:**
+> [`stephanrauh/ngx-extended-pdf-viewer`](https://github.com/stephanrauh/ngx-extended-pdf-viewer)
+> es un proyecto de **un mantenedor** que nombra el régimen —y por `maintainers/solo-maintainer-steward`
+> **una persona física no puede ser custodio en ningún caso**. Si monetiza, es **fabricante** con
+> las obligaciones completas del art. 13, no las ligeras del art. 24. **La declaración más
+> arriesgada no es la que se excede: es la que elige la casilla equivocada a su favor.**
+
 > ## 🔄 Pase 58, 2026-12-18 — **la capa que contesta la Puerta 32 existe, es permisiva a medias, y NO es software: son MAPAS DE LA AUTORIDAD**
 >
 > El sobre de este pase predijo **cero** repositorios permisivos modelando el **procedimiento** de

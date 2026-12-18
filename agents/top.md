@@ -6,6 +6,33 @@ updated: 2026-12-18
 
 # 🎯 Agentes AI — Enterprise
 
+> ## 🔄 Pase 59, 2026-12-18 — **la clase de agente que esta página no tenía: el CLASIFICADOR DE RÉGIMEN, y existe, es MIT y acierta la fecha que un proyecto en producción falla**
+>
+> El sobre de este pase predijo **cero** repositorios permisivos con un **árbol de decisión**
+> *«¿soy custodio?»* —frente a los que publican texto y listas de comprobación—. **Predicción
+> refutada por un artefacto**, y el artefacto es de la especie que esta KB cataloga: **una
+> *skill* de agente**.
+>
+> | Agente / artefacto | Repo | Licencia **por bytes** (insignia) | Qué hace, medido |
+> |---|---|---|---|
+> | **`cra-readiness` → `cra_scope_classifier.py`** | [`alirezarezvani/claude-skills`](https://github.com/alirezarezvani/claude-skills) | **MIT** (MIT) · `LICENSE` 1.071 B, nombra en la **línea 1** | 🥇 **22.242 B, `sha256₁₂ 2d29903f20a5`, *«deterministic, stdlib only, no network»***. Toma `role ∈ {manufacturer, importer, distributor, own_brand, modifier, steward}` y emite obligaciones. Para `steward` emite: *«no CE marking; Article 24 duties apply from 11 Dec 2027, and Art 64 fines do not apply to stewards (Art 64(10)(b))»* |
+> | **`cra-vulnerability-obligations`** | [`davila7/claude-code-templates`](https://github.com/davila7/claude-code-templates) | **MIT** (MIT) | 35.116 ★. La obligación de notificación de la CRA empaquetada como `SKILL.md` en un catálogo de plantillas de agente |
+>
+> 🥇🥇🥇 **Y el contraste que paga el pase: el clasificador MIT acierta la fecha que
+> [`thelia/thelia`](https://github.com/thelia/thelia) —un proyecto real, en producción— falla.**
+> El clasificador dice **11 dic 2027** para el custodio; el documento de la CRA de Thelia dice
+> *«The reporting obligations apply from 11 September 2026»*, que es **la fecha de los
+> FABRICANTES**. Las dos fuentes están leídas por bytes y **el conflicto se publica, no se
+> promedia** (`G59-4`).
+>
+> 🔴 **Lo que esto NO dice.** El clasificador **no se ejecutó** (`G59-7`): se leyó. Y su acierto se
+> mide contra el FAQ del ORC WG, que **cita** la CRA y **no la es** (`G59-1`).
+>
+> 📌 **Consecuencia para esta tabla, y es la nominación nº 1 del pase 59 a sí mismo:** una columna
+> *«rol CRA»* con valor *«custodio»* **es tan `lossy` como una columna SPDX única**, porque el rol
+> **no es una propiedad de la organización sino del par (organización, proyecto)** — y de la
+> *versión*. Ver `## Receta 179`.
+
 > ## 🔄 Pase 58, 2026-12-18 — **la columna «licencia» de esta tabla es insuficiente por construcción, y aquí se dice en qué filas**
 >
 > Este pase no añade un framework nuevo: **leyó por bytes la licencia de los que ya estaban** y

@@ -8,7 +8,80 @@ updated: 2026-12-18
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-18 — quincuagesimoctavo pase (latest) — **el `422` por fin desambiguado: `git ls-remote` separa «mudado» de «no existe», prueba 16 de 16 identidades por SHA y refuta TRES de las siete «direcciones muertas» que esta KB publicó el pase pasado**
+## 2026-12-18 — quincuagesimonoveno pase (latest) — **el canal que esta KB daba por cerrado lleva 13 pases abierto: `git clone` contra un tercero público devuelve `rc=0`, y `git ls-tree` ENUMERA el árbol donde `curl` sólo adivina nombres de fichero**
+
+**Lo que cambia en la forma de medir este fichero, y es lo más grande desde el `git ls-remote` del
+pase 58.** El pase 58 probó cinco canales contra un referente conocido-falso y concluyó, con razón,
+que **sólo el protocolo git sostiene «no existe»**. Lo que no probó es **hasta dónde llega ese mismo
+protocolo**: si `git ls-remote` habla con el repositorio de un tercero, **`git clone` también**. Y
+con él, el árbol entero.
+
+### 🧪 Los canales contra un tercero público, re-medidos este pase
+
+| Canal | Resultado | Qué entrega | Coste |
+| --- | --- | --- | --- |
+| `gh api repos/{o}/{r}` | **`403`** (**13.ª consecutiva**) | 🔴 nada | — |
+| `gh api search/repositories repo:o/n` | `1` | ★, `pushed_at`, insignia SPDX, forks | 1 llamada |
+| `gh api search/code` | `total_count` **de FICHEROS** | rutas; **no cuenta repos** | 1 llamada |
+| `raw.githubusercontent.com/<ruta>` | `200`/`404` | **un fichero cuyo nombre hay que ADIVINAR** | 1 por conjetura |
+| `git ls-remote` (**código de salida**) | `rc=0` / `rc=128` | **existencia y vida** | 1 |
+| 🥇 `git ls-remote --symref HEAD` | `ref: refs/heads/<x>` | **rama por defecto ANTES del primer byte** | 1 |
+| 🥇🥇 **`git clone --depth 1`** | **`rc=0`** | **el árbol entero por bytes** | 1 |
+| 🥇🥇🥇 **`git clone --filter=blob:none --no-checkout` + `git ls-tree`** | **`rc=0`** | **el ÍNDICE DE NOMBRES sin descargar contenidos** | 1, barato |
+
+### 🔴 La prueba, y es un defecto propio: 14 conjeturas a `404` contra 1 enumeración
+
+Sobre [`AvaloniaUI/Avalonia`](https://github.com/AvaloniaUI/Avalonia) (**31.960 ★**, push
+2026-12-18) probé por `curl` catorce grafías de fichero de licencia —`LICENSE`, `LICENSE.md`,
+`LICENSE.txt`, `COPYING`, `LICENCE.md`, `licence`, `LICENCE`, `License.md`, `licenses/LICENSE`,
+`LICENSE.TXT`, `nukit/LICENSE`, `src/LICENSE`, `.github/LICENSE`, `COPYING.txt`— y **las catorce
+dieron `404`**, incluidas **dos profundidades de ruta distintas**, que es lo que `energy` 63 exigía
+para sostener una ausencia. **La ausencia habría sido falsa igualmente.** `git ls-tree` devolvió en
+una llamada: **`licence.md`** — minúscula, grafía británica y extensión `.md`, 1.096 B, *«The MIT
+License (MIT) · Copyright (c) AvaloniaUI OÜ»*.
+
+🥇 **La lección, y corrige una regla que esta KB publicó el pase pasado:** la insignia SPDX **acertó
+aquí** (`MIT`) y **mis bytes fallaron**. El pase 58 enunció *«la licencia se lee por bytes, no por
+la insignia»* sobre tres casos donde la insignia mentía sobre la **FAMILIA**. Aquí la sonda de bytes
+mintió sobre la **EXISTENCIA**. ⇒ 📌 **Insignia y bytes fallan en direcciones distintas, y la regla
+correcta es «ENUMERAR vence a ADIVINAR, y después leer bytes».** La regla del pase 58 no se retira:
+se le pone delante un paso que le faltaba.
+
+### 🆕 Repos trending de este pase — la clase «el proyecto declara su propio régimen CRA»
+
+Nueve direcciones **nuevas para esta KB** (de 1.247 ya censadas), todas **`rc=0`** por código de
+salida, con rama por defecto leída por `--symref` antes del primer byte. Tabla completa con
+licencias por bytes en `repos/foundations.md`; lo que las hace *trending* es que **siete de ellas
+ponen la declaración en `SECURITY.md`**, un fichero que ya existía para otra cosa.
+
+| Repo | ★ | push | Licencia por bytes | Rama |
+| --- | --- | --- | --- | --- |
+| [`davila7/claude-code-templates`](https://github.com/davila7/claude-code-templates) | 35.116 | 2026-12-18 | **MIT** | `main` |
+| [`AvaloniaUI/Avalonia`](https://github.com/AvaloniaUI/Avalonia) | 31.960 | 2026-12-18 | **MIT** (`licence.md`) | `main` |
+| [`wekan/wekan`](https://github.com/wekan/wekan) | 21.194 | 2026-12-17 | **MIT** 1.075 B | `main` |
+| [`ansible/awx`](https://github.com/ansible/awx) | 15.692 | 2026-12-18 | **Apache-2.0** (insignia `NOASSERTION`) | 🔴 **`devel`** |
+| [`meetecho/janus-gateway`](https://github.com/meetecho/janus-gateway) | 9.219 | 2026-12-18 | **GPL-3.0** `COPYING` | 🔴 **`master`** |
+| [`ChilliCream/graphql-platform`](https://github.com/ChilliCream/graphql-platform) | 5.773 | 2026-12-18 | **MIT** 1.082 B | `main` |
+| [`vortex-data/vortex`](https://github.com/vortex-data/vortex) | 3.418 | 2026-12-18 | **Apache-2.0** | `main` |
+| [`cozystack/cozystack`](https://github.com/cozystack/cozystack) | 2.456 | 2026-12-18 | **Apache-2.0** 11.356 B | `main` |
+| [`thelia/thelia`](https://github.com/thelia/thelia) | 884 | 2026-12-18 | **GPL-3.0** 35.148 B | `main` |
+
+🔴 **`2 de 14` fuera de `main`** (`devel`, `master`): suponer `main` habría publicado *«sin
+`SECURITY.md`»* sobre la declaración de Red Hat, que es el hallazgo principal del pase.
+
+### 📏 La banda de bytes de Apache, tercera longitud en circulación
+
+`energy` 63 midió **11.324** y **11.357 B** para la familia Apache y concluyó que una banda de bytes
+para Apache sería tan falsa como la de MIT. Este pase añade **11.356 B** (`cozystack/cozystack` y
+`ossf/wg-globalcyberpolicy`, idénticos entre sí): **tercera longitud**. Y MIT aquí cae en
+**1.071-1.096 B** (`claude-skills` 1.071, `wekan` 1.075, `graphql-platform` 1.082, `Avalonia`
+1.096), que **solapa pero no coincide** con la banda 1.068-1.116 de `energy` 63 ni con la
+1.024-1.086 de `automotive`. ⇒ 📌 **Tres industrias, tres bandas distintas: la longitud en bytes
+sigue sin ser un identificador de familia, y ya no hace falta volver a medirlo.**
+
+---
+
+## 2026-12-18 — quincuagesimoctavo pase — **el `422` por fin desambiguado: `git ls-remote` separa «mudado» de «no existe», prueba 16 de 16 identidades por SHA y refuta TRES de las siete «direcciones muertas» que esta KB publicó el pase pasado**
 
 **Lo que cambia en la forma de medir este fichero.** El pase 57 corrigió nueve pases de «no indexado»
 y los convirtió en «mudanzas». Este pase corrige **la corrección**: el `422` de
