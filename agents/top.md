@@ -6,6 +6,27 @@ updated: 2026-12-22
 
 # 🎯 Agentes AI — Enterprise
 
+> ## 🔄 Pase 62, 2026-12-22 — **la clase de agente que contesta la Puerta 36 existe y está toda en Apache-2.0, pero sólo sabe decir QUÉ hay: de 17 herramientas verificadas, 2 saben decir QUIÉN modificó**
+>
+> El pase 61 cerró que **nadie es custodio de una bifurcación** y que la bifurcación interna
+> convierte al cliente en **fabricante**. La Puerta 36 baja un piso y pregunta por el objeto que
+> *no es un fork*: **la copia vendorizada dentro de un subdirectorio, parcheada a mano, sin remoto
+> que la delate.** El sobre predijo (`P2`) que el sustrato sería Apache-2.0 y la capa de
+> herramienta **MIT**, importando `64-L4` de `energy`.
+>
+> 🔴 **`P2` PARTIDA, y la mitad rota es la interesante: la capa de herramienta NO es MIT, es
+> Apache-2.0 igual que el sustrato — 14 de 17, con MIT en 2 de 17 (11,8 %).** `64-L4` decía que la
+> familia de licencia es propiedad de la CAPA. Aquí las dos capas coinciden, así que **la capa no
+> era la causa: era un proxy del TIPO DE AUTOR.** Este plano lo escriben consorcios y fundaciones
+> —OWASP, Linux Foundation, OpenSSF, CNCF— y **un consorcio firma Apache-2.0 en todas sus capas**
+> (`62-L2`).
+>
+> 🥇 **Y el hallazgo de función: de los 17 artefactos, sólo `in-toto/attestation` y el `pedigree`
+> de CycloneDX (vía `commits[]` y `patches[]`) nombran un ACTOR. Los 15 restantes inventarían
+> COMPONENTES.** Es `64-L8` de `energy` reproducido en otro plano: **el hueco es de SUJETO, no de
+> capacidad.** Un cliente puede saber en una tarde qué versión vendorizó; no puede saber quién la
+> parcheó.
+
 > ## 🔄 Pase 61, 2026-12-22 — **la clase de agente que contesta la Puerta 35 no existe, pero el ESQUEMA que necesitaría sí: es Apache-2.0, obliga a nombrar un mantenedor, y lo nombra con el TIPO JURÍDICO EQUIVOCADO**
 >
 > El pase 60 cerró que el rol de custodio **se constituye por conducta y nunca se transmite**. La
@@ -58,6 +79,49 @@ updated: 2026-12-22
 > siendo custodiado es una ESPECIFICACIÓN, no un agente**, y su licencia no es de software
 > (*Community Specification License 1.0*). **La capa agéntica se compone POR ENCIMA del enum, no en
 > su lugar.**
+
+## ✅ Verificación fresca — 2026-12-22, pase 62 · canal `search/repositories` (SPDX de la API) + licencia **leída por bytes** donde la insignia dice `NOASSERTION` + `git ls-remote` para existencia
+
+**27 de 27 slugs vivos por `refs ≥ 1`; control negativo `gmilano/repo-inventado-control-p62` → `refs = 0`.**
+La vida se mide por `refs`, **nunca** por el código de salida de un *pipe* (`64-L2` de `energy`).
+
+### La capa de herramienta — 17 artefactos, y la licencia que el sobre predijo mal
+
+| Agente / herramienta | Repo | Licencia | ★ | Último push | Qué hace en la Puerta 36 |
+| --- | --- | --- | --- | --- | --- |
+| Trivy | [aquasecurity/trivy](https://github.com/aquasecurity/trivy) | Apache-2.0 | 41.284 | 2026-12-22 | Escáner de todo: imagen, repo, IaC. Emite CycloneDX y SPDX. **No distingue vendorizado de dependencia.** |
+| Renovate | [renovatebot/renovate](https://github.com/renovatebot/renovate) | 🔴 **AGPL-3.0** | 23.612 | 2026-12-22 | Actualiza dependencias declaradas. **No shippable para Globant**; la licencia decide la arquitectura. |
+| Grype | [anchore/grype](https://github.com/anchore/grype) | Apache-2.0 | 13.520 | 2026-12-21 | Vulnerabilidades sobre el SBOM que emite Syft. |
+| OSV-Scanner | [google/osv-scanner](https://github.com/google/osv-scanner) | Apache-2.0 | 11.856 | 2026-12-22 | Consulta OSV desde *lockfiles* y SBOM. |
+| Syft | [anchore/syft](https://github.com/anchore/syft) | Apache-2.0 | 10.110 | 2026-12-20 | **Genera el SBOM.** Es la pieza de entrada de las tres recetas nuevas. |
+| Cosign | [sigstore/cosign](https://github.com/sigstore/cosign) | Apache-2.0 | 6.561 | 2026-12-21 | Firma el artefacto y su SBOM. |
+| Dependency-Track | [DependencyTrack/dependency-track](https://github.com/DependencyTrack/dependency-track) | Apache-2.0 | 4.653 | 2026-12-22 | **Ingiere CycloneDX y conserva el `pedigree`.** El único con base de datos. |
+| Copybara | [google/copybara](https://github.com/google/copybara) | Apache-2.0 | 3.985 | 2026-12-22 | Transforma y sincroniza entre repos: **el parcheo del vendorizado, hecho reproducible.** |
+| git-subrepo | [ingydotnet/git-subrepo](https://github.com/ingydotnet/git-subrepo) | **MIT** | 3.627 | 2026-02-09 | Vendoriza un repo dentro de otro conservando historia. ⚠️ Último push hace 10 meses. |
+| ORT | [oss-review-toolkit/ort](https://github.com/oss-review-toolkit/ort) | Apache-2.0 | 2.131 | 2026-12-18 | Revisión de licencias y cumplimiento sobre el árbol real. |
+| sbom-tool | [microsoft/sbom-tool](https://github.com/microsoft/sbom-tool) | **MIT** | 2.106 | 2026-12-04 | SPDX desde el build. **Uno de los dos MIT del plano.** |
+| GUAC | [guacsec/guac](https://github.com/guacsec/guac) | Apache-2.0 | 1.594 | 2026-12-22 | Grafo de procedencia: une SBOM, atestaciones y vulnerabilidades. |
+| cdxgen | [cdxgen/cdxgen](https://github.com/cdxgen/cdxgen) | Apache-2.0 | 1.164 | — | Genera CycloneDX **con `pedigree`**. 🔴 Ver abajo: tres nombres, un repo. |
+| cyclonedx-cli | [CycloneDX/cyclonedx-cli](https://github.com/CycloneDX/cyclonedx-cli) | Apache-2.0 | 569 | 2026-10-19 | Convierte, fusiona y **valida** CycloneDX. |
+| vendir | [carvel-dev/vendir](https://github.com/carvel-dev/vendir) | Apache-2.0 | 420 | 2026-12-19 | **Declara el contenido de un directorio vendorizado en un YAML versionado.** La pieza más on-function del plano. |
+| sbomqs | [interlynk-io/sbomqs](https://github.com/interlynk-io/sbomqs) | Apache-2.0 | 336 | 2026-12-21 | **Puntúa la CALIDAD de un SBOM.** Mide si el `pedigree` está poblado o vacío. |
+| sbom-action | [anchore/sbom-action](https://github.com/anchore/sbom-action) | Apache-2.0 | 271 | 2026-12-18 | Syft como GitHub Action. |
+
+**Recuento de licencia de la capa de herramienta: Apache-2.0 14 · MIT 2 · AGPL-3.0 1 · sin fichero 0.**
+⇒ `P2` **partida**: el sustrato acierta, la capa **refuta** (MIT 11,8 %, no mayoría).
+
+### 🔴 `62-L3` — TRES NOMBRES, UN REPO, Y LOS DOS CANALES SE CONTRADICEN
+
+`repo:CycloneDX/cdxgen` devuelve **`422`**. Pero `git ls-remote` sobre **`CycloneDX/cdxgen`** y sobre
+**`AppThreat/cdxgen`** devuelve **`refs = 20` en los dos**, idéntico, y el índice de búsqueda sólo
+sirve el tercero: **`cdxgen/cdxgen`**, Apache-2.0, 1.164 ★ (licencia leída por bytes: **11.357 B,
+texto canónico**). El proyecto mudó de organización **dos veces**.
+
+🥇🥇 **La ironía está medida, no escrita: la herramienta que registra el `pedigree` de un componente
+no se puede direccionar por su propio pedigree de nombres.** Confirma `pase 60` (el índice de
+`search/repositories` está *keyed* sólo por el nombre canónico) y lo extiende: **`ls-remote` SIGUE
+las redirecciones y por eso dice «vivo» de dos nombres que el índice dice que no existen.** Ningún
+canal basta solo.
 
 ## ✅ Verificación fresca — 2026-12-22, pase 61 · canal `search/repositories` (SPDX de la API) + licencia **leída por bytes** donde la insignia dice `NOASSERTION`
 
@@ -153,38 +217,6 @@ algo vive pero NO da el nombre canónico; `search/repositories` da el canónico 
 > **no es una propiedad de la organización sino del par (organización, proyecto)** — y de la
 > *versión*. Ver `## Receta 179`.
 
-> ## 🔄 Pase 58, 2026-12-18 — **la columna «licencia» de esta tabla es insuficiente por construcción, y aquí se dice en qué filas**
->
-> Este pase no añade un framework nuevo: **leyó por bytes la licencia de los que ya estaban** y
-> encontró que **seis de los repositorios más usados de esta industria no tienen UNA licencia, sino
-> un MAPA de licencias**. Una sola columna SPDX no puede expresarlos, así que desde hoy **la
-> partición va escrita en la celda**, no en una nota al pie.
->
-> | Eje de partición | Fila afectada | Lo que la insignia SPDX esconde |
-> |---|---|---|
-> | **por DIRECTORIO** | `Significant-Gravitas/AutoGPT` | 🔴 `autogpt_platform/` es **Polyform Shield** (*source-available*); sólo lo de fuera es MIT |
-> | **por DIRECTORIO** | `microsoft/autogen` | 🥇 la insignia dice **`CC-BY-4.0`** porque escogió `LICENSE` (los docs); **`LICENSE-CODE` es MIT** |
-> | **por DIRECTORIO** | `langfuse/langfuse` | *«Portions of this software…»*, y el copyright es de **ClickHouse, Inc.** |
-> | **por MARCA DE FICHERO** | `twentyhq/twenty` | AGPL-3.0 **+ excepción del art. 7** + ficheros `/* @license Enterprise */` |
-> | **por PROCEDENCIA** | `modelcontextprotocol/servers` | 🥇 transición **MIT → Apache-2.0 consentida contribución a contribución**: es MIT **y** Apache-2.0 **y** CC-BY-4.0 a la vez |
->
-> 🥇 **Y la regla para leerlas, corregida contra `travel` 77 y medida en 3 de 3 fallos de la línea 1:**
-> decide **la primera línea que NOMBRA una familia** (línea 4 en Odoo, **línea 59** en Twenty porque
-> la excepción del art. 7 se imprime antes de la licencia que modifica) y, **si ninguna nombra**, la
-> **cláusula de concesión** (`crewAIInc/crewAI` no nombra ninguna: sólo *«Permission is hereby
-> granted, free of charge»* lo identifica como MIT). Ejecutable en
-> `compose/code/p58-quien-cobra/licencia.py`, con el control negativo de la GPL-3.0 §13.
->
-> 🔴 **Y la rama importa tanto como la línea: la rama por defecto de `odoo/odoo` es `20.0`, y
-> `/main/LICENSE` devuelve `404`.** Suponer `main` publica «sin licencia» sobre el ERP abierto más
-> usado del mundo.
->
-> 🥇 **Dos filas CAMBIAN DE DIRECCIÓN este pase**, encontradas con el canal de identidad nuevo
-> (`git ls-remote`, que sigue la redirección de mudanza donde el índice devuelve `422`):
-> `geekan/MetaGPT` → [`FoundationAgents/MetaGPT`](https://github.com/FoundationAgents/MetaGPT)
-> (**fundación**) y `NVIDIA/NeMo-Guardrails` →
-> [`NVIDIA-NeMo/Guardrails`](https://github.com/NVIDIA-NeMo/Guardrails) (**reorganización del
-> patrocinador**). Ver `agents/trending.md`, pase 58.
 
 ## ✅ Verificación fresca — 2026-12-18, pase 58 · canal `search/repositories` + **licencia leída por bytes**
 

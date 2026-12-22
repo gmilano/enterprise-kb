@@ -6,6 +6,21 @@ updated: 2026-12-22
 
 # 🏭 Verticales de partida — Enterprise
 
+> ## 🔄 Pase 62, 2026-12-22 — **la tesis de esta página necesita una tercera columna: no basta con la licencia de la plataforma base, hace falta saber si el cliente la ha PARCHEADO, y eso ningún campo de esta tabla lo dice**
+>
+> El pase 61 añadió el rol regulatorio: la bifurcación interna convierte al cliente en
+> **fabricante**. El pase 62 mide la consecuencia práctica y es peor de lo que la tabla sugiere:
+> **casi ningún cliente enterprise corre la plataforma base limpia.** Corre Odoo con módulos
+> propios, ERPNext con `hooks.py` reescrito, Camunda con un *connector* parcheado. **Eso no es un
+> fork: es un vendorizado**, y por eso no aparece en `/forks`, ni en el censo del pase 61, ni en
+> ninguna columna de esta página.
+>
+> 🔴 **Y la asimetría que decide la propuesta: la plataforma base es copyleft (LGPL/AGPL/GPL) y el
+> parche del cliente VIVE DENTRO de ella.** El parche hereda la licencia del anfitrión. La capa de
+> agentes sigue siendo permisiva y sigue siendo donde vive la IP de Globant — **pero el parche no
+> está en la capa de agentes, está abajo**, y es exactamente la parte que el cliente cree que es
+> «suya».
+
 > ## 🔄 Pase 61, 2026-12-22 — **una fila de esta página no lleva licencia abierta en absoluto, y la bifurcación interna que todo cliente enterprise ya tiene lo convierte en FABRICANTE, que es el rol más caro del reglamento**
 >
 > La tesis de esta página —*las plataformas base son copyleft, la capa de agentes es permisiva, y
@@ -60,6 +75,32 @@ updated: 2026-12-22
 > `SECURITY-INSIGHTS.yml` (`active | abandoned | concept | inactive | moved | suspended |
 > unsupported | WIP`). **`moved` es exactamente el estado de las dos filas de arriba**, y es un dato
 > que el proyecto declara de primera mano en vez de inferirse del pulso.
+
+## 🏭 Plataformas base — la columna que falta: ¿está PARCHEADA?, 2026-12-22 (pase 62)
+
+Las licencias de las plataformas ya están medidas por bytes en los pases 58-61 y **no se
+re-publican aquí** (`energy` 64 documentó el coste de re-publicar lo ya medido). Lo que este pase
+añade es el eje de la Puerta 36.
+
+| Plataforma | Licencia (ya medida, pases 58-61) | Qué parchea el cliente en la práctica | Rol CRA del cliente al parchear |
+| --- | --- | --- | --- |
+| Odoo | **LGPL-3.0** | Módulos `addons/` propios y *monkey patches* en modelos del core | ⚠️ **Fabricante** si la modificación es sustancial **y** se monetiza |
+| ERPNext / Frappe | **GPL-3.0** | `hooks.py`, *doctypes* y *overrides* de servidor | ⚠️ Ídem, y el parche es **GPL por herencia** |
+| Apache OFBiz | **Apache-2.0** | *Component* propio sobre el framework | ✅ Permisivo: el parche puede quedar cerrado |
+| Krayin CRM | **MIT** | Paquetes Laravel propios | ✅ Permisivo |
+| Huly | **EPL-2.0** (medida en `energy` 64, **no** Apache) | Plugins del *workspace* | ⚠️ EPL obliga a publicar el fichero modificado |
+| NocoBase | **AGPL-3.0** | Plugins y adaptadores de datos | 🔴 AGPL: el uso en red **dispara** la obligación |
+| Camunda / BPM | según distribución | *Connectors* y *job workers* parcheados | ⚠️ Depende de la distribución |
+
+🥇 **La lectura comercial, y es la frase que sirve en una reunión:** *«la licencia que te preocupa
+no es la de la plataforma que instalaste, es la del parche que tu equipo le metió hace dos años y
+que nadie ha declarado.»* El inventario de ese parche es la **Receta 188**, y cuesta una tarde.
+
+🔴 **Lo que esta página NO puede decir todavía (`2062-G5`):** cuántos de esos parches existen de
+verdad. El canal que lo mediría es **`git ls-tree -r` sobre el árbol del cliente**, nunca
+`search/code` —que no indexa forks (pase 61) ni ve subdirectorios vendorizados (este pase)— y
+**`filename:` está tokenizado** (`61-L7`, reconfirmado hoy: `filename:FORK.yaml` devolvió
+`fork.yaml`, `from-fork.yaml` y `compose-fork.yaml`, **ni una sola coincidencia literal**).
 
 ## 🏭 Plataformas base — licencia **leída por bytes**, 2026-12-22 (pase 61)
 
@@ -153,39 +194,6 @@ consecuencia comercial más directa de las 34 puertas.
 > cuesta una tarde: es `git ls-tree` + `SECURITY.md` por cada plataforma base, y el canal quedó
 > probado en este pase.
 
-> ## 🔄 Pase 58, 2026-12-18 — **la tesis de esta página se sostiene y gana una EXCEPCIÓN MEDIDA: la plataforma más usada tiene su licencia donde nadie la busca, y la más moderna es copyleft CON una puerta abierta a propósito**
->
-> La tesis —*las plataformas base son copyleft, la capa de agentes es permisiva, y por eso la IP de
-> Globant vive arriba*— se remidió por bytes el 2026-12-18. **Se sostiene.** Lo que cambia es **cómo
-> hay que leerla**, y dos de las ocho filas se habrían publicado mal con el método del pase 57.
->
-> | Plataforma | Repo | Licencia **por bytes** (insignia API) | ★ | Último push | Lo que un lector descuidado publica mal |
-> |---|---|---|---|---|---|
-> | **Odoo** — ERP+CRM todo en uno | [`odoo/odoo`](https://github.com/odoo/odoo) | **LGPL-3.0** (`NOASSERTION`) · `LICENSE` 43.529 B, **nombra en la línea 4** | 56.556 | 2026-12-18 | 🔴 **la rama por defecto es `20.0`, NO `main`. `/main/LICENSE` da `404`** ⇒ un lector que suponga `main` publica **«sin licencia»** sobre el ERP abierto más usado del mundo |
-> | **Twenty** — CRM moderno, el más orientado a agentes | [`twentyhq/twenty`](https://github.com/twentyhq/twenty) | 🥇 **AGPL-3.0 + EXCEPCIÓN del art. 7 («Twenty Application Exception») + ficheros `/* @license Enterprise */`** (`NOASSERTION`) · nombra en la **línea 59** | 62.378 | 2026-12-18 | 🥇 **la excepción es lo que lo hace USABLE**, y va impresa **antes** de la licencia que modifica. Publicar «AGPL-3.0» a secas es la mitad de la verdad, en la mitad mala |
-> | **ERPNext** — el ERP libre más completo | [`frappe/erpnext`](https://github.com/frappe/erpnext) | **GPL-3.0** (GPL-3.0) | 42.247 | 2026-12-18 | — |
-> | **Frappe** — el framework bajo ERPNext | [`frappe/frappe`](https://github.com/frappe/frappe) | 🥇 **MIT** (MIT) | 11.266 | 2026-12-18 | 🥇 **la pieza permisiva escondida debajo de un ERP GPL: se puede construir encima sin heredar el copyleft del ERP** |
-> | **EspoCRM** | [`espocrm/espocrm`](https://github.com/espocrm/espocrm) | **AGPL-3.0** (AGPL-3.0) | 3.736 | 2026-12-17 | — |
-> | **SuiteCRM** | [`SuiteCRM/SuiteCRM`](https://github.com/SuiteCRM/SuiteCRM) | **AGPL-3.0** (AGPL-3.0) | 5.924 | 2026-12-15 | rama por defecto **`hotfix`**, otro nombre inesperado |
-> | **Dolibarr** — ERP/CRM pyme, fuerte en EMEA | [`Dolibarr/dolibarr`](https://github.com/Dolibarr/dolibarr) | **GPL-3.0** (GPL-3.0) | 7.987 | 2026-12-18 | — |
-> | **Apache OFBiz** | [`apache/ofbiz-framework`](https://github.com/apache/ofbiz-framework) | **Apache-2.0** (Apache-2.0) | 1.186 | 2026-12-17 | ✅ **el único ERP PERMISIVO del grupo**, y el más pequeño con diferencia (1.186 ★ frente a 56.556 de Odoo) |
->
-> 🥇 **La asimetría, ahora con cifras y en una frase: en `enterprise` el ERP grande es copyleft
-> (Odoo LGPL, ERPNext GPL, Dolibarr GPL) y el único permisivo es el pequeño (OFBiz, 1.186 ★). El
-> cuadrante «permisivo Y grande» está vacío en la capa de plataforma y LLENO en la capa de agentes**
-> (OpenHands MIT 95.800 ★, Gemini CLI Apache 110.049 ★, DeerFlow MIT 86.597 ★). **Es la misma ley que
-> `travel` 77 midió en alojamiento, y aquí se confirma en la industria vecina.** ⇒ **Por eso la IP de
-> un *engagement* se coloca arriba: no por preferencia de arquitectura, sino porque es el único
-> cuadrante donde la licencia no obliga a devolver.**
->
-> 🥇 **Y dónde está realmente la rendija: `frappe/frappe` es MIT.** El framework que sostiene ERPNext
-> es permisivo aunque el ERP no lo sea. Para un cliente que quiere ERP abierto **y** no quiere heredar
-> GPL en sus extensiones, **la pila correcta es Frappe (MIT) + módulos propios, no ERPNext + parches.**
->
-> 🔴 **Lo que NO se midió y se declara:** la **capa agéntica de pago** de estas plataformas (Odoo pone
-> su IA agéntica en un plan de pago con créditos IAP; Twenty separa nube y autoalojado) **no se
-> verificó en fuente primaria del fabricante** — todo lo que esta KB sabe de eso es **secundario**, y
-> no se cita como dato.
 
 ## ERP & business suites
 

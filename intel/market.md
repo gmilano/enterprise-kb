@@ -167,6 +167,29 @@ servers** reported in production, with MCP SDKs downloaded ~97M times/month.
 
 ### North America
 
+#### 📌 Pase 62, 2026-12-22 — **la región AFLOJÓ este año: la OMB rescindió en enero de 2026 los memorandos federales de atestación, y lo único vinculante que queda sobre componentes abiertos es SECTORIAL**
+
+**Primera vez que esta KB mide una región moviéndose HACIA ATRÁS sobre el mismo deber en el que otra
+región aprieta, dentro del mismo año natural** (`62-L7`, y la tendencia nº 40).
+
+- 🔴 **La OMB rescindió en enero de 2026** los memorandos federales de atestación de software seguro.
+  La petición de SBOM queda **a discreción de cada agencia**: desaparece el suelo común federal.
+- ✅ **Lo vinculante que queda es sectorial:** **FD&C Act §524B(b)(3)** obliga a que la solicitud de
+  un *cyber device* incluya un SBOM que cubra componentes **comerciales, abiertos y
+  off-the-shelf**; aplica a solicitudes desde **29-03-2023**, y la FDA **reeditó su guía premarket
+  el 03-02-2026**.
+- ⚠️ **Las CISA 2026 Minimum Elements for an SBOM (29-07-2026)** sustituyen la línea base NTIA de
+  2021, pero son **guía, no mandato**.
+- 🥇 **Lo que NA NO escribe, y es el eje de la Puerta 36:** existe el deber de **LISTAR** el
+  componente abierto; **no existe el deber de DECLARAR que lo modificaste.** Un componente
+  vendorizado y parcheado satisface §524B apareciendo en la lista **con el nombre del upstream**.
+- **Jugadores:** AWS, Microsoft Azure y Google Cloud concentran la capa de infraestructura; NIST
+  (presentación *The Evolving BOM Ecosystem*, 19-05-2026) y CISA ocupan la capa de guía.
+- **Cifra de encuadre, atribuida:** NA sostiene ~**38,5 %** de la cuota regional del mercado de IA
+  empresarial, con **159.000 M USD** (79 % de la inversión global) captados por EE. UU. en 2025
+  — **fuente secundaria de investigación de mercado, no primaria; se publica atribuida, no
+  promediada.**
+
 #### 📌 Pase 61, 2026-12-22 — **la región tuvo el ÚNICO instrumento del mundo cuyo disparador era una MODIFICACIÓN, y lo derogó este año**
 
 **La Puerta 35 no existe aquí como figura** —no hay custodio de software abierto en el derecho
@@ -270,35 +293,6 @@ en manos de vuestros clientes europeos?»*. El entregable es la `Receta 179` cor
 cartera pública, y el argumento es **comercial antes que regulatorio**: un componente sin custodio
 nombrado es un componente que el comprador europeo tiene que justificar él mismo.
 
-
-#### 📌 Pase 58, 2026-12-18 — **no hay autoridad de vigilancia de mercado porque no hay marcado CE: aquí la IA se persigue por derecho del CONSUMIDOR, y eso cambia el entregable**
-
-**`C4` acierta en North America.** No existe equivalente funcional de la *autoridad de vigilancia de
-mercado*: la ejecución es **fiscal general del estado + FTC §5**, es decir **litigio**, no expediente
-administrativo de producto. Ninguna de las tres economías de la región tiene ley federal/nacional
-integral de IA en vigor.
-
-| Instrumento | Estado a 2026-12-18 | Quién ejecuta | Grado |
-| --- | --- | --- | --- |
-| **Texas TRAIGA** | en vigor **1-ene-2026** | **fiscal general del estado** | ⚠️ secundaria |
-| **Illinois HB 3773** (IA en empleo) | en vigor **1-ene-2026** | proceso de derechos humanos del estado | ⚠️ secundaria |
-| **California SB 53** (modelos frontera) | vinculante | — | ⚠️ secundaria |
-| **Connecticut CART Act** | **1-oct-2026** | — | ⚠️ secundaria |
-| **CCPA, decisiones automatizadas** | cumplimiento pleno **1-ene-2027** | — | ⚠️ secundaria |
-| 🔴 **Colorado** | **EN CONFLICTO DECLARADO**: una fuente da SB 24-205 **derogada y reemplazada por SB 26-189** (firmada 14-may-2026); otra describe **litigio de xAI** contra la ley y **intervención del DOJ**. **No se resuelve: se publica el conflicto** | — | 🔴 conflicto |
-| **Preemption federal** | **sin resolver**: orden ejecutiva de dic-2025 crea un grupo del DOJ para impugnar leyes estatales, pero **no anula ninguna ley por sí misma**; el marco de la Casa Blanca de mar-2026 propuso preemption **como recomendación no vinculante** | — | ⚠️ secundaria |
-| **Canadá** | **sin estatuto de IA**; aplican PIPEDA y la Ley 25 de Quebec | — | ⚠️ secundaria |
-
-🥇 **La consecuencia de diseño, y es la que distingue una propuesta de NA de una de EMEA: sin
-autoridad de producto no hay expediente, y sin expediente el artefacto defensivo NO es un dossier
-técnico — es un REGISTRO DE PRUEBA LITIGABLE.** Lo que protege a un cliente aquí es poder enseñar a
-un jurado **qué decidió el agente, con qué datos y bajo qué control humano**, no poder enseñar a un
-inspector una política documentada. ⇒ **La misma pila (trazas + política como código) se entrega con
-distinto propósito: en EMEA se entrega para ser INSPECCIONADA, en NA para ser EXHIBIDA.**
-
-🔴 **Hueco mantenido (`2055-G4`, cuarto pase sin tocar):** no se ha medido **norma por norma** si
-algún estado de EE. UU. crea una figura de **representante local**. Se buscó a nivel agregado, no
-estatuto por estatuto.
 
 #### 🗓️ Pase 57 (2026-12-18) — **la región sin figura: no hay multa porque no hay a quién multar, y la pelea de 2026 es federal contra estatal**
 
@@ -1981,6 +1975,35 @@ no su sujeto.**
 
 ### EMEA
 
+#### 📌 Pase 62, 2026-12-22 — **la ÚNICA región del mundo donde el disparador del deber es la MODIFICACIÓN MISMA: quien modifica sustancialmente SE CONVIERTE en fabricante, y el reloj ya empezó**
+
+- ✅ **CRA — el calendario, medido:** las **obligaciones de notificación aplican desde el
+  11-09-2026**; el grueso del régimen, **SBOM incluido, desde el 11-12-2027**.
+- 🥇🥇 **El disparador.** Una modificación es **sustancial** cuando afecta al cumplimiento de los
+  requisitos esenciales o cambia la finalidad prevista; la lectura de la Comisión es que lo es
+  cuando **altera el nivel de riesgo de ciberseguridad de un modo que el fabricante no previó en su
+  evaluación inicial**. **Quien no siendo fabricante modifica sustancialmente, ADQUIERE la condición
+  de fabricante.** Es exactamente el objeto de la Puerta 36.
+- ✅ **El tratamiento del software abierto, y es matizado:** publicar FOSS **no** es poner un
+  producto en el mercado **salvo que se monetice**; quien monetiza (p. ej. vende una distribución
+  enterprise de pago) **es fabricante y le aplica el régimen completo**; la figura intermedia del
+  ***open-source software steward*** tiene régimen ligero y **está exenta de multas**.
+- 🥇 **La obligación que corre HACIA ARRIBA (nueva para esta KB):** el fabricante que integra
+  componentes abiertos **debe reportar vulnerabilidades A LOS MANTENEDORES**. Es la primera de las
+  36 puertas cuyo destinatario **no es el cliente ni el regulador, sino el upstream** ⇒ **Receta 190**
+  y nominación nº 1 del pase 63.
+- ⚠️ **AI Act:** el plazo de alto riesgo cae el **02-08-2026**, y el art. 25 mueve la condición de
+  proveedor a lo largo de la cadena de valor.
+- 🔴 **`2062-G3` — fechas en conflicto y NO resueltas:** la guía de la Comisión aparece como
+  **EUR-Lex C/2026/6013 (17-11-2026)**, como nota de prensa de la Comisión **(27-07-2026)** y como
+  **C(2026) 5252**. **No se resuelve porque el host normativo primario sigue cerrado** (`P9`:
+  `connect_rejected`, HTTP 403, **28.º pase consecutivo**). **La guía además es NO VINCULANTE.**
+- **Adopción, atribuida y poco halagüeña:** IDC mide que sólo el **9 %** de las organizaciones EMEA
+  ha obtenido resultados medibles de la mayoría de sus proyectos de IA en dos años; Gartner proyecta
+  **492 M USD** de gasto en gobernanza de IA en 2026 **con sólo el 12 %** de organizaciones con
+  estructura de gobernanza dedicada. La OCDE (dic-2025) sitúa la **falta de competencias**, no la
+  regulación, como barrera principal del 50 % de las pymes.
+
 #### 📌 Pase 61, 2026-12-22 — **la única región con el deber escrito, y el deber que de verdad muerde al que bifurca no es el del custodio: es el SBOM del FABRICANTE**
 
 **La región sigue siendo la única con la figura**, y este pase localiza con precisión **dónde cae un
@@ -2116,60 +2139,6 @@ barrera principal para la mitad de las pymes encuestadas. El plazo de alto riesg
 comprar**: lo que resiste una pregunta de la autoridad es un **expediente de conducta**, y quien no
 lo tenga no tendrá nada que enseñar porque **no existe un registro donde figurar**.
 
-
-#### 📌 Pase 58, 2026-12-18 — **la Puerta 32 se contesta aquí: la autoridad SÍ tiene instrumento contra el software abierto, y NO es la multa. Y `N = 0` es por CALENDARIO, no por falta de buzón**
-
-**EMEA es la única región con autoridad designada por norma**, y es donde la Puerta 32 tiene
-respuesta. Lo medido este pase, por bytes sobre [`orcwg/cra-hub`](https://github.com/orcwg/cra-hub):
-
-| Precepto de la CRA | Literal | Efecto sobre el **custodio de software abierto** |
-| --- | --- | --- |
-| **art. 64(10)(b)** | las multas administrativas *«shall not apply to […] any infringement of this Regulation by open-source software stewards»* | 🥇 **no hay multa** |
-| **art. 52(3)** | la autoridad *«shall require the open-source software steward to ensure that all appropriate corrective actions are taken»* | 🔴 **la autoridad SIGUE OBLIGADA a ordenarle medidas** |
-| **recital 120** | los Estados no impondrán *«other kinds of penalties with pecuniary character»* | la exención no se rodea por vía nacional |
-| **art. 24(1)-(2)** | política de ciberseguridad *«put in place and document in a verifiable manner»*, entregable a **petición motivada** de la autoridad | **el artefacto que hay que tener listo** |
-
-🥇 **Oportunidad EMEA nº 1, y es nueva: «conformidad de custodio» como entregable de 3-4 semanas.** El
-art. 24 **no** exige evaluación de conformidad, **ni** marcado CE, **ni** documentación técnica — sólo
-una política verificable y la capacidad de entregarla. El ORC WG la traduce a algo que un estudio
-hace rápido: **la política bajo control de versiones en repositorio público, con cada afirmación
-enlazada a su evidencia** (proceso de divulgación publicado, avisos de seguridad, vulnerabilidades
-corregidas y registradas como tales). ⇒ **Es el entregable de cumplimiento con mejor relación
-alcance/precio de todo este plano, y existe porque la exención de multa NO es exención de
-procedimiento.**
-
-**El calendario, que es lo que explica `N = 0`:**
-
-| Hito | Fecha | Grado |
-| --- | --- | --- |
-| Facultades sancionadoras del AI Act operativas | **2-ago-2026** | ⚠️ secundaria |
-| **Digital Omnibus on AI — Reglamento (EU) 2026/1744** | propuesto **nov-2025**, adoptado **jun-2026**, **en vigor 27-jul-2026** (DOUE 24-jul-2026) | ⚠️ secundaria |
-| Alto riesgo **autónomo** | **2-dic-2027** | ⚠️ secundaria |
-| Alto riesgo **embebido en producto regulado** | **2-ago-2028** | ⚠️ secundaria |
-| Transparencia art. 50(2) para lo ya en mercado | **2-dic-2026** | ⚠️ secundaria |
-| Art. 70 (designación de autoridades) | plazo **2-ago-2025**; **amendado por 2026/1744** para extender orientación a *small mid-caps* | ⚠️ secundaria |
-
-🔴 **`VOID` POR INMEDIBILIDAD, con causa y fecha: no se pudo contar cuántos Estados miembros tienen
-autoridad designada.** El único rastreador localizado (`ishighriskai.com`) y **la propia Comisión**
-(`ai-act-service-desk.ec.europa.eu`) **no resuelven por política de red de esta sesión**;
-`eur-lex.europa.eu` sigue en `403 connect_rejected`. **24.º pase sin fuente primaria.** Se publica
-como `VOID`, **no** como cero ni como acierto.
-
-🔴 **`N = 0` multas del AI Act**, y el canal que lo rodea es la advertencia: las fuentes que **citan la
-página de ejecución de la Comisión** convergen en que no hay decisión sancionadora publicada; las que
-afirman multas (15 M € a una tecnológica médica francesa, 22 M € a una *ad-tech*, 20 M € a Clearview,
-~67 M € en ~14 actuaciones, 12 M € a una financiera) son **mutuamente incompatibles, sin fuente
-primaria, varias sin fecha y una fechada en 2027**. 🥇 **Donde el hecho verdadero es un CERO, el canal
-se llena de contenido fabricado: un cero no genera titulares y una multa inventada sí.**
-
-🥇 **Y una dirección EMEA que esta KB dio por muerta y está viva:**
-[`italia/eudi-wallet-it-docs`](https://github.com/italia/eudi-wallet-it-docs) — organismo público
-italiano, `HEAD 8440b8db`, **existe y no está en el índice de búsqueda de GitHub**.
-
-**Capital y estructura (secundario, sin cambios respecto al pase 57):** multas de hasta el **3 %** del
-volumen global para el tramo del representante (art. 99(4)(b): **15 M € / 3 %**, el mayor, **invertido
-a el menor para pyme y *small mid-cap*** por el art. 99(6)); alcance extraterritorial; categoría legal
-nueva de **small mid-cap (SMC)** introducida por el Omnibus.
 
 #### 🗓️ Pase 57 (2026-12-18) — **el Digital Omnibus YA ESTÁ EN VIGOR, el AI Office centraliza la ejecución, y la CRA exime de multa al custodio de software abierto**
 
@@ -4152,6 +4121,31 @@ revisión legal con la cita exacta** (`G56-1`), nunca como dictamen.
 
 ### APAC
 
+#### 📌 Pase 62, 2026-12-22 — **la región donde el deber llega por el REGULADOR SECTORIAL y no por ley horizontal, con India como el caso más vinculante y China como un hueco DECLARADO**
+
+- ⚠️ **Japón: no hay ley.** A agosto de 2026 **ninguna norma japonesa exige SBOM para productos
+  privados en general**; lo que hay es la **guía de METI**, que es **no vinculante** y se usa en la
+  práctica como referencia de contratación pública. (Fuente en japonés; se declara el idioma.)
+- ✅ **India es el caso más vinculante de la región, y llega por el sector:** **CERT-In publicó
+  directrices técnicas de SBOM en noviembre de 2024**, el **RBI** emitió el **aviso nº 11/2024**, y
+  **SEBI y RBI** añaden reglas sectoriales encima. **No es ley horizontal, pero obliga a bancos y a
+  mercados de capitales.**
+- ⚠️ **Singapur:** la **CSA** ha metido requisitos de cadena de suministro en su esquema de etiquetado
+  de ciberseguridad para IoT y **lo está ampliando a productos de software**.
+- 🔴 **`2062-G1` — CHINA: HUECO DECLARADO, NO SILENCIO.** Se buscó explícitamente normativa china de
+  SBOM y **la búsqueda no devolvió nada**. No se concluye que no exista: se concluye que **este canal
+  no la ve**, y el canal es inglés. El programa **«AI Plus»** sí aparece, emparejando objetivos de
+  adopción con medidas de gobernanza, pero **no toca la cadena de suministro de software**.
+- ✅ **Lo que SÍ está medido y es favorable:** de las quince agencias co-firmantes de las **CISA 2026
+  Minimum Elements (29-07-2026)**, **APAC aporta seis o más** — Australia, India, Japón (×2), Nueva
+  Zelanda, Singapur y Corea del Sur. **La región participa en escribir la guía aunque no la convierta
+  en mandato.**
+- **Adopción, atribuida:** Forrester sitúa a APAC **por delante** de NA y Europa en uso de IA
+  generativa (**63 %**); Lenovo mide que el **96 %** de las organizaciones APAC subirá gasto de IA
+  ~**15 %** en 2026; Confluent mide que el **49 %** señala infraestructura de datos en tiempo real
+  insuficiente como barrera. AlphaSense describe la región como **desigual**, con Japón
+  notablemente cauto.
+
 #### 📌 Pase 61, 2026-12-22 — **la región firmó la guía internacional de SBOM y no firmó un deber: cuatro agencias co-sellaron un FORMATO, y el único «mandato» que se le atribuye tiene las fuentes en contradicción abierta**
 
 **La figura del custodio no existe en ninguna jurisdicción APAC medida** (8.º pase consecutivo). El
@@ -4254,34 +4248,6 @@ al revés —empezando por *«¿qué monetizamos en la UE?»*— y el aviso de q
 reloj ya corrió. Mercado grande, presión regulatoria local **nula** sobre el mantenedor: **se vende
 por acceso a mercado, no por cumplimiento doméstico.**
 
-
-#### 📌 Pase 58, 2026-12-18 — **`C4` acierta en Corea y el `N = 0` de allí es DE DISEÑO: la ley está en vigor y el periodo de gracia también**
-
-| País | Instrumento | Estado a 2026-12-18 | Sanción | Grado |
-| --- | --- | --- | --- | --- |
-| **Corea del Sur** | **AI Basic Act** | **en vigor 22-ene-2026** | 🥇 **hasta 30 M KRW — CUANTÍA FIJA, no porcentual** | ⚠️ secundaria |
-| **Corea del Sur** | periodo de gracia | 🔴 **corre hasta ~ene-2027** | ⇒ **`N = 0` POR DISEÑO** | ⚠️ secundaria |
-| **Japón** | **AI Promotion Act** | ley marco **sin sanciones**; *AI Guidelines for Business v1.2*; 2.º *AI Basic Plan* aprobado en Consejo de Ministros el **14-jul-2026** | **ninguna** | ⚠️ secundaria |
-| **India** | sin ley específica de IA | DPDP Act y reglas; **FREE-AI** del RBI para financiero; reglas TI enmendadas (etiquetado de contenido generado) **en vigor 20-feb-2026**; informe de jul-2026 apunta a legislación dedicada, probablemente basada en riesgo | vía DPDP | ⚠️ secundaria |
-| **Vietnam** | ley de IA | **en vigor 1-mar-2026** | — | ⚠️ secundaria |
-
-🥇 **`C4` acierta doble en Corea: sanción NOMBRADA y en cuantía FIJA en won, no porcentual** — lo que
-confirma `M4`: *la multa porcentual sobre volumen mundial es un instrumento de diseño europeo
-exportado por la GDPR; donde no hubo GDPR-like, no hay porcentaje.* **La cuantía no mide la severidad
-del país: mide de qué familia normativa copió.**
-
-🥇 **Y APAC aporta la tercera forma de `N = 0` que este pase encuentra, distinta de las otras dos:**
-no es **falta de instrumento** (el custodio de la CRA), ni **falta de tiempo transcurrido** (la UE):
-es **gracia legislada**. ⇒ **Tres industrias de cero con tres remedios opuestos, y desde fuera las
-tres se ven igual.** Es exactamente lo que `cobrable()` separa en
-`compose/code/p58-quien-cobra/vigilancia.py`.
-
-**Procedencia abierta de la región, medida este pase:** [`bytedance/deer-flow`](https://github.com/bytedance/deer-flow)
-**MIT, 86.597 ★, push 2026-12-18** — la pieza APAC más fuerte del plano de agentes, y **permisiva**.
-
-🔴 **Huecos mantenidos:** `2055-G2` (umbrales coreanos de una sola fuente secundaria, **no** citados
-como dato), `2055-G3` / `2056-G4` (**regla de SUCESIÓN del representante en Corea, en coreano** — sin
-tocar, quinto pase).
 
 #### 🗓️ Pase 57 (2026-12-18) — **Corea pone la única multa con nombre y apellidos de la región, y la pone FIJA; India lidera en adopción y amenaza con legislar; Japón es el escéptico**
 
@@ -6117,6 +6083,37 @@ tenga el esquema montado antes de que termine el aplazamiento llega con producto
 
 ### LATAM
 
+#### 📌 Pase 62, 2026-12-22 — **la región NO aparece: no se encontró instrumento de cadena de suministro de software en Brasil ni en México, y el documento que armoniza el deber en las otras tres regiones EXCLUYE a LATAM en su lista de FIRMANTES**
+
+🥇🥇 **`62-L6` — EL HUECO NO ESTÁ EN LA PROSA, ESTÁ EN EL BLOQUE DE FIRMAS.** Las **CISA 2026 Minimum
+Elements for an SBOM (29-07-2026)** las co-firman agencias de **Australia, Canadá, Chequia, Francia,
+Alemania, India, Italia, Japón (×2), Países Bajos, Nueva Zelanda, Polonia, Singapur, Eslovaquia y
+Corea del Sur**. **Ni un solo Estado latinoamericano.** ⇒ **Para medir la exclusión de una región de
+un régimen no hay que leer el articulado: hay que contar los firmantes.** Es una técnica de medición
+nueva para esta KB y es barata.
+
+- 🔴 **México:** una guía de práctica de 2026 afirma que **México carece de ley específica de
+  ciberseguridad**, con la materia **fragmentada entre varias agencias**. **No se encontró ningún
+  requisito mexicano de SBOM.**
+- 🔴 **Brasil:** lo único específico hallado es la resolución de ciberseguridad de **ANVISA,
+  RDC 999/2026**, para **dispositivos médicos**. ⚠️ **`2062-G2`: la única fuente que lo menciona es un
+  PODCAST. Sourcing débil, se publica como hueco y no como dato.** **No se encontró mandato general
+  de software ni de SBOM en Brasil.**
+- ✅ **Lo que LATAM sí tiene es regulación de IA, y sigue el modelo europeo** —lo que importa para la
+  Puerta 36 porque el AI Act art. 25 es el otro vehículo del deber: **Perú** publicó el reglamento de
+  su **Ley 31814 en septiembre de 2025**; **Uruguay** fue **el primer país de la región en firmar el
+  Convenio Marco del Consejo de Europa** sobre IA (2025). La IBA observa que la gobernanza regional
+  **copia el modelo de la UE**, con la advertencia de *«sobre-regulación»*.
+- ⚠️ **Ningún país latinoamericano tiene hoy un régimen de IA maduro y armonizado** en todos los
+  sectores.
+- **Adopción y capital, atribuidos:** RSM (>400 líderes, 2026) mide **~40 %** ya implementando IA y
+  **68 %** de esos dispuestos a escalar en 12 meses, pero **menos de 1 de cada 5** con marco formal de
+  gobernanza. WEF/McKinsey sitúan el alza de productividad en **1,9-2,3 % anual** y observan que los
+  casos faro se concentran en el **sector financiero**. **Capital: 8.200 M USD de un total global de
+  190.000 M USD en 2025** — el eje real de la restricción regional. El BID publicó en **mayo de 2026**
+  la nota técnica **IDB-TN-3339** sobre adopción en startups; Chile ha lanzado un **modelo abierto
+  pensado para la región**.
+
 #### 📌 Pase 61, 2026-12-22 — **BUSCADO Y NO ENCONTRADO en los dos planos, y se escribe: la región no tiene la figura del custodio ni un deber que se dispare al modificar software ajeno**
 
 🔴 **Hueco informado, 8.º pase consecutivo, y se declara porque el silencio se parece exactamente a
@@ -6228,40 +6225,6 @@ con la `Receta 179`, como caso de referencia. 🔴 **Y lo que NO se afirma: no s
 repositorio de Globant en este pase.** Queda como `G59-5` ampliado y como primera tarea de la
 nominación nº 2 del pase 60.
 
-
-#### 📌 Pase 58, 2026-12-18 — **`C4` acierta en Brasil: la autoridad se diseña como SISTEMA, no como agencia única — y el proyecto SIGUE SIN SER LEY**
-
-| Elemento | Estado a 2026-12-18 | Grado |
-| --- | --- | --- |
-| **PL 2338/2023** | 🔴 **NO es ley.** Aprobado por el Senado en **dic-2024**; en la **comisión especial de IA de la Cámara de Diputados**, **sin fecha de votación** y a la espera del dictamen del relator | ⚠️ secundaria |
-| **PL del Gobierno (dic-2025)** | enviado para **subsanar un vicio de iniciativa** del texto del Senado; hace a la **ANPD** responsable de las reglas generales y de regular y supervisar los sectores **sin regulador propio** | ⚠️ secundaria |
-| **SIA — Sistema de gobernanza de IA** | 🥇 bajo el texto del Senado la **ANPD COORDINA un sistema** con reguladores sectoriales (banco central, ANVISA, ANATEL), **no es autoridad única** | ⚠️ secundaria, **con discrepancia entre fuentes sobre el papel exacto** |
-| **ANPD, supervisión** | IA incluida entre sus **áreas prioritarias 2026-2027**; **sandbox regulatorio** de IA y protección de datos con **primer informe parcial el 2-jul-2026** | ⚠️ secundaria |
-| **LGPD art. 52** | **2 % de la facturación nacional**, tope **R$ 50 M por infracción** — **sin suelo fijo** | ⚠️ secundaria |
-
-🥇 **`C4` acierta: Brasil diseña un SISTEMA de autoridades sectoriales coordinado por la ANPD, no una
-autoridad única.** ⇒ **Consecuencia directa para una propuesta LATAM: el interlocutor regulatorio de
-un cliente NO es «la autoridad de IA» sino SU regulador sectorial**, y el entregable de cumplimiento
-tiene que hablar el vocabulario del banco central, de ANVISA o de ANATEL — **no el del AI Act**. Es la
-diferencia de diseño más cara de la región y la más fácil de pasar por alto desde Europa.
-
-**Adopción empresarial (fuentes en CONFLICTO, se publican las cuatro y no se promedian):**
-
-| Medición | Cifra | Fuente |
-| --- | --- | --- |
-| Empresas que pagaron ≥ 1 herramienta de IA (nov-2026) | **36,7 %** · sector tecnológico de Brasil **56,5 %** | monitor de Clara |
-| Organizaciones ya implementando IA | **~40 %**, de las cuales **68 %** planean ampliar | encuesta RSM (> 400 líderes) |
-| 🔴 Organizaciones con **marco formal de gobernanza de IA** | **18 %** | encuesta RSM |
-| Adopción empresarial por país | Brasil **19,1 %**, Colombia **24,5 %** | comparativa por país |
-| Estimación alta y menos rigurosa | 47 % | VuraOS |
-
-🥇 **El dato que importa para vender aquí no es la adopción, es la BRECHA: ~40 % implementa y 18 %
-gobierna.** ⇒ **La oportunidad LATAM nº 1 es gobernanza retroactiva sobre despliegues que ya están en
-producción** — no habilitación de IA, que ya ocurrió sin nosotros.
-
-🔴 **Hueco mantenido y caro (`2055-G5`):** la Res. CD/ANPD **18/2024** sigue leída **sólo por fuentes
-secundarias** (blogs de consultoría), **no** en el texto de la ANPD ni en el Diário Oficial. **Debe
-replicarse en primario antes de usarse en una propuesta.** `2055-G7` sigue abierto.
 
 #### 🗓️ Pase 57 (2026-12-18) — **el hallazgo regional del pase: la ANPD brasileña se convirtió en AGENCIA REGULADORA, y eso cambia más que cualquier ley de IA pendiente**
 
@@ -9601,3 +9564,64 @@ cuarto de hora midiendo convenciones en código. Se mantiene.**
 `2061-G5` (Corea, **en coreano**), `2061-G6` (Brasil, **en portugués**), `2061-G8` (**el seguro,
 SEXTO pase sin medir**), `2058-G2` (recuento de autoridades designadas), `2055-G4` (representante
 local en leyes estatales de EE. UU.) y `2055-G5`.
+
+## 📊 Pase 62 (Puerta 36) — resumen por región, huecos y nominaciones
+
+### El deber, colocado: DOS deberes distintos, no uno
+
+`P6` se selló como *«1 de 4 regiones escribe el deber»* y quedó **PARTIDA** porque el plano tiene
+**dos** deberes que el sobre trataba como uno:
+
+| Región | Deber de **LISTAR** el componente abierto | Deber de **DECLARAR LA MODIFICACIÓN** | Instrumento |
+| --- | --- | --- | --- |
+| **EMEA** | ✅ sí (CRA, desde 11-12-2027) | ✅ **SÍ — única del mundo** | CRA *substantial modification* + AI Act art. 25 |
+| **North America** | ✅ sí, pero **SECTORIAL** (dispositivos médicos) | ❌ **no** | FD&C §524B(b)(3); 🔴 OMB **rescindió** los memorandos federales en ene-2026 |
+| **APAC** | ⚠️ **sectorial y por regulador** (India: CERT-In + RBI 11/2024 + SEBI) | ❌ no | Guías METI (no vinculantes), esquema CSA IoT |
+| **LATAM** | 🔴 **no encontrado** | ❌ no | Sólo ANVISA RDC 999/2026 (dispositivos médicos, **fuente débil**) |
+
+🥇 **La conclusión que sirve en una propuesta:** un mismo monorepo con un `third-party/` parcheado es
+**irrelevante en LATAM, listable en NA si es un dispositivo médico, y constitutivo de la condición de
+FABRICANTE en EMEA.** El mismo acto, cuatro consecuencias.
+
+### 🔴 Huecos de este pase, nombrados (un hueco declarado es información; el silencio parece cobertura)
+
+- **`2062-G1` — CHINA.** Buscado explícitamente, **cero resultados** sobre normativa de SBOM. El canal
+  es inglés; el hueco es del canal, no necesariamente del derecho chino.
+- **`2062-G2` — BRASIL.** `ANVISA RDC 999/2026` sostenida por **un podcast**. Falta fuente primaria.
+- **`2062-G3` — LAS TRES FECHAS DE LA GUÍA CRA** (17-11-2026 / 27-07-2026 / C(2026) 5252), **sin
+  resolver** porque `eur-lex.europa.eu` devuelve **403 `connect_rejected`** (28.º pase).
+- **`2062-G4` — EL README QUE NO SE LEYÓ.** `opensbom-generator/spdx-sbom-generator` sin licencia en
+  8 rutas; `64-L3` manda leer el README y **no se hizo**.
+- **`2062-G5` — EL CENSO POR `ls-tree`.** Nominación nº 2 del pase 61, **sin pagar, 2.º pase**.
+- **`2062-G6` — LICENCIA POR BYTES** de `endlessm/linux` y `ARM-software/u-boot`: **no leída**; GPL por
+  reputación, que **en esta KB no cuenta como medición**.
+- **`2062-G7` — COREA (en coreano) y JAPÓN (en japonés)**: heredados del pase 61 como `2061-G5`;
+  siguen sin leerse en lengua original.
+
+### 🎯 Nominaciones para el pase 63
+
+1. 🥇🥇🥇 **PUERTA 37 — EL DEBER QUE CORRE HACIA ARRIBA: ¿a quién se le notifica una vulnerabilidad
+   del componente que vendorizaste?** El CRA obliga al fabricante que integra FOSS a **reportar al
+   MANTENEDOR**. Es **la primera de 36 puertas cuyo destinatario no es el cliente ni el regulador,
+   sino el upstream**, y la cadena **se rompe de forma medible**: el `pedigree` nombra el componente
+   antepasado, **no a su mantenedor**. **Preguntas falsables: ¿existe un formato publicado para el
+   informe ascendente? ¿cuántos de los 27 artefactos de este pase emiten uno? ¿resuelve
+   `SECURITY.md` el destinatario, y en qué proporción de una muestra?**
+2. 🥇🥇 **FLOTA — BUSCA EL ACTO, NO LA COSA** (`62-L1`). Cuando el sustantivo del plano es palabra
+   común del inglés, la sonda que rinde es un **sintagma verbal**. Aplicable de inmediato a
+   `healthcare` y `legal`, cuyos planos están llenos de sustantivos comunes.
+3. 🥇🥇 **FLOTA — LA FAMILIA DE LICENCIA SIGUE AL TIPO DE AUTOR, NO A LA CAPA** (`62-L2`). `64-L4` de
+   `energy` queda **generalizada, no refutada**. Re-probar en `financial` y `healthcare`, donde el
+   sustrato lo escriben consorcios **y** la capa de arriba también.
+4. 🥇🥇 **FLOTA — PARA EXCLUIR A UNA REGIÓN DE UN RÉGIMEN, CUENTA LOS FIRMANTES** (`62-L6`). La
+   ausencia de LATAM en las CISA 2026 Minimum Elements no está en el articulado: está en el bloque de
+   co-autores. **Técnica nueva, barata y reutilizable en las doce industrias.**
+5. 🥇 **`refs ≥ 1` NO PRUEBA CANONICIDAD** (`62-L3`). Toda tabla de esta flota que publique enlaces
+   necesita **los dos canales**: `ls-remote` para existencia, `search/*` para nombre canónico.
+6. 🥇 **PAGA `2062-G4` Y `2062-G5`**: son los dos huecos más baratos y están nominados por segunda vez.
+
+⛔ **MEDIDO Y NO VIRGEN (no re-gastar un pase):** las licencias de las plataformas base (Odoo
+**LGPL-3.0**, ERPNext **GPL-3.0**, Huly **EPL-2.0**, NocoBase **AGPL-3.0**) ya están leídas por bytes
+en los pases 58-61 y en `energy` 64 — **no se re-publican**; `SAP/fork-metadata-standard` (★5,
+adopción **cero**, nombre **colisionado** con hard-forks de blockchain); `filename:` **tokenizado**
+(`61-L7`, reconfirmado); `renovatebot/renovate` **AGPL-3.0** y por tanto **no empaquetable**.

@@ -6,6 +6,23 @@ updated: 2026-12-22
 
 # 🏗️ Repos fundacionales — Enterprise
 
+> ## 🔄 Pase 62, 2026-12-22 — **el sustrato de la Puerta 36 son CINCO especificaciones, y la que define el campo exacto que el plano necesita lleva TRES AÑOS especificada con UN solo ejemplo poblado en todo el corpus abierto**
+>
+> La Puerta 36 —*¿quién responde del componente vendorizado y modificado?*— tiene sustrato y es
+> bueno: CycloneDX define desde la 1.2 un elemento **`pedigree`** con `ancestors`, `descendants`,
+> `variants`, `commits`, `patches` y `notes`, **y retiró a propósito el booleano `modified` por
+> insuficiente**. Es decir: **el formato para contestar esta puerta existe, está estandarizado como
+> ECMA-424, y es Apache-2.0.**
+>
+> 🔴 **El sobre predijo (`P5`) CERO ejemplos poblados fuera de los tests de la propia
+> especificación. REFUTADO — por exactamente UNO**, y lo encontró una sonda de ruido. Es la rotura
+> que `P11` nombró por adelantado: *si rompe uno, será `P5`, y por EXCESO de supply.* **`P11`
+> acierta en la dirección y en el objeto.**
+>
+> 🥇 El sustrato también reproduce el hallazgo del pase 60: **las piezas centrales no llevan licencia
+> de software.** `spdx/spdx-spec` es **Community-Spec-1.0 + CC-BY-3.0** (35.886 B leídos por bytes),
+> y su `NOASSERTION` **es correcto**, no un defecto del canal (`62-L5`).
+
 > ## 🔄 Pase 61, 2026-12-22 — **el sustrato de la Puerta 35 son DOS especificaciones que modelan el mismo abandono y comparten UN SOLO token de vocabulario, y la que trata explícitamente la bifurcación no declara su propio estado**
 >
 > La Puerta 35 —*¿quién es custodio de una bifurcación?*— se contesta en dos artefactos, **los dos
@@ -56,6 +73,68 @@ updated: 2026-12-22
 > centro. Es la continuación directa del hallazgo 4 del pase 64 de `energy` —*la familia de licencia
 > es propiedad de la CAPA*— con una capa nueva que aquella medición no tenía: **la capa NORMATIVA,
 > cuya familia no es ni permisiva ni copyleft.**
+
+## 🧱 El sustrato del COMPONENTE VENDORIZADO — verificado 2026-12-22, pase 62 (`search/repositories` + bytes + `git ls-remote`)
+
+| Artefacto | Repo | Licencia **por bytes** | Tamaño | ★ | `refs` | Qué aporta |
+| --- | --- | --- | --- | --- | --- | --- |
+| CycloneDX (ECMA-424) | [CycloneDX/specification](https://github.com/CycloneDX/specification) | **Apache-2.0** (API y fichero coinciden) | — | 597 | 38 | **Define `pedigree`**: `ancestors`, `descendants`, `variants`, `commits`, `patches`, `notes`. |
+| Package URL | [package-url/purl-spec](https://github.com/package-url/purl-spec) | 🔴 **MIT** — la API dice `NOASSERTION` | **1.209 B** | 1.145 | 26 | El identificador que transporta la ubicación vendorizada vía `?download_url=file://…`. |
+| SPDX | [spdx/spdx-spec](https://github.com/spdx/spdx-spec) | **Community-Spec-1.0 + CC-BY-3.0** | **35.886 B** | 397 | 10 | El formato rival. **No es licencia de software y el `NOASSERTION` acierta.** |
+| in-toto attestation | [in-toto/attestation](https://github.com/in-toto/attestation) | 🔴 **Apache-2.0** — la API dice `NOASSERTION` | **559 B** | 408 | 8 | **El único del sustrato que nombra un ACTOR**, no sólo un componente. |
+| Fork metadata | [SAP/fork-metadata-standard](https://github.com/SAP/fork-metadata-standard) | **Apache-2.0** | — | **5** | 1 | El `FORK.yaml` del pase 61. **Adopción medida este pase: cero.** |
+
+### 🔴 `62-L4` — LA DISCREPANCIA API↔FICHERO, Y LAS DOS CAUSAS OPUESTAS QUE DAN EL MISMO VEREDICTO
+
+**2 de las 4 filas `NOASSERTION` de este pase esconden una concesión permisiva real**, y las causas
+son **inversas**:
+
+- **`package-url/purl-spec` → MIT. Causa: SOBRANTE.** El fichero son 1.209 B y empieza por
+  `# SPDX-License-Identifier: MIT` **encima** del texto canónico. Reproduce exactamente lo que
+  `energy` 61 aisló sobre MIT/GPL y 64 sobre MPL: **la mera presencia de algo alrededor del texto
+  canónico basta.**
+- **`in-toto/attestation` → Apache-2.0. Causa: DEFECTO.** Son **559 B**: la cabecera corta de
+  Apache (*«Licensed under the Apache License, Version 2.0»* + el párrafo *AS IS*), **no** los
+  11.357 B del texto canónico que `cdxgen/cdxgen` sí publica.
+
+⇒ **Sobrante y defecto producen el MISMO veredicto de la API.** Tercera reproducción de flota tras
+`energy` 64 (6,9 %) y `automotive` (21,4 %), y **la dirección sigue siendo 7 de 7: el error SIEMPRE
+sub-informa.** Nunca se ha medido un `NOASSERTION` que escondiera algo *menos* permisivo.
+
+### 🥇🥇🥇 EL ÚNICO `pedigree` POBLADO DEL CORPUS ABIERTO — y describe exactamente el objeto de la puerta
+
+[defenseunicorns/aster](https://github.com/defenseunicorns/aster) · **Apache-2.0** · ★**6** ·
+`refs = 11` · push **2026-12-22 (hoy)**. Fichero
+`docs/release/sbom/2026-09-08-netlink-pedigree.set.json`, **2.649 B, HTTP 200, leído por bytes**:
+
+```json
+{ "id": { "purl": "pkg:cargo/netlink-packet-core@0.8.2?download_url=file://../../third-party/netlink-packet-core-0.8.2-aster" },
+  "set": { "pedigree": { "ancestors": [ { "type": "library", "name": "netlink-packet-core",
+            "version": "0.8.2", "purl": "pkg:cargo/netlink-packet-core@0.8.2", "hashes": … } ] } } }
+```
+
+**Léase lo que dice, porque es la respuesta entera de la Puerta 36 en tres líneas:**
+
+1. **`download_url=file://../../third-party/…`** — la copia **no tiene remoto**. Vive en un
+   subdirectorio del propio árbol. Es el objeto que `search/code` **no puede ver** y que el censo de
+   bifurcaciones del pase 61 era ciego a él **por construcción**.
+2. **El sufijo `-aster`** sobre la versión upstream `0.8.2` — **la modificación se declara en el
+   NOMBRE**, porque el formato no tiene campo obligatorio para ella.
+3. **`ancestors[].purl` apunta al `pkg:cargo/netlink-packet-core@0.8.2` de verdad, con `hashes`** —
+   el antepasado es verificable.
+
+🔴 **Y el contraste que lo vuelve una lección: esto son SEIS estrellas.** El formato es ECMA-424, lo
+publica OWASP, lo consume Dependency-Track, y **el único que lo ha poblado para un componente real
+es un repositorio que casi nadie mira.** El `0rteip/poc-repo` que aparecía al lado es **AGPL-3.0,
+★0, un *fixture*** — excluido por el predicado del propio sobre, no por conveniencia.
+
+### Filas de evidencia — el mismo objeto a escala de sistema operativo (NO son filas para construir encima)
+
+| Repo | Licencia | ★ | Último push | Por qué está aquí |
+| --- | --- | --- | --- | --- |
+| [endlessm/linux](https://github.com/endlessm/linux) | `NOASSERTION` (GPL por reputación, **no leída por bytes** — `2062-G6`) | 299 | 2026-11-16 | *«Endless patches to upstream Linux»*: el vendorizado-y-parcheado a escala de kernel, **vivo**. |
+| [ARM-software/u-boot](https://github.com/ARM-software/u-boot) | `NOASSERTION` (ídem) | 229 | ⚠️ **2020-06-05** | *«Clone of upstream U-Boot with patches»*. **Seis años y medio sin push** y sigue siendo cabecera del censo. |
+| [opensbom-generator/spdx-sbom-generator](https://github.com/opensbom-generator/spdx-sbom-generator) | 🔴 **sin fichero en 8 rutas** | 424 | ⚠️ 2025-01-13 | `64-L3` dice *lee el README cuando las rutas se agotan*. **NO HECHO en este pase — `2062-G4`.** |
 
 ## 🧱 El sustrato de la BIFURCACIÓN — verificado 2026-12-22, pase 61 (canal `search/repositories` + bytes + `git ls-remote`)
 
@@ -175,36 +254,6 @@ ausencia.** La regla del pase 59 (*enumerar vence a adivinar*) se amplía: **no 
 > las obligaciones completas del art. 13, no las ligeras del art. 24. **La declaración más
 > arriesgada no es la que se excede: es la que elige la casilla equivocada a su favor.**
 
-> ## 🔄 Pase 58, 2026-12-18 — **la capa que contesta la Puerta 32 existe, es permisiva a medias, y NO es software: son MAPAS DE LA AUTORIDAD**
->
-> El sobre de este pase predijo **cero** repositorios permisivos modelando el **procedimiento** de
-> vigilancia de mercado (frente a los que modelan la obligación). **Predicción falsificada**, y lo que
-> aparece en su lugar es una capa fundacional que esta KB no tenía censada: **ontologías y grafos del
-> articulado, donde la unidad no es la función sino el ACTOR.**
->
-> | Repositorio | ★ | Licencia **por bytes** (insignia API) | Qué aporta a una propuesta |
-> |---|---|---|---|
-> | [`orcwg/cra-hub`](https://github.com/orcwg/cra-hub) | 180 | **CC-BY-4.0** (`NOASSERTION`) | 🥇 **el procedimiento de la CRA respuesta a respuesta**, cada una con `canonical-id`, estado (`✅ Approved` / `⚠️ Draft`) y los *issues* donde se discutió. Es lo más cercano a fuente citable que este plano ha tenido en 24 pases |
-> | [`ossf/wg-globalcyberpolicy`](https://github.com/ossf/wg-globalcyberpolicy) | 150 | **Apache-2.0** (Apache-2.0) | fichas de una página y **lista de comprobación de obligaciones del custodio** |
-> | [`w3c-cg/dpv`](https://github.com/w3c-cg/dpv) | 88 | **W3C Software and Document License 2023** (`NOASSERTION`) | 🥇 **ontología formal de los ROLES del AI Act** (`2.3/legal/eu/aiact/modules/roles-owl.omn`): autoridad de vigilancia, autoridad notificante, representante. Se puede **consultar con SPARQL** |
-> | [`mcekikj/eu-ai-act-knowledge-graph`](https://github.com/mcekikj/eu-ai-act-knowledge-graph) | 0 | **MIT con exclusión de ámbito** (`NOASSERTION`) | el articulado como bóveda, **un fichero por actor** (`06 Actors/Market surveillance authority.md`) |
-> | [`OWASP/DevSecOpsGuideline`](https://github.com/OWASP/DevSecOpsGuideline) | 1.190 | **CC-BY-SA-4.0** (`NOASSERTION`) | mapeo **CRA ↔ NIS2 ↔ SSDF** en una tabla |
->
-> 🔴 **Y la advertencia de licencia que hay que leer ANTES de reutilizar nada de aquí: en esta capa la
-> licencia dominante NO ES UNA LICENCIA DE SOFTWARE.** CC-BY, CC-BY-SA, W3C. Sirven para **citar y
-> redistribuir texto**, no para incorporar código, y **CC-BY-SA obliga a compartir igual**. La única
-> Apache-2.0 del grupo es `ossf/wg-globalcyberpolicy`.
->
-> 🥇 **`NOASSERTION` deja de ser un estado: este pase lo parte en CINCO leyendo bytes** —
-> **CC-BY-4.0**, **CC-BY-SA-4.0**, **W3C**, **BUSL-1.1** y **MIT mal detectada**. Cuatro de los cinco
-> repos de arriba llevan `NOASSERTION` y **ninguno de los cuatro significa lo mismo**.
->
-> 🥇 **Y la ley `T388` de `energy` sobrevive al pase con el artefacto POR FIN NOMBRADO:** *el software
-> abierto de cumplimiento nace donde el deber obliga a producir un artefacto comprobable por un
-> tercero*, y el artefacto es **la política de ciberseguridad del art. 24(1) CRA, «documentada de
-> forma verificable»** — que el ORC WG traduce a algo entregable: **la política bajo control de
-> versiones en un repositorio público, con cada afirmación enlazada a su evidencia.** Por eso la capa
-> produce **mapas**, no calculadoras: modela **quién**, no **cuánto**.
 
 ## 🧱 Fundacionales verificados hoy — 2026-12-18, pase 58
 

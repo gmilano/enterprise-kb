@@ -6991,3 +6991,77 @@ declara el hueco**, que es la única forma de que un auditor pueda usarla.
 leerlas, porque una describe el repositorio y la otra la bifurcación— **necesita esta tabla antes de
 la primera línea de código**. Es media jornada de trabajo, y **el artefacto resultante es citable**:
 convierte a Globant en la referencia de un empalme que los dos consorcios dejaron sin hacer.
+
+## Receta 188 — **El inventario del componente vendorizado y modificado, copiando el ÚNICO ejemplo poblado que existe**
+
+**Para quién:** cualquier cliente enterprise con un monorepo y un directorio `third-party/`,
+`vendor/`, `external/` o `addons/`. **Coste:** una tarde. **Es el entregable de día uno de la
+Puerta 36.**
+
+El patrón no se inventa: **se copia de [defenseunicorns/aster](https://github.com/defenseunicorns/aster)**
+(Apache-2.0, ★6), el único `pedigree` poblado del corpus abierto, leído por bytes en este pase.
+
+1. **Enumerar el árbol, no adivinarlo.** `git ls-tree -r --name-only HEAD | grep -E '^(third-party|vendor|external|addons)/'`.
+   🔴 **No usar `search/code` ni `filename:`**: el primero no ve subdirectorios vendorizados, el
+   segundo está tokenizado (`61-L7`, reconfirmado hoy).
+2. **Generar el SBOM base** con [anchore/syft](https://github.com/anchore/syft) (Apache-2.0, 10.110 ★)
+   en formato CycloneDX: `syft dir:. -o cyclonedx-json`.
+3. **Poblar `pedigree` por cada copia modificada**, con la convención de `aster`:
+   - el `purl` del componente lleva **`?download_url=file://<ruta relativa real>`**;
+   - **`pedigree.ancestors[]`** lleva el `purl` upstream **con `hashes`**, para que el antepasado sea
+     verificable;
+   - la modificación se marca **en la versión** (`0.8.2-<sufijo-de-tu-org>`), porque el formato no
+     tiene campo obligatorio para ella.
+4. **Validar y puntuar.** [CycloneDX/cyclonedx-cli](https://github.com/CycloneDX/cyclonedx-cli)
+   (Apache-2.0) valida el esquema; [interlynk-io/sbomqs](https://github.com/interlynk-io/sbomqs)
+   (Apache-2.0, 336 ★) **puntúa si el `pedigree` está poblado o vacío** — es el control que impide
+   entregar un SBOM que pasa el esquema y no dice nada.
+5. **Persistir** en [DependencyTrack/dependency-track](https://github.com/DependencyTrack/dependency-track)
+   (Apache-2.0, 4.653 ★), **el único de la cadena que conserva el `pedigree` entre entregas.**
+
+⚠️ **No usar `renovatebot/renovate` en esta cadena si el entregable se empaqueta: es AGPL-3.0.**
+
+## Receta 189 — **La puerta de «modificación sustancial» del CRA, como control de CI**
+
+**Para quién:** cliente EMEA que vende, o monetiza, software con componentes abiertos parcheados.
+**Dispara:** CRA — notificación desde **11-09-2026**, grueso desde **11-12-2027**.
+
+El criterio de la Comisión es que una modificación es sustancial cuando **cambia el nivel de riesgo
+de ciberseguridad de un modo que el fabricante no previó en su evaluación inicial**. Eso es
+auditable si —y sólo si— el parche está declarado.
+
+1. **Declarar el vendorizado en YAML versionado** con
+   [carvel-dev/vendir](https://github.com/carvel-dev/vendir) (Apache-2.0, 420 ★): `vendir.yml` fija
+   origen, versión y *checksum* de cada directorio vendorizado. **Deja de ser «una carpeta que
+   alguien copió».**
+2. **Hacer el parche reproducible** con [google/copybara](https://github.com/google/copybara)
+   (Apache-2.0, 3.985 ★) en vez de ediciones a mano: la transformación queda como código.
+3. **Diff contra el antepasado en cada PR**: si cambia un fichero bajo `third-party/`, el control
+   exige que el PR actualice `pedigree.patches[]` **y** adjunte una frase de evaluación de riesgo.
+4. **Atestar quién lo hizo** con [in-toto/attestation](https://github.com/in-toto/attestation)
+   (**Apache-2.0 leída por bytes**, la API dice `NOASSERTION`) **firmada con
+   [sigstore/cosign](https://github.com/sigstore/cosign)** (Apache-2.0, 6.561 ★). 🥇 **Este paso es
+   el único de toda la cadena que responde «QUIÉN»**, y por eso es el que no se puede saltar: de 17
+   herramientas del plano, **2 nombran un actor**.
+
+## Receta 190 — **El informe que va HACIA ARRIBA: notificar la vulnerabilidad al mantenedor upstream**
+
+**Para quién:** todo fabricante CRA que integre componentes abiertos. **Es la obligación que ninguna
+de las 35 puertas anteriores de esta KB había visto, porque corre en dirección contraria:** el CRA
+obliga al fabricante que integra FOSS a **reportar vulnerabilidades a los mantenedores**, no sólo al
+regulador ni al cliente.
+
+1. **Detectar** con [google/osv-scanner](https://github.com/google/osv-scanner) (Apache-2.0, 11.856 ★)
+   o [anchore/grype](https://github.com/anchore/grype) (Apache-2.0, 13.520 ★) sobre el SBOM de la
+   Receta 188.
+2. **Resolver a QUIÉN notificar.** 🔴 **Aquí se rompe la cadena y hay que decirlo al cliente:** el
+   `pedigree` nombra el componente antepasado, **no a su mantenedor**. El puente es
+   `SECURITY.md`/`security-insights.yml` del upstream (el sustrato del **pase 59**), y
+   **`SAP/fork-metadata-standard` es el único artefacto que obliga a nombrar un mantenedor — con el
+   tipo jurídico equivocado, y con adopción medida en CERO** (pase 61, reconfirmado hoy).
+3. **Construir el grafo** con [guacsec/guac](https://github.com/guacsec/guac) (Apache-2.0, 1.594 ★),
+   que une SBOM + atestaciones + vulnerabilidades y es lo más cerca que hay de «de mi binario al
+   mantenedor de su antepasado».
+4. **Entregable honesto:** la lista de componentes vendorizados **cuyo mantenedor no es
+   determinable por ningún canal abierto**. Esa lista es, hoy, el riesgo CRA no mitigable del
+   cliente — y **nombrarla vale más que fingir que la cadena cierra.**

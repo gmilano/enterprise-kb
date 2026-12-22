@@ -8,7 +8,56 @@ updated: 2026-12-22
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-22 — sexagesimoprimer pase (latest) — **`search/code` NO INDEXA FORKS, y eso convierte el único censo legible por máquina de la custodia en un censo de NO-BIFURCACIONES por construcción: la población que la Puerta 35 pregunta es invisible al canal que la mediría**
+## 2026-12-22 — sexagesimosegundo pase (latest) — **`git ls-remote` AFIRMA «VIVO» DE DOS NOMBRES QUE EL ÍNDICE DE BÚSQUEDA DECLARA INEXISTENTES, Y EL NOMBRE CANÓNICO ES UN TERCERO: tres direcciones, un repositorio, y ningún canal basta solo**
+
+**Lo que cambia en la forma de medir este fichero.** El pase 58 probó que `git ls-remote` separa
+«mudado» de «no existe»; el 59, que *enumerar vence a adivinar*; el 60, que el índice de
+`search/repositories` está *keyed* **sólo por el nombre canónico**; el 61, que `search/code` **no
+indexa forks** y que **`filename:` está tokenizado**. Este pase cierra el cuadro con el caso que
+combina los cuatro.
+
+### 🔴 El caso `cdxgen`, medido en tres direcciones
+
+| Dirección probada | `search/repositories` (`repo:`) | `git ls-remote --heads` |
+| --- | --- | --- |
+| `CycloneDX/cdxgen` | **`422` Validation Failed** | **`refs = 20`** |
+| `AppThreat/cdxgen` | **`422` Validation Failed** | **`refs = 20`** |
+| **`cdxgen/cdxgen`** | ✅ **Apache-2.0, ★1.164** | — |
+
+**Los dos `refs = 20` son idénticos: es el mismo repositorio respondiendo a tres nombres.** El
+proyecto mudó de organización **dos veces** (`AppThreat` → `CycloneDX` → `cdxgen`).
+
+⇒ **`62-L3`: `ls-remote` SIGUE las redirecciones y por eso dice «vivo» de un nombre histórico; el
+índice de búsqueda NO las sigue y por eso dice `422` del mismo nombre.** Las dos respuestas son
+correctas y **se contradicen**. La conclusión operativa para las doce industrias: **`refs ≥ 1` prueba
+que una dirección RESUELVE, no que sea la dirección CANÓNICA.** Para publicar un enlace en una tabla
+hacen falta **los dos canales**: `ls-remote` para existencia y `search/*` para canonicidad.
+
+🥇🥇 **Y la ironía está medida, no escrita: `cdxgen` es la herramienta que genera el `pedigree` de un
+componente. No se puede direccionar por su propio pedigree de nombres.**
+
+### 🔴 `filename:` reconfirmado tokenizado — y la adopción de `FORK.yaml` medida en CERO
+
+`filename:FORK.yaml` devolvió ocho rutas y **ninguna** es el literal pedido: `fork.yaml` en
+`ethereum-optimism/op-geth`, `taikoxyz/taiko-mono/packages/fork-diff/fork.yaml`,
+`superdb/super/ztests/.../from-fork.yaml`, `grafana/azure-data-explorer-datasource/compose-fork.yaml`,
+más dos *fixtures* y un *awesome-list*. **El token se parte y se pliega en mayúsculas/minúsculas.**
+
+🥇 **Y el dato de fondo que esto destapa: el `FORK.yaml` de `SAP/fork-metadata-standard` (pase 61)
+tiene adopción CERO, y además su nombre colisiona con la configuración de HARD FORKS de blockchain**,
+que es quien ocupa de verdad ese nombre de fichero en el corpus. **Un estándar cuyo nombre de
+fichero ya está ocupado por otro dominio no es localizable aunque se adopte.**
+
+### El censo de licencia de este plano, por canal
+
+De **31 direcciones** probadas en este pase: **27 publicadas** (todas `refs ≥ 1`), **1 resuelta como
+nombre canónico distinto** (`cdxgen`), **2 con `422` que resultaron ser redirecciones vivas**, y
+**1 control negativo inventado** (`gmilano/repo-inventado-control-p62`, `refs = 0`).
+**Discrepancia API↔fichero: 2 de 4 filas `NOASSERTION`** (`package-url/purl-spec` → **MIT** por
+sobrante; `in-toto/attestation` → **Apache-2.0** por defecto). **La dirección del error sigue siendo
+7 de 7 en la flota: siempre sub-informa.**
+
+## 2026-12-22 — sexagesimoprimer pase — **`search/code` NO INDEXA FORKS, y eso convierte el único censo legible por máquina de la custodia en un censo de NO-BIFURCACIONES por construcción: la población que la Puerta 35 pregunta es invisible al canal que la mediría**
 
 **Lo que cambia en la forma de medir este fichero.** El pase 58 probó que `git ls-remote` separa
 «mudado» de «no existe»; el 59, que *enumerar vence a adivinar*; el 60, que el índice de

@@ -5306,3 +5306,53 @@ valor SPDX único puede expresarlo**; (3) **no es una licencia abierta** —`noc
 «la licencia real» sino **cuál de las tres causas aplica**, porque dos de ellas no son errores del
 índice y la tercera es la única que cuesta dinero. **Y la dirección del error se invierte**: en el
 resto de esta KB el fallo siempre **sub-reporta**; la causa 3 **sobre-reporta apertura**.
+
+## 38. El objeto más común del software enterprise no tiene sustantivo buscable, pero sí tiene un verbo
+
+El componente **vendorizado y modificado** —la copia dentro de `third-party/`, parcheada a mano, sin
+remoto— es el artefacto más extendido del software corporativo y **no tiene término de arte**. Se
+midió el corpus abierto con siete sondas y el resultado es que **cada sustantivo candidato colisiona
+con otro dominio**:
+
+| Token candidato | Resultados | Lo que devuelve de verdad |
+| --- | --- | --- |
+| `vendored` | 59.035 | **«Vendor» como PROVEEDOR COMERCIAL**: fabricantes Android, arquitecturas *vendor-neutral*. |
+| `pedigree` | 1.780 | **Genealogía y genética clínica**: `pedigreejs` (riesgo de cáncer de mama), árboles familiares en D3. |
+| `patched upstream` | 1.559 | ✅ **3 de 3 cabeceras ON-FUNCTION.** |
+| `bundled dependency` | 1.529 | El *«Bundle»* de Symfony como tipo de paquete. |
+| `third-party directory` | 242 | **Active Directory** y «directorio» como catálogo. |
+| `substantial modification` | **22** | Trabajos de clase: *«requires substantial modification»*. |
+| `ancestors sbom` | **0** | Los dos vocabularios no coexisten en ningún nombre ni descripción. |
+
+⇒ **`62-L1`: cuando el sustantivo de un plano es una palabra común del inglés, se busca el ACTO, no
+la COSA.** El único token que rinde es un **sintagma verbal**: `patched upstream`. Es la inversión
+de la prueba del verbo de `energy` 64 —allí el verbo predecía que un agente EXISTE; aquí el verbo es
+lo único que hace **localizable al objeto**.
+
+## 39. La familia de licencia sigue al TIPO DE AUTOR, no a la capa
+
+`energy` 64 concluyó que la familia de licencia es **propiedad de la capa**: consorcio abajo
+(Apache-2.0), autor único arriba (MIT). En el plano del vendorizado **las dos capas coinciden**:
+sustrato 3 de 5 Apache-2.0, herramienta **14 de 17 Apache-2.0**, MIT **2 de 17 (11,8 %)**.
+
+La causa está a la vista en los nombres: **OWASP, Linux Foundation, OpenSSF, CNCF, Google,
+Microsoft, SAP, Anchore.** No hay autores individuales en este plano. ⇒ **La capa nunca fue la
+causa: era un proxy del tipo de autor, y aquí el proxy falla porque las dos capas tienen el mismo
+tipo de autor.** Corolario operativo: **`AGPL-3.0` aparece justo donde hay una empresa con producto
+comercial detrás** (`renovatebot/renovate`, 23.612 ★ — el artefacto más estrellado del plano y el
+único que Globant no puede empaquetar).
+
+## 40. Una región desregula mientras otra aprieta, en el mismo plano y el mismo año
+
+Primera vez que esta KB mide **movimiento en direcciones opuestas sobre el mismo deber dentro del
+mismo año natural**:
+
+- **EMEA aprieta.** Las obligaciones de notificación del **CRA empezaron el 11-09-2026**; el grueso,
+  **SBOM incluido, aplica desde el 11-12-2027**. Y es la **única** región donde el disparador es la
+  **modificación misma**: quien modifica sustancialmente **se convierte en fabricante**.
+- **North America afloja.** La **OMB rescindió en enero de 2026** los memorandos federales de
+  atestación de software seguro, dejando la petición de SBOM **a discreción de cada agencia**. Lo
+  que queda vinculante es **sectorial**: FD&C §524B(b)(3) para dispositivos médicos.
+
+Las **CISA 2026 Minimum Elements for an SBOM (29-07-2026)** son **guía, no mandato**, por mucho que
+las co-firmen quince agencias.

@@ -8,7 +8,132 @@ updated: 2026-12-22
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-22 — sexagesimoprimer pase (latest) — **Puerta 35: ¿quién es custodio de una bifurcación? — NADIE, Y EL ÚNICO TEXTO NORMATIVO QUE DICE LA PALABRA «FORK» LA DICE AL REVÉS: NO PREGUNTA QUÉ LE HACE UN FORK A LA CUSTODIA, PREGUNTA SI LA CUSTODIA VA A PROVOCAR FORKS**
+## 2026-12-22 — sexagesimosegundo pase (latest) — **Puerta 36: ¿quién responde del componente VENDORIZADO Y MODIFICADO? — EL FORMATO PARA CONTESTARLO LLEVA TRES AÑOS ESTANDARIZADO COMO ECMA-424 Y TIENE UN (1) EJEMPLO POBLADO EN TODO EL CORPUS ABIERTO, EN UN REPOSITORIO DE SEIS ESTRELLAS**
+
+**La puerta.** El pase 61 cerró que **nadie es custodio de una bifurcación** y midió que
+`search/code` **no indexa forks**. Al hacerlo dejó ver un objeto mayor: la copia que **no es un fork
+en absoluto** —vendorizada en un subdirectorio, parcheada a mano, **sin remoto que la delate**—. No
+está en `/forks`, no tiene `upstream`, no aparece en ningún censo. **Es el caso real de casi todo
+cliente enterprise.** Nominación nº 1 del pase 61, la de tres medallas.
+
+**La respuesta, en una línea:** el sustrato existe y es bueno —CycloneDX define `pedigree` con
+`ancestors`, `commits` y `patches` desde la 1.2, y **retiró a propósito el booleano `modified` por
+insuficiente**— pero **nadie lo puebla**, y las 17 herramientas que lo rodean saben decir *qué hay* y
+**no saben decir quién lo tocó**.
+
+### 🥇🥇🥇 HALLAZGO 1 — EL ÚNICO `pedigree` POBLADO DEL CORPUS, Y LO ENCONTRÓ UNA SONDA DE RUIDO
+
+[defenseunicorns/aster](https://github.com/defenseunicorns/aster), **Apache-2.0, ★6, `refs = 11`,
+push 2026-12-22 (hoy)**. El fichero `docs/release/sbom/2026-09-08-netlink-pedigree.set.json`
+(**2.649 B, HTTP 200**) describe un *crate* de Rust vendorizado con
+`?download_url=file://../../third-party/netlink-packet-core-0.8.2-aster` y un `ancestors[]` que
+apunta al upstream **con `hashes`**. **Es la Puerta 36 contestada entera en tres líneas de JSON**, y
+está en un repositorio que casi nadie mira. 🔴 **El sobre predijo CERO (`P5`): refutado por
+exactamente uno, y por EXCESO — que es la dirección que `P11` nombró por adelantado.**
+
+### 🥇🥇🥇 HALLAZGO 2 — `62-L1`: EL OBJETO NO TIENE SUSTANTIVO BUSCABLE, TIENE UN VERBO
+
+Siete sondas sobre el corpus: `vendored` (59.035) devuelve **«vendor» como PROVEEDOR COMERCIAL**;
+`pedigree` (1.780) devuelve **genética clínica y árboles genealógicos**; `substantial modification`
+(**22**) devuelve **trabajos de clase**; `ancestors sbom` devuelve **0**. El único que rinde es un
+**sintagma verbal**: **`patched upstream` (1.559), 3 de 3 cabeceras on-function.** ⇒ **Cuando el
+sustantivo de un plano es palabra común del inglés, se busca el ACTO y no la COSA.** Es la inversión
+de la prueba del verbo de `energy` 64: allí el verbo predecía que un agente EXISTE; aquí **el verbo
+es lo único que hace localizable al objeto**.
+
+### 🥇🥇 HALLAZGO 3 — `62-L2`: `64-L4` NO SE REPRODUCE, Y LA CAUSA ERA OTRA
+
+`energy` 64 cerró que **la familia de licencia es propiedad de la CAPA**. Aquí **las dos capas
+coinciden**: sustrato 3 de 5 Apache-2.0, herramienta **14 de 17 Apache-2.0**, **MIT 2 de 17
+(11,8 %)**, AGPL-3.0 1, **sin fichero 0**. Los autores son **OWASP, Linux Foundation, OpenSSF, CNCF,
+Google, Microsoft, SAP, Anchore** — ni un autor individual. ⇒ **La capa era un PROXY del TIPO DE
+AUTOR, y aquí el proxy falla porque ambas capas tienen el mismo tipo de autor.** `P2` **PARTIDA**:
+acierta abajo, refuta arriba.
+
+### 🥇🥇 HALLAZGO 4 — `62-L3`: TRES NOMBRES, UN REPO, DOS CANALES QUE SE CONTRADICEN
+
+`repo:CycloneDX/cdxgen` → **`422`**. `git ls-remote` sobre `CycloneDX/cdxgen` **y** sobre
+`AppThreat/cdxgen` → **`refs = 20` en ambos**, idéntico. El índice sólo sirve el tercero:
+**`cdxgen/cdxgen`**, Apache-2.0 (**11.357 B canónicos leídos por bytes**). 🥇 **La herramienta que
+registra el `pedigree` de un componente no se puede direccionar por su propio pedigree de nombres.**
+Confirma el pase 60 y lo extiende: **`ls-remote` sigue redirecciones y por eso afirma «vivo» de dos
+nombres que el índice declara inexistentes.**
+
+## 🎯 Marcador del sobre sellado — `compose/predictions_pase62.md`
+
+**Sellado 2026-12-22T16:36:30Z, 7.947 B, `sha256_12 b23f87ac753a`, ANTES de la primera `WebSearch`,
+del primer `search/*` y del primer byte de `raw.githubusercontent.com`.** Re-verificado idéntico al
+cierre. **7 ACERTADAS · 2 REFUTADAS · 2 PARTIDAS.**
+
+| | Predicción sellada | Veredicto medido |
+| --- | --- | --- |
+| `P1` | ≥ 10 artefactos, `refs ≥ 1` | ✅ **ACERTADA** — **27 de 27 vivos**, control negativo `refs = 0`. |
+| `P2` | sustrato Apache / herramienta **MIT** | ⚠️ **PARTIDA** — sustrato ✅ 3/5; herramienta ❌ **MIT 2 de 17**. ⇒ `62-L2`. |
+| `P3` | ≥ 3 tokens rivales, ninguno mayoritario | ✅ **ACERTADA** — seis tokens medidos, de 22 a 59.035 resultados, **ninguno es el término de arte**. |
+| `P4` | `filename:` devolverá rutas que no son el literal | ✅ **ACERTADA** — `filename:FORK.yaml` → `fork.yaml`, `from-fork.yaml`, `compose-fork.yaml`; **0 literales**. |
+| `P5` | **0** `pedigree` poblados fuera de tests | 🔴 **REFUTADA por UNO** — `defenseunicorns/aster`. |
+| `P6` | 1 de 4 regiones escribe el deber | ⚠️ **PARTIDA** — sólo EMEA escribe el deber **sobre la MODIFICACIÓN**, pero NA tiene deber vinculante **SECTORIAL de LISTAR** (FD&C §524B). **Dos deberes distintos, no uno.** |
+| `P7` | ≤ 3 artefactos saben decir *quién* | ✅ **ACERTADA** — **2**: `in-toto/attestation` y el `pedigree` vía `commits[]`/`patches[]`. |
+| `P8` | `vendored` colisiona con el `vendor/` de Go | 🔴 **REFUTADA** — **0 de 3** cabeceras son Go/`node_modules`; colisiona con **«vendor» = PROVEEDOR COMERCIAL**. |
+| `P9` | `eur-lex` inalcanzable, distinguido de `ENOTFOUND` | ✅ **ACERTADA** — **`connect_rejected`, HTTP 403**. **28.º pase sin host normativo primario.** |
+| `P10` | ≥ 1 sonda reproduce una colisión de `energy` 64 | ✅ **ACERTADA** — `pedigree` reproduce el modo **KYA**: el término de arte **se disuelve en el idioma común**. |
+| `P11` (meta) | `P5`/`P6` el par más frágil; si rompe uno será **`P5`, por EXCESO** | ✅ **ACERTADA EN AMBOS EJES** — rompió `P5`, por exceso, y `P6` quedó partida. |
+
+🥇🥇 **`P11` es la segunda meta-predicción consecutiva de la flota que acierta** (tras `P13` de
+`energy` 64), y esta vez acierta **la dirección del error**, no sólo el objeto.
+
+## 🔎 Censo de ruido `#395`-`#401` — siete sondas, todas con cabecera leída
+
+**`max(campo compartido 380, máximo local #394) + 1 = #395`.** El campo volvía a estar **POR DEBAJO**
+del máximo local —**segunda vez consecutiva en esta KB**— y por eso **se sube el campo a 401 al
+cierre**, no se deja intacto. Las cuentas se leen **con la lista delante**: `search/*` cuenta
+**coincidencias, no ficheros** (`64-L9`).
+
+| # | Sonda | Total | Qué devuelve de verdad |
+| --- | --- | --- | --- |
+| `#395` | `vendored` | 59.035 | 🔴 **Refuta `P8`.** `exiftool-vendored.js`, `dont-kill-my-app` (*«Android vendors»*), `solution-architecture-patterns` (*vendor-neutral*). **«Vendor» = PROVEEDOR, no el `vendor/` de Go.** |
+| `#396` | `pedigree` | 1.780 | 🥇 **Genética clínica y genealogía**: `pedigreejs` (riesgo de cáncer de mama, CCGE-BOADICEA), `d3-pedigree-examples`, `phenotips/open-pedigree`. **3 de 3.** |
+| `#397` | `pedigree`+`ancestors` `extension:json` | 4.664 | 🥇🥇 **DICCIONARIOS DE INGLÉS**: `vocabulary-corpus`, `english-dictionary-web`, `ComfyDictionary`, `C0ldSmi1e/words` — la palabra en listas de léxico. **Y entre ellos, el hallazgo del pase.** |
+| `#398` | `substantial modification` | **22** | 🥇 **El término de arte del CRA tiene corpus CERO**: 3 de 3 son trabajos de clase (*«requires substantial modification»*). **Se disuelve en prosa inglesa corriente.** |
+| `#399` | `third-party directory` | 242 | **Active Directory** y «directorio» como catálogo. 0 de 3 on-function. |
+| `#400` | `bundled dependency` | 1.529 | El *«Bundle»* de Symfony/Bower como tipo de paquete. |
+| `#401` | `patched upstream` | 1.559 | ✅🥇 **LA ÚNICA LIMPIA: 3 de 3 ON-FUNCTION** — `endlessm/linux`, `ARM-software/u-boot`, `operasoftware/upstreamtools`. **Es el sintagma verbal de `62-L1`.** |
+
+🥇 **`62-L1` sale de esta tabla, no de la prosa:** cuatro sustantivos colisionan, uno devuelve cero,
+y **el único que rinde es un verbo con su partícula**.
+
+## ✅ Higiene del pase 62 — `compose/code/p62-componente-vendorizado/`, escrita y corrida ANTES del commit
+
+- **`auditoria.sh`: 12 bloques de control (C1-C12). VERDE con 0 fallos y 0 avisos.**
+- 🥇🥇 **`62-L8` — LA PUERTA CORRIGIÓ DOS VECES SU PROPIO DETECTOR, Y NINGUNA VEZ EL DATO.** `C4`
+  disparó **8 veces en dos tandas de forma distinta**: 4 **cabeceras de tabla** con separador `|---|`
+  y datos debajo, y después 4 **etiquetas de fila clave-valor** (`| Repo | [owner/name](url) |`) —
+  **exactamente la clase de 6-de-6 que `automotive` midió y que `energy` 64 ya había resuelto**, y
+  que mi primer estrechamiento volvió a perder. **Las filas se re-inspeccionaron ANTES de tocar el
+  detector las dos veces** (`61-L9`), y las dos exenciones quedan **asertadas en código**
+  (`c4_marker.py`), no en prosa (`64-L13`). **La regla no se relajó.** 🔴 **Y el dato incómodo: las 8
+  filas estaban en secciones HISTÓRICAS. Firings sobre texto nuevo: 0.** El límite del texto nuevo se
+  fija por **ANCLA**, nunca por desplazamiento en bytes (`61-L10`).
+- **27 de 27 slugs vivos por `refs`**, control negativo `gmilano/repo-inventado-control-p62` →
+  **`refs = 0`**. La vida se mide por `refs`, **nunca** por el código de salida de un *pipe*
+  (`64-L2`).
+- **0 repositorios de terceros clonados o ejecutados, 35.º pase consecutivo.** Lo que se leyó de
+  `raw.githubusercontent.com` son **datos** (ficheros de licencia y un JSON de SBOM), no programas.
+- 🔴 **DECLARADO Y NO HECHO: `2062-G4`** — `opensbom-generator/spdx-sbom-generator` no tiene fichero
+  de licencia en **8 rutas**, y `64-L3` de `energy` dice que **cuando la enumeración de rutas se
+  agota, la siguiente sonda es el README**. **No se leyó.** Se publica como hueco, no como hallazgo.
+- 🔴 **DECLARADO Y NO HECHO: `2062-G5`** — la nominación nº 2 del pase 61 (contar por `git ls-tree -r`
+  cuántos forks llevan fichero de custodia) **sigue sin pagarse, segundo pase consecutivo**.
+- 🔴 **El puntero de `rotation.json` NO se adelantó antes del primer `search`**, rompiendo la
+  disciplina que esta KB cumplió en los pases 60 y 61. **Causa declarada, no excusada**, en el sobre
+  y en el cierre: el puntero que lee la flota vive en `main` y esta sesión sólo tiene permiso sobre
+  su rama.
+- **0 acciones hacia fuera: 0 issues, 0 PRs, 0 comentarios, 44.º pase consecutivo** — y el caso
+  seguía siendo real (la nominación nº 7 del pase 61 sobre `SAP/fork-metadata-standard` sigue
+  abierta, y `opensbom-generator/spdx-sbom-generator` lleva **23 meses sin push** y sin licencia).
+  **NADIE MIRÓ ESTA EJECUCIÓN EN DIRECTO ⇒ DECLARADO Y NO HECHO.**
+
+## 2026-12-22 — sexagesimoprimer pase — **Puerta 35: ¿quién es custodio de una bifurcación? — NADIE, Y EL ÚNICO TEXTO NORMATIVO QUE DICE LA PALABRA «FORK» LA DICE AL REVÉS: NO PREGUNTA QUÉ LE HACE UN FORK A LA CUSTODIA, PREGUNTA SI LA CUSTODIA VA A PROVOCAR FORKS**
 
 **La puerta.** El pase 60 cerró que el rol de custodio **se constituye por conducta sobre el par
 (organización, proyecto), nunca se transmite**, y que *«there is nothing for a steward to take
