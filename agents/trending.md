@@ -8,7 +8,89 @@ updated: 2026-12-22
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-22 — sexagesimocuarto pase (latest) — **Puerta 38: ¿quién paga el arreglo upstream? — NADIE, Y LA CLASE QUE SABRÍA COBRARLO EXISTE Y ES COPYLEFT FUERTE: la licencia sigue al VERBO, no a la capa, y por eso Globant puede empaquetar el termómetro y no la caldera**
+## 2026-12-22 — sexagesimoquinto pase (latest) — **Puerta 39: ¿quién responde si el mantenedor acepta el parche y lo rompe? — EL PARCHE SUBE Y LA RESPONSABILIDAD NO SUBE CON ÉL, y las dos regiones que lo resuelven llegan al MISMO destinatario por definiciones OPUESTAS: Europa metiendo el software en la definición de producto y Japón sacándolo**
+
+> **La Puerta 38 (pase 64) cerró con «nadie paga el arreglo upstream».** La 39 pregunta por el
+> eslabón siguiente, y la respuesta es peor y más útil: **no sólo nadie paga — es que quien recibe
+> el parche tampoco responde de él, y eso ya no es un vacío sino una EXCLUSIÓN EXPRESA.**
+
+### Las cuatro regiones, medidas
+
+| Región | ¿Nombra a alguien responsable del defecto? | ¿Es el mantenedor que ACEPTA el parche? | Instrumento |
+| --- | --- | --- | --- |
+| **EMEA** | ✅ **sí — el INTEGRADOR COMERCIAL** | ❌ **NO: excluido expresamente** | **PLD, Directiva (UE) 2024/2853** — recital 14 + art. 2(2) excluyen el software libre *desarrollado o suministrado fuera de actividad comercial*; recital 15 + art. 8(1) imputan al integrador |
+| **APAC (Japón)** | ✅ **sí — el fabricante del PRODUCTO que lo incorpora** | ❌ no | **製造物責任法 (PL法)**: el software, por inmaterial, **no es 製造物**; el defecto del software embebido se valora en el defecto del producto |
+| **North America** | ⚠️ **parcial y al revés**: los *safe harbors* protegen a quien ADOPTA un marco reconocido | ❌ no | **10 estados** (≈ 22 % de la población); **Tennessee** cambia el estándar sustantivo, **Oklahoma** rige desde **01-01-2026** como excepción afirmativa; **sin ley federal**; **CLAIM Act H.R. 11312** (dic-2026) |
+| **LATAM** | ❌ **ningún instrumento** | ❌ no | Reglas generales del código civil (riesgo creado, obligación de seguridad); **Chile**: alegar «error de software» se lee como **confesión de incumplimiento**, no como eximente |
+
+🥇🥇🥇 **LA INVERSIÓN, Y ES EL HALLAZGO DEL PASE: EMEA llega a la respuesta INCLUYENDO el software
+en la definición de «producto» y Japón llega a la MISMA respuesta EXCLUYÉNDOLO.** Definiciones
+opuestas, **destinatario idéntico: el que lo incorpora y lo vende.** ⇒ **La pregunta definicional
+que domina todo el comentario de despacho —«¿es el software un producto?»— NO es la que decide quién
+paga.** Lo que decide es **quién ejerce actividad comercial sobre el artefacto**, y las dos normas
+coinciden en eso aunque no coincidan en nada más.
+
+🥇🥇 **`P1` ACERTADA (0 de 4 regiones nombran al mantenedor receptor) Y MÁS FUERTE QUE LO SELLADO:
+dos de las cuatro no es que callen, es que lo EXCLUYEN por escrito.** En una propuesta eso se dice
+distinto: no hay que argumentar que el mantenedor *probablemente* no responde; **está exceptuado en
+el recital 14 y fuera del tipo en el PL法**.
+
+### 🔴 El reloj, con su disputa publicada y no resuelta a conveniencia
+
+La PLD se aplica a productos puestos en el mercado **desde el 9 de diciembre de 2026** según la
+mayoría de las fuentes, **y desde el 8 de diciembre** según el **corrigendum de 07-05-2026** que
+reescribió el art. 2(1). **Hoy es 2026-12-22: la fecha ya pasó en las dos lecturas, y la diferencia
+de un día decide a qué régimen pertenece un producto lanzado esa semana.** **Se publica la
+contradicción, no se elige el número cómodo** (es la misma disciplina que el pase 64 aplicó a
+`national id`).
+
+### 🥇🥇 Los dos documentos que las partes firman DE VERDAD no asignan nada, y está medido en bytes
+
+| Instrumento | Bytes leídos | `indemnif` | `liabilit` | `defect` | `regression` | `warrant` |
+| --- | --- | --- | --- | --- | --- | --- |
+| **ICLA de Apache v2.2** | **7.286 B** (`sha256_12 148560b2284b`, extraídos del PDF oficial) | **0** | **0** | **0** | **0** | 2 (cláusula 6) |
+| **DCO 1.1** (espejo de Eclipse) | texto íntegro (a)–(d) | **0** | **0** | **0** | **0** | **0** |
+
+Cláusula 6 de la ICLA, literal: **«You are not expected to provide support for Your Contributions…
+You provide Your Contributions on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND»**.
+⇒ **El contribuyente no debe soporte y no garantiza nada; la Fundación no le indemniza a él; y la
+palabra «indemnización» no aparece en NINGUNA dirección.** El DCO 1.1 es aún más puro: **certifica
+procedencia y derecho a enviar, y nada más.**
+
+🥇 **`P2` PARTIDA, y la mitad que falló es la interesante.** Se selló *«`indemnif` presente ≥ 1 vez,
+dirección contribuyente→fundación»*. La dirección acertó (`warrant`, cláusula 6) pero **`indemnif`
+sale 0**: la ICLA **no tiene cláusula de indemnidad en absoluto**. Sellé la presencia de una palabra
+que el documento no usa. ✅ **`P7` ACERTADA**: el DCO no asigna responsabilidad ninguna.
+
+⇒ **CONCLUSIÓN DE LA PUERTA 39, la que sirve en una propuesta:** quien integra un componente abierto
+y lo vende **entrega el arreglo por obligación (CRA art. 13(6)), se queda la responsabilidad del
+defecto (PLD art. 8(1)) y recibe del upstream un "AS IS" sin soporte ni garantía (ICLA cl. 6)**.
+**Las tres normas apuntan al MISMO actor, y es el cliente de Globant.** La contribución upstream
+transfiere **cero** riesgo y **cero** coste — y en EMEA, además, es obligatoria.
+
+### 🔎 Censo de ruido `#425`-`#432` — ocho sondas, todas con fila de cabecera leída
+
+| # | Sonda | Coincidencias | Filas de cabecera | Veredicto |
+| --- | --- | --- | --- | --- |
+| `#425` | `indemnity` | 1.640.448 | `nathanmarz/cascalog::apl.txt`, `meqaio/swagger_meqa::TERMS.md`, `processone/oneteam::MPL1.1` | 🔴 **boilerplate** |
+| `#426` | `liability` | **92.012.544** | `OpenTSDB/asynchbase::NEWS`, `OpenTSDB/async::NEWS`, `yadifa/yadifa::NEWS` | 🔴 **boilerplate** |
+| `#427` | `regression` | 44.236.800 | `simsong/tcpflow::NEWS`, `Bumblebee-Project/bbswitch::NEWS`, `hpjansson/chafa::NEWS` | 🔴 **registro: regresión de TEST y de ESTADÍSTICA** |
+| `#428` | `steward` | 2.674.688 | 🥇 **`orcwg/cra-hub::faq.md`**, **`BanchanArt/banchan::CLA.md`**, `Wintellect/…::CPL.TXT` | ✅ **ATERRIZA — 2 de 3 en función** |
+| `#429` | `"patch recipient"` | 1.166 | driver USB, `CHANGELOG.md`, `recipients_spec.rb` | 🔴 la frase se disuelve |
+| `#430` | `DCO` | **356.515.840** | `thinkbot/docker-rubygem::d.md`, `NEWS`, `NEWS` | 🔴 **acrónimo = ruido puro** |
+| `#431` | `"product liability"` | 1.595.392 | `SmartBear/soapui::LICENSE.md`, `SensorsIot::LICENCE.txt`, `teamspeak::LICENSE.md` | 🔴 **boilerplate del descargo** |
+| `#432` | `"accepted the patch"` | 1.248 | `ai-agent-book/chapter9.md`, script de auditoría, spec de GitLab | 🔴 no en función |
+
+✅ **`P11` ACERTADA con margen: 5 de 8 son colisiones de registro** (sellado ≥ 3).
+🥇🥇 **Y el censo tiene CAUSA, que es lo que lo convierte en regla reutilizable (`E65-L4`): en este
+plano un término es buscable en proporción INVERSA a su antigüedad en la boilerplate de licencias.**
+`liability`, `indemnity` y `product liability` llevan cuarenta años dentro del descargo de **todas**
+las licencias del mundo ⇒ **son fondo, no señal**. `steward` **lo acuñó la norma hace tres años**,
+no tenía sentido informático previo, **y aterriza en `orcwg/cra-hub` a la primera fila.** ⇒ Para las
+doce industrias: **sondear por el término que la REGULACIÓN inventó, no por el que el DERECHO ya
+usaba.**
+
+## 2026-12-22 — sexagesimocuarto pase — **Puerta 38: ¿quién paga el arreglo upstream? — NADIE, Y LA CLASE QUE SABRÍA COBRARLO EXISTE Y ES COPYLEFT FUERTE: la licencia sigue al VERBO, no a la capa, y por eso Globant puede empaquetar el termómetro y no la caldera**
 
 **Lo que se buscó y lo que salió.** La Puerta 38 era la nominación nº 1 del pase 63: el art. 13(6)
 del CRA obliga al fabricante a pasar el arreglo al mantenedor **y no dice quién lo financia**. Se

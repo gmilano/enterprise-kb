@@ -104,6 +104,39 @@ updated: 2026-12-22
 > categorizada**, y es la causa de `NOASSERTION` que cuesta dinero, porque un lector asume
 > permisivo. Ver la tipología de tres causas en `agents/top.md`, pase 61.
 
+## 🏭 Plataformas base — la celda que decide la Puerta 39: ¿quién es el FABRICANTE cuando el ERP es de otro?, 2026-12-22 (pase 65)
+
+> **La pregunta de este pase aplicada a la vertical:** si Globant despliega un ERP abierto para un
+> cliente, lo personaliza y el cliente lo explota comercialmente, **la PLD convierte a alguien en
+> fabricante y la licencia de la plataforma no dice quién.** La celda nueva de la tabla es la que
+> hay que mirar en la primera reunión: **con qué actividad comercial se suministra.**
+
+| Plataforma | Repo | ★ | Licencia (API) | Licencia (bytes) | Rama por defecto | ¿Empaquetable por Globant? |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Odoo** | [odoo/odoo](https://github.com/odoo/odoo) | 56.637 | **NOASSERTION** | **LGPL-3.0** (medido en el pase 64, no re-gastado) | **`20.0`** | ⚠️ copyleft débil: enlazable, no empotrable sin cuidado |
+| **ERPNext** | [frappe/erpnext](https://github.com/frappe/erpnext) | 42.372 | GPL-3.0 | GPL-3.0 (pase 64) | **`develop`** | ❌ copyleft fuerte |
+| **Twenty (CRM)** | [twentyhq/twenty](https://github.com/twentyhq/twenty) | 62.584 | **NOASSERTION** | 🔴 **AGPL-3.0, 39.965 B** | `main` | ❌ **AGPL: el peor caso para SaaS** |
+| **Dolibarr** | [Dolibarr/dolibarr](https://github.com/Dolibarr/dolibarr) | 7.999 | GPL-3.0 | — | **`develop`** | ❌ copyleft fuerte |
+| **EspoCRM** | [espocrm/espocrm](https://github.com/espocrm/espocrm) | 3.748 | AGPL-3.0 | — | `master` | ❌ AGPL |
+| **Apache OFBiz** | [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | 1.188 | **Apache-2.0** | — | 🔴 **`trunk`** | ✅ **la única permisiva de la lista** |
+| **iDempiere** | [idempiere/idempiere](https://github.com/idempiere/idempiere) | 687 | **NOASSERTION** | 🔴 **GNU GPL por bytes en `LICENSE.md`, 15.057 B** | `master` | ❌ copyleft |
+
+🥇 **Tres de siete plataformas base traen `NOASSERTION` y las tres tienen licencia real.** Y la rama
+por defecto vuelve a ser el eje de fallo que el pase 63 aisló: **`20.0`, `develop`, `develop`,
+`trunk`, `master` — cinco valores distintos en siete filas, y ninguna sonda que asuma `main`/`master`
+lee ni la mitad del censo.**
+
+🔴 **La conclusión incómoda para la vertical, y conviene decirla antes que el cliente: de siete
+plataformas base de empresa, UNA es permisiva.** `apache/ofbiz-framework` (Apache-2.0, rama `trunk`,
+★1.188) es el único punto de partida que Globant puede modificar y redistribuir sin arrastrar
+copyleft — **y es el menos estrellado de la lista por un orden de magnitud.** ⇒ **La elección real no
+es «qué ERP es mejor» sino «qué obligación aceptamos»**, y en EMEA desde este mes esa elección
+también decide **quién es fabricante a efectos de la PLD**.
+
+⛔ **No re-gastado:** Odoo `LGPL-3.0`, ERPNext `GPL-3.0`, Huly `EPL-2.0`, NocoBase `AGPL-3.0`,
+`camunda/camunda` (Camunda License 1.0 + Apache-2.0 por partes), `n8n` *fair-code* — todas medidas
+por bytes en pases anteriores y **no vueltas a sondear** en éste.
+
 ## 🏭 Plataformas base — la celda que faltaba: ¿en qué RAMA vive su licencia?, 2026-12-22 (pase 64)
 
 | Plataforma | Repo | ★ | `symref HEAD` | Licencia **medida** | ¿Empaquetable por Globant? |

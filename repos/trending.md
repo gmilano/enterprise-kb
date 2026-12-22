@@ -8,7 +8,60 @@ updated: 2026-12-22
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-22 — sexagesimocuarto pase (latest) — **UNA SONDA QUE NO DISTINGUE «NO EXISTE» DE «NO LLEGO» FABRICA UNA AUSENCIA: el censo de `security.txt` midió la POLÍTICA DE RED DE ESTA SESIÓN y estuvo a un paso de publicarla como un hecho sobre el mundo**
+## 2026-12-22 — sexagesimoquinto pase (latest) — **`curl -sI` LLEVABA CINCO PASES DECLARADO CIEGO Y LA SONDA QUE SÍ FUNCIONA ERA EL HOST DE AL LADO: no fallaba la herramienta, fallaban el HOST y el MÉTODO, y el precio fueron cinco censos de licencia hechos a medias**
+
+> 🔴 **El defecto, nombrado sin rodeos.** Desde el pase 60 esta KB publica `2064-G8`:
+> *«`curl -sI` contra `github.com` devuelve 403; el paso de verificación del prompt de flota se
+> sustituyó por `git ls-remote`, no se realizó tal como está escrito»*. **Hoy se midió por primera
+> vez el host contiguo, y responde:**
+>
+> | Sonda | Resultado |
+> | --- | --- |
+> | `curl -sI https://github.com/langchain-ai/langgraph` | **HTTP 403** (y `rc=0`: **el código de salida no discrimina**, como ya midió `64-L2`) |
+> | `curl -s https://raw.githubusercontent.com/microsoft/autogen/main/LICENSE` | **HTTP 200, 18.650 B** |
+> | `curl -s https://raw.githubusercontent.com/microsoft/autogen/main/LICENSE-CODE` | **HTTP 200, 1.141 B** |
+>
+> ⇒ **`2064-G8` PAGADO.** Lo que fallaba era **el HOST** (`github.com` sirve HTML tras un WAF) y **el
+> MÉTODO** (`-I` = `HEAD`). **Una ruta inexistente devuelve `404` con 14 B y una existente devuelve
+> `200` con el fichero entero: eso es exactamente la verificación que el prompt pide, y además lee la
+> licencia en el mismo movimiento.** **`E65-L3`: cuando un host rechaza, la sonda siguiente no es otra
+> herramienta — es el host CONTIGUO que sirve el mismo objeto.**
+
+### 🔴 El tercer estado, otra vez, y ahora con la causa impresa por el propio proxy
+
+`eur-lex.europa.eu` devuelve **`HTTP 000` y 0 bytes** — no `403`, no `404`, **`000`**. Sólo porque
+esta sesión imprime las líneas del proxy se sabe la causa real:
+`connect_rejected, HTTP 403 (this session's network settings don't allow this host)`. **Sin esa
+línea, `000` es indistinguible de «el documento no existe».** Es la tercera herramienta en tres
+pases que fabrica una ausencia (`search/code` cuenta coincidencias ⇒ presencia falsa; `rc=$?` tras
+tubería ⇒ éxito falso; `curl` `000` ⇒ ausencia falsa) y refuerza la nominación nº 1 del pase 64:
+**toda sonda debe devolver `UNREACHABLE` distinto de `0`/vacío.** ⇒ **`2065-G1`: el texto primario de
+la PLD sigue sin leer, 31.º pase de `eur-lex` inalcanzable, ahora con causa nombrada.**
+
+### 🥇 Dos nombres que las listas imprimen y el corpus no reconoce
+
+- **`All-Hands-AI/OpenHands`** → API `NOTFOUND`, `ls-remote` `refs=2` ⇒ **RENOMBRADO**. El canónico es
+  **`OpenHands/OpenHands`, ★96.134, MIT (1.076 B por bytes)**. **Todas las listas de 2026 siguen
+  imprimiendo el nombre viejo** (una lo da con 86,9 k ★).
+- **«Bifrost»**, que una lista semanal de mediados de noviembre presenta como *enterprise AI gateway*:
+  **`bifrost in:name` devuelve sólo forks de 0 ★**. El canónico es **`maximhq/bifrost`, ★10.609,
+  Apache-2.0**, y hay que buscarlo por función (`bifrost llm gateway`), no por nombre. ⇒ **Reproduce
+  en una segunda industria la lección de `energy` (`lfenergy/energnn` → `energnn/energnn`): una lista
+  nombra el PRODUCTO, y el nombre del producto no es la dirección.**
+- **`SAP/cla-assistant`** → API `NOTFOUND` **y** `refs=0` ⇒ **no existe**; el canónico es
+  **`cla-assistant/cla-assistant`, ★1.567, Apache-2.0 (25.522 B por bytes)**. **Misma firma que el
+  control inventado `gmilano/repo-inventado-control-p65`** ⇒ el discriminador funciona.
+
+✅ **`P5` ACERTADA** (≥ 1 fila heredada muerta o renombrada: salieron dos).
+🔴 **`P10` REFUTADA, y en un eje que no modelé.** Sellé que `P2` y `P7` *«viven o mueren juntas»* por
+compartir canal (bytes de un documento legal fuera de GitHub). **Los dos canales primarios fallaron
+—`developercertificate.org` `ENOTFOUND`, la ICLA un PDF con el texto comprimido en FlateDecode— y
+cada una se rescató por un canal DISTINTO**: la ICLA con `pdftotext` **local** sobre el PDF ya
+descargado, el DCO con el **espejo de Eclipse**. ⇒ **El modo de fallo compartido no era el HOST sino
+el FORMATO, y el rescate no fue un canal sino un ESPEJO.** **`E65-L5`: un texto legal es el fichero
+más replicado del software libre; declararlo «inalcanzable» es casi siempre una ausencia falsa.**
+
+## 2026-12-22 — sexagesimocuarto pase — **UNA SONDA QUE NO DISTINGUE «NO EXISTE» DE «NO LLEGO» FABRICA UNA AUSENCIA: el censo de `security.txt` midió la POLÍTICA DE RED DE ESTA SESIÓN y estuvo a un paso de publicarla como un hecho sobre el mundo**
 
 🥇🥇🥇 **El defecto de canal del pase, y es el tercero consecutivo de la misma familia.** Se sondeó
 `/.well-known/security.txt` en 10 dominios reales para pagar el hueco `2063-G7`. Resultado bruto:

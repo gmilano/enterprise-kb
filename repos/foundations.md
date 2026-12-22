@@ -104,6 +104,52 @@ updated: 2026-12-22
 > campo de linaje —existe, es obligatorio y es Apache-2.0— **es un ACTO DE CUSTODIA DATABLE**, y el
 > artefacto que lo registraría no puede decir si él mismo está mantenido.
 
+## 🧱 El sustrato de QUIÉN RESPONDE — verificado 2026-12-22, pase 65 (`search/repositories` + **bytes contra `raw.githubusercontent.com`, que responde 200** + `git ls-remote --symref`)
+
+> 🥇🥇 **La capa de CUMPLIMIENTO de este plano no es software: es DOCUMENTACIÓN bajo CC-BY-4.0.**
+> Los dos repositorios que sostienen la lectura abierta del CRA —`orcwg/orcwg` (el *whitepaper*
+> «stewards and the CRA») y `orcwg/cra-hub` (el FAQ)— **traen `NOASSERTION` por la API y, leídos por
+> bytes, los dos dicen `CC-BY-4.0` en `LICENSE.md` con el MISMO tamaño exacto, 13.277 B.** ⇒ Globant
+> puede **citar y adaptar** este material, y **no hay código que empaquetar debajo**. Esto extiende
+> el hallazgo del pase 64 («la familia de licencia es propiedad de la CAPA») con **una capa que no
+> es software en absoluto**: tres capas medidas en un solo pase, tres familias —
+> **cumplimiento = CC-BY-4.0 · agente = MIT (9 de 13) · cadena de suministro = Apache-2.0 (6 de 9)**.
+
+### Fundacionales del plano — 9 artefactos con las dos sondas
+
+| Repo | ★ | Licencia (API) | Licencia (bytes) | Rama | Para qué sirve en la Puerta 39 |
+| --- | --- | --- | --- | --- | --- |
+| [apache/superset](https://github.com/apache/superset) | 76.088 | Apache-2.0 | — | `master` | el consumidor de datos que el cliente ya tiene integrado |
+| [anchore/syft](https://github.com/anchore/syft) | 10.110 | Apache-2.0 | — | `main` | genera el SBOM: **la lista de a quién habría que avisar** |
+| [sigstore/cosign](https://github.com/sigstore/cosign) | 6.561 | Apache-2.0 | — | `main` | firma el artefacto: **prueba de QUÉ versión se entregó** |
+| [ossf/scorecard](https://github.com/ossf/scorecard) | 5.957 | Apache-2.0 | — | `main` | mide si el upstream **puede** recibir un parche |
+| [oss-review-toolkit/ort](https://github.com/oss-review-toolkit/ort) | 2.131 | Apache-2.0 | — | `main` | política de licencias en CI |
+| [guacsec/guac](https://github.com/guacsec/guac) | 1.595 | Apache-2.0 | — | `main` | grafo de procedencia: **une el parche con el producto que lo lleva** |
+| [aboutcode-org/scancode-toolkit](https://github.com/aboutcode-org/scancode-toolkit) | 2.708 | **NOASSERTION** | 🔴 **9 rutas 404 · el README nombra `apache-2.0.LICENSE` (11.357 B) + `cc-by-4.0.LICENSE` (datasets)** | `develop` | detección de licencias |
+| [in-toto/in-toto](https://github.com/in-toto/in-toto) | 1.075 | **NOASSERTION** | **Apache, pero 560 B — un STUB, no el texto canónico** | `develop` | atestación de pasos de la cadena |
+| [spdx/spdx-spec](https://github.com/spdx/spdx-spec) | 397 | **NOASSERTION** | **MIT, 35.889 B — excedente sobre los ~1,1 KB canónicos** | `develop` | el vocabulario mismo de las licencias |
+
+🥇🥇🥇 **`E64-L3` CONFIRMADA EN UNA SEGUNDA INDUSTRIA Y EN UN REPOSITORIO PERFECTO PARA ELLO.** El
+pase 64 aprendió en `apache/fineract` que *cuando la enumeración de rutas se agota, la siguiente
+sonda no es otra ruta: es el README, que nombra la ruta*. Hoy le ha tocado a
+**`aboutcode-org/scancode-toolkit` — la herramienta cuyo oficio ENTERO es detectar licencias**: sus
+**9 rutas convencionales dan 404** y la sección *License* del README dice, literal,
+«`Apache-2.0 <apache-2.0.LICENSE>` is the overall license» y «`CC-BY-4.0 <cc-by-4.0.LICENSE>`
+applies to reference datasets». **Ninguna ampliación del glob lo habría encontrado.**
+
+🥇🥇 **Y el patrón que une los dos fallos de licencia del pase es LA DOBLE CONCESIÓN.**
+`microsoft/autogen` (código MIT en `LICENSE-CODE`, documentación CC-BY-4.0 en `LICENSE`) y
+`scancode-toolkit` (código Apache-2.0, datasets CC-BY-4.0) **tienen la misma estructura y producen
+veredictos OPUESTOS de la API: en uno sirve el objeto equivocado, en el otro no sirve ninguno.**
+⇒ **El eje API↔fichero tiene un TERCER valor que la unidad sellada en `P8` —la DIRECCIÓN del
+error— no puede expresar: «fichero correcto, concesión equivocada».** Ver `E65-L2`.
+
+✅ **`P8` ACERTADA en su propia unidad: 0 sobre-reportes de 5 discrepancias** (`twentyhq/twenty`
+→ **AGPL-3.0, 39.965 B**; `in-toto` → stub de 560 B; `spdx-spec` → 35.889 B; `idempiere/idempiere`
+→ **GPL por bytes en `LICENSE.md`, 15.057 B**; `orcwg/*` → CC-BY-4.0). **Séptimo pase de flota
+consecutivo en que el error SIEMPRE infra-reporta** — y el excedente *y* el defecto de bytes
+producen **el mismo** `NOASSERTION`, como ya midió el pase 64.
+
 ## 🧱 El sustrato de QUIÉN PAGA — verificado 2026-12-22, pase 64 (`search/repositories` + bytes + `git ls-remote --symref` como primera sonda)
 
 | Repo | ★ | Licencia API | Licencia **medida por bytes** | ¿Software? |

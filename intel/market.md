@@ -166,6 +166,32 @@ servers** reported in production, with MCP SDKs downloaded ~97M times/month.
 ## Opportunities by region
 
 ### North America
+#### 📌 Pase 65, 2026-12-22 — **la región protege a quien ADOPTA un marco, no a quien recibe un parche: 10 estados con puerto seguro, 22 % de la población, y sólo para litigio civil**
+
+- 🔴 **Nadie nombra al mantenedor receptor.** Lo más cercano son los ***safe harbors* estatales de
+  ciberseguridad**: **10 estados** según un recuento de **05-11-2026** (≈ **22,0 %** de los
+  residentes de EE. UU.), **al menos 8** según otro y **6** según un tercero de abril de 2026 — **se
+  publican los tres, porque definen «safe harbor» de forma distinta y ninguno es primario.**
+- **Y protegen al revés de lo que esta Puerta pregunta:** amparan a la organización que **adoptó un
+  marco reconocido** (NIST CSF y equivalentes) frente a demandas civiles. **Tennessee** lo hace
+  cambiando el **estándar sustantivo** de responsabilidad (no una excepción afirmativa);
+  **Oklahoma** rige desde **01-01-2026** y se alega como **excepción afirmativa**. Florida
+  (CS/SB 692) **murió en Appropriations**.
+- ⚠️ **Alcance estrecho, y conviene decirlo en la propuesta:** cubren **sólo litigio civil**; los
+  reguladores federales y la exposición penal quedan fuera. **Sin ley federal de puerto seguro a
+  mayo de 2026.**
+- 🥇 **El dato de licencia que sí toca el plano:** la **IBM Public License** se redactó
+  explícitamente para *facilitar el uso comercial sin poner al contribuyente en riesgo de
+  responsabilidad* — **es la única familia de licencias encontrada que aborda la pregunta de frente**,
+  y es marginal.
+- **CLAIM Act (H.R. 11312, dic-2026)** preservaría los remedios estatales y, según sus críticos,
+  **desplazaría responsabilidad hacia el desarrollador del modelo**, en perjuicio de los modelos
+  abiertos. **Es un proyecto, no derecho vigente.**
+- **Oportunidad Globant:** el entregable vendible aquí **no es cumplimiento** —no hay norma— sino
+  **el expediente que activa el puerto seguro del estado correspondiente**: mapa NIST CSF ↔ controles
+  implantados, con SBOM (`anchore/syft`) y firma (`sigstore/cosign`) como evidencia. **Se vende como
+  reducción de exposición en litigio civil, no como conformidad.**
+
 
 #### 📌 Pase 64, 2026-12-22 — **la región pone dinero público en INVESTIGAR la seguridad del ecosistema abierto y cero en PAGAR un arreglo concreto: 15 M$ de la NSF para estudiar el problema, ninguna línea para repararlo**
 
@@ -1991,6 +2017,37 @@ huérfano cuando su representante europeo dimite. 🥇 **Esta región es el CLIE
 no su sujeto.**
 
 ### EMEA
+#### 📌 Pase 65, 2026-12-22 — **la única región que nombra un responsable, y NO es el mantenedor: la PLD excluye expresamente al software libre no comercial y carga al integrador — y la fecha de arranque está en disputa por un día**
+
+- 🥇🥇 **Instrumento: Directiva (UE) 2024/2853 (PLD).** El software es **producto** por definición
+  expresa (incluido SaaS y sistemas de IA). **Recital 14 + art. 2(2): queda FUERA el software libre
+  y de código abierto desarrollado o suministrado *fuera del curso de una actividad comercial***;
+  el razonamiento es que **no se ha puesto en el mercado**, y **publicar en un repositorio abierto no
+  es comercialización** salvo que ocurra dentro de actividad comercial. **Recital 15 + art. 8(1):
+  quien lo integra en un producto que vende responde como fabricante** del componente bajo su
+  control.
+- 🔴 **El reloj, con la contradicción publicada y no resuelta a conveniencia:** se aplica a productos
+  puestos en el mercado **desde el 9 de diciembre de 2026** según la mayoría de las fuentes, **y
+  desde el 8** según el **corrigendum de 07-05-2026** que reescribió el art. 2(1). **Hoy es
+  2026-12-22: la fecha ya pasó en ambas lecturas, y un día decide el régimen de un producto lanzado
+  esa semana.**
+- 🥇 **Lo que esto rompe, y es lo que hay que llevar a la primera reunión:** la PLD **no admite
+  topes** de responsabilidad (los que el régimen de 1985 permitía a los Estados miembros
+  desaparecen), y **retirar o no entregar parches de seguridad bajo control del fabricante puede
+  hacer defectuoso al producto**. ⇒ **El descargo de las secciones 7 y 8 de Apache-2.0 —y el
+  equivalente de toda licencia abierta— no protege al integrador comercial frente al perjudicado.**
+- **Y el otro extremo del mismo cable:** el **CRA art. 13(6)** obliga a ese mismo integrador a
+  **entregar el arreglo al mantenedor**; los deberes del *steward* son ligeros (política de
+  ciberseguridad, art. 24(1), **sin multas**) y **la fecha de su obligación de notificar está en
+  disputa**: la página de la Comisión dice **11-12-2027** (art. 24(3)) y dos fuentes de industria
+  dicen **septiembre de 2026**. **Se publica la discrepancia; la página de la Comisión es la más
+  autorizada.** Guía de la Comisión sobre FOSS: **C(2026) 5252, de 27-07-2026**.
+- **Oportunidad Globant:** **el servicio con nombre propio de este trimestre en EMEA** es el
+  *expediente de fabricante*: inventario de componentes abiertos con la celda **«¿se suministra en
+  actividad comercial?»** resuelta repo por repo, **ruta de entrega del parche upstream** (CRA 13(6))
+  y **registro de entregas de actualizaciones** (porque no entregarlas constituye defecto). **No hay
+  producto abierto que haga esto; es consultoría con artefacto, y el artefacto es un expediente.**
+
 
 #### 📌 Pase 64, 2026-12-22 — **la única región que OBLIGA a entregar el arreglo upstream es también la única que no dice quién lo paga: transfiere el artefacto y no transfiere la moneda, y exime de sanción justo al eslabón que lo recibe**
 
@@ -4144,6 +4201,32 @@ anticipado), que **cierra el hueco que su propia norma deja abierto**. ⚠️ Se
 revisión legal con la cita exacta** (`G56-1`), nunca como dictamen.
 
 ### APAC
+#### 📌 Pase 65, 2026-12-22 — **Japón llega al MISMO responsable que Europa por la definición CONTRARIA: el software no es «producto», y por eso responde el fabricante del producto que lo incorpora**
+
+- 🥇🥇 **Medido en lengua original, pagando un hueco que llevaba cuatro pases abierto
+  (`2064-G5`).** Bajo el **製造物責任法 (Ley de Responsabilidad por Producto)**, el software **por sí
+  mismo no es 製造物** por ser **無体物** (cosa inmaterial). Pero **el defecto del software embebido
+  se valora dentro del defecto del producto que lo incorpora**, y la documentación del 消費者庁
+  (Agencia del Consumidor) registra **jurisprudencia que ha admitido responsabilidad por esa vía**.
+- ⇒ **Quien publica o mantiene OSS a título individual difícilmente queda alcanzado; responde el
+  operador económico que incorporó el software defectuoso y lo ofreció como producto.** **Mismo
+  destinatario que la PLD europea, por el camino inverso.**
+- ⚠️ **No se encontró reforma del PL法 en 2026**: la lectura vigente es interpretativa, no legislada.
+- 🔴 **`2065-G2`: Corea, Singapur e India no devolvieron NADA sobre este plano.** La búsqueda
+  regional dirigida a las cuatro jurisdicciones devolvió **sólo material sobre la PLD europea** —
+  **ni un resultado** sobre responsabilidad por software defectuoso en esos tres países. **Se declara
+  como no medido, no como inexistente.**
+- **Contexto de adopción (secundario y atribuido, porque discrepa):** Forrester sitúa a APAC por
+  delante en uso de genAI (**63 %**) y de IA predictiva en operaciones de TI (**53 %**), con
+  Singapur, Australia, Nueva Zelanda y Corea del Sur por delante de la mayoría de Norteamérica y
+  Europa; el *CIO Playbook 2026* de Lenovo dice que **96 %** de las organizaciones de APAC subirán
+  su inversión en IA un **15 %** de media. **Son fuentes de proveedor y analista: direccionales.**
+  Singapur consulta sobre IA en entidades financieras (transparencia, rendición de cuentas,
+  supervisión del riesgo); China empareja el programa **«AI Plus»** con gobernanza extensa.
+- **Oportunidad Globant:** en Japón el argumento de venta **no es la ley de software** sino **la
+  trazabilidad del componente embebido**: SBOM por producto y no por repositorio, porque **la unidad
+  de imputación es el producto**. Es un encaje natural con manufactura y automoción japonesas.
+
 
 #### 📌 Pase 64, 2026-12-22 — **la región que mejor organiza al mantenedor QUE RECIBE el aviso acaba de poner 10.000 M¥ encima de la mesa, y ni un yen va upstream: el dinero es para los SISTEMAS DEL PROPIO GOBIERNO**
 
@@ -6126,6 +6209,36 @@ ARQUITECTURA, no cumplimiento**: el mismo registro de afirmaciones de la `Receta
 tenga el esquema montado antes de que termine el aplazamiento llega con producto, no con promesa.**
 
 ### LATAM
+#### 📌 Pase 65, 2026-12-22 — **cero instrumentos: la región resuelve por código civil general, y Chile tiene el único matiz que juega A FAVOR del perjudicado**
+
+- 🔴 **`P6` ACERTADA: 0 instrumentos primarios.** Buscado **en español** (pagando parcialmente el
+  hueco de lengua original): **ningún país de América Latina tiene hoy ley específica de
+  responsabilidad civil por IA o por software defectuoso**; se recurre a **las normas generales del
+  código civil**.
+- **Argentina:** propuesta doctrinal de imputar por **riesgo creado**, **obligación de seguridad** y
+  **deber general de prevención** del CCyC, con la distinción medios/resultado según cuánta
+  intervención humana relevante haya. **Es doctrina, no norma.**
+- **Colombia:** estudios recientes concluyen que **el marco de productos defectuosos NO basta** para
+  el software de IA, y califican la legislación nacional de insuficiente.
+- 🥇 **Chile, el único matiz que mejora la posición del perjudicado:** en un caso contra un casino
+  que alegó «error de software» para no pagar un premio, el análisis sostiene que **alegar el fallo
+  del software es una confesión de incumplimiento y no una eximente**, y que **la carga de probar la
+  diligencia recae sobre el deudor**. ⇒ **En Chile, «falló el sistema» es un argumento que se vuelve
+  contra quien lo usa.** Es lo contrario del *safe harbor* norteamericano.
+- **Perú** aparece analizado en un libro de 2026 sobre responsabilidad civil e IA; **Uruguay** fue el
+  primero de la región en firmar el Convenio Marco del Consejo de Europa sobre IA (2025) y **Perú**
+  publicó el reglamento de su ley de IA en **septiembre de 2025**.
+- 🔴 **`2065-G3`: Brasil y México, SIN RESULTADOS** en la búsqueda en español sobre este plano, y
+  **ninguna fuente LATAM menciona el código abierto**. **No medido, no cero.**
+- **Contexto:** más de **dos tercios** de los adoptantes planean escalar en 12 meses y **menos de 1 de
+  cada 5** declara marco formal de gobernanza (RSM); la región fue el **1,12 %** del gasto mundial en
+  IA en 2025 (Thomson Reuters).
+- **Oportunidad Globant:** **es la región donde la exclusión europea NO protege y tampoco hay puerto
+  seguro**, así que el entregable es **contractual**: la asignación de responsabilidad por el
+  componente abierto **se pacta en el contrato de integración**, porque ninguna norma la asigna.
+  **Y en Chile hay que advertir expresamente que la defensa «falló el software» agrava en vez de
+  excusar.**
+
 
 #### 📌 Pase 64, 2026-12-22 — **el instrumento más cercano de la región es BRASILEÑO, está en PORTUGUÉS y es de COMPRA PÚBLICA, no de ciberseguridad — y aun así no financia ningún arreglo: obliga a PREFERIR el código abierto, no a MANTENERLO**
 
@@ -9893,3 +10006,108 @@ Endurecerlo produjo **tres refutaciones con contenido** (`P4` nombra una incompa
 licencia, `P6` salva tres filas de un falso negativo, `P10` descubre que el canal compartido es un
 modo de fallo) y **dos no-medibles que son hallazgos de canal**. **Prohibir las predicciones ya
 ganadas funcionó exactamente como se esperaba: bajó el acierto y subió el rendimiento.**
+
+## 📊 Pase 65 (Puerta 39) — resumen por región, huecos y nominaciones
+
+> ✅ **Convención medida, no elegida (tercera vez que se paga esta deuda):** los cinco ficheros
+> `agents/top.md`, `agents/trending.md`, `repos/foundations.md`, `repos/trending.md` y
+> `verticals/solutions.md` **ANTEPONEN**; `intel/market.md` **antepone un bloque `#### 📌 Pase` dentro
+> de cada región Y añade este resumen al final**; `intel/trends.md` y `compose/patterns.md`
+> **AÑADEN al final** con serie numerada ascendente. **Medido al abrir, no heredado**: `energy`
+> antepone en los ocho y `education` añade en cinco — **asumir cualquiera de los dos cuesta un pase**.
+> **Cero borrados: los cinco bloques `#### 📌` por región se conservan** (`E64-L6`, control `C13`).
+
+### El responsable, colocado: cuatro regiones, dos lo nombran, ninguna nombra al mantenedor
+
+| Región | ¿Nombra responsable? | ¿Al mantenedor que acepta? | Vía |
+| --- | --- | --- | --- |
+| **EMEA** | ✅ **sí, el integrador comercial** | ❌ **excluido por escrito** (rec. 14, art. 2(2)) | **incluye** el software en «producto» |
+| **APAC (Japón)** | ✅ **sí, el fabricante del producto** | ❌ no | **excluye** el software de 製造物 |
+| **North America** | ⚠️ al revés: protege al **adoptante** | ❌ no | 10 *safe harbors* estatales, sólo civil |
+| **LATAM** | ❌ **ninguno** | ❌ no | código civil general |
+
+🥇🥇 **`P1` ACERTADA (0 de 4) y más fuerte que lo sellado: dos regiones no callan, EXCLUYEN.**
+🥇🥇🥇 **Y la inversión que gobierna el plano: las dos regiones que resuelven llegan al MISMO
+responsable por definiciones OPUESTAS.** ⇒ **La pregunta definicional no decide; decide quién ejerce
+actividad comercial.** Es `T48`.
+
+### 🔴 Huecos de este pase, nombrados (un hueco declarado es información; el silencio parece cobertura)
+
+- **`2065-G1` — EL TEXTO PRIMARIO DE LA PLD, SIN LEER. 31.º pase de `eur-lex` inalcanzable, ahora
+  CON LA CAUSA IMPRESA:** el proxy devuelve `connect_rejected, HTTP 403 (this session's network
+  settings don't allow this host)` y `curl` reporta **`HTTP 000`, 0 bytes**. Recital 14, art. 2(2),
+  art. 8(1) y la fecha del corrigendum **vienen todos de comentario secundario**.
+- **`2065-G2` — COREA, SINGAPUR E INDIA: CERO RESULTADOS** sobre responsabilidad por software
+  defectuoso. La búsqueda dirigida a las cuatro jurisdicciones de APAC devolvió **sólo** material de
+  la PLD europea. **No medido, no inexistente.**
+- **`2065-G3` — BRASIL Y MÉXICO SIN RESULTADOS** en la búsqueda en español, y **ninguna fuente LATAM
+  menciona el código abierto** en este plano.
+- **`2065-G4` — CHINA, QUINTO PASE SIN COBERTURA** en lengua original.
+- **`2065-G5` — LA CCLA Y LA SGA DE APACHE, SIN LEER.** Se extrajo y midió la **ICLA v2.2** (7.286 B,
+  `sha256_12 148560b2284b`); `cla-corporate.pdf` y `software-grant-template.pdf` **no se abrieron**.
+  La ICLA corporativa es justamente la que firmaría Globant.
+- **`2065-G6` — EL DENOMINADOR DEL PLANO NO SE MIDIÓ:** no se sabe **qué proporción** de proyectos
+  exige ICLA frente a DCO frente a nada. Sin ese reparto, «la ICLA no asigna responsabilidad» no se
+  puede convertir en «el N % del ecosistema no la asigna».
+- **`2065-G7` — LA MUESTRA SIGUE ELEGIDA A MANO** (30 repos sondeados + 7 leídos por bytes).
+  Heredado de `2064-G7`/`2063-G6`: **nada de lo medido aquí se extrapola al ecosistema.**
+- ✅ **`2064-G8` PAGADO** — ya no es hueco: `raw.githubusercontent.com` responde `200` y la
+  verificación por `curl` del prompt de flota **sí es ejecutable** (ver `E65-L3`).
+
+### 🎯 Nominaciones para el pase 66
+
+1. 🥇🥇🥇 **FLOTA — PROHIBIR LA PREDICCIÓN DE AUSENCIA SIN CONTROL POSITIVO.** Este sobre cerró **9
+   de 12** y es **demasiado bueno**: **6 de las 12 predecían una AUSENCIA en un plano cuyo estado por
+   defecto es la ausencia** (`P1`, `P3`, `P6`, `P7`…). El pase 64 cerró 4 de 10 y rindió más. ⇒ **Una
+   predicción cuyo valor sellado es 0 sólo cuenta si el sobre nombra además un control positivo que
+   DEBA salir distinto de 0.** Es la lección `64-L0` de `energy` (*un censo de virginidad exige un
+   control positivo*) aplicada al sobre mismo.
+2. 🥇🥇 **PUERTA 40 — ¿QUIÉN RESPONDE DEL COMPONENTE QUE NADIE INTEGRÓ, SINO QUE EL AGENTE ELIGIÓ EN
+   TIEMPO DE EJECUCIÓN?** La PLD imputa al integrador «del componente bajo su control». **Un agente
+   que instala una dependencia o invoca una herramienta en runtime no fue integrada por nadie en
+   tiempo de diseño.** **Preguntas falsables: ¿algún texto define «control» con suficiente precisión
+   para cubrirlo? ¿existe SBOM que registre resolución en runtime? ¿cuántos frameworks de agentes
+   emiten un manifiesto de lo que instalaron?** Es la Puerta 39 llevada al único sitio donde la
+   doctrina del integrador se rompe, y es **exactamente el producto que Globant construye**.
+3. 🥇🥇 **PAGA `2065-G6` (el denominador ICLA vs DCO).** Es medible con el canal que este pase
+   acaba de validar: `raw.githubusercontent.com` sobre una muestra con control positivo. **Convierte
+   siete anécdotas en una proporción.**
+4. 🥇 **FLOTA — ADOPTAR `E65-L3` EN LAS DOCE INDUSTRIAS:** cuando un host rechace, **probar el host
+   CONTIGUO que sirve el mismo objeto** antes de declarar ceguera. Cinco pases de esta KB dieron por
+   inejecutable una verificación que funcionaba a un subdominio de distancia.
+5. 🥇 **FLOTA — AÑADIR AL CENSO DE LICENCIAS LA CELDA «¿DOBLE CONCESIÓN?»** (`E65-L2`). `autogen` y
+   `scancode-toolkit` prueban que **un repo con código + datos rompe el supuesto de un solo SPDX, y
+   lo rompe en las dos direcciones opuestas.**
+
+⛔ **MEDIDO Y NO VIRGEN (no re-gastar un pase):** `eur-lex` inalcanzable (**31.º**); las licencias de
+las plataformas base (Odoo **LGPL-3.0**, ERPNext **GPL-3.0**, Huly **EPL-2.0**, NocoBase
+**AGPL-3.0**, `camunda/camunda` partido, `n8n` *fair-code*); `apache/ofbiz` (★805) **espejo muerto**,
+el vivo es `apache/ofbiz-framework` en **`trunk`**; `filename:` **tokenizado** (`61-L7`);
+`developercertificate.org` **fuera de dominios permitidos** (el texto vive en el espejo de Eclipse);
+`curl -sI` contra `github.com` **403, sexto pase** — pero **`raw.githubusercontent.com` SÍ responde**.
+
+### 🎯 Marcador del sobre sellado — `compose/predictions_pase65.md`
+
+**5.337 B, `sha256_12 2f9a5b83156d`, sellado 2026-12-22T19:37:09Z ANTES de la primera búsqueda y
+re-verificado byte a byte al cierre.** **9 ACERTADAS · 1 PARTIDA · 1 REFUTADA · 1 DE HIGIENE.**
+
+| # | Veredicto | Medido |
+| --- | --- | --- |
+| `P1` | ✅ **ACERTADA, y de más** | 0 de 4 regiones; **2 excluyen por escrito** |
+| `P2` | ⚠️ **PARTIDA** | dirección correcta (`warrant`, cl. 6) pero **`indemnif` = 0: no hay indemnidad en ninguna dirección** |
+| `P3` | ✅ **ACERTADA con margen** | **0 ficheros** (sellado ≤ 2) en las tres consultas |
+| `P4` | ✅ **ACERTADA por goleada** | **13 de 13 = 100 %** MIT/Apache-2.0 (sellado ≥ 50 %) |
+| `P5` | ✅ **ACERTADA** | `All-Hands-AI/OpenHands` renombrado · `SAP/cla-assistant` inexistente |
+| `P6` | ✅ **ACERTADA** | 0 instrumentos primarios LATAM |
+| `P7` | ✅ **ACERTADA** | DCO 1.1: **cero** términos de responsabilidad |
+| `P8` | ✅ **ACERTADA en su unidad** ⚠️ **pero la unidad resultó insuficiente** | 0 sobre-reportes de 5 (7.º pase de flota) — **y `autogen` es un tercer valor que «dirección» no expresa** |
+| `P9` | ✅ **ACERTADA en las dos mitades** | EMEA única con obligación dura, y no nombra al receptor |
+| `P10` | 🔴 **REFUTADA, en un eje no modelado** | los dos canales primarios cayeron, **pero cada predicción se rescató por un canal DISTINTO**: el fallo era el **FORMATO**, el rescate el **ESPEJO** |
+| `P11` | ✅ **ACERTADA con margen** | **5 de 8** colisiones de registro (sellado ≥ 3) |
+| `P12` | ✅ **VERDE a la primera** | `C13`: **8 de 8** ficheros de contenido crecen; 0 borrados |
+
+🥇 **Lectura honesta del marcador: 9 de 12 NO es un buen sobre, es un sobre fácil**, y la causa está
+medida: **seis predicciones apostaban a una AUSENCIA en un plano donde la ausencia es el estado por
+defecto**. El pase 64 cerró 4 de 10 y produjo más conocimiento. **La única casilla que enseñó algo
+nuevo es la que falló** (`P10`), y la que más enseñó de las acertadas es `P8`, **que acertó y a la
+vez demostró que su propia unidad era demasiado estrecha.** De ahí la nominación nº 1.

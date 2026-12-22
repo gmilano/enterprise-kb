@@ -5443,3 +5443,38 @@ mismo símbolo.** La corrección no es mirar mejor el número, es exigir que **t
 tercer estado explícito** (`UNREACHABLE`) distinto de `0`. Corolario para el sobre de predicciones:
 **dos predicciones que comparten canal comparten modo de fallo**, así que una meta-predicción sobre
 el *signo* de sus errores no puede ver el fallo que de verdad las mata (`E64-L4`).
+
+## 47. El parche sube y la responsabilidad no sube con él
+
+El CRA (art. 13(6)) obliga al integrador a **entregar** el arreglo al mantenedor upstream. La PLD
+—Directiva (UE) 2024/2853, aplicable a productos puestos en el mercado desde el **8/9 de diciembre
+de 2026**, fecha en disputa por el corrigendum de 07-05-2026— deja la responsabilidad del defecto
+**en el integrador comercial** (recital 15, art. 8(1)) y **excluye expresamente** el software libre
+desarrollado o suministrado fuera de actividad comercial (recital 14, art. 2(2)). Y la ICLA de
+Apache (cl. 6) entrega la contribución **«AS IS», sin soporte y sin garantías**. ⇒ **Las tres normas
+apuntan al mismo actor.** La contribución upstream transfiere **cero** responsabilidad y **cero**
+coste, y en EMEA además **es obligatoria**. Es la Puerta 38 (nadie paga) elevada un piso: **nadie
+paga Y nadie responde**, y lo segundo ya no es un vacío sino una exclusión escrita.
+
+## 48. Dos definiciones opuestas, el mismo responsable: la pregunta definicional no es la que decide
+
+Europa mete el software **dentro** de la definición de «producto» y por esa vía responsabiliza al
+integrador comercial. Japón lo deja **fuera** —el software, por inmaterial, no es 製造物 bajo el
+製造物責任法— y, valorando el defecto del software embebido dentro del defecto del producto, llega
+**al mismo integrador**. **Definiciones contrarias, destinatario idéntico.** ⇒ El debate que ocupa
+todo el comentario de despacho («¿es el software un producto?») **no determina quién paga**; lo
+determina **quién ejerce actividad comercial sobre el artefacto**, y en eso las dos normas coinciden
+aunque no coincidan en nada más. Corolario operativo: una arquitectura diseñada para la pregunta
+europea sirve en Japón, **y un argumento diseñado para la definición europea no viaja.**
+
+## 49. Un término de arte es buscable en proporción inversa a su antigüedad en la boilerplate
+
+El censo `#425`-`#432` midió `liability` en **92.012.544** coincidencias y `DCO` en **356.515.840**,
+con filas de cabecera en `NEWS` y `LICENSE.md`: el vocabulario de la responsabilidad lleva cuarenta
+años dentro del descargo de **todas** las licencias, de modo que **es fondo y no señal**. La única
+sonda de las ocho que aterriza es **`steward`** —acuñada por el CRA hace tres años, sin sentido
+informático previo— y lo hace en la **primera** fila (`orcwg/cra-hub::faq.md`). ⇒ Regla para las
+doce industrias: **sondear por el término que la REGULACIÓN inventó, no por el que el DERECHO ya
+usaba.** Es el complemento exacto del hallazgo de `energy` (*«know your agent» se disuelve en
+stems*): allí el término nuevo era inbuscable por tokenización, aquí el término viejo es inbuscable
+por saturación. **Las dos puntas del mismo problema de canal.**

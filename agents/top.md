@@ -104,6 +104,52 @@ updated: 2026-12-22
 > de `filename:`). **La capa agéntica se compone POR ENCIMA de un campo que nadie rellena todavía,
 > y por eso el entregable de Globant aquí es RELLENARLO, no consumirlo.**
 
+## ✅ Verificación fresca — 2026-12-22, pase 65 · `search/repositories` (SPDX de la API) + licencia **leída por bytes contra `raw.githubusercontent.com`, que SÍ responde 200** + `git ls-remote --symref HEAD` como primera sonda
+
+> 🥇🥇🥇 **EL CANAL DE VERIFICACIÓN QUE ESTA KB LLEVABA CINCO PASES DANDO POR CIEGO ESTABA AL LADO.**
+> `curl -sI https://github.com/<slug>` devuelve **403** (sexto pase consecutivo, `2064-G8`), y de ahí
+> se concluyó cinco veces que el paso de verificación del prompt de flota era inejecutable. **Hoy se
+> midió el host contiguo: `curl -s https://raw.githubusercontent.com/<slug>/<rama>/LICENSE` devuelve
+> `200` y el fichero entero.** Lo que fallaba no era `curl` ni la red: era **el HOST** (`github.com`
+> sirve HTML tras un WAF) **y el MÉTODO** (`-I`, es decir `HEAD`). ⇒ **`2064-G8` PAGADO** y la
+> licencia de este pase se lee por bytes en el mismo movimiento que verifica la existencia.
+>
+> 🔴 **Y la sonda sigue necesitando DOS canales, porque sólo la CONJUNCIÓN es veredicto:**
+> `All-Hands-AI/OpenHands` → API **`NOTFOUND`** + `ls-remote` **`refs=2`** ⇒ **RENOMBRADO**;
+> `SAP/cla-assistant` → API **`NOTFOUND`** + `ls-remote` **`refs=0`** ⇒ **NO EXISTE**, la misma firma
+> exacta que el control inventado `gmilano/repo-inventado-control-p65`. **`ls-remote` afirma «vivo» de
+> un nombre muerto porque sigue el redirect en silencio; la API sola no distingue renombrado de
+> inexistente.** Ver `E65-L1`.
+
+### La capa agente de este plano — 13 artefactos, licencia por los dos canales
+
+| Agente / framework | Repo | ★ | Licencia (API) | Licencia (bytes) | Rama | Estado |
+| --- | --- | --- | --- | --- | --- | --- |
+| **OpenHands** | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | 96.134 | MIT | **MIT, 1.076 B** | `main` | 🔴 **canónico NUEVO**; `All-Hands-AI/OpenHands` es el nombre que aún imprimen todas las listas |
+| **OpenClaw** | [openclaw/openclaw](https://github.com/openclaw/openclaw) | 396.622 | MIT | **MIT, 1.076 B** | `main` | vivo, `pushed 2026-12-22` |
+| **Langflow** | [langflow-ai/langflow](https://github.com/langflow-ai/langflow) | 157.437 | MIT | — | `main` | vivo |
+| **CrewAI** | [crewAIInc/crewAI](https://github.com/crewAIInc/crewAI) | 62.141 | MIT | — | `main` | vivo |
+| **AutoGen** | [microsoft/autogen](https://github.com/microsoft/autogen) | 62.047 | **CC-BY-4.0** | 🔴 **DOBLE: `LICENSE` 18.650 B CC-BY-4.0 · `LICENSE-CODE` 1.141 B MIT** | `main` | `pushed 2026-11-12` |
+| **LlamaIndex** | [run-llama/llama_index](https://github.com/run-llama/llama_index) | 53.363 | MIT | — | `main` | vivo |
+| **LangGraph** | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) | 46.653 | MIT | — | `main` | vivo |
+| **OpenAI Agents SDK** | [openai/openai-agents-python](https://github.com/openai/openai-agents-python) | 31.487 | MIT | — | `main` | vivo |
+| **Temporal** | [temporalio/temporal](https://github.com/temporalio/temporal) | 25.214 | MIT | — | `main` | durabilidad; el reloj de los agentes de larga duración |
+| **Pydantic AI** | [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai) | 21.871 | MIT | — | `main` | vivo |
+| **Bifrost** (gateway) | [maximhq/bifrost](https://github.com/maximhq/bifrost) | 10.609 | Apache-2.0 | — | `main` | 🔴 **la lista semanal nombra el PRODUCTO, y `bifrost in:name` devuelve sólo forks de 0 ★** |
+| **AG2** | [ag2ai/ag2](https://github.com/ag2ai/ag2) | 5.146 | Apache-2.0 | — | `main` | vivo |
+| **Microsoft Agent Framework** | [microsoft/agent-framework](https://github.com/microsoft/agent-framework) | 455 | MIT | — | `main` | ★455: **la prensa lo coloca como «el de empresa» y el corpus aún no lo respalda** |
+
+🥇 **`P4` ACERTADA y por goleada: 13 de 13 (100 %) en MIT o Apache-2.0**, contra un sellado de ≥ 50 %.
+**9 MIT · 3 Apache-2.0 · 1 doble.** Para Globant: **esta capa entera es empaquetable**, y el único
+artefacto que exige leer dos ficheros antes de decidir es `autogen`.
+
+🔴 **`autogen` es el hallazgo de licencia del pase, y no es un falso negativo: es un OBJETO
+EQUIVOCADO.** La API dice `CC-BY-4.0` **y tiene razón** —`LICENSE` son 18.650 B de *Attribution
+4.0*— pero **el código es MIT, en `LICENSE-CODE`**. Un estudio que lea la insignia de la API
+**descarta por no empaquetable un código MIT**; uno que asuma MIT **publica la documentación bajo
+una licencia que no le corresponde**. **Los dos errores salen del mismo repositorio y de la misma
+celda.** Ver `E65-L2` y la Receta 198.
+
 ## ✅ Verificación fresca — 2026-12-22, pase 64 · `search/repositories` (SPDX de la API) + licencia **leída por bytes** donde la insignia dice `NOASSERTION` o no hay objeto + **`git ls-remote --symref HEAD` como PRIMERA sonda** (`63-L2` adoptada)
 
 > **Canal declarado:** `gh api repos/{owner}/{repo}` sigue **REFUSADO** para terceros en esta

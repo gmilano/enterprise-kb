@@ -7230,3 +7230,99 @@ git ls-remote "https://github.com/$TARGET" | wc -l   # refs=0 => no existe
 (270 B de remisión al IPR del IETF). **Un censo que asuma «`NOASSERTION` ⇒ falso negativo» le
 inventa una licencia a los dos.** Y existe un **cuarto estado**: `camunda/camunda` **no trae objeto
 de licencia**, y su README resuelve *Camunda License 1.0 + Apache-2.0 por partes*.
+
+## Receta 197 — **El expediente de fabricante: la celda «¿actividad comercial?» resuelta repo por repo**
+
+**Problema.** Desde el **8/9-12-2026** la PLD convierte en fabricante a quien integra un componente
+abierto en un producto que vende, **sin topes de responsabilidad**, y **no entregar parches de
+seguridad bajo su control puede hacer defectuoso el producto**. El cliente no sabe cuáles de sus
+componentes caen dentro.
+
+**Montaje concreto.**
+1. **Inventario:** [`anchore/syft`](https://github.com/anchore/syft) (Apache-2.0, ★10.110) genera el
+   SBOM **por PRODUCTO**, no por repositorio — la unidad de imputación es el producto, tanto en la
+   PLD como en el 製造物責任法 japonés.
+2. **Procedencia:** [`guacsec/guac`](https://github.com/guacsec/guac) (Apache-2.0, ★1.595) construye
+   el grafo que **une cada componente con el producto que lo lleva**, que es exactamente la relación
+   que el art. 8(1) presupone.
+3. **Prueba de versión entregada:** [`sigstore/cosign`](https://github.com/sigstore/cosign)
+   (Apache-2.0, ★6.561) firma cada release ⇒ evidencia de **qué** se entregó y **cuándo**.
+4. **Política en CI:** [`oss-review-toolkit/ort`](https://github.com/oss-review-toolkit/ort)
+   (Apache-2.0, ★2.131) bloquea la mezcla de familias y **marca los `NOASSERTION`** para revisión.
+5. **La celda que ninguna herramienta trae:** una columna manual **«¿se suministra en el curso de una
+   actividad comercial?»** por componente. **Es la que decide la exclusión del recital 14**, y ningún
+   SBOM la modela.
+
+**Entregable.** Un expediente por producto: componentes, procedencia, firmas, ruta de entrega del
+parche upstream (CRA 13(6)) y **registro fechado de entregas de actualizaciones**. **Las cuatro
+herramientas son Apache-2.0: el expediente entero es empaquetable.**
+
+## Receta 198 — **El censo de licencias que sobrevive a la DOBLE CONCESIÓN**
+
+**Problema.** Dos repositorios de este pase prueban que un repo con **código + datos** rompe el
+supuesto de un solo SPDX, **y lo rompe en las dos direcciones opuestas**:
+`microsoft/autogen` (la API sirve `CC-BY-4.0`, que es la licencia de la **documentación**, mientras
+el código es **MIT** en `LICENSE-CODE`) y `aboutcode-org/scancode-toolkit` (la API **no sirve nada** y
+el README nombra `apache-2.0.LICENSE` para el código y `cc-by-4.0.LICENSE` para los datasets).
+
+**Orden de sondas, en este orden exacto y no otro.**
+1. `git ls-remote --symref https://github.com/<slug> HEAD` → **rama por defecto y existencia**.
+   `refs=0` ⇒ no existe. **Siete valores distintos de rama en este pase (`main`, `master`, `develop`,
+   `trunk`, `20.0`): asumir `main` pierde la mitad del censo** (`63-L?`).
+2. `gh api -X GET search/repositories -f q="repo:<slug>"` → `license.spdx_id` **y** `stargazers_count`.
+   *(El endpoint de recurso `gh api repos/{owner}/{repo}` está REFUSADO para terceros en esta sesión;
+   `search/*` sirve el mismo campo.)*
+3. `curl -s https://raw.githubusercontent.com/<slug>/<rama>/<ruta>` sobre la enumeración de rutas →
+   **200 con el fichero / 404 con 14 B**. **Éste es el canal que verifica Y lee a la vez.**
+4. **Si las rutas se agotan: el README nombra la ruta** (`E64-L3`, confirmada hoy en una segunda
+   industria sobre la herramienta cuyo oficio es detectar licencias).
+5. **Celda nueva y obligatoria: `¿doble concesión? [código | datos | docs]`.** Si el repo trae dos
+   ficheros, **la licencia del CÓDIGO es la que decide si Globant puede empaquetar**, y la otra
+   decide qué puede redistribuir de la documentación.
+
+**Regla de lectura.** Excedente de bytes (35.889 B para un MIT) **y** defecto (560 B para un Apache)
+**producen el mismo `NOASSERTION`**: la insignia vacía no significa «sin licencia», significa **«no
+reconocí el objeto»**.
+
+## Receta 199 — **El agente que vigila la entrega del parche upstream, y el registro que la prueba**
+
+**Problema.** El CRA art. 13(6) obliga a entregar el arreglo al mantenedor; **nadie paga por ello
+(Puerta 38) y nadie responde de él (Puerta 39)** — pero **no hacerlo** es incumplimiento, y **no
+entregar la actualización al cliente** puede constituir defecto bajo la PLD.
+
+**Montaje concreto.**
+- **Orquestación:** [`langchain-ai/langgraph`](https://github.com/langchain-ai/langgraph) (MIT,
+  ★46.653) como máquina de estados: *vulnerabilidad detectada → parche en producto → parche ofrecido
+  upstream → aceptado/rechazado/sin respuesta → actualización entregada al cliente*.
+- **Durabilidad:** [`temporalio/temporal`](https://github.com/temporalio/temporal) (MIT, ★25.214)
+  porque **los plazos de este plano se miden en meses** y el proceso debe sobrevivir a reinicios.
+- **Capacidad del receptor:** [`ossf/scorecard`](https://github.com/ossf/scorecard) (Apache-2.0,
+  ★5.957) para estimar si el upstream **puede** siquiera recibir el parche (actividad, revisión,
+  mantenedores).
+- **Estado terminal que hay que modelar y casi nadie modela:** **«entregado y sin respuesta»**. No es
+  un error ni un éxito: es **el estado normal** de este plano, y es el que hay que poder enseñar a un
+  regulador o a un demandante.
+
+**Lo que NO se puede prometer.** Que aceptar el parche traslade responsabilidad: **no la traslada en
+ninguna de las cuatro regiones.** El valor del agente es **probatorio**, no liberatorio.
+
+## Receta 200 — **La puerta de dos canales: distinguir RENOMBRADO de INEXISTENTE**
+
+**Problema.** Un nombre que no resuelve tiene **dos** causas con remedios opuestos, y **ningún canal
+las separa por sí solo**: la API dice `NOTFOUND` para las dos, y `ls-remote` dice «vivo» también para
+el nombre viejo, **porque sigue el redirect en silencio**.
+
+**Tabla de verdad, medida en este pase.**
+
+| API `search/repositories` | `git ls-remote --symref` | Veredicto | Caso medido | Remedio |
+| --- | --- | --- | --- | --- |
+| fila servida | `refs ≥ 2` | ✅ **canónico y vivo** | 27 filas | ninguno |
+| `NOTFOUND` | `refs ≥ 2` | 🔄 **RENOMBRADO** | `All-Hands-AI/OpenHands` → **`OpenHands/OpenHands`** (★96.134) | **buscar por nombre** (`<name> in:name`) |
+| `NOTFOUND` | `refs = 0` | ⛔ **NO EXISTE** | `SAP/cla-assistant` → el real es **`cla-assistant/cla-assistant`** (★1.567) | **buscar por FUNCIÓN**, no por nombre |
+| `NOTFOUND` | `refs = 0` | ⛔ control negativo | `gmilano/repo-inventado-control-p65` | — |
+
+**Y el corolario que cuesta un pase si se ignora:** cuando una lista semanal nombra un producto
+(«Bifrost»), **el nombre del producto no es la dirección**: `bifrost in:name` devuelve **sólo forks de
+0 ★**, y el canónico, **`maximhq/bifrost` (Apache-2.0, ★10.609)**, sólo aparece buscando por función
+(`bifrost llm gateway`). **Toda fila de esta KB que venga de una lista secundaria pasa por esta
+puerta antes de escribirse.**
