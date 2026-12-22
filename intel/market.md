@@ -167,6 +167,44 @@ servers** reported in production, with MCP SDKs downloaded ~97M times/month.
 
 ### North America
 
+#### 📌 Pase 61, 2026-12-22 — **la región tuvo el ÚNICO instrumento del mundo cuyo disparador era una MODIFICACIÓN, y lo derogó este año**
+
+**La Puerta 35 no existe aquí como figura** —no hay custodio de software abierto en el derecho
+estadounidense, 7.º pase consecutivo confirmándolo— **pero el plano adyacente existió, fue el más
+preciso del mundo y está derogado**, que es un hecho más vendible que su ausencia.
+
+| Instrumento | Qué exigía al MODIFICAR software ajeno | Estado medido |
+| --- | --- | --- |
+| **OMB M-22-18 / M-23-16** | software anterior al **14-sep-2022 modificado por un cambio de versión MAYOR** → **autoatestación obligatoria** del productor. 🥇 **Es el único disparador normativo conocido que se activa por el hecho de modificar** | 🔴 **DEROGADOS el 23-ene-2026 por M-26-05**, que pasa a un enfoque *«agency-led, risk-based»* |
+| **Formulario de autoatestación de CISA** | el productor atestigua su proceso; **excluye expresamente** *«third-party open source and proprietary components that are incorporated into the software end product»*, pero exige conservar su procedencia *«to the greatest extent feasible»* | **vigente como formulario, OPCIONAL por agencia** desde la derogación |
+| **NIST SSDF — SP 800-218 Rev. 1 (v1.2)** | `PW.4.4`: verificar que los componentes de terceros, **open source incluido**, cumplen los requisitos que la organización define | **borrador público inicial 17-dic-2025**, comentarios cerrados **30-ene-2026**; **guía, no deber** |
+
+🥇🥇 **LA INVERSIÓN DE LA REGIÓN, Y REPITE LA DEL PASE 60 CON OTRO OBJETO:** el pase 60 midió que en
+Norteamérica los tres instrumentos **con cifra** (5 años, 6 meses, 6 meses) no estaban en vigor.
+Este pase mide lo mismo un nivel más abajo: **el único instrumento con el DISPARADOR correcto —una
+modificación— tampoco está en vigor, y dejó de estarlo en enero.** ⇒ **En NA, declarar la
+procedencia de tu fork es hoy expectativa de mercado y requisito contractual, no deber jurídico** —
+y por eso el entregable aquí **no es cumplimiento, es diferenciación**, exactamente como con el fin
+de soporte.
+
+🔴 **Hueco informado:** la derogación se lee en **analistas y despachos**, no en el memorando. **M-26-05
+no se ha leído en primario** (`2061-G4`), y el estado de `whitehouse.gov/omb` no se sondeó en este
+pase.
+
+**Fragmentación, con número (remedido).** **8,6 %** de empresas con agentes **en producción** frente
+a **14 %** en piloto (>120.000 respondientes); Gartner mide **22 %** de grandes empresas que han
+escalado IA a varias unidades; Deloitte (3.235 directivos) mide **dos tercios** con ganancias de
+eficiencia y **uno de cada cinco** con aumento de ingresos. Cuota regional: **38,5 %** del mercado
+mundial de IA, anclada en EE. UU.
+
+🎯 **Oportunidad Globant en NA.** (1) **Inventario de forks internos del cliente con `FORK.yaml`
+poblado** —el campo `upstream_sync.last_sync` es el que un auditor pide primero— vendido como
+**preparación para la cláusula contractual de SBOM que sobrevivió a la derogación**, no como
+cumplimiento federal. (2) El riesgo asimétrico accionable hoy: un cliente que **monetiza** un fork de
+una plataforma base es **fabricante** de él en el mercado europeo aunque sea una empresa
+estadounidense — y el pase 59 ya midió que **el declarante mejor documentado del plano del custodio
+es una sociedad estadounidense sometiéndose a un reglamento europeo**.
+
 #### 📌 Pase 60, 2026-12-22 — **la región tiene el deber ESCRITO TRES VECES y VIGENTE NINGUNA, y los tres textos llevan la cifra que la norma europea no lleva**
 
 **La Puerta 34 no existe aquí como figura** —no hay custodio de software abierto en el derecho
@@ -1942,6 +1980,46 @@ huérfano cuando su representante europeo dimite. 🥇 **Esta región es el CLIE
 no su sujeto.**
 
 ### EMEA
+
+#### 📌 Pase 61, 2026-12-22 — **la única región con el deber escrito, y el deber que de verdad muerde al que bifurca no es el del custodio: es el SBOM del FABRICANTE**
+
+**La región sigue siendo la única con la figura**, y este pase localiza con precisión **dónde cae un
+fork dentro de ella**, que es una pregunta distinta de quién lo custodia:
+
+| Instrumento | Fecha medida | Qué le hace a una bifurcación |
+| --- | --- | --- |
+| **CRA [[CRA Article 24]]** — obligaciones del custodio | **11-dic-2027** | **No alcanza al fork**: el rol *«se constituye por conducta sobre el par (organización, proyecto)»* y *«there is nothing for a steward to take over»* (pase 60). Un fork arranca **en conducta-cero**. |
+| **CRA [[CRA Article 13]]** — obligaciones del fabricante, **SBOM incluido** | **11-dic-2027** | 🥇 **Sí lo alcanza, y de lleno.** Quien bifurca y **monetiza** es *«a manufacturer to the monetised version»* ([[CRA-GUIDANCE point 76]]) y debe el SBOM de su producto **componentes incluidos** ([[CRA Article 13(5)]], [[CRA Article 13(8)]]). |
+| **CRA [[CRA Article 64(10)(b)]]** | — | **El custodio no puede ser multado; el fabricante sí.** ⇒ **Bifurcar y cobrar mueve al cliente del lado sin multa al lado con multa.** |
+| **Reglamento de IA — tramo de alto riesgo** | **2-ago-2026** | multas de hasta **35 M€ o el 7 %** de la facturación mundial |
+
+🥇🥇 **EL HALLAZGO REGIONAL, Y ES EL QUE ORDENA UNA PROPUESTA EMEA:** la pregunta de la Puerta 35
+*«¿quién es custodio del fork?»* **no tiene respuesta y tampoco tiene consecuencia económica**; la
+que la tiene es *«¿el fork te convirtió en fabricante?»*. **El deber que muerde no está en el
+artículo del custodio, está en el del SBOM** — y el SBOM es precisamente donde CycloneDX ya tiene el
+campo `pedigree` **con la palabra «fork» en su descripción normativa**. ⇒ **La cadena técnica
+completa existe (fork → `pedigree` → SBOM → Artículo 13) y no hay producto que la recorra.**
+
+🔴 **27.º pase sin host normativo primario.** `eur-lex.europa.eu` → **`connect_rejected`, HTTP 403**,
+medido hoy. Todo el articulado de este pase viene de `orcwg/cra-hub` (**CC-BY-4.0**, 13.277 B, leído
+por bytes), que **cita la norma y no la es**. El conflicto de cita del pase 60 —`C(2026) 5252 final`
+frente a `C/2026/6013`— **sigue sin resolver** (`2061-G1`).
+
+**Ejecución, con número.** IDC: **sólo el 9 %** de las organizaciones EMEA ha logrado resultados de
+negocio medibles en la mayoría de sus proyectos de IA en dos años, y la mayoría está **atascada entre
+la primera y la segunda fase**; *«el bloqueo casi nunca es la ambición, es la capacidad de
+ejecutar»*. Gobernanza: gasto proyectado de **492 M USD en 2026** (Gartner) y **sólo el 12 %** de las
+organizaciones con estructuras de gobernanza dedicadas. Veeam: **88 %** ya opera agentes y **7 %** se
+considera preparada para gestionarlos. Contrapunto publicado: la OCDE sitúa en **la mitad** de las
+pymes encuestadas la **falta de competencias** como barrera principal, por delante de la regulación.
+**Jugadores citados:** HSBC con **Mistral AI** (IA de grado empresarial con propiedad total del
+dato), **Siemens** automatizando operaciones en **11 emplazamientos** manteniendo el dato en entornos
+soberanos.
+
+🎯 **Oportunidad Globant en EMEA.** **La revisión «de fork a fabricante»**: inventariar los forks
+internos del cliente, clasificar cuáles entran en un producto monetizado, y producir el
+`FORK.yaml` + el `pedigree` del SBOM para esos. Es un entregable de semanas, cae **antes** del
+11-dic-2027 y **convierte una pregunta sin respuesta jurídica en un artefacto auditable**.
 
 #### 📌 Pase 60, 2026-12-22 — **la única región donde el deber EXISTE, y es la única cuyo texto NO lleva cifra: define el cese por CONDUCTA y deja el umbral a la gobernanza del proyecto**
 
@@ -4074,6 +4152,38 @@ revisión legal con la cita exacta** (`G56-1`), nunca como dictamen.
 
 ### APAC
 
+#### 📌 Pase 61, 2026-12-22 — **la región firmó la guía internacional de SBOM y no firmó un deber: cuatro agencias co-sellaron un FORMATO, y el único «mandato» que se le atribuye tiene las fuentes en contradicción abierta**
+
+**La figura del custodio no existe en ninguna jurisdicción APAC medida** (8.º pase consecutivo). El
+plano adyacente —la procedencia del componente modificado— **sí existe aquí, y existe como formato
+compartido sin obligación**:
+
+| Instrumento | Qué es | Estado medido |
+| --- | --- | --- |
+| **CISA *2026 Minimum Elements for a SBOM*** | **co-sellada el 29-jul-2026** por agencias entre las que están **CERT-In (India), METI y la NCO (Japón) y KISA (Corea)**. Cubre **todo el software, open source incluido** | ✅ **publicada** — y 🔴 **es guía de formato y contenido: no fija plazos ni crea obligaciones** |
+| **India — CERT-In** | el *blueprint* de IA **reitera la guía de SBOM existente**; empuja evaluación de proveedores, controles contractuales y reevaluación | **sin mandato legal nuevo** |
+| **Japón — METI** | guía de introducción de SBOM en la empresa y en sus contratos | **sin deber vinculante** |
+| **Corea — MSIT / KISA** | 🔴 **FUENTES EN CONTRADICCIÓN, y se publican las dos:** un rastreador sitúa un plan de **oct-2025** que obliga a presentar SBOM en TI de sectores regulados con institucionalización plena **en 2027**; un análisis independiente dice **no haber encontrado estatuto, decreto ni notificación del MSIT** que lo respalde | ⚠️ **sin resolver** (`2061-G5`) |
+
+🥇🥇 **EL CONTRASTE QUE VALE LA PENA LLEVARSE A UNA SALA:** **las mismas cuatro agencias que
+co-sellan el formato no publican el deber.** APAC tiene **el vocabulario más armonizado del mundo**
+—porque lo firmó junto a EE. UU. y la UE— **y cero exigibilidad propia**. Es la inversión especular
+de EMEA, que tiene el deber y no el formato. ⇒ **Para un cliente multinacional, el SBOM que satisface
+a APAC es un subconjunto del que exige la CRA; se construye una vez.**
+
+**Adopción, con número.** Forrester: **Singapur, Australia, Nueva Zelanda y Corea del Sur** superan
+en adopción empresarial de IA a la mayoría de los países norteamericanos y europeos. Lenovo:
+**96 %** de las organizaciones planea aumentar su inversión en IA, **+15 %** de media en 2026. IDC
+describe el giro de experimentar a **tratar la IA como sistema operativo de la empresa**. Programa
+**«AI Plus»** de China: objetivos de adopción ambiciosos **con medidas de gobernanza extensas**.
+Japón, caracterizado por el canal como **el mercado cauto y «el menos escaldado»**. Soberanía del
+dato y transferencia transfronteriza como restricción creciente en varios mercados.
+
+🎯 **Oportunidad Globant en APAC.** **El SBOM único multi-jurisdicción**: un solo artefacto
+(CycloneDX con `pedigree` poblado) que satisface la guía co-sellada **y** el Artículo 13 de la CRA.
+Se vende por **ahorro de duplicidad**, no por miedo regulatorio, que es el único registro que
+funciona en una región sin deber exigible.
+
 #### 📌 Pase 60, 2026-12-22 — **buscado y NO ENCONTRADO: cero figura de custodio y CERO deber de avisar el fin de soporte; lo que la región sí está construyendo es el deber sobre INFRAESTRUCTURA CRÍTICA, y va con fechas**
 
 🔴 **Hueco informado, declarado explícitamente y no disimulado como cobertura.** Se buscó la figura
@@ -6006,6 +6116,44 @@ ARQUITECTURA, no cumplimiento**: el mismo registro de afirmaciones de la `Receta
 tenga el esquema montado antes de que termine el aplazamiento llega con producto, no con promesa.**
 
 ### LATAM
+
+#### 📌 Pase 61, 2026-12-22 — **BUSCADO Y NO ENCONTRADO en los dos planos, y se escribe: la región no tiene la figura del custodio ni un deber que se dispare al modificar software ajeno**
+
+🔴 **Hueco informado, 8.º pase consecutivo, y se declara porque el silencio se parece exactamente a
+la cobertura.** Buscado en castellano y en portugués (`obligación software libre modificado
+responsabilidad proveedor SBOM ley`, Brasil y México): **ninguna norma vigente de LATAM obliga a
+declarar la procedencia de un componente abierto modificado, ni crea una figura equivalente al
+custodio.** Lo que sí hay, y es lo honesto de publicar:
+
+| Jurisdicción | Qué hay de verdad | Estado |
+| --- | --- | --- |
+| **Brasil** | **Anteproyecto de Ley General de Ciberseguridad**: el Comité Nacional de Ciberseguridad lo concluyó en **dic-2025** y lo remitió a la **Casa Civil** | 🔴 **anteproyecto, no ley**; su texto sobre SBOM **no se ha leído** (`2061-G6`) |
+| **México** | **nada específico** sobre SBOM ni sobre software abierto modificado; sólo la reforma de la **LFPDPPP** en datos personales | **ausencia medida** |
+| **Uruguay** | **primer país de LATAM** en firmar el **Convenio Marco del Consejo de Europa sobre IA** (2025) | vigente como compromiso marco |
+| **Perú** | **reglamento de su ley de IA publicado en sep-2025** | vigente |
+| **Regional** | ningún país tiene **un régimen de IA maduro y armonizado** en todos los sectores; el BID advierte que sin supervisión **los jugadores dominantes consolidan poder** | patchwork |
+
+🥇 **El vector que SÍ alcanza a LATAM, y es el que hay que llevar a la conversación:** la CRA es
+**extraterritorial**. Una empresa latinoamericana que bifurca una plataforma base, la monetiza y la
+pone en el mercado europeo **es fabricante** ([[CRA Article 13]]) aunque no tenga una sola línea de
+norma local. **La prensa económica regional ya lo está contando en clave de sanción** (*«el riesgo
+oculto del software libre»*, *«hasta 53 mil millones de pesos en sanciones»*) — 🔴 **cifras de
+titular, NO verificadas en fuente primaria, y se marcan como tales** (`2061-G7`).
+
+**Adopción, con número.** RSM: **más de dos tercios** de los adoptantes actuales planea escalar en
+**12 meses**, y **menos de uno de cada cinco** tiene marcos formales de gobernanza de IA — **la
+brecha gobernanza/velocidad más ancha de las cuatro regiones**. WEF: la IA podría elevar la
+productividad regional **1,9-2,3 % anual**, con la adopción concentrada en el **sector financiero**.
+Inversión: LATAM captó **8.200 M USD** del total privado mundial de IA en 2025. BID (may-2026):
+estudio de adopción en *startups* de la región. **Globant Tech Trends 2026** nombra la **IA agéntica**
+como la siguiente fase de madurez.
+
+🎯 **Oportunidad Globant en LATAM, y es la mejor relación esfuerzo/valor de las cuatro.** La región
+combina **la mayor intención de escalar** con **la menor cobertura de gobernanza** y **cero deber
+local**: eso convierte el `FORK.yaml` + `pedigree` en un entregable que **no compite con un
+cumplimiento obligatorio ya comprado**. Entrada concreta: inventariar los forks internos del cliente
+y marcar cuáles tocan producto exportado a la UE — **la pregunta que nadie le ha hecho todavía y que
+el 11-dic-2027 vuelve urgente**.
 
 #### 📌 Pase 60, 2026-12-22 — **buscado y NO ENCONTRADO: cero figura de custodio; y el único instrumento de la región que se acerca al fin de soporte es un PL de SERVIDORES DE VIDEOJUEGOS que lleva las dos cifras que la CRA no lleva**
 
@@ -8851,7 +8999,8 @@ hipótesis.
 
 ### 📌 Registro de huecos declarados del pase 55 (`2055-G1`..`2055-G8`)
 
-Ocho, y se escriben porque **un hueco declarado es información y el silencio parece cobertura**.
+Nueve —el noveno lo levantó la propia puerta de calidad— y se escriben porque **un hueco
+declarado es información y el silencio parece cobertura**.
 
 - **`2055-G1`** — 🔴 **21.º pase sin host normativo primario.** `eur-lex.europa.eu` y
   `artificialintelligenceact.eu` dan `403 connect_rejected` **por política de red, no por DNS** (el
@@ -9123,7 +9272,8 @@ que era la nominación nº 6 del pase 57.
 
 ### 📌 Registro de huecos declarados del pase 58 (`2058-G1`..`2058-G8`)
 
-Ocho, y se escriben porque **un hueco declarado es información y el silencio parece cobertura**.
+Nueve —el noveno lo levantó la propia puerta de calidad— y se escriben porque **un hueco
+declarado es información y el silencio parece cobertura**.
 
 - **`2058-G1`** — 🔴 **24.º pase sin host normativo primario, y con DOS hosts nuevos caídos por
   política de red**: `ishighriskai.com` (único rastreador de autoridades designadas localizado) y
@@ -9217,7 +9367,8 @@ acierto.**
 
 ### 📌 Registro de huecos declarados del pase 59 (`2059-G1`..`2059-G8`)
 
-Ocho, y se escriben porque **un hueco declarado es información y el silencio parece cobertura**.
+Nueve —el noveno lo levantó la propia puerta de calidad— y se escriben porque **un hueco
+declarado es información y el silencio parece cobertura**.
 
 | Hueco | Qué falta |
 | --- | --- |
@@ -9307,7 +9458,8 @@ en leyes estatales de EE. UU.) y `2055-G5`.
 
 ### 📌 Registro de huecos declarados del pase 60 (`2060-G1`..`2060-G8`)
 
-Ocho, y se escriben porque **un hueco declarado es información y el silencio parece cobertura**.
+Nueve —el noveno lo levantó la propia puerta de calidad— y se escriben porque **un hueco
+declarado es información y el silencio parece cobertura**.
 
 | Hueco | Qué falta |
 | --- | --- |
@@ -9357,3 +9509,95 @@ se publica por insignia), `2060-G4` (SB 898 en `leginfo` primario), `2060-G6` (*
 pase sin medir**), `2058-G2` (recuento de autoridades designadas), `2056-G4` / `2055-G3` (relevo
 coreano, **en coreano**), `2055-G4` (representante local en leyes estatales de EE. UU.) y
 `2055-G5`.
+
+---
+
+### 📊 Resumen del pase 61 (2026-12-22) — Puerta 35
+
+- **La puerta se contesta por sustitución, y la sustitución no está escrita en ningún sitio.** De
+  *«being a steward for one specific FOSS does not mean that that legal person is necessarily also a
+  steward for other FOSS that it publishes»* ([[CRA-GUIDANCE point 72]]) se sigue que **el custodio
+  del upstream no lo es del fork**. Está **derivado, no escrito**.
+- 🥇 **La palabra «fork» aparece UNA vez en los 91 ficheros del hub que hablan del custodio, y la
+  flecha va al revés:** *«Do you plan to fork/maintain open source projects because of the CRA?»*.
+  **La norma no dice qué le hace un fork a la custodia; pregunta si la custodia producirá forks.**
+- 🥇🥇 **El deber que muerde no es el del custodio, es el del FABRICANTE.** Bifurcar y monetizar
+  convierte al cliente en *«a manufacturer to the monetised version»* ([[CRA-GUIDANCE point 76]]),
+  con SBOM de componentes ([[CRA Article 13(5)]], [[CRA Article 13(8)]]) y **con multa**, frente al
+  custodio que **no puede ser multado** ([[CRA Article 64(10)(b)]]).
+- **El suministro existe y está desplazado un nivel ontológico:** FMS (Apache-2.0) obliga a
+  `fork.details.maintainer` **y su ejemplo lo rellena con una persona física con correo**, donde la
+  CRA exige **persona jurídica**.
+- 🥇🥇 **La declaración de custodia viaja con la copia y habla del padre**, probado en **20 bytes** y
+  en una suite de **21 comprobaciones ejecutada antes del commit**.
+- 🥇🥇🥇 **Y la medición que invalida la pregunta en su propio canal: `search/code` NO INDEXA FORKS.**
+  Control positivo 13 ficheros, el mismo query sobre un fork **0**, los bytes del fichero **11.355**,
+  `ls-remote` **268 refs**. Los **643** ficheros de custodia son un **censo de no-forks por
+  construcción**.
+- **Ceses declarados (cierra `2060-G5`): 643 ficheros, 458 `active`, y de los 89 no-activos sólo
+  UNO es un cese propiamente dicho** (`unsupported`). `WIP` 63 y `concept` 25 son estados
+  **pre-lanzamiento**, no abandono.
+- **Regiones: 1 de 4 con la figura (EMEA), 8.º pase.** NA tuvo el único disparador-por-modificación
+  del mundo (**M-22-18**) y **lo derogó el 23-ene-2026**; APAC co-selló el **formato** sin deber;
+  LATAM **buscado y no encontrado**.
+- **Marcador del sobre: 4 aciertos · 3 refutadas · 2 partidas · 1 no medida.** Las tres refutadas y
+  las dos partidas pagan el pase; **`C3` y `C4` se refutan por defectos MÍOS de sellado**, no del
+  mundo.
+
+### 📌 Registro de huecos declarados del pase 61 (`2061-G1`..`2061-G9`)
+
+Nueve —el noveno lo levantó la propia puerta de calidad— y se escriben porque **un hueco
+declarado es información y el silencio parece cobertura**.
+
+| Hueco | Qué falta |
+| --- | --- |
+| **`2061-G1`** | 🔴 **27.º pase sin host normativo primario.** `eur-lex.europa.eu` → **`connect_rejected`, HTTP 403**, medido hoy. Todo el articulado viene de `orcwg/cra-hub` (CC-BY-4.0, por bytes), que **cita la norma y no la es**. El conflicto `C(2026) 5252 final` vs `C/2026/6013` **sigue sin resolver** y el PDF de la guía **sigue sin leerse** (`2059-G2`, cuarto pase). |
+| **`2061-G2`** | **`ossf/si-tooling` (★9) sigue SIN EJECUTARSE.** Lo que se cierra es la mitad honesta de `2060-G2`: **código PROPIO escrito y ejecutado** (21 comprobaciones, verde). Tercero: **0 clonados, 0 ejecutados, 34.º pase**. |
+| **`2061-G3`** | 🔴 **El denominador del censo no cuadra con el del pase anterior y no se resuelve:** pase 60 publicó **1.410** ficheros, hoy el mismo canal da **643** (+**71** con extensión `.yaml`). Y **547 de 643 casan con algún `status: <valor>`**: **96 ficheros no casan con ninguno** y no se ha investigado por qué (¿comillas, esquema v1, fichero hijo?). |
+| **`2061-G4`** | 🔴 **La derogación de M-22-18/M-23-16 se lee en analistas y despachos, no en el memorando. `M-26-05` NO se ha leído en primario**, y el hecho más citado de la sección de NA depende de ello. |
+| **`2061-G5`** | ⚠️ **Corea: contradicción publicada y no resuelta.** Un rastreador afirma mandato de SBOM desde un plan MSIT/KISA de oct-2025 con institucionalización en 2027; un análisis independiente **no encuentra estatuto, decreto ni notificación**. **Se publican las dos, no se elige la cómoda.** |
+| **`2061-G6`** | **Brasil: el anteproyecto de Ley General de Ciberseguridad no se ha leído.** Se sabe que existe, que se concluyó en dic-2025 y que fue a la Casa Civil; **su texto sobre SBOM es desconocido**. |
+| **`2061-G7`** | **Las cifras de sanción que circulan en prensa económica LATAM («53 mil millones de pesos») son de TITULAR, no verificadas en fuente.** Se publican marcadas como tales o no se publican. |
+| **`2061-G8`** | 🔴 **El SEGURO sigue SIN MEDIR, SEXTO pase consecutivo** (`2060-G6`/`2059-G8`/`2058-G8`/`2057-G6`/`2056-G6`). Fue **el primero de la lista de sacrificio declarada en el sobre** y se gastó ahí: decisión consciente, **deuda igualmente**. |
+| **`2061-G9`** | 🔴 **15 apariciones de `ossf/security-insights-spec` —nombre que hoy devuelve `422`— en secciones HISTÓRICAS de los pases 59-60.** Son filas vivas con un nombre muerto. **Contadas y declaradas, no reescritas**: un fichero *append-only* no se limpia hacia atrás para dejar verde un control. Quien compile esas secciones heredará el nombre viejo. |
+
+### 📌 Nominaciones para el pase 62 de enterprise
+
+**La cadena funciona por octavo pase consecutivo: este pase heredó su plano del 60 y gastó el primer
+cuarto de hora midiendo convenciones en código. Se mantiene.**
+
+1. 🥇🥇🥇 **LA PUERTA 36: ¿QUIÉN RESPONDE DE UN COMPONENTE *VENDORIZADO*?** Es el hueco exacto que deja
+   ésta. Un fork al menos es un repositorio con nombre; **el código copiado dentro de `vendor/`,
+   `third_party/` o un *monorepo* no lo es** — y el propio FMS lo contempla
+   (*«the subfolder of a vendored and modified component»*) **sin que exista un solo ejemplo
+   publicado**. **Preguntas falsables: ¿un `FORK.yaml` en un subdirectorio es localizable por algún
+   canal? ¿el `pedigree` de CycloneDX viaja en el SBOM de un componente vendorizado? ¿cuántos
+   `FORK.yaml` hay fuera de la raíz?** 📌 Es **más masivo en enterprise que el fork**, y el canal ya
+   está probado: `git ls-tree -r`, nunca `search/code`.
+2. 🥇🥇🥇 **CUENTA LOS FORKS QUE LLEVAN FICHERO DE CUSTODIA, POR `ls-tree` Y NO POR BÚSQUEDA**
+   (`61-L6`). El censo de este pase es ciego a los forks **por construcción**; `git ls-tree -r` sobre
+   una muestra de los **834 forks de `ossf/scorecard`** da la primera cifra real de *«cuántas copias
+   heredan la declaración del padre»*. **Es la medición que ningún analista puede publicar**, y
+   cuesta una tarde.
+3. 🥇🥇 **FLOTA — SELLA EL PREDICADO JUNTO AL NÚMERO Y LA UNIDAD** (`61-L3`). `energy` 64 pidió la
+   unidad; este pase prueba que **un número con unidad pero sin predicado tampoco es falsable**
+   (`status ≠ active` incluía dos estados pre-lanzamiento). Aplicable de inmediato a `financial`,
+   `healthcare` y `legal`.
+4. 🥇🥇 **FLOTA — PRUEBA TODA SONDA DE RUIDO CONTRA EL CENSO DE LA INDUSTRIA ANTERIOR** (`61-L5`). La
+   colisión que disparó aquí (`fork governance` → gobernanza de agentes de IA) **ya estaba medida en
+   `energy` 64** y no se trasladó. El corpus es el mismo para las doce industrias; **el censo de ruido
+   debería ser un activo de flota, no de industria**.
+5. 🥇🥇 **FLOTA — `filename:` ESTÁ TOKENIZADO** (`61-L7`). `filename:FORK.yaml` devolvió
+   `sync_fork.yaml`. **Ninguna afirmación sobre un nombre de fichero se sostiene sin leer la ruta del
+   resultado**, y ninguna sobre la forma del árbol sin `git ls-tree -r`.
+6. 🥇 **LEE `M-26-05` EN PRIMARIO** (`2061-G4`) y resuelve de paso si el formulario de CISA sigue
+   siendo exigible por contrato. Es el hueco más barato y más rentable de este pase.
+7. 🥇 **ABRE UN ISSUE DE UNA LÍNEA EN `SAP/fork-metadata-standard`**: el bloque normativo escribe
+   `upstream_project:` y el ejemplo de al lado escribe `original_project:` — **un validador escrito
+   contra el formato rechaza el ejemplo del propio estándar**. 43.er pase con 0 acciones hacia fuera;
+   **requiere autorización humana explícita, no se hace sola**.
+
+**También abierto y barato:** `2061-G3` (los 96 ficheros que no casan con ningún `status`),
+`2061-G5` (Corea, **en coreano**), `2061-G6` (Brasil, **en portugués**), `2061-G8` (**el seguro,
+SEXTO pase sin medir**), `2058-G2` (recuento de autoridades designadas), `2055-G4` (representante
+local en leyes estatales de EE. UU.) y `2055-G5`.

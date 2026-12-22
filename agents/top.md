@@ -6,6 +6,36 @@ updated: 2026-12-22
 
 # 🎯 Agentes AI — Enterprise
 
+> ## 🔄 Pase 61, 2026-12-22 — **la clase de agente que contesta la Puerta 35 no existe, pero el ESQUEMA que necesitaría sí: es Apache-2.0, obliga a nombrar un mantenedor, y lo nombra con el TIPO JURÍDICO EQUIVOCADO**
+>
+> El pase 60 cerró que el rol de custodio **se constituye por conducta y nunca se transmite**. La
+> Puerta 35 pregunta entonces **quién es custodio de una bifurcación**, y el sobre de este pase
+> predijo **cero artefactos permisivos** con un campo legible por máquina de linaje (`C5`).
+> **Refutado dos veces**, y la segunda la encontró **el censo de ruido**, que es la primera vez que
+> una sonda de ruido de esta KB devuelve el artefacto más on-function del pase:
+>
+> | Artefacto | Repo | Licencia | ★ | Último push | Qué publica |
+> | --- | --- | --- | --- | --- | --- |
+> | **Fork Metadata Standard (FMS)** | [SAP/fork-metadata-standard](https://github.com/SAP/fork-metadata-standard) | **Apache-2.0** (insignia API) | **5** | **2026-06-17** | `FORK.yaml`: `upstream_project` (repo, rama, SPDX, autores, `purl`) + `details.maintainer` **obligatorio** + `upstream_sync.status` de 3 valores |
+> | **CycloneDX `pedigree`** | [CycloneDX/specification](https://github.com/CycloneDX/specification) | **Apache-2.0** | 597 | 2026-12-17 | `ancestors` / `descendants` / `variants` / `commits` / `patches`, y la descripción normativa **dice la palabra «fork»** |
+>
+> 🥇🥇 **Y aquí está el hallazgo que decide una arquitectura: el único campo publicado que contesta
+> la pregunta la contesta con el TIPO JURÍDICO EQUIVOCADO.** FMS obliga a
+> `fork.details.maintainer`, y su propio ejemplo lo rellena con
+> `"Max Mustermann <max.mustermann@example.com>"` — **una persona física con un correo**. La CRA
+> exige que el custodio sea una **persona jurídica**, *«a legal person … company or foundation»*
+> ([[CRA Article 3(14)]], leído en `orcwg/cra-hub`). ⇒ **Un `FORK.yaml` conforme al estándar
+> produce un responsable que el reglamento no admite.** Es la misma forma que `energy` 64 midió con
+> `AgentCredential.photo` (correcto en Pensilvania, inútil en México): **el suministro existe y está
+> desplazado un nivel ontológico.**
+>
+> 🔴 **Lo que NO cambia: ninguno de los agentes de esta tabla contesta la Puerta 35.** Los once
+> verificados hoy son andamiaje de orquestación. **El artefacto que decide quién sostiene una
+> bifurcación es un ESQUEMA DE METADATOS, no un agente** — y su adopción medida es **CERO**
+> (ver `repos/trending.md`, pase 61: las 20 «adopciones» aparentes son un defecto del tokenizador
+> de `filename:`). **La capa agéntica se compone POR ENCIMA de un campo que nadie rellena todavía,
+> y por eso el entregable de Globant aquí es RELLENARLO, no consumirlo.**
+
 > ## 🔄 Pase 60, 2026-12-22 — **la clase que contesta la Puerta 34 no es un agente: es un ENUM de ocho valores, y uno de ellos nombra el defecto que esta KB no sabía escribir**
 >
 > El pase 59 encontró que el rol de custodio es del par *(organización, proyecto)*. La Puerta 34
@@ -28,6 +58,40 @@ updated: 2026-12-22
 > siendo custodiado es una ESPECIFICACIÓN, no un agente**, y su licencia no es de software
 > (*Community Specification License 1.0*). **La capa agéntica se compone POR ENCIMA del enum, no en
 > su lugar.**
+
+## ✅ Verificación fresca — 2026-12-22, pase 61 · canal `search/repositories` (SPDX de la API) + licencia **leída por bytes** donde la insignia dice `NOASSERTION`
+
+**Once de once con `pushed_at` de hoy o de ayer.** Donde la API dice `NOASSERTION` **se ha leído el
+fichero por bytes en este pase** y se dice qué dice — pagando parte de `2060-G3`, que llevaba un
+pase abierto.
+
+| Agente / framework | Repo | SPDX (API) | ★ | Último push |
+| --- | --- | --- | --- | --- |
+| OpenHands | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | **MIT** | 96.117 | 2026-12-22 |
+| CrewAI | [crewAIInc/crewAI](https://github.com/crewAIInc/crewAI) | **MIT** | 62.136 | 2026-12-22 |
+| LlamaIndex | [run-llama/llama_index](https://github.com/run-llama/llama_index) | **MIT** | 53.359 | 2026-12-22 |
+| LangGraph | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) | **MIT** | 46.645 | 2026-12-21 |
+| OpenAI Agents SDK | [openai/openai-agents-python](https://github.com/openai/openai-agents-python) | **MIT** | 31.482 | 2026-12-22 |
+| Semantic Kernel | [microsoft/semantic-kernel](https://github.com/microsoft/semantic-kernel) | **MIT** | 28.904 | 2026-12-21 |
+| Pydantic AI | [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai) | **MIT** | 21.868 | 2026-12-22 |
+| Microsoft Agent Framework | [microsoft/agent-framework](https://github.com/microsoft/agent-framework) | **MIT** | 454 | 2026-12-22 |
+| Bifrost (pasarela de IA) | [maximhq/bifrost](https://github.com/maximhq/bifrost) | **Apache-2.0** | 10.606 | 2026-12-22 |
+| LiteLLM | [BerriAI/litellm](https://github.com/BerriAI/litellm) | 🔴 `NOASSERTION` → **por bytes: licencia PARTICIONADA** (`LICENSE`, **1.435 B**, abre con *«Portions of this software are licensed as follows:»*) | 65.520 | 2026-12-22 |
+| `si-tooling` (validador de custodia) | [ossf/si-tooling](https://github.com/ossf/si-tooling) | **Apache-2.0** | 9 | 2026-12-21 |
+
+🥇🥇 **LA TIPOLOGÍA DEL `NOASSERTION`, MEDIDA POR BYTES EN SIETE FILAS, Y SON TRES COSAS DISTINTAS
+CON UNA SOLA ETIQUETA.** El pase 58 dejó la regla *«bytes, no insignia»*; este pase la convierte en
+una clasificación, porque **la insignia falla por tres causas que exigen tres reacciones opuestas**:
+
+| Causa | Qué pasa realmente | Filas medidas hoy | Reacción correcta |
+| --- | --- | --- | --- |
+| **1. Excedente alrededor del texto canónico** | el texto es estándar pero lleva prólogo propio, y el detector no lo reconoce | `odoo/odoo` (**43.529 B**, abre *«Odoo is published under the GNU LESSER GENERAL PUBLIC LICENSE, Version 3»*) · `orcwg/cra-hub` (**13.277 B**, CC-BY-4.0) | **corregir la fila**: la familia es la que dicen los bytes |
+| **2. Partición declarada en prosa** | el repositorio tiene **más de una** licencia según el tipo de artefacto, y **ningún valor SPDX puede expresarlo** | `BerriAI/litellm` (**1.435 B**) · `ossf/security-insights` (**789 B**: *Community Specification License 1.0* para la especificación y **MIT** para el código, con la CSL prevaleciendo en conflicto) · `twentyhq/twenty` (**39.965 B**, *«mostly … AGPLv3»*) | **no corregir nada**: 🥇 **aquí el `NOASSERTION` es CORRECTO y honesto**, y es la primera vez que esta KB puede decirlo |
+| **3. No es una licencia abierta** | el fichero es un **acuerdo privado** con nombre de producto | 🔴 `nocobase/nocobase` (**8.592 B**, *«NocoBase License Agreement»*) | **sacar la fila de «open source»**: es la causa peligrosa, porque un lector asume permisivo |
+
+⇒ **`61-L1`: `NOASSERTION` no es un defecto, son tres hechos vestidos con una etiqueta, y sólo uno
+de los tres es un error.** La dirección importa: `energy` 64 midió que el error *siempre
+sub-reporta*; **la causa 3 va al revés y sobre-reporta apertura**, que es la que cuesta dinero.
 
 ## ✅ Verificación fresca — 2026-12-22, pase 60 · canal `search/repositories` (SPDX de la API) + `git ls-remote` para existencia
 
@@ -155,32 +219,6 @@ estas 18 filas está **ubicada por geografía de dueño** — `gh api repos/{o}/
 Lo único ubicable con evidencia es la **procedencia declarada del patrocinador** (`bytedance` →
 APAC, `microsoft`/`google-gemini`/`openai`/`NVIDIA-NeMo` → North America), y eso **no es la
 geografía del repositorio**.
-
-> ## 🔄 Pase 57, 2026-12-18 — **las filas no cambian de agente: cambian de DUEÑO, y la dirección del cambio es un indicador de salud del proyecto**
->
-> Este pase no añade un framework nuevo: **reauditó las 1.444 direcciones distintas de esta KB** y
-> encontró que **12 filas apuntaban a un nombre que ya no resuelve**. Todas están corregidas abajo y
-> en los otros ficheros. Lo que importa no es la corrección, es el **patrón de la mudanza**, porque
-> se puede leer sin pedir permiso a nadie:
->
-> | Dirección de la mudanza | Qué significa para un cliente | Casos medidos este pase |
-> |---|---|---|
-> | **Hacia una org epónima** (el proyecto sale del paraguas corporativo a una org con su propio nombre) | **Graduación.** El proyecto ya no depende del presupuesto de un patrocinador. Señal **buena**: baja el riesgo de abandono unilateral. | `All-Hands-AI/OpenHands` → [`OpenHands/OpenHands`](https://github.com/OpenHands/OpenHands) · `google/gvisor` → [`gvisor/gvisor`](https://github.com/gvisor/gvisor) · `huggingface/safetensors` → [`safetensors/safetensors`](https://github.com/safetensors/safetensors) · `CycloneDX/cdxgen` → [`cdxgen/cdxgen`](https://github.com/cdxgen/cdxgen) · `ossf/gemara` → [`gemaraproj/gemara`](https://github.com/gemaraproj/gemara) · `robusta-dev/holmesgpt` → [`HolmesGPT/holmesgpt`](https://github.com/HolmesGPT/holmesgpt) |
-> | **Hacia una fundación o un consorcio** | **Transferencia de gobernanza.** Mejora la previsibilidad de licencia y de roadmap; empeora la velocidad. | `nexb/scancode-toolkit` → [`aboutcode-org/scancode-toolkit`](https://github.com/aboutcode-org/scancode-toolkit) · `openwallet-foundation/credo-ts` → [`digital-credential-frameworks/credo-ts`](https://github.com/digital-credential-frameworks/credo-ts) · `rhasspy/wyoming` → [`OHF-Voice/wyoming`](https://github.com/OHF-Voice/wyoming) · `ibm/assetopsbench` → [`ibm-foundation/AssetOpsBench`](https://github.com/ibm-foundation/AssetOpsBench) |
-> | **Hacia un espacio de nombres de archivo** (`*-cold-storage`) | 🔴 **Ocaso explícito.** El patrocinador no lo archivó en silencio: lo movió a un cajón que lo dice en el nombre. **No se construye encima.** | `grafana/oncall` → [`grafana-cold-storage/oncall`](https://github.com/grafana-cold-storage/oncall) (AGPL-3.0, 3.873 ★) |
->
-> 🥇 **La consecuencia operativa, y es barata:** el prefijo del dueño de una dependencia **es
-> información de gobernanza, no una cadena de texto**. Un cambio de dueño es la señal de alerta
-> temprana más barata que existe en una tabla de dependencias — llega **antes** que el archivado,
-> antes que la caída de commits y antes que el anuncio. Clasificador ejecutable en
-> `compose/code/p57-quien-paga-el-asiento/`.
->
-> 🔴 **Y la corrección que esta KB se debía a sí misma: durante nueve pases publicó «el repo no está
-> indexado por la API de búsqueda» sobre `ossf/gemara` y `CycloneDX/cdxgen`. Era falso.** Los dos se
-> habían mudado, y **el índice sabía la respuesta todo el tiempo**: basta consultar por **nombre
-> desnudo** y leer el `full_name` del primer resultado. El `422` de `repo:owner/name` **no** significa
-> «no indexado» — significa «ese nombre no resuelve», y lo prueba un **control negativo**: un
-> repositorio inventado devuelve el **mismo** `422`. Ver `repos/trending.md`, pase 57.
 
 ## ✅ Verificación fresca — 2026-12-18, canal `search/repositories` (estrellas, SPDX, último push)
 

@@ -8,7 +8,84 @@ updated: 2026-12-22
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-22 — sexagésimo pase (latest) — **el índice de `search/repositories` está keyed SÓLO por el nombre CANÓNICO: tres filas de esta KB «no existen» por un canal y viven por el otro, y ninguno de los dos basta para arreglarlas**
+## 2026-12-22 — sexagesimoprimer pase (latest) — **`search/code` NO INDEXA FORKS, y eso convierte el único censo legible por máquina de la custodia en un censo de NO-BIFURCACIONES por construcción: la población que la Puerta 35 pregunta es invisible al canal que la mediría**
+
+**Lo que cambia en la forma de medir este fichero.** El pase 58 probó que `git ls-remote` separa
+«mudado» de «no existe»; el 59, que *enumerar vence a adivinar*; el 60, que el índice de
+`search/repositories` está *keyed* sólo por el nombre canónico. Este pase mide **tres defectos más
+del canal, los tres con control positivo**, y uno de ellos invalida la pregunta misma del plano.
+
+### 🥇🥇🥇 Defecto 1 — `search/code` no indexa forks. Probado en tres canales en un minuto
+
+| Prueba | Resultado |
+| --- | --- |
+| **Control positivo** · `repo:ossf/scorecard filename:LICENSE` | **13 ficheros** |
+| **Mismo query sobre un fork** · `repo:laurentsimon/scorecard filename:LICENSE` | 🔴 **0** |
+| **Pero el fichero EXISTE** · `raw.githubusercontent.com/laurentsimon/scorecard/main/LICENSE` | ✅ **`200`, 11.355 bytes** |
+| **Y el fork está vivo** · `git ls-remote` | ✅ **268 refs** |
+
+⇒ **El canal dice 0, los bytes dicen 11.355 y `ls-remote` dice 268.** `ossf/scorecard` tiene **834
+forks** y el censo de `security-insights.yml` **no ve ninguno**. 🥇🥇 **Consecuencia que ordena todo
+el pase: los 643 ficheros de custodia indexados son un censo de NO-FORKS por construcción. La
+Puerta 35 no sólo está sin contestar en derecho — es INMEDIBLE en el único canal legible por máquina
+que existe.** `61-L6`.
+
+📌 **Y el corolario incómodo:** la única copia que el canal SÍ vio (`ydnmu/scorecard`) la vio
+**porque no es un fork** — reporta `fork: false`. **El canal sólo ve las copias que se han
+desprendido de la relación de fork**, que son precisamente las que ningún auditor puede rastrear.
+
+### 🥇🥇🥇 Defecto 2 — `filename:` está TOKENIZADO: `filename:FORK.yaml` devolvió `sync_fork.yaml`
+
+Sonda de adopción del Fork Metadata Standard: `filename:FORK.yaml upstream_sync` → **20 ficheros**,
+y la lectura ingenua es «20 adoptantes». Pedidas las rutas en vez de los recuentos (`60-L1`:
+*un token con forma de ruta mide citas, no existencia*):
+
+```
+arc53/DocsGPT                    :: .github/workflows/sync_fork.yaml
+ma-serra/DocsGPT-old             :: .github/workflows/sync_fork.yaml
+mitul-kalariya/Doc_gpt           :: .github/workflows/sync_fork.yaml
+Goblincomet/GPT-documents        :: .github/workflows/sync_fork.yaml
+um33/github-actions-trends-analysis :: projects/docsgpt/.github/workflows/sync_fork.yaml
+```
+
+**20 de 20 son el mismo flujo de trabajo de un solo proyecto (DocsGPT) replicado**, y
+`raw.githubusercontent.com/arc53/DocsGPT/{main,master}/FORK.yaml` devuelve **`404` dos veces**: el
+fichero **no existe**. ⇒ **`filename:X.yaml` no significa «un fichero llamado X.yaml»: el nombre se
+parte por `_` y `.` y `FORK.yaml` casa con `sync_fork.yaml`.**
+
+🥇🥇 **`61-L7` — ES LA TERCERA FORMA DISTINTA EN QUE ESTE CANAL FABRICA UNA PRESENCIA, Y CADA UNA
+SUBE UN NIVEL:** `energy` 64 midió **coincidencias en vez de ficheros** (192 «results» en un
+*fixture*); el pase 60 midió **citas en vez de existencia** (un token con forma de ruta); este pase
+mide **lexemas en vez de nombres**. **Adopción real de FMS, medida: CERO ficheros.** Y
+`"fork-metadata-standard"` como literal → **8 coincidencias en 3 repos**: el propio SAP (2), un
+repositorio de listas (`Arhanpg/Top-Open-Source-repos`, 5) y un *feed* (1). **Cero implementadores.**
+
+📌 **El detalle que cierra el círculo:** lo que esos 20 ficheros SÍ contienen es un flujo de CI que
+**sincroniza un fork con su upstream automáticamente**, es decir, implementan en automatización
+exactamente el campo (`upstream_sync.last_sync`) que FMS les pide declarar en YAML. **La conducta
+está automatizada y la declaración no existe** — que es `M2` otra vez, esta vez en el corpus.
+
+### 🔴 Defecto 3 — el nombre canónico, y esta vez le tocaba al artefacto central de esta KB
+
+`ossf/security-insights-spec`, publicado por esta KB durante dos pases:
+**`search/repositories` → `422`** · **`ls-remote` → 191 refs** · **`raw` → `200`, 19.069 B** ·
+**búsqueda por nombre → el canónico es `ossf/security-insights`** · **control negativo inventado →
+`refs = 0`**. ⇒ `60-L4` reproducido un pase después **sobre la pieza más citada de la KB**. El `422`
+significa **nombre no canónico**, nunca «muerto». **Asertado ahora en la auditoría del pase.**
+
+### 📌 Repos trending verificados hoy (canal `search/repositories`, SPDX de la API)
+
+| Repo | SPDX | ★ | Último push | Por qué está aquí |
+| --- | --- | --- | --- | --- |
+| [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | **MIT** | 96.117 | 2026-12-22 | el agente de ingeniería más estrellado del corpus, sigue empujando a diario |
+| [BerriAI/litellm](https://github.com/BerriAI/litellm) | 🔴 `NOASSERTION` (**particionada**, 1.435 B) | 65.520 | 2026-12-22 | la pasarela de modelos de facto; **la licencia hay que leerla, no filtrarla** |
+| [crewAIInc/crewAI](https://github.com/crewAIInc/crewAI) | **MIT** | 62.136 | 2026-12-22 | orquestación multi-agente |
+| [twentyhq/twenty](https://github.com/twentyhq/twenty) | 🔴 `NOASSERTION` (**AGPL-3.0 con salvedad**, 39.965 B) | 62.579 | 2026-12-22 | el CRM abierto que más crece |
+| [maximhq/bifrost](https://github.com/maximhq/bifrost) | **Apache-2.0** | 10.606 | 2026-12-22 | **pasarela de IA empresarial** — enrutado, gobierno y seguridad del tráfico de modelos |
+| [anchore/syft](https://github.com/anchore/syft) | **Apache-2.0** | 10.110 | 2026-12-20 | generador de SBOM: la pieza ejecutable donde el `pedigree` del fork tendría que viajar |
+| [SAP/fork-metadata-standard](https://github.com/SAP/fork-metadata-standard) | **Apache-2.0** | **5** | **2026-06-17** | 🥇 **el hallazgo del pase**, y entra aquí con su pulso real: ★5 y seis meses parado |
+
+## 2026-12-22 — sexagésimo pase — **el índice de `search/repositories` está keyed SÓLO por el nombre CANÓNICO: tres filas de esta KB «no existen» por un canal y viven por el otro, y ninguno de los dos basta para arreglarlas**
 
 **Lo que cambia en la forma de medir este fichero.** El pase 58 probó que `git ls-remote` separa
 «mudado» de «no existe» y el pase 59 que *enumerar vence a adivinar*. Este pase encuentra el

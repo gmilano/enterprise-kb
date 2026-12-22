@@ -6,6 +6,37 @@ updated: 2026-12-22
 
 # 🏗️ Repos fundacionales — Enterprise
 
+> ## 🔄 Pase 61, 2026-12-22 — **el sustrato de la Puerta 35 son DOS especificaciones que modelan el mismo abandono y comparten UN SOLO token de vocabulario, y la que trata explícitamente la bifurcación no declara su propio estado**
+>
+> La Puerta 35 —*¿quién es custodio de una bifurcación?*— se contesta en dos artefactos, **los dos
+> leídos por bytes en este pase**, y **ninguno de los dos es el que la norma nombra**:
+>
+> | Artefacto | Repo | Licencia **leída por bytes** | Tamaño | ★ | Último push | `refs` |
+> | --- | --- | --- | --- | --- | --- | --- |
+> | **Security Insights** (`#Repository.status`, 8 valores) | [ossf/security-insights](https://github.com/ossf/security-insights) | **Community Specification License 1.0 para la especificación + MIT para el código** (`LICENSE`, **789 B**; la CSL prevalece en conflicto) | `spec/schema.cue` **19.069 B** | 86 | 2026-12-21 | 191 |
+> | **Fork Metadata Standard** (`upstream_sync.status`, 3 valores) | [SAP/fork-metadata-standard](https://github.com/SAP/fork-metadata-standard) | **Apache-2.0** (insignia API) | `fork-metadata-standard.md` **8.115 B** | **5** | **2026-06-17** | **2** |
+> | **CycloneDX `pedigree`** (linaje: `ancestors`/`descendants`/`variants`) | [CycloneDX/specification](https://github.com/CycloneDX/specification) | **Apache-2.0** | `bom-1.6.schema.json` **262.666 B** | 597 | 2026-12-17 | — |
+> | **`repostatus.org`** (de donde sale el enum de 8 valores) | [jantman/repostatus.org](https://github.com/jantman/repostatus.org) | **CC-BY-SA-4.0** | — | 194 | — | — |
+>
+> 🥇🥇🥇 **LA INTERSECCIÓN DE LOS DOS VOCABULARIOS DE ABANDONO ES UN (1) TOKEN, Y ESTÁ CALCULADA EN
+> CÓDIGO EJECUTADO:** `set(8 valores) ∩ set(3 valores) = {'abandoned'}`
+> (`compose/code/p61-custodio-de-la-bifurcacion/linaje.py`, suite en verde). Security Insights dice
+> `active · abandoned · concept · inactive · moved · suspended · unsupported · WIP`; FMS dice
+> `actively-synchronized · one-time-fork · abandoned`. **Dos especificaciones publicadas en
+> 2025-2026, las dos modelan si alguien sigue sosteniendo esto, y no se pueden unir.** ⇒ Un producto
+> de cumplimiento que lea las dos **necesita una tabla de equivalencias que nadie ha publicado**, y
+> ésa es una pieza de IP pequeña, vendible y que hoy no existe.
+>
+> 🔴🔴 **Y el defecto que resume el plano entero: `SAP/fork-metadata-standard` NO declara su propio
+> estado.** Cuatro sondas, cuatro `404`: sin `FORK.yaml`, sin `security-insights.yml`, sin
+> `.github/security-insights.yml`, sin `SECURITY.md`. **★5, `refs = 2` (una rama, un commit en
+> HEAD), seis meses sin empujar, y un README que promete releases «in the next weeks and months»
+> fechado en junio.** ⇒ **El estándar para declarar la procedencia de una bifurcación no declara la
+> suya, y el proyecto cuyo README dice *«to our knowledge, there is no dedicated best practice or
+> standard»* es él mismo indeclarado.** No es ironía: es `M2` confirmado. Lo que falta no es un
+> campo de linaje —existe, es obligatorio y es Apache-2.0— **es un ACTO DE CUSTODIA DATABLE**, y el
+> artefacto que lo registraría no puede decir si él mismo está mantenido.
+
 > ## 🔄 Pase 60, 2026-12-22 — **el sustrato de la Puerta 34 es una ESPECIFICACIÓN, y las dos piezas centrales del plano NO llevan licencia de software**
 >
 > La Puerta 34 —*¿qué pasa cuando el custodio se va?*— se contesta en dos artefactos, los dos leídos
@@ -25,6 +56,47 @@ updated: 2026-12-22
 > centro. Es la continuación directa del hallazgo 4 del pase 64 de `energy` —*la familia de licencia
 > es propiedad de la CAPA*— con una capa nueva que aquella medición no tenía: **la capa NORMATIVA,
 > cuya familia no es ni permisiva ni copyleft.**
+
+## 🧱 El sustrato de la BIFURCACIÓN — verificado 2026-12-22, pase 61 (canal `search/repositories` + bytes + `git ls-remote`)
+
+**Cuatro fundacionales de este plano, más el eje de SBOM que la CRA convierte en obligatorio el
+11 de diciembre de 2027.** Se escriben con `refs` de `git ls-remote` donde se midió, porque
+`curl -sI` sobre `github.com` sigue devolviendo `403` para nombres reales **y** para el control
+inventado (5.º pase ciego): **el discriminador que funciona es `refs`, no el código HTTP**.
+
+| # | Repo | Licencia | ★ | Papel en la Puerta 35 |
+| --- | --- | --- | --- | --- |
+| 1 | [ossf/security-insights](https://github.com/ossf/security-insights) | **CSL-1.0 (spec) + MIT (código)**, 789 B por bytes | 86 | Declara `status` **del repositorio**, no del proyecto. Es el único canal legible por máquina del cese. |
+| 2 | [SAP/fork-metadata-standard](https://github.com/SAP/fork-metadata-standard) | **Apache-2.0** | 5 | **El único estándar dedicado a la procedencia de un fork.** `FORK.yaml` con `maintainer` obligatorio. |
+| 3 | [CycloneDX/specification](https://github.com/CycloneDX/specification) | **Apache-2.0** | 597 | `component.pedigree` — el **linaje** ya normalizado, y su descripción normativa **nombra la bifurcación**. |
+| 4 | [anchore/syft](https://github.com/anchore/syft) | **Apache-2.0** | 10.110 | Genera el SBOM donde el `pedigree` tendría que viajar. Es la pieza ejecutable del eje. |
+| 5 | [ossf/si-tooling](https://github.com/ossf/si-tooling) | **Apache-2.0** | 9 | Valida el fichero de custodia. **Sigue sin ejecutarse por terceros en esta KB** (ver abajo). |
+| 6 | [ossf/scorecard](https://github.com/ossf/scorecard) | **Apache-2.0** | 5.957 | El caso de prueba del pase: **834 forks** y una copia desprendida. |
+| 7 | [orcwg/cra-hub](https://github.com/orcwg/cra-hub) | **CC-BY-4.0**, 13.277 B por bytes | 180 | **Cita la norma, no la es.** 91 ficheros nombran al custodio; **uno solo** dice «fork». |
+
+🔴🥇 **CORRECCIÓN DE NOMBRE QUE ESTA KB SE DEBÍA A SÍ MISMA, Y ES SU PROPIO ARTEFACTO CENTRAL.**
+Durante dos pases esta KB publicó **`ossf/security-insights-spec`**. Medido hoy por tres canales en
+un minuto:
+
+| Canal | Veredicto sobre `ossf/security-insights-spec` |
+| --- | --- |
+| `gh api search/repositories -f q='repo:ossf/security-insights-spec'` | 🔴 **`422` — «the resources do not exist or you do not have permission»** |
+| `git ls-remote` | ✅ **191 refs** (git sigue el renombrado) |
+| `raw.githubusercontent.com` | ✅ **`200`, 19.069 bytes** del `schema.cue` |
+| búsqueda por nombre (`security-insights in:name org:ossf`) | ✅ el canónico es **`ossf/security-insights`**, ★86 |
+| control negativo inventado (`ossf/repo-inventado-control-p61`) | ✅ **`refs = 0`** — el control discrimina |
+
+⇒ **`60-L4` reproducido un pase después sobre la pieza más citada de esta KB: dos canales dicen
+«viva», uno dice «no existe», y sólo un TERCERO —la búsqueda por nombre— corrige el nombre.** El
+`422` no significa muerto: significa **nombre no canónico**. La KB lo había publicado como lección y
+seguía arrastrando el nombre viejo; **la auditoría de este pase lo asierta en código para que no
+vuelva a pasar**.
+
+🔴 **Deuda que NO se cierra del todo: `ossf/si-tooling` sigue sin ejecutarse.** Lo que sí se cierra,
+por primera vez en seis pases, es la mitad honesta de `2060-G2`: **se escribió y se EJECUTÓ código
+propio** (`compose/code/p61-custodio-de-la-bifurcacion/`, 21 comprobaciones, verde contra los bytes
+de `fixtures/`). **0 repositorios de terceros clonados o ejecutados, 34.º pase.** Lo que la suite
+prueba no es una opinión: es que la copia desprendida declara `active` **del padre**.
 
 ## 🧱 El sustrato del CESE — verificado 2026-12-22, pase 60 (canal `search/repositories`, SPDX de la API)
 
@@ -157,52 +229,6 @@ ausencia.** La regla del pase 59 (*enumerar vence a adivinar*) se amplía: **no 
 pero **ninguno modela el PROCEDIMIENTO** — eso sigue viviendo sólo en la capa documental de arriba, y
 **esa capa no se puede enlazar como código.** Es el hueco real de esta página y no se tapa con
 ninguna de estas filas.
-
-> ## 🔄 Pase 57, 2026-12-18 — **el corpus entero censado por licencia: 22,9 % de estas filas NO se pueden filtrar por la insignia**
->
-> Las **1.444 direcciones distintas** de esta KB se pasaron por `search/repositories` en lotes de 20,
-> y **1.395 resolvieron bajo su nombre publicado (96,9 %)** trayendo SPDX, estrellas y último push de
-> la misma llamada. El censo resultante es el primero del corpus completo:
->
-> | Clase | N | % |
-> |---|---|---|
-> | Permisiva (MIT · Apache-2.0 · BSD · ISC) | **878** | **62,9 %** |
-> | 🔴 **Sin licencia legible por máquina** (`NOASSERTION` 205 + `none` 115) | **320** | **22,9 %** |
-> | Copyleft (AGPL-3.0 87 · GPL-3.0 45 · LGPL · MPL · EPL · OSL · EUPL) | **181** | **13,0 %** |
-> | Otras | 16 | 1,1 % |
-> | 🔴 **Sin push en 6 meses** | **226** | **16,2 %** |
-> | 🔴 Sin push en 12 meses | 128 | 9,2 % |
->
-> 🥇 **El 22,9 % es la justificación cuantificada de la regla más vieja de esta flota — *leer el blob,
-> no la insignia*. Ya no es una precaución teórica: son 320 repositorios cuya licencia hay que abrir a
-> mano antes de prometer nada en una propuesta.** Y **12 direcciones estaban mudadas**: corregidas en
-> las tablas de abajo, con el linaje completo en `repos/trending.md`, pase 57.
->
-> 🔴 **Dos advertencias de esta misma página quedan RETIRADAS por medición propia** (ver más abajo,
-> marcadas): las que decían que `ossf/gemara` y `CycloneDX/cdxgen` *«no están indexados por la API»*.
-> **No era un hueco del índice: los dos se habían mudado, y el índice sabía la respuesta.**
-
-> The layers an enterprise agent platform needs underneath the agents themselves.
-> All rows verified against the GitHub API on 2026-11-20. `NOASSERTION` badges were
-> resolved by reading each repository's `LICENSE` file — the real license is shown.
->
-> Enterprise buyers in 2026 do not buy an agent, they buy a *governed* agent. The
-> serving, identity, policy, isolation and evaluation rows below are what turn a
-> framework demo into something a client's risk committee will approve.
->
-> **Second pass, 2026-11-20 (later same day):** three sections added — agent skill supply
-> chain, data/semantics/transformation, and workload identity — plus the `dbt` gap resolved.
-> Network policy in this session reaches GitHub only, so every row here is GitHub-verified
-> (search API for metadata, `raw.githubusercontent.com` for the actual `LICENSE` text).
->
-> **Third pass, 2026-11-20 (later same day):** this pass found the KB's largest structural
-> gap and filled it — there was **no control-plane layer**: no AI gateway, no quota or
-> usage-attribution point, no cost governance, no red-teaming, no eval-in-CI and no
-> OpenTelemetry instrumentation. Six sections added below. Three canonical repositories were
-> also found to have **moved** (Envoy AI Gateway, PyRIT, ragas) — see the rename ledger at
-> the end. Same verification channel as before: search API for metadata,
-> `raw.githubusercontent.com` for the real `LICENSE` text. Non-GitHub hosts remain
-> unreachable from this session, so no market figure here is first-hand.
 
 ## Serving & retrieval
 

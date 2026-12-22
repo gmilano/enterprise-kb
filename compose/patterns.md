@@ -6901,3 +6901,93 @@ custodio sí tiene** (art. 64(10)(b), medido en el pase 58).
 EJECUTARON** (`2060-G2`, quinto pase con esta deuda). Todo se leyó por bytes; `ossf/si-tooling`
 **no se corrió**. **La primera tarea de quien venda estas recetas es correr el validador contra sus
 propios *fixtures*.**
+
+## Receta 185 — **El inventario de bifurcaciones internas: de `git ls-tree` a un `FORK.yaml` poblado**
+
+**Para quién.** Cualquier cliente enterprise que haya bifurcado una plataforma base (ERP, CRM, BPM)
+para meterle lo que el upstream no acepta. Es, por el propio motivo que el estándar declara,
+*«a certain feature … that can't be integrated into the upstream project for business reasons»*.
+
+**Qué se compone, con nombre y licencia.**
+
+| Pieza | Repo / artefacto | Licencia | Papel |
+| --- | --- | --- | --- |
+| Enumeración del árbol | `git ls-tree -r` (git) | GPL-2.0 (herramienta, no se redistribuye) | **Nunca `search/code`**: no indexa forks (`61-L6`) y `filename:` está tokenizado (`61-L7`) |
+| Formato de la declaración | [SAP/fork-metadata-standard](https://github.com/SAP/fork-metadata-standard) | **Apache-2.0** | `FORK.yaml` en la raíz del fork o en el subdirectorio del componente vendorizado |
+| Linaje en el SBOM | [CycloneDX/specification](https://github.com/CycloneDX/specification) | **Apache-2.0** | `component.pedigree.ancestors` / `descendants` / `commits` / `patches` |
+| Generación del SBOM | [anchore/syft](https://github.com/anchore/syft) | **Apache-2.0** | produce el documento donde el `pedigree` viaja |
+| Estado declarado | [ossf/security-insights](https://github.com/ossf/security-insights) | **CSL-1.0 + MIT** | `#Repository.status`, 8 valores |
+| Clasificador del sujeto | `compose/code/p61-custodio-de-la-bifurcacion/linaje.py` | propio | decide si un fichero de custodia habla **de este** repositorio o **del padre** |
+
+**Cómo se cablea.**
+
+1. `git ls-tree -r HEAD` sobre cada repositorio interno → lista de rutas. **Enumerar, no adivinar.**
+2. Para cada fichero de custodia encontrado, `linaje.sujeto_de_la_declaracion(repo, doc)`. **Todo lo
+   que devuelva `ajeno` es una declaración del padre atribuida al hijo** — y es el hallazgo que
+   justifica el proyecto ante el cliente en la primera reunión.
+3. Rellenar `FORK.yaml`: `upstream_project` (repo, rama, SPDX, autores, `purl`) y `details`
+   (`purpose`, `changes`, `created`). 🔴 **En `maintainer` poner una PERSONA JURÍDICA**, no la
+   persona física del ejemplo del estándar: la CRA exige *«a legal person»* ([[CRA Article 3(14)]]).
+   **Es la corrección que convierte un artefacto conforme al estándar en un artefacto conforme a la
+   norma**, y es gratis.
+4. `syft` → SBOM CycloneDX, con `pedigree.ancestors` apuntando al upstream y `commits`/`patches`
+   documentando la desviación.
+5. `upstream_sync.last_sync` **automatizado desde el propio flujo de CI de sincronización** — si el
+   cliente ya tiene un `sync_fork.yaml` (y 20 de 20 repos medidos en el corpus lo tienen), **el dato
+   ya existe y sólo hay que publicarlo**.
+
+**Qué entrega.** Un inventario `(repositorio, upstream, última sincronización, rol regulatorio)` y,
+por cada fila, el `FORK.yaml` y el `pedigree`. **Media jornada por repositorio.** Se vende como
+preparación del **11-dic-2027** en EMEA y como **diferenciación** en NA, donde el único disparador
+por modificación (M-22-18) **fue derogado el 23-ene-2026**.
+
+## Receta 186 — **La cadena `fork → pedigree → SBOM → Artículo 13`, que existe entera y que no recorre ningún producto**
+
+**La tesis.** Las cuatro piezas están publicadas, todas permisivas o de especificación abierta, y
+**ninguna referencia a la siguiente**:
+
+```
+FORK.yaml (FMS, Apache-2.0)            ← quién bifurcó, de qué, cuándo, y quién lo mantiene
+        ↓  [no hay puente publicado]
+pedigree (CycloneDX, Apache-2.0)       ← ancestors / descendants / commits / patches
+        ↓  syft, Apache-2.0
+SBOM del producto
+        ↓
+CRA Articulo 13(5), 13(8)              ← deber del FABRICANTE, 11-dic-2027, con multa
+```
+
+**Dónde está el trabajo real: el puente.** FMS escribe `upstream_project.purl` **obligatorio** y
+`upstream_sync.purl` (el del propio fork) **opcional** — ⇒ 🔴 **el artefacto que de verdad se
+embarca es el menos identificable de los dos, por diseño**. Un conversor
+`FORK.yaml → component.pedigree` de **menos de cien líneas** cierra el hueco, y hoy no existe en
+ningún repositorio medido.
+
+**Entregable.** El conversor + el *pipeline* de CI que lo corre en cada sincronización. **Es IP
+pequeña, es de Globant, y se apoya íntegramente en Apache-2.0** — compatible con cualquier
+plataforma base, incluidas las copyleft, porque **no toca el código de la base: anota su
+procedencia**.
+
+## Receta 187 — **La tabla de equivalencias entre los dos vocabularios de abandono (la pieza que nadie ha publicado)**
+
+**El problema, medido en código.** Los dos esquemas publicados que modelan si alguien sigue
+sosteniendo un proyecto **comparten UN token**:
+
+```python
+SI_STATUS  = ("active","abandoned","concept","inactive","moved","suspended","unsupported","WIP")
+FMS_STATUS = ("actively-synchronized","one-time-fork","abandoned")
+set(SI_STATUS) & set(FMS_STATUS)   # -> {'abandoned'}
+```
+
+(`compose/code/p61-custodio-de-la-bifurcacion/linaje.py`, suite en verde.) Y el de Security Insights
+**no es suyo**: viene de `repostatus.org` ([jantman/repostatus.org](https://github.com/jantman/repostatus.org),
+★194, **CC-BY-SA-4.0** — ⚠️ *share-alike*, que condiciona cómo se redistribuye una tabla derivada).
+
+**La receta.** Publicar una tabla de equivalencias `FMS ↔ Security Insights ↔ repostatus` con una
+columna de **pérdida semántica declarada** (`one-time-fork` no tiene equivalente en los 8 valores;
+`moved` y `unsupported` no lo tienen en los 3). **No se inventa la equivalencia que falta: se
+declara el hueco**, que es la única forma de que un auditor pueda usarla.
+
+**Por qué importa ahora.** Cualquier producto de cumplimiento que lea las dos fuentes —y tendrá que
+leerlas, porque una describe el repositorio y la otra la bifurcación— **necesita esta tabla antes de
+la primera línea de código**. Es media jornada de trabajo, y **el artefacto resultante es citable**:
+convierte a Globant en la referencia de un empalme que los dos consorcios dejaron sin hacer.

@@ -6,6 +6,36 @@ updated: 2026-12-22
 
 # 🏭 Verticales de partida — Enterprise
 
+> ## 🔄 Pase 61, 2026-12-22 — **una fila de esta página no lleva licencia abierta en absoluto, y la bifurcación interna que todo cliente enterprise ya tiene lo convierte en FABRICANTE, que es el rol más caro del reglamento**
+>
+> La tesis de esta página —*las plataformas base son copyleft, la capa de agentes es permisiva, y
+> por eso la IP de Globant vive arriba*— **se sostiene y este pase le añade el eje que faltaba: el
+> rol regulatorio que la bifurcación le asigna al cliente.**
+>
+> 🥇🥇🥇 **LA RESPUESTA VENDIBLE DE LA PUERTA 35, Y YA ESTÁ ESCRITA — SÓLO QUE NO BAJO LA PALABRA
+> «FORK».** La guía de la Comisión dice que una empresa que publica una versión comunitaria y vende
+> una monetizada *«is deemed a steward to the free (or community) version, and a manufacturer to the
+> monetised version»* ([[CRA-GUIDANCE point 76]], [[CRA-GUIDANCE point 53]], leído por bytes en
+> `orcwg/cra-hub`, `faq/manufacturers/both-manufacturer-and-steward.md`, 1.707 B). Y los roles **se
+> deciden proyecto por proyecto**: *«for each specific FOSS that it publishes, the legal person will
+> need to ascertain»* ([[CRA-GUIDANCE point 74]]). ⇒ **Bifurcar una plataforma base y monetizar el
+> resultado no te hace custodio del fork: te hace FABRICANTE de él** —
+> [[CRA Article 13]], con multa, frente a [[CRA Article 24]], sin multa para el custodio
+> ([[CRA Article 64(10)(b)]]). **El custodio del upstream no conserva nada de eso.**
+>
+> 📌 **Y eso es exactamente lo que hace un cliente enterprise con un ERP:** lo bifurca para meter la
+> funcionalidad que el upstream no acepta —el motivo que el propio FMS declara textualmente:
+> *«add a certain feature to the project that can't be integrated into the upstream project for
+> business reasons»*— y lo despliega dentro de un producto o servicio que cobra. **La conversación
+> de arquitectura deja de ser «qué licencia» y pasa a ser «qué rol te asigna este fork».**
+>
+> 🔴🔴 **CORRECCIÓN POR BYTES QUE SACA UNA FILA DE LA CATEGORÍA: `nocobase/nocobase` no publica una
+> licencia abierta.** `LICENSE.txt`, **8.592 bytes**, abre con **«NocoBase License Agreement»** — un
+> acuerdo con nombre de producto, no una licencia de la OSI. La API decía `NOASSERTION` y esta KB lo
+> arrastraba como hueco pendiente (`2060-G3`). **No era un hueco de medición: era una fila mal
+> categorizada**, y es la causa de `NOASSERTION` que cuesta dinero, porque un lector asume
+> permisivo. Ver la tipología de tres causas en `agents/top.md`, pase 61.
+
 > ## 🔄 Pase 60, 2026-12-22 — **dos filas de esta página estaban publicadas con el nombre equivocado, y una de ellas cambia la licencia de LGPL a AGPL**
 >
 > La tesis de esta página —*las plataformas base son copyleft, la capa de agentes es permisiva, y
@@ -30,6 +60,39 @@ updated: 2026-12-22
 > `SECURITY-INSIGHTS.yml` (`active | abandoned | concept | inactive | moved | suspended |
 > unsupported | WIP`). **`moved` es exactamente el estado de las dos filas de arriba**, y es un dato
 > que el proyecto declara de primera mano en vez de inferirse del pulso.
+
+## 🏭 Plataformas base — licencia **leída por bytes**, 2026-12-22 (pase 61)
+
+**Diez filas, todas con `pushed_at` de hoy o de ayer salvo Huly.** La columna de licencia es la que
+dicen los **bytes del fichero**, no la insignia de la API; donde las dos discrepan se escriben las
+dos, porque es el dato que decide la arquitectura.
+
+| Plataforma | Repo | SPDX (API) | **Licencia por bytes** | Tamaño | ★ | Último push |
+| --- | --- | --- | --- | --- | --- | --- |
+| Odoo (ERP) | [odoo/odoo](https://github.com/odoo/odoo) | 🔴 `NOASSERTION` | **LGPL-3.0** (*«Odoo is published under the GNU LESSER GENERAL PUBLIC LICENSE, Version 3»*) | 43.529 B | 56.635 | 2026-12-22 |
+| ERPNext (ERP) | [frappe/erpnext](https://github.com/frappe/erpnext) | **GPL-3.0** | — (insignia coincide) | — | 42.370 | 2026-12-22 |
+| Twenty (CRM) | [twentyhq/twenty](https://github.com/twentyhq/twenty) | 🔴 `NOASSERTION` | **AGPL-3.0 con salvedad** (*«mostly licensed under the GNU Affero General Public License v3.0 (AGPLv3) as de…»*) | 39.965 B | 62.579 | 2026-12-22 |
+| NocoBase (no-code / interno) | [nocobase/nocobase](https://github.com/nocobase/nocobase) | 🔴 `NOASSERTION` | 🔴🔴 **NO ABIERTA — «NocoBase License Agreement»** | 8.592 B | 25.340 | 2026-12-22 |
+| Huly (suite de trabajo) | [hcengineering/platform](https://github.com/hcengineering/platform) | **EPL-2.0** | — | — | 28.372 | 2026-11-09 |
+| Krayin (CRM) | [krayin/laravel-crm](https://github.com/krayin/laravel-crm) | **MIT** | — | — | 24.401 | 2026-12-21 |
+| Dolibarr (ERP/CRM pymes) | [Dolibarr/dolibarr](https://github.com/Dolibarr/dolibarr) | **GPL-3.0** | — | — | 8.000 | 2026-12-22 |
+| metasfresh (ERP) | [metasfresh/metasfresh](https://github.com/metasfresh/metasfresh) | 🔴 `NOASSERTION` | **GNU General Public License** (encabezado leído) | 18.002 B | 2.484 | 2026-12-22 |
+| Apache OFBiz (ERP/CRM) | [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | **Apache-2.0** | — | — | 1.188 | 2026-12-22 |
+| iDempiere (ERP) | [idempiere/idempiere](https://github.com/idempiere/idempiere) | 🔴 `NOASSERTION` | **GNU General Public License** (`LICENSE.md`, encabezado leído) | 15.057 B | 687 | 2026-12-22 |
+
+**La asimetría de esta página, remedida y CONFIRMADA por quinto pase:** de las diez plataformas
+base, **dos son permisivas** (OFBiz Apache-2.0, Krayin MIT), **seis son copyleft** (LGPL, GPL×3,
+AGPL, EPL) y **una no es abierta**. En la capa de agentes del `agents/top.md` de este mismo pase:
+**8 de 11 MIT, 2 Apache-2.0, 1 particionada, 0 copyleft.** ⇒ **La IP de Globant sigue viviendo
+arriba, y ahora con un motivo nuevo: arriba también vive el único sitio donde se puede escribir el
+`FORK.yaml` sin heredar el copyleft de la base.**
+
+🎯 **Lo que esto cambia en una propuesta.** La pregunta de apertura con un cliente que ya bifurcó su
+ERP deja de ser *«¿qué licencia tiene tu plataforma?»* y pasa a ser **tres preguntas con respuesta
+datable**: (1) *¿tu fork está declarado en algún sitio legible por máquina?* (hoy, en el 100 % de los
+casos medidos, **no**); (2) *¿lo monetizas?* (si sí, eres **fabricante** de él, [[CRA Article 13]]);
+(3) *¿cuándo fue tu última sincronización con el upstream?* (es el campo `upstream_sync.last_sync`
+de FMS, y es **la fecha que un auditor va a pedir primero**).
 
 ## 🏭 Plataformas base — verificación de nombre y licencia, 2026-12-22 (pase 60)
 
@@ -123,62 +186,6 @@ consecuencia comercial más directa de las 34 puertas.
 > su IA agéntica en un plan de pago con créditos IAP; Twenty separa nube y autoalojado) **no se
 > verificó en fuente primaria del fabricante** — todo lo que esta KB sabe de eso es **secundario**, y
 > no se cita como dato.
-
-> ## 🔄 Pase 57, 2026-12-18 — **pulso y licencia de las plataformas base, remedidos hoy: la asimetría de esta página se CONFIRMA con cifras**
->
-> La tesis de este fichero —*las plataformas base son copyleft, la capa de agentes es permisiva, y por
-> eso la IP de Globant vive arriba*— se remidió contra la API el 2026-12-18. **Se sostiene, y además
-> aparece un tercer estado que la tesis original no contemplaba: la plataforma cuya licencia la
-> insignia NO SABE NOMBRAR.**
->
-> | Plataforma | Repo | SPDX de la API | ★ | Último push | Qué hacer con ella |
-> |---|---|---|---|---|---|
-> | Odoo | [odoo/odoo](https://github.com/odoo/odoo) | 🔴 **NOASSERTION** (byte-read en pases previos: **LGPL-3.0** Community) | 56.554 | 2026-12-18 | ERP de referencia. **La insignia no sirve aquí**: hay que leer el `LICENSE`, y el resultado (LGPL) es el que permite enlazar desde fuera. |
-> | Twenty | [twentyhq/twenty](https://github.com/twentyhq/twenty) | 🔴 **NOASSERTION** (AGPL-3.0 + términos propios en pases previos) | 62.374 | 2026-12-18 | CRM moderno. **Copyleft de red**: integrar por API, nunca forkear. |
-> | ERPNext | [frappe/erpnext](https://github.com/frappe/erpnext) | **GPL-3.0** | 42.245 | 2026-12-18 | ERP completo, **origen APAC (Frappe, Mumbai)**. |
-> | Frappe Framework | [frappe/frappe](https://github.com/frappe/frappe) | ✅ **MIT** | 11.264 | 2026-12-18 | 🥇 **La capa permisiva bajo ERPNext: aquí es donde se construye y la licencia MIT viaja con el código.** |
-> | Dolibarr | [Dolibarr/dolibarr](https://github.com/Dolibarr/dolibarr) | **GPL-3.0** | 7.987 | 2026-12-18 | ERP+CRM de mediana y pequeña. El más rápido de levantar para un piloto. |
-> | Frappe CRM | [frappe/crm](https://github.com/frappe/crm) | **AGPL-3.0** | 4.147 | 2026-12-18 | CRM sobre Frappe. Copyleft de red, pero **el framework de debajo es MIT**. |
-> | EspoCRM | [espocrm/espocrm](https://github.com/espocrm/espocrm) | **AGPL-3.0** | 3.736 | 2026-12-17 | CRM con API REST limpia. |
-> | Apache OFBiz | [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | ✅ **Apache-2.0** | 1.186 | 2026-12-17 | 🥇 **La respuesta cuando el departamento jurídico del cliente rechaza el copyleft de plano.** Menos estrellas, única suite ERP+CRM+SCM enteramente permisiva. |
-> | CiviCRM | [civicrm/civicrm-core](https://github.com/civicrm/civicrm-core) | **AGPL-3.0** | 801 | 2026-12-18 | CRM de sector social / asociativo. |
-> | iDempiere | [idempiere/idempiere](https://github.com/idempiere/idempiere) | 🔴 **NOASSERTION** (familia GPL/Mozilla; leer el fichero) | 685 | 2026-12-16 | Suite ERP/CRM/MFG/SCM/POS Java. |
-> | Apache Superset | [apache/superset](https://github.com/apache/superset) | ✅ **Apache-2.0** | 76.010 | 2026-12-18 | La capa de lectura permisiva que se pone **encima** de cualquiera de las de arriba. |
-> | Metabase | [metabase/metabase](https://github.com/metabase/metabase) | 🔴 **NOASSERTION** (open-core: AGPL + licencia comercial) | 50.991 | 2026-12-18 | Alternativa a Superset, **pero no es permisiva**: si el cliente necesita permisivo, Superset. |
->
-> 🥇🥇 **LA REGLA, AHORA CON TRES ESTADOS Y NO DOS.** No es *«base copyleft / agente permisivo»*: es
-> **base copyleft, base de licencia ilegible-por-insignia, y agente permisivo**. **4 de las 12
-> plataformas de arriba (33 %) devuelven `NOASSERTION`**, y entre ellas están **las dos más grandes de
-> su categoría** (Odoo y Twenty). 🔧 **Consecuencia práctica en una propuesta: el trabajo de
-> licenciamiento no es consultar una columna, es abrir cuatro ficheros.** Y las dos salidas
-> permisivas limpias siguen siendo las mismas: **Apache OFBiz** abajo y **Frappe Framework** como capa
-> de construcción.
->
-> ✅ **Nada de lo anterior cambia la arquitectura recomendada**: plataforma base **sin forkear**, en el
-> despliegue del cliente, expuesta como herramientas por MCP; el código de Globant en repo aparte
-> MIT/Apache. La novedad es sólo **cuánto cuesta averiguar la licencia de la base**.
-
-> Real, running platforms a client already recognises, that can be customised with an
-> agentic layer on top. The model: **start from something that already works, add agents
-> above it** — never greenfield a back office.
->
-> All rows verified against the GitHub API on 2026-11-20. Licenses shown are the *real*
-> ones, read from each repo's `LICENSE` file where GitHub reported `NOASSERTION`.
->
-> **Read the license column before scoping.** In enterprise the base platforms are mostly
-> copyleft (GPL/AGPL/LGPL) while the agent layer is permissive. That asymmetry is the
-> single most important commercial fact in this file: Globant's IP belongs in the agent
-> layer, integrating over a documented API, not in a fork of the base platform.
->
-> **Second pass, 2026-11-20 (later same day):** process orchestration / BPM and ITSM &
-> service-desk sections added, Dolibarr added to ERP, and Camunda's licence read in full —
-> it is **not** open source, which matters because it now sells itself as an "Agentic
-> Orchestration Platform" and will come up in exactly these conversations.
->
-> **Third pass, 2026-11-20 (later still):** collaboration front-door and document/contract
-> sections added. Mattermost's licence read in full — it is the most intricate in this KB and
-> is routinely described simply as "open source", which is not wrong but is not usable without
-> the detail below.
 
 ## ERP & business suites
 

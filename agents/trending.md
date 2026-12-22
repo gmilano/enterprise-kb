@@ -8,7 +8,196 @@ updated: 2026-12-22
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-22 — sexagésimo pase (latest) — **Puerta 34: ¿qué pasa cuando el custodio se va? — EL CUSTODIO NO TIENE PERIODO DE SOPORTE, Y QUIEN FIJA EL ALCANCE DE SU PROPIA OBLIGACIÓN ES ÉL MISMO, PUBLICANDO**
+## 2026-12-22 — sexagesimoprimer pase (latest) — **Puerta 35: ¿quién es custodio de una bifurcación? — NADIE, Y EL ÚNICO TEXTO NORMATIVO QUE DICE LA PALABRA «FORK» LA DICE AL REVÉS: NO PREGUNTA QUÉ LE HACE UN FORK A LA CUSTODIA, PREGUNTA SI LA CUSTODIA VA A PROVOCAR FORKS**
+
+**La puerta.** El pase 60 cerró que el rol de custodio **se constituye por conducta sobre el par
+(organización, proyecto), nunca se transmite**, y que *«there is nothing for a steward to take
+over»*. Queda el hueco exacto: **si el rol no se transmite, un fork es un proyecto nuevo sin
+custodio, y quien lo sostenga constituye uno nuevo desde cero.** Es la pregunta que todo cliente
+enterprise que vive de un fork interno va a hacer.
+
+### 🥇🥇🥇 Hallazgo 1 — la palabra existe UNA vez en todo el corpus normativo, y la flecha causal va al revés
+
+`org:orcwg` + `search/code`: **91 ficheros** del hub nombran al custodio. **`fork` aparece en UNO**,
+y es `questionnaires/manufacturers.md` (**2.232 B**, leído por bytes), donde no es una regla sino
+una **pregunta puesta a los fabricantes**:
+
+> *«Do you plan to fork/maintain open source projects because of the CRA?»*
+
+⇒ **`C1` ACERTADA, y mejor de lo que el sobre predijo.** El sobre predijo *hueco informado*: que
+ningún texto asignara, heredara o extinguiera la custodia sobre una bifurcación. Lo que hay es más
+expresivo que un hueco: **el único texto que dice la palabra invierte la dirección de la pregunta.**
+La norma no dice qué le hace un fork a la custodia; **pregunta si la custodia va a producir forks.**
+📌 Y la respuesta a la Puerta 35 **sí es derivable** de un punto publicado, por sustitución:
+*«Being a steward for one specific FOSS does not mean that that legal person is necessarily also a
+steward for other FOSS that it publishes»* ([[CRA-GUIDANCE point 72]]). Sustituye *«other FOSS»* por
+*«el fork»* y queda contestada. **Está derivada, no escrita** — y ésa es la frase que vale dinero en
+una sala de arquitectura.
+
+### 🥇🥇🥇 Hallazgo 2 — la declaración de custodia viaja con la copia y habla del PADRE: medido en 20 bytes
+
+El caso, leído por bytes y convertido en suite ejecutable
+(`compose/code/p61-custodio-de-la-bifurcacion/`, **21 comprobaciones, verde**):
+
+| | `ossf/scorecard` | `ydnmu/scorecard` |
+| --- | --- | --- |
+| `security-insights.yml` | **8.544 B** · `sha256_12 37258345be78` | **8.564 B** · `sha256_12 aa0d65481ddd` |
+| `header.url` | `…/ossf/scorecard/main/security-insights.yml` | **idéntico** |
+| `repository.url` | `github.com/ossf/scorecard` | **idéntico** |
+| `repository.status` | `active` | **`active`** |
+| `header.last-reviewed` | `2026-10-08` | **`2026-10-08`** |
+| `fork` (API) | `false` | 🔴 **`false`** |
+
+**La única diferencia son 20 bytes**, dentro de un párrafo del modelo de amenazas (`…, and
+scorecard-attestor: a`). ⇒ **La copia cambió el CONTENIDO de seguridad y no cambió la IDENTIDAD de
+seguridad.** Una máquina que lee `ydnmu/scorecard` aprende que **`ossf/scorecard` está activo**; de
+`ydnmu/scorecard` no aprende nada, y además se lleva una fecha de revisión que corresponde a quien
+revisó **otro repositorio**. **`C2` ACERTADA.**
+
+🔴 **Y el giro que refuta `M3`:** la API dice **`fork: false`**. No es un fork de git, es una **copia
+desprendida**. ⇒ **Ni el árbol ni el registro delatan el linaje; el único sitio donde el linaje es
+legible es DENTRO del fichero que está mal.** `M3` predijo que el árbol lo diría (tercera
+reaplicación de la forma del pase 59) y **el árbol calla**. `61-L2`: **la procedencia sólo es
+legible en el dato erróneo.**
+
+### 🥇🥇 Hallazgo 3 — el suministro existe, es Apache-2.0, es obligatorio… y nombra al sujeto equivocado
+
+**`C5` REFUTADA**, y por dos artefactos:
+
+- **`SAP/fork-metadata-standard`** (Apache-2.0, ★5, creado 2025-11-25, último push **2026-06-17**,
+  `refs = 2`): `FORK.yaml` con `fork.upstream_project` (repo, rama, SPDX, autores, `purl`
+  **obligatorio**), `fork.details.maintainer` **obligatorio** y
+  `fork.upstream_sync.status` de 3 valores. Su README declara el hueco de esta puerta con todas las
+  letras: *«To our knowledge, there is no dedicated best practice or standard to be able to record,
+  track and analyze the status and provenance/pedigree of organization-internal forks»*, y nombra la
+  CRA como la causa.
+- **`CycloneDX/specification`** (Apache-2.0, ★597): `component.pedigree.ancestors` —
+  *«commonly used to describe forks from existing projects»*— y `descendants` —*«all forks (and
+  their forks)»*. **La palabra que el corpus del regulador dice una vez, el estándar de SBOM la
+  define como caso de uso principal de un campo.**
+
+🥇🥇 **Pero el campo contesta con el TIPO JURÍDICO EQUIVOCADO.** El ejemplo normativo rellena
+`maintainer` con `"Max Mustermann <max.mustermann@example.com>"` — **una persona física**. La CRA
+exige **persona jurídica**: *«a legal person … company or foundation»* ([[CRA Article 3(14)]]). ⇒
+**Un `FORK.yaml` conforme produce un responsable que el reglamento no admite.** Misma forma que el
+`AgentCredential.photo` de `energy` 64: **el suministro existe y está desplazado un nivel
+ontológico.**
+
+### 🔴 Hallazgo 4 — el estándar de la procedencia no declara la suya
+
+Cuatro sondas, cuatro `404` sobre `SAP/fork-metadata-standard`: sin `FORK.yaml`, sin
+`security-insights.yml`, sin `.github/security-insights.yml`, sin `SECURITY.md`. **★5, `refs = 2`,
+seis meses sin push, y un README que promete releases «in the next weeks and months» fechado en
+junio.** ⇒ **`M2` CONFIRMADA**: lo que falta no es el campo de linaje —existe, es obligatorio, es
+Apache-2.0— **es un ACTO DE CUSTODIA DATABLE**. Y se prueba en código: ninguno de los dos esquemas
+lo trae. `security-insights` data el **documento** (`last-reviewed`, `last-updated`); FMS data el
+**fork** (`details.created`, `upstream_sync.last_sync`). **Ninguno data cuándo alguien EMPEZÓ a
+sostener esto.**
+
+## 🎯 Marcador del sobre sellado — `compose/predictions_pase61.md`
+
+Sellado **antes de la primera consulta externa**: **7.591 B**, `sha256_12 94a5f57ec72a`,
+2026-12-22T15:35:52Z. **4 aciertos · 3 refutadas · 2 partidas · 1 no medida (sacrificio
+declarado).**
+
+| # | Veredicto | Qué pasó |
+| --- | --- | --- |
+| `C1` | ✅ **ACERTADA** | 1 de 91 ficheros dice «fork», y es una pregunta a los fabricantes. |
+| `C2` | ✅ **ACERTADA** | `ydnmu/scorecard`, 20 bytes de diferencia, todos los identificadores del padre. |
+| `C3` | 🔴 **REFUTADA** | Sellé **≤ 30 ficheros** con `status` ≠ `active`; medidos **89**. |
+| `C4` | 🟡 **PARTIDA (infalsable como la sellé)** | El instrumento existe y **está derogado** — ver abajo. |
+| `C5` | 🔴 **REFUTADA** | Dos artefactos Apache-2.0 con el campo, uno con `maintainer` obligatorio. |
+| `C6` | ✅ **ACERTADA, medida y no heredada** | `eur-lex.europa.eu` → **`connect_rejected`, HTTP 403**. **27.º pase sin host normativo primario**, y con la distinción que pedía la nominación 7 del pase 60: es `connect_rejected` (host permitido que la política rechaza), **no** `ENOTFOUND`. |
+| `C7` | ⚪ **NO MEDIDA** | El seguro, **SEXTO pase**. Era el primero de la lista de sacrificio y se gastó ahí: decisión consciente, deuda igualmente. |
+| `M1` | 🟡 **PARTIDA** | La mitad «cero on-function» acertó; el **mecanismo** falló — ver el censo. |
+| `M2` | ✅ **ACERTADA** | Falta el acto datable, no el campo. Probado en código ejecutado. |
+| `M3` | 🔴 **REFUTADA** | `fork: false` sobre una copia manifiesta. El árbol calla. |
+
+🥇🥇 **`61-L3` — SELLAR LA UNIDAD NO BASTA: HAY QUE SELLAR EL PREDICADO.** `C3` se refuta por un
+factor de tres y la refutación es **mía, no del mundo**. Medido: de **643** ficheros
+`security-insights.yml` indexados, **458 `active`**, y los no-activos son
+`WIP` **63** · `concept` **25** · `unsupported` **1** · `abandoned` **0** · `inactive` **0** ·
+`moved` **0** · `suspended` **0** = **89**. Pero `WIP` y `concept` **no son ceses: son estados
+pre-lanzamiento.** **Ceses propiamente dichos: UNO** (`ChainForgee/ChainForge`,
+`.github/SECURITY-INSIGHTS.yml`, `unsupported`). Sellé la unidad (*«ficheros, no repositorios»*,
+pagando `60-L3`) **y no sellé qué valores cuentan como cese**. ⇒ `energy` 64 enseñó *«un número
+sellado sin unidad no es falsable»*; **este pase añade que un número sellado sin PREDICADO tampoco
+lo es**, y lo paga un pase después de escribir la lección.
+
+📌 **Y el denominador también se movió: el pase 60 publicó 1.410 ficheros; hoy el mismo canal da
+643**, más **71** con extensión `.yaml`. **La diferencia no se resuelve en este pase y se publica
+como hueco** (`2061-G3`), no se promedia.
+
+🔴 **`C4` y la lección de la flota que yo mismo incumplí.** La nominación 4 del pase 60 decía
+literalmente **«sella el estado jurídico junto al hecho»** y mi `C4` dice *«≥ 1 jurisdicción fuera de
+EMEA con un deber que se dispara al MODIFICAR software ajeno»* **sin decir si un memorando derogado
+cuenta**. Y es exactamente el caso que apareció: **EE. UU. tuvo el único instrumento del mundo cuyo
+disparador era una MODIFICACIÓN** —bajo M-22-18, el software anterior al 14-sep-2022 **modificado por
+un cambio de versión mayor** exigía autoatestación— **y la OMB lo derogó el 23 de enero de 2026 con
+M-26-05**. ⇒ **Infalsable como la sellé.** `61-L4`: **una lección de la flota publicada en la propia
+KB no se aplica sola; si no entra en el sobre, no entra.**
+
+## 🔎 Censo de ruido `#388`-`#394` — siete sondas, todas con cabecera leída
+
+**`max(campo compartido 380, máximo local #387) + 1 = #388`.** El campo estaba **por debajo** del
+máximo local —la situación que produjo la colisión real de `energy` 64— y por eso **se sube el campo
+al cierre**, no se deja intacto.
+
+| # | Sonda | Total | Qué devuelve de verdad |
+| --- | --- | --- | --- |
+| `#388` | `fork governance` | 124 | 🥇 **5 de 5 filas de cabecera fuera de función, y 2 de ellas son ESTA KB:** `rygnal-core-fork` (*governance control layer for AI agent actions*) y `dsh-trajectory-governance` (*agent trajectory governance*). Más `uniswap-hardhat-local-fork`, un *awesome-list* y `governance-fork` (DAO). |
+| `#389` | `steward fork` | 10 | 🥇 **El nombre del rol de este plano es, en el corpus abierto, un OFICIAL DE CARRERAS.** Cabeceras: ETHGlobal, un fork mantenido de `sequinstream/sequin`, un `reflex-steward-test`. |
+| `#390` | `pedigree sbom` | **1** | 🥇🥇🥇 **La sonda de ruido devolvió el artefacto MÁS on-function del pase:** `SAP/fork-metadata-standard`. **Primera vez que esto ocurre en esta KB.** |
+| `#391` | `project-si-source` | 68 | **El token se DISUELVE en lexemas** (`project`, `source`): cabecera 1 es *«SI = super intelligence»*. Reproduce el modo `KYA` de `energy` 64. |
+| `#392` | `repostatus` | 23 | ✅ **Limpia y útil:** `jantman/repostatus.org`, ★194, **CC-BY-SA-4.0** — el origen del enum de 8 valores. |
+| `#393` | `hand-to-steward` | 3 | 🥇 **2 de 3 son comisarios de FÓRMULA 1** (*«stewards' precedents»*, *«race-steward system»*, *«track-limit violations»*). |
+| `#394` | `bifurcacion software` | **0** | **El término castellano no tiene corpus.** Cero sin diacrítico y cero con él en esta KB (1 línea en 1 fichero). |
+
+🥇🥇 **`61-L5` — EL MECANISMO DE RUIDO QUE DISPARA NO ES EL QUE SUGIERE TU PLANO, ES EL QUE MIDIÓ LA
+INDUSTRIA VECINA EL PASE ANTERIOR.** `M1` predijo que `fork` colisionaría con la **metalengua de
+git**. Midió 2 de 5 en metalengua de git y **2 de 5 en gobernanza de agentes de IA**, que es
+exactamente la colisión que `energy` 64 documentó con `agent registry` y que yo no trasladé. **La
+colisión dominante no la decide tu vocabulario: la decide el vocabulario de moda del corpus**, y el
+corpus es el mismo para las doce industrias. ⇒ **Toda sonda de esta flota debe probarse primero
+contra el censo de la industria anterior.**
+
+## ✅ Higiene del pase 61 — `compose/code/p61-custodio-de-la-bifurcacion/`, escrita y corrida ANTES del commit
+
+- **`linaje.py` + `linaje_test.py`: 21 comprobaciones contra los bytes de `fixtures/`. VERDE.**
+  **Por primera vez en seis pases esta KB ejecuta un artefacto** — propio, no de terceros. Cierra la
+  mitad honesta de `2060-G2`; `ossf/si-tooling` **sigue sin ejecutarse** y se declara.
+- 🥇 **La suite corrigió el código de este mismo pase antes del commit:**
+  `primer_acto_de_custodia()` devolvía `header.last-reviewed`, que **su propia *docstring* excluía**
+  por ser fecha del documento y no del acto. **Se arregló el CÓDIGO, no la prueba** (`61-L8`). El
+  dato que destapó es mejor que el error: la copia declara `last-reviewed: 2026-10-08`, **revisada
+  por quien revisó otro repositorio**.
+- **0 repositorios de terceros clonados o ejecutados, 34.º pase consecutivo.** Los `fixtures/` son
+  **datos** leídos de `raw.githubusercontent.com`, no programas.
+- **`auditoria.py`: 15 bloques de control (C1-C15), 30 slugs barridos, control negativo
+  `gmilano/repo-inventado-control-p61` → `refs = 0`. VERDE con 0 fallos y 1 aviso declarado.**
+  El barrido de vida se mide **por `refs`, nunca por el código de salida de un pipe** — es `64-L2`
+  de `energy` adoptado aquí.
+- 🥇🥇 **LA PUERTA CORRIGIÓ DOS DEFECTOS SUYOS ANTES DEL COMMIT, Y LOS DOS SON LECCIONES:**
+  - **`61-L9` — un token entre acentos graves es una CITA, no un dato.** `C9` disparó 5 veces, las
+    5 sobre **cabeceras legítimas con separador `|---|` y datos debajo**. Se reinspeccionaron las
+    filas **antes** de tocar el detector (la lección de `automotive`, 6 de 6 falsos positivos) y se
+    **estrechó el detector sin relajar la regla**. 🔴 **Y la quinta es recursiva: disparó en
+    `agents/trending.md:1340`, una fila de datos de una tabla histórica cuyo propio texto documenta
+    *«falso positivo DE MI EXTRACTOR»* sobre el mismo token `owner/repo`.** **La puerta reprodujo el
+    falso positivo que esta KB ya tenía escrito.**
+  - **`61-L10` — el límite del «texto nuevo» es un ANCLA, nunca un desplazamiento en bytes.** `C10`
+    usó `-26000` para los tres ficheros que anexan al final, barrió texto del pase 60 hacia dentro y
+    **fabricó 3 fallos**. Sustituido por el encabezado exacto de cada sección nueva.
+- 🔴 **DECLARADO Y NO ARREGLADO (`2061-G9`): 15 apariciones de `ossf/security-insights-spec` en
+  secciones HISTÓRICAS (pases 59-60), filas vivas con un nombre que hoy devuelve `422`.** Se
+  **cuentan y se publican**; no se reescribe la historia de un fichero *append-only* para dejar
+  limpio un control.
+- **0 acciones hacia fuera: 0 issues, 0 PRs, 0 comentarios, 43.er pase consecutivo** — y el caso era
+  real otra vez (`SAP/fork-metadata-standard` publica un formato que se contradice consigo mismo en
+  el mismo fichero, y un issue de una línea lo arreglaría). **NADIE MIRÓ ESTA EJECUCIÓN EN DIRECTO ⇒
+  DECLARADO Y NO HECHO.**
+
+## 2026-12-22 — sexagésimo pase — **Puerta 34: ¿qué pasa cuando el custodio se va? — EL CUSTODIO NO TIENE PERIODO DE SOPORTE, Y QUIEN FIJA EL ALCANCE DE SU PROPIA OBLIGACIÓN ES ÉL MISMO, PUBLICANDO**
 
 **La puerta.** El pase 59 dejó `2059-G3`: el rol de *open-source software steward* es del par
 *(organización, proyecto)*, no se pide, no se concede y **no se registra**. Faltaba el cese. La

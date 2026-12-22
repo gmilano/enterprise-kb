@@ -5236,3 +5236,73 @@ un dato que no existe**, exactamente igual que la columna *«rol: custodio»* qu
 La unidad mínima sobre la que se puede escribir un rol, una fecha y una obligación es la terna
 **(organización, proyecto, versión)** — y ése es el esquema de datos con el que hay que entrar al
 cliente, porque cualquier cosa más gruesa produce respuestas falsas con apariencia de inventario.
+
+## 34. El rol que una bifurcación asigna no es el del custodio: es el del fabricante
+
+La pregunta que los equipos hacen —*«si bifurco, ¿me vuelvo custodio del fork?»*— **tiene la
+respuesta menos interesante de las dos posibles: no, y además da igual.** El rol de custodio se
+constituye por conducta sobre el par *(organización, proyecto)* y **no se transmite**, así que un
+fork arranca en conducta-cero y **nadie lo custodia** hasta que alguien lo sostenga. Pero el custodio
+**no puede ser multado** ([[CRA Article 64(10)(b)]]), de modo que su ausencia no cuesta dinero.
+
+Lo que sí cuesta es el otro rol. La guía dice que quien publica una versión comunitaria y vende una
+monetizada *«is deemed a steward to the free (or community) version, and a manufacturer to the
+monetised version»* ([[CRA-GUIDANCE point 76]], [[CRA-GUIDANCE point 53]]). **Bifurcar una
+plataforma base y meterla en un producto que se cobra es exactamente ese caso**, y mueve al cliente
+al lado **con** multa: obligaciones de fabricante ([[CRA Article 13]]), SBOM incluido y
+**componentes incluidos** ([[CRA Article 13(5)]], [[CRA Article 13(8)]]).
+
+⇒ **La conversación útil con un cliente no es «¿quién custodia tu fork?» sino «¿tu fork te convirtió
+en fabricante?»** — y la respuesta se calcula con dos datos que el cliente ya tiene: si lo monetiza y
+en qué mercado lo pone.
+
+## 35. El canal que mediría la custodia no ve bifurcaciones, así que el censo es de NO-bifurcaciones
+
+Medido el 2026-12-22 con control positivo y en tres canales dentro del mismo minuto:
+`repo:ossf/scorecard filename:LICENSE` → **13 ficheros**; el mismo query sobre el fork
+`laurentsimon/scorecard` → **0**; el fichero, leído por bytes en `raw.githubusercontent.com` →
+**`200`, 11.355 bytes**; el repositorio, por `git ls-remote` → **268 refs**. **`search/code` no
+indexa forks.**
+
+La consecuencia es estructural, no anecdótica. `ossf/scorecard` tiene **834 forks** y el censo de
+ficheros `security-insights.yml` **no ve ninguno**: los **643** ficheros indexados son un **censo de
+no-bifurcaciones por construcción**. ⇒ **Cualquier cifra publicada sobre «cuántos proyectos declaran
+su estado» excluye, sin decirlo, a toda la población sobre la que se pregunta.**
+
+📌 Y el detalle que lo vuelve peor: la única copia que el canal **sí** vio reporta `fork: false` —
+es una **copia desprendida**. **El canal sólo ve las copias que han roto la relación de fork**, que
+son precisamente las que ningún auditor puede rastrear hacia atrás.
+
+## 36. La declaración de procedencia viaja con la copia y habla del padre
+
+`ossf/scorecard` → `security-insights.yml`, **8.544 B**. `ydnmu/scorecard` → **8.564 B**. **Única
+diferencia: 20 bytes**, dentro de un párrafo del modelo de amenazas. `header.url`,
+`repository.url`, `repository.status` (`active`) y `header.last-reviewed` (`2026-10-08`) son
+**idénticos**: todos nombran al padre.
+
+⇒ **Una máquina que lee la copia aprende que el padre está activo y no aprende nada de la copia** —
+y se lleva además una fecha de revisión que corresponde a quien revisó otro repositorio. **La copia
+cambió el contenido de seguridad y no cambió la identidad de seguridad.**
+
+El mecanismo está en el esquema, no en el descuido: `header.url` se define como *«the canonical URL
+where this file is published … it lets readers find the latest version of the file when they hold an
+outdated copy»*, y `header.project-si-source` hace que un fichero **herede** la información de
+proyecto de un padre, prohibiéndole entonces llevar la suya (`project?: _|_`). **La única herencia
+que el esquema modela es deliberada y centrípeta (muchos repos → un proyecto); una bifurcación es
+accidental y centrífuga (un proyecto → muchos), y para eso no hay campo.**
+
+## 37. `NOASSERTION` no es un defecto: son tres hechos distintos vestidos con una etiqueta
+
+Siete filas leídas por bytes en un solo pase, y la insignia falla por **tres causas que exigen tres
+reacciones opuestas**: (1) **excedente alrededor del texto canónico** —`odoo/odoo`, 43.529 B, es
+LGPL-3.0 con prólogo propio; `orcwg/cra-hub`, 13.277 B, es CC-BY-4.0— ⇒ **corregir la fila**;
+(2) **partición declarada en prosa** —`BerriAI/litellm`, 1.435 B, *«Portions of this software are
+licensed as follows»*; `ossf/security-insights`, 789 B, *Community Specification License 1.0* para la
+especificación y **MIT** para el código— ⇒ 🥇 **aquí el `NOASSERTION` es CORRECTO**, porque **ningún
+valor SPDX único puede expresarlo**; (3) **no es una licencia abierta** —`nocobase/nocobase`,
+8.592 B, *«NocoBase License Agreement»*— ⇒ **sacar la fila de la categoría**.
+
+⇒ La regla del pase 58 (*bytes, no insignia*) **se mantiene y se afina**: lo que hay que leer no es
+«la licencia real» sino **cuál de las tres causas aplica**, porque dos de ellas no son errores del
+índice y la tercera es la única que cuesta dinero. **Y la dirección del error se invierte**: en el
+resto de esta KB el fallo siempre **sub-reporta**; la causa 3 **sobre-reporta apertura**.
