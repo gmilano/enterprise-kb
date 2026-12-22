@@ -5395,3 +5395,51 @@ un piso por debajo—. La sonda que lo resuelve en una llamada es
 **So what:** todo inventario automatizado que lea ficheros de un repositorio ajeno —SBOM,
 cumplimiento, due diligence del art. 13— está produciendo **falsos ausentes** si adivina la rama.
 Y un falso ausente en una due diligence **se parece exactamente a un incumplimiento del proveedor**.
+
+## 44. El primer deber que mueve un artefacto y deliberadamente no mueve la moneda
+
+El art. 13(6) del CRA obliga al fabricante a entregar el arreglo al mantenedor del componente. **No
+existe, en ninguna de las cuatro regiones, instrumento vinculante que diga quién financia ese
+trabajo** (medido: 0 de 4). La asimetría es de diseño y tiene tres piezas: el **fabricante** tiene
+dinero y sanción pero ningún deber de pagar al de arriba; el **steward** tiene deberes de reporte
+desde el **11-12-2027** (art. 24(3)) y **ninguna sanción**; el **mantenedor no comercial** no tiene
+deber alguno **ni obligación de aceptar el parche, integrarlo o seguir existiendo**.
+
+Los cuatro presupuestos públicos que sí existen apuntan a otro sitio, y eso es lo que convierte el
+hueco en estructural y no en provisional: **NSF 15 M USD a investigación** (cierre 28-04-2026),
+**Japón 10.000 M¥ a sistemas gubernamentales** (06-11-2026), **Brasil a preferencia en compra**
+(PL 2110/23), **Alemania a agencias** (Sovereign Tech). ⇒ Para una propuesta: **el cliente paga el
+arreglo de su bolsillo en las cuatro jurisdicciones y en una está además obligado a regalarlo.**
+Fuentes secundarias de despacho; articulado primario no leído (`2064-G2`).
+
+## 45. La familia de licencia es propiedad del VERBO, no de la capa
+
+El pase 64 de `energy` midió que la familia de licencia es propiedad de la **capa** (sustrato
+Apache/MPL, capa de agente MIT). En el plano del dinero esa regla se afina un piso más arriba:
+**sigue al verbo**. Medido en 7 repositorios on-function: todo lo que **MIDE** es permisivo
+(`ossf/criticality_score` Apache-2.0 ★1.503, `ossf/scorecard` Apache-2.0 ★5.957,
+`opensource-observer/oss-funding` Apache-2.0 ★21), lo que **VALIDA** es MIT
+(`funding-manifest/go-funding-json` ★14) y **las dos únicas cosas que PAGAN son copyleft fuerte**
+(`drips-network/app` **GPL-3.0** ★54, `ecosyste-ms/funds` **AGPL-3.0** ★11, 34.523 B leídos).
+
+Las cinco filas empaquetables suman **1.574 ★**; las dos que no lo son suman **65 ★**. ⇒ **el
+ecosistema construyó el termómetro y dejó la caldera bajo la licencia que un producto cerrado no
+puede aceptar.** Consecuencia de arquitectura: un agente que diga *«este componente es crítico»* es
+embebible; uno que diga *«y aquí está el dinero»* hay que consumirlo **como servicio externo**, nunca
+enlazarlo.
+
+## 46. El tercer estado: «vacío» y «no medido» comparten símbolo, y por eso los censos mienten en las dos direcciones
+
+Tres pases consecutivos han medido el mismo defecto con tres herramientas distintas. `search/code`
+**cuenta coincidencias y no ficheros** ⇒ fabricó una **presencia** (192 «resultados» en un único
+fixture, pase 63). `rc=$?` leído **después de una tubería a `wc -l`** ⇒ fabricó un **éxito** (pase 64
+de `energy`, donde el control inventado daba 0). `curl` devuelve **`000`** tanto si el host no sirve
+el fichero como si el proxy rechazó la conexión ⇒ fabricó una **ausencia** (este pase: 15 de 20
+dominios de `security.txt` nunca se alcanzaron, y la lectura bruta «1 de 10» habría invertido el
+signo — el denominador honesto era 2, y la tasa entre alcanzados, 100 %).
+
+**La causa común no es la herramienta: es que el discriminador de «vacío» y el de «no medido» son el
+mismo símbolo.** La corrección no es mirar mejor el número, es exigir que **toda sonda devuelva un
+tercer estado explícito** (`UNREACHABLE`) distinto de `0`. Corolario para el sobre de predicciones:
+**dos predicciones que comparten canal comparten modo de fallo**, así que una meta-predicción sobre
+el *signo* de sus errores no puede ver el fallo que de verdad las mata (`E64-L4`).

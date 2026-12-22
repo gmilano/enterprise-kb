@@ -8,7 +8,47 @@ updated: 2026-12-22
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-22 — sexagesimotercer pase (latest) — **Puerta 37: ¿a quién se le avisa de la vulnerabilidad del componente que vendorizaste? — EL CAMPO PARA CONTESTARLO ESTABA EN CYCLONEDX DESDE EL PRINCIPIO, EL PASE 62 MIRÓ AL ELEMENTO DE AL LADO, Y «MANTENEDOR» NO EXISTE EN EL ESQUEMA MÁS QUE COMO RECEPTOR DE AVISOS**
+## 2026-12-22 — sexagesimocuarto pase (latest) — **Puerta 38: ¿quién paga el arreglo upstream? — NADIE, Y LA CLASE QUE SABRÍA COBRARLO EXISTE Y ES COPYLEFT FUERTE: la licencia sigue al VERBO, no a la capa, y por eso Globant puede empaquetar el termómetro y no la caldera**
+
+**Lo que se buscó y lo que salió.** La Puerta 38 era la nominación nº 1 del pase 63: el art. 13(6)
+del CRA obliga al fabricante a pasar el arreglo al mantenedor **y no dice quién lo financia**. Se
+midió el plano entero, por verbo.
+
+- 🥇🥇🥇 **`P4` REFUTADA POR EXACTAMENTE DOS, Y LAS DOS SON INALCANZABLES.** Se selló que **cero**
+  repositorios on-function sabrían **emitir** una afirmación de coste. Son dos:
+  [`drips-network/app`](https://github.com/drips-network/app) (★54, **GPL-3.0**) y
+  [`ecosyste-ms/funds`](https://github.com/ecosyste-ms/funds) (★11, **AGPL-3.0**, 34.523 B leídos).
+  **Las dos reparten dinero de verdad y las dos son copyleft fuerte.** Mientras tanto, todo lo que
+  **mide** es permisivo: `ossf/criticality_score` (★1.503, Apache-2.0), `ossf/scorecard` (★5.957,
+  Apache-2.0), `opensource-observer/oss-funding` (★21, Apache-2.0). ⇒ **`E64-L1`: la familia de
+  licencia es propiedad del VERBO, no de la capa.** Afina el hallazgo 4 del pase 64 de `energy` un
+  piso más arriba: no es que el consorcio escriba la credencial y el autor único el agente; es que
+  **medir se regala y pagar se protege.**
+- 🥇🥇 **El plano sólo es visible por su token MÁS ESPECÍFICO.** De ocho sondas de ruido, **`funding
+  manifest` es la más pequeña (27 resultados en total) y la ÚNICA cuyas filas de cabecera están
+  on-function**: `funding-manifest/dir` (★36, AGPL-3.0) y `funding-manifest/go-funding-json` (★14,
+  **MIT** — la única pieza permisiva del lado del dinero, y sólo porque valida sintaxis). Todos los
+  tokens genéricos aterrizan en otro dominio. ⇒ **`E64-L2`: en un plano con oferta diminuta, el
+  recall de un token genérico no es bajo — es CERO, y el token raro es el único canal.**
+- 🔴 **`steward` es la peor colisión de registro medida aquí, porque es el término del propio CRA.**
+  4.407 resultados; la fila 1 es [`scala-steward-org/scala-steward`](https://github.com/scala-steward-org/scala-steward)
+  (★1.201, Apache-2.0), **un bot que actualiza dependencias**. No es un homógrafo lejano: **actúa
+  sobre el mismo objeto (las dependencias) que el plano jurídico regula**, así que el lector cree
+  estar en el sitio correcto. Es la misma especie que el `attestation` de `energy` y confirma
+  `64-L6`: **el riesgo sube cuando el dominio del plano se solapa con el metalenguaje del
+  instrumento.**
+- 🔴 **`P7` SE PARTE, y es la PRIMERA vez que la flota mide un `NOASSERTION` CORRECTO.** Llevaba 5
+  de 5 pases infra-reportando. Hoy: `ossf/s2c2f` infra-reporta (bytes ⇒ **CSL-1.0 + MIT**) ✅, pero
+  **`langgenius/dify` (★163.550) tiene un `LICENSE` de 1.801 B cuya primera línea es `# Open Source
+  License` y que NO es una licencia estándar** — es la *Dify Open Source License*. **La API acertó.**
+  Y `securitytxt/security-txt` (★1.892) tiene 270 B que son **un puntero a los términos IPR del
+  IETF**, tampoco asertables. ⇒ **la dirección NO es 6 de 6. `NOASSERTION` tiene dos causas
+  distintas —excedente alrededor del texto canónico, y ausencia real de concesión— y tratarlas
+  igual fabrica licencias.**
+- 🔴 **Y hay un CUARTO estado:** `camunda/camunda` **no trae objeto de licencia en absoluto**, ni
+  siquiera `NOASSERTION`. El README lo resuelve: **Camunda License 1.0 + Apache-2.0 por partes**.
+
+## 2026-12-22 — sexagesimotercer pase — **Puerta 37: ¿a quién se le avisa de la vulnerabilidad del componente que vendorizaste? — EL CAMPO PARA CONTESTARLO ESTABA EN CYCLONEDX DESDE EL PRINCIPIO, EL PASE 62 MIRÓ AL ELEMENTO DE AL LADO, Y «MANTENEDOR» NO EXISTE EN EL ESQUEMA MÁS QUE COMO RECEPTOR DE AVISOS**
 
 **La puerta.** Las 36 puertas anteriores tenían por destinatario **al cliente o al regulador**. Ésta
 es **la primera cuyo destinatario es el UPSTREAM**: el CRA obliga al fabricante que integra software

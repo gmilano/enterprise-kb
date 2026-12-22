@@ -7138,3 +7138,95 @@ hallazgo se publica hacia abajo en **OpenVEX**.
 🔴 **Lo que NO hay que usar:** [l3montree-dev/devguard](https://github.com/l3montree-dev/devguard)
 (★251) parece el encaje perfecto y es **AGPL-3.0** leída por bytes (DEP5, 34.947 B) pese al
 `NOASSERTION` de la API. **No es empaquetable en un entregable de cliente.**
+
+## Receta 194 — **Atribuir el coste del arreglo upstream sin contaminar el producto con copyleft**
+
+**El problema del cliente:** el art. 13(6) le obliga a entregar arreglos upstream y nadie le paga;
+quiere saber **a qué componentes y a qué mantenedores** dirigir un presupuesto finito, y necesita que
+esa capacidad viva **dentro** de su producto.
+
+**La trampa medida este pase:** las dos únicas piezas que *reparten dinero* son
+`drips-network/app` (**GPL-3.0**) y `ecosyste-ms/funds` (**AGPL-3.0**). **Embeberlas obliga a abrir
+el producto.** Todo lo demás del plano es permisivo. La receta se construye entera con la mitad
+permisiva y deja la de pago **fuera del proceso**.
+
+**El cableado:**
+
+1. **Inventario** — SBOM con [`CycloneDX/specification`](https://github.com/CycloneDX/specification)
+   (**Apache-2.0**, ★597) como formato; el cliente ya lo genera.
+2. **Priorización** — [`ossf/criticality_score`](https://github.com/ossf/criticality_score)
+   (**Apache-2.0**, ★1.503) puntúa cada dependencia del SBOM. Es el insumo natural del reparto y
+   **no reparte nada**, que es justo lo que lo hace embebible.
+3. **Salud** — [`ossf/scorecard`](https://github.com/ossf/scorecard) (**Apache-2.0**, ★5.957) añade
+   señales de mantenimiento; cruzar `criticality` alta × `scorecard` baja da la lista corta.
+4. **¿A quién se le paga?** — [`funding-manifest/go-funding-json`](https://github.com/funding-manifest/go-funding-json)
+   (**MIT**, ★14) parsea y valida el `funding.json` de cada proyecto de la lista corta. **Es la única
+   pieza permisiva del lado del dinero.** Para descubrimiento, consultar
+   [`funding-manifest/dir`](https://github.com/funding-manifest/dir) (AGPL-3.0, ★36) **como servicio
+   HTTP externo, sin enlazarlo**.
+5. **Ejecución del pago** — `drips` o `ecosyste.ms/funds` **como sistemas de terceros, vía API**. El
+   entregable de Globant termina en la **orden de pago**, no en el motor de pago.
+
+**Entregable:** un informe ordenado *componente → criticidad → salud → destinatario de pago
+resuelto → `UNRESOLVED`*, con la columna `UNRESOLVED` como primera clase (la mayoría de proyectos no
+publica `funding.json`: el token entero devuelve **27** repositorios en todo GitHub).
+
+## Receta 195 — **El expediente del art. 13(6), con el tercer estado dentro del esquema**
+
+**Qué entrega:** el dossier que demuestra que el fabricante avisó a quien debía, con cada
+destinatario resuelto o **declarado inalcanzable**, que es el campo que todas las implementaciones
+omiten.
+
+**El cableado:**
+
+1. **Destinatario declarado** — campo de contacto de seguridad en **CycloneDX** (Apache-2.0),
+   poblado para cada componente vendorizado (continúa la Receta 191).
+2. **Canal publicado** — sonda `/.well-known/security.txt` del dominio del proyecto (RFC 9116;
+   [`securitytxt/security-txt`](https://github.com/securitytxt/security-txt), ★1.892, ⚠️ **cuyo
+   `LICENSE` de 270 B es un puntero a los términos IPR del IETF, no una concesión de software** — se
+   usa la **especificación**, no se redistribuye el repositorio).
+3. 🔴 **El tercer estado, obligatorio** (`E64-L3`) — cada sonda escribe `OK` / `NO_CONTACT` /
+   **`UNREACHABLE`**. Sin esa tercera celda el expediente afirma *«este proyecto no publica
+   contacto»* cuando lo que pasó es que **la red del que mide no llegó**. Medido hoy: **15 de 20
+   dominios** cayeron en `UNREACHABLE` y la lectura ingenua habría sido «1 de 10 publica contacto»,
+   cuando entre los alcanzados es **2 de 2**.
+4. **Identidad del fallo** — [`ossf/osv-schema`](https://github.com/ossf/osv-schema)
+   (**Apache-2.0**, ★281) para que el aviso lleve identificador estable.
+5. **Gobernanza de la cadena** — [`ossf/s2c2f`](https://github.com/ossf/s2c2f) (★248) como marco.
+   ⚠️ **Licencia mixta leída por bytes: Community Specification License 1.0 para la especificación +
+   MIT para el código de muestra, y la CSL PREVALECE en caso de conflicto.** Reutilizar el *código*
+   es libre; **copiar el articulado a un entregable de cliente arrastra la CSL-1.0**.
+
+## Receta 196 — **La puerta de censo de licencias que no miente: `symref` primero, ruta después, README al final**
+
+**Por qué existe:** este pase declaró 404 la licencia de **Odoo, ERPNext y OFBiz el mismo día** con
+una sonda razonable. Las tres tienen la concesión publicada. **La ausencia era del censo.**
+
+**El orden exacto, y los tres ejes son independientes:**
+
+```bash
+# EJE 1 — LA RAMA (63-L2). Primera sonda, siempre. Cuesta una llamada.
+B=$(git ls-remote --symref "https://github.com/$R" HEAD | awk '/^ref:/{print $2}' | sed 's#refs/heads/##')
+# medido hoy: odoo/odoo -> 20.0 | frappe/erpnext -> develop | apache/ofbiz -> trunk
+
+# EJE 2 — LA RUTA (51-L5 / 64-L3). Enumerar SOBRE ESA rama, no sobre main.
+for P in LICENSE LICENSE.md LICENSE.txt license.txt COPYING licenses/*; do ... done
+# medido hoy: frappe/erpnext necesitó CAMBIAR LOS DOS EJES -> license.txt@develop (35.149 B)
+
+# EJE 3 — EL README ES TERMINAL, no sólo índice (64-L3 ampliada).
+curl -s ".../$B/README.md" | grep -m1 -oE 'SPDX-License-Identifier: [A-Za-z0-9.+-]+'
+# medido hoy: opensourcepledge.com -> 0 ficheros en 18 sondas, y CC-BY-SA-4.0 en la LINEA 4 del README
+
+# EJE 4 — VERIFICAR TODA REDIRECCION ANTES DE SEGUIRLA (E64-L5).
+git ls-remote "https://github.com/$TARGET" | wc -l   # refs=0 => no existe
+# medido hoy: apache/ofbiz dice "moved to ofbiz-frameworks" -> refs=0. El vivo es ofbiz-framework.
+```
+
+**Y la regla de interpretación, que es la parte que esta KB tardó seis pases en aprender:**
+`NOASSERTION` **tiene dos causas opuestas** y tratarlas igual fabrica licencias. Medido hoy:
+`ossf/s2c2f` **infra-reporta** (hay concesión, la insignia no la ve) pero **`langgenius/dify`
+(★163.550) y `securitytxt/security-txt` (★1.892) NO**: el primero tiene una licencia propia real
+(*Dify Open Source License*, 1.801 B) y el segundo **no tiene concesión de software en absoluto**
+(270 B de remisión al IPR del IETF). **Un censo que asuma «`NOASSERTION` ⇒ falso negativo» le
+inventa una licencia a los dos.** Y existe un **cuarto estado**: `camunda/camunda` **no trae objeto
+de licencia**, y su README resuelve *Camunda License 1.0 + Apache-2.0 por partes*.

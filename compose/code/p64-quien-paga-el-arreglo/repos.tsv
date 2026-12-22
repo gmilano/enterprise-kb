@@ -1,0 +1,29 @@
+repo	stars	license_api	license_bytes	symref_HEAD	verb	packageable
+ossf/criticality_score	1503	Apache-2.0	-	main	MIDE	yes
+ossf/scorecard	5957	Apache-2.0	LICENSE 11355B	main	MIDE	yes
+opensource-observer/oss-funding	21	Apache-2.0	-	main	REGISTRA	yes
+funding-manifest/go-funding-json	14	MIT	-	master	VALIDA	yes
+funding-manifest/dir	36	AGPL-3.0	-	master	PUBLICA	no
+drips-network/app	54	GPL-3.0	-	main	PAGA	no
+ecosyste-ms/funds	11	AGPL-3.0	LICENSE 34523B	main	PAGA	no
+CycloneDX/specification	597	Apache-2.0	-	main	ESPECIFICA	yes
+ossf/osv-schema	281	Apache-2.0	-	main	IDENTIFICA	yes
+ossf/s2c2f	248	NOASSERTION	LICENSE.md 1083B CSL-1.0+MIT	main	GOBIERNA	mixed
+securitytxt/security-txt	1892	NOASSERTION	LICENSE 270B IETF-IPR-pointer	master	ESPECIFICA	no-grant
+opensourcepledge/opensourcepledge.com	306	NO-LICENSE-OBJ	README line4 CC-BY-SA-4.0	main	PIDE	content-only
+odoo/odoo	56636	NOASSERTION	LICENSE@20.0 43529B LGPL-3.0	20.0	PLATAFORMA	weak-copyleft
+frappe/erpnext	42370	GPL-3.0	license.txt@develop 35149B	develop	PLATAFORMA	no
+apache/ofbiz-framework	1188	Apache-2.0	-	main	PLATAFORMA	yes
+apache/ofbiz	805	Apache-2.0	LICENSE@trunk 13759B	trunk	ESPEJO-MUERTO-2020	n/a
+camunda/camunda	4389	NO-LICENSE-OBJ	CAMUNDA-LICENSE-1.0 3559B + APACHE-2.0 11357B	main	PLATAFORMA	no
+n8n-io/n8n	214982	NOASSERTION	-	main	PLATAFORMA	no
+OpenHands/OpenHands	96132	MIT	-	main	AGENTE	yes
+crewAIInc/crewAI	62140	MIT	-	main	AGENTE	yes
+langchain-ai/langgraph	46653	MIT	-	main	AGENTE	yes
+openai/openai-agents-python	31487	MIT	-	main	AGENTE	yes
+pydantic/pydantic-ai	21870	MIT	-	main	AGENTE	yes
+maximhq/bifrost	10608	Apache-2.0	-	main	AGENTE	yes
+ag2ai/ag2	5146	Apache-2.0	-	main	AGENTE	yes
+microsoft/agent-framework	455	MIT	-	main	AGENTE	yes
+langgenius/dify	163550	NOASSERTION	LICENSE 1801B Dify-OSL (API CORRECTA)	main	AGENTE	no
+scala-steward-org/scala-steward	1201	Apache-2.0	-	main	RUIDO-steward	n/a

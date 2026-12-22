@@ -6,6 +6,34 @@ updated: 2026-12-22
 
 # 🏭 Verticales de partida — Enterprise
 
+> ## 🔄 Pase 64, 2026-12-22 — **esta página tenía TRES filas cuya licencia no se puede leer en `main`, y una cuarta que no es open source en absoluto: la rama por defecto de Odoo es `20.0`, la de ERPNext es `develop`, la de OFBiz es `trunk`, y Camunda no tiene objeto de licencia porque su licencia principal es propia**
+>
+> 🥇🥇🥇 **El hallazgo más accionable del pase, y REFUTA UNA PREDICCIÓN SELLADA DE ESTE MISMO SOBRE.**
+> `P6` selló **«≤ 1 de 15 repos con rama por defecto que no sea `main` ni `master`»**. Medido:
+> **3**, y son **las tres filas más importantes de esta página**:
+>
+> | Fila | `symref HEAD` | `LICENSE@main` | Dónde está de verdad |
+> | --- | --- | --- | --- |
+> | `odoo/odoo` (★56.636) | 🔴 **`20.0`** | **404** | `LICENSE@20.0` = **43.529 B** (LGPL-3.0) |
+> | `frappe/erpnext` (★42.370) | 🔴 **`develop`** | **404** | 🔴 **`license.txt@develop` = 35.149 B** (GPL-3.0) — **404 también en `LICENSE@develop`** |
+> | `apache/ofbiz` (★805) | 🔴 **`trunk`** | **404** | `LICENSE@trunk` = **13.759 B** (Apache-2.0) |
+>
+> ⇒ **Un censo por bytes sobre `main`/`master` habría declarado SIN LICENCIA a Odoo, a ERPNext y a
+> OFBiz el mismo día.** Las tres existen, las tres están vivas y las tres tienen la concesión
+> publicada. **La ausencia habría sido íntegramente un artefacto del censo.**
+>
+> 🥇🥇 **Y `frappe/erpnext` prueba que `63-L2` (la RAMA) y `51-L5`/`64-L3` (la RUTA) NO son
+> alternativas: son EJES ORTOGONALES que pueden fallar a la vez.** Esa fila necesitó cambiar **las
+> dos cosas** — rama `develop` **y** ruta `license.txt`. Arreglar sólo una de las dos sigue dando
+> 404. **Las dos lecciones de la flota no se eligen: se componen.**
+>
+> 🔴 **Corrección de catálogo, y es seria:** [`camunda/camunda`](https://github.com/camunda/camunda)
+> (★4.389) **no tiene objeto de licencia en la API** —ni siquiera `NOASSERTION`, que es un CUARTO
+> estado— y el README (líneas 109-114) resuelve lo que la API no sabe: **Camunda License 1.0**
+> (`licenses/CAMUNDA-LICENSE-1.0.txt`, **3.559 B**, *source-available*) **excepto** las partes bajo
+> **Apache-2.0** (`licenses/APACHE-2.0.txt`, **11.357 B**). **Camunda no es empaquetable como open
+> source en bloque**, y esta página lo venía listando sin esa celda.
+
 > ## 🔄 Pase 63, 2026-12-22 — **la columna «¿está PARCHEADA?» que abrió el pase 62 necesita una celda más, y es la más difícil de rellenar: ¿a quién se le avisa cuando el parche del cliente tapa un fallo del anfitrión?**
 >
 > El pase 62 añadió a esta página la pregunta *¿está parcheada la plataforma base?*. El pase 63 mide
@@ -76,30 +104,34 @@ updated: 2026-12-22
 > categorizada**, y es la causa de `NOASSERTION` que cuesta dinero, porque un lector asume
 > permisivo. Ver la tipología de tres causas en `agents/top.md`, pase 61.
 
-> ## 🔄 Pase 60, 2026-12-22 — **dos filas de esta página estaban publicadas con el nombre equivocado, y una de ellas cambia la licencia de LGPL a AGPL**
->
-> La tesis de esta página —*las plataformas base son copyleft, la capa de agentes es permisiva, y
-> por eso la IP de Globant vive arriba*— **se sostiene, y este pase la refuerza por una vía nueva:
-> midiendo el NOMBRE antes que la licencia.**
->
-> 🔴🔴 **`ever-co/ever-gauzy` NO ES EL NOMBRE CANÓNICO.** `git ls-remote` devuelve **17.031 refs**
-> (vivo), pero `search/repositories` **no lo indexa**. El canónico es
-> **[ever-co/gauzy](https://github.com/ever-co/gauzy)** y su licencia es **AGPL-3.0**, 8.974 ★. ⇒
-> **No es una corrección cosmética: AGPL-3.0 sobre una plataforma de gestión que se despliega para un
-> cliente es una conversación distinta a la de LGPL u otras**, y la fila la escondía bajo un nombre
-> que un canal resuelve y el otro niega.
->
-> 🔴🔴 **`apache/ofbiz` está MUERTO como espejo: último push `2020-04-27`, 805 ★, Apache-2.0.** El
-> repositorio vivo es **[apache/ofbiz-framework](https://github.com/apache/ofbiz-framework)**,
-> **Apache-2.0**, 1.188 ★, **push 2026-12-22**. ⇒ **Seis años y ocho meses de diferencia entre dos
-> direcciones del MISMO proyecto de la Apache Software Foundation**, y la que más se cita en los
-> listados es la parada. Es la franja de 6-12 meses del pase 58 **llevada a su extremo**: aquí no
-> hay duda de interpretación, hay un espejo abandonado que sigue apareciendo como si fuera la suite.
->
-> 📌 **Columna nueva que esta página necesita y que el plano acaba de estandarizar:** `status` de
-> `SECURITY-INSIGHTS.yml` (`active | abandoned | concept | inactive | moved | suspended |
-> unsupported | WIP`). **`moved` es exactamente el estado de las dos filas de arriba**, y es un dato
-> que el proyecto declara de primera mano en vez de inferirse del pulso.
+## 🏭 Plataformas base — la celda que faltaba: ¿en qué RAMA vive su licencia?, 2026-12-22 (pase 64)
+
+| Plataforma | Repo | ★ | `symref HEAD` | Licencia **medida** | ¿Empaquetable por Globant? |
+| --- | --- | --- | --- | --- | --- |
+| **Odoo** (ERP) | [odoo/odoo](https://github.com/odoo/odoo) | 56.636 | 🔴 `20.0` | LGPL-3.0 (**43.529 B** en `20.0`) | ⚠️ sólo como módulo externo, sin enlazar estáticamente |
+| **ERPNext** (ERP) | [frappe/erpnext](https://github.com/frappe/erpnext) | 42.370 | 🔴 `develop` | GPL-3.0 (**35.149 B** en `license.txt@develop`) | ❌ no para producto cerrado |
+| **Apache OFBiz** (ERP/CRM) | [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | 1.188 | `main` | **Apache-2.0** | ✅ **sí — la única suite ERP permisiva de esta página** |
+| **Camunda** (orquestación) | [camunda/camunda](https://github.com/camunda/camunda) | 4.389 | `main` | 🔴 **Camunda License 1.0** (3.559 B) **+** Apache-2.0 (11.357 B) | ❌ **no en bloque** — *source-available* |
+| **n8n** (automatización) | [n8n-io/n8n](https://github.com/n8n-io/n8n) | 214.982 | `main` | `NOASSERTION` ⇒ *fair-code*, Sustainable Use License | ❌ no es open source OSI |
+
+🥇 **El único camino permisivo para un ERP, y hay que llegar a él por el nombre correcto.** De las
+cinco filas, **sólo Apache OFBiz es Apache-2.0**. Y esa fila tiene una trampa de nombre documentada
+abajo: **el repositorio que los listicles recomiendan (`apache/ofbiz`, ★805) lleva sin un `push`
+desde 2020-04-27**, y el vivo es `apache/ofbiz-framework` (★1.188, `push` de hoy).
+
+🔴 **LA NOTA DE REDIRECCIÓN DEL PROPIO PROYECTO ESTÁ MAL POR UNA LETRA.** La descripción de
+`apache/ofbiz` dice literalmente *«Main development has moved to the **ofbiz-frameworks**
+repository»* — en plural. Medido con `ls-remote`:
+
+- `apache/ofbiz-frameworks` (plural, **lo que dice la nota**) ⇒ **`refs = 0`. NO EXISTE.**
+- `apache/ofbiz-framework` (singular) ⇒ **`refs = 3.175`. Es el vivo.**
+
+⇒ **Seguir al pie de la letra el puntero autorizado que el propio proyecto publica no lleva a
+ninguna parte.** Es pariente del hallazgo de `energy` sobre `lfenergy/energnn` —allí la organización
+que ANUNCIA no era la que ALOJA— pero es peor en un sentido: **aquí no hay dos organizaciones, hay
+una sola que se equivoca al escribir su propia dirección de reenvío.** ⇒ **`E64-L5`: una nota de
+redirección NO es una resolución. Se verifica con `ls-remote` antes de seguirla, igual que una ruta
+de licencia.**
 
 ## 🏭 El censo del DESTINATARIO — 20 componentes vendorizables, leídos por bytes, 2026-12-22 (pase 63)
 

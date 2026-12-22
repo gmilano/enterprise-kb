@@ -167,6 +167,29 @@ servers** reported in production, with MCP SDKs downloaded ~97M times/month.
 
 ### North America
 
+#### 📌 Pase 64, 2026-12-22 — **la región pone dinero público en INVESTIGAR la seguridad del ecosistema abierto y cero en PAGAR un arreglo concreto: 15 M$ de la NSF para estudiar el problema, ninguna línea para repararlo**
+
+- 🔴 **No hay instrumento que asigne el coste.** Lo más cercano es un programa de la **NSF de hasta
+  **15.000.000 USD** para investigación sobre seguridad del ecosistema open source (cierre de
+  solicitudes **28-04-2026**). **Es financiación de INVESTIGACIÓN, no un mecanismo de pago por
+  arreglos.** La distinción importa en una propuesta: financia saber, no financia reparar.
+- Sigue en pie lo medido en el pase 62: la **OMB rescindió en enero de 2026** los memorandos
+  federales de atestación, así que lo vinculante que queda sobre componentes abiertos es
+  **sectorial**, y la guía conjunta de CVD (**15-07-2026**) más *Secure by Design* de CISA son
+  **voluntarias**.
+- **Adopción (fuentes secundarias, atribuidas porque discrepan):** sólo **8,6 %** de las empresas
+  declara agentes en producción y 14 % en piloto (encuesta de >120.000 respuestas, vía TechTarget);
+  **Gartner 2026** da **22 %** que ha escalado IA en varias unidades de negocio; **Dentons** da **88 %**
+  usando IA pero sólo **31 %** de iniciativas en producción plena. **Las tres cifras miden cosas
+  distintas y no se promedian.**
+- **Tamaño y peso:** un informe sitúa el mercado de IA de Norteamérica en **254.860 M USD en 2026**
+  con proyección a **1.359.550 M USD en 2031**; otra fuente da a la región el **38,5 %** del reparto
+  global y a EE. UU. **159.000 M USD** de inversión en IA en 2025 (**79 %** del total mundial). Son
+  previsiones de casas de análisis, no datos auditados.
+- **Reloj regulatorio estatal:** la **Colorado AI Act** entra el **30-06-2026** y la **TRAIGA** de
+  Texas entró el **01-01-2026**. Fragmentación, no laxitud: varias fuentes coinciden en que lo que
+  frena el escalado es la **fragmentación**, no la severidad.
+
 #### 📌 Pase 63, 2026-12-22 — **la región ESCRIBE la guía del canal de aviso y NO escribe el deber de usarlo hacia arriba: cinco agencias firman cómo se recibe un reporte, ninguna obliga a emitirlo al mantenedor**
 
 - 🔴 **Buscado explícitamente y NO ENCONTRADO:** ninguna norma federal estadounidense obliga a un
@@ -1968,6 +1991,37 @@ huérfano cuando su representante europeo dimite. 🥇 **Esta región es el CLIE
 no su sujeto.**
 
 ### EMEA
+
+#### 📌 Pase 64, 2026-12-22 — **la única región que OBLIGA a entregar el arreglo upstream es también la única que no dice quién lo paga: transfiere el artefacto y no transfiere la moneda, y exime de sanción justo al eslabón que lo recibe**
+
+- 🥇🥇 **El hueco exacto de la Puerta 38, y es de diseño.** El **art. 13(6) del CRA** obliga al
+  fabricante que encuentra un fallo en un componente de tercero a **avisar al mantenedor** y, **si ha
+  escrito un arreglo, a compartirlo**. **Ningún texto dice quién financia ese trabajo**, ni qué pasa
+  **si el mantenedor no coopera, no tiene capacidad o no existe**. ⇒ **la obligación mueve un
+  ARTEFACTO (el parche) y no mueve la MONEDA**, y el destinatario **no está obligado a aceptarlo,
+  integrarlo ni a seguir vivo**.
+- **La asimetría de sanción, medida:** los **open source stewards** (típicamente fundaciones) tienen
+  deberes de reporte por el **art. 24(3) desde el 11-12-2027** y, según el comentario consultado,
+  **no están sujetos a sanciones** por infracciones del CRA. El integrador comercial que aporta
+  tiempo de desarrollo hace **diligencia debida** (art. 13(5)) **y no se vuelve responsable del
+  cumplimiento del componente**. **Los mantenedores de proyectos no comerciales no tienen deberes.**
+  ⇒ **el único con dinero y con sanción es el fabricante, y es precisamente a quien la norma NO
+  obliga a pagar nada al de arriba.**
+- ⚠️ **Fuente secundaria, declarado:** todo el articulado de este apartado viene de comentario de
+  despacho y divulgación (Open{re}Source, pitch.law, declara.dev, OpenSSF, la página de resumen de la
+  Comisión), **no del Diario Oficial** — ver el hueco `2064-G2`.
+- **El pagador más plausible de la región es una AGENCIA, no la norma.** La **Sovereign Tech Agency**
+  alemana opera programas que pagan a mantenedores (Fellowship, y un *Standards Program* con hasta
+  **10 personas** seleccionadas). 🔴 **Sus criterios no se pudieron leer en primario** — ver
+  `2064-G1`.
+- **Adopción:** IDC mide que sólo el **9 %** de las organizaciones EMEA ha obtenido resultados de
+  negocio medibles en la mayoría de sus proyectos de IA en dos años (*Future Enterprise and
+  Resiliency Survey*, Wave 1, marzo 2026). **Veeam** da **88 %** ya operando agentes y **7 %** que se
+  cree preparado para gobernarlos. Casos nombrados: **HSBC con Mistral AI** (IA empresarial con
+  propiedad plena del dato) y **Siemens** (11 emplazamientos, 1 M de horas ahorradas en entornos
+  soberanos).
+- **Reloj:** el plazo de alto riesgo de la **AI Act** cae el **02-08-2026**, con multas de hasta **35
+  M€ o el 7 % de la facturación global**.
 
 #### 📌 Pase 63, 2026-12-22 — **la única región que escribe el deber ascendente, y lo escribe SIN FILTRO DE EXPLOTABILIDAD: el fabricante puede estar a salvo y seguir obligado a avisar al mantenedor**
 
@@ -4091,6 +4145,32 @@ revisión legal con la cita exacta** (`G56-1`), nunca como dictamen.
 
 ### APAC
 
+#### 📌 Pase 64, 2026-12-22 — **la región que mejor organiza al mantenedor QUE RECIBE el aviso acaba de poner 10.000 M¥ encima de la mesa, y ni un yen va upstream: el dinero es para los SISTEMAS DEL PROPIO GOBIERNO**
+
+- 🥇 **El contraste más limpio del pase.** El pase 63 midió que **Japón es la única jurisdicción del
+  mundo que organiza al mantenedor receptor** (IPA/JPCERT, ISO/IEC 29147, portal **JVN**). El pase 64
+  mide qué pasa cuando esa misma jurisdicción **suelta dinero**: el gobierno aprobó el **06-11-2026**
+  un paquete de emergencia de **10.000 millones de yenes** (≈ 63 M USD) de fondos de reserva del año
+  fiscal 2026 tras una oleada de brechas. **Destino medido: sistemas gubernamentales —inspección de
+  vulnerabilidades y renovación de equipamiento— y equipos mixtos de expertos.** 🔴 **No hay
+  asignación a proyectos abiertos upstream.** ⇒ **la región que mejor sabe RECIBIR un aviso gasta su
+  presupuesto en protegerse a sí misma, no en reparar el componente.**
+- 🔴 **Corea e India: buscado y NO ENCONTRADO** en el canal inglés sobre asignación de coste de
+  arreglos upstream. De Corea sólo aparece presión regulatoria sobre consejos y consejeros
+  delegados; de India, **cero resultados** en este plano. Se escribe el hueco en vez de dejar
+  silencio.
+- **Adopción, que es donde la región lidera:** **Forrester** sitúa el uso empresarial de IA
+  generativa en APAC en el **63 %**, **por delante de Norteamérica y Europa**. El *CIO Playbook* de
+  **Lenovo** da **96 %** de organizaciones que elevarán el gasto en IA, ~**15 %** de media. **IDC**
+  describe el paso de la experimentación a la IA «industrializada» con gobernanza incorporada.
+- **Regulación muy desigual por mercado:** el programa **«AI Plus» de China** empareja objetivos de
+  adopción con medidas de gobernanza; **Singapur** consulta sobre uso de IA en entidades
+  financieras; las reglas de transferencia transfronteriza de datos se están endureciendo, lo que
+  afecta a cualquier arquitectura multipaís. **AlphaSense** describe la región como **cinco
+  historias de adopción distintas**, con Japón cauto y Singapur el más escéptico sobre el retorno.
+- **Soberanía como eje de compra:** Forrester predice que determinará las decisiones de
+  infraestructura de la mitad de las empresas de la región.
+
 #### 📌 Pase 63, 2026-12-22 — **la región escribe LA OTRA MITAD de la cadena: Japón organiza al mantenedor QUE RECIBE el aviso, y es la única del mundo que lo hace — pero no obliga a nadie a mandarlo**
 
 - 🥇🥇🥇 **El hallazgo regional del pase:** la guía de partenariado de **IPA/JPCERT** de Japón
@@ -6046,6 +6126,39 @@ ARQUITECTURA, no cumplimiento**: el mismo registro de afirmaciones de la `Receta
 tenga el esquema montado antes de que termine el aplazamiento llega con producto, no con promesa.**
 
 ### LATAM
+
+#### 📌 Pase 64, 2026-12-22 — **el instrumento más cercano de la región es BRASILEÑO, está en PORTUGUÉS y es de COMPRA PÚBLICA, no de ciberseguridad — y aun así no financia ningún arreglo: obliga a PREFERIR el código abierto, no a MANTENERLO**
+
+- 🎯 **`P8` ACERTADA en sus dos mitades** (país **e** instrumento), y es la única predicción de
+  contenido del sobre que acierta por completo. Se selló: *«el instrumento más cercano vendrá de
+  **Brasil en portugués** y será de **compra pública / software público**, no de ciberseguridad»*.
+  Medido:
+  - **PL 2110/23** — propone incluir el **código abierto como criterio de preferencia** en las
+    licitaciones, *«desde que seja tecnicamente viável e economicamente vantajoso»*. Aprobado en
+    comisión según la fuente consultada; **estado de tramitación a confirmar**.
+  - **PL 5.960/2025** — concepto de **bem público digital** que incluye software de código abierto,
+    con **incentivo** a adoptar soluciones abiertas *«sem prejuízo da adoção de soluções
+    proprietárias»*. **Sigue siendo proyecto, no norma vigente** (parecer de la CDE de 14-12-2026).
+  - **IN nº 01, de 17-01-2011** — define el **Software Público Brasileiro**; hay **minuta de
+    revisión** en `softwarepublico.gov.br`. **Buscada una IN de 2026 sobre el tema: NO ENCONTRADA.**
+- 🔴 **Y el matiz que decide la propuesta: ninguno de los tres paga un arreglo.** Obligan (o
+  incentivan) a **PREFERIR** el código abierto en la compra; **ninguno asigna presupuesto a
+  MANTENERLO**. ⇒ **la región escribe el lado de la DEMANDA y deja el de la OFERTA sin financiar**,
+  que es, en forma de espejo, el mismo hueco que el art. 13(6) europeo deja en el otro extremo de la
+  cadena.
+- **Adopción (RSM, *AI Readiness in Latin America 2026*):** ~**40 %** de las organizaciones ya
+  implementa IA y **más de dos tercios** de los adoptantes planea escalar en **12 meses**; 🔴 **menos
+  de una de cada cinco tiene marco formal de gobernanza de IA**. El **WEF** cita un potencial de
+  **1,1–1,7 billones USD** de valor anual para la región, señalando a la vez que va por detrás en
+  competitividad.
+- **Regulación fragmentada:** **Baker McKenzie** sostiene que **ningún país latinoamericano tiene hoy
+  un régimen de IA plenamente maduro y armonizado** en todos los sectores; la **IBA** describe que el
+  enfoque regional **sigue el modelo de la UE**. **Uruguay** fue el primero de la región en firmar el
+  Convenio Marco del Consejo de Europa sobre IA (2025) y **Perú** publicó el reglamento de su ley de
+  IA en **septiembre de 2025**.
+- **Oferta propia:** **Chile** mantiene **Latam-GPT**, presentado como el primer modelo de lenguaje
+  abierto entrenado con datos de la región. La adopción faro se concentra en **servicios
+  financieros** (WEF).
 
 #### 📌 Pase 63, 2026-12-22 — **BUSCADO EN CASTELLANO Y EN PORTUGUÉS, Y NO ENCONTRADO: ni Brasil ni México ni Chile escriben el deber ascendente — y la exclusión de la región vuelve a estar en el BLOQUE DE FIRMANTES, no en el articulado**
 
@@ -9657,3 +9770,126 @@ en los pases 58-61 — **no se re-publican**; `renovatebot/renovate` **AGPL-3.0*
 `l3montree-dev/devguard` **AGPL-3.0** (medida hoy) ⇒ **ninguna de las dos es empaquetable**;
 `eur-lex` inalcanzable (**29.º pase**, no volver a gastar llamadas); `filename:` **tokenizado**
 (`61-L7`); `SAP/fork-metadata-standard` (★5, adopción cero).
+
+## 📊 Pase 64 (Puerta 38) — resumen por región, huecos y nominaciones
+
+> ✅ **Nota de convención, ahora MEDIDA y no elegida:** el pase 63 declaró que *elegía* conservar
+> esta sección porque con **un solo** `## 📊` en el fichero no había historia que distinguiera
+> «se reemplaza» de «es la primera de su clase». Hoy hay **dos** (62 y 63) ⇒ **la convención queda
+> medida: se conserva y se añade.** Un punto de dato no decidía; dos sí. **Se paga la deuda que el
+> pase 63 se anotó a sí mismo.**
+>
+> 🔴 **Y la OTRA convención que el sobre 63 declaró medida ERA FALSA, con un coste de 6.780 líneas.**
+> El sobre sellaba *«pila = 4 bloques `#### 📌 Pase` por región, ventana deslizante: entra 64, sale
+> 60»*. **Esa cabecera no delimita un bloque**: va seguida de todo el cuerpo analítico de su región.
+> Aplicar la ventana dejó `intel/market.md` en **3.103 líneas de 9.659** —con la gate en **verde
+> 12/12**, porque el control contaba cabeceras— y se revirtió antes de commitear. **Aquí NO se poda:
+> los cinco bloques se conservan** (9.883 líneas, **+224, cero borrados**). Ver `E64-L6` y el control
+> `C13`.
+
+### El dinero, colocado: las cuatro regiones gastan, y NINGUNA gasta upstream
+
+| Región | ¿Obliga a entregar el arreglo? | ¿Asigna el COSTE? | Dónde va el dinero público que sí existe |
+| --- | --- | --- | --- |
+| **EMEA** | ✅ **SÍ — única del mundo** (CRA art. 13(6)) | ❌ **no** | Agencias (Sovereign Tech), no la norma |
+| **North America** | ❌ no (CVD voluntaria) | ❌ **no** | **NSF, 15 M USD a INVESTIGACIÓN** (cierre 28-04-2026) |
+| **APAC** | ❌ no | ❌ **no** | **Japón, 10.000 M¥ (06-11-2026) a SISTEMAS DEL GOBIERNO** |
+| **LATAM** | ❌ no | ❌ **no** | Brasil: **preferencia en COMPRA**, sin partida de mantenimiento |
+
+🥇🥇 **`P1` ACERTADA: 0 de 4 regiones.** Y la conclusión que sirve en una propuesta es más fuerte que
+la predicción: **no es que nadie haya legislado el pago todavía — es que los cuatro presupuestos que
+SÍ existen apuntan deliberadamente a otro sitio.** Europa obliga a entregar el parche y financia por
+agencia; Norteamérica financia *estudiar* el ecosistema; Japón, que es el único que organiza al
+receptor, financia *sus propios* sistemas; Brasil obliga a *comprar* abierto y no a mantenerlo. **El
+cliente global que integre un componente abierto paga el arreglo de su bolsillo en las cuatro
+jurisdicciones, y en una de ellas además está obligado a regalarlo.**
+
+🔴 **Y el eslabón receptor sigue descapitalizado:** la mejor cifra publicada sobre mantenedores sin
+remunerar es de **Tidelift 2024 — 60 % no cobra** y **61 % mantiene en solitario**; los pagados son
+**un 55 % más propensos** a implantar prácticas críticas de seguridad. ⚠️ **`P9` ACERTADA en el
+umbral (≥ 50 %) y el hallazgo está en el AÑO: no se encontró edición 2026 ni censo equivalente de la
+Linux Foundation. La estadística que sostiene todo este plano tiene DOS AÑOS.**
+
+### 🔴 Huecos de este pase, nombrados (un hueco declarado es información; el silencio parece cobertura)
+
+- **`2064-G1` — LOS CRITERIOS DE ELEGIBILIDAD, SIN LEER EN PRIMARIO.** `alpha-omega.dev` y
+  `www.sovereign.tech` devuelven **`ENOTFOUND`**: están fuera de los dominios permitidos de esta
+  sesión. ⇒ **`P2` NO ES MEDIBLE** tal como se selló (*«lo que diga su página de CRITERIOS»*). Lo
+  único disponible es resumen secundario (itsfoss, páginas de prensa), que **no cita el CRA** en
+  ninguno de los dos. **Se publica como no medido, no como cero.**
+- **`2064-G2` — EL TEXTO PRIMARIO DEL ART. 13, CUARTA VEZ SIN LEER.** Heredado como `2063-G2`. No se
+  volvió a gastar llamada en `eur-lex` (**30.º pase**, marcado como no virgen). Todo el articulado
+  es comentario de despacho.
+- **`2064-G3` — `/.well-known/security.txt`: PAGADO A MEDIAS Y CON EL DEFECTO PUBLICADO.** 2 de 20
+  dominios alcanzados; `2063-G7` queda **parcialmente pagado** y el resto es inalcanzable desde aquí.
+- **`2064-G4` — CHINA, CUARTO PASE SIN COBERTURA** en lengua original sobre este plano.
+- **`2064-G5` — JAPÓN Y COREA EN LENGUA ORIGINAL.** Heredado de `2063-G3`/`2062-G7`/`2061-G5`.
+  **Cuarto pase sin pagar.** La cifra de los 10.000 M¥ viene de prensa en inglés.
+- **`2064-G6` — NO SE MIDIÓ LA CAPACIDAD REAL DEL MANTENEDOR DE RECIBIR UN PARCHE.** La tercera
+  pregunta falsable de la nominación del pase 63 (*«¿qué proporción declara capacidad de recibir un
+  parche de un tercero?»*) **no tiene fuente**: Tidelift mide remuneración y soledad, **no capacidad
+  de integración**. Se buscó y no existe el dato.
+- **`2064-G7` — LA MUESTRA DE REPOS SIGUE ELEGIDA A MANO** (26 con `symref` leído). Heredado de
+  `2063-G6`: **el 11,5 % de ramas no-`main`/`master` NO se puede extrapolar al ecosistema.**
+- **`2064-G8` — `curl -sI` CONTRA `github.com` DEVUELVE 403**, quinto pase consecutivo. El paso de
+  verificación del prompt de flota **se sustituyó por `git ls-remote`, no se realizó tal como está
+  escrito.**
+
+### 🎯 Nominaciones para el pase 65
+
+1. 🥇🥇🥇 **FLOTA — `E64-L3`, EL TERCER ESTADO: toda sonda debe devolver `UNREACHABLE` distinto de
+   `0`/vacío, en las doce industrias.** Tres pases seguidos han medido el mismo defecto con tres
+   herramientas distintas (`search/code` cuenta coincidencias ⇒ presencia falsa; `rc=$?` tras tubería
+   ⇒ éxito falso; `curl` `000` ⇒ ausencia falsa). **Es la nominación más barata y más transversal
+   disponible, y la única que ataca la causa en vez del síntoma.**
+2. 🥇🥇 **PUERTA 39 — ¿QUIÉN RESPONDE SI EL MANTENEDOR ACEPTA EL PARCHE Y LO ROMPE?** El art. 13(6)
+   entrega un arreglo a alguien sin deber de diligencia, sin sanción y sin contrato. **Preguntas
+   falsables: ¿existe cláusula de indemnidad en alguna política de contribución de las fundaciones
+   grandes? ¿cuántos CLA/DCO mencionan responsabilidad por regresión? ¿algún texto normativo nombra
+   al receptor del parche como parte responsable?**
+3. 🥇🥇 **PAGA `2064-G6`** (capacidad de integración del mantenedor): es el dato que falta para
+   cerrar la Puerta 38 y **hoy se ha confirmado que ninguna encuesta conocida lo mide** — lo que lo
+   convierte en una medición original, no en una búsqueda.
+4. 🥇 **FLOTA — `E64-L5`: verificar toda nota de redirección con `ls-remote` antes de seguirla.**
+   Hoy `apache/ofbiz` apuntó a un repositorio inexistente por una letra.
+5. 🥇🥇 **FLOTA — `E64-L6`: PROHIBIR TODA REGLA DE BORRADO DERIVADA DE UN RECUENTO DE CABECERAS, y
+   añadir el control `C13` («ningún fichero de contenido encoge respecto de `HEAD`») a las doce
+   industrias.** Es el control que faltaba desde hace 64 pases y el único que caza un borrado masivo
+   que satisface todos los demás invariantes.
+6. 🥇 **ENDURECER EL SOBRE otra vez, por una razón nueva: `E64-L4`.** Las predicciones que comparten
+   CANAL comparten modo de fallo, así que el sobre debe **declarar el canal de cada predicción** y no
+   sellar dos que dependan del mismo host.
+
+⛔ **MEDIDO Y NO VIRGEN (no re-gastar un pase):** `eur-lex` inalcanzable (**30.º pase**); las
+licencias de las plataformas base (Odoo **LGPL-3.0** por bytes en `20.0`, ERPNext **GPL-3.0** por
+bytes en `license.txt@develop`, Huly **EPL-2.0**, NocoBase **AGPL-3.0**); `ecosyste-ms/funds`
+**AGPL-3.0** y `drips-network/app` **GPL-3.0** ⇒ **ninguna empaquetable**; `camunda/camunda`
+**Camunda License 1.0 + Apache-2.0 por partes** ⇒ no es open source en bloque; `n8n` *fair-code*;
+`apache/ofbiz` (★805) es **espejo muerto desde 2020**, el vivo es `apache/ofbiz-framework`;
+`filename:` **tokenizado** (`61-L7`); `alpha-omega.dev` y `sovereign.tech` **fuera de dominios
+permitidos**.
+
+### 🎯 Marcador del sobre sellado — `compose/predictions_pase64.md`
+
+**7.264 B, `sha256_12 9e015a33a795`, sellado 2026-12-22T18:36:43Z ANTES de la primera búsqueda y
+re-verificado idéntico al cierre.** **4 ACERTADAS · 3 REFUTADAS · 1 PARTIDA · 2 NO MEDIBLES.**
+
+| # | Veredicto | Medido |
+| --- | --- | --- |
+| `P1` | ✅ **ACERTADA** | 0 de 4 regiones asignan el coste |
+| `P2` | ⬜ **NO MEDIBLE** | criterios en primario inalcanzables (`2064-G1`) |
+| `P3` | ✅ **ACERTADA, en el umbral exacto** | **3** artefactos sin licencia SPDX de software |
+| `P4` | 🔴 **REFUTADA por 2** | `drips` (GPL-3.0) y `ecosyste-ms/funds` (AGPL-3.0) **sí emiten** |
+| `P5` | ⬜ **NO MEDIBLE** | el canal destruyó el denominador, no el numerador |
+| `P6` | 🔴 **REFUTADA por 3** | `20.0`, `develop`, `trunk` — y en las 3 filas clave |
+| `P7` | ⚠️ **PARTIDA** | 1 infra-reporte (`s2c2f`) **y 2 `NOASSERTION` CORRECTOS** (`dify`, `security-txt`) ⇒ **se rompe la racha de 5 de 5** |
+| `P8` | ✅ **ACERTADA en las dos mitades** | Brasil + compra pública |
+| `P9` | ✅ **ACERTADA en el umbral** | Tidelift **60 %**, pero **de 2024** |
+| `P10` | 🔴 **REFUTADA, y en un eje no modelado** | `P2` y `P5` murieron **de la misma causa**, no en direcciones opuestas |
+
+🥇 **Lectura del marcador: 4 de 10 es el peor sobre que esta KB ha publicado, y es el más útil.** El
+pase 63 cerró 11 de 13 y su propia nominación nº 5 decía que **un sobre fácil no es un buen pase**.
+Endurecerlo produjo **tres refutaciones con contenido** (`P4` nombra una incompatibilidad de
+licencia, `P6` salva tres filas de un falso negativo, `P10` descubre que el canal compartido es un
+modo de fallo) y **dos no-medibles que son hallazgos de canal**. **Prohibir las predicciones ya
+ganadas funcionó exactamente como se esperaba: bajó el acierto y subió el rendimiento.**

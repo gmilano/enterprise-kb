@@ -6,6 +6,27 @@ updated: 2026-12-22
 
 # 🏗️ Repos fundacionales — Enterprise
 
+> ## 🔄 Pase 64, 2026-12-22 — **el sustrato de la Puerta 38 casi no lleva licencia DE SOFTWARE: de los cuatro artefactos centrales, uno es licencia de especificación, otro es una licencia de CONTENIDO escrita dentro del README y otro es un puntero de 270 B a los términos IPR del IETF**
+>
+> El plano del dinero se apoya en documentos, no en programas, y eso se ve en la concesión. **`P3`
+> ACERTADA, y clavada en el umbral exacto: se sellaron «≥ 3 artefactos sin licencia SPDX de
+> software» y son exactamente 3.**
+>
+> 🥇 **`securitytxt/security-txt` (★1.892) tiene un `LICENSE` de 270 B que no es una licencia:** dice
+> *«RFC 9116 is subject to IETF IPR terms as described in the document itself»*. **Es un PUNTERO, no
+> una concesión.** La API dice `NOASSERTION` y **esta vez la API no se equivoca** — no hay nada que
+> asertar. ⇒ Un censo que trate `NOASSERTION` como «falso negativo por defecto» **fabrica una
+> licencia donde sólo hay una remisión**, que es el error simétrico del que esta KB lleva cinco
+> pases persiguiendo.
+>
+> 🥇🥇 **`64-L3` AMPLIADA, no sólo pagada: a veces el README no NOMBRA la ruta — ES la concesión.**
+> `opensourcepledge/opensourcepledge.com` (★306) devolvió **404 en 18 sondas** (6 rutas × 3 ramas) y
+> **no tiene fichero de licencia en absoluto**; la concesión vive en la **línea 4 del README** como
+> cabecera `SPDX-License-Identifier: CC-BY-SA-4.0`. El pase 64 de `energy` aprendió *«cuando la
+> enumeración se agota, lee el README, que nombra la ruta»*. **Aquí no hay ruta que nombrar.** El
+> README es el terminal, no el índice. ⇒ **la sonda correcta no es «¿qué ruta?» sino «¿dónde está la
+> cadena SPDX?», y el README es un sitio tan legítimo como `LICENSE`.**
+
 > ## 🔄 Pase 63, 2026-12-22 — **el sustrato de la Puerta 37 es 100 % Apache-2.0 o licencia de especificación, lo escriben CINCO consorcios y agencias estatales, y DOS de sus seis `NOASSERTION` son falsos**
 >
 > La Puerta 37 —*¿a quién se le notifica la vulnerabilidad del componente que vendorizaste?*— tiene
@@ -83,25 +104,29 @@ updated: 2026-12-22
 > campo de linaje —existe, es obligatorio y es Apache-2.0— **es un ACTO DE CUSTODIA DATABLE**, y el
 > artefacto que lo registraría no puede decir si él mismo está mantenido.
 
-> ## 🔄 Pase 60, 2026-12-22 — **el sustrato de la Puerta 34 es una ESPECIFICACIÓN, y las dos piezas centrales del plano NO llevan licencia de software**
->
-> La Puerta 34 —*¿qué pasa cuando el custodio se va?*— se contesta en dos artefactos, los dos leídos
-> **por bytes** en este pase, y **ninguno de los dos es software**:
->
-> | Artefacto | Repo | Licencia **leída por bytes** | Tamaño | ★ | Último push |
-> | --- | --- | --- | --- | --- | --- |
-> | CRA Hub (FAQ del plano) | [orcwg/cra-hub](https://github.com/orcwg/cra-hub) | 🔴 **CC-BY-4.0** (`LICENSE.md`) | **13.277 B** | 180 | 2026-11-11 |
-> | Security Insights (el enum del cese) | [ossf/security-insights-spec](https://github.com/ossf/security-insights-spec) | 🔴 **Community Specification License 1.0** | — | — | `HEAD 810958a` |
->
-> 🥇🥇 **Y ése es el hallazgo de sustrato: la API daba `NOASSERTION` para `cra-hub` y la respuesta
-> real es `CC-BY-4.0` — una licencia de CONTENIDO.** El mandato de esta KB es *«MIT / Apache 2.0 /
-> BSD, que son sobre las que Globant puede construir»*, y en este plano **las dos piezas que deciden
-> la arquitectura no caen en ninguna de las tres**: una es documental y la otra es de
-> especificación. ⇒ **Se pueden reutilizar (con atribución, y la spec con su propia cláusula), pero
-> NO son una concesión de código.** El código permisivo del plano está **alrededor**, no en el
-> centro. Es la continuación directa del hallazgo 4 del pase 64 de `energy` —*la familia de licencia
-> es propiedad de la CAPA*— con una capa nueva que aquella medición no tenía: **la capa NORMATIVA,
-> cuya familia no es ni permisiva ni copyleft.**
+## 🧱 El sustrato de QUIÉN PAGA — verificado 2026-12-22, pase 64 (`search/repositories` + bytes + `git ls-remote --symref` como primera sonda)
+
+| Repo | ★ | Licencia API | Licencia **medida por bytes** | ¿Software? |
+| --- | --- | --- | --- | --- |
+| [CycloneDX/specification](https://github.com/CycloneDX/specification) | 597 | `Apache-2.0` | — (coincide) | ✅ sí |
+| [ossf/osv-schema](https://github.com/ossf/osv-schema) | 281 | `Apache-2.0` | — (coincide) | ✅ sí |
+| [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | 1.188 | `Apache-2.0` | — (coincide) | ✅ sí |
+| [ossf/s2c2f](https://github.com/ossf/s2c2f) | 248 | 🔴 `NOASSERTION` | **`LICENSE.md`, 1.083 B** ⇒ **Community Specification License 1.0** (especificación) **+ MIT** (código de muestra), y **en caso de conflicto PREVALECE la CSL-1.0** | ⚠️ **mixto** |
+| [securitytxt/security-txt](https://github.com/securitytxt/security-txt) | 1.892 | `NOASSERTION` | **`LICENSE`, 270 B** ⇒ **puntero a los términos IPR del IETF para la RFC 9116.** No es una concesión de software | ❌ **no** |
+| [opensourcepledge/opensourcepledge.com](https://github.com/opensourcepledge/opensourcepledge.com) | 306 | 🔴 **sin objeto de licencia** | **0 ficheros en 18 sondas**; `SPDX-License-Identifier: CC-BY-SA-4.0` **en la línea 4 del README** | ❌ **no** (contenido) |
+
+⚠️ **Nota de arquitectura que decide una propuesta:** `ossf/s2c2f` es el caso más caro de leer mal.
+Un equipo que vea «MIT» en el README y copie el **texto de la especificación** a un entregable de
+cliente está bajo **CSL-1.0**, no bajo MIT, **porque el propio fichero dice que la CSL prevalece
+sobre la licencia de código en caso de conflicto**. Lo reutilizable sin fricción es el *código de
+muestra*; el articulado del estándar, no.
+
+🔎 **Tamaños de referencia medidos hoy, para el control de «texto canónico ± excedente»:**
+Apache-2.0 canónico **11.355 B** (`ossf/scorecard`) y **11.357 B** (`camunda/camunda`
+`licenses/APACHE-2.0.txt`); `apache/ofbiz` en `trunk` trae **13.759 B** ⇒ **2.402 B de EXCEDENTE**
+sobre el canónico. Es la misma causa que el pase 61 aisló sobre MIT/GPL y el 64 de `energy` sobre
+MPL: **la mera presencia de cualquier cosa alrededor del texto canónico** basta para que la insignia
+dude.
 
 ## 🧱 El sustrato del DEBER ASCENDENTE — verificado 2026-12-22, pase 63 (`search/repositories` + bytes + `git ls-remote`)
 

@@ -6,6 +6,28 @@ updated: 2026-12-22
 
 # 🎯 Agentes AI — Enterprise
 
+> ## 🔄 Pase 64, 2026-12-22 — **la Puerta 38 no tiene capa de agente porque la familia de licencia sigue al VERBO, no a la capa: todo lo que MIDE criticidad es permisivo y las DOS únicas cosas que PAGAN son copyleft fuerte**
+>
+> La Puerta 37 cerró que el fabricante europeo debe avisar al mantenedor. La Puerta 38 pone el
+> dinero encima: **¿quién paga el arreglo?** La respuesta medida es que **nadie**, y el hueco tiene
+> forma: el art. 13(6) del CRA transfiere **un artefacto** (el parche) y **no transfiere la
+> moneda**, y el destinatario no está obligado a aceptarlo, integrarlo ni a existir.
+>
+> 🥇 **El hallazgo de esta página: la licencia no sigue a la capa, sigue al VERBO.** Afina el
+> hallazgo 4 del pase 64 de `energy` —*la familia de licencia es propiedad de la CAPA*— un piso más
+> arriba. Medido hoy en este plano: **lo que MIDE es permisivo** (`ossf/criticality_score`
+> Apache-2.0, `ossf/scorecard` Apache-2.0, `opensource-observer/oss-funding` Apache-2.0) y **lo que
+> PAGA es copyleft fuerte, las dos únicas filas sin excepción** (`drips-network/app` **GPL-3.0**,
+> `ecosyste-ms/funds` **AGPL-3.0**, 34.523 B leídos). ⇒ **Globant puede empaquetar la medición y no
+> puede empaquetar el pago.** El agente que diga *«este componente es crítico»* es MIT/Apache; el
+> que diga *«y aquí están los 40.000 €»* obliga a abrir el producto entero.
+>
+> 🔴 **`P4` REFUTADA, y por exactamente 2.** Se selló que **cero** repositorios on-function sabrían
+> **EMITIR** una afirmación de coste. Son **dos**, y las dos son las de arriba. El test del verbo
+> acertó en que la clase es escasa y falló en que fuera vacía: **la clase existe y está
+> jurídicamente fuera de alcance, que es un resultado peor que la ausencia** — una ausencia se
+> rellena escribiendo código, una incompatibilidad de licencia no.
+
 > ## 🔄 Pase 63, 2026-12-22 — **la capa que contesta la Puerta 37 sabe VALIDAR el destinatario y no sabe ESCRIBIRLE: de 22 artefactos del pase 62, CINCO tocan el campo del contacto de seguridad y CERO emiten un informe hacia arriba**
 >
 > El pase 62 cerró que el `pedigree` de CycloneDX sabe decir *qué hay* y no *quién lo tocó*. La
@@ -82,28 +104,51 @@ updated: 2026-12-22
 > de `filename:`). **La capa agéntica se compone POR ENCIMA de un campo que nadie rellena todavía,
 > y por eso el entregable de Globant aquí es RELLENARLO, no consumirlo.**
 
-> ## 🔄 Pase 60, 2026-12-22 — **la clase que contesta la Puerta 34 no es un agente: es un ENUM de ocho valores, y uno de ellos nombra el defecto que esta KB no sabía escribir**
->
-> El pase 59 encontró que el rol de custodio es del par *(organización, proyecto)*. La Puerta 34
-> pregunta qué pasa **cuando el custodio se va**, y el sobre de este pase predijo **cero artefactos
-> permisivos** con un campo legible por máquina para el cese (`C5`). **Refutado por un enum
-> publicado**: `ossf/security-insights-spec`, `spec/schema.cue:362`, leído por bytes —
-> `status: "active" | "abandoned" | "concept" | "inactive" | "moved" | "suspended" | "unsupported" | "WIP"`.
-> **Ocho valores, cinco de ellos formas distintas de haberse ido**, y `1.410` ficheros
-> `SECURITY-INSIGHTS.yml` en el índice que ya lo adoptan (`apache/superset`, `velero-io/velero`,
-> `kubescape/kubescape`, `k8sgpt-ai/k8sgpt`, `chaos-mesh/chaos-mesh` en cabeza).
->
-> 🥇🥇 **Y el valor `moved` nombra exactamente el defecto que ESTA KB tuvo tres veces hoy en su
-> propio canal** (`All-Hands-AI/OpenHands`, `ever-co/ever-gauzy`, `ossf/security-insights-spec`):
-> **el vocabulario que le faltaba a la tabla ya estaba estandarizado, y en un fichero que el propio
-> proyecto publica.** ⇒ La columna que esta página necesita no es *«¿vivo?»* sino **`status` del
-> proyecto declarado POR EL PROYECTO**, que es dato de primera mano y no inferencia de pulso.
->
-> 🔴 **Lo que NO cambia: ninguno de los agentes de esta tabla contesta la Puerta 34.** Los nueve
-> verificados hoy son andamiaje de orquestación; **el artefacto que decide si un proyecto sigue
-> siendo custodiado es una ESPECIFICACIÓN, no un agente**, y su licencia no es de software
-> (*Community Specification License 1.0*). **La capa agéntica se compone POR ENCIMA del enum, no en
-> su lugar.**
+## ✅ Verificación fresca — 2026-12-22, pase 64 · `search/repositories` (SPDX de la API) + licencia **leída por bytes** donde la insignia dice `NOASSERTION` o no hay objeto + **`git ls-remote --symref HEAD` como PRIMERA sonda** (`63-L2` adoptada)
+
+> **Canal declarado:** `gh api repos/{owner}/{repo}` sigue **REFUSADO** para terceros en esta
+> sesión, y `search/repositories` sirve el mismo `license.spdx_id` — reproducción nº 3 de `T382`.
+> Toda «licencia API» de esta tabla viene de `search/*`. **Ninguna fila se publica por reputación.**
+
+### La capa que contesta la Puerta 38 — clasificada POR VERBO
+
+| Repo | ★ | Licencia (canal) | Verbo | Qué hace de verdad |
+| --- | --- | --- | --- | --- |
+| [ossf/criticality_score](https://github.com/ossf/criticality_score) | 1.503 | **Apache-2.0** (API) | **MIDE** | Puntúa la criticidad de un proyecto abierto. Es el insumo natural de cualquier reparto de coste, y **no reparte nada**. |
+| [ossf/scorecard](https://github.com/ossf/scorecard) | 5.957 | **Apache-2.0** (API) | **MIDE** | Métricas de salud de seguridad. `push` de hoy mismo (2026-12-22T16:28Z). |
+| [opensource-observer/oss-funding](https://github.com/opensource-observer/oss-funding) | 21 | **Apache-2.0** (API) | **REGISTRA** | Registro de subvenciones ya concedidas. Mira **hacia atrás**: no asigna, documenta. |
+| [funding-manifest/go-funding-json](https://github.com/funding-manifest/go-funding-json) | 14 | **MIT** (API) | **VALIDA** | Parser/validador de manifiestos `funding.json`. **La única pieza permisiva del lado del dinero**, y sólo porque valida sintaxis. |
+| [funding-manifest/dir](https://github.com/funding-manifest/dir) | 36 | **AGPL-3.0** (API) | **PUBLICA** | Portal que indexa y rastrea manifiestos `funding.json`. |
+| [drips-network/app](https://github.com/drips-network/app) | 54 | **GPL-3.0** (API) | 🔴 **PAGA** | Reparte fondos en un ecosistema de dependencias. **Emite la afirmación de coste.** |
+| [ecosyste-ms/funds](https://github.com/ecosyste-ms/funds) | 11 | 🔴 **AGPL-3.0** (**34.523 B leídos**) | 🔴 **PAGA** | Solución de financiación de ecosyste.ms + Open Source Collective. |
+
+**Lectura de la tabla, que es el entregable:** las cinco primeras filas suman **1.574 ★** y son
+empaquetables; las dos últimas suman **65 ★** y no lo son. **El mercado ha construido el termómetro
+y no la caldera**, y la parte que sí construyó la dejó bajo la licencia que un cliente enterprise
+no puede aceptar en su producto.
+
+### Marcos de agentes enterprise — verificados hoy, por si la propuesta necesita la capa de arriba
+
+| Repo | ★ | Licencia (canal) | Nota medida |
+| --- | --- | --- | --- |
+| [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | 96.132 | **MIT** (API) | 🔴 **El nombre canónico del índice es `OpenHands/OpenHands`**; ver el censo de nombres abajo. |
+| [crewAIInc/crewAI](https://github.com/crewAIInc/crewAI) | 62.140 | **MIT** (API) | Crews por rol. Núcleo abierto; el nivel AMP es aparte. |
+| [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) | 46.653 | **MIT** (API) | Grafos de estado explícitos. `push` 2026-12-22T18:16Z. |
+| [openai/openai-agents-python](https://github.com/openai/openai-agents-python) | 31.487 | **MIT** (API) | Flujos multi-agente ligeros. |
+| [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai) | 21.870 | **MIT** (API) | Tipado extremo a extremo. `push` 2026-12-22T18:37Z. |
+| [maximhq/bifrost](https://github.com/maximhq/bifrost) | 10.608 | **Apache-2.0** (API) | Pasarela LLM/MCP/agente, API compatible con OpenAI. |
+| [ag2ai/ag2](https://github.com/ag2ai/ag2) | 5.146 | **Apache-2.0** (API) | Antes AutoGen. **Apache, no MIT** — los listicles lo dan mal. |
+| [microsoft/agent-framework](https://github.com/microsoft/agent-framework) | 455 | **MIT** (API) | Python y .NET. **455 ★**, no el gigante que sugiere la marca. |
+| [langgenius/dify](https://github.com/langgenius/dify) | 163.550 | 🔴 **`NOASSERTION`, y la API ACIERTA** (**1.801 B leídos**, primera línea `# Open Source License`) | **No es Apache-2.0.** Es la *Dify Open Source License*. Ver el hallazgo sobre `P7`. |
+
+🔴 **`OpenHands` y el índice, tercer nombre del mismo repositorio:** `git ls-remote` sirve
+**`refs=16773` idénticos** para `OpenHands/OpenHands`, `All-Hands-AI/OpenHands` y
+`all-hands-ai/OpenHands`, pero `search/repositories` con `repo:All-Hands-AI/OpenHands` devuelve
+**`422 Validation Failed`** y sólo `repo:OpenHands/OpenHands` sirve la fila. **El índice está keyed
+sólo por el nombre canónico; `ls-remote` sigue los renombrados.** Y peor: la búsqueda por palabra
+clave *«OpenHands coding agent»* devolvió `OpenHands/agent-canvas` (★236) y **no devolvió el
+repositorio insignia de 96.132 ★ de esa misma organización.** ⇒ **el canal de palabra clave puede
+perder la fila más grande del plano que él mismo está enseñando.**
 
 ## ✅ Verificación fresca — 2026-12-22, pase 63 · canal `search/repositories` (SPDX de la API) + licencia **leída por bytes** donde la insignia dice `NOASSERTION` + `git ls-remote` (`refs`) para existencia
 

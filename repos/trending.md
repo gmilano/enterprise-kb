@@ -8,7 +8,91 @@ updated: 2026-12-22
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-22 — sexagesimotercer pase (latest) — **LA RAMA POR DEFECTO ES UN EJE DE FALLO QUE NINGUNA AMPLIACIÓN DEL GLOB CRUZA: un censo por bytes declaró AUSENTE un fichero que existe, y la causa no era la ruta sino que `zlib` no vive ni en `main` ni en `master`**
+## 2026-12-22 — sexagesimocuarto pase (latest) — **UNA SONDA QUE NO DISTINGUE «NO EXISTE» DE «NO LLEGO» FABRICA UNA AUSENCIA: el censo de `security.txt` midió la POLÍTICA DE RED DE ESTA SESIÓN y estuvo a un paso de publicarla como un hecho sobre el mundo**
+
+🥇🥇🥇 **El defecto de canal del pase, y es el tercero consecutivo de la misma familia.** Se sondeó
+`/.well-known/security.txt` en 10 dominios reales para pagar el hueco `2063-G7`. Resultado bruto:
+**1 de 10**. Resultado real:
+
+| Lectura | Cifra | Qué significa |
+| --- | --- | --- |
+| Bruta, si se publica tal cual | **1 de 10 sirven 200 + `Contact:`** | 🔴 **FALSO.** Es un hecho sobre esta sesión, no sobre los dominios |
+| `http=000` por política de red | **7 de 10** (`connect_rejected`, HTTP 403 del proxy) | **nunca se alcanzaron**; no son una medición |
+| Alcanzados de verdad | **3 de 10** (`apache.org` 200, `gitlab.com` 429, `github.com` 403) | de los cuales sólo uno respondió contenido |
+| Segunda tanda, sólo dominios de fundación | **2 alcanzados de 10** | `apache.org` ✅ y `eclipse.org` ✅ ⇒ **2 de 2 sirven 200 + `Contact:`** |
+
+⇒ **El denominador honesto es 2, no 10, y entre los alcanzados la tasa es del 100 %, no del 10 %.**
+Publicar «1 de 10» habría invertido el signo del hallazgo. **`P5` queda NO ADJUDICABLE** y se
+declara como tal: el umbral sellado (**≤ 5 de 10**) no se puede contestar porque **el canal destruyó
+el denominador, no el numerador**.
+
+🔴 **Es el mismo defecto por tercera vez y ya se puede nombrar la causa.** El pase 63 midió que
+`search/code` **cuenta coincidencias y no ficheros**, lo que **fabrica una PRESENCIA** (192
+«resultados» en un solo fixture). El pase 64 de `energy` midió `rc=$?` **después de una tubería a
+`wc -l`**, lo que **fabrica un ÉXITO**. Hoy, `curl` devuelve `000` tanto si el dominio no sirve el
+fichero como si el proxy rechazó la conexión, lo que **fabrica una AUSENCIA**. ⇒ **`E64-L3`: en los
+tres casos el defecto es el mismo — EL DISCRIMINADOR DE «VACÍO» Y EL DE «NO MEDIDO» SON EL MISMO
+SÍMBOLO. La corrección no es mirar mejor el número: es exigir que toda sonda devuelva un TERCER
+estado explícito, `UNREACHABLE`, distinto de 0.** Es la regla que esta KB debe llevar a las doce
+industrias.
+
+🔴 **`P10`, la meta-predicción, REFUTADA — y de una forma que no estaba modelada.** Se selló que el
+par `P2`/`P5` rompería en **direcciones opuestas**. Rompieron **las dos por la MISMA causa**:
+`alpha-omega.dev` y `www.sovereign.tech` devuelven **`ENOTFOUND`** (fuera de los dominios permitidos)
+y los dominios de `security.txt` devuelven `connect_rejected`. **Predije un desacuerdo de DIRECCIÓN
+y obtuve uno de EXISTENCIA: las dos predicciones no se equivocaron, se quedaron sin canal.** ⇒
+**`E64-L4`: una meta-predicción sobre el SIGNO de dos errores presupone que las dos se van a poder
+medir. Si el canal es común, el modo de fallo también lo es, y es el modo que la meta-predicción no
+puede ver.**
+
+🥇🥇 **El eje de la RAMA y el eje de la RUTA fallaron A LA VEZ en una sola fila.**
+`frappe/erpnext` (★42.370) necesitó **rama `develop` Y ruta `license.txt`**: `LICENSE@main` → 404,
+`LICENSE@develop` → **404 también**, `license.txt@develop` → **200, 35.149 B**. Arreglar sólo uno de
+los dos ejes sigue dando 404. ⇒ **`63-L2` y `51-L5`/`64-L3` no son alternativas que se elijan: son
+ortogonales y se componen.** Tres filas más del mismo eje: `odoo/odoo` ⇒ `symref` **`20.0`**,
+`apache/ofbiz` ⇒ **`trunk`**. **`P6` REFUTADA: sellado ≤ 1 de 15, medido 3** (y 3 de 26 con `symref`
+leído ⇒ **11,5 %**, que a n=26 es una proporción, no una tasa estable).
+
+🥇🥇🥇 **LA GATE CERRÓ EN VERDE 12/12 SOBRE UN ÁRBOL AL QUE LE FALTABAN 6.780 LÍNEAS, Y ESE ES EL
+HALLAZGO MÁS CARO DEL PASE.** El sobre selló, heredándolo del sobre 63, que `intel/market.md` lleva
+una **pila de 4 bloques `#### 📌 Pase N` por región con ventana deslizante** (entra 64, sale 60). Se
+implementó la ventana. El control `C6` comprobó **que hubiera 4 bloques por región y que
+descendieran** — y lo comprobó **correctamente**, porque después del borrado seguía habiendo
+exactamente 4 descendentes. Lo que no comprobó nadie es que `intel/market.md` había pasado de
+**9.659 a 3.103 líneas**.
+
+**La causa, medida:** `#### 📌 Pase 60` **no delimita un bloque**. Es la última cabecera `####` de la
+región y **va seguida de todo el cuerpo analítico de esa región** —instrumentos, tablas de
+oportunidad, posicionamiento— hasta el siguiente `### `. Borrar «el bloque del pase 60» borró
+**1.528 líneas en North America, 1.766 en EMEA, 1.659 en APAC y 1.827 en LATAM**, entre ellas la
+tabla de California SB 898 / Massachusetts H.5114 / Oregon ORS 646A.813 y el hallazgo de la
+inversión norteamericana.
+
+⇒ **`E64-L6`: CONTAR MARCADORES NO ES MEDIR LO QUE MARCAN.** Un `grep -c` de cabeceras valida la
+*forma* del índice y no dice **nada** sobre la extensión de lo indexado, así que una convención de
+borrado derivada de un recuento de cabeceras es insegura por construcción. **El sobre 63 publicó
+esta pila como MEDIDA; la medición era del número de marcadores, no de su alcance, y la diferencia
+costó el 68 % del fichero.** Corregido así, y la corrección es de método, no de dato:
+
+1. **`intel/market.md` no se poda.** Se PREPONE y se conservan los cinco bloques (9.883 líneas,
+   **+224, cero borrados**). Si alguna vez hay que podar, el bloque se delimita por **su alcance**,
+   no por la siguiente cabecera del mismo nivel.
+2. 🔴 **Control nuevo `C13` en la gate: ningún fichero de contenido puede ENCOGER respecto de
+   `HEAD`.** Es el control que habría cazado esto y **no existía en 64 pases**. Verde 13/13.
+
+
+🔎 **Censo de ruido `#417`-`#424`, ocho sondas, todas con fila de cabecera leída.**
+`who pays` (2.958) ⇒ **quién paga a los REDACTORES TÉCNICOS y a los PONENTES de congresos**: la
+pregunta literal del plano recupera un corpus de retribución laboral. `upstream fix` (1.078) ⇒
+sentido de **empaquetado de distribución** (Gentoo/LXC). `funding manifest` (**27**) ⇒ 🥇 **la única
+on-function**. `steward` (4.407) ⇒ **bot de dependencias** (ver arriba). `cost allocation` (1.162) ⇒
+**coste de NUBE** (AWS, Amadeus) y `owo-colors` por *zero-cost*. `security.txt` (883) ⇒ ✅
+on-function en la fila 2 (`securitytxt/security-txt`, ★1.892). `pledge` (3.446) ⇒ 🔴 **CÓDIGOS DE
+CONDUCTA** (`contributor_covenant`, ★2.300), **y el Open Source Pledge NO aparece en las cabeceras**.
+`criticality` (44.444) ⇒ mezcla: la fila 1 sí es `ossf/criticality_score`, las siguientes son `etcd`
+y CSS de ruta crítica.
+
+## 2026-12-22 — sexagesimotercer pase — **LA RAMA POR DEFECTO ES UN EJE DE FALLO QUE NINGUNA AMPLIACIÓN DEL GLOB CRUZA: un censo por bytes declaró AUSENTE un fichero que existe, y la causa no era la ruta sino que `zlib` no vive ni en `main` ni en `master`**
 
 **Lo que cambia en la forma de medir este fichero.** El pase 58 probó que `git ls-remote` separa
 «mudado» de «no existe»; el 59, que *enumerar vence a adivinar*; el 60, que el índice está *keyed*
