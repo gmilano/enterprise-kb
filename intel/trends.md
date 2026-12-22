@@ -5356,3 +5356,42 @@ mismo año natural**:
 
 Las **CISA 2026 Minimum Elements for an SBOM (29-07-2026)** son **guía, no mandato**, por mucho que
 las co-firmen quince agencias.
+## 41. El primer deber cuyo destinatario es el upstream, y el único sin filtro de explotabilidad
+
+Las 36 puertas que esta KB abrió antes tenían por destinatario **al cliente o al regulador**. El
+art. 13 del CRA introduce el tercero: **el mantenedor del componente de software libre que el
+fabricante integró**. Y lo hace con una asimetría que ninguna de las anteriores tiene: según el
+análisis de Kirkland, **si el fallo no es explotable en el producto del propio fabricante, el
+reporte a ENISA pasa a ser voluntario y el aviso al upstream SIGUE SIENDO OBLIGATORIO**. Régimen
+pleno el **11-12-2027**; el reporte descendente arrancó el **11-09-2026**.
+
+**So what:** en una propuesta, el deber ascendente se dispara **antes y más veces** que el
+descendente. Un cliente que sólo haya construido el camino hacia el regulador tiene el tubo
+montado al revés.
+
+## 42. El formato ya tiene el campo; lo que no tiene es población
+
+Medido por bytes sobre `bom-1.6.schema.json` (262.666 B): el enum de `externalReference.type` de
+CycloneDX tiene **43 valores** y uno es **`security-contact`**, definido como *«a way to contact the
+maintainer, supplier, or provider in the event of a security incident»*, admitiendo `mailto:`,
+`tel:` y `dns:` (Security TXT). **`maintainer` no existe como tipo**: el mantenedor aparece en el
+esquema **sólo** como receptor de avisos. La adopción, con la corrección de `64-L9` aplicada
+(`search/code` cuenta coincidencias, no ficheros): `"security-contact" cyclonedx` da **2.176** y
+**ninguna fila de cabecera es un campo poblado** —son copias del esquema, parsers, tablas del enum y
+structs—; acotado a `bom.json` quedan **41**.
+
+**So what:** es el patrón del `pedigree` del pase 62 repetido un piso más abajo —especificado,
+transportado por todas las herramientas, no usado—. La venta no es construir el formato: es
+**rellenarlo**, y es trabajo de una semana, no de un trimestre.
+
+## 43. La rama por defecto es un eje de fallo silencioso en cualquier censo por bytes
+
+`madler/zlib` publica su `SECURITY.md` y un censo que pida `main` y `master` lo declara **ausente**:
+su `HEAD` resuelve a **`refs/heads/develop`**, y `master` existe pero no es la rama por defecto.
+Ninguna ampliación del glob de rutas cruza ese eje, y el README tampoco —es la lección `64-L3` con
+un piso por debajo—. La sonda que lo resuelve en una llamada es
+**`git ls-remote --symref HEAD`**.
+
+**So what:** todo inventario automatizado que lea ficheros de un repositorio ajeno —SBOM,
+cumplimiento, due diligence del art. 13— está produciendo **falsos ausentes** si adivina la rama.
+Y un falso ausente en una due diligence **se parece exactamente a un incumplimiento del proveedor**.

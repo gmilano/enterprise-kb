@@ -8,7 +8,121 @@ updated: 2026-12-22
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-22 — sexagesimosegundo pase (latest) — **Puerta 36: ¿quién responde del componente VENDORIZADO Y MODIFICADO? — EL FORMATO PARA CONTESTARLO LLEVA TRES AÑOS ESTANDARIZADO COMO ECMA-424 Y TIENE UN (1) EJEMPLO POBLADO EN TODO EL CORPUS ABIERTO, EN UN REPOSITORIO DE SEIS ESTRELLAS**
+## 2026-12-22 — sexagesimotercer pase (latest) — **Puerta 37: ¿a quién se le avisa de la vulnerabilidad del componente que vendorizaste? — EL CAMPO PARA CONTESTARLO ESTABA EN CYCLONEDX DESDE EL PRINCIPIO, EL PASE 62 MIRÓ AL ELEMENTO DE AL LADO, Y «MANTENEDOR» NO EXISTE EN EL ESQUEMA MÁS QUE COMO RECEPTOR DE AVISOS**
+
+**La puerta.** Las 36 puertas anteriores tenían por destinatario **al cliente o al regulador**. Ésta
+es **la primera cuyo destinatario es el UPSTREAM**: el CRA obliga al fabricante que integra software
+libre a reportar al **mantenedor** del componente, y a pasarle el arreglo si lo construyó.
+Nominación nº 1 del pase 62.
+
+**La respuesta, en una línea:** el formato existe y lleva años publicado, la norma existe y tiene
+fecha, **y entre los dos falta exactamente una cosa: que alguien rellene el campo.**
+
+### 🥇🥇🥇 HALLAZGO 1 — EL CAMPO EXISTE, Y EL PASE 62 PASÓ A UN ELEMENTO DE DISTANCIA DE ÉL
+
+El pase 62 midió `pedigree` y concluyó, correctamente, que **nombra el componente antepasado y no a
+su mantenedor**. El sobre de este pase selló lo mismo (`P5`) y **acertó**. Pero la conclusión del
+plano —*«la cadena se rompe en el formato»*— **es FALSA**, y la refuta el propio esquema leído por
+bytes: `bom-1.6.schema.json`, **262.666 B, HTTP 200**, enum `externalReference.type` con **43
+valores**, uno de ellos **`security-contact`**, definido literalmente como
+
+> *«Specifies a way to contact the maintainer, supplier, or provider in the event of a security
+> incident. Common URIs include links to a disclosure procedure, a mailto (RFC-2368) that specifies
+> an email address, a tel (RFC-3966) that specifies a phone number, or dns (RFC-4501) that specifies
+> the records containing DNS Security TXT.»*
+
+🥇🥇 **Y el dato que lo convierte en ley y no en anécdota: `maintainer` NO ESTÁ entre los 43 tipos.**
+Están `vcs`, `issue-tracker`, `support`, `advisories`, `vulnerability-assertion`,
+`exploitability-statement` — **y el mantenedor sólo aparece dentro de la definición de
+`security-contact`**. ⇒ **`63-L1`: CycloneDX nombra al mantenedor UNA sola vez y en UNA sola
+capacidad —la de receptor de un aviso de seguridad— y en ninguna otra. La cadena de la Puerta 37 no
+se rompe en el FORMATO: se rompe en la ADOPCIÓN.**
+
+### 🥇🥇 HALLAZGO 2 — EL DEBER TIENE REMITENTE EN EMEA Y DESTINATARIO EN APAC, Y NADIE ESCRIBE LOS DOS
+
+| Mitad de la cadena | Quién la escribe | Instrumento | Estado medido |
+| --- | --- | --- | --- |
+| **El que AVISA** (fabricante → mantenedor) | **EMEA** | CRA, art. 13, el apartado del componente integrado: notificar a quien mantiene el componente **y pasarle el arreglo** (código o documentación) | Régimen pleno **11-12-2027**; reporte a ENISA/CSIRT desde **11-09-2026** |
+| **El que RECIBE** (mantenedor avisado → verifica y publica) | **APAC (Japón)** | Guía de partenariado de **IPA/JPCERT**, alineada con **ISO/IEC 29147**: el desarrollador notificado **verifica** y el caso se publica en **JVN** | Voluntario, en vigor |
+
+🔴 **Son las dos mitades del mismo acto, en dos regiones, sin solape.** EMEA obliga a mandar y no
+dice qué hace quien recibe; Japón organiza a quien recibe y no obliga a nadie a mandar.
+
+### 🥇 HALLAZGO 3 — LA ASIMETRÍA QUE NO TIENE NINGUNA DE LAS 36 PUERTAS ANTERIORES
+
+Según el análisis de Kirkland sobre el art. 13: **si el fallo no es explotable en el producto del
+propio fabricante, el reporte a ENISA pasa a ser VOLUNTARIO — y el aviso al upstream SIGUE SIENDO
+OBLIGATORIO.** ⇒ **`63-L5`: es el único deber medido en 37 puertas que NO lleva filtro de
+explotabilidad.** El fabricante puede estar a salvo y seguir obligado a avisar. Para una propuesta,
+eso invierte el orden habitual: **el deber ascendente se dispara ANTES y MÁS VECES que el
+descendente.**
+
+### 🔎 Censo de ruido `#402`-`#408` — siete sondas, todas con cabecera leída
+
+| # | Sonda | `count` | Qué son de verdad las filas de cabecera |
+| --- | --- | --- | --- |
+| `#402` | `upstream` | 30.277.632 | 🔴 **5 de 5 son ficheros `NEWS` y notas de empaquetado** (`PipeWire`, `wifidog`, toolchain de MIPS, docs de V8). **Cero sobre divulgación.** ⇒ **`P8` ACERTADA**, y reproduce la colisión que `vendored` produjo en el pase 62 ⇒ **`P10` ACERTADA** |
+| `#403` | `safe harbor` | 239.104 | 🥇 **ESPECIE NUEVA: homógrafo ENTRE DOMINIOS JURÍDICOS.** `og-equity-compensation` (derecho **societario/fiscal**), `hipaa-compliance-developers-guide` (**privacidad sanitaria**) y `disclose/diodb` (**divulgación**) — tres ramas del derecho, un término de arte |
+| `#404` | `triage` | 7.814.550 | **Triaje MÉDICO y forense** (`guide-to-quick-forensics`) + FAQ de infraestructura. 1 de 5 on-function |
+| `#405` | `coordinated disclosure` | 148.992 | **2 de 5 son listas «awesome-\*»** — la especie *lista de listas*, ya conocida |
+| `#406` | `security contact` | 157.184 | 🥇 **Rinde READMEs, no `SECURITY.md`** (`sjcl`, `swagger-codegen`, `hug`, `byebug`). **Corrobora en el canal lo que el censo midió en zlib: el contacto vive a menudo en el README** |
+| `#407` | `embargo` | 3.768.320 | 🥇🥇 **ESPECIE NUEVA Y ES NUESTRA: catálogos de traducción `po/es.po`** (`dnf`, `xiphos`, `lilypond`) y un `LEEME.md`. **`sin embargo` es castellano corriente** ⇒ **`63-L6`: es la primera colisión medida entre la LENGUA EN QUE ESTA KB ESCRIBE y su propia sonda, y es estructural: los `.po` españoles están en todas partes** |
+| `#408` | `pedigree` | 819.200 | **GENÓMICA y estadística** (`lme4`, `nanopore-wgs-consortium/NA12878`, `slivar`). El término que CycloneDX tomó prestado **sigue siendo de genética en 3 de 5** |
+
+### 🎯 Marcador del sobre sellado — `compose/predictions_pase63.md`
+
+**8.984 B, `sha256_12 ec24e037c138`, sellado 2026-12-22T17:36:27Z ANTES de la primera búsqueda.**
+**11 ACERTADAS · 1 REFUTADA · 1 PARTIDA.**
+
+🥇🥇 **`P13`, la meta-predicción, ATERRIZA ENTERA.** Selló que *«el par más probable de romperse es
+`P3`/`P4`, y si rompe uno será `P3`, por EXCESO, porque GitHub lo promociona en su propia UI»*.
+**`P3` es la única refutada y rompió exactamente por exceso: sellado ≤ 50 %, medido 85 %.** Y la
+causa sellada se verifica en los bytes: **el `SECURITY.md` de zlib instruye literalmente al que
+reporta a usar el botón «Report a vulnerability» de la pestaña *Security* de GitHub.**
+
+🔴 **Y la lectura honesta del marcador: 11 de 13 NO es una buena puntuación, es un sobre
+demasiado fácil.** `P1` (≥ 10 artefactos), `P9` (eur-lex caído por 29.ª vez) y `P11` (firmantes)
+estaban ganadas antes de sellarse. **La única predicción que enseñó algo es la que rompió.**
+⇒ **`63-L7`: un sobre que acierta 11 de 13 hay que endurecerlo, no celebrarlo.**
+
+### ✅ Higiene del pase 63 — `compose/code/p63-el-deber-ascendente/`, escrita y corrida ANTES del commit
+
+**11 controles, escritos y corridos ANTES del commit: VERDE.** Barrido de vida con el
+discriminador correcto (`refs`, **no** `rc` tras una tubería — `64-L2`): **24 de 24 slugs LIVE**,
+control negativo inventado `gmilano/repo-inventado-control-p63` **`refs = 0`**.
+
+🔴 **TRES DEFECTOS DE LA PUERTA, corregidos EN LA PUERTA y no en los datos — y el segundo es el
+peor que esta KB ha medido en 63 pases:**
+
+1. **`C9` marcó 5 filas y las 5 eran CABECERAS DE TABLA LEGÍTIMAS.** Es el mismo 5-de-5 de falsos
+   positivos que `automotive` ya midió. Siguiendo su lección, se re-inspeccionaron las filas en vez
+   de relajar el detector: **las cinco van seguidas de su fila separadora**, así que la exención es
+   **estructural** (`E1`), no léxica.
+2. 🥇🥇🥇 **`C9` v2 PETÓ con `re.PatternError` y LA PUERTA LA DIO POR VERDE.** Vivía dentro de un
+   heredoc anidado, el escapado se rompió, el control **no llegó a ejecutarse nunca** y el resumen
+   final imprimió **`PUERTA VERDE: 11 controles, 0 rojos`**. ⇒ **`63-L8`: un `exit code` no
+   comprobado convierte un control roto en un VERDE, y un verde falso es peor que un rojo. La puerta
+   ahora (a) vive en un fichero propio, (b) distingue `rc=2` («no se ejecutó») de `rc=0`, y (c)
+   **corre su propio control positivo en la misma pasada y se niega a dar verde si el control no
+   discrimina**.** Paga, generalizada, la nominación nº 4 de `energy` (`64-L0`: un censo necesita
+   control positivo) — **aquí el que lo necesitaba era el CONTROL MISMO**.
+3. **`C9` v3 marcó 6 filas clave-valor** (`| Repo | <enlace> |`): es la exención que `energy` aisló
+   —*una etiqueta con un VALOR al lado está exenta*—, reproducida aquí en otra industria y añadida
+   como `E2`. **Se marca sólo si TODAS las celdas son etiquetas genéricas.**
+
+✅ **`C8` nació ya corregido por el sobre:** se selló por adelantado que `compose/patterns.md` tiene
+`count=155` y `max=193` —**la serie Receta TIENE HUECOS**— y que por tanto un control que pine
+`count == max` sobre ese fichero **declararía ROJO una invariante falsa**. `C7` sí lo pina, porque
+en `intel/trends.md` `count == max == 43` está medido. **Dos ficheros, dos invariantes opuestas, y
+la diferencia se selló antes de escribir.**
+
+**MARCADOR-COMO-DATO: 0 filas compiladas como dato.** **0 repositorios de terceros clonados o
+ejecutados (36.º pase).**
+**0 acciones hacia fuera: 0 issues, 0 PRs, 0 comentarios (43.º pase) — y el caso volvía a ser real
+(`cisagov/CSAF` no tiene concesión de licencia a nivel de repositorio). NADIE MIRABA EN DIRECTO ⇒
+DECLARADO Y NO HECHO.**
+
+## 2026-12-22 — sexagesimosegundo pase — **Puerta 36: ¿quién responde del componente VENDORIZADO Y MODIFICADO? — EL FORMATO PARA CONTESTARLO LLEVA TRES AÑOS ESTANDARIZADO COMO ECMA-424 Y TIENE UN (1) EJEMPLO POBLADO EN TODO EL CORPUS ABIERTO, EN UN REPOSITORIO DE SEIS ESTRELLAS**
 
 **La puerta.** El pase 61 cerró que **nadie es custodio de una bifurcación** y midió que
 `search/code` **no indexa forks**. Al hacerlo dejó ver un objeto mayor: la copia que **no es un fork

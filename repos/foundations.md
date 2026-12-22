@@ -6,6 +6,35 @@ updated: 2026-12-22
 
 # 🏗️ Repos fundacionales — Enterprise
 
+> ## 🔄 Pase 63, 2026-12-22 — **el sustrato de la Puerta 37 es 100 % Apache-2.0 o licencia de especificación, lo escriben CINCO consorcios y agencias estatales, y DOS de sus seis `NOASSERTION` son falsos**
+>
+> La Puerta 37 —*¿a quién se le notifica la vulnerabilidad del componente que vendorizaste?*— tiene
+> sustrato y está repartido entre un consorcio industrial (CycloneDX/ECMA-424), un comité de
+> estándares (OASIS/CSAF), una fundación (OpenSSF/OSV, OpenVEX) y **dos agencias del Estado**
+> (BSI alemán, CISA).
+>
+> 🥇 **`P2` ACIERTA al 100 % contra un ≥ 60 % sellado**, y confirma `62-L2` (*la familia de licencia
+> sigue al TIPO DE AUTOR*): `CycloneDX/specification` **Apache-2.0 (11.341 B por bytes)**,
+> `ossf/osv-schema` Apache-2.0, `openvex/spec` **CC0-1.0**, `oasis-tcs/csaf` **términos de licencia
+> en HTML (1.372 B)**, `spdx/spdx-spec` Community-Spec-1.0 (medido en el pase 62). **Ni un solo MIT
+> en el sustrato.**
+>
+> 🔴 **Desacuerdo API↔fichero: 2 de 6 `NOASSERTION` (33,3 %), y en las dos direcciones conocidas.**
+> `gocsaf/csaf` es **Apache-2.0** —la insignia miente— y `l3montree-dev/devguard` es **AGPL-3.0**
+> por un fichero DEP5 de 34.947 B (`License: AGPL-3.0` en la línea 4), **es decir, no empaquetable**.
+> En cambio el `NOASSERTION` de `oasis-tcs/csaf` **es CORRECTO**: son términos de especificación, no
+> una licencia de software (`62-L5` reproducida).
+>
+> 🥇🥇 **`64-L3` PAGADA Y AFINADA.** En `gocsaf/csaf`, **14 rutas × 2 ramas agotadas** y el README
+> resolvió la licencia —lleva `SPDX-License-Identifier: Apache-2.0` en su propia cabecera—, **pero
+> la RUTA que el README cita (`LICENSES/Apache-2.0.txt`) NO es la que existe: la real es
+> `LICENSE-Apache-2.0.txt`, y la encontró la ENUMERACIÓN, no el README.** ⇒ **`63-L3`: el README
+> resuelve la LICENCIA, no la RUTA. Para la ruta hay que enumerar (`59-L`).**
+>
+> 🔴 **Y un hueco de licencia en una agencia federal:** `cisagov/CSAF` (★135) tiene **un solo
+> fichero de licencia en todo el repositorio y es `tools/csaf2md/LICENSE.md`** —la licencia de un
+> subdirectorio—. **No hay concesión a nivel de repositorio.**
+
 > ## 🔄 Pase 62, 2026-12-22 — **el sustrato de la Puerta 36 son CINCO especificaciones, y la que define el campo exacto que el plano necesita lleva TRES AÑOS especificada con UN solo ejemplo poblado en todo el corpus abierto**
 >
 > La Puerta 36 —*¿quién responde del componente vendorizado y modificado?*— tiene sustrato y es
@@ -73,6 +102,33 @@ updated: 2026-12-22
 > centro. Es la continuación directa del hallazgo 4 del pase 64 de `energy` —*la familia de licencia
 > es propiedad de la CAPA*— con una capa nueva que aquella medición no tenía: **la capa NORMATIVA,
 > cuya familia no es ni permisiva ni copyleft.**
+
+## 🧱 El sustrato del DEBER ASCENDENTE — verificado 2026-12-22, pase 63 (`search/repositories` + bytes + `git ls-remote`)
+
+**El campo que contesta la Puerta 37 existe, y el pase 62 pasó por encima de él.** Buscando
+*«quién modificó»* en `pedigree`, el pase 62 concluyó que el formato sabe decir *qué* y no *quién*.
+**Medido hoy por bytes sobre `bom-1.6.schema.json` (262.666 B, HTTP 200): el enum de
+`externalReference.type` tiene 43 valores y uno de ellos es `security-contact`.**
+
+| Pieza del sustrato | Licencia **medida** | Lo que aporta a la Puerta 37 | Lo que NO aporta |
+| --- | --- | --- | --- |
+| [CycloneDX/specification](https://github.com/CycloneDX/specification) | **Apache-2.0**, 11.341 B por bytes | **`security-contact`**: *«a way to contact the maintainer, supplier, or provider in the event of a security incident»*, con `mailto:`, `tel:` y `dns:` (Security TXT) | **`maintainer` NO es uno de los 43 tipos.** El mantenedor sólo existe como receptor de avisos |
+| [oasis-tcs/csaf](https://github.com/oasis-tcs/csaf) | Términos de especificación (HTML, 1.372 B) | CSAF 2.0, el **documento** del aviso, aprobado por ISO/IEC en mayo de 2025 | No modela **a quién** se envía: modela el contenido |
+| [ossf/osv-schema](https://github.com/ossf/osv-schema) | **Apache-2.0** | Identifica la vulnerabilidad **por paquete y rango de versiones** | No lleva campo de contacto del mantenedor |
+| [openvex/spec](https://github.com/openvex/spec) | **CC0-1.0** | La **respuesta** del fabricante: *no explotable en mi producto* | Va hacia abajo y hacia el regulador, nunca hacia arriba |
+| [spdx/spdx-spec](https://github.com/spdx/spdx-spec) | Community-Spec-1.0 + CC-BY-3.0 (medido pase 62) | Inventario de componentes | Sin contacto de seguridad del antepasado |
+
+### 🔴 Adopción del campo, medida con la corrección de `64-L9` (`search/code` cuenta COINCIDENCIAS, no FICHEROS)
+
+| Sonda | `total_count` | Qué son de verdad las filas de cabecera leídas |
+| --- | --- | --- |
+| `"security-contact" cyclonedx` | **2.176** | 🔴 **Ninguna es un campo poblado.** Son **copias del esquema** (`anchore/syft`, `swiftlang/swift-package-manager` con el 1.7 empaquetado), **parsers** (`sbom-tool/sbom-tools`), **tablas del enum** (`cdxgen`) y **structs** (`CycloneDX/cyclonedx-go`) |
+| `"security-contact" bom.json` | **41** | La cifra honesta. Aquí sí aparecen un SBOM real y un `docs/CRA_COMPLIANCE.md` |
+
+⇒ **`63-L1`, el hallazgo del pase: el formato para contestar la Puerta 37 lleva años publicado,
+viaja dentro del esquema de CADA herramienta del plano, lo parsea CADA biblioteca — y está
+poblado en el orden de las decenas.** Es el resultado del `pedigree` del pase 62 **un piso más
+abajo y con el mismo patrón**: especificado, transportado, no usado.
 
 ## 🧱 El sustrato del COMPONENTE VENDORIZADO — verificado 2026-12-22, pase 62 (`search/repositories` + bytes + `git ls-remote`)
 
@@ -209,18 +265,6 @@ forma de RUTA no mide si la ruta existe — mide si alguien la CITA. Y su cero s
 ausencia.** La regla del pase 59 (*enumerar vence a adivinar*) se amplía: **no sólo para grafías de
 `LICENSE`, sino para toda afirmación sobre la FORMA del árbol.**
 
-> ## 🔄 Pase 59, 2026-12-18 — **la capa que contesta la Puerta 33 no es un repositorio de cumplimiento: son los PROYECTOS MISMOS, declarando su régimen en `SECURITY.md`**
->
-> El pase 58 encontró que la capa fundacional de la Puerta 32 eran **mapas de la autoridad**
-> (ontologías, grafos, FAQ). La Puerta 33 tiene una capa distinta y **no estaba censada en 33
-> puertas**: proyectos de software **en producción** que escriben, en su propio árbol, **qué rol
-> de la CRA tienen y quién lo asume**.
->
-> 🥇 **Y el hallazgo de forma: el fichero canónico ya existía y es `SECURITY.md`** — **7 de los 12**
-> repositorios localizados ponen ahí la declaración, un fichero que GitHub ya pedía para otra cosa
-> (el canal de reporte de vulnerabilidades). **Nadie tuvo que inventar un artefacto: se reutilizó
-> uno.**
-> 
 | Proyecto | ★ | Licencia **por bytes** (insignia) | Quién se declara, y **de qué proyecto** | Fichero |
 |---|---|---|---|---|
 | [`ansible/awx`](https://github.com/ansible/awx) | 15.692 | **Apache-2.0** (`NOASSERTION`) · `LICENSE.md` 9.303 B, nombra en la **línea 1** | 🥇 **Red Hat, Inc.**, citando el **art. 3(14)** y publicando **buzón propio**: `cra-steward@redhat.com` | `SECURITY.md` |

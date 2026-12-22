@@ -167,6 +167,26 @@ servers** reported in production, with MCP SDKs downloaded ~97M times/month.
 
 ### North America
 
+#### 📌 Pase 63, 2026-12-22 — **la región ESCRIBE la guía del canal de aviso y NO escribe el deber de usarlo hacia arriba: cinco agencias firman cómo se recibe un reporte, ninguna obliga a emitirlo al mantenedor**
+
+- 🔴 **Buscado explícitamente y NO ENCONTRADO:** ninguna norma federal estadounidense obliga a un
+  fabricante a notificar al **mantenedor upstream** la vulnerabilidad de un componente abierto que
+  integró. El deber existe en EMEA; aquí **no tiene instrumento vinculante**.
+- ✅ **Lo que sí escribe, y es de primera calidad:** la guía conjunta
+  *«Establishing a Coordinated Vulnerability Disclosure Program to Work With Security Researchers»*,
+  publicada el **15-07-2026**. Trata el **safe harbor** y recomienda publicar un
+  **`security.txt`** — el mismo artefacto que la definición de `security-contact` de CycloneDX
+  admite como URI `dns:` (RFC-4501). **La guía y el formato apuntan al mismo sitio sin citarse.**
+- 🥇 **Y es VOLUNTARIA:** *Secure by Design* de CISA es un programa de adhesión, no un mandato. Para
+  agencias federales rige la guía de VDP de **NIST SP 800-216**, que obliga a **recibir**, no a
+  **emitir hacia arriba**.
+- **Jugadores:** CISA y NSA ocupan la capa de guía; NIST la de marco; AWS, Microsoft Azure y Google
+  Cloud la de infraestructura. **`cisagov/CSAF` (★135) es el repositorio de la propia agencia — y no
+  lleva concesión de licencia a nivel de repositorio** (medido hoy).
+- **Cifra de encuadre, atribuida:** NA sostiene ~**38,5 %** de la cuota regional del mercado de IA
+  empresarial (BCC Research) y se le proyecta un **CAGR del 27 % entre 2026 y 2031**
+  (MarketsandMarkets) — **fuente secundaria de investigación de mercado, no primaria.**
+
 #### 📌 Pase 62, 2026-12-22 — **la región AFLOJÓ este año: la OMB rescindió en enero de 2026 los memorandos federales de atestación, y lo único vinculante que queda sobre componentes abiertos es SECTORIAL**
 
 **Primera vez que esta KB mide una región moviéndose HACIA ATRÁS sobre el mismo deber en el que otra
@@ -267,32 +287,6 @@ riesgo asimétrico que sí es actionable hoy: **vender actualizaciones de seguri
 obsoleta convierte al vendedor en FABRICANTE de esa versión bajo la CRA** si el producto toca la UE
 — y la mayoría de los contratos de soporte extendido de clientes norteamericanos **no lo han
 mirado**.
-
-#### 📌 Pase 59, 2026-12-18 — **la región NO tiene la figura y SIN EMBARGO exporta los custodios: el declarante mejor documentado del plano es una sociedad estadounidense sometiéndose a un reglamento europeo**
-
-**Cero figura de custodio de software abierto.** Buscado y no encontrado: ni norma federal ni norma
-estatal crea una categoría de *steward* ni impone deber alguno a quien sostiene un proyecto abierto.
-Lo más cercano sigue siendo **secure-by-design y el SBOM por vía de CONTRATACIÓN PÚBLICA**, es decir
-**deber del COMPRADOR**, no del mantenedor. En el plano general de IA, la regulación la escriben los
-estados: las leyes de transparencia de **California** y la *Responsible AI Governance Act* de
-**Texas** en vigor **1 ene 2026**, y la **Colorado AI Act** desde **30 jun 2026**; a escala federal
-el *America's AI Action Plan* (jul 2025) es de **habilitación**, no de restricción.
-
-🥇 **Y el hallazgo regional, que invierte el papel que esta KB le venía asignando:** el `SECURITY.md`
-más completo de los doce medidos es el de [`ansible/awx`](https://github.com/ansible/awx), y declara
-custodio a **Red Hat, Inc.** —*legal person* **estadounidense**— citando el **art. 3(14)** de un
-reglamento **europeo** y abriendo un buzón propio (`cra-steward@redhat.com`). Red Hat declara además
-el mismo papel sobre **Fedora**, con la propuesta tramitándose en el consejo del propio proyecto.
-⇒ 📌 **North America no es el SUJETO de esta norma: es el mayor PROVEEDOR de sujetos.** La región sin
-la figura es la que más la está usando, porque sus proyectos tienen usuarios europeos.
-
-🔧 **Oportunidad, y es distinta de la europea.** Aquí no se vende cumplimiento: se vende
-**cobertura de cartera**. La pregunta que abre la conversación es *«¿cuántos de los repositorios que
-publicáis tienen un `legal person` nombrado, y cuántos dejan la due diligence del art. 13(5) entera
-en manos de vuestros clientes europeos?»*. El entregable es la `Receta 179` corrida sobre **toda** la
-cartera pública, y el argumento es **comercial antes que regulatorio**: un componente sin custodio
-nombrado es un componente que el comprador europeo tiene que justificar él mismo.
-
 
 #### 🗓️ Pase 57 (2026-12-18) — **la región sin figura: no hay multa porque no hay a quién multar, y la pelea de 2026 es federal contra estatal**
 
@@ -1975,6 +1969,28 @@ no su sujeto.**
 
 ### EMEA
 
+#### 📌 Pase 63, 2026-12-22 — **la única región que escribe el deber ascendente, y lo escribe SIN FILTRO DE EXPLOTABILIDAD: el fabricante puede estar a salvo y seguir obligado a avisar al mantenedor**
+
+- 🥇🥇🥇 **El instrumento, y es único en el mundo:** el **art. 13 del CRA** obliga al fabricante que
+  encuentra un fallo en un componente integrado —**software libre incluido**— a **notificar a quien
+  fabrica o mantiene ese componente**, y, si ha construido el arreglo, a **pasarle el código o la
+  documentación**.
+- 🥇🥇 **La asimetría que no tiene ninguna de las 36 puertas anteriores** (análisis de Kirkland):
+  **si el fallo no es explotable en el producto del propio fabricante, el reporte a ENISA pasa a ser
+  VOLUNTARIO — y el aviso al upstream SIGUE SIENDO OBLIGATORIO.** ⇒ es el **único deber medido en 37
+  puertas que no lleva filtro de explotabilidad**, y por tanto el que **más veces se dispara**.
+- **El reloj, en dos tiempos:** reporte descendente a ENISA/CSIRT desde el **11-09-2026**; el
+  régimen pleno del art. 13, **11-12-2027**.
+- 🔴 **Lo que la región NO resuelve, y lo señalan DLA Piper y Lexology:** **quién paga el arreglo
+  upstream**, y si el fabricante puede siquiera arreglarlo **sin cooperación del mantenedor**. El
+  deber tiene destinatario y **no tiene contraprestación**.
+- ✅ **La región también está en la capa técnica, por la vía del Estado:** `gocsaf/csaf` y
+  `BSI-Bund/secvisogram` son del **BSI alemán**, los dos **Apache-2.0**; `NCSC-NL` y `NCSC-UK`
+  co-firman la guía internacional de CVD.
+- **Cifra de encuadre, atribuida:** **9 %** de las organizaciones EMEA declara resultados de negocio
+  medibles en la mayoría de sus proyectos de IA (IDC); cumplimiento de alto riesgo del AI Act el
+  **02-08-2026**, con sanciones de hasta **35 M€ o el 7 %** de la facturación global.
+
 #### 📌 Pase 62, 2026-12-22 — **la ÚNICA región del mundo donde el disparador del deber es la MODIFICACIÓN MISMA: quien modifica sustancialmente SE CONVIERTE en fabricante, y el reloj ya empezó**
 
 - ✅ **CRA — el calendario, medido:** las **obligaciones de notificación aplican desde el
@@ -2093,52 +2109,6 @@ Para cada proyecto abierto que el cliente sostiene —(a) ¿es custodio o fabric
 (b) ¿qué versiones declara vivas y dónde lo declara?, (c) ¿cuándo arranca su reloj, 2026 o 2027?—
 con el **11 dic 2027** como fecha de venta y **el `status` de `SECURITY-INSIGHTS.yml` como
 entregable legible por máquina**. Es la única región donde esto se vende como obligación.
-
-#### 📌 Pase 59, 2026-12-18 — **la Puerta 33 se contesta aquí y en ningún otro sitio: la única región con la figura, y la que dejó SIN DEFINIR el filtro que la decide**
-
-**EMEA es la única de las cuatro regiones con una figura jurídica de custodio de software abierto**,
-y la define el **art. 3(14) de la CRA** (Reglamento (UE) 2024/2847) en cuatro patas: **(1)** *legal
-person*, **(2)** *other than a manufacturer*, **(3)** con el **propósito** de dar soporte
-sistemático y sostenido a un software abierto *intended for commercial activities*, y **(4)** que
-**asegura su viabilidad**. Las obligaciones están en el **art. 24** y son deliberadamente
-*«light-touch and tailor-made»*. La **guía de la Comisión** llegó el **27 jul 2026**
-(`C(2026) 5252 final`) y es lo que convierte la definición en aplicable: puntos **70-83**.
-
-**Los dos relojes, y no son el mismo:** notificación del **fabricante** desde **11 sep 2026**;
-obligaciones del **custodio** desde **11 dic 2027**. Una misma organización con un proyecto en cada
-casilla **reporta desde dos fechas distintas**.
-
-🥇 **El hallazgo que define la región: la categoría no tiene puerta de entrada.** No se pide, no se
-concede, no se registra, no se puede abandonar, y **ningún regulador nominará custodio** para un
-proyecto que no lo tenga, *«however important the project»*. Se extingue sola cuando el soporte cesa
-(`point 83`). **Lo único que la organización decide es su propósito.**
-
-🔴 **Y el agujero en el centro, que es `G59-3`: el filtro que decide todo es el que la Comisión NO ha
-aclarado.** La petición de guía sobre qué cuenta como *legal person* sigue en **🛑 Pending
-Guidance**, y la única respuesta publicada sobre el término está en **⚠️ Draft** y ocupa una línea.
-⇒ **Los grupos de mantenedores sin personalidad jurídica —que son muchos de los proyectos que de
-verdad importan— están en una casilla que todavía no existe.**
-
-**Declarantes europeos medidos por bytes en este pase**, con la región tomada del titular del
-copyright y del propio texto de la declaración, **no del nombre del autor ni de un sufijo de
-*handle*** (deuda 18 de `energy` 63): **AvaloniaUI OÜ** (Estonia) en
-[`AvaloniaUI/Avalonia`](https://github.com/AvaloniaUI/Avalonia), **Meetecho** (Italia) en
-[`meetecho/janus-gateway`](https://github.com/meetecho/janus-gateway), con política fechada el **14
-sep 2026** y versión **1.0.1**, y **OpenStudio** (Francia) en
-[`thelia/thelia`](https://github.com/thelia/thelia).
-
-**Contexto de mercado de la región, atribuido:** **IDC** mide que sólo el **9 %** de las
-organizaciones EMEA obtuvo resultados medibles de la mayoría de sus proyectos de IA en dos años y
-sitúa el bloqueo en **la ejecución, no en la ambición**; **WWT** da **12 %** con estructuras de
-gobernanza dedicadas; un informe de **OCDE** citado por TNW pone la **falta de competencias** como
-barrera principal para la mitad de las pymes encuestadas. El plazo de alto riesgo del AI Act (**2 ago
-2026**, hasta **35 M € / 7 %**) sigue siendo la fecha que abre presupuesto.
-
-🔧 **Oportunidad, y es la más directa de las cuatro:** el **paquete de calificación y expediente**
-(`Recetas 179` + `180`), 3-4 semanas, con el argumento exacto de que **no hay certificado que
-comprar**: lo que resiste una pregunta de la autoridad es un **expediente de conducta**, y quien no
-lo tenga no tendrá nada que enseñar porque **no existe un registro donde figurar**.
-
 
 #### 🗓️ Pase 57 (2026-12-18) — **el Digital Omnibus YA ESTÁ EN VIGOR, el AI Office centraliza la ejecución, y la CRA exime de multa al custodio de software abierto**
 
@@ -4121,6 +4091,30 @@ revisión legal con la cita exacta** (`G56-1`), nunca como dictamen.
 
 ### APAC
 
+#### 📌 Pase 63, 2026-12-22 — **la región escribe LA OTRA MITAD de la cadena: Japón organiza al mantenedor QUE RECIBE el aviso, y es la única del mundo que lo hace — pero no obliga a nadie a mandarlo**
+
+- 🥇🥇🥇 **El hallazgo regional del pase:** la guía de partenariado de **IPA/JPCERT** de Japón
+  describe el deber **del lado del receptor**: cuando a un desarrollador se le notifica una
+  vulnerabilidad en su software, **verifica**, y el caso confirmado se publica en el portal **JVN**.
+  Está **alineada con ISO/IEC 29147**. ⇒ **EMEA escribe al que AVISA y Japón organiza al que RECIBE:
+  son las dos mitades del mismo acto, en dos regiones, y no se solapan.**
+- ✅ **Japón también co-firma** la guía internacional de CVD del **15-07-2026** (**JPCERT/CC**), y es
+  el **único firmante de APAC**.
+- ⚠️ **India es el caso más vinculante en apariencia y el más matizado al medirlo:** el *blueprint*
+  de **CERT-In del 25-05-2026** exige contener o remediar vulnerabilidades explotadas conocidas,
+  **pero el propio análisis de CSA señala que los plazos se formulan como «expectativas
+  indicativas», no como obligación jurídica**. Una guía de junio de 2026 para OEM pide divulgar de
+  inmediato lo Crítico (CVSS 9,0-10,0) y Alto (7,0-8,9) **y entregar un *bill of materials* de
+  hardware, software, criptografía e IA a los clientes indios, CERT-In incluido**. 🔴 **Ninguno de
+  los dos nombra al mantenedor upstream como destinatario.**
+- **Singapur:** el MOU SingCERT–CERT-In del **14-10-2026** es **cooperación entre agencias, no un
+  mandato de divulgación**; CSA coordina por su *Responsible Vulnerability Disclosure Policy*.
+- 🔴 **`2063-G1` — CHINA:** buscado, **sin resultado** sobre deber de aviso ascendente. **El canal es
+  inglés; el hueco puede ser del canal y no del derecho chino.**
+- **Cifra de encuadre, atribuida:** **63 %** de uso empresarial de IA generativa en APAC, por encima
+  de NA y Europa (Forrester); **96 %** de las organizaciones APAC prevé subir el gasto en IA un
+  **15 %** en 2026 (Lenovo CIO Playbook).
+
 #### 📌 Pase 62, 2026-12-22 — **la región donde el deber llega por el REGULADOR SECTORIAL y no por ley horizontal, con India como el caso más vinculante y China como un hueco DECLARADO**
 
 - ⚠️ **Japón: no hay ley.** A agosto de 2026 **ninguna norma japonesa exige SBOM para productos
@@ -4218,36 +4212,6 @@ vida sí son exigibles **por contrato**. ⇒ Entregable: **el paquete de evidenc
 (`SECURITY-INSIGHTS.yml` con `status`, política del art. 24(1) si procede, canal de
 vulnerabilidades), vendido al proveedor como **requisito de acceso al mercado europeo**, que es el
 único vector con fecha en esta región.
-
-#### 📌 Pase 59, 2026-12-18 — **buscado y NO ENCONTRADO: cero figura de custodio, y la región entra en la CRA por la puerta del FABRICANTE, no por la del mantenedor**
-
-🔴 **Hueco informado, no cobertura (`G59-6`).** Se buscó figura equivalente al *open-source software
-steward* en los marcos de Singapur, Japón, Corea, China, Australia e India y **no se encontró
-ninguna**. Lo que existe son **esquemas de certificación de PRODUCTO** —que miran al fabricante— y
-regulación de IA por sector: Singapur consulta sobre uso de IA en entidades financieras
-(transparencia, responsabilidad, supervisión del riesgo) y China empareja su programa nacional
-**«AI Plus»** con medidas de gobernanza. **Ninguno regula a quien sostiene un proyecto abierto.**
-
-**Adopción, atribuida y con las fuentes en desacuerdo:** **Forrester** sitúa a **Singapur, Australia,
-Nueva Zelanda y Corea del Sur por delante de la mayoría de países de North America y Europa** en
-adopción empresarial de IA; **AlphaSense** mide lo contrario en urgencia —los encuestados de APAC son
-**menos** propensos a ver la adopción como línea divisoria competitiva— y describe a **Japón como
-cauto**. **No se promedian.** El *CIO Playbook 2026* de Lenovo da **96 %** de organizaciones
-aumentando inversión en IA, con una media del **+15 %** en 2026. **Confluent** cifra en **49 %** las
-empresas de APAC que señalan infraestructura insuficiente de datos en tiempo real como barrera.
-La **soberanía del dato** es el eje que ordena las decisiones de arquitectura.
-
-🥇 **La consecuencia que sí es accionable, y se sigue del Hallazgo 1:** un proveedor de APAC que
-**vende** software en el mercado europeo es **fabricante** (art. 13), con marcado CE, evaluación de
-conformidad y notificación desde **11 sep 2026** — **no** tiene el régimen ligero del art. 24. ⇒ **La
-pregunta correcta para esta región no es «¿somos custodio?» sino «¿cuál de nuestros artefactos se
-pone en el mercado europeo?»**, que es la pregunta del `point 74` leída desde fuera de la UE.
-
-🔧 **Oportunidad:** clasificación de cartera orientada a **exportación**, con la `Receta 179` corrida
-al revés —empezando por *«¿qué monetizamos en la UE?»*— y el aviso de que para esos artefactos el
-reloj ya corrió. Mercado grande, presión regulatoria local **nula** sobre el mantenedor: **se vende
-por acceso a mercado, no por cumplimiento doméstico.**
-
 
 #### 🗓️ Pase 57 (2026-12-18) — **Corea pone la única multa con nombre y apellidos de la región, y la pone FIJA; India lidera en adopción y amenaza con legislar; Japón es el escéptico**
 
@@ -6083,6 +6047,30 @@ tenga el esquema montado antes de que termine el aplazamiento llega con producto
 
 ### LATAM
 
+#### 📌 Pase 63, 2026-12-22 — **BUSCADO EN CASTELLANO Y EN PORTUGUÉS, Y NO ENCONTRADO: ni Brasil ni México ni Chile escriben el deber ascendente — y la exclusión de la región vuelve a estar en el BLOQUE DE FIRMANTES, no en el articulado**
+
+- 🔴 **Buscado explícitamente en las dos lenguas de la región y NO ENCONTRADO:** no se halló
+  instrumento que obligue a notificar una vulnerabilidad al **mantenedor** de un componente abierto
+  en **Brasil, México ni Chile**. **Se escribe como hueco, no se deja en silencio.**
+- 🥇🥇 **`62-L6` aplicada otra vez y vuelve a rendir — contar los firmantes.** La guía conjunta de
+  CVD del **15-07-2026** la sellan **CISA · NSA · JPCERT/CC · NCSC-NL · NCSC-UK**: **NA 2, EMEA 2,
+  APAC 1, LATAM 0.** La ausencia de la región **no está en el texto: está en la portada.** Es la
+  **segunda vez consecutiva** que esta técnica coloca a LATAM fuera de un régimen sin que ninguna
+  cláusula la mencione.
+- ⚠️ **Lo que sí hay, y es adyacente, no el deber:** **Chile**, Ley **21.663** de ciberseguridad en
+  vigor con la **ANCI** supervisando, y consultas sobre estándares obligatorios abiertas en **mayo**
+  y **noviembre de 2026**. **México**, Plan Nacional de Ciberseguridad **2025-2030**, aplicable a la
+  **administración pública federal**, con la ley de ciberseguridad **todavía en el Senado**.
+  **Brasil**: nada sobre divulgación coordinada en los resultados.
+- 🥇 **La vía por la que el deber SÍ llega a la región, y es la vendible:** **por exportación.** Un
+  proveedor mexicano, chileno o brasileño que venda software en la UE queda sujeto al art. 13 del
+  CRA **igual que un fabricante europeo**. ⇒ **el deber ascendente entra en LATAM por el contrato de
+  exportación, no por el derecho local** — que es exactamente el patrón que el pase 59 midió en NA
+  («la región no tiene la figura y sin embargo exporta los custodios»).
+- **Cifra de encuadre, atribuida:** ~**40 %** de las organizaciones ya implementa IA y **68 %** de
+  esas prevé escalar en 12 meses (RSM, >400 líderes); **sólo el 20 %** tiene gobernanza de IA
+  plenamente establecida (Creatio, 158 decisores) — **investigación patrocinada por proveedor.**
+
 #### 📌 Pase 62, 2026-12-22 — **la región NO aparece: no se encontró instrumento de cadena de suministro de software en Brasil ni en México, y el documento que armoniza el deber en las otras tres regiones EXCLUYE a LATAM en su lista de FIRMANTES**
 
 🥇🥇 **`62-L6` — EL HUECO NO ESTÁ EN LA PROSA, ESTÁ EN EL BLOQUE DE FIRMAS.** Las **CISA 2026 Minimum
@@ -6192,39 +6180,6 @@ empezar. (2) **Puente de exportación**: igual que en APAC, el proveedor LATAM q
 hereda por contrato la *due diligence* del art. 13(5) — **y aquí Globant tiene la ventaja de operar
 en las dos puntas del puente.** (3) 🔴 **Lo que NO se vende aquí es cumplimiento local del cese:
 no existe, y presentarlo como si existiera es el error que esta sección evita por séptimo pase.**
-
-#### 📌 Pase 59, 2026-12-18 — **buscado y NO ENCONTRADO: cero figura y cero norma en trámite que nombre al mantenedor de software abierto — y la pregunta de esta puerta apunta a la propia Globant**
-
-🔴 **Hueco informado, no cobertura (`G59-6`).** Se buscó figura equivalente al custodio en Brasil,
-México, Chile, Colombia, Argentina, Perú y Uruguay y **no se encontró ninguna**, ni vigente ni en
-trámite. Lo que hay es regulación de IA desigual: **Baker McKenzie** constata que **ningún país
-latinoamericano tiene hoy un régimen de IA maduro y armonizado** entre sectores; **Perú** publicó el
-reglamento de su ley de IA en **septiembre de 2025**, con estructura basada en riesgo y supervisión
-humana para usos de alto riesgo; **Uruguay** fue el **primer país de la región en firmar el convenio
-marco de IA del Consejo de Europa** (2025). 🔴 **La fuente que da estas dos fechas es internamente
-inconsistente en otras y se cita con ese grado.**
-
-**Adopción, atribuida y con las dos encuestas en desacuerdo:** **Creatio** (158 decisores) da **54 %**
-de organizaciones con IA más allá de la prueba y sólo **20 %** con gobernanza plenamente establecida;
-**RSM** (*AI Readiness in Latin America 2026*) da **~40 %** ya implementando y **68 % de esos
-adoptantes** preparando ampliación en 12 meses. **Miden cosas distintas y no se ponen una al lado de
-la otra.** **Thomson Reuters** sitúa a **México y Brasil** al frente por volumen de proyectos y
-financiación, seguidos de **Chile, Colombia y Argentina**.
-
-🥇🥇 **Y el hallazgo propio de la región, que es el más incómodo y el más útil: la Puerta 33 apunta a
-Globant.** Globant es una **persona jurídica de origen latinoamericano** que **publica software
-abierto** y cuyos clientes están en la UE. Por el `point 74`, la pregunta *«¿de cuál de los
-repositorios que publicamos somos custodio, de cuál fabricante y de cuál ninguno?»* **es una pregunta
-que Globant tiene sobre sí misma, y hoy no está contestada en esta KB.** ⇒ 📌 **Es la única puerta de
-las 33 cuyo primer cliente es el propio estudio**, y contestarla produce a la vez el entregable y la
-referencia que lo vende.
-
-🔧 **Oportunidad doble:** (1) **exportadores de software de la región hacia la UE**, con la misma
-clasificación por acceso a mercado que APAC; (2) **la cartera pública de la propia Globant**, corrida
-con la `Receta 179`, como caso de referencia. 🔴 **Y lo que NO se afirma: no se midió ni un solo
-repositorio de Globant en este pase.** Queda como `G59-5` ampliado y como primera tarea de la
-nominación nº 2 del pase 60.
-
 
 #### 🗓️ Pase 57 (2026-12-18) — **el hallazgo regional del pase: la ANPD brasileña se convirtió en AGENCIA REGULADORA, y eso cambia más que cualquier ley de IA pendiente**
 
@@ -9625,3 +9580,80 @@ FABRICANTE en EMEA.** El mismo acto, cuatro consecuencias.
 en los pases 58-61 y en `energy` 64 — **no se re-publican**; `SAP/fork-metadata-standard` (★5,
 adopción **cero**, nombre **colisionado** con hard-forks de blockchain); `filename:` **tokenizado**
 (`61-L7`, reconfirmado); `renovatebot/renovate` **AGPL-3.0** y por tanto **no empaquetable**.
+
+## 📊 Pase 63 (Puerta 37) — resumen por región, huecos y nominaciones
+
+> ⚠️ **Nota de convención, declarada:** esta sección se **AÑADE** y la del pase 62 **se conserva**.
+> El clon es `--depth 1` y `intel/market.md` contenía **una sola** sección `## 📊`, así que no hay
+> historia con la que distinguir *«se reemplaza cada pase»* de *«es la primera de su clase»*. **Un
+> punto de dato no decide entre dos hipótesis.** Se elige la lectura no destructiva: si la
+> convención era reemplazar, el coste es una sección de más; si era conservar, reemplazar habría
+> borrado la única nominación escrita. **Es una elección, no una medición.**
+
+### El deber, colocado: la cadena tiene DOS MITADES y cada región escribe como mucho UNA
+
+| Región | ¿Obliga a AVISAR al mantenedor? | ¿Organiza al mantenedor QUE RECIBE? | Instrumento |
+| --- | --- | --- | --- |
+| **EMEA** | ✅ **SÍ — única del mundo**, y **sin filtro de explotabilidad** | ❌ no | **CRA art. 13**; pleno **11-12-2027** |
+| **APAC** | ❌ no | ✅ **SÍ — única del mundo** (Japón) | **IPA/JPCERT**, ISO/IEC 29147, portal **JVN** |
+| **North America** | ❌ no | ⚠️ sólo como **guía voluntaria** | Guía conjunta CVD **15-07-2026**; NIST SP 800-216; *Secure by Design* |
+| **LATAM** | 🔴 **no encontrado** (buscado en ES y PT) | ❌ no | Sólo adyacentes: Chile **Ley 21.663**/ANCI; México Plan Nacional 2025-2030 |
+
+🥇 **La conclusión que sirve en una propuesta:** **nadie escribe la cadena entera.** El fabricante
+europeo está obligado a mandar un aviso **a un mantenedor que sólo Japón ha organizado para
+recibirlo**, por un canal que **sólo Norteamérica ha documentado**, y **LATAM no aparece en ninguna
+de las tres mitades salvo por exportación**. Un cliente global necesita las tres piezas y **ninguna
+jurisdicción se las da juntas.**
+
+### 🔴 Huecos de este pase, nombrados (un hueco declarado es información; el silencio parece cobertura)
+
+- **`2063-G1` — CHINA.** Buscado, **cero resultados** sobre deber de aviso ascendente. Canal inglés.
+- **`2063-G2` — EL TEXTO PRIMARIO DEL ART. 13, TERCERA VEZ SIN LEER.** 🔴 **Ningún host normativo es
+  alcanzable desde esta sesión:** `eur-lex.europa.eu` devuelve **403 `connect_rejected`** (**29.º
+  pase**, `P9` acertada) y **`acquislaw.com` y `european-cyber-resilience-act.com` devuelven
+  `ENOTFOUND`** — están fuera de los dominios permitidos. **Todo el articulado de este pase viene de
+  comentario de despacho (Kirkland, DLA Piper, Lexology, TuxCare), NO del Diario Oficial.** Se marca
+  como fuente secundaria en todas las filas.
+- **`2063-G3` — JAPÓN Y COREA EN LENGUA ORIGINAL.** Heredado como `2062-G7` y `2061-G5`. **La guía de
+  IPA/JPCERT se leyó en resumen inglés, no en japonés.** Tercer pase sin pagar.
+- **`2063-G4` — EL CENSO POR `ls-tree`.** Nominación nº 2 del pase 61, **sin pagar, 3.er pase**.
+- **`2063-G5` — LICENCIA POR BYTES de `endlessm/linux` y `ARM-software/u-boot`:** heredado como
+  `2062-G6`, **sigue sin leerse**. GPL por reputación, que en esta KB no cuenta como medición.
+- **`2063-G6` — LA MUESTRA DEL CENSO ES DE 20 Y ESTÁ ELEGIDA A MANO.** Son componentes C/C++ de
+  infraestructura. **No es una muestra aleatoria y el 85 % no se puede extrapolar al ecosistema.**
+  Es el defecto metodológico más serio del pase y se publica.
+- **`2063-G7` — NO SE MIDIÓ `security.txt` EN LOS DOMINIOS.** La guía de CISA lo recomienda y
+  CycloneDX lo admite como URI `dns:`, pero **no se comprobó `/.well-known/security.txt` en ningún
+  dominio real.** Es la mitad que falta de la Receta 191.
+
+✅ **`2062-G4` PAGADA** (en negativo: `opensbom-generator/spdx-sbom-generator` no tiene concesión y
+su README redirige a Trivy). **De los 7 huecos del pase 62, 5 siguen abiertos** ⇒ `P12` acertada.
+
+### 🎯 Nominaciones para el pase 64
+
+1. 🥇🥇🥇 **PUERTA 38 — ¿QUIÉN PAGA EL ARREGLO UPSTREAM?** DLA Piper y Lexology señalan el agujero
+   exacto del art. 13 y **ninguna de las 37 puertas lo ha tocado**: el fabricante debe pasar el
+   arreglo al mantenedor, **y la norma no dice quién lo financia ni qué pasa si el mantenedor no
+   coopera o no existe.** Es la Puerta 37 con el dinero puesto encima, y conecta con el **custodio**
+   del pase 60. **Preguntas falsables: ¿existe algún instrumento que asigne el coste? ¿cuántos de
+   los fondos de sostenibilidad OSS (Alpha-Omega, Sovereign Tech Fund, FOSSEU) nombran el CRA en su
+   criterio de elegibilidad? ¿qué proporción de una muestra de mantenedores declara capacidad de
+   recibir un parche de un tercero?**
+2. 🥇🥇 **FLOTA — `63-L2`, LA RAMA ES UN EJE DE FALLO: adoptar `git ls-remote --symref HEAD` como
+   PRIMERA sonda de todo censo por bytes, en las doce industrias.** Cuesta una llamada, y en este
+   pase convirtió un falso ausente en un hallazgo. Es la nominación más barata y más transversal de
+   las últimas diez.
+3. 🥇🥇 **FLOTA — `63-L3`: el README resuelve la LICENCIA, la enumeración resuelve la RUTA.** `64-L3`
+   queda **afinada, no refutada**: son dos preguntas y dos canales.
+4. 🥇 **PAGA `2063-G7`** (medir `/.well-known/security.txt` en dominios reales): es el hueco más
+   barato del pase y completa la Receta 191.
+5. 🥇 **ENDURECER EL SOBRE (`63-L7`).** 11 aciertos de 13 es un sobre fácil, no un buen pase.
+   **Prohibir predicciones ya ganadas** (`P1` de supuesto base, `P9` de host caído) y sellar al
+   menos **tres** predicciones que el pase anterior no pudiera haber contestado.
+
+⛔ **MEDIDO Y NO VIRGEN (no re-gastar un pase):** las licencias de las plataformas base (Odoo
+**LGPL-3.0**, ERPNext **GPL-3.0**, Huly **EPL-2.0**, NocoBase **AGPL-3.0**) están leídas por bytes
+en los pases 58-61 — **no se re-publican**; `renovatebot/renovate` **AGPL-3.0** y
+`l3montree-dev/devguard` **AGPL-3.0** (medida hoy) ⇒ **ninguna de las dos es empaquetable**;
+`eur-lex` inalcanzable (**29.º pase**, no volver a gastar llamadas); `filename:` **tokenizado**
+(`61-L7`); `SAP/fork-metadata-standard` (★5, adopción cero).

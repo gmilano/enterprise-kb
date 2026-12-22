@@ -1,0 +1,22 @@
+slug	licencia_publicada	canal	capa	funcion_puerta37
+CycloneDX/specification	Apache-2.0	bytes(11341B)	sustrato	define security-contact
+oasis-tcs/csaf	spec-HTML(1372B)	bytes(api=NOASSERTION, CORRECTO)	sustrato	define el documento
+ossf/osv-schema	Apache-2.0	api	sustrato	identifica por paquete
+openvex/spec	CC0-1.0	api	sustrato	respuesta no-explotable
+gocsaf/csaf	Apache-2.0	bytes(LICENSE-Apache-2.0.txt; api=NOASSERTION)	herramienta	ESCRIBE
+BSI-Bund/secvisogram	Apache-2.0	api	herramienta	ESCRIBE
+vulnlog/vulnlog	Apache-2.0	api	herramienta	ESCRIBE
+l3montree-dev/devguard	AGPL-3.0	bytes(DEP5 34947B; api=NOASSERTION)	herramienta	ESCRIBE/DESCARTADO
+interlynk-io/sbomqs	Apache-2.0	api	herramienta	VALIDA
+guacsec/guac	Apache-2.0	api	herramienta	VALIDA
+openvex/discovery	Apache-2.0	api	herramienta	VALIDA
+sbom-tool/sbom-tools	MIT	api	herramienta	VALIDA
+anchore/grype	Apache-2.0	api	herramienta	LLEVA
+CycloneDX/cyclonedx-go	Apache-2.0	api	herramienta	LLEVA
+cisagov/CSAF	SIN-CONCESION-DE-REPOSITORIO	enumeracion(solo tools/csaf2md/LICENSE.md)	sustrato	guia estatal
+google/oss-vulnerability-guide	CC-BY-4.0	api	guia	redaccion del aviso
+disclose/dioterms	CC0-1.0	api	guia	terminos de safe harbor
+securitytxt/securitytxt.org	MIT	api	guia	el canal security.txt
+DigitalTrustCenter/sectxt	EUPL-1.2	api	herramienta	valida security.txt
+neodyme-labs/solana-security-txt	Apache-2.0	api	herramienta	security.txt on-chain
+ossf/wg-vulnerability-disclosures	-	api	guia	grupo de trabajo CVD

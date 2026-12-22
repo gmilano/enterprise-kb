@@ -6,6 +6,31 @@ updated: 2026-12-22
 
 # 🎯 Agentes AI — Enterprise
 
+> ## 🔄 Pase 63, 2026-12-22 — **la capa que contesta la Puerta 37 sabe VALIDAR el destinatario y no sabe ESCRIBIRLE: de 22 artefactos del pase 62, CINCO tocan el campo del contacto de seguridad y CERO emiten un informe hacia arriba**
+>
+> El pase 62 cerró que el `pedigree` de CycloneDX sabe decir *qué hay* y no *quién lo tocó*. La
+> Puerta 37 pregunta por el **destinatario**: si el CRA obliga al fabricante a avisar al
+> **mantenedor** del componente que vendorizó, ¿a quién se le escribe?
+>
+> 🥇🥇🥇 **El sobre (`P5`) se selló diciendo que ningún campo del `pedigree` nombra a un mantenedor.
+> ACIERTA — y por eso mismo el pase 62 miró al sitio equivocado. El campo EXISTE, y está a un
+> elemento de distancia:** `externalReferences[].type = "security-contact"`, **uno de 43 valores del
+> enum de `bom-1.6.schema.json` (262.666 B leídos por bytes)**, cuya definición publicada dice
+> literalmente: *«Specifies a way to contact the maintainer, supplier, or provider in the event of a
+> security incident»*, con `mailto:` (RFC-2368), `tel:` (RFC-3966) y `dns:` (RFC-4501, Security TXT)
+> como formas de URI.
+>
+> 🥇🥇 **Y el dato que lo vuelve estructural: `maintainer` NO EXISTE como tipo en los 43.** El
+> mantenedor aparece en el esquema **exactamente una vez y en una sola capacidad: la de receptor de
+> un aviso de seguridad.** ⇒ **`63-L1`: el formato sí sabe decir QUIÉN, pero sólo para este deber.
+> La cadena de la Puerta 37 no se rompe en el FORMATO: se rompe en la ADOPCIÓN.**
+>
+> 🔴 **`P4` ACIERTA y por el margen máximo.** Sobre los 22 artefactos no-sustrato del pase 62:
+> `anchore/grype` (1), `anchore/syft` (1), `guacsec/guac` (1), `cdxgen/cdxgen` (7) e
+> `interlynk-io/sbomqs` (3) **tocan** el token `security-contact` — **y los cinco lo llevan como
+> copia del enum, como fila de tabla o como control de calidad. CERO lo EMITEN hacia el mantenedor.**
+> El más cercano es `sbomqs`, que **puntúa** si un SBOM nombra un contacto: un juez, no un remitente.
+
 > ## 🔄 Pase 62, 2026-12-22 — **la clase de agente que contesta la Puerta 36 existe y está toda en Apache-2.0, pero sólo sabe decir QUÉ hay: de 17 herramientas verificadas, 2 saben decir QUIÉN modificó**
 >
 > El pase 61 cerró que **nadie es custodio de una bifurcación** y que la bifurcación interna
@@ -79,6 +104,33 @@ updated: 2026-12-22
 > siendo custodiado es una ESPECIFICACIÓN, no un agente**, y su licencia no es de software
 > (*Community Specification License 1.0*). **La capa agéntica se compone POR ENCIMA del enum, no en
 > su lugar.**
+
+## ✅ Verificación fresca — 2026-12-22, pase 63 · canal `search/repositories` (SPDX de la API) + licencia **leída por bytes** donde la insignia dice `NOASSERTION` + `git ls-remote` (`refs`) para existencia
+
+**La capa de la Puerta 37: quién sabe hablar del destinatario de un aviso de vulnerabilidad.** Las
+13 filas son artefactos reales, verificados hoy; **`refs ≥ 1` en las 13** y control negativo
+inventado `gmilano/repo-inventado-control-p63` → **`refs = 0`**. La columna *función* dice si el
+artefacto **ESCRIBE** el aviso, lo **VALIDA**, o sólo **LLEVA** el vocabulario.
+
+| Proyecto | ★ | Licencia (canal) | Qué hace, y de qué lado de la Puerta 37 cae | Función |
+| --- | --- | --- | --- | --- |
+| [oasis-tcs/csaf](https://github.com/oasis-tcs/csaf) | 232 | **Términos de especificación en HTML** (bytes, 1.372 B; api=`NOASSERTION`, **y el `NOASSERTION` es CORRECTO**) | El comité OASIS del CSAF 2.0, aprobado por ISO/IEC en mayo de 2025. Es **el formato** del aviso. | sustrato |
+| [gocsaf/csaf](https://github.com/gocsaf/csaf) | 75 | **Apache-2.0** (bytes, en `LICENSE-Apache-2.0.txt`; api=`NOASSERTION` ⇒ **la insignia miente**) | Implementación de referencia en Go del BSI alemán: *trusted provider*, agregador y validador de CSAF. **Lo más cercano a un emisor completo.** | ESCRIBE |
+| [BSI-Bund/secvisogram](https://github.com/BSI-Bund/secvisogram) | 34 | Apache-2.0 (api) | Editor web de documentos CSAF, también del BSI. **Un humano redacta aquí el aviso que el fabricante manda arriba.** | ESCRIBE |
+| [ossf/osv-schema](https://github.com/ossf/osv-schema) | 281 | Apache-2.0 (api) | El esquema OSV: la vulnerabilidad descrita **por paquete y por rango de versiones**, que es como la ve quien vendoriza. | sustrato |
+| [openvex/spec](https://github.com/openvex/spec) | 207 | **CC0-1.0** (api) | OpenVEX: el formato mínimo para decir *«esta vulnerabilidad NO me afecta»*. **Es la respuesta, no el aviso.** | sustrato |
+| [openvex/discovery](https://github.com/openvex/discovery) | 3 | Apache-2.0 (api) | Localiza documentos VEX asociados a un artefacto. **Resuelve el descubrimiento, no el destinatario.** | VALIDA |
+| [vulnlog/vulnlog](https://github.com/vulnlog/vulnlog) | 22 | Apache-2.0 (api) | DSL para llevar el registro de decisiones sobre vulnerabilidades y generar VEX. | ESCRIBE |
+| [interlynk-io/sbomqs](https://github.com/interlynk-io/sbomqs) | 96 `refs` | Apache-2.0 (api) | Puntúa la calidad de un SBOM. 🥇 **Toca `security-contact` 3 veces: es el único artefacto del corpus que JUZGA si un SBOM nombra a quién avisar.** | VALIDA |
+| [guacsec/guac](https://github.com/guacsec/guac) | 1.594 | Apache-2.0 (api) | Grafo de la cadena de suministro. Lleva `security-contact` (1) y CSAF (15): **sabe leer el aviso, no emitirlo.** | VALIDA |
+| [anchore/grype](https://github.com/anchore/grype) | 13.521 | Apache-2.0 (api) | Escáner de vulnerabilidades. CSAF/VEX ×46. **El artefacto más estrellado del plano y no escribe hacia arriba.** | LLEVA |
+| [CycloneDX/cyclonedx-go](https://github.com/CycloneDX/cyclonedx-go) | 124 | Apache-2.0 (api) | Biblioteca Go del BOM: expone `security-contact` como tipo de `externalReference`. **El campo pasa por aquí y nadie lo rellena.** | LLEVA |
+| [sbom-tool/sbom-tools](https://github.com/sbom-tool/sbom-tools) | 278 | **MIT** (api) | Parsers y comprobaciones de cumplimiento; trae un `docs/CRA_COMPLIANCE.md`. **Único MIT de la capa alta del plano.** | VALIDA |
+| [l3montree-dev/devguard](https://github.com/l3montree-dev/devguard) | 251 | 🔴 **AGPL-3.0** (bytes, DEP5 de 34.947 B, `License:` en la línea 4; api=`NOASSERTION`) | Gestión de vulnerabilidades con enfoque CRA. **Medido y DESCARTADO para empaquetar: AGPL.** | ESCRIBE |
+
+🔴 **El recuento que contesta la puerta: de 13, cuatro ESCRIBEN un aviso — y los cuatro lo escriben
+para el REGULADOR o para el público, ninguno para el MANTENEDOR del componente.** El destinatario
+que la norma inventa es el único para el que no hay emisor.
 
 ## ✅ Verificación fresca — 2026-12-22, pase 62 · canal `search/repositories` (SPDX de la API) + licencia **leída por bytes** donde la insignia dice `NOASSERTION` + `git ls-remote` para existencia
 
@@ -189,34 +241,6 @@ ciertas a la vez y dicen cosas distintas: el nombre viejo EXISTE como redirecci�
 repositorio.** Control negativo `qwzflarnek/jamas-existio-60-control` = **`refs=0`**, así que el
 canal discrimina. **Ningún canal por sí solo verifica Y corrige una fila: `ls-remote` prueba que
 algo vive pero NO da el nombre canónico; `search/repositories` da el canónico pero NIEGA el viejo.**
-
-> ## 🔄 Pase 59, 2026-12-18 — **la clase de agente que esta página no tenía: el CLASIFICADOR DE RÉGIMEN, y existe, es MIT y acierta la fecha que un proyecto en producción falla**
->
-> El sobre de este pase predijo **cero** repositorios permisivos con un **árbol de decisión**
-> *«¿soy custodio?»* —frente a los que publican texto y listas de comprobación—. **Predicción
-> refutada por un artefacto**, y el artefacto es de la especie que esta KB cataloga: **una
-> *skill* de agente**.
->
-> | Agente / artefacto | Repo | Licencia **por bytes** (insignia) | Qué hace, medido |
-> |---|---|---|---|
-> | **`cra-readiness` → `cra_scope_classifier.py`** | [`alirezarezvani/claude-skills`](https://github.com/alirezarezvani/claude-skills) | **MIT** (MIT) · `LICENSE` 1.071 B, nombra en la **línea 1** | 🥇 **22.242 B, `sha256₁₂ 2d29903f20a5`, *«deterministic, stdlib only, no network»***. Toma `role ∈ {manufacturer, importer, distributor, own_brand, modifier, steward}` y emite obligaciones. Para `steward` emite: *«no CE marking; Article 24 duties apply from 11 Dec 2027, and Art 64 fines do not apply to stewards (Art 64(10)(b))»* |
-> | **`cra-vulnerability-obligations`** | [`davila7/claude-code-templates`](https://github.com/davila7/claude-code-templates) | **MIT** (MIT) | 35.116 ★. La obligación de notificación de la CRA empaquetada como `SKILL.md` en un catálogo de plantillas de agente |
->
-> 🥇🥇🥇 **Y el contraste que paga el pase: el clasificador MIT acierta la fecha que
-> [`thelia/thelia`](https://github.com/thelia/thelia) —un proyecto real, en producción— falla.**
-> El clasificador dice **11 dic 2027** para el custodio; el documento de la CRA de Thelia dice
-> *«The reporting obligations apply from 11 September 2026»*, que es **la fecha de los
-> FABRICANTES**. Las dos fuentes están leídas por bytes y **el conflicto se publica, no se
-> promedia** (`G59-4`).
->
-> 🔴 **Lo que esto NO dice.** El clasificador **no se ejecutó** (`G59-7`): se leyó. Y su acierto se
-> mide contra el FAQ del ORC WG, que **cita** la CRA y **no la es** (`G59-1`).
->
-> 📌 **Consecuencia para esta tabla, y es la nominación nº 1 del pase 59 a sí mismo:** una columna
-> *«rol CRA»* con valor *«custodio»* **es tan `lossy` como una columna SPDX única**, porque el rol
-> **no es una propiedad de la organización sino del par (organización, proyecto)** — y de la
-> *versión*. Ver `## Receta 179`.
-
 
 ## ✅ Verificación fresca — 2026-12-18, pase 58 · canal `search/repositories` + **licencia leída por bytes**
 

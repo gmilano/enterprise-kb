@@ -6,6 +6,31 @@ updated: 2026-12-22
 
 # 🏭 Verticales de partida — Enterprise
 
+> ## 🔄 Pase 63, 2026-12-22 — **la columna «¿está PARCHEADA?» que abrió el pase 62 necesita una celda más, y es la más difícil de rellenar: ¿a quién se le avisa cuando el parche del cliente tapa un fallo del anfitrión?**
+>
+> El pase 62 añadió a esta página la pregunta *¿está parcheada la plataforma base?*. El pase 63 mide
+> la consecuencia en el otro sentido: **cuando el cliente parchea Odoo, ERPNext o Camunda y el fallo
+> está ABAJO, en el anfitrión, el CRA le obliga a avisar al mantenedor del anfitrión** —no al
+> regulador, no al cliente: **al upstream**—.
+>
+> 🥇🥇🥇 **La asimetría que decide la propuesta, y es nueva en esta página:** la plataforma base es
+> **copyleft** y el parche del cliente **vive dentro de ella**, así que el cliente ya es
+> **fabricante** (pase 61). Pero el deber de la Puerta 37 **no se satisface con una licencia: se
+> satisface con una DIRECCIÓN**, y la dirección del mantenedor **no está en ninguna columna de esta
+> tabla ni en el `pedigree` del SBOM que el cliente genera**.
+>
+> 🔴 **Medido, y es el dato vendible:** de 20 componentes realmente vendorizables censados hoy por
+> bytes, **17 publican `SECURITY.md` (85 %)**, pero **3 de esos 17 no dan una dirección sino un
+> SALTO MÁS** —`grpc/grpc` remite al markdown de **otro repositorio** (`grpc/proposal`),
+> `google/brotli` a un **acortador** (`g.co/vulnz`), `facebook/zstd` a un **programa de recompensas**
+> (`facebook.com/whitehat`)— y **`madler/zlib` no da dirección alguna: da un BOTÓN de la interfaz de
+> GitHub** («Private Vulnerability Reporting», pestaña *Security*).
+>
+> ⇒ **`63-L4`: para el cliente que vendorizó el TARBALL —que es como se vendoriza zlib en casi todo
+> el mundo— el destinatario del deber no existe, porque vive en una interfaz web a la que su copia
+> no está conectada.** La celda que falta en esta página no es *«¿parcheada?»*: es
+> **«¿sabes a quién escribirle, y es una dirección o un botón?»**.
+
 > ## 🔄 Pase 62, 2026-12-22 — **la tesis de esta página necesita una tercera columna: no basta con la licencia de la plataforma base, hace falta saber si el cliente la ha PARCHEADO, y eso ningún campo de esta tabla lo dice**
 >
 > El pase 61 añadió el rol regulatorio: la bifurcación interna convierte al cliente en
@@ -75,6 +100,51 @@ updated: 2026-12-22
 > `SECURITY-INSIGHTS.yml` (`active | abandoned | concept | inactive | moved | suspended |
 > unsupported | WIP`). **`moved` es exactamente el estado de las dos filas de arriba**, y es un dato
 > que el proyecto declara de primera mano en vez de inferirse del pulso.
+
+## 🏭 El censo del DESTINATARIO — 20 componentes vendorizables, leídos por bytes, 2026-12-22 (pase 63)
+
+**Por qué esta tabla está en esta página y no en `agents/`:** la pregunta *«¿a quién le aviso?»* no
+se contesta en la capa de agentes, se contesta **abajo, en el componente que el cliente copió**.
+Estos 20 son los que de verdad se vendorizan en un monorepo enterprise.
+
+**Método:** `SECURITY.md` y `.github/SECURITY.md` pedidos por bytes a `raw.githubusercontent.com`
+(HTTP 200 + tamaño), **nunca la insignia de la interfaz de GitHub**. Luego, lectura del contenido
+para ver si nombra una **dirección** o sólo un **salto**.
+
+| Componente | `SECURITY.md` | B | El destinatario que publica |
+| --- | --- | --- | --- |
+| [curl/curl](https://github.com/curl/curl) | `master/SECURITY.md` | 1.038 | Dirección de correo ✅ |
+| [jqlang/jq](https://github.com/jqlang/jq) | `master/SECURITY.md` | 974 | Aviso privado de GitHub ✅ |
+| [libexpat/libexpat](https://github.com/libexpat/libexpat) | `master/SECURITY.md` | 716 | Dirección de correo ✅ |
+| [nlohmann/json](https://github.com/nlohmann/json) | `master/.github/SECURITY.md` | 1.420 | Aviso privado de GitHub ✅ |
+| [protocolbuffers/protobuf](https://github.com/protocolbuffers/protobuf) | `main/SECURITY.md` | 23.062 | Proceso propio, 3 destinos ✅ |
+| [google/boringssl](https://github.com/google/boringssl) | `main/SECURITY.md` | 15.220 | Correo + proceso ✅ |
+| [lz4/lz4](https://github.com/lz4/lz4) | `master/SECURITY.md` | 717 | Aviso privado de GitHub ✅ |
+| [PCRE2Project/pcre2](https://github.com/PCRE2Project/pcre2) | `main/SECURITY.md` | 5.154 | Proceso propio ✅ |
+| [libuv/libuv](https://github.com/libuv/libuv) | `master/SECURITY.md` | 1.321 | Correo + proceso ✅ |
+| [c-ares/c-ares](https://github.com/c-ares/c-ares) | `main/SECURITY.md` | 7.558 | 2 correos + 2 destinos ✅ |
+| [Mbed-TLS/mbedtls](https://github.com/Mbed-TLS/mbedtls) | `main/SECURITY.md` | 6.143 | Correo + proceso ✅ |
+| [wolfSSL/wolfssl](https://github.com/wolfSSL/wolfssl) | `master/.github/SECURITY.md` | 1.167 | 2 direcciones de correo ✅ |
+| [harfbuzz/harfbuzz](https://github.com/harfbuzz/harfbuzz) | `main/SECURITY.md` | 862 | Correo + proceso ✅ |
+| [grpc/grpc](https://github.com/grpc/grpc) | `master/SECURITY.md` | 200 | 🔴 **Un SALTO: el markdown de OTRO repositorio** (`grpc/proposal`) |
+| [google/brotli](https://github.com/google/brotli) | `master/SECURITY.md` | 314 | 🔴 **Un ACORTADOR corporativo** (`g.co/vulnz`) |
+| [facebook/zstd](https://github.com/facebook/zstd) | `master/SECURITY.md` | 952 | 🔴 **Un programa de RECOMPENSAS** (`facebook.com/whitehat`) |
+| [madler/zlib](https://github.com/madler/zlib) | 🥇 `develop/SECURITY.md` | 705 | 🔴 **Un BOTÓN de la interfaz de GitHub**, ninguna dirección |
+| [pnggroup/libpng](https://github.com/pnggroup/libpng) | **AUSENTE** (4 rutas × 3 ramas + README + enumeración) | 0 | ❌ no publica destinatario |
+| [openssl/openssl](https://github.com/openssl/openssl) | **AUSENTE** en el repositorio (365 coincidencias de `security`, **todas código fuente**) | 0 | ❌ no en el repositorio |
+| [yaml/libyaml](https://github.com/yaml/libyaml) | **AUSENTE** (enumeración: 1 solo fichero, `Changes`) | 0 | ❌ no publica destinatario |
+
+**17 de 20 publican el fichero (85 %); 13 dan una dirección accionable; 4 no lo publican o remiten
+a un sitio que no es una dirección.**
+
+🥇🥇 **El caso `zlib` es el hallazgo de método del pase, y además invalidó mi propia primera
+medición.** El censo por bytes lo declaró **AUSENTE sobre 4 rutas × 2 ramas**; `search/code` con
+`repo:madler/zlib security` devolvió `SECURITY.md` **en la primera fila**. La causa no era la ruta:
+**`git ls-remote --symref HEAD` dice `ref: refs/heads/develop`** — la rama por defecto de zlib **no
+es `main` ni `master`**, y `master` existe pero no es la de defecto. ⇒ **`63-L2`: `64-L3` tiene un
+piso por debajo. Cuando la enumeración de RUTAS se agota, el eje que falla puede ser la RAMA, y
+ninguna ampliación del glob lo cruza. La primera sonda correcta es
+`git ls-remote --symref HEAD`, que cuesta una llamada.**
 
 ## 🏭 Plataformas base — la columna que falta: ¿está PARCHEADA?, 2026-12-22 (pase 62)
 
@@ -166,34 +236,6 @@ makes the seller the version's manufacturer»* (`CRA-GUIDANCE point 57`, vía
 de soporte extendido sobre open source abandonado CONVIERTE AL PROVEEDOR EN FABRICANTE de esa
 versión**, con todas las obligaciones del fabricante y **no las del custodio**. Es el hallazgo con
 consecuencia comercial más directa de las 34 puertas.
-
-> ## 🔄 Pase 59, 2026-12-18 — **la plataforma base gana una columna que decide la propuesta antes que la licencia: QUIÉN RESPONDE DE ELLA ante la CRA**
->
-> La tesis de esta página —*las plataformas base son copyleft, la capa de agentes es permisiva, y
-> por eso la IP de Globant vive arriba*— **se sostiene y no se toca**. Lo que este pase añade es
-> una **segunda columna de riesgo** sobre la misma fila, y es **anterior** a la licencia en el
-> orden de la conversación con el cliente: **si la plataforma base no tiene custodio, nadie
-> responde de su seguridad y la due diligence del art. 13(5) recae ENTERA sobre quien la integra
-> — es decir, sobre el cliente y sobre Globant.**
->
-> | Plataforma base | Repo | Licencia **por bytes** | ¿Custodio declarado? | Qué significa para la propuesta |
-> |---|---|---|---|---|
-> | **AWX** — automatización, la base libre de Ansible Automation Platform | [`ansible/awx`](https://github.com/ansible/awx) | **Apache-2.0** (`NOASSERTION`) | 🥇 **SÍ — Red Hat, Inc., art. 3(14), con buzón `cra-steward@redhat.com`** | **El mejor caso del plano:** hay un *legal person* nombrado y un canal de contacto. La due diligence del integrador **tiene a quién preguntar** |
-> | **Thelia** — e-commerce/ERP ligero, fuerte en Francia | [`thelia/thelia`](https://github.com/thelia/thelia) | **GPL-3.0** (GPL-3.0) | **SÍ — OpenStudio**, con proceso de notificación escrito | 🔴 pero **su fecha de notificación discrepa del FAQ del ORC WG** (`G59-4`): la revisión de esa fecha **es trabajo facturable** |
-> | **Wekan** — gestión de tareas kanban autoalojada | [`wekan/wekan`](https://github.com/wekan/wekan) | **MIT** (MIT) · 1.075 B | parcial: cita el régimen en su mapeo de cumplimiento | MIT + régimen citado = **la fila más fácil de incorporar** de esta tabla |
-> | **Cozystack** — plataforma de nube privada (Kubernetes) | [`cozystack/cozystack`](https://github.com/cozystack/cozystack) | **Apache-2.0** (Apache-2.0) · 11.356 B | **en `ROADMAP.md`**, no en una nota legal | 🥇 **el rol como TRABAJO PLANIFICADO**: el único del plano que lo trata como entrega de ingeniería y no como texto |
-> | **Odoo**, **ERPNext**, **Twenty**, **EspoCRM**, **SuiteCRM**, **Dolibarr**, **OFBiz** | (filas del pase 58, sin cambio) | sin cambio | 🔴 **NO MEDIDO en este pase** | **Hueco declarado, no cobertura**: la pregunta *«¿quién es el custodio de tu ERP?»* queda abierta sobre las siete filas que sostienen esta página |
->
-> 🥇 **La regla operativa, y cabe en una línea de una propuesta:** *la licencia dice si PUEDES
-> construir encima; el custodio dice QUIÉN RESPONDE si lo que hay debajo falla.* Son **dos
-> preguntas** y esta página llevaba 33 puertas haciendo sólo la primera — que es, en otro eje,
-> exactamente la lección que `energy` 63 pagó al separar *«¿cuántos hay?»* de *«¿puedo
-> embarcarlos?»*.
->
-> 🔴 **Y la tercera columna de la tabla es `NO MEDIDO` en siete de once filas. Se dice.** Medirla
-> cuesta una tarde: es `git ls-tree` + `SECURITY.md` por cada plataforma base, y el canal quedó
-> probado en este pase.
-
 
 ## ERP & business suites
 

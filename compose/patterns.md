@@ -7065,3 +7065,76 @@ regulador ni al cliente.
 4. **Entregable honesto:** la lista de componentes vendorizados **cuyo mantenedor no es
    determinable por ningún canal abierto**. Esa lista es, hoy, el riesgo CRA no mitigable del
    cliente — y **nombrarla vale más que fingir que la cadena cierra.**
+## Receta 191 — **Rellenar `security-contact` en el SBOM que el cliente ya genera (la pieza más barata de la Puerta 37)**
+
+**El hueco:** el cliente ya emite SBOMs con `syft`, `cdxgen` o `trivy`, y **ninguno rellena
+`security-contact`**, aunque los tres llevan el campo en su copia del esquema.
+
+**Ingredientes, todos verificados en este pase:**
+- [anchore/syft](https://github.com/anchore/syft) **Apache-2.0**, ★10.110 — genera el CycloneDX.
+- [CycloneDX/specification](https://github.com/CycloneDX/specification) **Apache-2.0**, 11.341 B —
+  el enum de 43 tipos y la definición normativa de `security-contact`.
+- [interlynk-io/sbomqs](https://github.com/interlynk-io/sbomqs) **Apache-2.0** — **el juez**: ya sabe
+  puntuar si un SBOM nombra contacto. Se usa como *gate*, no hay que escribirlo.
+- [CycloneDX/cyclonedx-go](https://github.com/CycloneDX/cyclonedx-go) **Apache-2.0**, ★124 — para el
+  post-procesado en Go.
+
+**El cableado:**
+1. `syft` produce el BOM del monorepo del cliente.
+2. Un post-procesador en Go (**IP de Globant, MIT**) recorre `components[]` y, por cada componente
+   de tercero, resuelve el contacto en este orden: **(a)** `.well-known/security.txt` del dominio del
+   proyecto, **(b)** `SECURITY.md` del repositorio —**resolviendo la rama con
+   `git ls-remote --symref HEAD`, nunca adivinando `main`** (`63-L2`)—, **(c)** el README
+   (`63-L3`), **(d)** marcar `UNRESOLVED`.
+3. Escribe `externalReferences[{type: "security-contact", url: ...}]`.
+4. `sbomqs` corre en CI y **falla la build** si la proporción de `UNRESOLVED` sube de un umbral.
+
+**Lo que entrega el día uno:** la lista de componentes vendorizados **para los que el cliente no
+sabría a quién avisar**. Medido hoy, eso es ~**15 % de una muestra de 20 componentes reales** — y
+son los de más uso (`openssl`, `libpng`, `libyaml`).
+
+## Receta 192 — **El `UNRESOLVED` como entregable: el informe de destinatarios que falta, por capas**
+
+**La idea:** no vender «cumplimiento CRA». Vender **una tabla de tres columnas** que el cliente no
+tiene: *componente · a quién se le avisa · por qué canal*. Lo medido en este pase dice que el
+resultado no es binario sino **de cuatro clases**, y la clase decide el coste:
+
+| Clase | Qué publica el upstream | Ejemplos medidos hoy | Coste de avisar |
+| --- | --- | --- | --- |
+| **Dirección** | `mailto:` o proceso propio | `curl`, `libexpat`, `wolfssl`, `c-ares`, `mbedtls` | bajo, automatizable |
+| **Un salto más** | markdown de **otro repositorio** | `grpc/grpc` → `grpc/proposal` | medio, hay que seguirlo |
+| **Plataforma ajena** | acortador o programa de recompensas | `google/brotli` (`g.co/vulnz`), `facebook/zstd` (`facebook.com/whitehat`) | medio, con T&C de un tercero |
+| 🔴 **Un botón** | una función de la interfaz de GitHub | `madler/zlib` | **alto: inaccesible si vendorizaste el tarball** |
+
+**Por qué la cuarta clase es la cara:** zlib se vendoriza **como tarball** en la inmensa mayoría de
+los casos. La copia del cliente **no tiene contexto de repositorio**, así que el «destinatario» que
+la norma exige **no existe desde donde el cliente está parado**. El entregable es precisamente esa
+lista.
+
+**Ingredientes:** el censo de `## 🏭 El censo del DESTINATARIO` de `verticals/solutions.md` como
+corpus de arranque, y [google/oss-vulnerability-guide](https://github.com/google/oss-vulnerability-guide)
+(**CC-BY-4.0**, ★145) como guía de redacción del aviso.
+
+## Receta 193 — **El emisor CSAF que falta: convertir el aviso ascendente en un documento, no en un correo**
+
+**El hueco medido:** de 13 artefactos de la capa alta, **cuatro ESCRIBEN** un aviso —y los cuatro lo
+escriben **para el regulador o para el público**. **Ninguno para el mantenedor.**
+
+**Ingredientes:**
+- [gocsaf/csaf](https://github.com/gocsaf/csaf) **Apache-2.0** (leída por bytes en
+  `LICENSE-Apache-2.0.txt`), ★75, del **BSI alemán** — implementación de referencia en Go:
+  *trusted provider*, agregador y validador.
+- [BSI-Bund/secvisogram](https://github.com/BSI-Bund/secvisogram) **Apache-2.0**, ★34 — el editor
+  donde un humano redacta el documento.
+- [oasis-tcs/csaf](https://github.com/oasis-tcs/csaf) — el estándar (ISO/IEC, mayo 2025).
+- [openvex/spec](https://github.com/openvex/spec) **CC0-1.0**, ★207 — para la respuesta
+  *«no explotable»*, que es lo que el fabricante manda **hacia abajo** el mismo día.
+
+**El cableado:** `secvisogram` redacta → `gocsaf/csaf` valida y publica como *trusted provider* →
+un conector (**IP de Globant, MIT**) toma el `security-contact` de la Receta 191 y **entrega el
+documento al mantenedor por el canal de su clase** (correo, formulario, plataforma). El mismo
+hallazgo se publica hacia abajo en **OpenVEX**.
+
+🔴 **Lo que NO hay que usar:** [l3montree-dev/devguard](https://github.com/l3montree-dev/devguard)
+(★251) parece el encaje perfecto y es **AGPL-3.0** leída por bytes (DEP5, 34.947 B) pese al
+`NOASSERTION` de la API. **No es empaquetable en un entregable de cliente.**

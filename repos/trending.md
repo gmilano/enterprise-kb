@@ -8,7 +8,67 @@ updated: 2026-12-22
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-22 — sexagesimosegundo pase (latest) — **`git ls-remote` AFIRMA «VIVO» DE DOS NOMBRES QUE EL ÍNDICE DE BÚSQUEDA DECLARA INEXISTENTES, Y EL NOMBRE CANÓNICO ES UN TERCERO: tres direcciones, un repositorio, y ningún canal basta solo**
+## 2026-12-22 — sexagesimotercer pase (latest) — **LA RAMA POR DEFECTO ES UN EJE DE FALLO QUE NINGUNA AMPLIACIÓN DEL GLOB CRUZA: un censo por bytes declaró AUSENTE un fichero que existe, y la causa no era la ruta sino que `zlib` no vive ni en `main` ni en `master`**
+
+**Lo que cambia en la forma de medir este fichero.** El pase 58 probó que `git ls-remote` separa
+«mudado» de «no existe»; el 59, que *enumerar vence a adivinar*; el 60, que el índice está *keyed*
+por el nombre canónico; el 61, que `search/code` no indexa forks; el 62, que `ls-remote` sigue
+redirecciones. **Este pase añade el eje que faltaba, y es el más barato de todos: la RAMA.**
+
+### 🔴 El caso `madler/zlib`, medido en tres ramas
+
+| Dirección probada | HTTP | Bytes |
+| --- | --- | --- |
+| `main/SECURITY.md` | **404** | 14 |
+| `master/SECURITY.md` | **404** | 14 |
+| **`develop/SECURITY.md`** | ✅ **200** | **705** |
+
+`git ls-remote --heads` devuelve **exactamente 2 ramas** (`develop`, `master`) y
+**`git ls-remote --symref HEAD` devuelve `ref: refs/heads/develop`**.
+
+🥇🥇🥇 **El fichero existe, `master` existe, y la intersección de los dos está vacía.** Mi censo lo
+declaró **AUSENTE sobre 4 rutas × 2 ramas**; `search/code` con `repo:madler/zlib security` lo puso
+**en la primera fila**. ⇒ **`63-L2`: `64-L3` («cuando la enumeración de rutas se agota, lee el
+README») tiene un piso por debajo. El eje que falla puede ser la RAMA, y entonces ni el README ni
+ningún glob de rutas lo cruza. La primera sonda correcta de todo este trabajo es
+`git ls-remote --symref HEAD`, que cuesta UNA llamada y resuelve la rama por defecto sin adivinar.**
+Es aplicable a las doce industrias y a toda tabla de esta flota que lea ficheros por bytes.
+
+### 🥇🥇 El segundo eje: el README resuelve la LICENCIA, no la RUTA
+
+`gocsaf/csaf` (★75, BSI alemán) agotó **14 rutas × 2 ramas**. Se aplicó `64-L3` y el README
+**resolvió la licencia**: lleva `SPDX-License-Identifier: Apache-2.0` en su propia cabecera. 🔴
+**Pero la RUTA que el README cita es `LICENSES/Apache-2.0.txt` y la que existe de verdad es
+`LICENSE-Apache-2.0.txt`** — lo encontró `search/code` con `filename:LICENSE`, no el README.
+⇒ **`63-L3`: lee el README para saber QUÉ licencia; enumera para saber DÓNDE está.** Son dos
+preguntas y dos canales, y el pase 62 las trataba como una.
+
+### 🔴 Desacuerdo API↔fichero de este pase: 2 de 6 (33,3 %), y la dirección del error se mantiene
+
+| Repo | SPDX de la API | Licencia **leída por bytes** | Lectura |
+| --- | --- | --- | --- |
+| [gocsaf/csaf](https://github.com/gocsaf/csaf) | `NOASSERTION` | **Apache-2.0** (`LICENSE-Apache-2.0.txt`) | 🔴 la API **sub-reporta** |
+| [l3montree-dev/devguard](https://github.com/l3montree-dev/devguard) | `NOASSERTION` | **AGPL-3.0** (DEP5, 34.947 B, `License:` en línea 4) | 🔴 la API **sub-reporta** — y el fichero **descarta el artefacto** |
+| [oasis-tcs/csaf](https://github.com/oasis-tcs/csaf) | `NOASSERTION` | Términos de especificación (HTML, 1.372 B) | ✅ **el `NOASSERTION` es CORRECTO** (`62-L5`) |
+
+**Sexto punto de dato de la flota, y la dirección sigue siendo 6 de 6: el error de la API siempre
+SUB-reporta, nunca sobre-reporta.**
+
+### ✅ `2062-G4` PAGADA, con respuesta NEGATIVA
+
+`opensbom-generator/spdx-sbom-generator`: **14 rutas × 2 ramas = 0**, `filename:LICENSE` →
+**`count = 0`**, y el README (19.162 B) **no nombra licencia alguna** — lo que sí hace es **remitir a
+otro proyecto**: *«The SPDX community recommends using Trivy to generate SBOMs»*. ⇒ **el hueco se
+cierra con un hecho, no con una licencia: el repositorio no tiene concesión y su propio README
+redirige a la competencia.** Un hueco pagado en negativo sigue siendo un hueco pagado.
+
+### 🔴 `cisagov/CSAF` — una agencia federal sin concesión a nivel de repositorio
+
+★135, `refs = 5`. `filename:LICENSE` devuelve **un solo fichero: `tools/csaf2md/LICENSE.md`**, la
+licencia **de un subdirectorio**. **No hay licencia de repositorio.** Es el tercer pase consecutivo
+en que una pieza central del plano no lleva licencia de software (`62-L5`, `60-L*`).
+
+## 2026-12-22 — sexagesimosegundo pase — **`git ls-remote` AFIRMA «VIVO» DE DOS NOMBRES QUE EL ÍNDICE DE BÚSQUEDA DECLARA INEXISTENTES, Y EL NOMBRE CANÓNICO ES UN TERCERO: tres direcciones, un repositorio, y ningún canal basta solo**
 
 **Lo que cambia en la forma de medir este fichero.** El pase 58 probó que `git ls-remote` separa
 «mudado» de «no existe»; el 59, que *enumerar vence a adivinar*; el 60, que el índice de
