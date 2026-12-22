@@ -1,10 +1,66 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-18
+updated: 2026-12-22
 ---
 
 # 🎯 Agentes AI — Enterprise
+
+> ## 🔄 Pase 60, 2026-12-22 — **la clase que contesta la Puerta 34 no es un agente: es un ENUM de ocho valores, y uno de ellos nombra el defecto que esta KB no sabía escribir**
+>
+> El pase 59 encontró que el rol de custodio es del par *(organización, proyecto)*. La Puerta 34
+> pregunta qué pasa **cuando el custodio se va**, y el sobre de este pase predijo **cero artefactos
+> permisivos** con un campo legible por máquina para el cese (`C5`). **Refutado por un enum
+> publicado**: `ossf/security-insights-spec`, `spec/schema.cue:362`, leído por bytes —
+> `status: "active" | "abandoned" | "concept" | "inactive" | "moved" | "suspended" | "unsupported" | "WIP"`.
+> **Ocho valores, cinco de ellos formas distintas de haberse ido**, y `1.410` ficheros
+> `SECURITY-INSIGHTS.yml` en el índice que ya lo adoptan (`apache/superset`, `velero-io/velero`,
+> `kubescape/kubescape`, `k8sgpt-ai/k8sgpt`, `chaos-mesh/chaos-mesh` en cabeza).
+>
+> 🥇🥇 **Y el valor `moved` nombra exactamente el defecto que ESTA KB tuvo tres veces hoy en su
+> propio canal** (`All-Hands-AI/OpenHands`, `ever-co/ever-gauzy`, `ossf/security-insights-spec`):
+> **el vocabulario que le faltaba a la tabla ya estaba estandarizado, y en un fichero que el propio
+> proyecto publica.** ⇒ La columna que esta página necesita no es *«¿vivo?»* sino **`status` del
+> proyecto declarado POR EL PROYECTO**, que es dato de primera mano y no inferencia de pulso.
+>
+> 🔴 **Lo que NO cambia: ninguno de los agentes de esta tabla contesta la Puerta 34.** Los nueve
+> verificados hoy son andamiaje de orquestación; **el artefacto que decide si un proyecto sigue
+> siendo custodiado es una ESPECIFICACIÓN, no un agente**, y su licencia no es de software
+> (*Community Specification License 1.0*). **La capa agéntica se compone POR ENCIMA del enum, no en
+> su lugar.**
+
+## ✅ Verificación fresca — 2026-12-22, pase 60 · canal `search/repositories` (SPDX de la API) + `git ls-remote` para existencia
+
+**Nueve de nueve con `pushed_at` de hoy o de ayer.** Licencia tal y como la publica la API; donde
+dice `NOASSERTION` **no se ha leído el fichero por bytes en este pase y por eso no se escribe una
+familia inventada**.
+
+| Agente | Repo | Licencia (API) | ★ | Último push |
+| --- | --- | --- | --- | --- |
+| OpenHands | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | **MIT** | 96.114 | 2026-12-22 |
+| CrewAI | [crewAIInc/crewAI](https://github.com/crewAIInc/crewAI) | **MIT** | 62.135 | 2026-12-22 |
+| LlamaIndex | [run-llama/llama_index](https://github.com/run-llama/llama_index) | **MIT** | 53.359 | 2026-12-22 |
+| LangGraph | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) | **MIT** | 46.641 | 2026-12-21 |
+| OpenAI Agents SDK | [openai/openai-agents-python](https://github.com/openai/openai-agents-python) | **MIT** | 31.480 | 2026-12-22 |
+| Pydantic AI | [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai) | **MIT** | 21.868 | 2026-12-22 |
+| Microsoft Agent Framework | [microsoft/agent-framework](https://github.com/microsoft/agent-framework) | **MIT** | 452 | 2026-12-22 |
+| Dify | [langgenius/dify](https://github.com/langgenius/dify) | 🔴 **`NOASSERTION`** | 163.539 | 2026-12-22 |
+| LiteLLM | [BerriAI/litellm](https://github.com/BerriAI/litellm) | 🔴 **`NOASSERTION`** | 65.515 | 2026-12-22 |
+| Mastra | [mastra-ai/mastra](https://github.com/mastra-ai/mastra) | 🔴 **`NOASSERTION`** | 30.333 | 2026-12-22 |
+
+🔴 **Dato de forma, no de mundo: el repo MÁS ESTRELLADO de la tabla (`dify`, 163.539 ★) es uno de
+los tres que la API no sabe clasificar.** La correlación mandato→licencia legible **no existe**: el
+`NOASSERTION` se concentra arriba, donde está el producto comercial con licencia propia o de núcleo
+abierto. **Tres de diez, y los tres con negocio encima.**
+
+🥇🥇 **DEFECTO DE CANAL MEDIDO HOY Y QUE AFECTA A TODA FILA DE ESTA PÁGINA: `search/repositories`
+está indexado SÓLO por el nombre CANÓNICO.** `repo:All-Hands-AI/OpenHands` devuelve **cero** y
+`repo:OpenHands/OpenHands` devuelve **MIT, 96.114 ★** — mientras `git ls-remote` devuelve **los
+MISMOS 16.768 refs para los dos nombres**, porque git sigue la redirección. ⇒ **Las dos frases son
+ciertas a la vez y dicen cosas distintas: el nombre viejo EXISTE como redirección y NO EXISTE como
+repositorio.** Control negativo `qwzflarnek/jamas-existio-60-control` = **`refs=0`**, así que el
+canal discrimina. **Ningún canal por sí solo verifica Y corrige una fila: `ls-remote` prueba que
+algo vive pero NO da el nombre canónico; `search/repositories` da el canónico pero NIEGA el viejo.**
 
 > ## 🔄 Pase 59, 2026-12-18 — **la clase de agente que esta página no tenía: el CLASIFICADOR DE RÉGIMEN, y existe, es MIT y acierta la fecha que un proyecto en producción falla**
 >

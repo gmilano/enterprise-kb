@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-18
+updated: 2026-12-22
 ---
 
 # 🗺️ Mapa de mercado — Enterprise
@@ -166,6 +166,46 @@ servers** reported in production, with MCP SDKs downloaded ~97M times/month.
 ## Opportunities by region
 
 ### North America
+
+#### 📌 Pase 60, 2026-12-22 — **la región tiene el deber ESCRITO TRES VECES y VIGENTE NINGUNA, y los tres textos llevan la cifra que la norma europea no lleva**
+
+**La Puerta 34 no existe aquí como figura** —no hay custodio de software abierto en el derecho
+estadounidense, 6.º pase consecutivo confirmándolo— **pero el plano ADYACENTE sí existe, y es donde
+está la oportunidad**: el deber de avisar el **fin de soporte** de un producto conectado.
+
+| Instrumento | Qué exige | Estado medido |
+| --- | --- | --- |
+| **California SB 898** *(Connected consumer products)* | periodo mínimo garantizado de soporte **≥ 5 años**, divulgación *«clara y visible»*, y aviso al propietario **a 6 meses del fin de vida Y al alcanzarlo** | 🔴 **retenido en comisión el 2026-08-13** («held in committee, under submission»). La sesión 2025-26 cierra ⇒ **decaído a efectos prácticos**. Apoyo de Consumer Reports y CALPIRG; **oposición de la coalición de la CalChamber («oppose unless amended», abr-2026) y de la CTA** |
+| **Massachusetts H.5114** | aviso **no menos de 6 meses antes** del fin del periodo mínimo garantizado de soporte | **en tramitación** |
+| **Oregon ORS 646A.813** | *«reasonable security features»* para dispositivos de uso personal/doméstico; infracción = práctica comercial desleal **con acción privada** | ✅ **vigente — y 🔴 SIN deber de fin de soporte**. Buscado y no encontrado: **hueco informado** |
+| **Ley IoT de California (2020)** | *«reasonable security features»*; la aplica el fiscal general y fiscales locales, **sin acción privada** | ✅ vigente, **sin deber de fin de soporte** |
+
+🥇🥇 **LA INVERSIÓN DE LA REGIÓN, Y ES EL HALLAZGO VENDIBLE:** los tres instrumentos que **llevan
+cifra** (5 años, 6 meses, 6 meses) **no están en vigor**; los dos que **están en vigor** no llevan
+ninguna y no hablan de fin de soporte. ⇒ **En Norteamérica, la obligación de avisar el fin de
+soporte es hoy una EXPECTATIVA DE MERCADO, no un deber jurídico** — y por eso el entregable aquí no
+es cumplimiento, es **diferenciación**: quien publique el `status` y la fecha antes de que la norma
+llegue, lo publica como ventaja y no como coste.
+
+**Fragmentación, con número.** Sólo el **31 %** de las iniciativas de IA llega a producción plena
+pese a que el **88 %** de las organizaciones usa IA; Gartner mide **22 %** de grandes empresas que
+han escalado IA a varias unidades de negocio; y la encuesta de **más de 120.000** respondientes
+empresariales da **8,6 %** con agentes **en producción** frente a **14 %** todavía en piloto. La
+lectura publicada por el canal es que **lo que frena no es la severidad regulatoria sino la
+FRAGMENTACIÓN**, y que las empresas están escribiendo sus propios marcos de gobernanza a falta de
+norma federal.
+
+**Tamaño (cifras de analista, direccionales y atribuidas):** mercado de IA en Norteamérica estimado
+en **254.860 M USD en 2026** con proyección a **1.359.550 M USD en 2031** (MarketsandMarkets);
+**38,5 %** de cuota regional mundial, anclada en EE. UU.
+
+🎯 **Oportunidad Globant en NA.** (1) **Revisión de `status` y fecha de fin de soporte de la cartera
+publicada del cliente** —media tarde por proyecto, entregable de una página— vendida como
+**preparación para SB 898/H.5114 y como diferenciador inmediato**, no como cumplimiento. (2) El
+riesgo asimétrico que sí es actionable hoy: **vender actualizaciones de seguridad de una versión
+obsoleta convierte al vendedor en FABRICANTE de esa versión bajo la CRA** si el producto toca la UE
+— y la mayoría de los contratos de soporte extendido de clientes norteamericanos **no lo han
+mirado**.
 
 #### 📌 Pase 59, 2026-12-18 — **la región NO tiene la figura y SIN EMBARGO exporta los custodios: el declarante mejor documentado del plano es una sociedad estadounidense sometiéndose a un reglamento europeo**
 
@@ -1902,6 +1942,56 @@ huérfano cuando su representante europeo dimite. 🥇 **Esta región es el CLIE
 no su sujeto.**
 
 ### EMEA
+
+#### 📌 Pase 60, 2026-12-22 — **la única región donde el deber EXISTE, y es la única cuyo texto NO lleva cifra: define el cese por CONDUCTA y deja el umbral a la gobernanza del proyecto**
+
+**Aquí se contesta la Puerta 34, y en ningún otro sitio.** Las fuentes de este pase se leyeron
+**por bytes** en `orcwg/cra-hub` (`HEAD 2dc8127`, **CC-BY-4.0**), que **cita** la CRA y la guía pero
+**no es** ninguna de las dos: se publica con su grado.
+
+- **El cese se define por conducta, sin plazo ni cifra.** *«Ceases to provide systematic support on
+  a sustained basis… may no longer meet the definition of steward»* (`CRA-GUIDANCE point 83`). Y la
+  frase que cierra la puerta: **«A steward has none [no support period]: its obligations last as
+  long as it sustains the project and end when it stops»** (`stewards/old-projects`).
+- **Las versiones publicadas: resueltas, y por el propio obligado.** *«The project itself decides
+  which versions are still covered, by declaring a version's end of life where users will see it»*
+  (`stewards/obsolete-versions`). **Una versión aún mantenida está cubierta por vieja que sea.**
+- **El cese se comunica a los USUARIOS, no a un regulador.** *«Communicate clearly the change in its
+  status»* → *«say so where the project's users will see it»* (`stewards/inactive`).
+- **No hay padrón, y el único registro es de EVENTO.** *«Becoming a steward involves no
+  registration, declaration or listing… Nobody designates stewards either»*
+  (`stewards/registration`); ENISA recomienda registrarse en la plataforma única (SRP) *«only when
+  they need to submit a notification»*. ⇒ **un cese es invisible para ese registro por
+  construcción.**
+- **Fechas, y son del PAR (organización, proyecto):** obligaciones del custodio desde el **11 dic
+  2027**; el **11 sep 2026** es **sólo de fabricantes**; y una misma organización *«reports from the
+  earlier date»* para el proyecto que fabrica y *«from the later date»* para el que custodia
+  (`stewards/start-date`).
+- **Fin de soporte del FABRICANTE (plano adyacente, art. 13(19)):** fecha de fin del periodo de
+  soporte **declarada en el momento de la venta** (mes y año como mínimo) **y** notificación al
+  usuario cuando el soporte termina, **condicionada a que sea técnicamente viable**.
+
+🔴 **CONFLICTO DE CITA PUBLICADO, NO PROMEDIADO.** El hub, leído por bytes, cita la guía como
+**`C(2026) 5252 final`** —que es lo que esta KB registró en el pase 59—; el canal secundario de este
+pase la cita como **`C/2026/6013`**. **No se resuelve a favor del número cómodo: se publican los
+dos y se nombra cuál se leyó por bytes.** `2059-G2` sigue abierto: **el PDF de la guía no se ha
+leído**, 26.º pase sin host normativo primario.
+
+**Adopción y gobernanza, con las cifras enfrentadas que el canal publica:** IDC mide que sólo el
+**9 %** de las organizaciones EMEA ha logrado resultados medibles en la mayoría de sus proyectos de
+IA en dos años, y sostiene que el bloqueo es de **ejecución, no de ambición**; Veeam publica que el
+**88 %** ya opera agentes mientras **sólo el 7 %** se considera plenamente preparado para
+gestionarlos; Gartner proyecta **492 M USD** de gasto en gobernanza de IA en 2026 con **sólo el
+12 %** de organizaciones con estructura de gobernanza dedicada. **El 88 % de Veeam y el 8,6 % en
+producción de la encuesta global no miden lo mismo y no se promedian.** Fecha dura del otro
+reglamento: **2 de agosto de 2026** para alto riesgo del AI Act. Movimientos de soberanía: **HSBC
+con Mistral AI** (propiedad total del dato), **Siemens** manteniendo datos en entornos soberanos.
+
+🎯 **Oportunidad Globant en EMEA.** El entregable con fecha y con cifra: **el expediente de cese**.
+Para cada proyecto abierto que el cliente sostiene —(a) ¿es custodio o fabricante de ESE proyecto?,
+(b) ¿qué versiones declara vivas y dónde lo declara?, (c) ¿cuándo arranca su reloj, 2026 o 2027?—
+con el **11 dic 2027** como fecha de venta y **el `status` de `SECURITY-INSIGHTS.yml` como
+entregable legible por máquina**. Es la única región donde esto se vende como obligación.
 
 #### 📌 Pase 59, 2026-12-18 — **la Puerta 33 se contesta aquí y en ningún otro sitio: la única región con la figura, y la que dejó SIN DEFINIR el filtro que la decide**
 
@@ -3984,6 +4074,47 @@ revisión legal con la cita exacta** (`G56-1`), nunca como dictamen.
 
 ### APAC
 
+#### 📌 Pase 60, 2026-12-22 — **buscado y NO ENCONTRADO: cero figura de custodio y CERO deber de avisar el fin de soporte; lo que la región sí está construyendo es el deber sobre INFRAESTRUCTURA CRÍTICA, y va con fechas**
+
+🔴 **Hueco informado, declarado explícitamente y no disimulado como cobertura.** Se buscó la figura
+del custodio de software abierto y el deber de notificación de fin de soporte de producto en Japón,
+Corea, Singapur e India. **No existe ninguno de los dos.** El canal devolvió, en su lugar, calendario
+de ciberseguridad de **infraestructura crítica y OT**, que es un plano distinto —**obligado el
+operador, no el productor del software**— y por eso **no se presenta como si contestara la Puerta
+34**.
+
+| Jurisdicción | Lo que sí hay | Fecha |
+| --- | --- | --- |
+| **Japón** | estándares unificados de ciberseguridad para infraestructura crítica (Oficina Nacional de Ciberseguridad) | **en vigor 1 oct 2026** |
+| **India** | *Cyber Security in Power Sector Regulations, 2026* (Central Electricity Authority), notificadas el **31 jul 2026** | efecto general **1 abr 2027** |
+| **Singapur** | *Cybersecurity Code of Practice 2026* de la CSA para CII | emitido **29 jul 2026** |
+| **Corea** | enmienda de PIPA: multas de hasta el **10 % de la facturación total** en brechas de alta gravedad | mayoría de disposiciones **sep 2026** |
+
+📌 **Lo que este cero SIGNIFICA, y es información, no silencio:** en APAC **nadie obliga a declarar
+que un software dejó de mantenerse**. Un cliente de la región que publique ese dato lo hace por
+higiene de ingeniería o por exigencia de su comprador europeo, **nunca por su propio regulador** —y
+eso cambia a quién se le vende el entregable dentro del cliente: **no al jurídico, al de
+ingeniería.**
+
+**Adopción: la región lidera y está desigual, con las dos cifras enfrentadas publicadas.** Forrester
+mide **63 %** de uso de IA generativa en empresas APAC y sitúa a **Singapur, Australia, Nueva
+Zelanda y Corea del Sur por delante de la mayoría de países norteamericanos y europeos**; el *CIO
+Playbook 2026* de Lenovo da **96 %** de organizaciones que planean aumentar inversión en IA, con una
+media de **+15 %**. Frenos medidos: **49 %** de empresas APAC citan infraestructura insuficiente para
+datos en tiempo real (Confluent); la seguridad encabeza las barreras regionales; **Japón destaca como
+cauteloso**. Gobernanza: el programa nacional **«AI Plus»** de China combina objetivos de adopción
+con medidas de gobernanza extensas; **Singapur** actúa por sector —consultas sobre IA en entidades
+financieras centradas en transparencia, responsabilidad y supervisión del riesgo—. La expectativa
+publicada es **armonización de principios con ejecución específica por mercado**.
+
+🎯 **Oportunidad Globant en APAC.** La venta **no** es cumplimiento del cese —no hay a quién
+cumplírselo—: es **cadena de suministro.** Un proveedor APAC que vende a un fabricante europeo
+**entra en la *due diligence* del art. 13(5) de ese cliente**, y ahí el `status` y la fecha de fin de
+vida sí son exigibles **por contrato**. ⇒ Entregable: **el paquete de evidencia exportable**
+(`SECURITY-INSIGHTS.yml` con `status`, política del art. 24(1) si procede, canal de
+vulnerabilidades), vendido al proveedor como **requisito de acceso al mercado europeo**, que es el
+único vector con fecha en esta región.
+
 #### 📌 Pase 59, 2026-12-18 — **buscado y NO ENCONTRADO: cero figura de custodio, y la región entra en la CRA por la puerta del FABRICANTE, no por la del mantenedor**
 
 🔴 **Hueco informado, no cobertura (`G59-6`).** Se buscó figura equivalente al *open-source software
@@ -5875,6 +6006,47 @@ ARQUITECTURA, no cumplimiento**: el mismo registro de afirmaciones de la `Receta
 tenga el esquema montado antes de que termine el aplazamiento llega con producto, no con promesa.**
 
 ### LATAM
+
+#### 📌 Pase 60, 2026-12-22 — **buscado y NO ENCONTRADO: cero figura de custodio; y el único instrumento de la región que se acerca al fin de soporte es un PL de SERVIDORES DE VIDEOJUEGOS que lleva las dos cifras que la CRA no lleva**
+
+🔴 **Hueco informado.** No existe figura equivalente al *open-source software steward* en Brasil,
+México ni Chile, **7.º pase consecutivo confirmándolo**. Y el deber de avisar el fin de soporte
+**tampoco existe como norma vigente**. Lo que hay, medido y clasificado por lo que realmente regula:
+
+| Instrumento | Qué regula de verdad | Estado |
+| --- | --- | --- |
+| **PL brasileño de servidores de videojuegos** | divulgar en la venta la **dependencia de servidor**, soporte mínimo **≥ 2 años**, y **180 días de aviso antes de cerrar el servicio** | 🔴 **proyecto de ley**, con varias instancias por delante |
+| **Decreto 13.135/2026 (Brasil)** | **cancelación** fácil del servicio desde el primer nivel de atención — **no es fin de soporte** | ✅ vigente, **plano distinto** |
+| **Reforma LFPC (México)** | aviso **≥ 5 días naturales** antes de la **renovación automática** de suscripciones OTT — **renovaciones, no discontinuación** | en tramitación, **plano distinto** |
+| **Código de Protección al Consumidor (Chile)** | ante **riesgo detectado**, el proveedor debe advertir de inmediato al consumidor y notificar a la autoridad — **seguridad, no fin de soporte** | ✅ vigente, **plano distinto** |
+
+🥇🥇 **LA LECTURA QUE VALE, Y ES LA MISMA INVERSIÓN QUE EN NORTEAMÉRICA:** el único texto
+latinoamericano que pone **plazo y duración** (180 días y 2 años) es **el que no está en vigor**, y
+los tres que sí están vigentes **regulan otra cosa**. **Tres de los cuatro instrumentos que el canal
+devuelve bajo esta búsqueda NO son lo que se buscaba, y decirlo es el hallazgo**: sin clasificarlos,
+una tabla regional habría publicado «Brasil, México y Chile tienen deber de aviso» cuando lo que
+tienen es cancelación, renovación y riesgo.
+
+**Adopción: demanda fuerte, gobernanza débil — y es el diagnóstico que la región repite.** RSM mide
+que **más de dos tercios** de los adoptantes actuales planean escalar en 12 meses mientras **menos de
+uno de cada cinco** tiene marco formal de gobernanza de IA. WEF/McKinsey estiman **1,9-2,3 %** de
+productividad anual adicional y **1,1-1,7 billones USD** de valor económico, con los despliegues
+faro **concentrados en el sector financiero**. La financiación es el cuello: **8.200 M USD** de un
+total global de **190.000 M USD** de inversión privada en IA (2025). Regulación: **no hay régimen
+regional único**; **Uruguay** fue el primer país latinoamericano en firmar el Convenio Marco del
+Consejo de Europa sobre IA (2025) y **Perú** publicó el reglamento de su ley de IA en **sep 2025**;
+el debate publicado es si copiar el modelo europeo, **con la sobre-regulación citada como riesgo**.
+El BID advierte que sin supervisión **los actores dominantes consolidan poder** en sectores ya
+concentrados. Instituciones activas: **BID** (incl. su estudio de *startups* de may-2026), **CEPAL**
+y **WEF**.
+
+🎯 **Oportunidad Globant en LATAM.** (1) **Gobernanza como primer entregable, no como anexo**: con
+menos de 1 de cada 5 organizaciones con marco formal y dos tercios escalando a 12 meses, **el hueco
+es exactamente el producto**, y el `status` legible por máquina es la pieza más barata con la que
+empezar. (2) **Puente de exportación**: igual que en APAC, el proveedor LATAM que vende a Europa
+hereda por contrato la *due diligence* del art. 13(5) — **y aquí Globant tiene la ventaja de operar
+en las dos puntas del puente.** (3) 🔴 **Lo que NO se vende aquí es cumplimiento local del cese:
+no existe, y presentarlo como si existiera es el error que esta sección evita por séptimo pase.**
 
 #### 📌 Pase 59, 2026-12-18 — **buscado y NO ENCONTRADO: cero figura y cero norma en trámite que nombre al mantenedor de software abierto — y la pregunta de esta puerta apunta a la propia Globant**
 
@@ -9102,3 +9274,86 @@ del pase**), `2059-G7` (**ejecutar el clasificador**, media hora), `2059-G8` / `
 `2057-G6` / `2056-G6` (**el seguro, CUARTO pase sin medir**), `2058-G2` (recuento de autoridades
 designadas), `2056-G4` / `2055-G3` (relevo coreano, **en coreano**), `2055-G4` (representante local
 en leyes estatales de EE. UU.) y `2055-G5`.
+
+---
+
+### 📊 Resumen del pase 60 (2026-12-22) — Puerta 34
+
+- **La puerta se contesta con una frase y la frase es un cero:** **«A steward has none [no support
+  period]: its obligations last as long as it sustains the project and end when it stops.»** No hay
+  cola de responsabilidad tras el cese; lo que sobrevive es la infracción cometida mientras era
+  activo, que es otra cosa.
+- 🥇 **El obligado fija el alcance de su propio deber, publicando:** *«the project itself decides
+  which versions are still covered, by declaring a version's end of life where users will see it»*.
+  **Publicar no informa de un hecho: lo constituye** (`60-L2`).
+- **No se puede entregar un proyecto a un custodio**: *«there is nothing for a steward to take
+  over»*. El rol **se constituye, nunca se transmite** — meter el proyecto en una fundación **crea**
+  un deber en la fundación, no **traslada** el tuyo.
+- **El cese se comunica a los USUARIOS**, no a autoridad alguna; y el único registro (la SRP de
+  ENISA) **es de evento, no de estado**, por lo que **un cese le es invisible por construcción**.
+- 🥇 **El reloj también es del par (organización, proyecto):** 11 sep 2026 para lo que fabrica,
+  11 dic 2027 para lo que custodia, **simultáneos en la misma empresa**.
+- 🥇🥇 **El número vive donde el deber NO vive.** La única norma vigente (CRA) define el cese por
+  conducta **sin cifra**; cada cifra medida este pase —**6 meses** (`Emeritus` de OpenSSF, por
+  gobernanza), **5 años + 6 meses** (CA SB 898, decaído), **6 meses** (MA H.5114, en trámite),
+  **180 días + 2 años** (PL brasileño, en trámite)— **viene de un instrumento que no obliga**.
+- **Suministro:** el cese **sí** es legible por máquina —`status` de 8 valores en
+  `ossf/security-insights-spec`, **1.410** ficheros en el índice— y **las dos piezas centrales del
+  plano no llevan licencia de software** (CC-BY-4.0 y Community Specification License 1.0).
+- 🔴 **Tres filas de esta KB vivían bajo un nombre no canónico** y una de ellas cambiaba de licencia
+  (`ever-co/ever-gauzy` → `ever-co/gauzy`, **AGPL-3.0**). **Ningún canal por sí solo verifica Y
+  corrige** (`60-L4`).
+- **Marcador del sobre: 7 aciertos · 3 refutadas · 1 partida.** Las tres refutadas pagan el pase.
+
+### 📌 Registro de huecos declarados del pase 60 (`2060-G1`..`2060-G8`)
+
+Ocho, y se escriben porque **un hueco declarado es información y el silencio parece cobertura**.
+
+| Hueco | Qué falta |
+| --- | --- |
+| **`2060-G1`** | 🔴 **26.º pase sin host normativo primario.** Todo el articulado de este pase viene de `orcwg/cra-hub` (CC-BY-4.0, leído por bytes, **cita la norma y no la es**). **`2059-G2` sigue abierto: el PDF de la guía no se ha leído**, y ahora además hay **conflicto de cita sin resolver**: el hub dice `C(2026) 5252 final`, el canal secundario `C/2026/6013`. **Se publican los dos.** |
+| **`2060-G2`** | 🔴 **`0 de 8` artefactos EJECUTADOS**, quinto pase consecutivo con esta deuda (`2059-G7`). `spec/schema.cue` y las FAQ se leyeron **por bytes**; `ossf/si-tooling` (97 refs) **ni se clonó ni se corrió**. El validador existe y **no se ha probado**. |
+| **`2060-G3`** | **Seis filas en `NOASSERTION` sin leer por bytes:** `dify`, `litellm`, `mastra`, `idempiere`, `metasfresh`, `nocobase`. Y **`ever-co/gauzy` = AGPL-3.0 viene de la INSIGNIA de la API, no de bytes** — la regla del pase 58 (*bytes, no insignia*) **no se cumplió en la fila que más decide**. |
+| **`2060-G4`** | 🔴 **El estado final de CA SB 898 es de AGREGADOR, no primario** (LegiList/LegiScan), y **«decaído a efectos prácticos» es una INFERENCIA del calendario californiano que el propio canal marcó como tal.** No se consultó `leginfo.legislature.ca.gov`. **Se publica como inferencia, no como hecho.** |
+| **`2060-G5`** | 🥇 **La cifra que de verdad contesta la pregunta NO se midió: de los 1.410 `security-insights.yml`, cuántos declaran un `status` DISTINTO de `active`.** Ése es el primer recuento empírico de ceses declarados del mundo real, y este pase sólo contó el denominador. |
+| **`2060-G6`** | 🔴 **El SEGURO sigue SIN MEDIR, QUINTO pase consecutivo** (`2059-G8`/`2058-G8`/`2057-G6`/`2056-G6`). Fue **el primero de la lista de sacrificio declarada en el sobre** y se gastó ahí: decisión consciente, **deuda igualmente**. |
+| **`2060-G7`** | **MA H.5114 y el PL brasileño de servidores: leídos sólo por resumen secundario**, sin texto del proyecto. Las cifras (6 meses; 180 días / 2 años) **no están verificadas en fuente**. |
+| **`2060-G8`** | **APAC y LATAM: buscado y NO ENCONTRADO**, en el plano del custodio **y** en el adyacente del fin de soporte. **Declarado como hueco informado, no como cobertura**, 7.º pase consecutivo. |
+
+### 📌 Nominaciones para el pase 61 de enterprise
+
+**La cadena funciona por séptimo pase consecutivo: este pase heredó su plano del 59 y gastó el
+primer cuarto de hora midiendo convenciones en código. Se mantiene.**
+
+1. 🥇🥇🥇 **CIERRA `2060-G5`: CUENTA LOS CESES DECLARADOS.** De los **1.410** `security-insights.yml`
+   del índice, ¿cuántos llevan `status` ≠ `active`, y cuáles? Es **la primera medición empírica de
+   abandono DECLARADO** que puede hacer esta KB, el canal está probado (`search/code` + `ls-tree` +
+   bytes), y el resultado es **una cifra que ningún analista publica**. Vocabulario exacto y ya
+   verificado: `status: abandoned`, `status: inactive`, `status: moved`, `status: unsupported`,
+   `status: suspended`. 📌 **Y sella la UNIDAD con el número: ficheros, no repositorios** (`60-L3`).
+2. 🥇🥇🥇 **LA PUERTA 35: ¿QUIÉN ES CUSTODIO DE UNA BIFURCACIÓN?** Es el hueco exacto que deja ésta.
+   Si el rol se constituye **por conducta sobre el par (organización, proyecto)** y **no se
+   transmite**, entonces un *fork* **crea un proyecto nuevo sin custodio** y quien lo sostenga
+   **constituye uno nuevo desde cero**. **Preguntas falsables: ¿hereda el fork la declaración de la
+   rama madre? ¿qué pasa con las versiones publicadas ANTES del fork? ¿puede el custodio original
+   seguir siéndolo de un fork que no controla?** 📌 Es la pregunta que **todo cliente que vive de un
+   fork interno va a hacer**, y es masiva en enterprise.
+3. 🥇🥇 **EJECUTA `ossf/si-tooling` (97 refs) Y CIERRA CINCO PASES DE `0 DE N` EJECUTADOS.** Media
+   hora, un validador, *fixtures* propios. **Es la deuda más vieja y más barata de esta KB.**
+4. 🥇🥇 **FLOTA — SELLA EL ESTADO JURÍDICO JUNTO AL HECHO** (`60-L3`). *«≥ 1 jurisdicción con un
+   deber»* es inmedible sin declarar **si un proyecto de ley cuenta como deber**. Es la versión
+   cualitativa del `64-L12` de `energy` (*sellar la unidad con el número*). Aplicable a `financial`,
+   `healthcare` y `legal` de inmediato.
+5. 🥇🥇 **FLOTA — CRUZA LOS DOS CANALES O DECLARA «VIVA, NOMBRE SIN CONFIRMAR»** (`60-L4`). Y el
+   corolario barato que cierra `2057-G2`: **dos nombres con el MISMO recuento de `refs` son el mismo
+   objeto git** — prueba de identidad sin leer un solo byte.
+6. 🥇 **FLOTA — UN TOKEN CON FORMA DE RUTA MIDE CITAS, NO EXISTENCIA** (`60-L1`). Toda afirmación
+   sobre la FORMA del árbol se hace con `git ls-tree -r`, nunca con `search/code`.
+7. 🥇 **LEE LA GUÍA EN PDF** (`2059-G2`, **el hueco más rentable del pase 59 y sigue sin gastarse**),
+   y de paso resuelve el conflicto `5252` vs `6013`.
+
+**También abierto y barato:** `2060-G3` (seis `NOASSERTION` por bytes, incluida la fila AGPL que hoy
+se publica por insignia), `2060-G4` (SB 898 en `leginfo` primario), `2060-G6` (**el seguro, QUINTO
+pase sin medir**), `2058-G2` (recuento de autoridades designadas), `2056-G4` / `2055-G3` (relevo
+coreano, **en coreano**), `2055-G4` (representante local en leyes estatales de EE. UU.) y
+`2055-G5`.

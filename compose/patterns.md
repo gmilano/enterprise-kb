@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-18
+updated: 2026-12-22
 ---
 
 # 🧩 Patrones de composición — Enterprise
@@ -6789,3 +6789,115 @@ nada).**
 🔴 **Y el límite, en la misma línea: `0 de 14` artefactos de este pase se EJECUTARON.** El
 clasificador se leyó por bytes; su comportamiento real está **sin medir** (`G59-7`), y la primera
 tarea de quien venda esta receta es correrlo contra sus propios *fixtures*.
+
+## Receta 182 — **El inventario (organización, proyecto, versión): el esquema mínimo sobre el que se puede escribir un rol, una fecha y un deber**
+
+**Problema que resuelve.** El cliente tiene una tabla con *«rol: custodio»* y *«fecha: 2026-09-11»*
+por empresa. **Las dos celdas publican datos que no existen**: el rol es del par *(organización,
+proyecto)* (pase 59) y el reloj también (pase 60, `stewards/start-date`), y la obligación sobre
+versiones obsoletas es de la **versión** (`stewards/obsolete-versions`).
+
+**Piezas, todas verificadas el 2026-12-22 por `search/repositories` y/o bytes:**
+
+| Pieza | Repo | Licencia | Papel |
+| --- | --- | --- | --- |
+| Esquema del estado | [ossf/security-insights-spec](https://github.com/ossf/security-insights-spec) | 🔴 **Community Specification License 1.0** | `spec/schema.cue:362` da el enum `status` de 8 valores |
+| Fechas de fin de vida | [endoflife-date/endoflife.date](https://github.com/endoflife-date/endoflife.date) | **MIT** | fin de soporte por producto y versión, legible por máquina |
+| Medición de conducta | [ossf/scorecard](https://github.com/ossf/scorecard) | **Apache-2.0** | el control `Maintained` calcula actividad real del repo |
+| Vulnerabilidad | [ossf/osv-schema](https://github.com/ossf/osv-schema) | **Apache-2.0** | lo que el custodio sí reporta mientras lo es |
+| Articulado | [orcwg/cra-hub](https://github.com/orcwg/cra-hub) | 🔴 **CC-BY-4.0** | la FAQ que justifica cada campo *(cita la norma, no la es)* |
+| Orquestación | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) | **MIT** | el grafo que recorre la cartera y rellena la terna |
+
+**Cómo se cablea.**
+
+1. **Enumera, no adivines** (`60-L1`): `git clone --filter=blob:none` + `git ls-tree -r HEAD` sobre
+   cada repo de la cartera. **Nunca** `search/code` con un token con forma de ruta.
+2. Por cada repo, lee por bytes `SECURITY-INSIGHTS.yml` / `SECURITY.md` y extrae `status`. **Si no
+   existe, el valor NO es `active`: es `undeclared`**, y ésa es la fila que se vende.
+3. Cruza con `endoflife.date` por producto+versión para las versiones que el cliente **publica**.
+4. Corre `scorecard` sólo para el control `Maintained` y **compara la conducta medida con el
+   `status` declarado**. 🥇 **La discrepancia entre los dos es el entregable**: un repo `active`
+   con `Maintained` bajo es una declaración que la conducta no sostiene — y es exactamente lo que la
+   guía mira (*«ceases to provide systematic support on a sustained basis»*).
+5. Resuelve el nombre canónico **cruzando los dos canales** (`60-L4`): `git ls-remote` prueba que
+   vive, `search/repositories` da el canónico. **Mismo recuento de `refs` en dos nombres = mismo
+   objeto git**, que es prueba de identidad sin leer bytes.
+
+**Entregable:** una tabla `(organización, proyecto, versión) → (rol, status, fecha de inicio del
+deber, fecha de fin de vida, conducta medida)`, más la lista de discrepancias. **Dos días.**
+
+## Receta 183 — **El expediente de cese: cómo se deja de ser custodio dejando constancia, cuando no hay nadie a quien notificárselo**
+
+**Problema que resuelve.** El cliente quiere soltar un proyecto open source que sostiene. Pregunta
+cuánto tiempo sigue expuesto. **Respuesta medida: cero** —*«A steward has none [no support period]:
+its obligations last as long as it sustains the project and end when it stops»*
+(`stewards/old-projects`)—. **Pero no hay padrón donde darse de baja** (`stewards/registration`:
+*«no registration, declaration or listing… Nobody designates stewards either»*) y el único registro,
+la SRP de ENISA, **es de evento**: sólo apareces cuando reportas. ⇒ **Sin un acto datable creado a
+propósito, un cese es indistinguible de un abandono.**
+
+**La receta es crear ese acto datable**, que es lo único que la guía pide (*«communicate clearly the
+change in its status»* → *«say so where the project's users will see it»*):
+
+1. **Fija el umbral en contrato antes de nada.** La norma no da cifra (ver `intel/trends.md` `## 32`).
+   El único disponible en el plano es **6 meses sin actividad** (`security-insights-spec`,
+   `docs/GOVERNANCE.md:88`, estado `Emeritus`). **Se cita como lo que es: gobernanza de un proyecto,
+   no norma.**
+2. **Declara en el árbol, que es donde el usuario mira:** `status: inactive` (o `abandoned`,
+   `unsupported`, `moved`, `suspended` — el enum tiene ocho valores y **cinco son formas de haberse
+   ido**) en `SECURITY-INSIGHTS.yml`, más una línea fechada en `SECURITY.md`. **20 ficheros del
+   índice ya lo hacen en prosa** (`pac4j/pac4j`, `nilsteampassnet/TeamPass`,
+   `mongodb/mongo-bi-connector-odbc-driver` entre ellos); **el valor de hacerlo en YAML es que una
+   máquina aguas abajo lo lee.**
+3. **Declara el fin de vida POR VERSIÓN**, no sólo del proyecto: es la declaración que **define el
+   perímetro** del deber de reportar (`stewards/obsolete-versions`).
+4. **Archiva el repositorio** (bandera de GitHub) como señal redundante y datable.
+5. **Separa, por escrito, lo que no se extingue:** el cese **no borra** la responsabilidad por
+   incumplimientos cometidos mientras era activo (`[[stewards/penalties]]`). Decirlo protege la
+   propuesta de prometer de más.
+
+🔴 **Trampa que esta receta evita y que vale dinero:** *«meto el proyecto en una fundación y me
+quito el deber»* **no funciona**. *«A steward's obligations are its own, not a project's obligations
+handed to someone else… there is nothing for a steward to take over»*
+(`maintainers/scope/hand-to-steward`). La fundación **constituye su propio deber por su propia
+conducta**; el tuyo se extingue **por dejar de sostener, no por haber entregado**. Y si monetizas,
+eres **fabricante**, y eso **nadie** te lo puede asumir.
+
+**Entregable:** una página por proyecto, fechada, publicada en el árbol. **Media tarde.**
+
+## Receta 184 — **La revisión del contrato de soporte extendido: dónde un acuerdo rutinario convierte al proveedor en FABRICANTE**
+
+**Problema que resuelve.** Es el riesgo con consecuencia comercial más directa de las 34 puertas, y
+casi nadie lo ha mirado. Literal, `stewards/obsolete-versions`: **«Selling security updates for an
+obsolete version is monetising it. That makes the seller the version's manufacturer»**
+(`CRA-GUIDANCE point 57`).
+
+⇒ **El contrato clásico de LTS / soporte extendido sobre una versión abandonada de open source
+reclasifica al proveedor de CUSTODIO a FABRICANTE de esa versión** — con el régimen del fabricante
+entero encima (marcado CE, requisitos esenciales, periodo de soporte declarado del art. 13(19),
+reporte desde el **11 sep 2026** y no desde el 11 dic 2027) **y sin la exención de multa que el
+custodio sí tiene** (art. 64(10)(b), medido en el pase 58).
+
+**Cómo se ejecuta, sobre papel que el cliente ya tiene:**
+
+1. **Lista todo contrato en el que el cliente COBRA por actualizaciones de software que no fabrica.**
+   Soporte extendido, LTS, parches de seguridad sobre una versión congelada, mantenimiento de un
+   *fork* interno vendido al cliente final.
+2. **Por cada uno, decide la terna** `(organización, proyecto, versión)` con la Receta 182 y marca si
+   esa versión está **declarada fin de vida por el proyecto upstream** (es decir: si upstream ya la
+   soltó, el que cobra por parcharla **es el fabricante**).
+3. **Compara las dos fechas**: 11 sep 2026 (fabricante) vs 11 dic 2027 (custodio). **El error tiene
+   dirección constante** —ver `intel/trends.md` `## 30.`—: quien se cree custodio y es fabricante
+   **llega quince meses tarde**.
+4. **Verifica el nombre canónico del upstream antes de escribir nada** (`60-L4`): este pase encontró
+   **tres** repositorios publicados bajo nombre no canónico, uno de ellos con **cambio de licencia a
+   AGPL-3.0** (`ever-co/ever-gauzy` → `ever-co/gauzy`), y **un espejo de la Apache Software
+   Foundation parado desde 2020** (`apache/ofbiz` frente a `apache/ofbiz-framework`).
+5. **Entregable:** matriz contrato → rol → fecha → exposición, con las reclasificaciones marcadas en
+   rojo y la recomendación por contrato (renegociar, dejar de cobrar por el parche, o asumir el
+   régimen de fabricante conscientemente).
+
+🔴 **Límite declarado, igual que en las dos recetas anteriores: `0 de 8` artefactos de este pase se
+EJECUTARON** (`2060-G2`, quinto pase con esta deuda). Todo se leyó por bytes; `ossf/si-tooling`
+**no se corrió**. **La primera tarea de quien venda estas recetas es correr el validador contra sus
+propios *fixtures*.**

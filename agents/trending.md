@@ -1,14 +1,210 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-18
+updated: 2026-12-22
 ---
 
 # 📈 Agentes trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-18 — quincuagesimonoveno pase (latest) — **Puerta 33: ¿quién cuenta como custodio? — EL ROL NO ES UNA PROPIEDAD DE LA ORGANIZACIÓN SINO DEL PAR (ORGANIZACIÓN, PROYECTO), Y NI SE PIDE, NI SE CONCEDE, NI SE REGISTRA. Más: el buzón que faltaba desde el pase 57 existe y lo puso el privado (`cra-steward@redhat.com`); el árbol de decisión que este sobre predijo en CERO existe, es MIT y acierta la fecha que un proyecto en producción falla; y `git clone` contra un tercero público abre el canal que esta KB llevaba 13 pases dando por cerrado**
+## 2026-12-22 — sexagésimo pase (latest) — **Puerta 34: ¿qué pasa cuando el custodio se va? — EL CUSTODIO NO TIENE PERIODO DE SOPORTE, Y QUIEN FIJA EL ALCANCE DE SU PROPIA OBLIGACIÓN ES ÉL MISMO, PUBLICANDO**
+
+**La puerta.** El pase 59 dejó `2059-G3`: el rol de *open-source software steward* es del par
+*(organización, proyecto)*, no se pide, no se concede y **no se registra**. Faltaba el cese. La
+Puerta 34 pregunta tres cosas falsables: **¿se puede ENTREGAR un proyecto a un custodio? ¿queda
+alguien obligado por las versiones ya publicadas? ¿se comunica el cese a alguien, dado que el alta
+no se comunicaba a nadie?** Las tres están contestadas, **las tres por bytes**, en
+`orcwg/cra-hub` (`HEAD 2dc8127`, licencia **CC-BY-4.0** leída en `LICENSE.md`, 13.277 B).
+
+---
+
+### 🥇🥇🥇 HALLAZGO 1 — **EL CUSTODIO NO TIENE PERIODO DE SOPORTE.** Es la frase que contesta la puerta entera
+
+`faq/stewards/duties/old-projects.md`, literal: *«The support period does not come into it. **A
+steward has none**: its obligations last as long as it sustains the project and end when it
+stops.»*
+
+⇒ **Las obligaciones del custodio son COEXTENSIVAS con su conducta.** No hay plazo, no hay cola de
+responsabilidad, no hay ventana de gracia. El fabricante tiene un periodo de soporte que declara y
+que le sobrevive al producto (CRA art. 13(19)); **el custodio no tiene NINGUNO**. Empieza cuando
+sostiene y termina cuando deja de sostener, **y nada más**.
+
+📌 **Por qué importa en una propuesta:** la pregunta del cliente *«¿cuánto tiempo seguimos expuestos
+después de soltar el proyecto?»* tiene respuesta y es **cero**, siempre que se haya sido custodio y
+no fabricante. **La exposición que sí sobrevive es la de las infracciones cometidas MIENTRAS era
+activo** (`[[stewards/penalties]]`), que es una cosa distinta y hay que decirlo separado.
+
+### 🥇🥇🥇 HALLAZGO 2 — **EL OBLIGADO FIJA EL ALCANCE DE SU PROPIA OBLIGACIÓN, Y LO HACE PUBLICANDO**
+
+`faq/stewards/duties/obsolete-versions.md`, literal: *«**The project itself decides which versions
+are still covered, by declaring a version's end of life where users will see it.**»* Y el criterio
+no es la edad: *«A version still maintained is covered, **however old it is**»*, porque el custodio
+reporta sólo *«to the extent that they are involved in the development»* (art. 24(3)) y sólo de
+software *«intended for commercial activities»* (art. 3(14)).
+
+🔴 **Esto REFUTA `C3` del sobre**, que predijo que las versiones ya publicadas quedarían **sin
+resolver en el texto**. Están resueltas, y resueltas de la forma menos habitual en derecho
+regulatorio: **el sujeto obligado delimita el perímetro de su deber mediante una declaración
+unilateral dirigida a los usuarios.** No hay autoridad que valide esa declaración, no hay registro
+donde conste, y sin embargo **es la que decide qué versiones entran**.
+
+⇒ **`60-L2`: en este plano, publicar no es cumplir un deber de información — es CONSTITUIR el
+hecho.** Es el mismo mecanismo que el pase 59 encontró en la declaración de rol (`SECURITY.md`), un
+piso más arriba: allí la declaración **probaba** la conducta, aquí la declaración **define el
+objeto**.
+
+### 🥇🥇🥇 HALLAZGO 3 — **NO SE PUEDE ENTREGAR UN PROYECTO A UN CUSTODIO, PORQUE NO HAY NADA QUE ENTREGAR**
+
+`faq/maintainers/scope/hand-to-steward.md` contesta *«Should I give my project to a steward to avoid
+obligations under the CRA?»* con un **No** y con el argumento que cierra `C1` mejor de lo que el
+sobre lo pidió: *«**A steward's obligations are its own, not a project's obligations handed to
+someone else**»* y *«There is nothing for a steward to take over»* —porque si no monetizas no tienes
+obligación, y si monetizas eres **fabricante**, y *«a steward cannot take that over: a steward is by
+definition "other than a manufacturer"»* (art. 3(14), `CRA-GUIDANCE point 71`).
+
+✅ **`C1` ACIERTA y se refuerza:** el rol **se constituye, nunca se transmite**. Y el corolario
+práctico es el contrario del que casi todo el mercado asume: **meter el proyecto en una fundación no
+transfiere un deber — crea uno nuevo, en la fundación, por su propia conducta.** El mantenedor
+conserva el control: *«A foundation that hosts your repositories, runs your releases or handles your
+security reports can be the project's steward while you keep control of it»* (`point 79`).
+
+### 🥇🥇 HALLAZGO 4 — **EL CESE SE COMUNICA, PERO NO A UN REGULADOR: A LOS USUARIOS**
+
+✅ **`C2` ACIERTA, y el mecanismo es más limpio de lo previsto.** `faq/stewards/duties/inactive.md`:
+la guía *«encourages you to "communicate clearly the change in its status"»* — y el hub traduce el
+destinatario sin ambigüedad: **«say so where the project's users will see it»**. Ninguna autoridad.
+
+🥇 **Y la razón estructural, medida en `faq/stewards/duties/registration.md`:** *«Becoming a steward
+involves no registration, declaration or listing… **Nobody designates stewards either**»*. Existe
+**un** registro —la plataforma única de notificación (SRP) de ENISA— pero ENISA recomienda
+*«register and initiate the validation process **only when they need to submit a notification**»*.
+⇒ 🥇🥇 **El registro es de EVENTO, no de ESTADO: sólo apareces cuando reportas. Por construcción, un
+cese es INVISIBLE para él — dejar de sostener se parece exactamente a no haber tenido nunca nada que
+reportar.** Es el «no hay padrón» del pase 59 llevado a su consecuencia operativa.
+
+### 🥇🥇 HALLAZGO 5 — **LA FECHA TAMBIÉN ES DEL PAR (organización, proyecto), no de la organización**
+
+`faq/stewards/duties/start-date.md`: todas las obligaciones del custodio arrancan el **11 de
+diciembre de 2027**; el 11 de septiembre de 2026 es **sólo de fabricantes**. Y la frase que amplía
+el hallazgo central del pase 59: *«An organisation that is a manufacturer for one project and a
+steward for another **reports from the earlier date for the first and from the later date for the
+second**»*.
+
+⇒ **El pase 59 probó que el ROL es del par; este pase prueba que el RELOJ también lo es.** Una misma
+empresa corre **dos calendarios simultáneos** separados por quince meses, y la celda «fecha de
+cumplimiento: X» de cualquier tabla corporativa **publica un dato que no existe**, igual que la
+celda «rol: custodio». Confirma y extiende la `## 30.` de `intel/trends.md`.
+
+---
+
+## 🎯 Marcador del sobre sellado — `compose/predictions_pase60.md`
+
+**`6.656 B` / `sha256₁₂ e49179a1b3d3`, sellado `2026-12-22T14:36:38Z`** antes de la primera
+`WebSearch`, del primer `gh api search/*` y del primer `git ls-remote` contra un tercero.
+
+**7 aciertos · 3 refutadas · 1 partida.**
+
+| # | Veredicto | Lectura |
+| --- | --- | --- |
+| **`C1`** el rol no se transmite | ✅ **ACIERTO reforzado** | *«There is nothing for a steward to take over»*. Se constituye por conducta propia. |
+| **`C2`** cero jurisdicciones obligan a comunicar el cese | ✅ **ACIERTO** | y el mecanismo es mejor: el registro único es **de evento**, no de estado. |
+| **`C3`** versiones publicadas sin resolver | 🔴 **REFUTADA** | están resueltas, y **el obligado fija el alcance publicando** (Hallazgo 2). |
+| **`C4`** 1 de 4 regiones + ≥1 deber adyacente fuera de EMEA | ⚠️ **PARTIDA, y la culpa es del sello** | hay **tres instrumentos** fuera de EMEA (CA SB 898, MA H.5114, PL brasileño) y **CERO en vigor**. Sellé *«jurisdicción con un deber»* **sin sellar si un PROYECTO DE LEY cuenta**. ⇒ `60-L3`. |
+| **`C5`** ≤1 artefacto con campo legible del cese | 🔴 **REFUTADA por un enum de ocho valores** | `security-insights-spec` `spec/schema.cue:362` + **1.410 ficheros** adoptándolo. |
+| **`C6`** `hand-to-steward` sin terceros | ✅ **ACIERTO** | 3 coincidencias, **las 3 en `orcwg/cra-hub`**. Y **esta KB no se autocontaminó** en ese token. |
+| **`M1`** `inactive` colisiona con bots de *staleness* | 🔴 **REFUTADA** | **0 de 5** filas de cabecera son bots: son **documentos de GOBERNANZA**. |
+| **`M2`** falta un acto DATABLE, no un registro | ✅ **ACIERTO, y completado** | la norma no da cifra; `security-insights-spec` `docs/GOVERNANCE.md:88` da **seis meses** para `Emeritus`. **El número vive donde el deber no vive.** |
+| **`M3`** *(declarada perdible)* la declaración vive en el árbol | ✅ **SOBREVIVE** | *«where the project's users will see it»*, el archivado, el `status`. Cuarta confirmación consecutiva de la regla de la línea perdible. |
+| **`C7`** 26.º pase sin host normativo primario | ✅ **ACIERTO** | todo vía `cra-hub` (CC-BY, secundario y declarado) y resúmenes de canal. **`eur-lex` no se intentó: el presupuesto fue al árbol.** |
+| **`C8`** el seguro sin medir | ✅ **ACIERTO (sacrificio declarado)** | **QUINTO pase sin medir.** Era la primera de la lista de sacrificio y se gastó ahí. **Deuda, no acierto.** |
+
+🥇🥇 **La lectura honesta: las tres refutadas pagan el pase, otra vez.** `C3` cae y de su caída sale
+el Hallazgo 2, que es el mejor del pase. `C5` cae contra un enum que, además, **contiene el valor
+`moved`, que es el defecto que mi propio canal cometió tres veces hoy**. Y `M1` cae revelando que en
+este plano **las colisiones son near-synonyms de gobernanza, no homógrafos de otro dominio** — misma
+especie que el `attestation` del pase 64 de `energy`, y peor por lo mismo: **el lector cree estar en
+el dominio correcto.**
+
+🔴 **`60-L3`, y es una regla de flota: `energy` 64 enseñó a sellar la UNIDAD junto al número
+(`64-L12`). Este pase paga la versión cualitativa: hay que sellar el ESTADO JURÍDICO junto al
+hecho.** *«≥ 1 jurisdicción con un deber»* es inmedible si no se declara si un proyecto de ley
+cuenta como deber. **No es un acierto ni un fallo: es un aserto mal construido, y se puntúa como
+partida.**
+
+---
+
+## 🔎 Censo de ruido `#381`-`#387` — siete sondas, todas con cabecera leída
+
+🔴 **Unidad declarada, y resuelve un conflicto abierto ENTRE DOS KBs de la flota:** `energy` 64
+concluyó que `search/code` cuenta **coincidencias**; el pase 59 de esta KB lo midió en **ficheros**.
+**Medido aquí: `ossf/scorecard` aparece DOS VECES en la cabecera de `#385` con rutas distintas** ⇒
+**el ítem es un FICHERO, y un repositorio puede ocupar varios.** Por tanto **todo `total_count` es
+una cota superior del número de repositorios y jamás un recuento de repositorios.**
+
+| # | Sonda | Recuento | Lectura de la cabecera |
+| --- | --- | --- | --- |
+| **`#381`** | `"no longer be a steward"` | **7** | 1 en el plano (`cra-hub`). 🥇 **El resto es la colisión más fina medida aquí: `GoogleCloudPlatform/scion` → `artifact-transfer-dialog.ts` (×2), que es copy de UI sobre TRANSFERIR LA PROPIEDAD DE UN ARTEFACTO.** Semánticamente **en el blanco**, de dominio **equivocado**. Además: una cronología bíblica en chino, un frontend de democracia líquida y actas municipales de Medford. |
+| **`#382`** | `"hand-to-steward"` | **3** | **las 3 en `orcwg/cra-hub`**. Token virgen fuera del hub ⇒ `C6`. |
+| **`#383`** | `"stewards/duties/inactive"` | **0** | 🔴 **CERO FALSO, de método.** `git ls-tree` encuentra el fichero. Un token con forma de RUTA mide **citas**, no existencia (`60-L1`). |
+| **`#384`** | `"project becomes inactive" maintainer` | **68** | `gitlabhq/gitlabhq`, dos `GOVERNANCE.md`, `tinted-theming/home`, un documento de *grants*. **0 de 5 son bots de staleness** ⇒ `M1` refutada. |
+| **`#385`** | `"cra-steward"` | **208** | `ansible/awx`, `containers/ramalama`, `containers/crun`, `ossf/scorecard` (×2). 🥇 **El buzón que el pase 59 vio en UN proyecto se ha extendido, y se extiende POR ORGANIZACIÓN**: Red Hat lo publica en su cartera, proyecto por proyecto, **en el árbol de cada uno**. Coherente exacto con «el rol es del par». |
+| **`#386`** | `"no longer maintained" "end of life"` en `SECURITY.md` | **20** | `pac4j/pac4j`, `nilsteampassnet/TeamPass`, `codeling/bfstop`, `mongodb/mongo-bi-connector-odbc-driver`, `halilcosdu/laravel-chatbot`. **Declaraciones de cese reales, en prosa, ya en circulación.** |
+| **`#387`** | `"security-insights.yml" status` | **1.410** | `apache/superset`, `velero-io/velero`, `chaos-mesh/chaos-mesh`, `kubescape/kubescape`, `k8sgpt-ai/k8sgpt`. **El cese legible por máquina ya está desplegado a escala.** |
+
+**Control negativo `qwzflarnek/jamas-existio-60-control`: `ls-remote` → `refs=0`.** El canal
+discrimina, y se corrió **antes** de interpretar cualquier ausencia.
+---
+
+## ✅ Higiene del pase 60 — `compose/code/p60-cese-del-custodio/auditoria.py`, **70 controles, escrita y corrida ANTES del commit: VERDE**
+
+**`28 de 28` slugs vivos por `refs ≥ 1`; control inventado `qwzflarnek/jamas-existio-60-control`
+muerto (`refs = 0`).** Frontmatter 8/8 con `region` dentro del vocabulario cerrado, salto de línea
+final 8/8, **MARCADOR-COMO-DATO: 0 filas compiladas como dato**.
+
+🥇 **La puerta corrigió el texto de ESTE pase, después de escrito y antes del commit, tres veces:**
+
+1. 🔴 **`C24` disparó sobre prosa nueva, y la causa es EXACTAMENTE la que `energy` 64 aisló:** un
+   control **de línea** sobre prosa plegada a 90 columnas, con el calificador numérico cayendo en la
+   línea siguiente (`…por defecto 6` / `meses, …`). **Se movió el calificador a la línea del aserto;
+   el control NO se relajó.** ⇒ **Reproducción del mismo defecto en otra KB, sobre otro control y en
+   otro idioma: no era una peculiaridad de `energy`, es una propiedad de los controles de línea
+   sobre prosa plegada.**
+2. 🔴 **Se borró un control vacuo propio** (`ck(True, …)`, heredado de un andamiaje a medio escribir).
+   **Un control que no puede fallar no es un control, y contarlo infla el marcador**: 68 → 67 antes
+   de añadir el barrido de red. **Se declara porque el marcador de la higiene es una cifra que esta
+   KB publica.**
+3. **El umbral simbólico se volvió numérico**: la cláusula contractual de la `## 32.` decía *«tras N
+   meses»* y ahora dice **6 meses**, el único umbral medido en todo el plano.
+
+🔴 **ENTORNO, y es constante:** `gmilano/enterprise-kb` **NO estaba en el conjunto autorizado y
+necesitó `add_repo` (`access: push`) — DECIMOSEXTA industria consecutiva, cierto de TODAS las KB de
+esta rotación sin una sola excepción.** `curl -sI` contra `github.com` sigue devolviendo **403 para
+nombres reales Y para el control inventado** (5.º pase ciego): **el paso de verificación del prompt
+de flota fue SUSTITUIDO por `git ls-remote`, no ejecutado como está escrito.**
+
+🔴 **CERO acciones hacia fuera: 0 issues, 0 PRs, 0 comentarios, 43.er pase consecutivo** — y el caso
+volvía a ser real (tres repositorios publicados por esta KB bajo nombre no canónico, uno con cambio
+de licencia a AGPL-3.0, y un espejo de la Apache Software Foundation parado desde 2020 que los
+listados siguen citando). **NADIE MIRÓ ESTA EJECUCIÓN EN VIVO ⇒ DECLARADO Y NO HECHO.**
+
+🔴 **Código de terceros NO EJECUTADO, 35.º pase:** se leyeron ficheros de licencia, FAQ y
+`spec/schema.cue` por bytes mediante `git ls-tree` + `git show` sobre clones `--filter=blob:none`;
+**0 repositorios ejecutados**, `ossf/si-tooling` incluido (`2060-G2`).
+
+🔴 **Puntero y rama, declarado y no autorizado:** `rotation.json` se adelantó **de 11 a 0 antes de la
+primera búsqueda** y se empujó **sólo a la rama autorizada de esta sesión**
+(`claude/ecstatic-mccarthy-t8i62s`). **NO se empujó a `main`**, porque el entorno restringe esta
+sesión a esa rama y **no existe aprobación humana en vivo en una ejecución programada**. 🔴 **Y se
+mide algo que el pase 64 de `energy` declaró mal: `origin/main` está CONGELADO en
+`next: 8` / `technology` / `2026-12-19`, de modo que los pases de `education`, `automotive` y
+`energy` NO llegaron a `main` pese a que aquél afirmó haber empujado «a AMBAS».** La cadena del
+puntero vive en las ramas, no en `main`; el remoto tiene **3.197 ramas `claude/*`**, una por sesión.
+**La decisión del propietario sigue debida: o se ratifica el empuje a `main`, o se saca el puntero de
+una rama efímera.**
+
+
+## 2026-12-18 — quincuagesimonoveno pase — **Puerta 33: ¿quién cuenta como custodio? — EL ROL NO ES UNA PROPIEDAD DE LA ORGANIZACIÓN SINO DEL PAR (ORGANIZACIÓN, PROYECTO), Y NI SE PIDE, NI SE CONCEDE, NI SE REGISTRA. Más: el buzón que faltaba desde el pase 57 existe y lo puso el privado (`cra-steward@redhat.com`); el árbol de decisión que este sobre predijo en CERO existe, es MIT y acierta la fecha que un proyecto en producción falla; y `git clone` contra un tercero público abre el canal que esta KB llevaba 13 pases dando por cerrado**
 
 **La puerta.** El pase 58 estableció que al custodio **no se le multa pero se le ORDENA** (arts.
 64(10)(b) + 52(3) + recital 120) y dejó `2058-G3`: **falta la pregunta que decide a quién se aplica

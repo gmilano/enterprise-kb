@@ -1,10 +1,62 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-18
+updated: 2026-12-22
 ---
 
 # 🏗️ Repos fundacionales — Enterprise
+
+> ## 🔄 Pase 60, 2026-12-22 — **el sustrato de la Puerta 34 es una ESPECIFICACIÓN, y las dos piezas centrales del plano NO llevan licencia de software**
+>
+> La Puerta 34 —*¿qué pasa cuando el custodio se va?*— se contesta en dos artefactos, los dos leídos
+> **por bytes** en este pase, y **ninguno de los dos es software**:
+>
+> | Artefacto | Repo | Licencia **leída por bytes** | Tamaño | ★ | Último push |
+> | --- | --- | --- | --- | --- | --- |
+> | CRA Hub (FAQ del plano) | [orcwg/cra-hub](https://github.com/orcwg/cra-hub) | 🔴 **CC-BY-4.0** (`LICENSE.md`) | **13.277 B** | 180 | 2026-11-11 |
+> | Security Insights (el enum del cese) | [ossf/security-insights-spec](https://github.com/ossf/security-insights-spec) | 🔴 **Community Specification License 1.0** | — | — | `HEAD 810958a` |
+>
+> 🥇🥇 **Y ése es el hallazgo de sustrato: la API daba `NOASSERTION` para `cra-hub` y la respuesta
+> real es `CC-BY-4.0` — una licencia de CONTENIDO.** El mandato de esta KB es *«MIT / Apache 2.0 /
+> BSD, que son sobre las que Globant puede construir»*, y en este plano **las dos piezas que deciden
+> la arquitectura no caen en ninguna de las tres**: una es documental y la otra es de
+> especificación. ⇒ **Se pueden reutilizar (con atribución, y la spec con su propia cláusula), pero
+> NO son una concesión de código.** El código permisivo del plano está **alrededor**, no en el
+> centro. Es la continuación directa del hallazgo 4 del pase 64 de `energy` —*la familia de licencia
+> es propiedad de la CAPA*— con una capa nueva que aquella medición no tenía: **la capa NORMATIVA,
+> cuya familia no es ni permisiva ni copyleft.**
+
+## 🧱 El sustrato del CESE — verificado 2026-12-22, pase 60 (canal `search/repositories`, SPDX de la API)
+
+**Cinco repositorios, los cinco con push de los últimos seis días.** Es la capa que convierte *«el
+custodio se fue»* en un dato que una máquina puede leer.
+
+| Repo | Licencia | ★ | Último push | Qué aporta a la Puerta 34 |
+| --- | --- | --- | --- | --- |
+| [ossf/scorecard](https://github.com/ossf/scorecard) | **Apache-2.0** | 5.957 | 2026-12-18 | el control `Maintained` ya calcula actividad; es el medidor de CONDUCTA que la norma no define |
+| [endoflife-date/endoflife.date](https://github.com/endoflife-date/endoflife.date) | **MIT** | 3.489 | 2026-12-22 | fechas de fin de soporte legibles por máquina para productos reales; **el único MIT del plano** |
+| [ossf/osv-schema](https://github.com/ossf/osv-schema) | **Apache-2.0** | 281 | 2026-12-16 | el esquema de la vulnerabilidad que el custodio sí debe reportar mientras lo es |
+| [ossf/security-baseline](https://github.com/ossf/security-baseline) | **Apache-2.0** | 171 | 2026-12-21 | línea base por niveles; es donde encaja la política del art. 24(1) |
+| [ossf/wg-globalcyberpolicy](https://github.com/ossf/wg-globalcyberpolicy) | **Apache-2.0** | 150 | 2026-12-18 | publica el *CRA Stewards Playbook* y las listas de comprobación del custodio |
+| [commonhaus/foundation](https://github.com/commonhaus/foundation) | **MIT** | 78 | 2026-12-08 | la custodia como servicio: **25 proyectos** a su segundo aniversario (abr-2026), entre ellos Debezium, Hibernate, Quarkus, WildFly, SDKMAN!, JReleaser, SlateDB; PI4J en mar-2026 |
+
+🥇🥇🥇 **EL UMBRAL EXISTE Y NO ESTÁ EN LA NORMA: ESTÁ EN LA GOBERNANZA DEL PROYECTO.** La guía de la
+Comisión define el cese por **conducta** (*«ceases to provide systematic support on a sustained
+basis»*) y **no da ninguna cifra**. En el mismo plano, `ossf/security-insights-spec`
+`docs/GOVERNANCE.md:88` sí la da: **un mantenedor pasa a `Emeritus` por defecto tras SEIS MESES sin
+actividad.** ⇒ **El número vive donde el deber NO vive**, y esa asimetría se repite en las tres
+regiones sin norma (ver `intel/market.md`): California SB 898 pedía **5 años + aviso a 6 meses**,
+Massachusetts H.5114 **6 meses**, el PL brasileño de servidores **180 días + 2 años** — **todas
+propuestas, ninguna en vigor**; y la única norma vigente, la CRA, **no lleva cifra para esto**.
+
+🔎 **Enumerar venció a adivinar, otra vez, y en la dirección contraria a la esperada.** La sonda
+`search/code` sobre el token con forma de ruta `"stewards/duties/inactive"` devolvió **0**, y
+`git ls-tree -r` sobre `orcwg/cra-hub` (`HEAD 2dc8127`) devolvió **los cuatro ficheros existiendo**:
+`faq/stewards/duties/inactive.md`, `obsolete-versions.md`, `old-projects.md` y
+`faq/maintainers/scope/hand-to-steward.md`. ⇒ **`60-L1`: una sonda de contenido con un token con
+forma de RUTA no mide si la ruta existe — mide si alguien la CITA. Y su cero se parece a una
+ausencia.** La regla del pase 59 (*enumerar vence a adivinar*) se amplía: **no sólo para grafías de
+`LICENSE`, sino para toda afirmación sobre la FORMA del árbol.**
 
 > ## 🔄 Pase 59, 2026-12-18 — **la capa que contesta la Puerta 33 no es un repositorio de cumplimiento: son los PROYECTOS MISMOS, declarando su régimen en `SECURITY.md`**
 >

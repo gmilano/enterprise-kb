@@ -1,14 +1,96 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-18
+updated: 2026-12-22
 ---
 
 # 📈 Repos trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-18 — quincuagesimonoveno pase (latest) — **el canal que esta KB daba por cerrado lleva 13 pases abierto: `git clone` contra un tercero público devuelve `rc=0`, y `git ls-tree` ENUMERA el árbol donde `curl` sólo adivina nombres de fichero**
+## 2026-12-22 — sexagésimo pase (latest) — **el índice de `search/repositories` está keyed SÓLO por el nombre CANÓNICO: tres filas de esta KB «no existen» por un canal y viven por el otro, y ninguno de los dos basta para arreglarlas**
+
+**Lo que cambia en la forma de medir este fichero.** El pase 58 probó que `git ls-remote` separa
+«mudado» de «no existe» y el pase 59 que *enumerar vence a adivinar*. Este pase encuentra el
+**tercer estado**, y es el que rompe las tablas: **un nombre puede estar VIVO para git y AUSENTE
+para el índice de búsqueda, y las dos lecturas son correctas.**
+
+### 🥇🥇🥇 La medición, con su control
+
+| Nombre consultado | `git ls-remote` | `search/repositories` (`repo:`) | Veredicto |
+| --- | --- | --- | --- |
+| `All-Hands-AI/OpenHands` | **refs = 16.768** | 🔴 **cero resultados** | nombre viejo, **redirección viva** |
+| `OpenHands/OpenHands` | **refs = 16.768** | ✅ **MIT, 96.114 ★, push 2026-12-22** | **canónico** |
+| `ever-co/ever-gauzy` | **refs = 17.031** | 🔴 **cero resultados** | nombre viejo, **redirección viva** |
+| `ever-co/gauzy` | — | ✅ **AGPL-3.0, 8.974 ★** | **canónico** |
+| `ossf/security-insights-spec` | **refs = 191** | 🔴 **cero resultados** | ambos nombres resuelven al **mismo objeto git** |
+| `ossf/security-insights` | **refs = 191** | — | idéntico recuento ⇒ mismo objeto |
+| `qwzflarnek/jamas-existio-60-control` | **refs = 0** | — | **control negativo: el canal discrimina** |
+
+**Los dos recuentos idénticos (16.768 y 191) son la prueba**: no son dos repositorios parecidos, es
+**un objeto git con dos nombres**, y git sirve los dos porque sigue la redirección.
+
+### 🔴 `60-L4` — la regla que sale de aquí, y es de flota
+
+> **`git ls-remote` prueba que algo EXISTE pero NO devuelve el nombre canónico.
+> `search/repositories` devuelve el canónico pero NIEGA que el nombre viejo exista.
+> ⇒ Ningún canal, por sí solo, puede a la vez VERIFICAR una fila y CORREGIRLA.**
+
+Una tabla auditada sólo con `ls-remote` queda **viva y desactualizada** (todas sus filas resuelven,
+ninguna se corrige). Una auditada sólo con `search/repositories` **declara muertas filas vivas**.
+Esta KB ha hecho las dos cosas: el pase 58 corrigió nueve pases de *«no indexado»* leído como *«no
+existe»*, y hoy aparece la cara simétrica. **Hay que cruzar los dos canales o declarar la fila como
+«viva, nombre sin confirmar».**
+
+📌 **Cierra `2057-G2` por el otro extremo.** El pase 57 dejó 12 *«sucesores plausibles»* sin
+verificar la identidad del proyecto. **El recuento de refs ES la prueba de identidad** que faltaba:
+dos nombres con el mismo número de refs son el mismo objeto. **Barato, y no requiere leer bytes.**
+
+### 🔴 El espejo muerto que los listados siguen citando
+
+| Repo | Licencia | ★ | Último push | |
+| --- | --- | --- | --- | --- |
+| [apache/ofbiz](https://github.com/apache/ofbiz) | Apache-2.0 | 805 | 🔴 **2020-04-27** | espejo **abandonado hace 6 años y 8 meses** |
+| [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | Apache-2.0 | 1.188 | ✅ **2026-12-22** | **el vivo** |
+
+**Las dos direcciones son de la Apache Software Foundation, las dos dicen Apache-2.0, y la muerta
+tiene menos estrellas pero más presencia en los listados de terceros.** Es la franja de 6-12 meses
+del pase 58 **en su forma extrema**, y aquí no hay interpretación: **hay seis años.**
+
+### 🥇 Lo nuevo y vivo del plano — verificado hoy
+
+| Repo | Licencia | ★ | Push | Por qué entra |
+| --- | --- | --- | --- | --- |
+| [endoflife-date/endoflife.date](https://github.com/endoflife-date/endoflife.date) | **MIT** | 3.489 | 2026-12-22 | fin de soporte legible por máquina; **el único MIT del centro del plano** |
+| [ossf/scorecard](https://github.com/ossf/scorecard) | **Apache-2.0** | 5.957 | 2026-12-18 | el control `Maintained`: mide la conducta que la norma no cuantifica |
+| [ossf/security-baseline](https://github.com/ossf/security-baseline) | **Apache-2.0** | 171 | 2026-12-21 | base por niveles para la política del art. 24(1) |
+| [ossf/wg-globalcyberpolicy](https://github.com/ossf/wg-globalcyberpolicy) | **Apache-2.0** | 150 | 2026-12-18 | publica el *CRA Stewards Playbook* |
+| [ossf/osv-schema](https://github.com/ossf/osv-schema) | **Apache-2.0** | 281 | 2026-12-16 | el esquema de lo que el custodio sí reporta |
+| [commonhaus/foundation](https://github.com/commonhaus/foundation) | **MIT** | 78 | 2026-12-08 | **25 proyectos** custodiados a abr-2026 |
+| [orcwg/cra-hub](https://github.com/orcwg/cra-hub) | 🔴 **CC-BY-4.0** *(bytes)* | 180 | 2026-11-11 | el FAQ del plano; **la API decía `NOASSERTION`** |
+| [ossf/security-insights-spec](https://github.com/ossf/security-insights-spec) | 🔴 **Community Specification License 1.0** | — | `HEAD 810958a` | **el enum del cese** |
+
+🔴 **Dos de las ocho no llevan licencia de software.** `CC-BY-4.0` y *Community Specification
+License 1.0* **no son MIT/Apache/BSD** y no son una concesión de código: se citan y se reutilizan
+con atribución, **no se incorporan**. El mandato de esta KB (*permisivas, para poder construir
+encima*) **choca con un plano cuyo centro es documental y de especificación**, y eso se escribe en
+vez de forzarlo a la columna que queda bonita.
+
+### 🔎 Defecto de sonda, publicado
+
+**`search/code` con un token con forma de RUTA no mide existencia: mide CITAS.**
+`"stewards/duties/inactive"` → **0**. `git ls-tree -r HEAD` sobre `orcwg/cra-hub` →
+`faq/stewards/duties/inactive.md` **existe**, junto con `obsolete-versions.md`, `old-projects.md` y
+`faq/maintainers/scope/hand-to-steward.md`. **Los cuatro, los que el pase 59 nominó.** El cero era
+mío, no del mundo (`60-L1`).
+
+**Y la unidad del recuento, medida y no supuesta:** `ossf/scorecard` ocupa **dos ítems** en la
+cabecera de `"cra-steward"` con rutas distintas ⇒ **el ítem es un FICHERO.** Todo `total_count` es
+**cota superior de repositorios**, nunca un recuento de ellos. *(Resuelve el conflicto entre la
+lectura de `energy` 64 —coincidencias— y la del pase 59 de esta KB —ficheros—: es por fichero, y un
+repo ocupa varios.)*
+
+## 2026-12-18 — quincuagesimonoveno pase — **el canal que esta KB daba por cerrado lleva 13 pases abierto: `git clone` contra un tercero público devuelve `rc=0`, y `git ls-tree` ENUMERA el árbol donde `curl` sólo adivina nombres de fichero**
 
 **Lo que cambia en la forma de medir este fichero, y es lo más grande desde el `git ls-remote` del
 pase 58.** El pase 58 probó cinco canales contra un referente conocido-falso y concluyó, con razón,

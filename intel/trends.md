@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-18
+updated: 2026-12-22
 ---
 
 # 📡 Tendencias — Enterprise
@@ -5167,3 +5167,72 @@ de media tarde por proyecto, con un entregable de una página y un riesgo asimé
 lados. Es la oferta de entrada más fácil de colocar de todo este plano porque **el cliente puede
 comprobar el defecto él mismo en cinco minutos**, y porque existe ya un artefacto MIT que hace la
 clasificación de forma determinista (`cra_scope_classifier.py`, ver `## Receta 181`).
+
+## 31. El obligado delimita el perímetro de su propia obligación, y lo hace publicando
+
+En el régimen del custodio de software abierto **no hay autoridad que valide el alcance del deber:
+lo fija el sujeto obligado**. La guía de la Comisión, vía `orcwg/cra-hub` (leído por bytes,
+`HEAD 2dc8127`), lo dice sin rodeos sobre las versiones obsoletas: *«The project itself decides
+which versions are still covered, by declaring a version's end of life where users will see it»*. Y
+el criterio no es la antigüedad: *«A version still maintained is covered, however old it is»*,
+porque el deber de reportar alcanza sólo *«to the extent that they are involved in the
+development»* (art. 24(3)) y sólo al software *«intended for commercial activities»* (art. 3(14)).
+
+Lo mismo pasa con el cese entero: el rol termina cuando la conducta termina —*«ceases to provide
+systematic support on a sustained basis… may no longer meet the definition of steward»*
+(`CRA-GUIDANCE point 83`)— y la guía sólo **anima** a *«communicate clearly the change in its
+status»*, que el hub traduce como *«say so where the project's users will see it»*. **No hay
+registro donde conste, no hay autoridad que lo reciba y, aun así, esa declaración es la que decide
+qué versiones entran.**
+
+**So what:** cambia la naturaleza del entregable. En casi todo el resto del cumplimiento, publicar es
+**informar de un hecho** que existe aparte; aquí **publicar CONSTITUYE el hecho**. Eso convierte una
+tarea documental en una decisión de alcance con consecuencia jurídica, y significa que el cliente que
+no publica nada **no está en silencio: está declarando implícitamente que todo sigue cubierto**. Es
+el argumento más fuerte para vender la revisión de `status` y de fechas de fin de vida, y se
+comprueba en cinco minutos sobre el árbol del propio cliente.
+
+## 32. El número vive donde el deber no vive
+
+Medido en un solo pase, sobre un solo plano —cuándo se considera que alguien dejó de sostener un
+software— y en los cuatro ejes regionales:
+
+| Instrumento | Cifra que lleva | ¿Obliga? |
+| --- | --- | --- |
+| CRA + guía (EMEA) | **ninguna**; *«sustained basis»* queda a criterio | ✅ **sí, desde 11 dic 2027** |
+| `ossf/security-insights-spec`, `docs/GOVERNANCE.md:88` | **6 meses** sin actividad → `Emeritus` | ❌ gobernanza de un proyecto |
+| California SB 898 | **5 años** de soporte mínimo + aviso a **6 meses** y al final de vida | ❌ **retenido en comisión 2026-08-13** |
+| Massachusetts H.5114 | aviso **≥ 6 meses** antes | ❌ en tramitación |
+| PL brasileño de servidores | **180 días** de aviso + **2 años** de soporte | ❌ en tramitación |
+
+**La única norma en vigor es la única sin cifra, y las cuatro cifras vienen de instrumentos que no
+obligan.** La asimetría no es casual: una norma vinculante que fija *«seis meses»* queda obsoleta y
+se litiga; un estándar comunitario o un proyecto de ley puede permitirse el número porque **nadie
+paga una multa por él**. El regulador europeo compró flexibilidad al precio de la certeza, y el
+precio **lo paga el integrador**, que es quien tiene que decidir si un proyecto sigue sostenido.
+
+**So what:** el umbral hay que **pactarlo en contrato**, porque no lo da la norma y el único
+disponible —seis meses— es el de una fundación. En una propuesta eso es una cláusula concreta
+(«se considerará cesado el sostenimiento tras 6 meses sin actividad verificable —el único
+umbral medido en todo el plano—, declarado en `SECURITY-INSIGHTS.yml`»), y es **vendible precisamente porque la norma deja el hueco**.
+
+## 33. El rol es del par (organización, proyecto) — y el RELOJ también
+
+El pase 59 de esta KB estableció que el rol regulatorio dejó de ser atributo de la empresa para
+serlo del par *(empresa, proyecto)*. Este pase mide la consecuencia temporal, en
+`orcwg/cra-hub:faq/stewards/duties/start-date.md`: *«An organisation that is a manufacturer for one
+project and a steward for another reports **from the earlier date for the first and from the later
+date for the second**»*. Son **11 de septiembre de 2026** y **11 de diciembre de 2027**: **quince
+meses de diferencia, corriendo a la vez dentro de la misma empresa**.
+
+A eso se suma el tercer eje, ya medido en el pase 59 y confirmado aquí: **la versión**. Un custodio
+que empieza a vender el proyecto pasa a ser su **fabricante** desde la fecha de puesta en el
+mercado, **y las versiones anteriores siguen bajo el régimen de custodio**. Y vender
+actualizaciones de seguridad de una versión obsoleta **es monetizarla**, lo que convierte al
+vendedor en **fabricante de esa versión** (`CRA-GUIDANCE point 57`).
+
+**So what:** cualquier tabla corporativa con una columna *«fecha de cumplimiento CRA: X»* **publica
+un dato que no existe**, exactamente igual que la columna *«rol: custodio»* que el pase 59 desmontó.
+La unidad mínima sobre la que se puede escribir un rol, una fecha y una obligación es la terna
+**(organización, proyecto, versión)** — y ése es el esquema de datos con el que hay que entrar al
+cliente, porque cualquier cosa más gruesa produce respuestas falsas con apariencia de inventario.

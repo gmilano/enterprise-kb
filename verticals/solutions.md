@@ -1,10 +1,67 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-18
+updated: 2026-12-22
 ---
 
 # 🏭 Verticales de partida — Enterprise
+
+> ## 🔄 Pase 60, 2026-12-22 — **dos filas de esta página estaban publicadas con el nombre equivocado, y una de ellas cambia la licencia de LGPL a AGPL**
+>
+> La tesis de esta página —*las plataformas base son copyleft, la capa de agentes es permisiva, y
+> por eso la IP de Globant vive arriba*— **se sostiene, y este pase la refuerza por una vía nueva:
+> midiendo el NOMBRE antes que la licencia.**
+>
+> 🔴🔴 **`ever-co/ever-gauzy` NO ES EL NOMBRE CANÓNICO.** `git ls-remote` devuelve **17.031 refs**
+> (vivo), pero `search/repositories` **no lo indexa**. El canónico es
+> **[ever-co/gauzy](https://github.com/ever-co/gauzy)** y su licencia es **AGPL-3.0**, 8.974 ★. ⇒
+> **No es una corrección cosmética: AGPL-3.0 sobre una plataforma de gestión que se despliega para un
+> cliente es una conversación distinta a la de LGPL u otras**, y la fila la escondía bajo un nombre
+> que un canal resuelve y el otro niega.
+>
+> 🔴🔴 **`apache/ofbiz` está MUERTO como espejo: último push `2020-04-27`, 805 ★, Apache-2.0.** El
+> repositorio vivo es **[apache/ofbiz-framework](https://github.com/apache/ofbiz-framework)**,
+> **Apache-2.0**, 1.188 ★, **push 2026-12-22**. ⇒ **Seis años y ocho meses de diferencia entre dos
+> direcciones del MISMO proyecto de la Apache Software Foundation**, y la que más se cita en los
+> listados es la parada. Es la franja de 6-12 meses del pase 58 **llevada a su extremo**: aquí no
+> hay duda de interpretación, hay un espejo abandonado que sigue apareciendo como si fuera la suite.
+>
+> 📌 **Columna nueva que esta página necesita y que el plano acaba de estandarizar:** `status` de
+> `SECURITY-INSIGHTS.yml` (`active | abandoned | concept | inactive | moved | suspended |
+> unsupported | WIP`). **`moved` es exactamente el estado de las dos filas de arriba**, y es un dato
+> que el proyecto declara de primera mano en vez de inferirse del pulso.
+
+## 🏭 Plataformas base — verificación de nombre y licencia, 2026-12-22 (pase 60)
+
+**Licencia tal como la publica la API; `NOASSERTION` significa que en ESTE pase no se leyó el
+fichero por bytes, no que falte licencia.** Las plataformas ya medidas por bytes en pases anteriores
+(Odoo, Twenty) **no se vuelven a publicar con familia nueva**: ver sus filas históricas más abajo.
+
+| Plataforma | Repo canónico | Licencia | ★ | Último push |
+| --- | --- | --- | --- | --- |
+| ERPNext | [frappe/erpnext](https://github.com/frappe/erpnext) | **GPL-3.0** | 42.368 | 2026-12-22 |
+| Dolibarr | [Dolibarr/dolibarr](https://github.com/Dolibarr/dolibarr) | **GPL-3.0** | 8.000 | 2026-12-22 |
+| Ever Gauzy | [ever-co/gauzy](https://github.com/ever-co/gauzy) | 🔴 **AGPL-3.0** | 8.974 | — |
+| Apache OFBiz | [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | **Apache-2.0** | 1.188 | 2026-12-22 |
+| ~~Apache OFBiz (espejo)~~ | ~~[apache/ofbiz](https://github.com/apache/ofbiz)~~ | Apache-2.0 | 805 | 🔴 **2020-04-27 — MUERTO** |
+| iDempiere | [idempiere/idempiere](https://github.com/idempiere/idempiere) | `NOASSERTION` | 687 | 2026-12-22 |
+| metasfresh | [metasfresh/metasfresh](https://github.com/metasfresh/metasfresh) | `NOASSERTION` | 2.483 | 2026-12-22 |
+| NocoBase | [nocobase/nocobase](https://github.com/nocobase/nocobase) | `NOASSERTION` | 25.339 | 2026-12-22 |
+| Bifrost (pasarela de IA) | [maximhq/bifrost](https://github.com/maximhq/bifrost) | **Apache-2.0** | 10.606 | 2026-12-22 |
+
+🥇 **La única pieza permisiva y viva de la columna vertebral sigue siendo Apache OFBiz** —y hay que
+nombrarla por su repositorio bueno—. **Todo lo demás de la capa base es GPL/AGPL**, y por eso la
+conversación con el cliente empieza por la licencia **y ahora también por el `status`**: una
+plataforma `moved` o `unsupported` no se propone, se migra.
+
+🔴 **Riesgo nuevo y vendible, derivado del plano de este pase:** si Globant —o el cliente— **vende
+actualizaciones de seguridad de una versión obsoleta** de cualquiera de estas plataformas, la guía
+de la CRA es explícita: *«Selling security updates for an obsolete version is monetising it. That
+makes the seller the version's manufacturer»* (`CRA-GUIDANCE point 57`, vía
+`orcwg/cra-hub:faq/stewards/duties/obsolete-versions.md`, leído por bytes). ⇒ **El clásico contrato
+de soporte extendido sobre open source abandonado CONVIERTE AL PROVEEDOR EN FABRICANTE de esa
+versión**, con todas las obligaciones del fabricante y **no las del custodio**. Es el hallazgo con
+consecuencia comercial más directa de las 34 puertas.
 
 > ## 🔄 Pase 59, 2026-12-18 — **la plataforma base gana una columna que decide la propuesta antes que la licencia: QUIÉN RESPONDE DE ELLA ante la CRA**
 >

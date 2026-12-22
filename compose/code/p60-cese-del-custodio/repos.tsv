@@ -1,0 +1,30 @@
+repo	licencia_api	estrellas	ultimo_push	nota
+OpenHands/OpenHands	MIT	96114	2026-12-22	canónico; All-Hands-AI/OpenHands es nombre viejo vivo por redirección
+crewAIInc/crewAI	MIT	62135	2026-12-22	
+run-llama/llama_index	MIT	53359	2026-12-22	
+langchain-ai/langgraph	MIT	46641	2026-12-21	
+openai/openai-agents-python	MIT	31480	2026-12-22	
+pydantic/pydantic-ai	MIT	21868	2026-12-22	
+microsoft/agent-framework	MIT	452	2026-12-22	
+langgenius/dify	NOASSERTION	163539	2026-12-22	licencia propia; NO leída por bytes en este pase (2060-G3)
+BerriAI/litellm	NOASSERTION	65515	2026-12-22	NO leída por bytes (2060-G3)
+mastra-ai/mastra	NOASSERTION	30333	2026-12-22	NO leída por bytes (2060-G3)
+ossf/scorecard	Apache-2.0	5957	2026-12-18	control Maintained = medidor de conducta
+endoflife-date/endoflife.date	MIT	3489	2026-12-22	único MIT del centro del plano
+ossf/osv-schema	Apache-2.0	281	2026-12-16	
+ossf/security-baseline	Apache-2.0	171	2026-12-21	
+ossf/wg-globalcyberpolicy	Apache-2.0	150	2026-12-18	publica el CRA Stewards Playbook
+commonhaus/foundation	MIT	78	2026-12-08	25 proyectos custodiados a abr-2026
+orcwg/cra-hub	CC-BY-4.0 (bytes, LICENSE.md 13277 B)	180	2026-11-11	la API decía NOASSERTION; NO es licencia de software
+ossf/security-insights-spec	Community Specification License 1.0 (bytes)	-	HEAD 810958a	spec/schema.cue:362 = enum status de 8 valores
+ossf/si-tooling	-	-	refs=97	NO clonado ni ejecutado (2060-G2)
+apache/ofbiz-framework	Apache-2.0	1188	2026-12-22	el vivo
+apache/ofbiz	Apache-2.0	805	2020-04-27	ESPEJO MUERTO hace 6 años y 8 meses
+ever-co/gauzy	AGPL-3.0	8974	-	canónico; publicado antes como ever-co/ever-gauzy. Licencia por INSIGNIA, no por bytes (2060-G3)
+frappe/erpnext	GPL-3.0	42368	2026-12-22	
+Dolibarr/dolibarr	GPL-3.0	8000	2026-12-22	
+idempiere/idempiere	NOASSERTION	687	2026-12-22	NO leída por bytes (2060-G3)
+metasfresh/metasfresh	NOASSERTION	2483	2026-12-22	NO leída por bytes (2060-G3)
+nocobase/nocobase	NOASSERTION	25339	2026-12-22	NO leída por bytes (2060-G3)
+maximhq/bifrost	Apache-2.0	10606	2026-12-22	pasarela de IA
+qwzflarnek/jamas-existio-60-control	-	-	refs=0	CONTROL NEGATIVO, muerto como debe
