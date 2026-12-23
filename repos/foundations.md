@@ -1,10 +1,72 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # 🏗️ Repos fundacionales — Enterprise
+
+> ## 🔄 Pase 66, 2026-12-23 — **los dos esquemas que gobiernan el plano tienen CUATRO términos de «runtime» entre ellos y NINGUNO dice quién eligió el componente: hay vocabulario para CUÁNDO SE NECESITA y para SI ES ALCANZABLE, y cero para QUIÉN LO SELECCIONÓ**
+>
+> 🔴 **`P2` REFUTADA, y refutada en la granularidad —que es donde importa.** Se selló que existe
+> **≥ 1 campo** en CycloneDX o SPDX que distinga *una dependencia resuelta en runtime* de *una
+> declarada en build*. Hay **cuatro términos** y **ninguno hace esa distinción**. Leídos en el
+> esquema, por bytes:
+>
+> | Término | Esquema | Granularidad | Qué clasifica de verdad |
+> | --- | --- | --- | --- |
+> | `component.scope` (`required`/`optional`/`excluded`) | **CycloneDX 1.6** (262.666 B, `sha256_12 18f57f748259`) | por COMPONENTE | **ALCANZABILIDAD** — *«Excluded components are not reachable within a call graph at runtime»* |
+> | `RUNTIME_DEPENDENCY_OF`, `DYNAMIC_LINK` | **SPDX 2.3** (45.305 B, `sha256_12 ca7fd7cc2c81`) | por RELACIÓN | **NECESIDAD** — que haga falta al ejecutar, no quién lo trajo |
+> | `SbomType/runtime` (1 de 6: `design`, `source`, `build`, `analyzed`, `deployed`, `runtime`) | **SPDX 3.0.1** (235.595 B, `sha256_12 19d65705ee47`) | 🔴 **por DOCUMENTO ENTERO** | **FASE DE OBSERVACIÓN** del SBOM completo |
+> | `LifecycleScopeType/runtime` | **SPDX 3.0.1** | por RELACIÓN | **ÁMBITO DE CICLO DE VIDA** |
+>
+> 🔑 **Los tres per-componente clasifican por NECESIDAD o ALCANZABILIDAD; el único que clasifica por
+> FASE DE OBSERVACIÓN es per-DOCUMENTO.** ⇒ **Un SBOM mixto —que es lo que produce un agente, porque
+> arrastra sus dependencias de build Y las herramientas que resolvió solo— no tiene dónde escribir la
+> diferencia.** Se puede declarar *«este documento entero es un SBOM de runtime»*; no se puede decir
+> *«esta fila la eligió el agente y aquella la puso un humano»*. **La procedencia de la SELECCIÓN no
+> existe como campo en ninguno de los dos estándares.**
+>
+> ⚠️ **Y la trampa de método que casi fabrica el hallazgo contrario:** `runtimeTopology` **sí existe**
+> en CycloneDX 1.6 y parece la respuesta. **No lo es:** vive dentro de `formulation`/`workflow`/`task`
+> y su propio `$comment` dice que describe *«the runtime component and service topology […] used to
+> host and execute the task (e.g., hardware, operating systems, configurations)»* — es **el entorno del
+> CI**, no la composición del agente. 📌 **`66-L2`: encontrar el token no es encontrar el campo. En un
+> esquema hay que leer el PADRE antes de adjudicar, porque `formulation` y `dependencies` usan el mismo
+> vocabulario para dos planos distintos.** Es la forma de esquema del `65-L2` de `energy`.
+>
+> ✅ **Y paga la deuda al revés que el pase 63.** Aquel descubrió que *el campo del aviso llevaba tres
+> años estandarizado y esta KB miró al elemento de al lado*. **Este pase miró al elemento de al lado,
+> lo leyó, y esta vez el elemento de al lado NO era la respuesta.** La misma sonda, el resultado
+> opuesto: **confirmar que un campo falta cuesta leer el esquema entero; afirmarlo sin leerlo es lo que
+> el pase 63 castigó.**
+>
+> ### El sustrato leído por bytes este pase — 5 repos fundacionales del plano, todos verificados
+>
+> | Repo | Licencia | ★ | Rama | Papel en el plano |
+> | --- | --- | --- | --- | --- |
+> | [aquasecurity/trivy](https://github.com/aquasecurity/trivy) | **Apache-2.0** | 41.303 | `main` | escáner que **genera** el SBOM sobre el que se discute |
+> | [anchore/syft](https://github.com/anchore/syft) | **Apache-2.0** | 10.113 | `main` | generación de SBOM desde imagen/filesystem — el canal más cercano a «lo que de verdad hay desplegado» |
+> | [sigstore/cosign](https://github.com/sigstore/cosign) | **Apache-2.0** | 6.564 | `main` | **firma y atestación**: convierte el manifiesto en prueba oponible |
+> | [ossf/scorecard](https://github.com/ossf/scorecard) | **Apache-2.0** | 5.958 | `main` | mide la higiene del componente que el agente podría elegir |
+> | [in-toto/in-toto](https://github.com/in-toto/in-toto) | ⚠️ **NOASSERTION (API) → Apache-2.0 (fichero)** | 1.074 | ⚠️ **`develop`** | **procedencia de la cadena**: el único que modela *quién hizo qué paso* |
+>
+> 🥇 **`in-toto/in-toto` es la fila más importante de la tabla y la que peor se cataloga.** Es **el
+> único artefacto del sustrato que modela la PROCEDENCIA DE UN PASO** —exactamente la primitiva que
+> `P2` acaba de demostrar que falta en CycloneDX y SPDX— y es la única que necesitó **las dos
+> correcciones a la vez**: la API dice `NOASSERTION` y su rama por defecto es **`develop`**. Su
+> `LICENSE` real son **560 B** (`sha256_12 b5c26c8a2ad6`) con la fórmula corta *«Copyright 2018 New
+> York University — Licensed under the Apache License, Version 2.0»*: **`grant` = 0, `Apache License`
+> = 1.** ⇒ 📌 **La escalera de concesión necesita un peldaño más: el AVISO CORTO de Apache no contiene
+> la frase de concesión, porque la concesión está por REFERENCIA.** Sin ese peldaño, un censo por
+> `grant` declara sin licencia al repo que mejor resuelve el problema del plano.
+>
+> 🔴 **Y el espejo irónico, medido y no retórico:** `spdx/spdx-spec` —**la especificación que define
+> los identificadores de licencia**— sirve un `LICENSE` de **35.889 B** (`sha256_12 28b53965d768`) que
+> es la **Community Specification License 1.0**, y la API lo reporta **`NOASSERTION`**. **El documento
+> que inventó el campo `spdx_id` no tiene `spdx_id`.** Aquí `NOASSERTION` **tampoco es falso**: la CSL
+> 1.0 no está en la lista SPDX. **Segundo caso del pase en que la API acierta por un motivo que el
+> consumidor del dato no puede adivinar.**
 
 > ## 🔄 Pase 64, 2026-12-22 — **el sustrato de la Puerta 38 casi no lleva licencia DE SOFTWARE: de los cuatro artefactos centrales, uno es licencia de especificación, otro es una licencia de CONTENIDO escrita dentro del README y otro es un puntero de 270 B a los términos IPR del IETF**
 >

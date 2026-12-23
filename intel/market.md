@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # 🗺️ Mapa de mercado — Enterprise
@@ -166,6 +166,43 @@ servers** reported in production, with MCP SDKs downloaded ~97M times/month.
 ## Opportunities by region
 
 ### North America
+#### 📌 Pase 66, 2026-12-23 — **la región AFLOJÓ OTRA VEZ y ahora el hueco es doble: el *safe harbor* sigue siendo PROPUESTA siete años después, y lo poco que había de atestación se rescindió en enero de 2026 — no hay nada que alcance al componente que eligió el agente**
+
+**Puerta 40 en North America: ningún instrumento, y el que se prometió no llegó.** La *National
+Cybersecurity Strategy* de 2023 propuso legislar responsabilidad de software **y** un *safe harbor*
+anclado en prácticas de desarrollo seguro (NIST SSDF). **Siete años después sigue siendo política,
+no estatuto**: *«the strategy pointed to the NIST SSDF as a likely basis for qualifying for a safe
+harbor»* — un candidato, no una regla.
+
+🔴 **Y lo único vinculante que quedaba se retiró.** La **OMB rescindió M-22-18 en enero de 2026** y
+lo sustituyó por un enfoque *«basado en riesgo»*: la auto-atestación de conformidad con **NIST SP
+800-218** deja de exigirse con carácter general, y cada agencia queda libre de seguir usando el
+formulario de CISA o de volver a requisitos contractuales a medida. ⇒ **La región pasó de un
+requisito uniforme y legible por máquina a N requisitos de contrato.** Para Globant eso **no reduce
+el trabajo: lo multiplica y lo desplaza al pliego**, que es donde peor escala.
+
+⚠️ **Cero resultados sobre el caso concreto, y se dice como cero medido:** la consulta dirigida a
+*runtime components* dentro de un esquema de *safe harbor* o atestación **no devolvió ninguna
+fuente** (`2066-G3`). Lo que sí está escrito, y sin resolver, es la pregunta previa: los
+comentaristas señalan que **qué son «precauciones razonables» y cuál es el estándar de diligencia
+siguen sin definirse.** **Sin estándar de diligencia no hay forma de saber si elegir una dependencia
+en runtime es negligente**, y ésa es exactamente la celda de la Puerta 40.
+
+📌 **El dato de encuadre que conviene llevar a la reunión, con su conflicto declarado:** North America
+es **el mayor mercado regional, 38,5 % de cuota**, con un **CAGR previsto del 31,7 % para 2026-2031**
+(BCC Research). Y en adopción, **sólo el 8,6 % de las empresas tiene agentes en producción** y
+**63,7 % no tiene ninguna iniciativa de IA formalizada** (encuesta de 120.000+ respuestas), mientras
+**Gartner mide 22 % de escalado** sobre 1.303 empresas. **Las tres cifras miden cosas distintas y no
+se promedian.**
+
+🔧 **Oportunidad, y es la misma de siempre con una vuelta más:** aquí no aprieta el regulador,
+aprietan **cliente, auditor y consejo**. ⇒ **Se vende el registro de procedencia de runtime
+(`Receta 201`) como DILIGENCIA CONTRACTUAL**, no como cumplimiento — y ahora con un argumento nuevo
+y fechado: **desde enero de 2026 el comprador norteamericano ya no puede apoyarse en la atestación
+federal para demostrar diligencia, porque esa atestación dejó de ser obligatoria.** 🥇 **El vendedor
+que la conserve voluntariamente se diferencia, y es Globant quien se la construye.**
+
+
 #### 📌 Pase 65, 2026-12-22 — **la región protege a quien ADOPTA un marco, no a quien recibe un parche: 10 estados con puerto seguro, 22 % de la población, y sólo para litigio civil**
 
 - 🔴 **Nadie nombra al mantenedor receptor.** Lo más cercano son los ***safe harbors* estatales de
@@ -2017,6 +2054,61 @@ huérfano cuando su representante europeo dimite. 🥇 **Esta región es el CLIE
 no su sujeto.**
 
 ### EMEA
+#### 📌 Pase 66, 2026-12-23 — **la única región cuyo test de «control» PODRÍA alcanzar al componente de runtime, y lo alcanzaría por una puerta que nadie diseñó para eso: el test es de AUTORIZACIÓN, no de integración — y la PLD se aplica desde hace CATORCE DÍAS**
+
+🗓️ **Lo primero, porque es nuevo desde el último pase y cambia el tiempo verbal:** la **Directiva
+(UE) 2024/2853** se aplica a los productos **puestos en el mercado después del 9 de diciembre de
+2026**. **Hoy es 23 de diciembre de 2026: lleva catorce días en aplicación.** El pase 65 registró
+esta fecha «en disputa por un día»; esta vez la fuente la da como **9 de diciembre**, y **se publica
+con la discrepancia a la vista, no promediada** (`2066-G1`: el texto primario sigue sin leerse, 32.º
+pase de `eur-lex` inalcanzable).
+
+🥇🥇🥇 **EL HALLAZGO, Y ES EL DEL PASE: el test de «control» de la PLD NO es un test de integración
+— es un test de AUTORIZACIÓN.** Leído en el comentario de despacho (extracto servido por el
+buscador, no texto primario):
+
+- **Recital 17** — los servicios conexos *«should be considered components of the product into which
+  they are integrated or with which they are inter-connected **where they are within the control of
+  the manufacturer** of that product»*.
+- **La definición operativa de ese control** incluye los casos en que el fabricante **autoriza o
+  consiente** que un tercero los suministre: *«where they are integrated, inter-connected or supplied
+  by the manufacturer itself or where the manufacturer **authorises or consents to their supply by a
+  third party**»*.
+- **Y el mismo test se extiende al aprendizaje continuo**: la defectuosidad puede valorarse no sólo
+  en el estado del producto al comercializarlo, sino en *«its capacity to continue learning, adapting
+  or evolving where that process **remains under the control of the manufacturer**»*.
+
+🔑 **Por qué esto importa para la Puerta 40, y por qué es un filo y no una respuesta.** Si «control»
+exigiera un **acto de integración**, un paquete que el agente instaló solo quedaría fuera: nadie lo
+integró. **Pero el test se satisface con AUTORIZAR O CONSENTIR el suministro por un tercero** — y
+**un framework de agentes que puede instalar dependencias arbitrarias AUTORIZA ese suministro al por
+mayor y por anticipado.** ⇒ **EMEA es la única de las cuatro regiones cuya redacción puede alcanzar
+el caso, y lo alcanza por la cláusula de aprendizaje/autorización, no por la de integración.**
+⚠️ **Dicho con su incertidumbre: NO hay fuente que aplique el test a este supuesto.** Es una lectura
+del texto citado, **no doctrina asentada ni jurisprudencia**, y así se le presenta al cliente.
+
+🔴 **`P9` ACERTADA en las dos mitades:** EMEA vuelve a ser **la única región con obligación dura** en
+este plano, y vuelve a **quedarse a un paso** — obliga, define el control, extiende al aprendizaje,
+y **en ningún punto nombra el caso del componente resuelto en runtime.** La cobertura, si llega,
+llega por analogía.
+
+📌 **Contexto de mercado, con las cifras en conflicto declaradas:** IDC mide que **sólo el 9 % de las
+organizaciones EMEA** logró resultados medibles de la mayoría de sus proyectos de IA en dos años,
+y sitúa el bloqueo en la **ejecución**, no en la ambición ni en la norma. Un análisis de mayo de 2026
+sostiene que **la regulación no es el freno principal** y cita a la OCDE: **la mitad de las pymes
+encuestadas señala la falta de competencias** como barrera primaria. Gartner proyecta **492 M$ de
+gasto en gobernanza de IA en 2026** con **sólo el 12 % de organizaciones con estructura de gobernanza
+dedicada**. Y un informe de Veeam da **88 % ya operando agentes** frente a **7 % que se cree preparado
+para gestionarlos**. **El plazo de alto riesgo del AI Act (2 de agosto de 2026) ya pasó**, con
+sanciones de hasta **35 M€ o el 7 %**.
+
+🔧 **Oportunidad, y aquí es de cumplimiento y no de diligencia:** **el 88 % que ya opera agentes
+frente al 7 % preparado es, literalmente, el tamaño del mercado de la `Receta 201` en esta región**,
+y ahora con un instrumento **en aplicación desde hace dos semanas** que **puede** alcanzarle por la
+cláusula de autorización. 🥇 **El argumento de venta no es «cumple la PLD»: es «documenta QUÉ
+autorizaste a instalar, porque el test de control se satisface autorizando».**
+
+
 #### 📌 Pase 65, 2026-12-22 — **la única región que nombra un responsable, y NO es el mantenedor: la PLD excluye expresamente al software libre no comercial y carga al integrador — y la fecha de arranque está en disputa por un día**
 
 - 🥇🥇 **Instrumento: Directiva (UE) 2024/2853 (PLD).** El software es **producto** por definición
@@ -4201,6 +4293,53 @@ anticipado), que **cierra el hueco que su propia norma deja abierto**. ⚠️ Se
 revisión legal con la cita exacta** (`G56-1`), nunca como dictamen.
 
 ### APAC
+#### 📌 Pase 66, 2026-12-23 — **🥇 EL ÚNICO REGULADOR DEL MUNDO QUE MIRA LA PUERTA 40 DE FRENTE ES LA IMDA DE SINGAPUR, Y SU RESPUESTA PUBLICADA ES QUE NO HAY RESPUESTA: «the loss currently falls where it lands»**
+
+🥇🥇🥇 **El hallazgo regional del pase, y es el que mejor se vende.** En **mayo de 2026** la **IMDA
+de Singapur** publicó un *discussion paper* sobre **asignación de responsabilidad legal por agentes
+de IA** —derecho privado— que es, hasta donde este pase pudo medir, **el único documento regulatorio
+del mundo que toma al AGENTE como sujeto del problema de imputación** en lugar de tratarlo como un
+producto más. Sus dos proposiciones centrales:
+
+1. **La doctrina existente suele bastar: puede *«look through»* al actor que hay detrás del agente**
+   cuando el agente actúa conforme a instrucciones.
+2. 🔴 **Y el caso duro queda expresamente sin titular:** cuando **todos** los actores han adoptado
+   salvaguardas razonables y el agente **se comporta de forma imprevisible** y causa daño,
+   ***«the loss currently falls where it lands»*.**
+
+🔑 **Eso ES la Puerta 40 contestada, por escrito, en negativo y por una autoridad.** No es un vacío
+que haya que inferir de un silencio —como en North America y LATAM— ni una cobertura por analogía
+—como en EMEA—: **es un regulador declarando que la pérdida se queda donde cae.** El propio documento
+sopesa responsabilidad objetiva frente a culpa y señala que bajo régimen objetivo **el usuario final
+dañado cobra fácil pero el reparto entre actores queda sin resolver**, y **declara expresamente que
+no pide regulación inmediata**: mapea el problema.
+⚠️ **Extracto servido por el buscador; el PDF de la IMDA no se abrió** (`2066-G2`).
+
+🔧 **Por qué esto es el mejor argumento comercial de los cuatro, y conviene decirlo tal cual:**
+**una pérdida que «cae donde cae» no se puede trasladar por contrato a nadie** — no hay contraparte
+a quien imputarla. ⇒ **Al cliente sólo le queda REDUCIR SU PROBABILIDAD**, y eso es precisamente lo
+que se factura: control de qué puede instalar e invocar el agente, y registro de lo que instaló
+(`Receta 201`, `Receta 202`). **En las otras tres regiones hay que convencer al cliente de que el
+riesgo existe; aquí se lo ha dicho su regulador.**
+
+**Las otras jurisdicciones de la región, medidas y diferenciadas:**
+
+| País | Instrumento | Fuerza | ¿Alcanza el componente de runtime? |
+| --- | --- | --- | --- |
+| **Singapur** | *discussion paper* IMDA (mayo 2026) | 📄 **no vinculante, deliberado** | 🔴 **lo mira y declara que no hay titular** |
+| **Corea del Sur** | **AI Framework Act, en vigor 22-01-2026** | ✅ **vinculante**, con alcance extraterritorial a actos en el extranjero que afecten al mercado coreano | ❌ regula el SISTEMA, no el componente |
+| **Japón** | AI Guidelines for Business **Ver. 1.2 (marzo 2026)**, METI | 📄 soft law | ❌ — política declarada: combinar el **sistema legal existente**, y la imputación *«proceeds through the accumulation of practical experiences»* |
+| **China** | programa **«AI Plus»** | ⚠️ no medido en lengua original | ⬜ **`2066-G4`: sexto pase sin cobertura** |
+
+📌 **Y el contraste de adopción que explica por qué la región pregunta esto antes que nadie:**
+Forrester mide **63 % de adopción de genAI y 53 % de IA predictiva en operaciones de TI** en empresas
+APAC, y sitúa a **Singapur, Australia, Nueva Zelanda y Corea del Sur por delante de la mayoría de
+países de North America y Europa**; el *CIO Playbook* de Lenovo da **96 % de organizaciones
+planeando aumentar inversión en IA, +15 % de media en 2026**. **KPMG, en cambio, sitúa a la mayoría
+de las empresas ASPAC en fases tempranas.** ⇒ **Las fuentes discrepan y se publica la discrepancia:
+la región lidera en DESPLIEGUE y no necesariamente en MADUREZ.**
+
+
 #### 📌 Pase 65, 2026-12-22 — **Japón llega al MISMO responsable que Europa por la definición CONTRARIA: el software no es «producto», y por eso responde el fabricante del producto que lo incorpora**
 
 - 🥇🥇 **Medido en lengua original, pagando un hueco que llevaba cuatro pases abierto
@@ -6209,6 +6348,71 @@ ARQUITECTURA, no cumplimiento**: el mismo registro de afirmaciones de la `Receta
 tenga el esquema montado antes de que termine el aplazamiento llega con producto, no con promesa.**
 
 ### LATAM
+#### 📌 Pase 66, 2026-12-23 — **🥇🥇 LA INVERSIÓN DEL PASE, Y VA LA CUARTA VEZ QUE ESTA REGIÓN INVIERTE LO QUE LA KB LE SUPONE: la región SIN instrumento es la ÚNICA cuya regla el runtime NO DERROTA — México imputa a QUIEN OPERA, y operar no se interrumpe nunca**
+
+**Lo medido primero, con su unidad:** **cero instrumentos en vigor** sobre responsabilidad por
+componentes de software de terceros en agentes de IA, buscado **en castellano y en portugués**.
+✅ **`P6` ACERTADA** en su unidad sellada (INSTRUMENTOS PRIMARIOS EN VIGOR = 0), **y su control
+positivo se cumplió** —la misma consulta sí devolvió material normativo LATAM de IA en general—,
+**así que esto es una ausencia MEDIDA y no un canal caído.**
+
+🥇🥇🥇 **Pero el cero esconde el mejor hallazgo doctrinal de las cuatro regiones, y hay que decirlo
+en voz alta porque contradice el relato que esta KB arrastra sobre LATAM.** México **no tiene regla
+específica de agentes**, y por eso resuelve por doctrina civil general: **la responsabilidad se
+determina por la CONDUCTA, el CONTROL y el NEXO CAUSAL, no por el mero uso de IA**; y como **el
+agente no es sujeto de derecho**, el riesgo **«aterriza en quien opera el Agente»**.
+
+🔑 **Compárese con EMEA y véase la inversión.** La PLD pregunta *«¿estaba el componente bajo el
+control del fabricante EN EL MOMENTO DE INTEGRARLO?»* — y un componente resuelto en runtime **no
+tiene ese momento**. México pregunta *«¿quién OPERA?»* — y **esa pregunta siempre tiene respuesta,
+porque la operación no se interrumpe cuando el agente resuelve una dependencia.**
+⇒ 🥇 **La norma MÁS precisa de las cuatro es la que el runtime derrota, y la MÁS vaga es la que lo
+sobrevive intacta.** La precisión de la redacción resultó **inversamente proporcional** a la
+cobertura de este caso. **Cuarta vez que LATAM invierte el patrón que esta KB le presupone**
+(pases 38, 39, 40 y ahora 66), y **conviene dejar de presuponerlo.**
+
+### Lo que sí se mueve, con fecha y número de expediente
+
+- 🇧🇷 **Brasil — `PL 2.688/2025`**, centrado en **auditabilidad y responsabilidad de sistemas de IA**;
+  la **Comissão de Comunicação emitió dictamen el 13 de marzo de 2026** y el texto **sigue recorriendo
+  otras instancias**. ⚠️ **No está en vigor** y por eso no cuenta en el recuento de `P6`.
+- 🥇 **Brasil — y esto es lo que ninguna otra región está discutiendo: en el debate del Marco Legal de
+  IA se baraja la *«isenção ou mitigação de responsabilidade para desenvolvedores de software open
+  source»*.** ⇒ **La región sin instrumento es la única que está debatiendo expresamente la EXENCIÓN
+  DEL DESARROLLADOR DE CÓDIGO ABIERTO**, que es el sujeto exacto de las Puertas 38, 39 y 40.
+  **Europa lo resolvió excluyendo al no-comercial en la PLD; Brasil se lo está planteando como
+  política, en abierto, y todavía se puede influir en el resultado.**
+- 🇧🇷 **Y la razón estructural, dicha por una fuente brasileña:** *«diante da ausência de uma lei geral
+  de IA, setores do Estado brasileiro afetados pelas externalidades negativas da IA criam suas
+  próprias regras»*. ⇒ 🔧 **En Brasil el riesgo regulatorio no llega por una ley: llega por N
+  reguladores sectoriales a la vez**, y una propuesta que apueste a «esperar al Marco Legal» envejece
+  mal.
+- 🇲🇽 **México — `Amparo Directo 6/2025`**: la Suprema Corte señaló que **las obras generadas
+  exclusivamente por IA no son registrables** como derecho de autor. **No es el plano de la Puerta
+  40**, pero fija algo útil: **el output del agente no genera por sí mismo un activo propietario**,
+  lo que refuerza que el valor defendible está en el **registro de procedencia**, no en el output.
+
+📌 **Adopción, con el conflicto declarado:** RSM mide **~40 % de organizaciones ya implementando IA**
+y **menos de 1 de cada 5 con marco formal de gobernanza**; el WEF y McKinsey estiman que la IA podría
+elevar la productividad regional **1,9-2,3 % anual**. Baker McKenzie: **ningún país latinoamericano
+tiene hoy un régimen de IA plenamente maduro y armonizado.** **Uruguay** fue el primero de la región
+en firmar el **Convenio Marco del Consejo de Europa** sobre IA y derechos humanos (2025); **Perú**
+publicó el reglamento de su ley de IA en **septiembre de 2025**; **Chile** lanzó **Latam-GPT** en
+**febrero de 2026**.
+
+⚠️ **Advertencia de fuente, y es seria en esta región:** la mayor parte del material LATAM de este
+pase son **columnas de opinión y notas de consultoría**, no textos normativos. **El `PL 2.688/2025` y
+el Marco Legal no se leyeron en primario** (`2066-G5`). Las dos URLs de `legis.senado.leg.br` que
+devolvió la búsqueda **no se abrieron**: la política de red de esta sesión **no resuelve ningún host
+que no sea GitHub.**
+
+🔧 **Oportunidad, y es distinta de las otras tres:** aquí **no se vende cumplimiento ni diligencia —
+se vende POSICIÓN.** El Marco Legal brasileño **aún se está escribiendo** y la exención del
+desarrollador open source **está en discusión**: un cliente con registro de procedencia ya montado
+(`Receta 201`) **no sólo se adelanta al requisito, sino que puede acreditar diligencia ante el
+regulador sectorial que le toque primero**, que en Brasil llegará antes que la ley general.
+
+
 #### 📌 Pase 65, 2026-12-22 — **cero instrumentos: la región resuelve por código civil general, y Chile tiene el único matiz que juega A FAVOR del perjudicado**
 
 - 🔴 **`P6` ACERTADA: 0 instrumentos primarios.** Buscado **en español** (pagando parcialmente el
@@ -10111,3 +10315,124 @@ medida: **seis predicciones apostaban a una AUSENCIA en un plano donde la ausenc
 defecto**. El pase 64 cerró 4 de 10 y produjo más conocimiento. **La única casilla que enseñó algo
 nuevo es la que falló** (`P10`), y la que más enseñó de las acertadas es `P8`, **que acertó y a la
 vez demostró que su propia unidad era demasiado estrecha.** De ahí la nominación nº 1.
+
+## 📊 Pase 66 (Puerta 40) — resumen por región, huecos y nominaciones
+
+> ✅ **Convención MEDIDA al abrir, no heredada (cuarta vez que se paga esta deuda, y el aviso del pase
+> 65 sirvió):** `agents/top.md`, `agents/trending.md`, `repos/foundations.md`, `repos/trending.md` y
+> `verticals/solutions.md` **ANTEPONEN**; `intel/market.md` **antepone un `#### 📌 Pase` justo bajo cada
+> `### REGIÓN` y añade este resumen al final**; `intel/trends.md` y `compose/patterns.md` **AÑADEN al
+> final** con serie ascendente. 🔴 **Y la trampa de esta página, medida y distinta de la de `energy`:
+> `enterprise` tiene CUATRO regiones canónicas, NO cinco — no hay `### Global`.** `energy` tiene cinco.
+> **Copiar la de al lado habría creado una región que esta KB no usa.** **Cero borrados**: los bloques
+> `#### 📌` de los pases 60-65 se conservan íntegros en las cuatro regiones (`C13`).
+
+### La Puerta 40, colocada: cuatro regiones, y el orden es el INVERSO del que se supone
+
+| Región | Instrumento | Precisión de la redacción | ¿Sobrevive al componente de runtime? |
+| --- | --- | --- | --- |
+| **EMEA** | **PLD (UE) 2024/2853**, en aplicación desde **09-12-2026** | 🥇 **máxima** — nombra software, componente y define «control» | ⚠️ **sólo por la cláusula de AUTORIZACIÓN**, no por la de integración |
+| **APAC** | **IMDA Singapur**, *discussion paper* mayo 2026 | 📄 deliberadamente no vinculante | 🔴 **mira el caso y declara que no hay titular** |
+| **North America** | ninguno — *safe harbor* propuesto en 2023 y no legislado; **M-22-18 rescindida en enero de 2026** | ❌ ninguna | ❌ no |
+| **LATAM** | ninguno en vigor — **México, doctrina civil general** | 🔻 **mínima** — ni siquiera menciona la IA | ✅ **SÍ, intacta: imputa a QUIEN OPERA** |
+
+🥇🥇🥇 **EL HALLAZGO DEL PASE: la precisión de la redacción es INVERSAMENTE proporcional a la cobertura
+de este caso.** La norma que más dice ancla el deber a un **acto de integración** que el runtime
+elimina; la que menos dice imputa a **quien opera**, y la operación no se interrumpe. **Y el único
+regulador que miró el caso de frente publicó que la pérdida se queda donde cae.** Es `T50`.
+
+### 🔴 Huecos de este pase, nombrados (un hueco declarado es información; el silencio parece cobertura)
+
+- **`2066-G1` — EL TEXTO PRIMARIO DE LA PLD, SIN LEER. 32.º pase de `eur-lex` inalcanzable.** Recital
+  17, art. 8 y la **fecha de aplicación (09-12-2026, que el pase 65 registró en disputa por un día)**
+  vienen **todos de comentario secundario**. La lectura de que «autorizar o consentir» alcanza al
+  componente de runtime es **mía, por analogía, y no hay fuente que la sostenga.**
+- **`2066-G2` — EL PDF DE LA IMDA, SIN ABRIR.** La cita *«the loss currently falls where it lands»* es
+  un **extracto servido por el buscador**. Siendo la frase más accionable del pase, **es la que más
+  merece verificarse en primario**, y es el hueco más barato de cerrar.
+- **`2066-G3` — NORTH AMERICA: CERO FUENTES** sobre cómo encajaría un componente de runtime en un
+  esquema de *safe harbor* o atestación. **No medido, no inexistente.**
+- **`2066-G4` — CHINA, SEXTO PASE SIN COBERTURA** en lengua original. «AI Plus» sólo por reseña.
+- **`2066-G5` — `PL 2.688/2025` Y EL MARCO LEGAL BRASILEÑO, SIN LEER EN PRIMARIO.** Las dos URLs de
+  `legis.senado.leg.br` que devolvió la búsqueda **no se abrieron**: la política de red de esta sesión
+  **no resuelve ningún host que no sea GitHub** (7.º pase consecutivo con esta limitación).
+- **`2066-G6` — LA MUESTRA SIGUE ELEGIDA A MANO** (29 repos sondeados, 11 ficheros de licencia leídos
+  íntegros). Heredado de `2065-G7`. **Nada de lo medido aquí se extrapola al ecosistema.**
+- **`2066-G7` — EL DENOMINADOR DE `P7` MIDE DECLARACIÓN, NO EJECUCIÓN.** Se leyó el `CONTRIBUTING` de
+  15 repos; un proyecto puede **imponer DCO por bot** o **CLA por `cla-assistant` en el PR** sin
+  decirlo ahí. **Unidad real: FICHEROS que lo declaran, no proyectos que lo exigen.**
+- ✅ **`2065-G6` PAGADO** — ya no es hueco; ver `P7` abajo. Y **`2065-G5` SIGUE ABIERTO**: la CCLA
+  corporativa de Apache **tampoco se abrió este pase**.
+
+### 🎯 Nominaciones para el pase 67
+
+1. 🥇🥇🥇 **PUERTA 41 — ¿QUIÉN RESPONDE CUANDO EL AGENTE ACTÚA DENTRO DEL ÁMBITO QUE SE LE DIO Y AUN
+   ASÍ CAUSA EL DAÑO?** La IMDA distingue *«actúa conforme a instrucciones»* (→ se mira a través, hay
+   titular) de *«se comporta de forma imprevisible»* (→ la pérdida cae donde cae). **Toda la Puerta 41
+   está en dónde se traza esa línea, porque es la línea que decide si hay demandado.**
+   **Preguntas falsables: ¿algún texto define «imprevisible» para un agente? ¿algún framework registra
+   el ÁMBITO concedido de forma que se pueda contrastar después contra lo que hizo? ¿cuántos de los 7
+   frameworks medidos tienen un objeto «scope/permission» persistido?** Es `skillnotary` («*pin what
+   your agent can do*») elevado a pregunta jurídica.
+2. 🥇🥇 **FLOTA — PARTIR EN DOS LA REGLA DE LA SONDA POR INSTRUMENTO (`66-L4`).** Este pase midió que
+   `cyclonedx` (instrumento de INDUSTRIA) da **2.002** y `"product liability directive"` (instrumento
+   de NORMA) da **2**: tres órdenes de magnitud. **La tendencia 49 trata ambas como la misma sonda y
+   no lo son.** ⇒ **El umbral no es la unidad; la unidad es QUIÉN ACUÑÓ EL TÉRMINO.**
+3. 🥇🥇 **FLOTA — AÑADIR DOS CAMPOS A LA CELDA DE LICENCIA: `spdx_code` Y `spdx_content` (`66-L1`), Y
+   UN PASO «¿POR UNIDAD?» (`66-L5`).** `microsoft/autogen` demuestra que un solo campo **obliga a la
+   API a elegir y elige mal**; `twentyhq/twenty` y `modelcontextprotocol/servers` demuestran que
+   `NOASSERTION` sobre un repo grande **es la orden de ir a buscar `@license` en las cabeceras**, no
+   una respuesta.
+4. 🥇 **RE-AUDITAR EL CATÁLOGO DE PLATAFORMAS BASE DE LAS DOCE INDUSTRIAS.** **NocoBase cambió de
+   licencia el 16-11-2026 y esta KB publicó el dato viejo durante cinco semanas.** Si una plataforma
+   de las nueve cambió sin que nadie lo notara, **hay que suponer que otras también**, y la sonda es
+   barata: `LICENSE` por bytes **en la rama por defecto correcta**.
+5. 🥇 **CERRAR `2066-G2` ANTES QUE NADA SI SE HABILITA ALGÚN HOST.** La frase de la IMDA es el mejor
+   argumento comercial que este plano ha producido **y descansa en un extracto de buscador.**
+
+⛔ **MEDIDO Y NO VIRGEN (no re-gastar un pase):** `eur-lex` inalcanzable (**32.º**); **todo host que no
+sea `github.com`** (7.º pase); las cuatro consultas globales del encargo (**55.ª medición, 0 altas
+adoptables**, y esta vez puntuadas POR NOMBRE contra el corpus); `curl -sI` contra `github.com` **403,
+séptimo pase** — y `raw.githubusercontent.com` **sigue respondiendo 200** (`E65-L3`); las licencias de
+las plataformas base **re-medidas este pase en su rama correcta** (Odoo **LGPL-3.0**@`20.0`, ERPNext
+**GPL-3.0**@`develop`, OFBiz **Apache-2.0**@`trunk`, Huly **EPL-2.0**@`develop`, 🔴 **NocoBase YA NO ES
+AGPL-3.0**@`v3`, Twenty **AGPL «mostly»**@`main`, Krayin **MIT**@`2.2`, EspoCRM **AGPL-3.0**@`master`,
+Dolibarr **GPL-3.0**@`develop`). **SATURADAS como sonda de este plano, con su `total_count`:**
+`agent` (2.742.841), `tool` (2.975.208), `runtime` (141.707), `agent dependency resolution` (74),
+`cyclonedx` (2.002), `"product liability directive"` (2), `"runtime dependency" sbom` (9),
+`"tool provenance"` (18).
+
+### 🎯 Marcador del sobre sellado — `compose/predictions_pase66.md`
+
+**8.002 B, `sha256_12 3e69ce9332f7`, sellado 2026-12-23T10:35:42Z ANTES de la primera búsqueda**
+(commit `499bf74`), **re-verificado por `cmp` al cierre contra copia guardada fuera del repo.**
+**8 ACERTADAS · 3 REFUTADAS · 1 PARTIDA.**
+
+| # | Veredicto | Medido |
+| --- | --- | --- |
+| `P1` | ✅ **ACERTADA en la letra** ⚠️ **y el hallazgo está en el margen** | **0 de 4 regiones NOMBRAN el caso.** Control positivo cumplido (2 de 4 traen doctrina de integrador) ⇒ **ausencia medida, no canal caído.** Pero **EMEA lo alcanzaría por la cláusula de autorización** |
+| `P2` | 🔴 **REFUTADA, en la GRANULARIDAD** | **4 términos de «runtime»** entre CycloneDX 1.6 y SPDX 2.3/3.0.1, y **ninguno** clasifica por QUIÉN SELECCIONÓ: tres por necesidad/alcanzabilidad (per-componente) y uno por fase de observación (**per-DOCUMENTO**) |
+| `P3` | ✅ **ACERTADA, con control positivo cumplido** | **0 de 7** frameworks emiten manifiesto (sellado < 50 %); **N = 7 ≥ 5** leídos por árbol. **7 de 7 tienen trazas** |
+| `P4` | ✅ **ACERTADA** | **8 de 10 = 80 %** MIT/Apache-2.0 (sellado ≥ 60 %), y **las 2 excepciones lo son por doble concesión y por transición** |
+| `P5` | ✅ **ACERTADA con margen** | **5 ramas por defecto ≠ `main`** entre los 20 del censo; **7 de 9** entre las plataformas base. 0 muertas |
+| `P6` | ✅ **ACERTADA, con control positivo cumplido** | **0 instrumentos LATAM en vigor**; el control sí devolvió `PL 2.688/2025` y el Marco Legal ⇒ **ausencia medida** |
+| `P7` | ✅ **ACERTADA — `2065-G6` PAGADO** | Sobre **15 repos**: **CLA 1 (6,7 %)**, **DCO 2 (13,3 %)**, **NEITHER 8**, **sin `CONTRIBUTING` 4**. Sellado ICLA < 50 % ✅, control positivo (≥ 1 CLA) ✅. 🥇 **Y la categoría MODAL no era ninguna de las dos: 12 de 15 (80 %) no declaran instrumento alguno** |
+| `P8` | 🔴 **REFUTADA, en el eje que el pase 65 nombró y volvió a sellar igual** | `microsoft/autogen`: la API **asertó CC-BY-4.0** donde el código es **MIT**. Ni infra ni sobre-reporte: **MAL-SELECCIÓN entre dos concesiones reales** |
+| `P9` | ✅ **ACERTADA en las dos mitades** | EMEA única con obligación dura; **no nombra el caso del runtime** |
+| `P10` | ⚠️ **PARTIDA — mecanismo sí, umbral no** | Brazo SUSTANTIVO **3 de 3** (≥ 100.000 y **0 on-function**); brazo INSTRUMENTO **≥ 1 acierto en 3 de 4**, pero **`cyclonedx` = 2.002 rompe el `< 1.000` sellado por el doble** |
+| `P11` | ✅ **VERDE a la primera** | `C13`: **8 de 8** ficheros de contenido crecen; 0 borrados |
+| `P12` | 🔴 **REFUTADA — y es la que mejor informa** | **CERO filas publicadas como CANAL CAÍDO**: los cinco controles positivos emparejados (`P1`, `P3`, `P6`, `P7`, `P8`) **se cumplieron todos** |
+
+🥇 **Lectura honesta del marcador, y es mejor sobre que el del pase 65 por el motivo contrario.**
+El pase 65 cerró **9 de 12** y su propio autor lo llamó *«un sobre fácil»* porque seis filas apostaban
+a una ausencia en un plano donde la ausencia es el estado por defecto. **Este cierra 8 de 12 con TRES
+REFUTACIONES LIMPIAS**, y **las tres enseñan algo**: `P2` localizó el hueco en la granularidad y no en
+la existencia; `P8` demostró que la unidad «dirección» está rota por tercera vez; `P12` falló
+**apostando contra el propio instrumento**.
+
+🔴 **Y la conclusión incómoda sobre la regla nueva, que conviene decir en vez de celebrarla: la
+prohibición de predecir ausencias sin control positivo NO MORDIÓ ESTE PASE.** Los cinco controles
+salieron verdes, así que la regla **no corrigió ni un veredicto**. **No está validada: está sin
+estrenar.** Lo único que demostró es que **cuesta poco** — cinco controles de más, ninguna fila
+rescatada. **Su valor sigue por medir, y decir otra cosa sería venderla como el pase 65 vendió la
+práctica de nombrar las perdibles, que acertó una vez y falló la siguiente.**

@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # 🧩 Patrones de composición — Enterprise
@@ -7326,3 +7326,88 @@ el nombre viejo, **porque sigue el redirect en silencio**.
 0 ★**, y el canónico, **`maximhq/bifrost` (Apache-2.0, ★10.609)**, sólo aparece buscando por función
 (`bifrost llm gateway`). **Toda fila de esta KB que venga de una lista secundaria pasa por esta
 puerta antes de escribirse.**
+
+## Receta 201 — **El registro de procedencia de runtime: la tabla que ningún estándar tiene y la Puerta 40 exige**
+
+**Problema que resuelve.** El cliente despliega un agente que resuelve dependencias o invoca
+herramientas en tiempo de ejecución. Si una de ellas causa el daño, **no hay acto de integración que
+imputar** y —según la IMDA de Singapur— *«the loss currently falls where it lands»*, es decir, **sobre
+el cliente**. Ni CycloneDX 1.6 ni SPDX 2.3/3.0.1 tienen campo para la **procedencia de la selección**
+(medido por bytes en el pase 66), así que **esto se añade, no se cumple**.
+
+**Piezas, todas verificadas en el pase 66:**
+
+| Capa | Repo | Licencia | Papel |
+| --- | --- | --- | --- |
+| Generación de SBOM | [anchore/syft](https://github.com/anchore/syft) | **Apache-2.0** | SBOM de lo que de verdad hay desplegado |
+| Firma / atestación | [sigstore/cosign](https://github.com/sigstore/cosign) | **Apache-2.0** | convierte el registro en prueba oponible |
+| Procedencia de pasos | [in-toto/in-toto](https://github.com/in-toto/in-toto) | **Apache-2.0** (⚠️ rama `develop`) | **la única primitiva abierta que modela *quién hizo qué paso*** |
+| Política de capacidad | [liyixuan201211/skillnotary](https://github.com/liyixuan201211/skillnotary) | **MIT** (⚠️ **1 ★** — prototipo, no producto) | lockfile + política de capacidades **de skills de agente** |
+| Traza (ya la tiene el cliente) | el framework que use — los 7 medidos la traen | MIT/Apache | **NO sustituye al registro: responde otra pregunta** |
+
+**Cómo se cablea.**
+
+1. **En el límite del agente**, no dentro del modelo: todo `install`, `import` dinámico o alta de
+   herramienta MCP pasa por un **choke point** que escribe una fila `{componente, versión, hash,
+   QUIÉN LO PIDIÓ, ámbito concedido, timestamp}`. **El campo «quién lo pidió» es el que no existe en
+   ningún estándar y es el único que contesta la Puerta 40.**
+2. **La fila se ancla a la ejecución** con `in-toto` (paso) y se **firma** con `cosign`, para que el
+   registro sea oponible y no un log editable.
+3. **`syft` corre en el contenedor desplegado**, no en el build, y su salida se **diffea** contra el
+   lockfile de build. 🔑 **Todo lo que aparezca en el diff es, por definición, lo que eligió el
+   agente**: ésa es la medición, y no hace falta instrumentar el framework para obtenerla.
+4. **La tabla vive en el ERP/CRM del cliente** (Odoo, ERPNext, OFBiz…), no en el repo de Globant: es
+   un **asiento del cliente**, y así la frontera copyleft/permisiva sigue en la interfaz MCP.
+5. **Al cliente se le dice que lo está AÑADIENDO él, no cumpliendo una norma.** Ninguna de las cuatro
+   regiones lo exige hoy. **Se vende como reducción de una pérdida que, por escrito, cae donde cae.**
+
+⚠️ **Lo que esta receta NO hace:** no decide quién responde. **Hace que la pregunta tenga respuesta
+fáctica** el día que alguien la haga — que es lo máximo que el derecho de las cuatro regiones permite
+hoy.
+
+## Receta 202 — **El argumento de venta por región, porque el MISMO entregable se vende con CUATRO argumentos distintos**
+
+Mismo artefacto (`Receta 201`), cuatro conversaciones. **Confundirlas es perder la reunión.**
+
+| Región | Argumento | Frase que abre la puerta | Lo que NO hay que decir |
+| --- | --- | --- | --- |
+| **EMEA** | **Cumplimiento**, y con reloj: la **PLD se aplica desde el 09-12-2026** | *«El test de control se satisface AUTORIZANDO el suministro por un tercero. ¿Qué has autorizado a instalar a tu agente?»* | «cumple la PLD» — **ninguna fuente aplica el test a este supuesto**; es analogía |
+| **APAC** | **Riesgo residual intransferible** | *«Tu regulador ya publicó que, si todos actuasteis razonablemente y el agente falla, la pérdida se queda donde cae. No hay a quién pasársela.»* | presentarlo como obligación: **el paper de la IMDA declara que no pide regulación inmediata** |
+| **North America** | **Diligencia contractual**, no conformidad | *«Desde enero de 2026 ya no puedes apoyarte en la atestación federal: la OMB rescindió M-22-18. Quien conserve la evidencia voluntariamente se diferencia.»* | prometer *safe harbor*: **sigue siendo propuesta desde 2023** |
+| **LATAM** | **Posición** — la norma aún se escribe | *«El Marco Legal brasileño todavía discute la exención del desarrollador open source, y en Brasil el primer requisito no llega por ley general sino por tu regulador sectorial.»* | tratar la región como atrasada: **es la única cuya regla el runtime no derrota** |
+
+🔑 **La regla general detrás de la tabla:** en EMEA y APAC **el riesgo ya está escrito** y la venta es
+de ejecución; en North America y LATAM **hay que escribirlo en la propuesta**, y entonces la venta es
+de criterio. **El entregable no cambia. El documento que lo acompaña, sí.**
+
+## Receta 203 — **La puerta de censo de licencias que sobrevive al licenciamiento POR UNIDAD**
+
+Las `Recetas 196`/`198` resolvieron rama, ruta y doble concesión. El pase 66 añadió dos estados que
+**ninguna de las dos detecta**, porque la licencia no es del repo ni del fichero sino **de la unidad**.
+Orden de ejecución, y cada peldaño existe porque un peldaño anterior falló en un caso real:
+
+1. **`git ls-remote --symref HEAD`** → la rama por defecto. **7 de 9 plataformas ERP/CRM no usan
+   `main` ni `master`** (`20.0`, `develop`×3, `v3`, `2.2`, `trunk`). Sin esto no hay censo.
+2. **Glob de rutas, VARIANDO EL CASO** (`65-L3` de `energy`): `LICENSE`, `LICENSE.md`, `LICENSE.txt`,
+   `license.txt`, `COPYING`, **y `LICENSE-CODE`**.
+3. **Si el glob se agota: ENUMERA, no sigas adivinando.**
+   `git clone --depth 1 --filter=blob:none --no-checkout` + `git ls-tree -r --name-only HEAD`.
+   **Medido en el pase 66:** `spdx/spdx-spec` falló **la rama Y la ruta a la vez** y sólo lo resolvió
+   la enumeración.
+4. **Escalera de concesión, con el peldaño del AVISO CORTO** (`66-L6`): `permission is hereby
+   granted|hereby grants` → `Apache License` → `MIT` **con `-w`** → `Creative Commons|CC BY` →
+   `waive|public domain`. ⚠️ **El aviso corto de Apache da `grant` = 0** (`in-toto`, 560 B): la
+   concesión está **por referencia**.
+5. 🆕 **¿POR UNIDAD? (`66-L5`) — el peldaño nuevo, y el que más caro sale saltarse.** Si el `LICENSE`
+   dice **`mostly`, `transition`, `certain files` o `except`**:
+   - buscar **`@license` en las cabeceras** (`twentyhq/twenty`: **934 ficheros** comerciales dentro de
+     un repo «AGPL»);
+   - buscar **`license` en los manifiestos de paquete** (paquetes MIT sueltos);
+   - si el discriminante **no está en el repo** (`modelcontextprotocol/servers`: *«authors who have
+     not yet granted explicit permission to relicense»*), **no resolver a un SPDX** y registrar **la
+     fecha de la copia**.
+6. 🆕 **DOS CAMPOS, no uno (`66-L1`):** `spdx_code` y `spdx_content`. `microsoft/autogen` prueba que un
+   solo campo **obliga a la API a elegir, y eligió CC-BY-4.0 para un repo cuyo código es MIT**.
+7. **Control negativo obligatorio en los dos canales.** `gmilano/repo-inventado-control-p66`: **`422`**
+   en `search/repositories` y **`refs=0`** en `ls-remote`. **Sin control negativo, el censo no se
+   publica.**

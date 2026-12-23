@@ -1,14 +1,83 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # 📈 Agentes trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-22 — sexagesimoquinto pase (latest) — **Puerta 39: ¿quién responde si el mantenedor acepta el parche y lo rompe? — EL PARCHE SUBE Y LA RESPONSABILIDAD NO SUBE CON ÉL, y las dos regiones que lo resuelven llegan al MISMO destinatario por definiciones OPUESTAS: Europa metiendo el software en la definición de producto y Japón sacándolo**
+## 2026-12-23 — sexagesimosexto pase (latest) — **Puerta 40: ¿quién responde del componente que NADIE integró, sino que el AGENTE eligió en runtime? — 7 DE 7 FRAMEWORKS TIENEN TRAZAS Y 0 DE 7 TIENEN MANIFIESTO: la industria construyó OBSERVABILIDAD y se saltó PROCEDENCIA**
+
+> **La Puerta 39 cerró con «nadie paga, y quien recibe el parche tampoco responde».** La 40 va al
+> eslabón que esta KB construye con sus propias manos: **el componente que el agente resuelve solo.**
+> La PLD imputa al integrador del componente *«bajo su control»*. **Un paquete que el agente instaló,
+> o una herramienta MCP que invocó, no fue integrado por nadie en tiempo de diseño.**
+
+### 🥇🥇🥇 El hallazgo del pase, medido por árbol en 7 frameworks: traza sí, manifiesto no
+
+| Framework | Licencia | Ficheros | Rutas `tracing\|telemetry\|otel\|observab` | Rutas `sbom\|cyclonedx\|spdx` | Lockfiles |
+| --- | --- | --- | --- | --- | --- |
+| [crewAIInc/crewAI](https://github.com/crewAIInc/crewAI) | **MIT** | 56.269 | **5.494** | 🔴 **0** | 1 |
+| [microsoft/agent-framework](https://github.com/microsoft/agent-framework) | **MIT** | 5.853 | **75** | 🔴 **0** | 3 |
+| [openai/openai-agents-python](https://github.com/openai/openai-agents-python) | **MIT** | 1.826 | **66** | 🔴 **0** | 1 |
+| [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai) | **MIT** | 8.516 | **36** | 🔴 **0** | 3 |
+| [modelcontextprotocol/python-sdk](https://github.com/modelcontextprotocol/python-sdk) | **MIT** | 2.099 | **23** | 🔴 **0** | 1 |
+| [microsoft/autogen](https://github.com/microsoft/autogen) | ⚠️ **CC-BY-4.0 (API) · MIT (código)** | 1.837 | **10** | 🔴 **0** | 3 |
+| [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) | **MIT** | 714 | **2** | 🔴 **0** | 12 |
+
+✅ **`P3` ACERTADA, y con su control positivo cumplido** (se exigían **N ≥ 5** frameworks leídos de
+verdad; se leyeron **7**, así que el 0 % es una ausencia MEDIDA y no un canal caído). Sellado
+«< 50 % emiten manifiesto»; **medido 0 de 7 = 0 %**.
+
+🔑 **La lectura, y es la frase que va a la propuesta: los siete saben decir QUÉ HIZO el agente y
+ninguno sabe decir DE QUÉ ESTABA HECHO cuando lo hizo.** La traza es **efímera, por ejecución y
+orientada a depurar**; el manifiesto sería **duradero, por composición y orientado a responder**.
+**Los 7 tienen lockfile** —es decir, **saben fijar lo que eligió un humano en build**— y **ninguno
+fija lo que eligió el agente en runtime**. ⇒ **La industria resolvió la observabilidad y se saltó la
+procedencia, y la Puerta 40 pregunta exactamente por la procedencia.**
+
+⚠️ **Unidad declarada, para que la cifra no se lea de más:** son **COINCIDENCIAS DE RUTA en el árbol
+de `git ls-tree`**, no funcionalidades auditadas. Las 5.494 de `crewAI` son un árbol de 56.269
+ficheros con material vendorizado, **no 5.494 capacidades**. Lo que la tabla sostiene con firmeza es
+**la columna del 0**, que es una ausencia de fichero y no una interpretación.
+
+### 🥇🥇 Lo que SÍ existe, y tiene UNA estrella
+
+El artefacto que la Puerta 40 pide **existe**, y la única sonda que lo encuentra es la del
+INSTRUMENTO: [`liyixuan201211/skillnotary`](https://github.com/liyixuan201211/skillnotary) (**1 ★**,
+**MIT**) — *«Lockfile, provenance and capability policy for AI agent skills. Pin what your agent can
+do»*. 🔑 **Es exactamente la primitiva que falta en los siete frameworks de arriba y en los dos
+esquemas, y tiene una estrella.** ⇒ **Para Globant esto no es un hueco de mercado: es un hueco con
+prototipo, que es más barato de cubrir y más fácil de defender ante el cliente.**
+
+### 🔴 Y las dos únicas implementaciones abiertas del instrumento que gobierna el plano suman CERO estrellas
+
+`"product liability directive"` como consulta de repositorios devuelve **`total_count` = 2**, y las
+dos son reales, MIT y literales:
+
+| Repo | ★ | Licencia | Qué hace |
+| --- | --- | --- | --- |
+| [manea/pldcheck](https://github.com/manea/pldcheck) | **0** | MIT | PLD revisada (Dir. (UE) 2024/2853), software, IA, **presunciones del art. 10** |
+| [ntoledo319/pld-watch](https://github.com/ntoledo319/pld-watch) | **0** | MIT | *«Which components you ship can no longer receive security updates?»* — PLD |
+
+📌 **Toda la superficie abierta y construible de la norma que decide quién paga son DOS repositorios
+con CERO estrellas entre los dos.** Compárese con los 93.113 ★ de `modelcontextprotocol/servers`:
+**la capa que crea la exposición tiene cinco órdenes de magnitud más tracción que la capa que la
+mide.**
+
+### ⛔ Las cuatro consultas globales del encargo, corridas y puntuadas POR NOMBRE (55.ª medición)
+
+Corridas tal cual, y **0 altas adoptables**: devuelven listicles de blog con fechas en conflicto
+(varias llevan **2027** en el título). Puntuadas contra el corpus en vez de por impresión:
+`LangGraph`, `CrewAI`, `AutoGen`, `OpenHands`, `Pydantic AI` **ya estaban en tabla**;
+`AutoGPT`, `Hermes`, `Flowise`, `Goose`, `Mastra`, `OpenClaw` **no entran** (ni son del plano, ni
+—`Mastra`— son permisivos de verdad: es Apache-2.0 **más licencia enterprise aparte**, open-core).
+**La consulta de plataforma ERP/CRM devolvió lo de siempre y una corrección útil**: fuera de
+`apache/ofbiz-framework` y `Huly`, **el tramo permisivo del ERP sigue sin existir**.
+
+## 2026-12-22 — sexagesimoquinto pase — **Puerta 39: ¿quién responde si el mantenedor acepta el parche y lo rompe? — EL PARCHE SUBE Y LA RESPONSABILIDAD NO SUBE CON ÉL, y las dos regiones que lo resuelven llegan al MISMO destinatario por definiciones OPUESTAS: Europa metiendo el software en la definición de producto y Japón sacándolo**
 
 > **La Puerta 38 (pase 64) cerró con «nadie paga el arreglo upstream».** La 39 pregunta por el
 > eslabón siguiente, y la respuesta es peor y más útil: **no sólo nadie paga — es que quien recibe

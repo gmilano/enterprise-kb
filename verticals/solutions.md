@@ -1,10 +1,95 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # 🏭 Verticales de partida — Enterprise
+
+> ## 🔄 Pase 66, 2026-12-23 — **🔴 CORRECCIÓN DE CATÁLOGO GRAVE: NocoBase YA NO ES AGPL-3.0 — cambió de licencia el 16 de noviembre de 2026 y esta KB lleva cinco semanas publicando el dato viejo. Y la rama por defecto del tramo ERP/CRM no es `main` en 8 de 9 filas**
+>
+> 🔴🔴🔴 **LO PRIMERO, PORQUE ES UN DATO QUE YA SE HA DADO A LA FLOTA Y ESTÁ MAL.** La lista «medido y
+> no virgen» del pase 65 dice *«NocoBase **AGPL-3.0**»*. **Falso desde el 2026-11-16.**
+> [`nocobase/nocobase`](https://github.com/nocobase/nocobase) (★25.350) sirve en su rama por defecto
+> —**`v3`**, no `main`— un **`LICENSE.txt` de 13.858 B** (`sha256_12 635447e1f6b7`) cuya primera línea
+> es *«Updated Date: November 16, 2026»* y cuyo título es **«NocoBase License Agreement»**, emitido por
+> **NOCOBASE PTE. LTD.** (Singapur). **No es una licencia OSI. Es un acuerdo propio.**
+>
+> **Leído en cláusulas, porque los detalles cambian la arquitectura:**
+>
+> - **§ 4.1** — el acuerdo es **unificado**: rige **Community Edition Y Commercial Editions**.
+> - **§ 4.3** — las funciones que la Commercial Edition **añade** a la Community **no están licenciadas
+>   bajo Apache-2.0**. ⇒ **el núcleo Community sí es Apache-2.0**, y eso es mejor de lo que esta KB
+>   venía diciendo (AGPL-3.0); **el riesgo no está en el núcleo, está en la frontera.**
+> - **§ 5.1** — la Community **se puede usar comercialmente**, incluido desarrollar aplicaciones para
+>   clientes. ✅ **Globant puede facturar sobre ella.**
+> - 🔴 **§ 5.5 — CLÁUSULA DE NO COMPETENCIA, y es la que hay que leer antes de firmar nada:** está
+>   **prohibido publicar** cualquier *«plugin, skill, application template, or other extension»* que
+>   ofrezca funciones **idénticas o sustancialmente similares a las de la Commercial Edition**, sea
+>   gratis o de pago, **sea open source o no**, incluyendo publicarlo en repositorios públicos,
+>   registros de paquetes o como servicio alojado. **⚠️ La palabra `skill` está en el texto: la cláusula
+>   alcanza expresamente a los artefactos agénticos.**
+>   ✅ **Y la salvedad, que es la que salva el negocio:** desarrollarlas y usarlas **para el propio
+>   negocio del usuario, o entregarlas dentro de aplicaciones a sus clientes, NO está restringido.**
+>   🔧 **Traducción operativa: con NocoBase, Globant puede CONSTRUIR el agente para el cliente y NO
+>   puede PUBLICARLO como componente reutilizable.** Eso **rompe el modelo de activo reutilizable** que
+>   esta KB recomienda en el patrón base, y hay que decidirlo en la propuesta, no en la integración.
+> - **§ 6.5** — la licencia comercial no limita el número de aplicaciones, clientes, usuarios **ni
+>   «Agents»**. 🥇 **El contrato ya tiene al agente como unidad de precio**; la mayoría de las
+>   plataformas de esta página todavía no.
+>
+> ### 🥇 EL DÉCIMO ESTADO DE LICENCIA: la concesión es POR FICHERO y el discriminante es un COMENTARIO DE CÓDIGO
+>
+> [`twentyhq/twenty`](https://github.com/twentyhq/twenty) (★62.617, API `NOASSERTION`) sirve un
+> `LICENSE` de **39.965 B** (`sha256_12 caece25ff05e`) que empieza: *«This project is **mostly**
+> licensed under the GNU Affero General Public License v3.0 **with two qualifications**»* —
+> (1) ciertos ficheros son **comerciales** y están marcados con el comentario
+> **`/* @license Enterprise */`** en su cabecera; (2) ciertos paquetes son **MIT** según el campo
+> `license` de su `package.json`.
+>
+> 🔎 **Medido, no citado: `"@license Enterprise" repo:twentyhq/twenty` da `total_count` = 934**, y las
+> rutas que devuelve son **SSO y permisos a nivel de fila** (`sso.module.ts`,
+> `RowLevelPermissionPredicate.ts`) — **exactamente las funciones que un despliegue enterprise
+> necesita.** ⚠️ **Unidad declarada:** es el `total_count` de `search/code`; esta KB midió en el pase 64
+> que ese campo puede inflarse, así que **se publica como COTA SUPERIOR, no como recuento exacto.**
+>
+> 🔑 **`66-L5`, y es la regla accionable del pase: `modelcontextprotocol/servers` y `twentyhq/twenty`
+> son los DOS `NOASSERTION` de este pase, los dos por licenciamiento POR UNIDAD, y se diferencian en
+> una sola cosa — SI EL DISCRIMINANTE ESTÁ PUBLICADO.** En MCP el discriminante es *«¿consintió este
+> autor?»* y **no está en el repo**: indecidible. En Twenty el discriminante es *«¿lleva este fichero
+> la cabecera?»* y **sí está en el repo**: decidible, pero sólo si lees las 934 cabeceras.
+> ⇒ 📌 **Un `NOASSERTION` sobre un repo grande NO es una respuesta: es la orden de buscar `@license` en
+> las cabeceras y `license` en los manifiestos de paquete ANTES de concluir nada.**
+>
+> ### 🔴 La rama por defecto, otra vez, y ahora es casi toda la página: 8 de 9
+>
+> | Plataforma | Repo | `symref HEAD` | Licencia REAL (leída en esa rama) | ★ |
+> | --- | --- | --- | --- | --- |
+> | Odoo | [odoo/odoo](https://github.com/odoo/odoo) | 🔴 **`20.0`** | LGPL-3.0 — `LICENSE` **43.529 B** (`sha256_12 abc09dad5f84`) | 56.642 |
+> | Twenty | [twentyhq/twenty](https://github.com/twentyhq/twenty) | `main` | ⚠️ **AGPL-3.0 «mostly» + 934 ficheros comerciales + paquetes MIT** | 62.617 |
+> | ERPNext | [frappe/erpnext](https://github.com/frappe/erpnext) | 🔴 **`develop`** | GPL-3.0 (en `license.txt`, no `LICENSE`) | 42.392 |
+> | Huly | [hcengineering/platform](https://github.com/hcengineering/platform) | 🔴 **`develop`** | EPL-2.0 | 28.379 |
+> | NocoBase | [nocobase/nocobase](https://github.com/nocobase/nocobase) | 🔴 **`v3`** | 🔴 **NocoBase License Agreement (núcleo Apache-2.0)** | 25.350 |
+> | Krayin CRM | [krayin/laravel-crm](https://github.com/krayin/laravel-crm) | 🔴 **`2.2`** | **MIT** — 1.078 B (`sha256_12 a76aa4a4405c`) | 24.411 |
+> | Dolibarr | [dolibarr/dolibarr](https://github.com/dolibarr/dolibarr) | 🔴 **`develop`** | GPL-3.0 | 7.999 |
+> | EspoCRM | [espocrm/espocrm](https://github.com/espocrm/espocrm) | `master` | AGPL-3.0 | 3.747 |
+> | Apache OFBiz | [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | 🔴 **`trunk`** | **Apache-2.0** | 1.189 |
+>
+> 🔑 **SIETE de las nueve no usan ni `main` ni `master`** (`20.0`, `develop` ×3, `v3`, `2.2`, `trunk`).
+> ⇒ **Un censo de licencias del tramo ERP/CRM hecho sobre `main` no devuelve datos malos: no devuelve
+> NINGÚN dato.** Esto ya no es una anécdota de tres filas como en el pase 64 — **es la norma del
+> sector**, y la causa es obvia en cuanto se ve escrita: **son productos con RELEASE TRAIN**, y su rama
+> por defecto es su versión soportada, no su tronco de desarrollo.
+>
+> ### 🔧 Lo vendible de este pase, en una frase por plataforma
+>
+> **La Puerta 40 pregunta quién responde del componente que eligió el agente. Ninguna de estas nueve
+> plataformas lo registra** — no es un defecto suyo: ni CycloneDX ni SPDX tienen el campo (ver
+> `repos/foundations.md` de este pase). ⇒ **Se implementa como tabla propia en el ERP del cliente**
+> (`Receta 201`), **y se le dice al cliente que lo está AÑADIENDO él, no cumpliendo una norma.**
+> 🥇 **El único tramo donde Globant conserva el activo reutilizable es el permisivo:**
+> **`apache/ofbiz-framework` (Apache-2.0, `trunk`)** y **`krayin/laravel-crm` (MIT, `2.2`)**.
+> **Con NocoBase el activo no se puede publicar (§ 5.5) y con Twenty 934 ficheros no son AGPL.**
 
 > ## 🔄 Pase 64, 2026-12-22 — **esta página tenía TRES filas cuya licencia no se puede leer en `main`, y una cuarta que no es open source en absoluto: la rama por defecto de Odoo es `20.0`, la de ERPNext es `develop`, la de OFBiz es `trunk`, y Camunda no tiene objeto de licencia porque su licencia principal es propia**
 >

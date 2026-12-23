@@ -1,14 +1,106 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # 📈 Repos trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-22 — sexagesimoquinto pase (latest) — **`curl -sI` LLEVABA CINCO PASES DECLARADO CIEGO Y LA SONDA QUE SÍ FUNCIONA ERA EL HOST DE AL LADO: no fallaba la herramienta, fallaban el HOST y el MÉTODO, y el precio fueron cinco censos de licencia hechos a medias**
+## 2026-12-23 — sexagesimosexto pase (latest) — **EL NOVENO ESTADO DE LICENCIA, Y ES EL PRIMERO EN QUE `NOASSERTION` ES LA RESPUESTA CORRECTA: la concesión no es del repo ni del fichero, es DE LA CONTRIBUCIÓN, y el discriminante no está en el repositorio**
+
+> Nueve estados de licencia lleva censados esta flota. El noveno aparece en un repositorio de
+> **93.113 ★** y rompe un supuesto que los ocho anteriores respetaban: **que la licencia es una
+> propiedad de ALGÚN objeto que está en el repositorio** (el repo, el fichero, la rama, el README).
+
+### El noveno estado: AMBIGÜEDAD POR TRANSICIÓN
+
+[`modelcontextprotocol/servers`](https://github.com/modelcontextprotocol/servers) — **12.227 B**,
+`sha256_12 0382b0057770`, leído íntegro por `raw.githubusercontent.com`:
+
+> *«The MCP project is undergoing a licensing transition from the MIT License to the Apache License,
+> Version 2.0 ("Apache-2.0"). All new code and specification contributions […] are licensed under
+> Apache-2.0. Documentation contributions (excluding specifications) are licensed under CC-BY-4.0.
+> […] Contributions made by authors who originally licensed their work under the MIT License and who
+> have **not yet granted explicit permission to relicense** remain licensed under the MIT License.»*
+
+**Medido:** `grant` = 3, `Apache License` = 2, `MIT` (con `-w`) = 3, `CC` = 1. **TRES concesiones
+vivas a la vez en un fichero**, y el discriminante entre ellas es **«¿consintió este autor?»**, un
+hecho que **no está publicado en ninguna parte del repositorio**.
+
+🔑 **`66-L3`: la licencia de una línea de este repo es INDECIDIBLE desde el repo, y por eso
+`NOASSERTION` es aquí la aserción CORRECTA — por primera vez en nueve estados.** Los ocho anteriores
+eran todos fallos del CANAL o del CENSO (ruta, rama, caso, verso, puntero, renuncia, doble
+concesión); **este es una propiedad del OBJETO.** 📌 **Regla de flota: cuando el `LICENSE` describe
+una TRANSICIÓN, el censo no resuelve a un SPDX — registra la FECHA DE LA COPIA, que pasa a ser un
+dato jurídico.**
+
+### 🔵 La tabla de estados, actualizada a nueve
+
+| # | Estado | Caso canónico | ¿Falla el canal o el objeto? |
+| --- | --- | --- | --- |
+| 1 | ruta no enumerada | `license.txt` en ERPNext | canal |
+| 2 | rama por defecto ajena | `zlib`, Odoo `20.0`, OFBiz `trunk` | canal |
+| 3 | CASO del nombre | `license.txt`/`readme.md` en minúsculas (`energy`, pase 65) | canal |
+| 4 | concesión en el README | `opensourcepledge.com` (línea 4, cabecera SPDX) | canal |
+| 5 | puntero por referencia | `securitytxt/security-txt` (270 B → IPR del IETF) | objeto |
+| 6 | aviso CORTO de Apache | 🆕 **`in-toto/in-toto` (560 B, `grant`=0)** | objeto |
+| 7 | `LICENSE` que es un verso | `education`, pase 109 | objeto |
+| 8 | RENUNCIA (CC0) | `Awesome-Electrical-Grid-Mapping` (`energy`) | objeto |
+| 9 | 🆕 **AMBIGÜEDAD POR TRANSICIÓN** | **`modelcontextprotocol/servers` (93.113 ★)** | **objeto — y `NOASSERTION` ACIERTA** |
+
+### 🔴 El canal de licencia tiene un TERCER modo de error, y no es ni infra ni sobre-reporte
+
+`microsoft/autogen` (★62.042): **`LICENSE` = CC-BY-4.0** (18.650 B, `sha256_12 7e7170e3cebf`) y
+**`LICENSE-CODE` = MIT** (1.141 B, `sha256_12 c2cfccb812fe`). La API **asertó CC-BY-4.0** — para un
+repositorio de código, **eligió la licencia del CONTENIDO**. **`P8` REFUTADA** en el eje que el pase
+65 nombró y volvió a sellar igual: no es infra-reporte (hay aserción), no es sobre-reporte (no
+concede de más), es **MAL-SELECCIÓN ENTRE DOS CONCESIONES REALES**. 📌 **`66-L1`: la celda necesita
+`spdx_code` Y `spdx_content`; un solo campo obliga a la API a elegir, y elige mal justo en los repos
+más usados.**
+
+### 🔎 Censo de ruido `#433`-`#440` — ocho sondas, `total_count` y adjudicación on-function
+
+| # | Sonda | `total_count` | On-function (top-3) | Qué devuelve en su lugar |
+| --- | --- | --- | --- | --- |
+| `#433` | `agent` | **2.742.841** | 🔴 **0** | convenio de carpeta `.agents/` — `mattpocock/skills` (**355.813 ★**) |
+| `#434` | `tool` | **2.975.208** | 🔴 **0** | `awesome-python` (341.901 ★), `markitdown` |
+| `#435` | `runtime` | **141.707** | 🔴 **0** | **homógrafo puro**: `nodejs/node`, `denoland/deno` |
+| `#436` | `agent dependency resolution` | 74 | 🔴 **0** | resolución de CONTEXTO, no de dependencias |
+| `#437` | `cyclonedx` | **2.002** | ✅ **3** | `grype`, `syft`, `dependency-track` |
+| `#438` | `"product liability directive"` | **2** | ✅ **2** | `pldcheck`, `pld-watch` (0 ★ ambos) |
+| `#439` | `"runtime dependency" sbom` | **9** | ✅ **2** | `sbom4rpm`, 🥇 **`skillnotary`** |
+| `#440` | `"tool provenance"` | 18 | ⚠️ 0 claros | sidecars de agentes de código |
+
+⚠️ **`P10` PARTIDA, y la mitad que falla enseña más que la que acierta.** El brazo del SUSTANTIVO se
+cumplió entero (**3 de 3 por encima de 100.000, 0 aciertos on-function**) y reprodujo la forma extrema
+del `65-L2` de `energy`: **`agent` devuelve el mismo `mattpocock/skills` que midió aquella KB**. El
+brazo del INSTRUMENTO cumplió **≥ 1 acierto en 3 de 4** pero **`cyclonedx` rompió el umbral sellado de
+`< 1.000` por el doble (2.002)**. 🔑 **`66-L4`: el umbral era la unidad equivocada. Lo que discrimina
+no es CUÁNTOS resultados hay, sino QUIÉN ACUÑÓ EL TÉRMINO** — `cyclonedx` lo acuñó la INDUSTRIA y
+tiene base instalada (2.002); `product liability directive` lo acuñó el DERECHO y tiene 2. **Las dos
+son «sondas de instrumento» y se comportan con tres órdenes de magnitud de diferencia.** Es la
+tendencia 49 de esta KB medida por fin con la cifra al lado, y **obliga a partir la regla en dos:
+instrumento-de-industria e instrumento-de-norma no son la misma sonda.**
+
+### ✅ Dos canales, 21 direcciones, control negativo disparando en ambos
+
+**20 de 20 repos vivos** por `search/repositories` **y** por `git ls-remote` (refs entre 427 y
+16.798), **con `symref` coincidiendo en los 20**. Control negativo
+`gmilano/repo-inventado-control-p66`: **`422` en la API** y **`refs=0` en `ls-remote`**.
+✅ **`P5` ACERTADA con margen: 5 ramas por defecto distintas de `main`** — `maximhq/bifrost` **`dev`**,
+`in-toto/in-toto` **`develop`**, `spdx/spdx-spec` **`develop`**, `CycloneDX/specification` `master`,
+`kubescape/kubescape` `master`. **0 muertas, 0 renombradas este pase.**
+
+🥇 **Y `65-L3` de `energy` se pagó en el primer intento fallido del pase, en su forma ORTOGONAL:**
+`spdx-schema.json` dio **404** porque fallaban **la RAMA y la RUTA a la vez** — la rama por defecto es
+**`develop`** (yo probé `development`) y el fichero vive en `schemas/spdx-schema-2-3.json` (yo probé
+`v2.3.1/schemas/`). **Arreglar sólo una de las dos sigue dando 404.** Lo resolvió el canal del pase
+59: `git clone --filter=blob:none --no-checkout` + `git ls-tree`, que **ENUMERA** el árbol en vez de
+adivinar nombres. 📌 **Cuando el glob se agote, no sigas variando el nombre: ENUMERA.**
+
+## 2026-12-22 — sexagesimoquinto pase — **`curl -sI` LLEVABA CINCO PASES DECLARADO CIEGO Y LA SONDA QUE SÍ FUNCIONA ERA EL HOST DE AL LADO: no fallaba la herramienta, fallaban el HOST y el MÉTODO, y el precio fueron cinco censos de licencia hechos a medias**
 
 > 🔴 **El defecto, nombrado sin rodeos.** Desde el pase 60 esta KB publica `2064-G8`:
 > *«`curl -sI` contra `github.com` devuelve 403; el paso de verificación del prompt de flota se

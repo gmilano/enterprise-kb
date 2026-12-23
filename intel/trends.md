@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # 📡 Tendencias — Enterprise
@@ -5478,3 +5478,58 @@ doce industrias: **sondear por el término que la REGULACIÓN inventó, no por e
 usaba.** Es el complemento exacto del hallazgo de `energy` (*«know your agent» se disuelve en
 stems*): allí el término nuevo era inbuscable por tokenización, aquí el término viejo es inbuscable
 por saturación. **Las dos puntas del mismo problema de canal.**
+
+## 50. La precisión de una norma es inversamente proporcional a su cobertura del caso agéntico
+
+Medido sobre las cuatro regiones en la Puerta 40 (¿quién responde del componente que el agente eligió
+en runtime?). La **PLD europea** es el instrumento más preciso del plano —incluye el software en
+«producto», trata los servicios conexos como componentes (recital 17) y **define** «control»— y es
+**precisamente su precisión la que lo deja corto**: ancla el deber a un componente integrado o
+interconectado, y un paquete que el agente resolvió solo **no tiene acto de integración**. La regla
+**menos** precisa —**México: conducta, control y nexo causal, sin mención alguna de la IA**— imputa a
+**quien opera el agente**, y **operar no se interrumpe nunca**, así que el caso le entra entero.
+
+**So what:** al preparar una propuesta multirregión, **no se ordenan las jurisdicciones por madurez
+regulatoria**. Una norma detallada da al cliente una lista de requisitos y **un borde por el que
+escaparse**; una cláusula general de responsabilidad civil **no tiene bordes**. En EMEA se discute si
+el supuesto encaja; en LATAM **encaja por defecto y lo que se discute es el importe**.
+
+## 51. La industria resolvió la observabilidad del agente y se saltó su procedencia
+
+**7 de 7** frameworks de agentes medidos por árbol (`crewAI`, `agent-framework`,
+`openai-agents-python`, `pydantic-ai`, `mcp/python-sdk`, `autogen`, `langgraph`) tienen rutas de
+`tracing`/`telemetry`/`otel`; **0 de 7** tienen ruta alguna de `sbom`/`cyclonedx`/`spdx`. **Los 7
+tienen lockfile** —saben fijar lo que eligió un humano en build— y **ninguno fija lo que eligió el
+agente en runtime**. La traza es **efímera, por ejecución y orientada a depurar**; el manifiesto que
+haría falta es **duradero, por composición y orientado a responder**.
+
+Y no es un descuido de los frameworks: **el campo tampoco existe en los estándares.** CycloneDX 1.6 y
+SPDX 2.3/3.0.1 suman **cuatro** términos de «runtime» y **ninguno** registra *quién seleccionó* el
+componente — clasifican por **necesidad** (`RUNTIME_DEPENDENCY_OF`), por **alcanzabilidad**
+(`component.scope`) y por **fase de observación del documento entero** (`SbomType/runtime`).
+
+**So what:** cuando el cliente pida «trazabilidad del agente», hay que **desambiguar en la primera
+reunión**: casi siempre ya tiene trazas y cree que eso le cubre. **No le cubre**, porque la traza
+responde *qué hizo* y la pregunta de responsabilidad es *de qué estaba hecho cuando lo hizo*. Ese
+malentendido **es el entregable**.
+
+## 52. Nueve estados de licencia, y el noveno es el primero en que `NOASSERTION` acierta
+
+Esta flota lleva censados nueve estados en que un repositorio no entrega un SPDX limpio. **Los ocho
+primeros eran fallos del CANAL o del CENSO** —ruta, rama, caso del nombre, concesión en el README,
+puntero por referencia, aviso corto de Apache, un `LICENSE` que es un verso, una renuncia CC0— y en
+los ocho **el dato existía y el censo no lo encontraba**. El noveno es distinto:
+`modelcontextprotocol/servers` (**93.113 ★**) declara una **transición de MIT a Apache-2.0 en curso**,
+y la licencia de cada contribución depende de **si su autor consintió el relicenciamiento**, hecho que
+**no está publicado en el repositorio**. ⇒ **La licencia de una línea cualquiera es indecidible desde
+el repo, y `NOASSERTION` es la aserción correcta.**
+
+El décimo, inmediatamente al lado, es su complemento exacto: `twentyhq/twenty` (**62.617 ★**) es AGPL
+*«mostly»*, con **934 ficheros** marcados `/* @license Enterprise */` y paquetes sueltos en MIT. **Las
+dos son licencias POR UNIDAD y se diferencian en una sola cosa: si el discriminante está publicado.**
+En MCP no lo está (indecidible); en Twenty sí (decidible, leyendo 934 cabeceras).
+
+**So what:** **un `NOASSERTION` sobre un repositorio grande no es una respuesta, es una instrucción**:
+buscar `@license` en las cabeceras y `license` en los manifiestos de paquete antes de concluir nada. Y
+cuando el `LICENSE` describa una **transición**, el censo **no resuelve a un SPDX** — registra **la
+fecha de la copia**, que a partir de ese momento es un dato jurídico del proyecto.

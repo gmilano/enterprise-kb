@@ -1,10 +1,92 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # 🎯 Agentes AI — Enterprise
+
+> ## 🔄 Pase 66, 2026-12-23 — **la Puerta 40 tiene respuesta y la da un REGULADOR: «the loss currently falls where it lands». Y la inversión que gobierna el plano: la norma MÁS PRECISA de las cuatro es la que el runtime DERROTA, y la MÁS VAGA es la que lo sobrevive intacta**
+>
+> La Puerta 39 cerró con que la PLD imputa al integrador comercial del componente «bajo su control».
+> La Puerta 40 lleva esa doctrina al único sitio donde se rompe: **un componente que ningún humano
+> integró, porque lo eligió el agente en tiempo de ejecución.** No hay acto de integración que imputar.
+>
+> 🥇🥇🥇 **EL HALLAZGO DEL PASE, Y ES UNA INVERSIÓN DE PRECISIÓN CONTRA COBERTURA.** Las cuatro
+> regiones se ordenan al revés de como se las supone:
+>
+> | Región | Instrumento | ¿Alcanza al componente elegido en runtime? |
+> | --- | --- | --- |
+> | **EMEA** | **PLD, Directiva (UE) 2024/2853** — nombra el software, nombra el componente y **define** «control» | ⚠️ **sólo por una puerta que nadie diseñó para esto**: el test es de **AUTORIZACIÓN**, no de integración |
+> | **APAC** | **IMDA (Singapur), discussion paper de mayo de 2026** — el único regulador del mundo que mira el caso de frente | 🔴 **lo mira y publica que NO HAY RESPUESTA** |
+> | **North America** | ninguno; el *safe harbor* sigue siendo propuesta y la OMB **rescindió M-22-18 en enero de 2026** | ❌ no |
+> | **LATAM** | ninguno en vigor; **Brasil PL 2.688/2025** en trámite y **México por doctrina civil general** | ✅ **la única formulación que el runtime NO derrota** |
+>
+> 🔑 **La precisión de la redacción es INVERSAMENTE proporcional a la cobertura de este caso.** La
+> norma que más dice —la PLD, que incluye el software en «producto», trata los servicios conexos como
+> componentes (recital 17) y define «control»— **ancla el deber a un acto de integración**, y un
+> componente resuelto en runtime no tiene ese acto. La regla que menos dice —**México: conducta,
+> control y nexo causal, sin regla específica de agentes**— **aterriza el riesgo en QUIEN OPERA el
+> agente**, y operar no se interrumpe nunca. ⇒ **El runtime no derrota a la regla vaga. Derrota a la
+> regla precisa, y precisamente por donde es precisa.**
+>
+> 🥇🥇 **Y la frase más útil del pase es de un regulador, no de un despacho.** El *discussion paper*
+> de la **IMDA de Singapur** sobre asignación de responsabilidad de agentes de IA dice que la doctrina
+> existente puede *«look through»* al actor que hay detrás del agente, y que **cuando todos los
+> actores han tomado precauciones razonables y el agente se comporta de forma imprevisible, *«the loss
+> currently falls where it lands»*.** ⇒ **Es la Puerta 40 contestada por escrito y en negativo por la
+> única autoridad que se la ha planteado.** Para Globant eso no es un vacío: es un **argumento de
+> venta con firma oficial** — el cliente no puede trasladar esa pérdida por contrato a nadie, así que
+> sólo le queda **reducir su probabilidad**, que es exactamente lo que se le factura.
+> ⚠️ **Extracto servido por el buscador; el PDF de la IMDA no se abrió** (`2066-G2`).
+>
+> ### La capa agente de este plano, medida este pase — 10 filas, dos canales, 0 muertas
+>
+> | Agente / capa | Repo | Licencia (API) | ★ | Rama por defecto |
+> | --- | --- | --- | --- | --- |
+> | OpenHands | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | MIT | 96.175 | `main` |
+> | MCP servers (referencia) | [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers) | 🔴 **NOASSERTION — y la API ACIERTA** | 93.113 | `main` |
+> | CrewAI | [crewAIInc/crewAI](https://github.com/crewAIInc/crewAI) | MIT | 62.162 | `main` |
+> | AutoGen | [microsoft/autogen](https://github.com/microsoft/autogen) | 🔴 **CC-BY-4.0 (API) · MIT (código)** | 62.042 | `main` |
+> | LangGraph | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) | MIT | 46.688 | `main` |
+> | OpenAI Agents SDK | [openai/openai-agents-python](https://github.com/openai/openai-agents-python) | MIT | 31.501 | `main` |
+> | MCP Python SDK | [modelcontextprotocol/python-sdk](https://github.com/modelcontextprotocol/python-sdk) | MIT | 25.230 | `main` |
+> | Pydantic AI | [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai) | MIT | 21.887 | `main` |
+> | Bifrost (gateway) | [maximhq/bifrost](https://github.com/maximhq/bifrost) | Apache-2.0 | 10.628 | ⚠️ **`dev`** |
+> | Microsoft Agent Framework | [microsoft/agent-framework](https://github.com/microsoft/agent-framework) | MIT | 461 | `main` |
+>
+> **10 filas, no 10 ejemplos.** Las 10 verificadas por **DOS canales** (`search/repositories` por
+> licencia y estrellas; `git ls-remote --symref` por existencia y rama). **20 de 20 vivas en ambos**,
+> control negativo `gmilano/repo-inventado-control-p66` disparando en los dos (`422` en la API,
+> `refs=0` en `ls-remote`). **`P4` ACERTADA: 8 de 10 = 80 % MIT/Apache-2.0** (sellado ≥ 60 %), **y las
+> dos que no lo son, no lo son por SUCIEDAD sino por DOBLE CONCESIÓN y por TRANSICIÓN** — ver abajo.
+>
+> ### 🔴 El NOVENO estado de licencia, en un repo de 93.113 ★: la concesión no es del REPO ni del FICHERO, es de la CONTRIBUCIÓN
+>
+> `modelcontextprotocol/servers` sirve un `LICENSE` de **12.227 B** (`sha256_12 0382b0057770`) cuya
+> primera línea no es una concesión sino un **aviso de mudanza**:
+>
+> > *«The MCP project is undergoing a licensing transition from the MIT License to the Apache License,
+> > Version 2.0. […] Contributions made by authors who originally licensed their work under the MIT
+> > License and who have not yet granted explicit permission to relicense **remain licensed under the
+> > MIT License**. No rights beyond those granted by the applicable original license are conveyed.»*
+>
+> 🔑 **El discriminante es «¿este autor consintió el relicenciamiento?», y esa respuesta NO ESTÁ EN EL
+> REPOSITORIO.** ⇒ **La licencia de una línea cualquiera de este repo es INDECIDIBLE desde el repo.**
+> No es el séptimo estado de `education` (un `LICENSE` que es un verso), ni el octavo de `energy` (una
+> RENUNCIA, CC0), ni el puntero IPR de `securitytxt`: es **AMBIGÜEDAD POR TRANSICIÓN**, y es el primer
+> estado de los nueve en que **`NOASSERTION` es la respuesta CORRECTA y no un falso negativo.**
+> 🔧 **Consecuencia para Globant, directa:** al tomar código de aquí, **la fecha de la copia es un dato
+> jurídico**, y hay que registrarla. Un censo que resuelva este repo a un SPDX —el que sea— miente.
+>
+> 🔴 **`P8` REFUTADA, en el eje exacto que el pase 65 nombró y selló igual.** `microsoft/autogen`
+> (★62.042) sirve **`LICENSE` = CC-BY-4.0** (18.650 B, `CC` ×18) y **`LICENSE-CODE` = MIT** (1.141 B,
+> `MIT` con `-w` = 1). La API **asertó CC-BY-4.0**: para un repositorio de código, **eligió la licencia
+> del CONTENIDO**. Eso **no es infra-reporte** (hay aserción) **ni sobre-reporte** (no concede de más):
+> es **MAL-SELECCIÓN**, un TERCER valor que la unidad «dirección» no puede expresar. El pase 65 ya
+> descubrió que su unidad era estrecha, **la volvió a sellar como dirección, y este pase la paga.**
+> 📌 **`66-L1` para la flota: la celda de licencia necesita DOS campos —`spdx_code` y `spdx_content`—
+> porque un solo campo obliga a la API a elegir, y elige mal en los repos que más se usan.**
 
 > ## 🔄 Pase 64, 2026-12-22 — **la Puerta 38 no tiene capa de agente porque la familia de licencia sigue al VERBO, no a la capa: todo lo que MIDE criticidad es permisivo y las DOS únicas cosas que PAGAN son copyleft fuerte**
 >
