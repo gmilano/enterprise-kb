@@ -167,6 +167,45 @@ servers** reported in production, with MCP SDKs downloaded ~97M times/month.
 
 ### North America
 
+#### 📌 Pase 68, 2026-12-24 — **🔴 LA REGIÓN NO TIENE DEBER DE DETECTAR, Y NO ES UN HUECO DE COBERTURA: SU DOCTRINA PAGA POR NO MIRAR. Donde el art. 26 (5) europeo obliga a suspender, el *scope of authority* norteamericano EXCULPA al principal — y mirar reduce esa defensa**
+
+La Puerta 41 midió que aquí la desviación **exculpa** al principal, y que el `Restatement (Third)`
+declara a un programa **inelegible** para ser agente. La Puerta 42 pregunta por el deber de **mirar**, y
+la región devuelve algo peor que un vacío: **un incentivo invertido.**
+
+| | **EMEA (art. 26 (5))** | **North America** |
+| --- | --- | --- |
+| ¿Existe deber de detectar el fallo conforme? | ✅ **sí, nominativo y con reloj** | ❌ **ninguno localizado en esta región** |
+| Efecto de haber mirado | cumple el deber | 🔴 **puede DESTRUIR la defensa**: el conocimiento imputado agrava |
+| Remedio obligatorio | **suspender el uso** | ninguno |
+
+🥇 **El mecanismo, dicho sin adornos:** en un régimen donde la responsabilidad se engancha al
+conocimiento, **un registro de detección es prueba en contra**. El art. 26 (5) europeo convierte el
+hecho de mirar en cumplimiento; la doctrina de agencia lo convierte en exposición. ⇒ **El MISMO
+artefacto —el registro de suspensión de la `Receta 205`— se vende en EMEA como cumplimiento y en
+Norteamérica NO se vende así**: aquí se vende como gestión de riesgo operativo y contractual, y el
+argumento del *compliance* **no sólo no aplica: juega en contra**. 🔴 **Proponerlo aquí con el
+argumento europeo es proponerle al cliente que fabrique su propia prueba adversa.**
+
+**Lo que sí hay, y es estatal, no federal** (todo por comentario secundario, `2068-G2`): la
+**Responsible AI Governance Act de Texas** y las leyes de transparencia de **California** en vigor
+desde el **1-ene-2026**, y la **Colorado AI Act** desde el **30-jun-2026**. El marco federal empuja en
+sentido contrario: *America's AI Action Plan* (jul-2025) es **habilitador**, y en ausencia de
+uniformidad federal **las legislaturas estatales son las arquitectas principales** de la regulación de
+IA en EE. UU. ⚠️ **Ninguna de las tres se ha leído en texto primario en este pase, y ninguna se ha
+verificado que imponga un deber de DETECTAR** (a diferencia de uno de divulgar o de evaluar).
+
+**Adopción, con las cifras y su fuente, porque no concuerdan entre sí:** cerca de **9 de cada 10**
+empresas declaran usar IA en al menos una función (recopilación de encuestas); **sólo el 22 %** dice
+haberla escalado con éxito a varias unidades de negocio (Gartner, empresas de ≥ 50 M USD de ingresos);
+y **sólo el 8,6 %** declara agentes **en producción** (encuesta de > 120.000 respondientes). Deloitte:
+**dos tercios** reportan ganancias de eficiencia y **uno de cada cinco** mayores ingresos. 🔑 **La
+distancia entre el 90 % que «usa IA» y el 8,6 % que tiene agentes en producción es el mercado real de
+esta región.**
+
+🔴 **Canadá y México siguen sin cobertura propia:** Canadá sólo aparece como **175 ejecutivos** en la
+muestra de un informe; **México, noveno pase sin fuente primaria.**
+
 #### 📌 Pase 67, 2026-12-23 — **🥇🥇🥇 LA REGIÓN TIENE EL TEST DE ÁMBITO MÁS AFILADO DEL MUNDO Y SU PROPIA DOCTRINA DECLARA AL SUJETO INELEGIBLE PARA APLICARLO — y donde la desviación engancha al proveedor en Europa, aquí EXCULPA al principal**
 
 **North America no tiene norma de IA para la Puerta 41. Tiene algo más viejo y más preciso: el derecho
@@ -2115,6 +2154,49 @@ huérfano cuando su representante europeo dimite. 🥇 **Esta región es el CLIE
 no su sujeto.**
 
 ### EMEA
+
+#### 📌 Pase 68, 2026-12-24 — **🥇🥇🥇 LA ÚNICA REGIÓN CON UN DEBER DE DETECTAR EL FALLO CONFORME, ESCRITO Y CON RELOJ — y la reforma de julio de 2026 tocó al PROVEEDOR y dejó INTACTO al desplegador, que es quien carga con todo**
+
+El art. 26 (5), leído por bytes (10.209 B, `sha256_12 46323d6479cf`), es **el único instrumento de los
+cuatro planos regionales que nombra el uso conforme y le pone tarea**: detectar → avisar al proveedor
+**y** a la autoridad de vigilancia → **suspender**, *«without undue delay»*. Y el art. 26 (2) deposita
+la supervisión en **personas físicas** con *«competence, training and authority»*.
+
+🥇🥇 **La reforma, leída en texto primario por espejo, y el orden de los hechos es la noticia.** El
+**Reglamento (UE) 2026/1744** (*Digital Omnibus on AI*, 8-jul-2026, en vigor 2026-07-27, CELEX
+`32026R1744`), punto **(30)**, sustituye el art. 72 (3): el **acto de ejecución** con plantilla
+obligatoria *«by 2 February 2026»* pasa a ser **«guidance, including a template» *by 2 September
+2027***. **La fecha original ya había vencido cinco meses antes de la enmienda**, y obligaba **a la
+Comisión**, no al proveedor.
+
+**Y lo que NO tocó, comprobado por ausencia sobre el propio texto de la enmienda: cero menciones al
+art. 26.** ⇒ 🔑 **La simplificación alcanzó al sujeto cuyo deber no tenía reloj propio y dejó intacto
+el del sujeto que carga con el reloj, la suspensión y los seis meses de logs.** Para un encargo
+europeo esto es la conclusión operativa del pase: **la carga está del lado del cliente desplegador y
+no va a aflojar.**
+
+| Pieza | Estado hoy | Fecha |
+| --- | --- | --- |
+| Deber de detectar del desplegador (art. 26 (5)) | 🔵 **en vigor, sin cambios** | — |
+| Supervisión por persona física (art. 26 (2)) | 🔵 **en vigor, sin cambios** | — |
+| Retención de logs ≥ 6 meses (art. 26 (6)) | 🔵 **en vigor, sin cambios** | — |
+| Plantilla del plan de vigilancia poscomercialización | 🔴 **degradada a guía voluntaria** | **2-sep-2027** |
+| Cumplimiento de alto riesgo | multas hasta **35 M €** o **7 %** del volumen global | **2-ago-2026** (fuente secundaria) |
+
+⚠️ **Dos reservas que no se tapan:** la caracterización de la plantilla como **voluntaria** sale del
+**recital 41**, y **el espejo no trae recitales** — es afirmación secundaria (`2068-G1`). Y una fuente
+sostenía que el art. 72 se aplicaría a los sistemas del Anexo III autónomos **desde el 2-dic-2027**:
+**el texto operativo lo desmiente** —el art. 113 **no se modifica** y **no aparece ninguna fecha de
+diciembre de 2027** en el articulado de la enmienda— pero **no se han leído ni los recitales ni otros
+instrumentos de aplazamiento** (`2068-G3`).
+
+**Ejecución, no ambición:** IDC mide que **sólo el 9 %** de las organizaciones EMEA ha logrado
+resultados de negocio medibles en la mayoría de sus proyectos de IA en dos años, y sitúa el cuello de
+botella en la **capacidad de ejecutar**, no en la ambición. Un análisis en contra sostiene que **no es
+la regulación** lo que frena la adopción europea, sino la **escasez de competencias** (OCDE, pymes), y
+**Dinamarca** ya supera la media empresarial de EE. UU. Ejemplos nombrados: **HSBC con Mistral AI**
+(propiedad íntegra del dato) y **Siemens** operando en **11 emplazamientos** con datos en entornos
+soberanos.
 
 #### 📌 Pase 67, 2026-12-23 — **🥇🥇🥇 EL TEXTO PRIMARIO, LEÍDO POR BYTES 33 PASES DESPUÉS DE QUE `eur-lex` SE APAGARA: el AI Act define al agente como ADAPTATIVO en el art. 3 (1) y le congela el ámbito en un DOCUMENTO DEL PROVEEDOR en el art. 3 (12) — la contradicción está DENTRO DEL MISMO ARTÍCULO**
 
@@ -4431,6 +4513,44 @@ revisión legal con la cita exacta** (`G56-1`), nunca como dictamen.
 
 ### APAC
 
+#### 📌 Pase 68, 2026-12-24 — **la región que MÁS adopta es la que menos obliga a mirar, y su gobierno de IA pasa de «opcional» a «obligatorio» por vía de ANALISTA, no de norma — la adopción llega de abajo (consumidor) y la supervisión no llega**
+
+La Puerta 41 dejó aquí el único regulador que mira el caso de frente y publica que **puede no haber
+titular** (IMDA, *discussion paper* 20-05-2026, `2066-G2`: URL localizada, host no resuelve, **noveno
+pase**). La Puerta 42 pregunta por el deber de mirar y la región devuelve **una asimetría que ninguna
+otra tiene**.
+
+🥇 **Lidera en adopción y no en obligación.** Forrester sitúa a **Singapur, Australia, Nueva Zelanda y
+Corea del Sur por delante de la mayoría de países de Norteamérica y Europa** en adopción empresarial;
+BCG la coloca **segunda tras Norteamérica** en IA generativa. **Y el deber de detectar el fallo
+conforme no existe en instrumento vinculante en ninguna de las cuatro.**
+
+🔑 **El mecanismo que lo hace peor que un vacío, y es específico de esta región: la adopción es
+ASCENDENTE.** Microsoft describe una difusión *«bottom-up»*, **liderada por consumidores**, que genera
+**«shadow AI»**. ⇒ **El art. 26 (2) europeo funciona porque hay un desplegador identificable que
+designa a una persona. Aquí el agente entra por el empleado, no por el despliegue, así que no hay a
+quién designar.** No es que falte la norma: **falta el sujeto al que la norma se agarraría.** Un
+informe de la región añade que la supervisión sigue siendo **débil** pese al liderazgo en adopción.
+
+**Lo que sí se mueve, y por vía blanda:** IDC registra que el gobierno unificado de IA pasa **de
+opcional a obligatorio** — pero es **lectura de analista, no instrumento**. La **ASEAN Guide on AI
+Governance and Ethics** sigue en fase temprana y se concentra en **identificar riesgos comunes** de IA
+generativa, no en imponer deberes. KPMG sitúa a la mayoría de las empresas ASPAC **en la parte
+temprana** de su recorrido.
+
+| País | Instrumento sobre el deber de detectar | Estado |
+| --- | --- | --- |
+| **Singapur** | IMDA, *discussion paper* | ⚪ **no vinculante**; parte el caso en dos y admite que puede no haber titular |
+| **Australia / NZ / Corea** | ninguno localizado | 🔴 líderes en adopción, **sin deber correlativo** |
+| **ASEAN** | *Guide on AI Governance and Ethics* | ⚪ **voluntaria y temprana** |
+| **China** | 🔴 **octavo pase sin lengua original** (`2068-G7`) | «AI Plus» sólo por reseña |
+| **Corea** | 🔴 **séptimo pase sin lengua original** (`2068-G8`) | — |
+
+⚠️ **Y una restricción estructural que choca con la arquitectura del art. 26:** una fuente señala que
+construir sistemas que **asumen libre circulación global de datos** entra en conflicto con la
+regulación de la región. **Un registro de suspensión centralizado para un cliente multi-país de APAC
+es, por diseño, un problema de soberanía del dato antes que de cumplimiento de IA.**
+
 #### 📌 Pase 67, 2026-12-23 — **🔴 EL ÚNICO REGULADOR QUE MIRA LA PUERTA 41 DE FRENTE USA «IMPREVISIBLE» COMO CRITERIO DECISIVO Y NO LO DEFINE — y el PDF primario tiene URL conocida y host que no resuelve: el hueco `2066-G2` pasa de «no sé dónde está» a «sé exactamente dónde está y no llego»**
 
 **La IMDA de Singapur publicó el *Discussion Paper: Legal Responsibility for AI Agents* el
@@ -6549,6 +6669,51 @@ ARQUITECTURA, no cumplimiento**: el mismo registro de afirmaciones de la `Receta
 tenga el esquema montado antes de que termine el aplazamiento llega con producto, no con promesa.**
 
 ### LATAM
+
+#### 📌 Pase 68, 2026-12-24 — **🥇🥇🥇 LA INVERSIÓN DEL PASE Y NADIE LA HABÍA PUESTO JUNTA: la región MÁS DURA en imputar el daño es la MÁS BLANDA en obligar a mirar — y su proyecto de ley hace la supervisión humana DEROGABLE, cosa que ninguna otra región permite**
+
+La Puerta 41 cerró con que LATAM es **la única familia dogmática que imputa sin test de
+previsibilidad**: el hecho del dependiente alcanza al principal sin necesidad de desviación. Era la
+región más dura con el daño. **La Puerta 42 la mira por el otro lado y sale al revés.**
+
+🥇 **El hallazgo, y es una cláusula de escape que no existe en EMEA.** El **PL 2338/2023** brasileño
+—aprobado en el Senado, con urgencia aprobada en la Cámara al **16-12-2026** y pendiente de plenario—
+exige, según comentario de su art. 17, supervisión humana **«ou, se impossível ou desproporcional,
+medidas alternativas eficazes»**.
+
+| | **AI Act art. 26 (2)** | **Brasil, PL 2338 art. 17** |
+| --- | --- | --- |
+| Supervisión humana | **obligatoria** | **obligatoria… o sustituible** |
+| Sujeto | **persona física** nombrada, con competencia, formación **y autoridad** | no especifica persona |
+| ¿Se puede sustituir por otra medida? | ❌ **no** | ✅ **sí: «medidas alternativas eficazes»** |
+| ¿Está en vigor? | ✅ sí | ❌ **proyecto** |
+
+🔑 **La consecuencia práctica, y es la que se lleva a una conversación comercial:** en EMEA el deber de
+mirar es **indelegable y personal**; en el borrador brasileño es **una opción con alternativa
+admitida**, y quien decide si la supervisión es *«impossível ou desproporcional»* es **el propio
+obligado**. ⇒ **La región que no necesita previsibilidad para imputar el daño es la que deja elegir si
+se vigila.** Las dos cosas apuntan al mismo cliente: **expuesto por el daño, no obligado a detectarlo**
+— que es exactamente el perfil al que un registro de suspensión se le vende como **reducción de
+exposición**, no como cumplimiento.
+
+**`P6` ACERTADA con control positivo: CERO instrumentos en vigor** sobre el deber de detectar en toda
+la región. 🟢 **El canal está vivo** —se localizaron el art. 17 del PL 2338, la **Ley 31814 de Perú**
+con su **Reglamento (09-sep-2025)** y la firma por **Uruguay** del Convenio Marco del Consejo de
+Europa (primer país de LATAM)—, así que **la ausencia está medida, no es un canal caído**. Baker
+McKenzie: **ningún país latinoamericano tiene hoy un régimen de IA plenamente maduro y armonizado**.
+
+**Y el dato que explica por qué esto importa ahora:** RSM mide que **más de dos tercios** de los
+adoptantes planean **escalar en 12 meses** y que **menos de 1 de cada 5** organizaciones declara tener
+**marcos formales de gobierno de IA**. ⇒ 🔑 **La brecha entre escalar y gobernar es más ancha aquí que
+en ninguna otra región, y se va a ensanchar durante el año que viene por construcción.** Contexto:
+LATAM fue el **1,12 %** del gasto mundial en IA en 2025 (Thomson Reuters), con una ganancia potencial
+de productividad del **1,9-2,3 % anual** (WEF/McKinsey), y el BID encuentra **de las tasas de adopción
+más altas** entre startups **pese al capital limitado**.
+
+⚠️ **Reservas:** el art. 17 del PL 2338 **se conoce por comentario, no por el texto del proyecto**
+(`2068-G4`) — y las fuentes consultadas **no coinciden** entre «supervisión humana o medidas
+alternativas» y «supervisión humana constante». **México, noveno pase sin fuente primaria.**
+Argentina, Colombia, Chile, Perú y Ecuador **sin texto primario leído** en este pase.
 
 #### 📌 Pase 67, 2026-12-23 — **🥇 LA REGIÓN APORTA EL ÚNICO NOMBRE JURÍDICO QUE EL PLANO NECESITABA Y NINGUNA OTRA TIENE: «responsabilidad por el HECHO DEL AGENTE» — y Chile tiene un proyecto que lo nombra, lo deja sin resolver Y LO DICE**
 
@@ -10854,3 +11019,141 @@ y línea de título; **CycloneDX 1.6** (262.666 B, `18f57f748259`, **hash reprod
 `allowed_tools`, `scope`, `in:path`); `repos/{owner}/{repo}` **403**; `curl -sI` contra `github.com`
 **403, 8.º pase**; `raw.githubusercontent.com` **200**; **`www.imda.gov.sg` y `arxiv.org` NO RESUELVEN**
 (8.º pase con política de red que sólo sirve `github.com`).
+## 📊 Pase 68 (Puerta 42) — resumen por región, huecos y nominaciones
+
+> ✅ **Convención MEDIDA al abrir, no heredada (sexta vez que se paga esta deuda, y esta vez la de al
+> lado era la OPUESTA).** `agents/top.md`, `agents/trending.md`, `repos/foundations.md`,
+> `repos/trending.md` y `verticals/solutions.md` **ANTEPONEN**; `intel/market.md` **antepone un
+> `#### 📌 Pase` bajo cada `### REGIÓN` y añade este resumen al final**; `intel/trends.md` y
+> `compose/patterns.md` **AÑADEN al final** con serie ascendente (**`54`→`55`, `56`**;
+> **`Receta 204`→`205`, `206`, `207`**). 🔴 **`energy`, que cerró el pase anterior, declara que sus
+> OCHO ficheros ANTEPONEN. Aquí sólo cinco lo hacen.** Copiar la convención de al lado habría metido
+> tres bloques por la cabeza de ficheros que crecen por la cola. **`enterprise` tiene CUATRO regiones
+> canónicas, NO cinco: no hay `### Global`.**
+>
+> 🕐 **Medición y publicación son del mismo día, 2026-12-24.** Sobre sellado **17:35:35Z**, antes de la
+> primera búsqueda; cierre y commit, el mismo día.
+
+### La Puerta 42, colocada: el deber de mirar existe en UNA de las cuatro regiones
+
+| Región | ¿Deber de detectar el fallo conforme? | Sujeto | Reloj | Remedio | Efecto de haber mirado |
+| --- | --- | --- | --- | --- | --- |
+| **EMEA** | ✅ **SÍ — art. 26 (5), nombra el uso conforme verbatim** | **desplegador**, vía **persona física** (§ 2) | 🔵 **«without undue delay»** · logs **≥ 6 meses** | 🥇 **suspender el uso** | cumple |
+| **North America** | ❌ ninguno localizado | — | — | — | 🔴 **puede AGRAVAR**: el conocimiento imputado destruye la defensa de *scope* |
+| **APAC** | ❌ ninguno vinculante | 🔴 **no hay sujeto**: la adopción es *bottom-up*, del consumidor | — | — | neutro |
+| **LATAM** | ❌ ninguno en vigor | 🥇 **derogable en el borrador BR**: *«medidas alternativas eficazes»* | — | — | neutro |
+
+🥇🥇🥇 **EL HALLAZGO DEL PASE, Y REFUTA MI PROPIO SOBRE: el art. 26 (5) nombra el caso conforme con sus
+palabras.** La Puerta 41 concluyó que faltaba **categoría** para *«hizo lo que se le dijo y eso fue el
+daño»*. **Faltaba en el art. 3. Dos capítulos más adelante está escrito** — y lo que está escrito es un
+**deber de conducta sin deber de resultado correlativo**: el desplegador que detecta y suspende cumple,
+y la pérdida sigue cayendo donde cayó. ⇒ **No son dos lagunas: son dos planos del mismo artículo, y
+sólo uno está legislado** (`55`).
+
+🥇🥇 **LA INVERSIÓN REGIONAL QUE NADIE HABÍA PUESTO JUNTA:** LATAM es la región **más dura en imputar**
+(Puerta 41: imputa sin test de previsibilidad) y la **más blanda en obligar a mirar** (supervisión
+**sustituible** por decisión del propio obligado). **North America es su espejo exacto por el otro
+lado:** no obliga a mirar **y además penaliza haberlo hecho**. 🔑 **Esto rompe la hipótesis implícita de
+siete pases de que las regiones forman una escala de madurez. No la forman: el deber de detectar y el
+deber de responder se distribuyen de forma INDEPENDIENTE, y hay regiones con uno, con el otro, y con
+ninguno.**
+
+🥇 **Y el mismo entregable cambia de argumento por región, que es lo que esta KB existe para decir:**
+en **EMEA** el registro de suspensión es **cumplimiento**; en **North America** es **riesgo operativo**
+y el argumento de cumplimiento **juega en contra**; en **LATAM** es **reducción de exposición**; en
+**APAC** es, antes que nada, **un problema de soberanía del dato**.
+
+### 🔴 Huecos de este pase, nombrados (un hueco declarado es información; el silencio parece cobertura)
+
+- **`2068-G1` — EL RECITAL 41 NO SE HA LEÍDO.** Que la plantilla del art. 72 (3) sea **voluntaria** es
+  afirmación **secundaria**: el espejo `lexifina` trae **articulado, no recitales**.
+- **`2068-G2` — TEXAS, CALIFORNIA Y COLORADO POR COMENTARIO.** Ninguna de las tres leyes estatales se
+  ha leído, y **no se ha verificado que ninguna imponga un deber de DETECTAR** (frente a divulgar o
+  evaluar). Es el hueco más rentable del pase.
+- **`2068-G3` — LA FECHA DE APLICACIÓN SE RESOLVIÓ POR AUSENCIA, NO POR PRESENCIA.** El art. 113 no se
+  modifica y no hay ninguna fecha de dic-2027 en el articulado de la enmienda; **pero no se han leído
+  recitales ni otros instrumentos de aplazamiento.**
+- **`2068-G4` — EL ART. 17 DEL PL 2338 VIENE DE COMENTARIO**, y las fuentes **se contradicen** entre
+  «supervisión humana o medidas alternativas» y «supervisión humana constante».
+- **`2068-G5` — LOS 36 ACIERTOS DE RETENCIÓN SON RECUENTOS, NO LECTURAS.** Ningún fichero de las nueve
+  plataformas se abrió para confirmar que `retention` sea del log y no de otra cosa.
+- **`2068-G6` — `microsoft/agent-framework` DEVUELVE 486 ★** con ese slug exacto y no se ha investigado
+  si es el repo que el nombre sugiere. **La cifra se publica cruda.**
+- **`2068-G7` — CHINA, OCTAVO PASE** sin lengua original. **`2068-G8` — COREA, SÉPTIMO.**
+- **`2068-G9` — MÉXICO, NOVENO PASE SIN FUENTE PRIMARIA.** Argentina, Colombia, Chile, Perú y Ecuador
+  sin texto primario en este pase.
+- **Heredados y abiertos:** `2066-G2` (PDF de la IMDA, **noveno pase**, host no resuelve); `2066-G6`
+  (la muestra sigue elegida a mano); **`G66-7` de la flota — deuda de EJECUCIÓN, 29.º pase: nada
+  desplegado ni probado, todo catalogado por bytes y metadatos.**
+- 🟢 **CERRADOS este pase:** **`2067-G5`** (texto del Omnibus **leído por bytes**) y **`2067-G2`** (la
+  escalera de `energy` **ejecutada, no propuesta**). **`2067-G10` RESUELTO con control positivo:** el
+  `0` de `autogen` es **des-indexación**, demostrado porque un repo que leí por bytes devuelve `0` en
+  `search/code` sobre un token que contiene con seguridad.
+
+### 🎯 Marcador del sobre sellado — `compose/predictions_pase68.md`
+
+**6.457 B, `sha256_12 72a5a675842c`, sellado 2026-12-24T17:35:35Z ANTES de la primera búsqueda**
+(commit `a06c3c8`), **re-verificado al cierre por `cmp` contra copia guardada fuera del repo:
+IDÉNTICO.** **7 ACERTADAS · 2 PARTIDAS · 3 REFUTADAS LIMPIAS.** Detalle fila a fila en
+`agents/trending.md`.
+
+🥇🥇🥇 **LECTURA HONESTA, Y POR FIN NO ES UN SOBRE FÁCIL: las tres refutadas son las tres que
+enseñaron algo**, y una de ellas (`P2`) **encontró un defecto que afecta a TODOS los hashes publicados
+por esta KB**. Ocho pases seguidos cerré diciendo que el rendimiento estaba donde el sobre se
+equivocaba; **éste es el primero en que el sobre se equivocó en las filas caras y acertó en las
+baratas**, que es como debe ser.
+
+🥇🥇 **`P11` ACERTADA — y con eso la nominación nº 1 del pase 67 queda CONFIRMADA en su primer
+uso: la reproducción sustituye al control positivo.** Dos filas de reproducción, **un veredicto
+corregido a la primera**; tres controles positivos, **cero filas rescatadas, tercer pase seguido**.
+🔑 **Pero el mismo pase encontró el límite de su propia regla, y hay que decirlo en la misma frase:**
+`maximhq/bifrost` no tiene `\n` final, así que **reproduce idéntico en las dos convenciones**. Una
+fila que reproduce **no prueba que la convención sea correcta: sólo que ese fichero no distingue.**
+**Con otra muestra, la regla da verde y el defecto sigue ahí** ⇒ **toda puerta de reproducción debe
+incluir una fila SIN salto de línea final como control.**
+
+### 🎯 Nominaciones para el pase 69 de `enterprise`
+
+1. 🥇🥇🥇 **PUERTA 43 — ¿QUIÉN TIENE EL DEBER DE *ACTUAR* SOBRE LO DETECTADO, CUANDO EL QUE DETECTA NO
+   PUEDE ARREGLARLO?** El art. 26 (5) obliga al desplegador a **suspender** y a **avisar al
+   proveedor**. **Pero no obliga al proveedor a hacer nada con ese aviso en el propio artículo.** El
+   eje natural es el **art. 20** (acción correctiva del proveedor) frente al **art. 73** (incidentes
+   graves). **Falsable:** ¿hay PLAZO para que el proveedor responda a un aviso del art. 26 (5), o el
+   desplegador se queda suspendido indefinidamente? **Es la continuación exacta de esta puerta y la
+   pregunta que un cliente hará primero.**
+2. 🥇🥇🥇 **FLOTA — RE-PUBLICAR LOS HASHES CON SU CONVENCIÓN, EN LAS DOCE INDUSTRIAS (`68-L1`).** No es
+   hipótesis: está probado con cuatro filas y un control. **Ningún `sha256_12` de esta flota se puede
+   re-verificar con `sha256sum <fichero>`, y la mezcla de dos convenciones bajo una etiqueta hace
+   INDECIDIBLE si un desacuerdo es deriva.** Mínimo: declarar el canal y el idioma de medición en la
+   cabecera de cada tabla de licencias.
+3. 🥇🥇 **FLOTA — LA ESCALERA DE LICENCIAS NO SE APLICA A NADIE HASTA QUE LLEVE EL ANCLA (`P4`
+   ejecutada).** Sin anclar al título devuelve **`AGPL` sobre GPL-3.0** (línea 552, § 13). La
+   nominación nº 1 de `energy` sigue **SUSPENDIDA**. Código listo y probado en
+   `compose/code/p68-deber-de-mirar/p4_ladder_anchored_vs_unanchored.sh`.
+4. 🥇🥇 **AMPLIAR EL FILTRO DE PORTADOR DE FICHEROS A DIRECTORIOS (`68-L3`).** La nominación nº 4 del
+   pase 67 se queda corta: en un solo pase la contaminación llegó por **`.agents/skills/`** (dos
+   repos) y **`.github/scripts/`**. ⇒ **Excluir `.github/`, `.agents/` y `.claude/` como clase, en las
+   doce industrias.**
+5. 🥇 **RETIRAR EL UMBRAL DE RECUENTO DE RUIDO Y SUSTITUIRLO POR LA PRUEBA DE TÉRMINO ORDINARIO
+   (`68-L2`).** Cuarto pase consecutivo roto, ahora con los cinco tokens de norma entre 12.256 y
+   321.536. **Nuevo criterio falsable: un token sirve si la norma lo acuñó, no lo heredó de un régimen
+   anterior, y no es inglés llano.** Probarlo contra un término que cumpla las tres.
+6. 🥇 **CERRAR `2068-G2` (TEXAS / CALIFORNIA / COLORADO).** Es el hueco más rentable: si alguna de las
+   tres impone un deber de **detectar** —y no sólo de divulgar— **la fila de North America de esta
+   tabla cambia de signo** y con ella el argumento de venta de toda la región.
+7. **BUSCAR EL ESPEJO ANTES DE RENDIRSE CON UN HOST — CONFIRMADO POR TERCERA INDUSTRIA.** `eur-lex`
+   lleva 34 pases apagado y el **Reglamento (UE) 2026/1744 estaba dentro de un repositorio**, con
+   CELEX y fecha de vigor. `energy` lo vivió con `manfredjr/legal-br`; el pase 67 con
+   `mcekikj/eu-ai-act-knowledge-graph`; éste con **`lexifina/european-union-law`**. 🔑 **Tres
+   industrias, mismo mecanismo: se busca con el NÚMERO de la norma, no con su nombre.**
+
+⛔ **MEDIDO Y NO VIRGEN (no re-gastar un pase):** las **4 consultas globales** (57.ª medición; rompieron
+el techo con **`openclaw`**); las **4 legs regionales**; el censo **`#449`-`#456`** con `total_count`,
+ruta del primer acierto y **control negativo**; **art. 26 (10.209 B, `46323d6479cf`) y art. 72
+(3.839 B, `5021d188d1da`)** leídos íntegros; **`art-001.md` del Omnibus (50.503 B, `39cbbe830a42`)** y
+su **art. 4** (277 B); el **índice tipado de obligaciones** del vault (43 nodos: 14 desplegador, 27
+proveedor, 1 importador, 1 distribuidor); las **sondas de suspensión** en 8 marcos; **`retencion.tsv`**
+(9 plataformas × 4 tokens); **4 licencias por bytes** con las dos convenciones; la **puerta de slug**
+sobre **17 slugs (17/17 `CURRENT`)**; `curl -sI` **no se usó como verificador de nada** (403 para todo,
+noveno pase); **`aemc.gov.au`, `eur-lex`, `imda.gov.sg` y `arxiv.org` NO RESUELVEN**; sólo responden
+`github.com` y `raw.githubusercontent.com`.

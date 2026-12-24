@@ -1,0 +1,11 @@
+repo	stars	license	branch	archived	pushed
+crewAIInc/crewAI	62222	MIT	main	false	2026-12-24T16:31:10Z
+microsoft/agent-framework	486	MIT	main	false	2026-12-24T14:41:26Z
+openai/openai-agents-python	31533	MIT	main	false	2026-12-24T13:08:55Z
+pydantic/pydantic-ai	21910	MIT	main	false	2026-12-24T17:47:59Z
+modelcontextprotocol/python-sdk	25240	MIT	main	false	2026-12-23T10:42:02Z
+langchain-ai/langgraph	46746	MIT	main	false	2026-12-22T18:54:43Z
+microsoft/autogen	62038	CC-BY-4.0	main	true	2026-11-12T10:19:36Z
+openclaw/openclaw	396729	MIT	main	false	2026-12-24T17:47:53Z
+GetBusbar/busbar	258	Apache-2.0	main	false	2026-12-24T17:03:25Z
+maximhq/bifrost	10655	Apache-2.0	dev	false	2026-12-24T17:43:04Z

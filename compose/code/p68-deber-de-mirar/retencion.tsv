@@ -1,0 +1,10 @@
+repo	audit_log	retention	retention_days	six_months
+hcengineering/platform	3	1	0	5
+frappe/erpnext	1	16	0	0
+odoo/odoo	2	181	2	0
+apache/ofbiz-framework	10	21	0	2
+nocobase/nocobase	37	226	16	0
+twentyhq/twenty	42	220	0	0
+krayin/laravel-crm	0	2	0	1
+espocrm/espocrm	27	1	0	0
+Dolibarr/dolibarr	0	71	2	0

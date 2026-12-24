@@ -1,0 +1,5 @@
+repo	api_spdx	branch	path	bytes_file	sha12_file	bytes_stripped	sha12_stripped	title_line	family	cell
+openclaw/openclaw	MIT	main	LICENSE	1076	9efd316ecf1c	1075	5400b7526290	L1: MIT License	MIT	AGREE
+GetBusbar/busbar	Apache-2.0	main	LICENSE	11358	cfc7749b96f6	11357	58d1e17ffe51	L2: Apache License	Apache	AGREE
+maximhq/bifrost	Apache-2.0	dev	LICENSE	11308	9108c6efb701	11308	9108c6efb701	L1: Apache License	Apache	AGREE
+hcengineering/platform	EPL-2.0	develop	LICENSE	14197	8c349f80764d	14196	209fe24bf556	L1: Eclipse Public License - v 2.0	EPL	AGREE

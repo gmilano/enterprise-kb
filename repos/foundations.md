@@ -6,6 +6,85 @@ updated: 2026-12-24
 
 # 🏗️ Repos fundacionales — Enterprise
 
+> ## 🔄 Pase 68, 2026-12-24 — **🔴 LA REGLA DE REPRODUCCIÓN MORDIÓ A LA PRIMERA Y LO QUE CAZÓ NO FUE EL MUNDO, FUE MI INSTRUMENTO: ningún `sha256_12` publicado por esta KB se puede re-verificar con `sha256sum <fichero>`, porque `$(curl …)` se come el salto de línea final — y NO es uniforme, así que un desacuerdo de hash NO se puede leer como deriva**
+>
+> El pase 67 nominó en primer lugar **sustituir el control positivo por la REPRODUCCIÓN** (nueve
+> controles positivos, cero filas rescatadas; una fila de reproducción, un veredicto corregido). Este
+> sobre metió **dos** filas de reproducción obligatorias. **Mordieron la primera vez que se usaron.**
+>
+> 🥇🥇🥇 **`P2` REFUTADA COMO ESTABA ESCRITA, Y LA CAUSA ES MEJOR QUE LA PREDICCIÓN.** Sellé que
+> `frappe/erpnext` `license.txt` reproduciría **35.148 B / `8b1ba204bb69`**. Devolvió **35.149 B /
+> `3972dc9744f6`**. **Un byte.** Antes de publicar una discrepancia había que decidir **qué cambió: el
+> fichero o la forma de medirlo.** Fue la forma de medirlo:
+>
+> ```
+> body=$(curl -s "$url")            # <-- la sustitución de órdenes ELIMINA los \n finales
+> n=$(printf "%s" "$body" | wc -c)  # <-- por eso el recuento es del contenido SIN el \n
+> ```
+>
+> **La prueba, con el control que demuestra que el defecto NO es uniforme** (`p2_reproduccion_dos_convenciones.sh`, corre sin clonar nada):
+>
+> | Artefacto | Fichero tal y como lo sirve el canal | Mismo contenido, `$(…)`-recortado | Lo que publicó el pase 66/67 | Convención usada |
+> | --- | --- | --- | --- | --- |
+> | `frappe/erpnext` `license.txt` @`develop` | 35.149 B · `3972dc9744f6` | **35.148 B · `8b1ba204bb69`** | 35.148 · `8b1ba204bb69` | 🔴 **RECORTADA** |
+> | `hcengineering/platform` `LICENSE` @`develop` | 14.197 B · `8c349f80764d` | **14.196 B · `209fe24bf556`** | 14.196 · `209fe24bf556` | 🔴 **RECORTADA** |
+> | **CycloneDX 1.6** `bom-1.6.schema.json` | **262.666 B · `18f57f748259`** | 262.665 B · `971d4eeed501` | 262.666 · `18f57f748259` | 🔵 **FICHERO ENTERO** |
+> | `maximhq/bifrost` `LICENSE` @`dev` | 11.308 B · `9108c6efb701` | 11.308 B · `9108c6efb701` | — | ⚪ **sin `\n` final: idénticas** |
+>
+> 🔑 **`68-L1`: la KB publica DOS convenciones de hash incompatibles bajo UNA SOLA etiqueta
+> (`sha256_12`), y la tabla no dice cuál.** Eso es peor que tenerlas todas mal: **convierte la
+> reproducción en indecidible**, porque un desacuerdo puede ser deriva del fichero **o** el idioma del
+> script, y no hay forma de distinguirlo desde lo publicado. 🥇 **Y la cuarta fila es el control que
+> cierra el argumento:** `bifrost` no tiene `\n` final, así que **ahí las dos convenciones coinciden**
+> — una fila que reproduce no prueba que la convención sea la correcta, sólo que ese fichero no
+> distingue. **Remedio adoptado desde este pase: se publican los bytes y el hash DEL FICHERO tal y
+> como lo sirve el canal, y se dice el canal.**
+>
+> 🥇🥇 **`P3` ACERTADA, tercera medición consecutiva:** el esquema **CycloneDX 1.6** reproduce
+> **262.666 B · `18f57f748259`** exactamente (JSON válido, 9 claves raíz). **Es la fila que prueba que
+> el canal de bytes está vivo** y que el problema del `P2` no era la red.
+>
+> ### 🥇🥇🥇 `P4` ACERTADA — y con eso queda SUSPENDIDA la nominación nº 1 de `energy` para las doce industrias
+>
+> El pase 67 dejó el test propuesto y sin ejecutar (`2067-G2`). **Ejecutado** (`p4_ladder_anchored_vs_unanchored.sh`, una línea, sin red):
+>
+> | Fichero | Verdad (API ↔ bytes) | Escalera **SIN anclar** (orden solo) | Escalera **ANCLADA al título** |
+> | --- | --- | --- | --- |
+> | `frappe/erpnext` `license.txt`, 674 líneas | **GPL-3.0** | 🔴 **`AGPL`** | ✅ **`GPL`** |
+>
+> **Por qué, con número de línea:** el § 13 de la propia GPL-3.0 dice en la **línea 552**
+> *«13. Use with the GNU Affero General Public License»*. Una escalera que busca el token **en
+> cualquier parte del fichero** encuentra `Affero` antes de llegar al título y **declara AGPL a todo
+> GPL-3.0 y a todo LGPL-3.0** (la LGPL-3.0 incorpora el texto íntegro de la GPL-3.0). ⇒ ⛔ **La
+> nominación nº 1 de `energy` —re-auditar las licencias de las doce industrias con su escalera— queda
+> SUSPENDIDA hasta que la escalera lleve el ancla.** No es una objeción teórica: es el resultado de
+> correrla, y el coste de no correrla habría sido **publicar AGPL sobre dos ERPs que son GPL y uno que
+> es LGPL**.
+>
+> ### Repos fundacionales verificados hoy — licencia por BYTES, escalera ANCLADA, dos convenciones declaradas
+>
+> | Repo | API | Bytes (fichero) | `sha256_12` (fichero) | Línea de título | Familia | Celda |
+> | --- | --- | ---: | --- | --- | --- | --- |
+> | [`openclaw/openclaw`](https://github.com/openclaw/openclaw) | `MIT` | 1.076 | `9efd316ecf1c` | **L1** `MIT License` | MIT | ✅ AGREE |
+> | [`GetBusbar/busbar`](https://github.com/GetBusbar/busbar) | `Apache-2.0` | 11.358 | `cfc7749b96f6` | **L2** `Apache License` | Apache | ✅ AGREE |
+> | [`maximhq/bifrost`](https://github.com/maximhq/bifrost) | `Apache-2.0` | 11.308 | `9108c6efb701` | **L1** `Apache License` | Apache | ✅ AGREE |
+> | [`hcengineering/platform`](https://github.com/hcengineering/platform) | `EPL-2.0` | 14.197 | `8c349f80764d` | **L1** `Eclipse Public License - v 2.0` | EPL | ✅ AGREE |
+> | [`mcekikj/eu-ai-act-knowledge-graph`](https://github.com/mcekikj/eu-ai-act-knowledge-graph) | — | art. 26: 10.209 · art. 72: 3.839 | `46323d6479cf` · `5021d188d1da` | *(espejo del articulado)* | MIT con exclusión de ámbito | 📌 fuente del pase |
+> | [`lexifina/european-union-law`](https://github.com/lexifina/european-union-law) | — | `art-001.md` 50.503 | `39cbbe830a42` | *(espejo del BOE europeo)* | *(no leída)* | 🥇 **espejo NUEVO, cierra `2067-G5`** |
+>
+> 🔴 **Y la segunda fuente secundaria que se equivoca de licencia en dos pases seguidos, mismo
+> mecanismo:** la consulta global de hoy publica *«Huly Platform is described as fully open-source
+> under the Apache License 2.0»*. **Es falso: `hcengineering/platform` es `EPL-2.0`**, por API **y**
+> por bytes (L1 = `Eclipse Public License - v 2.0`), y así lo publicó ya el pase 67 (reproduce
+> exactamente en la convención recortada). El pase 67 cazó *«NocoBase AGPL-3.0»*; este caza *«Huly
+> Apache-2.0»*. ⇒ **No fue un error aislado del agregador: es su modo normal de fallo, y el remedio
+> es el mismo — leer el `LICENSE` por bytes, en la rama por defecto correcta.**
+>
+> ⛔ **`microsoft/autogen`: 62.038 ★, ARCHIVADO, y la API declara `CC-BY-4.0`** — una licencia de
+> **contenido** sobre un repositorio de **código**. Para Globant es un **no** de arquitectura, no de
+> preferencia: una CC-BY no concede patentes ni resuelve la distribución de binarios. **Es el repo
+> más estrellado del censo que no se puede usar como base.**
+>
 > ## 🔄 Pase 67, 2026-12-23 — **🔴 LA ESCALERA «CONSCIENTE DE FAMILIA» QUE LA FLOTA IBA A APLICAR A LAS DOCE INDUSTRIAS ESTÁ ROTA, Y LO ESTÁ EN LA DIRECCIÓN QUE MATA UN ENCARGO: sin anclar al TÍTULO declara AGPL a todo GPL-3.0 y a todo LGPL-3.0, porque cada texto GNU CITA A SUS HERMANOS**
 >
 > 🥇 **`P5` ACERTADA, 9 de 9 — pero sólo DESPUÉS de encontrar un defecto del 44 % en mi propio

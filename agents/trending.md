@@ -8,7 +8,81 @@ updated: 2026-12-24
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-23 — sexagesimoséptimo pase (latest) — **Puerta 41: ¿quién responde cuando el agente actúa DENTRO del ámbito que se le dio? — LA INDUSTRIA CONSTRUYÓ LA PUERTA Y SE SALTÓ LA CONCESIÓN: ~7 de 7 marcos tienen PORTÓN DE APROBACIÓN y 1 de 7 tiene MÓDULO DE PERMISOS**
+## 2026-12-24 — sexagesimoctavo pase (latest) — **Puerta 42: ¿quién tiene el deber de DETECTAR el fallo conforme? — EXISTE, ES DEL DESPLEGADOR, Y SU REMEDIO ES SUSPENDER: `0 de 8` marcos implementan una suspensión de runtime, tras `7 de 7` en trazas (pase 66) y `1 de 7` en concesión (pase 67)**
+
+> **El arco de tres pases sobre una sola obligación, y la capa que falta es la de mayor consecuencia
+> jurídica.** El pase 66 midió **qué se hizo** (trazas: 7/7). El pase 67 midió **qué se autorizó**
+> (concesión: 1/7). Este mide **qué se detiene** — y el art. 26 (5) del AI Act, leído hoy por bytes,
+> es el único deber del Reglamento cuyo cumplimiento **exige apagar algo**.
+
+### 🥇🥇🥇 El hallazgo del pase: el texto nombra el caso conforme, y lo nombra con sus palabras
+
+| Artículo | `duty_bearers` (dato) | ¿Nombra el uso CONFORME? | Reloj propio | Remedio |
+| --- | --- | --- | --- | --- |
+| **26 (5)** · desplegador | `["Deployer"]` | ✅ **sí: *«in accordance with the instructions»*** | 🔵 **«without undue delay»** | 🥇 **suspender el uso** |
+| **26 (2)** · desplegador | `["Deployer"]` | — | — | **persona física** con *«competence, training and authority»* |
+| **26 (6)** · desplegador | `["Deployer"]` | — | 🔵 **logs ≥ 6 meses** | conservación |
+| **72 (1)** · proveedor | `["Provider"]` | ❌ no | 🔴 **ninguno**: *«actively and systematically»* | ninguno en el artículo |
+
+**Fuente por bytes**, no por comentario: art. 26 = **10.209 B / `sha256_12 46323d6479cf`**, art. 72 =
+**3.839 B / `5021d188d1da`**, espejo tipado [`mcekikj/eu-ai-act-knowledge-graph`](https://github.com/mcekikj/eu-ai-act-knowledge-graph)
+con `source: "OJ L, 2024/1689, 12.7.2024"` y `status: "authoritative-text"` declarados por el propio
+fichero. **34.º pase con `eur-lex` apagado.**
+
+### 🔴 La suspensión en el código: cero, y los aciertos caen siempre en el mismo sitio
+
+| Marco | `kill switch` | `circuit breaker` | Dónde caen realmente | ¿Primitiva? |
+| --- | ---: | ---: | --- | --- |
+| `crewAIInc/crewAI` | **0** | **0** | — | ❌ |
+| `microsoft/agent-framework` | **0** | **0** | — | ❌ |
+| `openai/openai-agents-python` | **0** | **0** | — | ❌ |
+| `pydantic/pydantic-ai` | 2 | 3 | `.agents/skills/…`, un test, `docs/retries.md`, `model-fallback.md` | ❌ reintento de modelo |
+| `modelcontextprotocol/python-sdk` | 3 | **0** | los 3 en `.github/scripts/pr_intake_gate*` | ❌ CI del repo |
+| `langchain-ai/langgraph` | **0** | 1 | `checkpoint/serde/jsonplus.py` | ❌ homónimo |
+| `microsoft/autogen` | 0 | 0 | **archivado + des-indexado** | ⚪ no medible |
+| **`openclaw/openclaw`** (396.729 ★) | 10 | 8 | tests, `CHANGELOG/`, `docs/releases/`, `.agents/skills/openclaw-ci-limits/` | ❌ lo más cercano es `gateway/node-command-policy` = **concesión** |
+
+🥇 **`P7` REFUTADA, y por el lado bueno: apareció un TERCER repo on-function**, rompiendo el techo de
+≤ 2 que sellé sobre una base de 55 pases a cero. **OpenClaw** (**MIT** por bytes, `LICENSE` 1.076 B,
+`9efd316ecf1c`) entra con **396.729 ★** y con SSO, RBAC y registro de auditoría — **y aun así sin
+suspensión**. ⇒ **El tamaño no compra la primitiva: el repo más estrellado del censo tiene el mismo
+cero que el de 258 ★.**
+
+🔴 **Tercera aparición de la CLASE PORTADORA en un solo pase** (`.agents/skills/` en `pydantic-ai` y
+en `openclaw`, `.github/scripts/` en el SDK de MCP). ⇒ **La nominación nº 4 del pase 67 se queda
+corta: no es excluir `AGENTS.md`/`AGENT.md`/`CLAUDE.md` como ficheros, es excluir
+`.github/`, `.agents/` y `.claude/` como DIRECTORIOS.** Un token de gobierno aparece ahí por el
+andamiaje del repo, no por su producto.
+
+### 🎯 Marcador del sobre `compose/predictions_pase68.md` — 6.457 B, `sha256_12 72a5a675842c`, sellado 2026-12-24T17:35:35Z ANTES de la primera búsqueda
+
+**7 ACERTADAS · 2 PARTIDAS · 3 REFUTADAS LIMPIAS** — y por primera vez en ocho pases **el sobre no fue
+fácil**: las tres refutadas son las tres que enseñaron algo.
+
+| # | Veredicto | Medido |
+| --- | --- | --- |
+| `P1` | ⚠️ **PARTIDA** | Partición por sujeto ✅ (`["Deployer"]` vs `["Provider"]`, dato del frontmatter). **Pero la mitad *«ninguno nombra el caso intra-ámbito»* es FALSA: el art. 26 (5) lo nombra verbatim** |
+| `P2` | 🔴 **REFUTADA — y es el hallazgo nº 2 del pase** | 35.149 B / `3972dc9744f6` ≠ 35.148 / `8b1ba204bb69`. **Causa: `$(curl …)` recorta el `\n` final.** Contenido idéntico; **la cifra publicada era de otra convención** |
+| `P3` | ✅ **ACERTADA** | CycloneDX 1.6 reproduce **262.666 B / `18f57f748259`** (3.ª medición), JSON válido |
+| `P4` | ✅ **ACERTADA** | La escalera **sin anclar devuelve `AGPL`** sobre `frappe/erpnext` (GPL-3.0): `Affero` en la **línea 552** por el § 13 ⇒ **nominación nº 1 de `energy` SUSPENDIDA** |
+| `P5` | 🔴 **REFUTADA, y al revés de lo sellado** | **Todos los relojes están en el art. 26** (desplegador); el art. 72 **no tiene ninguno para el proveedor**. Su única fecha obligaba **a la Comisión** |
+| `P6` | ✅ **ACERTADA** | **0** instrumentos LATAM en vigor. 🟢 Control: Brasil **PL 2338 art. 17** localizado (aprobado en Senado, urgencia en Cámara 16-12-2026) ⇒ canal vivo |
+| `P7` | 🔴 **REFUTADA** | **3** on-function nuevos, no ≤ 2: `openclaw/openclaw` se suma a `busbar` y `bifrost` |
+| `P8` | ✅ **ACERTADA — 4.º pase consecutivo** | Los **cinco** tokens de norma entre **12.256** y **321.536**. 🟢 Control negativo `zzqq_identificador_inventado_68` = **0** |
+| `P9` | ✅ **ACERTADA** | Art. 26 (2): *«natural persons who have the necessary competence, training and authority»* |
+| `P10` | 🔴→ **REFUTADA, y cierra `2067-G5`** | El Omnibus **SÍ** es legible por bytes: [`lexifina/european-union-law`](https://github.com/lexifina/european-union-law) `regulation/2026/1744/art-001.md`, **50.503 B**, `39cbbe830a42` |
+| `P11` | ✅ **ACERTADA — el duelo se resuelve a favor de la reproducción** | **2 filas de reproducción, 1 veredicto corregido** (`P2`) a la primera. Controles positivos: **3 corridos, 0 filas rescatadas** ⇒ **tercer pase seguido** |
+| `P12` | ⚠️ **PARTIDA** | 8 de 8 crecen y 0 borrados de contenido ✅, **pero el bloque de `verticals/` llevaba una cifra INVENTADA** (9/9 y 0/9) que sólo se cazó al medirla: rompió en las dos direcciones |
+
+🥇🥇 **LA CONCLUSIÓN META, Y CONFIRMA LA NOMINACIÓN QUE LA PROPUSO:** `P11` pidió que la reproducción
+sustituyera al control positivo. **Dos filas de reproducción bastaron para encontrar un defecto que
+afecta a TODOS los hashes publicados por esta KB**, mientras los controles positivos volvieron a
+rescatar cero. 🔑 **Pero el pase también encontró el límite de su propia regla: el defecto no es
+uniforme, y `bifrost` —cuyo `LICENSE` no tiene `\n` final— reproduce idéntico en las dos
+convenciones. Una fila que reproduce NO prueba que la convención sea correcta: sólo que ese fichero
+no distingue.** Con otra muestra, la regla habría dado verde y el defecto seguiría ahí.
+
+## 2026-12-23 — sexagesimoséptimo pase — **Puerta 41: ¿quién responde cuando el agente actúa DENTRO del ámbito que se le dio? — LA INDUSTRIA CONSTRUYÓ LA PUERTA Y SE SALTÓ LA CONCESIÓN: ~7 de 7 marcos tienen PORTÓN DE APROBACIÓN y 1 de 7 tiene MÓDULO DE PERMISOS**
 
 > **El pase 66 midió que 7 de 7 marcos tienen trazas y 0 de 7 tienen manifiesto.** Un reclamo de
 > responsabilidad necesita **dos** piezas: **qué se autorizó** y **qué se hizo**. El pase 66 midió la

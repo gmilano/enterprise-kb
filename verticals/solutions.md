@@ -6,6 +6,84 @@ updated: 2026-12-24
 
 # 🏭 Verticales de partida — Enterprise
 
+> ## 🔄 Pase 68, 2026-12-24 — **el art. 26 (6) convierte una plataforma base en un OBLIGADO: logs automáticos conservados «at least six months». Las nueve plataformas del catálogo tienen registro de auditoría; NINGUNA tiene retención con RELOJ, y ésa es la brecha que se vende**
+>
+> La Puerta 42 no sólo reparte el deber de mirar: **lo instrumenta**. El art. 26, leído por bytes,
+> impone al desplegador **tres artefactos** que una plataforma base tiene que poder enseñar, y los
+> tres caen del lado del cliente, no del proveedor del modelo:
+>
+> | § | Artefacto exigido | Reloj | ¿Lo trae una plataforma base de serie? |
+> | --- | --- | --- | --- |
+> | **26 (2)** | **persona física** designada, con *«competence, training and authority»* | — | ❌ es un nombramiento, no una tabla; **ninguna plataforma lo modela** |
+> | **26 (5)** | detección de riesgo en uso conforme → aviso → **suspensión** | **«without undue delay»** | ❌ **0 de 8 marcos de agente** (medido en `agents/top.md`); en las plataformas base no se sondeó |
+> | **26 (6)** | **logs automáticos** del sistema de IA bajo control del desplegador | 🔵 **≥ 6 meses** | ⚠️ **medido abajo, y NO es lo que yo iba a escribir** |
+>
+> 🔴 **INCIDENTE DE MÉTODO, PUBLICADO EN VEZ DE CORREGIDO EN SILENCIO.** Este bloque iba a decir
+> *«9 de 9 tienen registro de auditoría; 0 de 9 tienen política de retención con fecha»*. **Era una
+> cifra inventada por plausibilidad, no medida.** Se midió antes de publicarla y **rompió en las DOS
+> direcciones** (`retencion.tsv`, token por contenido en las nueve plataformas):
+>
+> | Plataforma | `"audit log"` | `retention` | `retention_days` | `"six months"` |
+> | --- | ---: | ---: | ---: | ---: |
+> | `hcengineering/platform` | 3 | 1 | **0** | 5 |
+> | `frappe/erpnext` | 1 | 16 | **0** | 0 |
+> | `odoo/odoo` | 2 | **181** | **2** | 0 |
+> | `apache/ofbiz-framework` | 10 | 21 | **0** | 2 |
+> | `nocobase/nocobase` | 37 | **226** | **16** | 0 |
+> | `twentyhq/twenty` | 42 | **220** | **0** | 0 |
+> | `krayin/laravel-crm` | **0** | 2 | **0** | 1 |
+> | `espocrm/espocrm` | 27 | 1 | **0** | 0 |
+> | `Dolibarr/dolibarr` | **0** | 71 | **2** | 0 |
+>
+> ⇒ **`audit log` como frase: 7 de 9, no 9 de 9** (Krayin y Dolibarr: cero). **`retention` como
+> palabra: 9 de 9** — el vocabulario de retención está en todas. **Un campo de período con nombre
+> (`retention_days`): sólo 3 de 9** (Odoo, NocoBase, Dolibarr). 🔑 **La brecha real no es que falte la
+> retención: es que la retención existe como AJUSTE GENÉRICO del sistema y en ninguna está ATADA al
+> log del sistema de IA ni al mínimo legal de seis meses.** Esa es una frase más débil que la que iba
+> a publicar y es la única que aguanta los números. ⚠️ Son **recuentos de token, no lecturas
+> on-function**: ninguno de estos 36 aciertos se abrió fichero a fichero (`2068-G5`).
+>
+> 🥇🥇 **Y el § 5 trae la excepción sectorial que decide un encargo entero:**
+>
+> > *«For deployers that are financial institutions subject to requirements regarding their internal
+> > governance … the monitoring obligation set out in the first subparagraph shall be **deemed to be
+> > fulfilled** by complying with the rules on internal governance arrangements, processes and
+> > mechanisms pursuant to the relevant financial service law.»*
+>
+> 🔑 **Un banco europeo YA CUMPLE el deber de detectar del art. 26 (5) si cumple su normativa de
+> gobierno interno.** Y el art. 72 (4) hace lo simétrico del lado del proveedor para el punto 5 del
+> Anexo III. ⇒ **El mismo entregable vale distinto según el sector del cliente:** en banca se vende
+> como **mapeo de un deber nuevo sobre controles que ya existen** (barato, defendible, sin pantalla
+> nueva); en salud, industria o sector público se vende como **construcción**. 🔴 **Proponer el build
+> completo a un banco es proponerle que pague dos veces por el mismo control.**
+>
+> ### El catálogo de plataformas base — licencia por BYTES (convención declarada: fichero entero, `68-L1`)
+>
+> | Plataforma | Repo | Licencia verificada | Rama | ¿Dónde vive el deber del art. 26? |
+> | --- | --- | --- | --- | --- |
+> | **Huly** (todo-en-uno) | [`hcengineering/platform`](https://github.com/hcengineering/platform) | **`EPL-2.0`** (14.197 B, `8c349f80764d`, L1 `Eclipse Public License - v 2.0`) 🔴 **no Apache, pese a lo que publicó hoy la consulta global** | `develop` | 3 aciertos de `audit log`, **`retention_days` = 0** |
+> | **ERPNext** | [`frappe/erpnext`](https://github.com/frappe/erpnext) | **`GPL-3.0`** (35.149 B, `3972dc9744f6`, L1 `GNU GENERAL PUBLIC LICENSE`) — 🔴 **una escalera sin anclar lo llama AGPL** | `develop` | 16 de `retention`, **`retention_days` = 0** |
+> | **Odoo** | [`odoo/odoo`](https://github.com/odoo/odoo) | API **`NOASSERTION`** → bytes **LGPL-3.0** | `20.0` | **181** de `retention` y **`retention_days` = 2**: de las 3 que sí nombran un período |
+> | **Apache OFBiz** | [`apache/ofbiz-framework`](https://github.com/apache/ofbiz-framework) | **`Apache-2.0`** | **`trunk`** | 10 de `audit log` y 2 de `"six months"`; **`retention_days` = 0** |
+> | **NocoBase** | [`nocobase/nocobase`](https://github.com/nocobase/nocobase) | API **`NOASSERTION`** → bytes **propietaria** (no AGPL, `c75fb6f9570a`) | **`v3`** | 🥇 **la más instrumentada del censo (226 `retention`, 16 `retention_days`) y la que menos se puede usar**: ⚠️ la licencia decide antes que la arquitectura |
+> | **Twenty** (CRM) | [`twentyhq/twenty`](https://github.com/twentyhq/twenty) | API **`NOASSERTION`** → bytes **AGPL «mostly»** | `main` | 42 de `audit log`, 220 de `retention`, **`retention_days` = 0** |
+> | **Krayin** (CRM) | [`krayin/laravel-crm`](https://github.com/krayin/laravel-crm) | **`MIT`** (1.077 B, `c6dca3b0db5b`) | **`2.2`** | 🥇 **la única MIT del catálogo** (IP del encargo limpio) y a la vez **`audit log` = 0**: hay que construirlo entero |
+> | **EspoCRM** | [`espocrm/espocrm`](https://github.com/espocrm/espocrm) | **`AGPL-3.0`** | `master` | 27 de `audit log` pero **`retention` = 1**: registra mucho y caduca nada |
+> | **Dolibarr** | [`Dolibarr/dolibarr`](https://github.com/Dolibarr/dolibarr) | **`GPL-3.0`** (`COPYING`, 35.150 B) | `develop` | fuerte en LATAM por localización fiscal; **`audit log` = 0** y `retention_days` = 2 |
+>
+> 📌 **Ninguna de las nueve cambió de licencia desde el pase 67** (las dos que se re-midieron por
+> bytes reproducen **exactamente**, en la convención recortada que `68-L1` acaba de identificar). **Lo
+> que cambió es lo que el canal agregador cuenta sobre ellas**, y ya van **dos pases seguidos** con
+> una licencia distinta inventada por un agregador: NocoBase/AGPL en el 67, **Huly/Apache hoy**.
+>
+> ### 🥇 El encargo que sale de esta puerta, y por qué es más vendible que el del pase 67
+>
+> El pase 67 cerró con el **registro de concesión** (qué se autorizó). Esta puerta añade su mitad
+> operativa y **ambas caben en la misma tabla**: *concesión* (art. 3 (12) + 26 (1)) y *suspensión con
+> motivo y reloj* (art. 26 (5)). **El entregable es una tabla y un botón** — no un modelo, no una
+> pantalla nueva — y es el único artefacto del Reglamento que **obliga a apagar algo**, así que su
+> ausencia es demostrable en una demo de dos minutos sobre el propio ERP del cliente.
+>
 > ## 🔄 Pase 67, 2026-12-23 — **el catálogo de plataformas base REPRODUCE 9 de 9 (la corrección de NocoBase del pase 66 se sostiene por bytes), y la nominación nº 4 queda CONTESTADA: el riesgo no es que las licencias cambien, es que el CANAL AGREGADOR siga sirviendo la vieja — hoy volvió a publicar «NocoBase AGPL-3.0»**
 >
 > 🥇 **`P5` ACERTADA, 9 de 9.** La nominación nº 4 del pase 66 pedía re-auditar el catálogo *«porque

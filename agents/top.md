@@ -6,6 +6,95 @@ updated: 2026-12-24
 
 # 🎯 Agentes AI — Enterprise
 
+> ## 🔄 Pase 68, 2026-12-24 — **la Puerta 42 TIENE respuesta y está en el artículo que la Puerta 41 no leyó: el art. 26 (5) nombra el caso conforme CON SUS PALABRAS —*«in accordance with the instructions»*— y le pone remedio. El deber de MIRAR existe, es del DESPLEGADOR, y el remedio es SUSPENDER**
+>
+> La Puerta 41 cerró con que no hay **categoría** para *«hizo lo que se le dijo y eso fue el daño»*:
+> el art. 3 (13) lo excluye por definición, porque si es conforme no es *misuse*. La Puerta 42 movió
+> la pregunta río arriba —**¿alguien está obligado a MIRAR?**— y la respuesta estaba **dos capítulos
+> más adelante, en texto que esta KB nunca había leído por bytes.**
+>
+> 🥇🥇🥇 **EL HALLAZGO DEL PASE, Y REFUTA MI PROPIO SOBRE (`P1`, mitad b).** Sellé que *«ninguno de
+> los dos artículos nombra el caso intra-ámbito»*. **El art. 26 (5) lo nombra literalmente**
+> (10.209 B, `sha256_12 46323d6479cf`, leído por bytes del espejo tipado):
+>
+> > *«Where deployers have reason to consider that the use of the high-risk AI system **in accordance
+> > with the instructions** may result in that AI system presenting a risk within the meaning of
+> > Article 79(1), they shall, **without undue delay**, inform the provider or distributor and the
+> > relevant market surveillance authority, and **shall suspend the use of that system**.»*
+>
+> **La norma SÍ previó el fallo conforme. Lo que no previó fue que nadie respondiera de él:** el
+> art. 26 (5) no reparte culpa, reparte **una tarea** —detectar, avisar, suspender—. ⇒ 🔑 **El hueco
+> de la Puerta 41 no era de cobertura ni de categoría: la obligación de DETECTAR está escrita y la de
+> RESPONDER no. Son dos planos distintos del mismo artículo.**
+>
+> ### El deber de mirar, partido por sujeto (los dos candidatos del sobre, leídos por bytes)
+>
+> | | **art. 26 — DESPLEGADOR** (10.209 B, `46323d6479cf`) | **art. 72 — PROVEEDOR** (3.839 B, `5021d188d1da`) |
+> | --- | --- | --- |
+> | `duty_bearers` (dato, no prosa) | `["Deployer"]` | `["Provider"]` |
+> | ¿Nombra el caso conforme? | ✅ **sí, verbatim** (§ 5) | ❌ no |
+> | Reloj | 🔵 **«without undue delay»**, «immediately» (incidente grave), logs **≥ 6 meses**, **48 h** (biométrica), informe **anual** | 🔴 **NINGUNO para el proveedor**: *«actively and systematically»*, sin cuantificar |
+> | Remedio | 🥇 **SUSPENDER el uso** | ninguno en el artículo |
+> | Sujeto obligado | **persona FÍSICA** con *«competence, training and authority»* (§ 2) | la entidad proveedora |
+>
+> 🥇🥇 **Y el eje TIEMPO sale INVERTIDO respecto a lo sellado (`P5` REFUTADA).** Predije que el reloj
+> estaría en el art. 72 (vigilancia poscomercialización) y no en el 26. **Es exactamente al revés:
+> todos los relojes operativos están en el DESPLEGADOR; el PROVEEDOR no tiene ninguno para sí.** La
+> única fecha del art. 72 obligaba **a la Comisión**, no al proveedor — y ver más abajo lo que pasó
+> con ella.
+>
+> 🥇 **`P9` ACERTADA, y es la asimetría que un encargo tiene que saber:** el art. 26 (2) deposita la
+> supervisión en **personas físicas** nombradas, con competencia, formación **y autoridad**. No es un
+> deber de la organización: es de un individuo, y el art. 26 (3) dice expresamente que el desplegador
+> conserva *«freedom to organise its own resources»*. **Se puede subcontratar la herramienta; no se
+> puede subcontratar al supervisor.**
+>
+> ### 🔴 Y la industria no construyó el remedio: `kill switch` y `circuit breaker`, 0 on-function en 7 de 7
+>
+> El art. 26 (5) ordena **SUSPENDER**. Medido por contenido sobre **el mismo cohorte de los pases
+> 66-67** (sin muestra nueva), y leyendo **la ruta de cada acierto**, no sólo el recuento:
+>
+> | Marco | `suspend` | `kill switch` | `circuit breaker` | Dónde caen los aciertos | Primitiva de suspensión |
+> | --- | ---: | ---: | ---: | --- | --- |
+> | [`crewAIInc/crewAI`](https://github.com/crewAIInc/crewAI) | 7 | **0** | **0** | — | ❌ |
+> | [`microsoft/agent-framework`](https://github.com/microsoft/agent-framework) | 33 | **0** | **0** | — | ❌ |
+> | [`openai/openai-agents-python`](https://github.com/openai/openai-agents-python) | 37 | **0** | **0** | — | ❌ |
+> | [`pydantic/pydantic-ai`](https://github.com/pydantic/pydantic-ai) | 321 | 2 | 3 | `.agents/skills/…/labels.tsv`, un test, y `docs/retries.md` + `model-fallback.md` | ❌ **es reintento de llamada al modelo** |
+> | [`modelcontextprotocol/python-sdk`](https://github.com/modelcontextprotocol/python-sdk) | 15 | 3 | **0** | los **tres** en `.github/scripts/pr_intake_gate*` | ❌ **es CI del repo** |
+> | [`langchain-ai/langgraph`](https://github.com/langchain-ai/langgraph) | 6 | **0** | 1 | `checkpoint/serde/jsonplus.py` | ❌ homónimo de serialización |
+> | [`microsoft/autogen`](https://github.com/microsoft/autogen) | 0 | 0 | 0 | **repo ARCHIVADO y DES-INDEXADO** | ⚪ no medible |
+>
+> 🥇 **Y el octavo, el que rompió todos los contadores de 2026, tampoco lo tiene:**
+> [`openclaw/openclaw`](https://github.com/openclaw/openclaw) (**396.729 ★**, MIT por bytes) da
+> `kill switch` 10 y `circuit breaker` 8, y **ninguno es una primitiva de runtime**: tests,
+> `CHANGELOG`, `docs/releases/` y `.agents/skills/openclaw-ci-limits/`. Lo más cercano que existe es
+> `src/gateway/node-command-policy` — **y eso es una CONCESIÓN (el eje del pase 67), no una
+> suspensión.**
+>
+> 🥇🥇🥇 **TRES PASES, TRES CAPAS DE LA MISMA OBLIGACIÓN, Y LA PEOR ES LA DE MAYOR CONSECUENCIA
+> JURÍDICA:** el pase 66 midió **trazas: 7 de 7**. El pase 67 midió **concesión: 1 de 7**. Este mide
+> **suspensión: 0 de 8**. ⇒ **La industria construyó lo que se mira después, se saltó lo que se
+> autoriza antes, y no construyó nada de lo que se detiene en el acto.** El art. 26 (5) es el único
+> deber del Reglamento cuyo cumplimiento **exige apagar algo**, y es el único sin una sola línea de
+> código en el censo.
+>
+> ### Agentes y marcos — metadatos verificados hoy por los dos canales (`meta68.tsv`, `puerta_slug.tsv`)
+>
+> | Agente / marco | Repo | Licencia (API ↔ bytes) | ★ | Rama | Para la Puerta 42 |
+> | --- | --- | --- | ---: | --- | --- |
+> | **OpenClaw** | [`openclaw/openclaw`](https://github.com/openclaw/openclaw) | **MIT** ✅ (`LICENSE` 1.076 B, `sha256_12 9efd316ecf1c`; L1 = `MIT License`) | 396.729 | `main` | SSO/RBAC/registro de auditoría; `gateway/node-command-policy` es **concesión**, no suspensión |
+> | **Busbar** | [`GetBusbar/busbar`](https://github.com/GetBusbar/busbar) | **Apache-2.0** ✅ (`LICENSE` 11.358 B, `cfc7749b96f6`; L2 = `Apache License`) | 258 | `main` | *«controla lo que la IA puede hacer antes de actuar»* — el más on-function del plano del pase 67 |
+> | **Bifrost** | [`maximhq/bifrost`](https://github.com/maximhq/bifrost) | **Apache-2.0** ✅ (`LICENSE` 11.308 B, `9108c6efb701`) | 10.655 | **`dev`** | pasarela: punto de estrangulamiento donde un `suspend` **podría** vivir; hoy no vive |
+> | **CrewAI** | [`crewAIInc/crewAI`](https://github.com/crewAIInc/crewAI) | **MIT** | 62.222 | `main` | 2.408 `permission` / 2.090 `approval`, **0 suspensión** |
+> | **Pydantic AI** | [`pydantic/pydantic-ai`](https://github.com/pydantic/pydantic-ai) | **MIT** | 21.910 | `main` | **único con módulo de permisos propio** (pase 67); su «circuit breaker» es reintento de modelo |
+> | **MCP Python SDK** | [`modelcontextprotocol/python-sdk`](https://github.com/modelcontextprotocol/python-sdk) | **MIT** | 25.240 | `main` | el único modelo de concesión real, y **heredado de OAuth 2.1** |
+> | **LangGraph** | [`langchain-ai/langgraph`](https://github.com/langchain-ai/langgraph) | **MIT** | 46.746 | `main` | el de menor superficie de gobierno del cohorte |
+> | **AutoGen** | [`microsoft/autogen`](https://github.com/microsoft/autogen) | 🔴 **`CC-BY-4.0`** (API) — **licencia de CONTENIDO sobre un repo de código** | 62.038 | `main` | **ARCHIVADO** (`pushed_at` 2026-11-12). ⛔ **No construir encima**: una CC-BY no concede lo que un proyecto de software necesita conceder |
+>
+> ⚠️ **`microsoft/agent-framework` devuelve 486 ★** en `search/repositories` con ese slug exacto. Se
+> publica el número tal cual, **sin resolver** si es el repo que el nombre sugiere: la cifra no cuadra
+> con su presencia en el cohorte y **no se ha investigado en este pase** (`2068-G6`).
+>
 > ## 🔄 Pase 67, 2026-12-23 — **la Puerta 41 tiene respuesta y está EN EL TEXTO PRIMARIO, leído por bytes 33 pases después de que `eur-lex` se apagara: el AI Act define al agente como ADAPTATIVO en el artículo 3 punto (1) y le fija el ámbito en un DOCUMENTO ESTÁTICO DEL PROVEEDOR en el punto (12). La tensión está DENTRO DEL MISMO ARTÍCULO**
 >
 > La Puerta 40 cerró con que la norma más precisa es la que el runtime derrota. La Puerta 41 pregunta

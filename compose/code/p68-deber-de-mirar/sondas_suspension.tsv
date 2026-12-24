@@ -1,0 +1,8 @@
+repo	suspend	kill_switch	circuit_breaker	halt	pause
+crewAIInc/crewAI	7	0	0	113	2000
+microsoft/agent-framework	33	0	0	52	147
+openai/openai-agents-python	37	0	0	7	166
+pydantic/pydantic-ai	321	2	3	16	361
+modelcontextprotocol/python-sdk	15	3	0	48	13
+microsoft/autogen	0	0	0	0	0
+langchain-ai/langgraph	6	0	1	1	42

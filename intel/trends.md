@@ -5623,3 +5623,63 @@ artefacto medido que trae **concesión** (*approved destinations*, presupuestos)
 🔴 **Y `microsoft/autogen` no entra en la cuenta de 2026-12-23: está ARCHIVADO (62.042 ★) y
 `search/code` devuelve 0 donde el mismo canal devolvió 1.837 horas antes, mientras `ls-remote` y
 `search/repositories` siguen contestando. La causa queda declarada como INDETERMINADA.**
+## 55. El deber de DETECTAR y el deber de RESPONDER son dos planos distintos del mismo artículo, y sólo uno está escrito
+
+La Puerta 41 cerró con que el AI Act no tiene **categoría** para el fallo conforme: el art. 3 (13)
+excluye el caso por definición, porque si el agente actuó conforme a las instrucciones no hay *misuse*.
+De ahí se siguió —y era un error— que la norma no veía el caso. **La norma lo ve. Lo que no hace es
+asignar la pérdida.**
+
+El art. 26 (5), leído por bytes (10.209 B, `sha256_12 46323d6479cf`), nombra el supuesto con sus
+palabras y le pone una tarea:
+
+> *«Where deployers have reason to consider that the use of the high-risk AI system **in accordance
+> with the instructions** may result in that AI system presenting a risk within the meaning of
+> Article 79(1), they shall, **without undue delay**, inform the provider or distributor and the
+> relevant market surveillance authority, and **shall suspend the use of that system**.»*
+
+**Lo que hay es un deber de conducta —detectar, avisar, suspender— sin un deber de resultado
+correlativo.** El desplegador que detecta y suspende **cumple**, y la pérdida ya causada sigue cayendo
+donde cayó. El que no detecta incumple **el art. 26 (5)**, no responde del daño: responde de no haber
+mirado.
+
+**So what:** son dos conversaciones distintas con el cliente y conviene no mezclarlas. *«¿Quién paga
+el daño?»* no tiene respuesta en EMEA para el caso conforme. *«¿Quién tenía que haberlo visto?»* **sí
+la tiene, es nominativa y es auditable.** La segunda es la que se puede convertir en un entregable;
+la primera es la que lleva a una discusión de seguros. **Vender la segunda y no prometer la primera.**
+
+## 56. La simplificación llegó al sujeto que no tenía reloj, y la única fecha dura del artículo obligaba al regulador
+
+El art. 72 original fijaba una fecha: la Comisión *«shall adopt an implementing act laying down
+detailed provisions establishing a template for the post-market monitoring plan … **by 2 February
+2026**»*. Esa fecha **no obligaba al proveedor**: obligaba a la Comisión.
+
+El **Reglamento (EU) 2026/1744** (*Digital Omnibus on AI*, de 8 de julio de 2026, en vigor el
+2026-07-27, CELEX `32026R1744`), leído por bytes en el espejo
+[`lexifina/european-union-law`](https://github.com/lexifina/european-union-law) (`art-001.md`,
+50.503 B, `sha256_12 39cbbe830a42`), hace esto en su punto **(30)**:
+
+> *«in Article 72, paragraph 3 is replaced by the following: “… The Commission, taking utmost account
+> of the opinion of the Board, shall adopt **guidance, including a template**, on the post-market
+> monitoring plan **by 2 September 2027**.”»*
+
+Tres cambios en una línea: **acto de ejecución → guía** (de instrumento vinculante a instrumento
+blando), **2 feb 2026 → 2 sep 2027** (+19 meses), y la plantilla pasa a ser —según el recital 41, *que
+NO se ha leído y por tanto es afirmación secundaria*— **voluntaria**.
+
+🥇 **Y el orden de los hechos importa más que el cambio: la enmienda es de julio de 2026, cinco meses
+DESPUÉS de que la fecha original hubiera vencido.** No se derogó una obligación antes de madurar: se
+reescribió **una ya incumplida**. La Oficina de IA seguía listando la plantilla voluntaria como
+trabajo pendiente en una instantánea de 2026-11-17.
+
+🔑 **Lo que esto dice del plano, y es la forma general:** el Omnibus **tocó el art. 72 (proveedor) y no
+tocó el art. 26 (desplegador)** — comprobado por ausencia sobre el propio texto de la enmienda: cero
+menciones al art. 26 entre sus puntos. **La simplificación alcanzó al sujeto cuyo deber no tenía reloj
+propio, y dejó intacto el del sujeto que carga con «without undue delay», la suspensión y los seis
+meses de logs.**
+
+**So what:** para un encargo europeo, **la carga está del lado del cliente desplegador y no va a
+aflojar**. Quien espere que «la simplificación» alivie su obligación de supervisión está leyendo la
+reforma del artículo equivocado. Es, además, un argumento de venta con fecha: **hasta septiembre de
+2027 no habrá plantilla oficial ni siquiera para el proveedor**, así que el que quiera una tabla
+defendible tiene que construirla.

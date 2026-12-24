@@ -7502,3 +7502,105 @@ base que corre **stock** (Odoo **LGPL-3.0**@`20.0`, ERPNext **GPL-3.0**@`develop
   cita a la AGPL en su § 13 y la LGPL-3.0 incorpora el texto íntegro de la GPL-3.0, de modo que una
   escalera que haga `grep` en cualquier parte del fichero **declara AGPL a todo GPL-3.0 y a todo
   LGPL-3.0** — sobre-declarando copyleft, que es la dirección que rompe la arquitectura del encargo.
+## Receta 205 — **El registro de suspensión: el único artefacto del AI Act que obliga a APAGAR algo, y no existe en ninguno de los 8 marcos**
+
+**Para quién.** Cliente europeo que despliega agentes sobre su propio ERP/CRM y ya tiene trazas
+(pase 66) y, con suerte, un portón de aprobación (pase 67). **Le falta la tercera capa, que es la
+única con consecuencia jurídica directa.**
+
+**Por qué.** Art. 26 (5): detectar riesgo **en uso conforme** → informar al proveedor/distribuidor **y
+a la autoridad de vigilancia** → **suspender el uso**, todo *«without undue delay»*. Medido este pase:
+`kill switch` y `circuit breaker` dan **0 on-function en 8 de 8** marcos, `openclaw/openclaw`
+(396.729 ★) incluido. **No hay de dónde copiarlo.**
+
+**Cómo se cablea, con los repos verificados hoy:**
+
+```
+[ Plataforma base STOCK — p. ej. apache/ofbiz-framework (Apache-2.0, @trunk) ]
+        │  entidad nueva: agent_suspension  (NO se toca el modelo de la plataforma)
+        ▼
+  agent_suspension
+  ├─ agent_id, deployment_id            → a quién se le apaga
+  ├─ detected_at                        → arranca el reloj «without undue delay»
+  ├─ detected_by (natural_person_id)    → art. 26 (2): el supervisor es una PERSONA
+  ├─ conforming  (bool)                 → 🔑 ¿fue dentro de las instrucciones? ESTE es el campo
+  ├─ risk_basis  (art.79(1) ref)        → por qué se considera riesgo
+  ├─ notified_provider_at               → art. 26 (5), 1.ª obligación de aviso
+  ├─ notified_authority_at              → art. 26 (5), 2.ª obligación de aviso
+  ├─ suspended_at                       → el acto, no la intención
+  └─ log_retention_until                → art. 26 (6): detected_at + 6 meses MÍNIMO
+        ▲
+        │  el punto de estrangulamiento donde se ejecuta el apagado
+[ maximhq/bifrost (Apache-2.0, @dev) o GetBusbar/busbar (Apache-2.0, @main) ]
+        ▲
+[ Capa de agentes — repo SEPARADO, MIT/Apache = IP de Globant ]
+```
+
+**El campo que lo distingue de un `status = inactive`** es `conforming`. Sin él no se puede demostrar
+el cumplimiento del art. 26 (5), porque el supuesto del artículo **es precisamente** el uso conforme:
+una suspensión registrada sin esa casilla no prueba que se vigilaba el caso que la norma vigila.
+
+**Dónde ponerlo.** En la pasarela, no en el agente: `bifrost` y `busbar` ya son el punto por el que
+pasa todo. **Lo que no hay que hacer** es esperar que el marco lo traiga — los ocho medidos no lo
+traen, y el `circuit breaker` que sí aparece en `pydantic-ai` es **reintento de llamada al modelo**,
+que es lo contrario de una suspensión: reintenta en vez de parar.
+
+**⚠️ Antes de venderlo, la casilla sectorial:** si el cliente es una **institución financiera**
+europea, el art. 26 (5) párrafo 2 declara su deber de monitorización **«deemed to be fulfilled»** por
+su normativa de gobierno interno. **Ahí esto no es un build: es un mapeo.** Ver `Receta 206`.
+
+## Receta 206 — **El mapeo en vez del build: cuando el cliente es un banco, el deber de detectar YA está cumplido por otra norma**
+
+**Para quién.** Banca, seguros y cualquier *financial institution* europea sujeta a requisitos de
+gobierno interno bajo normativa de servicios financieros de la Unión.
+
+**Por qué.** Texto leído por bytes, art. 26 (5) párrafo 2: *«the monitoring obligation set out in the
+first subparagraph shall be **deemed to be fulfilled** by complying with the rules on internal
+governance arrangements, processes and mechanisms pursuant to the relevant financial service law»*. Y
+el art. 72 (4) párrafo 2 hace lo simétrico del lado del proveedor para el punto 5 del Anexo III.
+
+**Qué se entrega entonces** — y es más barato y más defendible que la `Receta 205`:
+
+1. **Matriz de correspondencia**, una fila por exigencia del art. 26 y una columna por control de
+   gobierno interno ya existente. La columna «control existente» es la que convierte el encargo en
+   mapeo.
+2. **Las filas que NO se dejan mapear**, dichas explícitamente. El párrafo 2 cubre **la obligación de
+   monitorización del párrafo 1** — *no* cubre el nombramiento de la persona física del art. 26 (2),
+   ni la retención de seis meses del art. 26 (6), ni la suspensión en sí. 🔑 **El alcance de la
+   excepción es la mitad del valor del entregable.**
+3. **Nota de defensa** con la cita literal y su `sha256_12`, para que el cliente pueda enseñar en una
+   inspección de dónde sale la equivalencia.
+
+🔴 **Lo que NO se propone:** el build completo de la `Receta 205` a un banco. **Es pedirle que pague
+dos veces por el mismo control**, y la primera pregunta de su equipo de cumplimiento será por qué no
+se invocó el párrafo 2.
+
+## Receta 207 — **La puerta de reproducción: dos filas que re-miden un valor ya publicado, y por qué una sola no vale**
+
+**Para quién.** Cualquier KB o catálogo de esta flota que publique `bytes` + `sha256_12` de ficheros
+de terceros. **Nació de un defecto encontrado en esta misma KB, no de teoría.**
+
+**Por qué.** El pase 67 publicó `frappe/erpnext` `license.txt` como **35.148 B / `8b1ba204bb69`**. La
+re-medición dio **35.149 B / `3972dc9744f6`**. La causa no era el mundo, era el idioma del script:
+
+```bash
+body=$(curl -s "$url")             # la sustitución de órdenes ELIMINA los \n finales
+n=$(printf "%s" "$body" | wc -c)   # => se publica el hash del contenido SIN el \n final
+```
+
+**Cómo se monta la puerta** (`compose/code/p68-deber-de-mirar/p2_reproduccion_dos_convenciones.sh`,
+sin red más allá de `raw.githubusercontent.com`, sin clonar):
+
+1. Elegir **≥ 2** valores publicados por un pase anterior, con su byte-count y su hash.
+2. Medirlos **bajo las dos convenciones**: fichero tal y como lo sirve el canal, y
+   `$(…)`-recortado.
+3. **Declarar cuál coincide.** Si coincide la recortada, el valor publicado no es el hash del fichero.
+
+**El control que hay que incluir, y es la parte que casi se me escapa:** una fila **sin `\n` final**
+(aquí `maximhq/bifrost`, 11.308 B en ambas). **Ahí las dos convenciones coinciden**, así que una fila
+que reproduce **no prueba que la convención sea correcta: sólo que ese fichero no distingue.** Con una
+muestra de puros ficheros sin salto final, la puerta da verde y el defecto sigue ahí.
+
+**Regla que queda:** publicar `bytes` y `sha256_12` **del fichero tal y como lo sirve el canal**, y
+nombrar el canal. Un hash sin su convención no es verificable, y dos convenciones bajo una etiqueta
+**hacen indecidible** si un desacuerdo es deriva o idioma.

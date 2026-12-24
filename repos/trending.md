@@ -8,7 +8,84 @@ updated: 2026-12-24
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-23 — sexagesimoséptimo pase (latest) — **EL CENSO DE RUIDO PARTIDO POR QUIÉN ACUÑÓ EL TÉRMINO: el brazo INDUSTRIA sale limpio a la primera y el umbral `< 1.000` del brazo NORMA se rompe por TERCER PASE CONSECUTIVO — la magnitud nunca fue el discriminante, lo es el RENDIMIENTO ON-FUNCTION EN LA CABECERA**
+## 2026-12-24 — sexagesimoctavo pase (latest) — **EL CENSO DE RUIDO MATA SU PROPIO DISCRIMINANTE: el brazo NORMA rompe el umbral `< 1.000` por CUARTO pase y esta vez por 12× el mínimo y 321× el máximo — la variable no era ni la magnitud ni el ACUÑADOR, es si el término es ORDINARIO**
+
+> El pase 67 partió la sonda por quién acuñó el término (`66-L4`) y el brazo de norma reventó el
+> umbral por tercera vez. Este pase corrió **cinco** tokens de norma —todos del vocabulario operativo
+> de la Puerta 42— y **los cinco** rompieron el umbral. **La partición por acuñador queda retirada.**
+
+### 🔎 Censo de ruido `#449`-`#456` — serie PROPIA de `enterprise` (ver `68-L0`), con control negativo
+
+| id | Acuñador | Token | `total_count` | Primer acierto (ruta real) | On-function |
+| --- | --- | --- | ---: | --- | --- |
+| `#449` | NORMA | `"post-market monitoring"` | **17.312** | `el1ght/aulite::README.md` | ❌ |
+| `#450` | NORMA | `"instructions for use"` | **39.936** | `charcole/LCDZapper::README.md` | ❌ (un *zapper* de LCD) |
+| `#451` | NORMA | `"human oversight"` | **321.536** | `daviddao/awful-ai::README.md` | ❌ |
+| `#452` | NORMA | `"without undue delay"` | **66.048** | `gentics/mesh::CLA-corporate.md` | ❌ (boilerplate de CLA) |
+| `#453` | INDUSTRIA | `"kill switch"` | **948.224** | `dpaleino/wicd::po/hr.po` | ❌ (traducción al croata) |
+| `#454` | INDUSTRIA | `"circuit breaker"` | **1.937.408** | `yammer/tenacity::TODO.md` | ❌ |
+| `#455` | NORMA | `"suspend the use"` | **12.256** | `defund12/defund12.org::_emails/…/tempe.md` | ❌ (plantilla de email) |
+| `#456` | **CONTROL −** | `zzqq_identificador_inventado_68` | **0** | — | 🟢 **el instrumento lee** |
+
+🥇🥇🥇 **`68-L2`: el discriminante no es el acuñador, es la EDAD ORDINARIA del término.** Los cinco
+tokens de norma son del AI Act, pero **ninguno fue inventado por él**: *«instructions for use»* es
+lenguaje de manual de producto anterior al software, *«without undue delay»* es boilerplate de RGPD y
+de cualquier CLA, *«human oversight»* es inglés corriente, y *«post-market monitoring»* lo comparte
+con el régimen de productos sanitarios. ⇒ **Un token sólo sirve si la norma lo acuñó Y no lo heredó
+de un régimen anterior Y no es inglés llano.** **Ninguna palabra del vocabulario de la Puerta 42
+cumple las tres.** 🔑 **Corolario operativo, y es el que cambia el método: esta puerta NO se puede
+medir por token. Hay que LEER el cohorte** — que es exactamente como se obtuvo el `0 de 8` de la
+suspensión, abriendo la ruta de cada acierto en vez de fiarse del recuento.
+
+📌 **El menor de los cinco (`#455`, 12.256) es el más verbatim del estatuto** (*«suspend the use»*,
+art. 26 (5)). **La proximidad al texto legal reduce el ruido en un orden de magnitud y aun así no lo
+baja de cinco cifras.** El umbral `< 1.000` de la tendencia 49 **se retira definitivamente**.
+
+### 🥇 `68-L0` — el contador de ruido de la flota NO es global, y leerlo como global habría saltado 30 ids
+
+El campo `noise_series_next` de `rotation.json` decía **479**. La serie propia de `enterprise` cerró
+el pase 67 en **#448**. **Trazado sobre los 24 commits de `rotation.json`:** el pase 67 movió la
+entrada de `enterprise` de 440 a 448 y **dejó el campo en 456**; las **once** industrias siguientes lo
+dejaron **intacto en 456**; sólo `energy` lo movió (456 → 467 → 479) **con su propia serie**. 🔑 **Y la
+prueba independiente del trazado, que no depende de leer ningún commit: `legal` (540) y `education`
+(608) están POR ENCIMA del supuesto «próximo» global (479)** — imposible si el contador fuera
+compartido. ⇒ **El campo es «el próximo del que corrió último».** Este pase consume **#449-#456**
+desde la entrada propia, y **la semántica queda escrita dentro del propio `rotation.json`** para que
+el siguiente corredor no lo relea mal.
+
+### 🔎 Puerta de slug de dos canales sobre los 17 slugs publicados — y el resultado es un NEGATIVO que hay que decir
+
+La nominación nº 3 del pase 67 (heredada de `energy 69-L5`) pedía pasar **toda** tabla de repos por la
+puerta de dos canales, **con la cláusula de falsación escrita: «si ninguna de las doce KBs tiene un
+`STALE_SLUG`, la puerta sobra y se dice».**
+
+| Veredicto | Cuenta |
+| --- | ---: |
+| `CURRENT` (los dos canales de acuerdo) | **17 de 17** |
+| `DISAGREE` / renombrado | **0** |
+| `GONE` | **0** |
+
+⇒ **Se dice: sobre los 17 slugs de esta KB la puerta corrigió CERO.** Costó 34 llamadas y no movió una
+fila. 🔴 **Pero el pase encontró de paso por qué los dos canales no bastan, y resuelve el hueco
+heredado `2067-G10`:** `mcekikj/eu-ai-act-knowledge-graph` sale **`CURRENT` en los dos canales** y, sin
+embargo, **`search/code` con `repo:` devuelve 0 sobre un token que yo acababa de leer por bytes en ese
+mismo repositorio**. ⇒ **La indexación de búsqueda de código es un EJE DISTINTO de la existencia**, y
+por tanto **el `0` de `microsoft/autogen` es DES-INDEXACIÓN (repo archivado), no ausencia** — medido
+con un control positivo, no elegido entre dos explicaciones. **Una puerta de slug de dos canales no ve
+ese estado: hace falta un tercer canal (presencia en el índice de código con un token conocido).**
+
+### Repos que entran o se re-verifican este pase
+
+| Repo | ★ | Licencia (API ↔ **bytes del FICHERO**, `68-L1`) | Rama | Por qué está aquí |
+| --- | ---: | --- | --- | --- |
+| [`openclaw/openclaw`](https://github.com/openclaw/openclaw) | **396.729** | **MIT** ✅ · 1.076 B · `9efd316ecf1c` · L1 `MIT License` | `main` | 🥇 el repo que rompió los contadores de 2026; **SSO/RBAC/auditoría y aun así 0 suspensión** |
+| [`lexifina/european-union-law`](https://github.com/lexifina/european-union-law) | — | *(no leída)* | `main` | 🥇🥇 **espejo del DOUE por artículo**: `regulation/2026/1744/art-001.md`, 50.503 B, `39cbbe830a42`. **Cierra `2067-G5`** |
+| [`GetBusbar/busbar`](https://github.com/GetBusbar/busbar) | 258 | **Apache-2.0** ✅ · 11.358 B · `cfc7749b96f6` · L2 | `main` | re-verificado del pase 67; sigue siendo el más on-function del plano |
+| [`maximhq/bifrost`](https://github.com/maximhq/bifrost) | 10.655 | **Apache-2.0** ✅ · 11.308 B · `9108c6efb701` | **`dev`** | rama ≠ `main` reproduce; **su `LICENSE` no tiene `\n` final** (control de `68-L1`) |
+| [`hcengineering/platform`](https://github.com/hcengineering/platform) | 28.385 | **EPL-2.0** ✅ · 14.197 B · `8c349f80764d` · L1 `Eclipse Public License - v 2.0` | `develop` | 🔴 **la consulta global de hoy lo publicó como «Apache License 2.0». Es falso** |
+| [`microsoft/autogen`](https://github.com/microsoft/autogen) | 62.038 | 🔴 **`CC-BY-4.0`** (licencia de CONTENIDO sobre repo de CÓDIGO) | `main` | **ARCHIVADO**, `pushed_at` 2026-11-12. ⛔ no construir encima |
+
+## 2026-12-23 — sexagesimoséptimo pase — **EL CENSO DE RUIDO PARTIDO POR QUIÉN ACUÑÓ EL TÉRMINO: el brazo INDUSTRIA sale limpio a la primera y el umbral `< 1.000` del brazo NORMA se rompe por TERCER PASE CONSECUTIVO — la magnitud nunca fue el discriminante, lo es el RENDIMIENTO ON-FUNCTION EN LA CABECERA**
 
 > El pase 66 nominó partir en dos la sonda por instrumento (`66-L4`): `cyclonedx` (acuñado por la
 > **industria**) dio 2.002 y `"product liability directive"` (acuñado por una **norma**) dio 2. `P9`
