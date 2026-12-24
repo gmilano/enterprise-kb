@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 🗺️ Mapa de mercado — Enterprise
@@ -166,6 +166,67 @@ servers** reported in production, with MCP SDKs downloaded ~97M times/month.
 ## Opportunities by region
 
 ### North America
+
+#### 📌 Pase 67, 2026-12-23 — **🥇🥇🥇 LA REGIÓN TIENE EL TEST DE ÁMBITO MÁS AFILADO DEL MUNDO Y SU PROPIA DOCTRINA DECLARA AL SUJETO INELEGIBLE PARA APLICARLO — y donde la desviación engancha al proveedor en Europa, aquí EXCULPA al principal**
+
+**North America no tiene norma de IA para la Puerta 41. Tiene algo más viejo y más preciso: el derecho
+de agencia**, que lleva siglos definiendo exactamente lo que la puerta pregunta — **el `scope of
+authority`**.
+
+🔑 **Y traza la línea en el mismo sitio que Europa, con el efecto invertido.** Extracto servido por el
+buscador (Just Security, 2026):
+
+> *«If an agent pursued a misaligned goal that it was never instructed to pursue, this conduct would
+> **fall outside the scope of their agency**, and so the principal **would not be vicariously
+> liable**.»*
+
+| | EMEA (AI Act art. 3 (13)) | North America (common law de agencia) |
+| --- | --- | --- |
+| Línea | salir del `intended purpose` | salir del `scope of authority` |
+| Efecto de la desviación | 🔵 **ENGANCHA al proveedor** | 🔴 **SUELTA al principal** |
+| Caso intra-ámbito | ⚪ no es «misuse», no hay categoría | ⚪ el principal responde… **si el programa calificara como agente** |
+
+🔴🔴🔴 **Y AHÍ ESTÁ EL DEFECTO FATAL, Y ES DE LA PROPIA DOCTRINA, NO DE SU APLICACIÓN.** El
+**`Restatement (Third) of Agency`** dice (extracto servido por el buscador) que *«a computer program is
+**not capable of acting as a principal or an agent** as defined by the common law»*. ⇒ **La región cuyo
+test de ámbito está realmente definido DECLARA AL SUJETO FUERA DEL ALCANCE DEL TEST.** El análisis de
+agencia sólo funciona **tratando a la IA como HERRAMIENTA de un principal humano**, y una herramienta
+no tiene ámbito concedido: lo tiene quien la empuña. 📌 **Es la inversión del pase 66 girada un cuarto
+de vuelta: allí la precisión era inversa a la cobertura; aquí la precisión es MÁXIMA y el sujeto no
+califica.**
+
+**Lo que se mueve en 2026, y conviene llevarlo a la reunión:**
+
+- 🥇 **California — la única regla del mundo que ataca la defensa de frente.** Según Baker McKenzie
+  (06-2026), una ley recién promulgada **impide al demandado alegar que «fue la IA» la causante del
+  daño**; el comentario la refiere como **AB 316** ⚠️ **(nombre citado por un comentario secundario y
+  NO verificado contra el texto: `2067-G4`)**. ⇒ **No define «imprevisible»: PROHÍBE USARLO COMO
+  DEFENSA.** Es la respuesta más corta a la Puerta 41 que existe en cualquier región, y es de un
+  estado, no del país.
+- **Nueva York y Rhode Island** — proyectos de reforma que impondrían responsabilidad **por la
+  CONDUCTA DEL SISTEMA, sin exigir relación de agencia**. ⇒ **La vía legislativa para rodear el
+  problema del `Restatement`**: si el programa no puede ser agente, se deja de preguntar si lo es.
+- **Federal:** sigue sin ley. El *America's AI Action Plan* (07-2025) fija postura **innovation-first**
+  y el comentario señala que **las legislaturas estatales son las arquitectas primarias** de la
+  regulación de IA en EE. UU.
+- **Doctrina:** Desai & Riedl, *«Using Agency Law to Tame AI Agents»*, **Berkeley Technology Law
+  Journal, 08-2026** — el intento académico de hacer encajar lo que el `Restatement` excluye.
+
+**Adopción, con las cifras que no son comparables marcadas como tales:** Gartner, sobre empresas de
+**≥ 50 M USD** de ingreso, da **22 %** que escalaron IA con éxito a varias unidades de negocio; otra
+encuesta de **> 120.000** respuestas da **8,6 %** con agentes **en producción** y **14 %** en piloto.
+Deloitte (3.235 directivos) da **dos tercios** con ganancias de eficiencia y **1 de cada 5** con
+aumento de ingresos; **34 %** usan IA para transformación profunda. Un informe de mercado sitúa a
+North America en **38,5 %** de la cuota regional. ⚠️ **Material de consultoría y encuestas de vendor:
+direccional, no leído en fuente.**
+
+🔧 **Oportunidad, y en esta región cambia de argumento respecto del pase 66:** aquí no se vende
+cumplimiento —no hay norma— **se vende la DESTRUCCIÓN DE UNA DEFENSA.** Con California cerrando el
+«fue la IA» y el `Restatement` impidiendo tratar al agente como agente, **al cliente norteamericano no
+le queda ninguna vía para externalizar la conducta de su agente: responde él, y no tiene con qué
+demostrar qué autorizó.** ⇒ **El entregable es el REGISTRO DE CONCESIÓN de la `Receta 204`, vendido
+como PRUEBA PROPIA, no como cumplimiento.** 🥇 **Es el argumento más fuerte de las cuatro regiones,
+porque es el único que el cliente necesita aunque gane el pleito.**
 #### 📌 Pase 66, 2026-12-23 — **la región AFLOJÓ OTRA VEZ y ahora el hueco es doble: el *safe harbor* sigue siendo PROPUESTA siete años después, y lo poco que había de atestación se rescindió en enero de 2026 — no hay nada que alcance al componente que eligió el agente**
 
 **Puerta 40 en North America: ningún instrumento, y el que se prometió no llegó.** La *National
@@ -2054,6 +2115,82 @@ huérfano cuando su representante europeo dimite. 🥇 **Esta región es el CLIE
 no su sujeto.**
 
 ### EMEA
+
+#### 📌 Pase 67, 2026-12-23 — **🥇🥇🥇 EL TEXTO PRIMARIO, LEÍDO POR BYTES 33 PASES DESPUÉS DE QUE `eur-lex` SE APAGARA: el AI Act define al agente como ADAPTATIVO en el art. 3 (1) y le congela el ámbito en un DOCUMENTO DEL PROVEEDOR en el art. 3 (12) — la contradicción está DENTRO DEL MISMO ARTÍCULO**
+
+**`P8` ACERTADA: EMEA vuelve a ser la única región con obligación dura y vuelve a quedarse a un paso —
+pero el paso es DISTINTO del sellado, y mejor.** No se queda corta por vaguedad: **se queda corta
+porque su concepto de ámbito y el ámbito real del agente son dos objetos diferentes.**
+
+**Los tres puntos del artículo 3, leídos por bytes** (⚠️ **mirror, ver la reserva al final — no es el
+DOUE**):
+
+| Punto | Término | Texto | Qué fija |
+| --- | --- | --- | --- |
+| **(1)** | `AI system` | *«…designed to operate with **varying levels of autonomy** and that **may exhibit adaptiveness after deployment**…»* | el OBJETO, **mutable tras el despliegue** |
+| **(12)** | `intended purpose` | *«the use for which an AI system is intended **by the provider**, including the specific context and conditions of use, **as specified in the information supplied by the provider in the instructions for use**, promotional or sales materials and statements, as well as in the technical documentation»* | el ÁMBITO, **congelado en un documento del PROVEEDOR anterior al mercado** |
+| **(13)** | `reasonably foreseeable misuse` | *«the use of an AI system **in a way that is not in accordance with its intended purpose**, but which may result from reasonably foreseeable human behaviour **or interaction with other systems, including other AI systems**»* | sólo la DESVIACIÓN |
+
+🔑 **La tensión, en una frase: el AI Act admite que el sistema CAMBIA después del despliegue y define
+lo que le está permitido en un papel escrito ANTES.** El ámbito que conoce la norma vive en las
+**instrucciones de uso del proveedor**; el que gobierna de verdad a un agente —qué herramientas llama,
+cuánto gasta, qué toca— vive en la **configuración de runtime del DESPLEGADOR**. **Dos objetos, dos
+partes, dos momentos; la norma sólo conoce el primero.**
+
+🥇🥇🥇 **Y la respuesta a la Puerta 41 sale de la propia letra del (13): el caso queda EXCLUIDO POR
+DEFINICIÓN.** Si la conducta **no es conforme** al `intended purpose`, es mal uso previsible y la
+norma engancha (arts. 9, 13, 14). **Si el agente actúa CONFORME y el daño ocurre igual, no es mal uso
+de nada: es el producto funcionando como se especificó.** ⇒ **No falta cobertura: falta CATEGORÍA.**
+
+🥇 **La mitad buena, y es un activo que esta KB no tenía: el (13) ya nombra el caso MULTI-AGENTE** —
+*«interaction with other systems, **including other AI systems**»*—, escrito en 2024, **antes de la ola
+agéntica**. ⇒ **Para el daño agente-a-agente que saca al sistema de su propósito, EMEA sí tiene
+gancho.** Es el único texto de las cuatro regiones que lo nombra.
+
+**Lo demás que se mueve, con las fuentes en conflicto declaradas:**
+
+- **PLD, Directiva (UE) 2024/2853** — el comentario coincide en que cubre el software como producto
+  bajo responsabilidad objetiva y es **aplicable desde el 2026-12-09**, es decir **hace catorce días**.
+  También señala que **el desplegador normalmente NO es el fabricante** y por tanto **no es el blanco
+  primario** de la objetiva.
+- 🔴 **`Regulation (EU) 2026/1744`, enmienda del AI Act, y es la noticia que hay que mirar con lupa:**
+  el comentario dice que limita la responsabilidad del proveedor a los casos en que el resultado
+  prohibido sea el propósito previsto **o sea «reasonably foreseeable AND REPRODUCIBLE»**. ⚠️ **Sólo
+  comentario secundario (`2067-G5`).** 📌 **Si el texto dice eso, el segundo miembro es exactamente lo
+  que un agente estocástico NO satisface: una conducta no determinista no es REPRODUCIBLE, y la
+  enmienda de 2026 habría ALEJADO la norma del caso agéntico en vez de acercarla.** Se publica como
+  **lectura condicionada al texto**, no como hecho.
+- **Art. 26 (1)** — el desplegador debe usar el sistema **dentro de los parámetros de las
+  instrucciones de uso**. 🥇 **Y la pieza que coloca a Globant: el comentario sostiene que quien
+  construye un agente sobre un modelo de propósito general es DESPLEGADOR DE UN SISTEMA NUEVO y
+  asume las obligaciones del art. 26 sobre ESE sistema, con independencia del modelo de abajo.**
+  ⇒ **La capa de agente que esta KB vende es, para el art. 26, un sistema propio.**
+- **Fecha de alto riesgo:** una fuente la sitúa en **2026-08-02** con multas de hasta **35 M €** o
+  **7 %** del volumen global. ⚠️ No verificada contra el texto consolidado.
+
+**Adopción — y aquí está la cifra que vende el entregable de este pase:** Veeam reporta **88 %** de
+organizaciones **ya operando agentes de IA** y sólo **7 %** que se consideran **plenamente preparadas
+para gestionarlos**. IDC (03-2026): sólo **9 %** de las organizaciones EMEA obtuvieron resultados de
+negocio medibles de la mayoría de sus proyectos de IA en dos años; la OCDE sitúa la **falta de
+competencias** como barrera principal para **la mitad** de las pymes encuestadas. Nombres en el mapa:
+**HSBC con Mistral AI** (IA empresarial con propiedad total del dato), **Siemens** (operaciones
+automatizadas en 11 sedes con dato en entornos soberanos). ⚠️ **Investigación de vendor y
+consultoría: direccional.**
+
+🔧 **Oportunidad:** **88 % operando y 7 % preparados es un hueco de 81 puntos con fecha de norma
+encima.** ⇒ Se vende la `Receta 204` como **el objeto que reconcilia el art. 3 (12) con el runtime**:
+un registro de concesión que pueda enfrentarse al `intended purpose` documental del proveedor. **Y el
+argumento de cierre es el art. 26: si el cliente construyó un agente sobre un GPAI, es desplegador de
+un sistema nuevo y la obligación es suya, no del proveedor del modelo.**
+
+⚠️ **LA RESERVA, QUE DECIDE CUÁNTO VALE TODO LO ANTERIOR.** El art. 3 **no se leyó en el DOUE**:
+se leyó en [`mcekikj/eu-ai-act-knowledge-graph`](https://github.com/mcekikj/eu-ai-act-knowledge-graph)
+— ⚠️ **1 ★, SPDX `NOASSERTION`, push 2026-07-24** — cuyos ficheros declaran `source: "OJ L, 2024/1689,
+12.7.2024"` y `status: "authoritative-text"`. Bytes: **(1)** 4.671 B `e1e78dcb91a4` · **(12)** 1.492 B
+`544d7b9c55eb` · **(13)** 1.046 B `36c999650856`. **Es TRANSCRIPCIÓN DE TERCERO LEÍDA POR BYTES, no el
+DOUE**; la URL de `eur-lex` que el propio mirror imprime tampoco resuelve. **`2066-G1` parcialmente
+pagado, NO cerrado.** 🥇 **Ya rindió, eso sí: el comentario secundario situaba estas definiciones en
+los puntos (24) y (25) — están en el (12) y el (13).**
 #### 📌 Pase 66, 2026-12-23 — **la única región cuyo test de «control» PODRÍA alcanzar al componente de runtime, y lo alcanzaría por una puerta que nadie diseñó para eso: el test es de AUTORIZACIÓN, no de integración — y la PLD se aplica desde hace CATORCE DÍAS**
 
 🗓️ **Lo primero, porque es nuevo desde el último pase y cambia el tiempo verbal:** la **Directiva
@@ -4293,6 +4430,70 @@ anticipado), que **cierra el hueco que su propia norma deja abierto**. ⚠️ Se
 revisión legal con la cita exacta** (`G56-1`), nunca como dictamen.
 
 ### APAC
+
+#### 📌 Pase 67, 2026-12-23 — **🔴 EL ÚNICO REGULADOR QUE MIRA LA PUERTA 41 DE FRENTE USA «IMPREVISIBLE» COMO CRITERIO DECISIVO Y NO LO DEFINE — y el PDF primario tiene URL conocida y host que no resuelve: el hueco `2066-G2` pasa de «no sé dónde está» a «sé exactamente dónde está y no llego»**
+
+**La IMDA de Singapur publicó el *Discussion Paper: Legal Responsibility for AI Agents* el
+2026-05-20.** Es el único documento regulatorio del mundo que plantea la Puerta 41 como su objeto
+central, y su contenido —extractos servidos por el buscador y resúmenes de despacho— dice:
+
+- **Alcance declarado:** se centra en **responsabilidad civil y derecho privado**, y **no pide
+  regulación inmediata**: *«The Paper does not call for immediate regulation, but instead **maps the
+  legal challenges** posed by agentic AI systems.»*
+- 🔴 **La partición que define la puerta:** conforme a instrucciones ⇒ se mira a través del agente y
+  hay titular; **comportamiento imprevisible ⇒ puede no haber titular en absoluto.** *«as agents
+  become more general-purpose and autonomous, their actions may cause **unforeseeable types of harm**,
+  in which case **liability may not attach to any party**.»*
+- 🥇 **El límite al descargo, que es la frase más útil para una negociación:** una parte **con control**
+  sobre el agente **no puede simplemente descargarse** alegando que el agente actuó de forma
+  inesperada. ⚠️ **Extracto fragmentario — se trata como PISTA, no como cita firme.**
+- **Lo que el propio regulador deja abierto:** *«who bears responsibility for **truly unforeseeable**
+  AI agent actions»* queda nombrado **como área de estudio ulterior**. **Causalidad:** la conducta
+  puede resultar de *«the interplay between model training, system design, and user instructions»*, lo
+  que dificulta señalar **qué actor de la cadena causó el daño**.
+- **Comparación que el propio paper hace:** la **PLD ampliada de la UE**, aplicable a sistemas de IA
+  puestos en el mercado **después del 2026-12-09**, *«provides an interesting comparison»*.
+- **Opinión del grupo de trabajo:** las doctrinas existentes **podrían adaptarse**, pero quedan
+  *«significant practical challenges… due to the complexity of the agentic systems, the number of
+  actors involved, as well as the **unpredictability** of agentic AI»*.
+
+🔑 **`P1` ACERTADA Y ESTA ES LA CASILLA QUE LA DECIDE: la IMDA hace girar toda su partición sobre
+«imprevisible» y NO LO DEFINE.** Ninguna de las cuatro regiones define el término aplicado a la
+conducta de un agente. EMEA define el adyacente —`reasonably foreseeable misuse`, art. 3 (13)— **que
+es un concepto sobre el COMPORTAMIENTO HUMANO y la interacción entre sistemas, no sobre la
+imprevisibilidad del agente.** ✅ Control positivo disparado: **2 de 4 regiones** (EMEA y North
+America) sí devuelven doctrina de previsibilidad **en general** ⇒ **ausencia MEDIDA, no canal caído.**
+
+🔴 **`2066-G2` — EL HUECO SE ESTRECHA Y NO SE CIERRA, Y ESO TAMBIÉN ES INFORMACIÓN.** La nominación nº 5
+del pase 66 decía que esta era la frase más accionable del plano y descansaba en un extracto. **Este
+pase localizó la URL exacta del primario** —
+`https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/agents-legal-responsibility.pdf`
+— **y el host no resuelve** (`getaddrinfo ENOTFOUND www.imda.gov.sg`). Se probó también el host
+contiguo del paper académico de referencia (`arxiv.org`): **tampoco resuelve.** ⇒ **8.º pase
+consecutivo con política de red que sólo sirve `github.com`.** 📌 **El hueco cambia de naturaleza: ya
+no es «no sé dónde está el primario», es «sé exactamente dónde está y esta sesión no llega». Una
+sesión con ese host habilitado lo cierra en una llamada.**
+
+**El resto de la región, con las ausencias dichas:**
+
+- **China** — programa nacional **«AI Plus»**, con objetivos de adopción y medidas de gobernanza
+  extensas. 🔴 **`2067-G6`: SÉPTIMO PASE SIN COBERTURA EN LENGUA ORIGINAL.** Sólo reseña secundaria.
+- **Singapur, más allá del paper:** consultas sobre uso de IA en **instituciones financieras**
+  (transparencia, rendición de cuentas, supervisión del riesgo) — el regulador fija frontera por vía
+  sectorial mientras el paper general «mapea».
+- **Corea** — 🔴 `2067-G7`: sexto pase sin cobertura en lengua original.
+- **Adopción, la más alta de las cuatro regiones:** Lenovo CIO Playbook da **96 %** de organizaciones
+  que aumentarán inversión en IA, con subida media del **15 %** en 2026. Forrester da **53 %** de
+  adopción de IA predictiva en operaciones de TI y **63 %** de genAI. El *Asian Development Outlook*
+  marca brecha clara entre economías avanzadas y mercados en desarrollo (AI Preparedness Index).
+  ⚠️ **Material de vendor y consultoría: direccional.**
+
+🔧 **Oportunidad, y es la única región donde el argumento se lo escribe el propio regulador:** la IMDA
+publicó que **una parte con control no puede descargarse alegando conducta inesperada** y a la vez que
+**el daño verdaderamente imprevisible puede no tener titular.** ⇒ **Entre esas dos frases vive el
+entregable: demostrar DÓNDE acababa el control.** Se vende el registro de concesión de la
+`Receta 204` como **la prueba que sitúa la frontera** — y se vende con la credencial de que **no es
+interpretación del consultor: es el mapa que el regulador publicó y dejó sin rellenar.**
 #### 📌 Pase 66, 2026-12-23 — **🥇 EL ÚNICO REGULADOR DEL MUNDO QUE MIRA LA PUERTA 40 DE FRENTE ES LA IMDA DE SINGAPUR, Y SU RESPUESTA PUBLICADA ES QUE NO HAY RESPUESTA: «the loss currently falls where it lands»**
 
 🥇🥇🥇 **El hallazgo regional del pase, y es el que mejor se vende.** En **mayo de 2026** la **IMDA
@@ -6348,6 +6549,66 @@ ARQUITECTURA, no cumplimiento**: el mismo registro de afirmaciones de la `Receta
 tenga el esquema montado antes de que termine el aplazamiento llega con producto, no con promesa.**
 
 ### LATAM
+
+#### 📌 Pase 67, 2026-12-23 — **🥇 LA REGIÓN APORTA EL ÚNICO NOMBRE JURÍDICO QUE EL PLANO NECESITABA Y NINGUNA OTRA TIENE: «responsabilidad por el HECHO DEL AGENTE» — y Chile tiene un proyecto que lo nombra, lo deja sin resolver Y LO DICE**
+
+**`P6` ACERTADA: cero instrumentos primarios en vigor sobre el ámbito concedido a un agente o su
+conducta imprevisible.** ✅ Control positivo **disparado** — la misma consulta en es/pt sí devuelve
+instrumentos de IA/software en general (**Perú, Ley 31814 + Reglamento 09-2025 en vigor**; **Uruguay**,
+primer país de la región en firmar el Convenio Marco del Consejo de Europa, 2025) ⇒ **ausencia MEDIDA,
+no canal caído.**
+
+🥇🥇 **PERO LA REGIÓN VUELVE A INVERTIR LO QUE ESTA KB LE SUPONE, Y VAN CINCO, y esta vez lo que aporta
+es VOCABULARIO, que es más barato de exportar que una norma.** El derecho civil continental tiene desde
+siempre la **responsabilidad por el hecho ajeno** —del dependiente, del auxiliar— y la discusión
+regional la está aplicando al agente **con ese nombre**: una columna de *Diario Financiero* se titula
+literalmente **«El agente actúa, el humano responde»**.
+
+🔑 **Y ESA FIGURA ES LA ÚNICA DE LAS CUATRO REGIONES QUE NO SE APOYA EN LA DESVIACIÓN.** EMEA engancha
+cuando el sistema sale del `intended purpose`; North America suelta al principal cuando el agente sale
+del `scope of authority`. **La responsabilidad por el hecho del dependiente imputa al principal por el
+hecho mismo, sin preguntar si era previsible** — que es **exactamente** la pregunta que la Puerta 41
+deja sin titular en las otras tres. 📌 **Es la contrapartida conceptual del hallazgo del pase 66
+(México imputa a QUIEN OPERA y operar no se interrumpe): la familia civilista llega al caso
+intra-ámbito por una puerta que el common law cerró con el `Restatement`.**
+
+**Los tres países, con el estado real y las fechas en conflicto declaradas:**
+
+- 🥇 **Chile — el dato nuevo del pase, y es el más honesto de los tres.** Proyecto de ley de IA,
+  **Boletín 16.821-19**, **en segundo trámite** y parado. Un columnista especializado señala que **el
+  proyecto no resuelve la responsabilidad civil por el hecho del agente**, y que aplicar las reglas
+  clásicas —basadas en **probar la culpa**— *«resulta insuficiente cuando un sistema de IA actúa de
+  forma impredecible»*. ⇒ **Es la única jurisdicción del plano donde el hueco de la Puerta 41 está
+  nombrado en el debate legislativo propio, aunque sea en comentario.** ⚠️ Columna de opinión, **no
+  texto normativo** (`2067-G8`).
+- **Brasil** — sin legislación específica de responsabilidad civil de IA; los tribunales aplican
+  **regímenes tradicionales**. El **PL 2.338/2023** fue aprobado por el Senado en **12-2024** y está en
+  la Cámara. ⚠️ **Las fuentes se contradicen sobre dónde está** (una lo sitúa aún en el Senado) **y
+  sobre la fecha de votación; se declara el conflicto en vez de promediarlo.** El pase 66 registró
+  además el **PL 2.688/2025** en trámite (`2066-G5`, sigue sin leer en primario).
+- **México** — **sin marco específico de IA**; imputación por **doctrina civil general**, que es
+  justamente la formulación que el pase 66 midió como la única que el runtime no derrota. 🔴
+  **`2067-G9`: octavo pase sin fuente primaria mexicana.**
+- **Perú** — el más avanzado en vigor: **Ley 31814** y su **Reglamento (09-2025)**, marco **basado en
+  riesgo** con implementación por fases. **Nada específico sobre agentes.**
+- **Uruguay** — Convenio Marco del Consejo de Europa (2025).
+
+**Adopción y contexto:** RSM (**> 400 líderes**) sitúa en **~40 %** las organizaciones que ya
+implementan IA y **más de dos tercios** de esos adoptantes con planes de ampliar en 12 meses, con
+**menos de 1 de cada 5** con marcos formales de gobernanza. Baker McKenzie: **ningún país de la región
+tiene un régimen plenamente maduro y armonizado**. ILIA 2025 estima **15-20 %** de cuota global en
+crecimiento rápido de aplicaciones de IA; WEF/McKinsey proyectan **+1,9 a +2,3 % anual** de
+productividad. **LatamGPT** lanzado en **02-2026**. ⚠️ **Consultoría y organismos de política:
+direccional.**
+
+🔧 **Intervención vendible, y es la MISMA inversión comercial que el pase 56 encontró con el
+`encarregado substituto`, ahora en responsabilidad: aquí se vende la REFERENCIA, no el remedio.** La
+región no tiene norma de agentes, pero **tiene la categoría dogmática que a Europa y a Estados Unidos
+les falta**. ⇒ **Globant puede llevar el encuadre civilista —imputación por el hecho del auxiliar, sin
+test de previsibilidad— a un encargo de EMEA o North America** y presentarlo con la credencial de que
+**no es una invención del consultor: es la tradición jurídica vigente en toda la región.** 📌 **Y el
+entregable técnico es el mismo en las cuatro: el registro de concesión de la `Receta 204`. Lo que
+cambia por región es el ARGUMENTO, no el código.**
 #### 📌 Pase 66, 2026-12-23 — **🥇🥇 LA INVERSIÓN DEL PASE, Y VA LA CUARTA VEZ QUE ESTA REGIÓN INVIERTE LO QUE LA KB LE SUPONE: la región SIN instrumento es la ÚNICA cuya regla el runtime NO DERROTA — México imputa a QUIEN OPERA, y operar no se interrumpe nunca**
 
 **Lo medido primero, con su unidad:** **cero instrumentos en vigor** sobre responsabilidad por
@@ -10436,3 +10697,160 @@ salieron verdes, así que la regla **no corrigió ni un veredicto**. **No está 
 estrenar.** Lo único que demostró es que **cuesta poco** — cinco controles de más, ninguna fila
 rescatada. **Su valor sigue por medir, y decir otra cosa sería venderla como el pase 65 vendió la
 práctica de nombrar las perdibles, que acertó una vez y falló la siguiente.**
+
+## 📊 Pase 67 (Puerta 41) — resumen por región, huecos y nominaciones
+
+> ✅ **Convención MEDIDA al abrir, no heredada (quinta vez que se paga esta deuda).** `agents/top.md`,
+> `agents/trending.md`, `repos/foundations.md`, `repos/trending.md` y `verticals/solutions.md`
+> **ANTEPONEN**; `intel/market.md` **antepone un `#### 📌 Pase` bajo cada `### REGIÓN` y añade este
+> resumen al final**; `intel/trends.md` y `compose/patterns.md` **AÑADEN al final** con serie
+> ascendente (**`T52`→`T53`, `T54`**; **`Receta 203`→`204`**). 🔴 **`enterprise` tiene CUATRO regiones
+> canónicas, NO cinco: no hay `### Global`** — `energy`, que cerró el pase anterior, tiene cinco.
+> **Copiar la de al lado habría creado una región que esta KB no usa.** **Cero borrados:** los bloques
+> `#### 📌` de los pases 60-66 se conservan íntegros en las cuatro regiones (`C13`).
+>
+> 🕐 **Declaración de fecha, porque el pase cruzó la medianoche UTC:** el sobre se selló
+> **2026-12-23T23:35:12Z** y **toda la medición es del 2026-12-23**; el cierre y el commit caen en
+> **2026-12-24**. **Los encabezados llevan la fecha de MEDICIÓN y el frontmatter la de PUBLICACIÓN.**
+> Se dice en vez de elegir una y callar la otra.
+
+### La Puerta 41, colocada: las cuatro regiones enganchan en la DESVIACIÓN y el fallo que importa es el CONFORME
+
+| Región | Instrumento | Dónde traza la línea | Efecto de la desviación | ¿Alcanza el caso INTRA-ÁMBITO? |
+| --- | --- | --- | --- | --- |
+| **EMEA** | **AI Act art. 3 (1)(12)(13)**, leído por bytes en mirror | salir del `intended purpose` | 🔵 **engancha al proveedor** (arts. 9, 13, 14) | ❌ **excluido POR DEFINICIÓN**: si es conforme, no es «misuse» |
+| **North America** | **common law de agencia** (sin norma federal) | salir del `scope of authority` | 🔴 **EXCULPA al principal** | ❌ **y además el `Restatement (Third)` declara al programa INELEGIBLE para ser agente** |
+| **APAC** | **IMDA**, *discussion paper* 20-05-2026 | «imprevisible» — **sin definir** | ⚪ *«liability may not attach to any party»* | 🔴 **lo mira de frente y publica que no hay titular** |
+| **LATAM** | ninguno en vigor; **Chile, Boletín 16.821-19** parado | 🥇 **ninguna: el hecho del dependiente imputa SIN test de previsibilidad** | 🔵 imputa al principal | ✅ **la única familia dogmática que no necesita desviación** |
+
+🥇🥇🥇 **EL HALLAZGO DEL PASE, Y ES DE TEXTO PRIMARIO: la contradicción está DENTRO DEL ARTÍCULO 3 DEL
+AI ACT.** El punto **(1)** define el objeto como *«may exhibit **adaptiveness after deployment**»*; el
+punto **(12)** fija su ámbito en lo que el **PROVEEDOR** escribió *«in the **instructions for use**»*.
+**El sistema cambia después del despliegue y su permiso está escrito antes.** El ámbito que gobierna
+de verdad a un agente lo fija el **DESPLEGADOR en runtime**, y ese objeto **no existe en la norma**.
+⇒ **No falta cobertura: falta CATEGORÍA.** Es `T53`.
+
+🥇🥇 **Y la convergencia que lo confirma desde el otro extremo del mundo: EMEA y North America trazan
+la línea en el MISMO sitio —la desviación— con el EFECTO INVERTIDO.** Europa la necesita para
+enganchar; Norteamérica la usa para soltar. **El agente que nunca se desvía cae entre las dos.**
+🔴 **Y la doctrina más afilada de las cuatro tiene un defecto fatal de elegibilidad: *«a computer
+program is not capable of acting as a principal or an agent as defined by the common law»*.** Es la
+inversión del pase 66 girada un cuarto de vuelta: **allí la precisión era inversa a la cobertura; aquí
+la precisión es MÁXIMA y el sujeto no califica.**
+
+### 🔴 Huecos de este pase, nombrados (un hueco declarado es información; el silencio parece cobertura)
+
+- **`2067-G1` — EL ART. 3 VIENE DE UN MIRROR, NO DEL DOUE.** `eur-lex` **33.º pase inalcanzable**. El
+  texto se leyó íntegro por bytes en [`mcekikj/eu-ai-act-knowledge-graph`](https://github.com/mcekikj/eu-ai-act-knowledge-graph)
+  — **1 ★, `NOASSERTION`, push 2026-07-24** — con `source: "OJ L, 2024/1689, 12.7.2024"` y
+  `status: "authoritative-text"` **declarados por el propio fichero**. **Sube de comentario secundario
+  a transcripción de tercero leída por bytes; NO llega a primario.** `2066-G1` **parcialmente pagado.**
+- **`2067-G2` — LA ESCALERA DE `energy` NO SE EJECUTÓ.** La objeción a su nominación nº 1 es un **test
+  propuesto**, no un resultado: `energy-kb` no se adjuntó en esta sesión.
+- **`2067-G3` — `busbar` sólo se leyó en su README** (15.393 B). Que persista concesión y evidencia lo
+  dice **su documentación**, no un fichero de código.
+- **`2067-G4` — «AB 316» es un nombre dado por comentario secundario** y **no verificado** contra el
+  texto. Que exista una ley californiana que impide alegar que «fue la IA» viene de Baker McKenzie.
+- **`2067-G5` — `Regulation (EU) 2026/1744` SIN LEER.** La lectura de que añade *«reasonably
+  foreseeable **and reproducible**»* —y de que ese segundo miembro **aleja** la norma del agente
+  estocástico— **es mía por analogía sobre un resumen**. Es el hueco más rentable del pase.
+- **`2067-G6` — CHINA, SÉPTIMO PASE SIN COBERTURA** en lengua original. «AI Plus» sólo por reseña.
+- **`2067-G7` — COREA, SEXTO PASE SIN COBERTURA** en lengua original.
+- **`2067-G8` — CHILE: el estado del Boletín 16.821-19 y la afirmación de que no resuelve el hecho del
+  agente vienen de UNA COLUMNA DE OPINIÓN.** No hay texto del proyecto leído.
+- **`2067-G9` — MÉXICO, OCTAVO PASE SIN FUENTE PRIMARIA.**
+- **`2067-G10` — la causa del `0` de `search/code` en `microsoft/autogen` queda INDETERMINADA** entre
+  de-indexación por archivo y diferencia de forma de consulta. **Se publica el par de números con su
+  hora, no una explicación elegida.**
+- **Heredados y abiertos:** `2066-G2` (PDF de la IMDA — **URL exacta localizada, host no resuelve**),
+  `2066-G5` (`PL 2.688/2025`), `2066-G6` (la muestra sigue elegida a mano: **29 repos sondeados, 12
+  ficheros de licencia leídos íntegros; nada se extrapola al ecosistema**).
+
+### 🎯 Marcador del sobre sellado — `compose/predictions_pase67.md`
+
+> 🔴 **INCIDENTE DE HIGIENE DEL PROPIO CIERRE, PUBLICADO EN VEZ DE CORREGIDO EN SILENCIO:** el paso
+> que normaliza `updated:` a la fecha de publicación **tocó también el frontmatter del sobre sellado**.
+> **Se revirtió con `git checkout` al commit del sello y se re-verificó por `cmp`: 9.539 B,
+> `sha256_12 64e5f47276c2`, idéntico.** 📌 **Un sobre sellado NO se re-fecha: si cambia un byte después
+> del sello, el sello no vale nada, y un script de mantenimiento que recorre «todos los ficheros .md»
+> es exactamente el vector que lo rompe. Regla nueva: el sobre queda FUERA de cualquier normalización
+> posterior, y su `updated` conserva la fecha de SELLADO, no la de publicación.**
+
+**9.539 B, `sha256_12 64e5f47276c2`, sellado 2026-12-23T23:35:12Z ANTES de la primera búsqueda**
+(commit `992f451`), **re-verificado al cierre por `cmp` contra copia guardada fuera del repo:
+IDÉNTICO.** **10 ACERTADAS · 1 PARTIDA · 0 REFUTADAS LIMPIAS.**
+
+| # | Veredicto | Medido |
+| --- | --- | --- |
+| `P1` | ✅ **ACERTADA** | **0 de 4** regiones definen «imprevisible» aplicado a conducta de agente. La IMDA hace girar su partición entera sobre el término **y no lo define**. 🟢 Control: **2 de 4** (EMEA art. 3 (13), NA agencia/tort) ⇒ **ausencia medida, no canal caído** |
+| `P2` | ✅ **ACERTADA — 42,9 %** | **3 de 7** marcos persisten algo de concesión (sellado < 50 %); **sólo 1 de 7** tiene módulo propio. 🟢 Control: `pydantic-ai` sí lo tiene |
+| `P3` | ✅ **ACERTADA con margen** | **8 de 8 = 100 %** MIT/Apache-2.0 (sellado ≥ 60 %). Política toda **Apache-2.0**, interfaz toda **MIT** |
+| `P4` | ✅ **ACERTADA** | `microsoft/autogen` **ARCHIVADO** (62.042 ★) + **3 ramas ≠ `main`/`master`**: `bifrost`@`dev`, `ofbiz`@`trunk`, `nocobase`@`v3` |
+| `P5` | ✅ **ACERTADA, 9 de 9 — y es la fila que más enseñó de todo el sobre** | Las nueve plataformas reproducen el pase 66 **exactamente**… **pero sólo con la escalera ANCLADA. Sin anclar rompía 4 de 9 (44 %).** 🥇 **El pase 66 tenía razón; mi instrumento estaba roto** |
+| `P6` | ✅ **ACERTADA** | **0** instrumentos primarios LATAM sobre el caso. 🟢 Control: Perú **Ley 31814 + Reglamento 09-2025**, Uruguay (Consejo de Europa) ⇒ canal vivo |
+| `P7` | ✅ **ACERTADA** | **3 de 9 (33,3 %) API-MUDA**: `odoo` `NOASSERTION`→**LGPL-3.0**, `nocobase` `NOASSERTION`→**propietaria**, `twenty` `NOASSERTION`→**AGPL «mostly»**. 📌 **La discrepancia que importa no es de DIRECCIÓN: es SILENCIO frente a PALABRA** |
+| `P8` | ✅ **ACERTADA, por una razón MEJOR que la sellada** | EMEA única con obligación dura y se queda a un paso — **no por vaguedad, sino porque su `intended purpose` y el ámbito de runtime son DOS OBJETOS distintos, de dos partes, en dos momentos** |
+| `P9` | ⚠️ **PARTIDA — mecanismo sí, umbral no, TERCER PASE SEGUIDO** | Brazo **INDUSTRIA 4 de 4** (≥ 100.000 y **0 on-function**). Brazo **NORMA**: control positivo disparado (`#445` on-function) pero **`< 1.000` roto por 3,3× y hasta 75×** (3.264 · 18.976 · 35.008 · 75.776) |
+| `P10` | ✅ **ACERTADA, y el mecanismo es MÁS FUERTE que la ausencia predicha** | **0** campos de concesión en CycloneDX 1.6; sus **5** `authoriz*` son **firmantes humanos**. 🔴 **Y su único `scope` ORDENA colapsar el caso: el componente *«prohibited from being called» must be scoped as `required`*.** 🟢 Control: esquema leído (262.666 B, hash **reproduce** el del pase 66) |
+| `P11` | ✅ **VERDE a la primera** | `C13`: **8 de 8** ficheros crecen, **+934 líneas, 0 borrados** |
+| `P12` | ✅ **ACERTADA — y es la peor noticia del sobre** | **CERO filas publicadas como CANAL CAÍDO.** Los cuatro controles dispararon ⇒ **la regla del control positivo lleva DOS pases y NUEVE controles sin rescatar una sola fila** |
+
+🥇 **LECTURA HONESTA DEL MARCADOR, Y ES PEOR QUE SU CIFRA: 10 de 12 no es un buen sobre, es otra vez un
+sobre FÁCIL.** Cinco filas (`P3`, `P4`, `P5`, `P7`, `P11`) son de **presencia o higiene** en un plano
+donde eso es barato. **Las dos que enseñaron algo son la que falló y la que casi falla:** `P9` refutó
+el umbral por tercera vez **y con eso compró una simplificación real** (se retira el umbral de recuento
+de la tendencia 49 y queda sólo la atribución de cabecera), y `P5` **sólo acertó después de que su
+propia escalera rompiera 4 de 9** — y de haber publicado esas cuatro discrepancias, esta KB habría
+declarado AGPL a dos ERPs que son GPL y a uno que es LGPL.
+
+🥇🥇🥇 **Y DE AHÍ SALE LA CONCLUSIÓN META DEL PASE, QUE CONTRADICE LA REGLA QUE ESTE SOBRE ESTABA
+PROBANDO: lo que cazó el único error real NO fue el control positivo (`P12`: nueve controles, cero
+rescates), fue la REPRODUCCIÓN CONTRA UN VALOR PUBLICADO POR UN PASE ANTERIOR (`P5`).** La regla cara
+no mordió ni una vez en dos pases; la barata corrigió un veredicto a la primera. **Es la nominación
+nº 1 para el pase 68, y se nomina con la prueba en contra de mi propio instrumento, no a favor.**
+
+### 🎯 Nominaciones para el pase 68 de `enterprise`
+
+1. 🥇🥇🥇 **SUSTITUIR LA REGLA DEL CONTROL POSITIVO POR LA REGLA DE REPRODUCCIÓN.** Dos pases, nueve
+   controles, **cero filas rescatadas** (`P12` acertada dos veces seguidas); una sola fila de
+   reproducción (`P5`) **corrigió un veredicto y salvó cuatro filas de catálogo**. ⇒ **Todo sobre
+   futuro incluye ≥ 2 filas que RE-MIDAN un valor publicado por un pase anterior, con su hash o su
+   byte-count.** **Falsable:** si en el pase 68 la reproducción no corrige nada y un control positivo
+   sí, esta nominación cae.
+2. 🥇🥇🥇 **FLOTA — ANTES DE LA RE-AUDITORÍA DE LICENCIAS DE LAS DOCE INDUSTRIAS, PROBAR LA ESCALERA DE
+   `energy`.** `67-L1`: una escalera con el orden correcto pero **sin anclar al título** declara **AGPL
+   a todo GPL-3.0 y a todo LGPL-3.0**, porque la GPL-3.0 cita a la AGPL en su § 13 y la LGPL-3.0
+   incorpora el texto íntegro de la GPL-3.0. **Test de una línea, previo y barato:** pasarla por
+   `frappe/erpnext` `license.txt` (**35.148 B**, `sha256_12 8b1ba204bb69`, título en **L1 =
+   `GNU GENERAL PUBLIC LICENSE`**). **Si devuelve AGPL, la nominación nº 1 de `energy` queda suspendida
+   hasta reparar la escalera.** Código listo en `compose/code/p67-ancla-de-titulo/`.
+3. 🥇🥇 **PUERTA 42 — ¿QUIÉN TIENE EL DEBER DE DETECTAR EL FALLO CONFORME?** La Puerta 41 cerró con que
+   no hay categoría para *«hizo lo que se le dijo y eso fue el daño»*. **Si nadie responde, la pregunta
+   se mueve río arriba: ¿alguien está obligado a MIRAR?** Candidatos falsables: **AI Act art. 26
+   (supervisión humana por el desplegador)** y **art. 72 (vigilancia poscomercialización del
+   proveedor)** — **¿cuál de los dos cubre al agente que opera dentro de su ámbito, y hay algún PLAZO?**
+   El eje tiempo ya separó a `energy` (el regulador energético fija QUÉ se publica, el bancario
+   CUÁNDO): **comprobar si aquí se reproduce.**
+4. 🥇🥇 **FLOTA — EL FILTRO DE PORTADOR SE HACE POR FICHERO, NO POR TOKEN.** `66-L3` de `energy` retiró
+   `agent`; este pase midió el mismo mecanismo con **`CLAUDE.md`** (`#444`) y **`AGENT.md`** (`#446`),
+   y 🔴 **contaminando un token acuñado por una NORMA** (*«intended purpose»*). ⇒ **Excluir
+   `AGENTS.md`/`AGENT.md`/`CLAUDE.md` como clase, en las doce industrias.**
+5. 🥇 **RETIRAR `in:path` COMO SONDA DE CAPACIDAD** (`67-L3`): falló **en las dos direcciones en la
+   misma medición** — falso positivo de **33** por `.macroscope/` y falso negativo de **0** sobre
+   `busbar`, el artefacto más on-function del plano.
+6. 🥇 **CERRAR `2067-G5` (`Reg. (UE) 2026/1744`) — ES EL HUECO MÁS RENTABLE DEL PASE.** Si el texto dice
+   *«reasonably foreseeable **and reproducible**»*, la enmienda de 2026 **alejó** la norma del agente
+   estocástico, y eso **invierte el sentido de la mejor noticia regulatoria de EMEA.**
+7. **Buscar el ESPEJO antes de rendirse con un host** — `E65-L3` en su forma fuerte: `eur-lex` no
+   resuelve y su texto **estaba dentro de un repositorio**. `energy` lo vivió con `manfredjr/legal-br`.
+   **Dos industrias, mismo mecanismo: el corpus de código es un espejo parcial del boletín oficial, y
+   se busca con el token de la NORMA, no con el del producto.**
+
+⛔ **MEDIDO Y NO VIRGEN (no re-gastar un pase):** las 4 consultas globales (**56.ª medición**, y esta
+vez **rompieron 55 pases de cero: `busbar` y `bifrost`**); las 5 legs regionales; el censo
+`#441`-`#448` con `total_count` y cabecera; las **12** licencias leídas íntegras con bytes, `sha256_12`
+y línea de título; **CycloneDX 1.6** (262.666 B, `18f57f748259`, **hash reproducido**) y **SPDX 3.0.1
+`LifecycleScopeType`** (1.125 B); las sondas de ámbito en los 7 marcos (`permission`, `approval`,
+`allowed_tools`, `scope`, `in:path`); `repos/{owner}/{repo}` **403**; `curl -sI` contra `github.com`
+**403, 8.º pase**; `raw.githubusercontent.com` **200**; **`www.imda.gov.sg` y `arxiv.org` NO RESUELVEN**
+(8.º pase con política de red que sólo sirve `github.com`).

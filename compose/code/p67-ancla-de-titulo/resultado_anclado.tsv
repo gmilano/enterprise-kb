@@ -1,0 +1,10 @@
+repo	spdx_code(API)	branch	path	bytes	sha12	title_line	spdx_content(bytes)	cell
+odoo/odoo	NOASSERTION	20.0	LICENSE	43529	abc09dad5f84	L15: GNU LESSER GENERAL PUBLIC LICENSE	LGPL	API-SILENT/file-speaks
+frappe/erpnext	GPL-3.0	develop	license.txt	35148	8b1ba204bb69	L1: GNU GENERAL PUBLIC LICENSE	GPL	AGREE
+apache/ofbiz-framework	Apache-2.0	trunk	LICENSE	11905	e5268bb253fb	L1: Apache License	Apache	AGREE
+hcengineering/platform	EPL-2.0	develop	LICENSE	14196	209fe24bf556	L1: Eclipse Public License - v 2.0	EPL	AGREE
+nocobase/nocobase	NOASSERTION	v3	LICENSE.txt	13857	c75fb6f9570a	L3: NocoBase License Agreement	PROPRIETARY-AGREEMENT	API-SILENT/file-speaks
+twentyhq/twenty	NOASSERTION	main	LICENSE	39965	caece25ff05e	L59: GNU AFFERO GENERAL PUBLIC LICENSE	AGPL	API-SILENT/file-speaks
+krayin/laravel-crm	MIT	2.2	LICENSE	1077	c6dca3b0db5b	L1: MIT License	MIT	AGREE
+espocrm/espocrm	AGPL-3.0	master	LICENSE.txt	34522	4df3c306ddda	L1: GNU AFFERO GENERAL PUBLIC LICENSE	AGPL	AGREE
+Dolibarr/dolibarr	GPL-3.0	develop	COPYING	35150	9edff9732822	L1: GNU GENERAL PUBLIC LICENSE	GPL	AGREE

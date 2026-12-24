@@ -1,0 +1,9 @@
+id	coiner	token	total_count	head_attribution
+#441	INDUSTRY	scope	271843328	Qihoo360/Atlas:NEWS | vifm/vifm:NEWS | vim-ruby/vim-ruby:NEWS
+#442	INDUSTRY	permission	293601280	vifm/vifm:NEWS | PipeWire/pipewire:NEWS | dfu-programmer/dfu-programmer:NEWS
+#443	INDUSTRY	guardrail	6758400	killop/anything_about_game:Jev.md | mongodb-labs/origami:CLI.md | orcasound/orcahome:UX.md
+#444	INDUSTRY	allowed_tools	576512	CryptoDmitry/Ghost-Agent:CLAUDE.md | pymedphys/pymedphys:CLAUDE.md | ruvnet/Bot-Generator-Bot:README.md
+#445	NORM	"reasonably foreseeable misuse"	3264	mcekikj/eu-ai-act-knowledge-graph:EU-AI-Act-Vault/03 Definitions/reasonably foreseeable misuse.md | HiveForensics-AI/knolo-core:examples/eu-ai-act-eng
+#446	NORM	"intended purpose" agent	75776	microsoft/teams.ts:AGENTS.md | agiresearch/WarAgent:README.md | codfish/katebromley.com:AGENT.md
+#447	NORM	"scope of authority"	18976	readium/architecture:server/origin.md | officecli/officedex:marketing/agent-office-en/article.md | ziyan/spider:data/chaos/007.txt
+#448	NORM	"vicarious liability"	35008	ActuarialNotes/Actuarial-Notes-Wiki:Concepts/Vicarious Liability.md | threeheartsdigital/email-marketing-regulations:country/canada.md | parrt/msds501

@@ -1,10 +1,130 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 🎯 Agentes AI — Enterprise
+
+> ## 🔄 Pase 67, 2026-12-23 — **la Puerta 41 tiene respuesta y está EN EL TEXTO PRIMARIO, leído por bytes 33 pases después de que `eur-lex` se apagara: el AI Act define al agente como ADAPTATIVO en el artículo 3 punto (1) y le fija el ámbito en un DOCUMENTO ESTÁTICO DEL PROVEEDOR en el punto (12). La tensión está DENTRO DEL MISMO ARTÍCULO**
+>
+> La Puerta 40 cerró con que la norma más precisa es la que el runtime derrota. La Puerta 41 pregunta
+> por el caso contrario y más incómodo: **el agente actúa DENTRO del ámbito que se le dio y aun así
+> causa el daño.** La IMDA lo parte en dos —conforme a instrucciones ⇒ hay titular; imprevisible ⇒
+> la pérdida cae donde cae— y toda la puerta está en dónde se traza esa línea.
+>
+> 🥇🥇🥇 **EL HALLAZGO DEL PASE, Y ES DE TEXTO PRIMARIO (mirror leído por bytes, ver la reserva más
+> abajo).** Las dos definiciones que gobiernan el caso están en el **mismo artículo 3** y se
+> contradicen en su alcance temporal:
+>
+> | Punto | Término | Texto (byte-leído) | Qué fija |
+> | --- | --- | --- | --- |
+> | **Art. 3 (1)** | **`AI system`** | *«…designed to operate with **varying levels of autonomy** and that **may exhibit adaptiveness after deployment**…»* | 🔵 el OBJETO, y lo admite **mutable después del despliegue** |
+> | **Art. 3 (12)** | **`intended purpose`** | *«the use for which an AI system is intended **by the provider**, including the specific context and conditions of use, **as specified in the information supplied by the provider in the instructions for use**, promotional or sales materials and statements, as well as in the technical documentation»* | 🔴 el ÁMBITO, y lo congela en **un documento del PROVEEDOR anterior al mercado** |
+> | **Art. 3 (13)** | **`reasonably foreseeable misuse`** | *«the use of an AI system **in a way that is not in accordance with its intended purpose**, but which may result from reasonably foreseeable human behaviour **or interaction with other systems, including other AI systems**»* | ⚠️ sólo la DESVIACIÓN; y nombra ya el caso multi-agente |
+>
+> 🔑 **El AI Act define al agente como ADAPTATIVO y define su ÁMBITO como ESTÁTICO, en el mismo
+> artículo.** El «ámbito» que conoce la norma vive en las **instrucciones de uso del proveedor**; el
+> ámbito que de verdad gobierna a un agente —qué herramientas puede llamar, cuánto puede gastar, qué
+> puede tocar— vive en la **configuración de runtime del DESPLEGADOR**. **Son dos objetos distintos,
+> en manos de dos partes distintas, fijados en dos momentos distintos, y la norma sólo conoce el
+> primero.**
+>
+> 🥇🥇🥇 **Y DE AHÍ SALE LA RESPUESTA A LA PUERTA 41, QUE ES UNA AUSENCIA DE CATEGORÍA, NO UN HUECO DE
+> COBERTURA: el artículo 3 (13) excluye el caso POR SUS PROPIOS TÉRMINOS.** Si la conducta es
+> *«not in accordance with its intended purpose»*, es mal uso previsible y la norma la alcanza. **Si
+> el agente actúa CONFORME al propósito y el daño ocurre igual, no es mal uso de nada: es el producto
+> funcionando como se especificó.** ⇒ **No existe en ninguna de las cuatro regiones una categoría
+> jurídica para «hizo exactamente lo que se le dijo y el resultado fue el daño».**
+>
+> 🥇🥇 **LA CONVERGENCIA QUE LO CONFIRMA DESDE EL OTRO LADO DEL MUNDO, y es la primera vez en 41
+> puertas que dos regiones coinciden en el MECANISMO y se oponen en el EFECTO:** North America no
+> tiene norma de IA para esto, tiene **derecho de agencia**, y su línea es la misma —la DESVIACIÓN—
+> pero corre al revés.
+>
+> | Región | Instrumento | Dónde traza la línea | A quién favorece la desviación |
+> | --- | --- | --- | --- |
+> | **EMEA** | **AI Act art. 3 (12)+(13)**, texto primario leído por bytes | salir del **intended purpose** | 🔵 **ENGANCHA al proveedor** (arts. 9, 13, 14) |
+> | **North America** | **common law de agencia** (no hay norma federal) | salir del **scope of authority** | 🔴 **EXCULPA al principal** — *«this conduct would fall outside the scope of their agency, and so the principal would not be vicariously liable»* (extracto servido por el buscador, Just Security) |
+> | **APAC** | **IMDA**, *discussion paper* 20-05-2026 | usa «imprevisible» **y no lo define** | ⚪ declara que no hay titular |
+> | **LATAM** | ninguno en vigor | — | ⚪ doctrina civil general |
+>
+> 🔑 **Las dos regiones con doctrina keyean la responsabilidad a la DESVIACIÓN, en direcciones
+> opuestas, y NINGUNA tiene nada que decir del agente QUE NUNCA SE DESVÍA.** Europa necesita la
+> desviación para enganchar; Norteamérica la usa para soltar. **El caso intra-ámbito cae entre las
+> dos.**
+>
+> 🔴🔴 **Y EL DEFECTO FATAL DE LA DOCTRINA MÁS AFILADA: el `Restatement (Third) of Agency` dice que
+> *«a computer program is not capable of acting as a principal or an agent as defined by the common
+> law»*.** ⇒ **La única región cuyo test de ámbito está realmente definido DECLARA AL SUJETO
+> INELEGIBLE PARA EL TEST.** El instrumento es perfecto y la parte está fuera de su alcance. **Es la
+> inversión del pase 66 girada un cuarto de vuelta: allí la precisión era inversa a la cobertura;
+> aquí la precisión es MÁXIMA y el sujeto no califica.**
+>
+> ⚠️ **LA RESERVA, Y VA PRIMERO PORQUE DECIDE CUÁNTO VALE TODO LO ANTERIOR.** El texto del artículo 3
+> **no se leyó en el Diario Oficial**: se leyó en un **MIRROR en GitHub** —
+> [`mcekikj/eu-ai-act-knowledge-graph`](https://github.com/mcekikj/eu-ai-act-knowledge-graph),
+> ⚠️ **1 ★, SPDX `NOASSERTION`, último push 2026-07-24** — cuyos ficheros declaran en su propio
+> frontmatter `source: "OJ L, 2024/1689, 12.7.2024"` y `status: "authoritative-text"`. **Bytes
+> leídos:** `intended purpose` 1.492 B (`sha256_12 544d7b9c55eb`), `reasonably foreseeable misuse`
+> 1.046 B (`36c999650856`), `AI system` 4.671 B (`e1e78dcb91a4`). **Es una TRANSCRIPCIÓN DE TERCERO
+> leída por bytes, no es el DOUE**, y la URL de `eur-lex` que el propio mirror imprime **tampoco
+> resuelve desde esta sesión**. ⇒ **Sube de categoría frente al comentario secundario y NO llega a
+> primario.** Se marca así en cada uso. `2066-G1` queda **parcialmente pagado**, no cerrado.
+>
+> 🥇 **Y la transcripción ya pagó su precio de entrada: el comentario secundario situaba estas
+> definiciones en los puntos (24) y (25). Están en el (12) y el (13).** Tercer dato de este pase en
+> que el canal secundario republica algo incorrecto (los otros dos: NocoBase «AGPL-3.0», derogada el
+> 16-11-2026; y Colorado «efectiva 2026-06-30», que el pase 66 ya registró en disputa).
+>
+> 🔧 **LO VENDIBLE, Y POR PRIMERA VEZ EL OBJETO EXISTE Y TIENE LICENCIA PERMISIVA.** El entregable es
+> el objeto que reconcilia los dos ámbitos: **un REGISTRO DE CONCESIÓN de runtime que pueda
+> contrastarse contra el `intended purpose` documental del proveedor.** La industria no lo envía —
+> `P2` lo midió: **3 de 7 marcos tienen algo y sólo 1 de 7 tiene un módulo de permisos de primera
+> clase** — pero **[`GetBusbar/busbar`](https://github.com/GetBusbar/busbar) (Apache-2.0)** sí, y es
+> la pieza central de la `Receta 204`.
+
+## ✅ Verificación fresca — 2026-12-23, pase 67 · **celda de licencia de DOS CAMPOS** (`spdx_code` de la API + `spdx_content` leído por bytes) + `git ls-remote --symref HEAD` + escalera de familia **ANCLADA A LA LÍNEA DE TÍTULO** (`67-L1`)
+
+### La capa que contesta la Puerta 41 — clasificada por QUÉ MITAD DEL PROBLEMA RESUELVE
+
+Un reclamo de responsabilidad necesita **dos** cosas: **qué se autorizó** y **qué se hizo**. La
+industria construyó la segunda mitad en el pase 66 (trazas: 7 de 7) y este pase mide la primera.
+
+| Artefacto | ★ | `spdx_code` (API) | Rama por defecto | ¿Concesión (qué se autorizó)? | ¿Registro (qué se hizo)? | Qué es |
+| --- | --- | --- | --- | --- | --- | --- |
+| [`GetBusbar/busbar`](https://github.com/GetBusbar/busbar) | 256 | **Apache-2.0** | `main` | 🥇 **SÍ** — *«approved destinations»*, presupuestos, política | 🥇 **SÍ** — *«audit evidence»* | **El único artefacto del plano con las DOS mitades.** *«The self-hosted execution boundary for AI systems»*; gobierna 6 protocolos LLM nativos y declara que **la gobernanza de herramientas MCP y la confianza A2A usan el mismo modelo de frontera de ejecución**. README **15.393 B**, `sha256_12 b141dd1d7433`, **474** ficheros/coincidencias indexados |
+| [`maximhq/bifrost`](https://github.com/maximhq/bifrost) | 10.641 | **Apache-2.0** | 🔴 **`dev`** | ⚠️ parcial (gobierno/routing) | ⚠️ parcial | Gateway LLM + **gateway MCP** + gateway de agentes. 🔴 **Su rama por defecto NO es `main`: cualquier censo por bytes que asuma `main` lo declara ausente** (`P4`) |
+| [`open-policy-agent/opa`](https://github.com/open-policy-agent/opa) | 12.627 | **Apache-2.0** | `main` | ✅ **SÍ**, genérica | ⚠️ vía *decision logs* | Motor de política de propósito general. **La concesión se escribe en Rego y es un artefacto DURABLE y versionable** — que es exactamente lo que el art. 3 (12) pide y el runtime no da |
+| [`cedar-policy/cedar`](https://github.com/cedar-policy/cedar) | 1.980 | **Apache-2.0** | `main` | ✅ **SÍ**, y con semántica formal | ❌ no | Lenguaje de política con análisis formal: permite **demostrar** que una concesión no autoriza una acción, en vez de comprobarlo caso a caso |
+| [`permitio/opal`](https://github.com/permitio/opal) | 5.532 | **Apache-2.0** | 🔴 **`master`** | ✅ sincroniza la concesión | ❌ no | Mantiene OPA y Cedar **al día en tiempo real**: es la pieza que impide que la concesión publicada y la vigente diverjan |
+| [`oauth2-proxy/oauth2-proxy`](https://github.com/oauth2-proxy/oauth2-proxy) | 15.520 | **MIT** | 🔴 **`master`** | ✅ **SÍ** — *scopes* OAuth | ⚠️ logs de acceso | El modelo de concesión que el ecosistema agéntico acabó usando **sin haberlo diseñado** (ver `P2`) |
+| [`modelcontextprotocol/python-sdk`](https://github.com/modelcontextprotocol/python-sdk) | 25.234 | **MIT** | `main` | ⚠️ **SÍ, PERO PRESTADO** — `tests/interaction/auth/test_scopes.py`: son *scopes* de **OAuth**, bajo `auth/` | ❌ no | 🥇 **El único de los 7 marcos cuyo `scope` significa AUTORIZACIÓN y no estructura de código — y lo significa porque lo heredó de OAuth 2.1, no porque la ingeniería de agentes lo inventara** |
+| [`pydantic/pydantic-ai`](https://github.com/pydantic/pydantic-ai) | — | **MIT** | `main` | 🥇 **SÍ, de primera clase** — `docs/harness/permissions.md` y `src/pydantic_ai_harness/.../permissions/README.md` | ❌ no | **El único de los 7 con un MÓDULO de permisos propio, con README, dentro del paquete de harness.** Es el control positivo que salva a `P2` de ser «canal caído» |
+| [`openclaw/openclaw`](https://github.com/openclaw/openclaw) | **396.682** | **MIT** | `main` | ❌ no medido | ❌ no medido | El artefacto más estrellado del corpus. **Se cataloga por existencia y licencia, NO como capa de gobierno**: no se midió ninguna de las dos mitades y decir otra cosa sería inventar |
+
+**`P3` ACERTADA: 8 de 8 artefactos con licencia conocida son MIT o Apache-2.0 = 100 %** (sellado
+≥ 60 %). **Los cinco de la capa de política son Apache-2.0 y los tres de la capa de interfaz son
+MIT** — la frontera permisiva/copyleft de este plano **no toca la capa de gobierno en absoluto**, que
+es la mejor noticia comercial del pase: **Globant puede construir y empaquetar el objeto de la Puerta
+41 sin heredar una sola obligación de copyleft.**
+
+### 🔴 `67-L3` — LA SONDA `in:path` FALLÓ EN LAS DOS DIRECCIONES EN EL MISMO PASE, Y ESO LA RETIRA
+
+Medido sobre los 7 marcos del pase 66 más `busbar`:
+
+- **FALSO POSITIVO:** `pydantic/pydantic-ai` devolvió **33** coincidencias de `scope in:path` y las
+  encabeza **`.macroscope/`** — un directorio de una herramienta llamada *macroscope*. **`scope` es
+  un SUBSTRING de `macroscope`, `periscope`, `telescope` y `scoped_handles`.**
+- **FALSO NEGATIVO:** **`GetBusbar/busbar` dio `0` en `permission in:path` y `0` en `scope in:path`**
+  — y es **el artefacto MÁS on-function del plano entero**, con 474 ficheros indexados y un README
+  que dice *«execution boundary»* nueve veces.
+
+🥇 **Una sonda que se equivoca en las dos direcciones en la misma medición no se corrige con un
+umbral: se retira.** ⇒ **`in:path` queda RETIRADA como sonda de capacidad**, salvo anclada por
+palabra. Es la lección `-w` de `energy` reproducida sobre **RUTAS** y no sobre contenido, y es un
+mecanismo de ruido **distinto** del portador de fichero de convención (`66-L3`): aquí no hay fichero
+portador, hay **SUBSTRING**.
 
 > ## 🔄 Pase 66, 2026-12-23 — **la Puerta 40 tiene respuesta y la da un REGULADOR: «the loss currently falls where it lands». Y la inversión que gobierna el plano: la norma MÁS PRECISA de las cuatro es la que el runtime DERROTA, y la MÁS VAGA es la que lo sobrevive intacta**
 >

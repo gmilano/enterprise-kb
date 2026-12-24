@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 🧩 Patrones de composición — Enterprise
@@ -7411,3 +7411,94 @@ Orden de ejecución, y cada peldaño existe porque un peldaño anterior falló e
 7. **Control negativo obligatorio en los dos canales.** `gmilano/repo-inventado-control-p66`: **`422`**
    en `search/repositories` y **`refs=0`** en `ls-remote`. **Sin control negativo, el censo no se
    publica.**
+
+## Receta 204 — **El registro de concesión: el objeto que reconcilia el `intended purpose` del art. 3 (12) con lo que el agente realmente pudo hacer**
+
+**Qué problema resuelve.** La Puerta 41 preguntó quién responde cuando el agente actúa **dentro** del
+ámbito concedido y aun así causa el daño. La respuesta medida es que **no hay titular, y no por falta
+de cobertura sino por falta de categoría**: las normas enganchan en la **desviación** (`not in
+accordance with its intended purpose`, art. 3 (13)) y el fallo agéntico que importa es **conforme**.
+Para discutirlo siquiera hace falta un objeto que hoy no existe en ningún SBOM ni en 6 de 7 marcos:
+**el acta de qué le fue concedido a este ejecutor, en este momento, por quién.**
+
+**Por qué es vendible hoy.** Veeam mide **88 %** de organizaciones EMEA **ya operando agentes** y
+**7 %** que se creen preparadas para gestionarlos. **No se vende cumplimiento —no hay nada que
+cumplir—: se vende PRUEBA PROPIA.**
+
+### El objeto, en tres campos y una regla
+
+```
+GrantRecord                          # durable, versionado, firmado
+  ├── grantee        : ExecutorRef   # QUÉ AGENTE (no qué usuario) — el error de 9 de 9 ERPs
+  ├── granted_scope  : [Capability]  # herramientas, destinos, techos de gasto, datos
+  ├── granted_by     : PartyRef      # el DESPLEGADOR, que es quien de verdad concede
+  ├── valid_from/thru: timestamp     # solapado al reemplazar, nunca cerrado antes de abrir
+  └── declared_purpose: URIRef  -->  el `intended purpose` DOCUMENTAL del proveedor (art. 3 (12))
+RULE: toda acción del agente se resuelve contra un GrantRecord VIGENTE,
+      y la acción y el id del grant se escriben juntos en la evidencia.
+```
+
+🔑 **El campo que lo hace jurídico es `declared_purpose`:** es el puntero del ámbito **de runtime** al
+documento **del proveedor**. Sin él hay control de acceso; con él hay **la única comparación que la
+norma europea permite hacer**.
+
+### El cableado, con repos reales y su licencia (todas verificadas 2026-12-23 por API + `ls-remote`)
+
+| Capa | Repo | Licencia | Rama | Papel exacto |
+| --- | --- | --- | --- | --- |
+| **Frontera de ejecución** | [`GetBusbar/busbar`](https://github.com/GetBusbar/busbar) | **Apache-2.0** | `main` | 🥇 **La pieza central: el único artefacto medido con CONCESIÓN (*approved destinations*, presupuestos, política) y REGISTRO (*audit evidence*) en la misma caja.** Gobierna **gobernanza de herramientas MCP y confianza A2A con el mismo modelo de frontera** |
+| **Concesión como dato** | [`open-policy-agent/opa`](https://github.com/open-policy-agent/opa) | **Apache-2.0** | `main` | El `granted_scope` se escribe en **Rego**: fichero versionable, revisable y **durable** — que es justo la propiedad que al runtime le falta |
+| **Concesión demostrable** | [`cedar-policy/cedar`](https://github.com/cedar-policy/cedar) | **Apache-2.0** | `main` | Donde haga falta **demostrar** que una concesión no autoriza una acción, en vez de comprobarlo caso a caso |
+| **Vigencia** | [`permitio/opal`](https://github.com/permitio/opal) | **Apache-2.0** | 🔴 **`master`** | Mantiene OPA/Cedar al día: impide que **la concesión publicada y la vigente** diverjan — el fallo que produce un `GrantRecord` mentiroso |
+| **Identidad del ejecutor** | [`oauth2-proxy/oauth2-proxy`](https://github.com/oauth2-proxy/oauth2-proxy) | **MIT** | 🔴 **`master`** | Da al agente **credencial propia**, no la del humano. **Sin esto los otros cuatro campos son decorativos** |
+| **Transporte de herramienta** | [`modelcontextprotocol/python-sdk`](https://github.com/modelcontextprotocol/python-sdk) | **MIT** | `main` | Sus *scopes* OAuth son **el único modelo de concesión nativo del ecosistema agéntico — y es prestado de OAuth 2.1** |
+| **Capa de agente** | [`pydantic/pydantic-ai`](https://github.com/pydantic/pydantic-ai) | **MIT** | `main` | **El único de los 7 marcos con módulo de permisos de primera clase** (`permissions/README.md` en el paquete de harness) ⇒ es el que menos hay que envolver |
+| **Gateway multi-modelo** | [`maximhq/bifrost`](https://github.com/maximhq/bifrost) | **Apache-2.0** | 🔴 **`dev`** | Si el encargo necesita gateway LLM+MCP+A2A en una pieza. ⚠️ **Clonar `dev`: asumir `main` lo declara ausente** |
+
+🥇 **Postura de licencia, y es la mejor noticia comercial del pase: 8 de 8 son MIT o Apache-2.0 —
+100 %.** La capa de política entera es **Apache-2.0** y la de interfaz **MIT**. ⇒ **La frontera
+copyleft/permisiva de este plano NO TOCA la capa de gobierno:** Globant construye y **empaqueta** el
+`GrantRecord` como IP propia sin heredar una sola obligación de copyleft, y lo enchufa a una plataforma
+base que corre **stock** (Odoo **LGPL-3.0**@`20.0`, ERPNext **GPL-3.0**@`develop`, EspoCRM
+**AGPL-3.0**@`master`) por API.
+
+### Los seis pasos, en orden, con el que no se puede saltar marcado
+
+1. **Dar credencial propia al agente** (`oauth2-proxy`). 🔴 **Paso no omitible: mientras el agente actúe
+   con la credencial de una persona, *qué se autorizó* y *qué se hizo* son incomparables, y eso es el
+   defecto que 9 de 9 plataformas base comparten.**
+2. **Escribir el `granted_scope` como política** (Rego en OPA, o Cedar si hay que demostrarlo). **Es un
+   fichero en el repo, no una tabla de la app**: así es versionable y auditable hacia atrás.
+3. **Poner `declared_purpose` apuntando al documento del proveedor** — las *instructions for use* del
+   art. 3 (12). Si el proveedor no publica una, **eso ya es el primer hallazgo del encargo.**
+4. **Interponer la frontera** (`busbar`, o `bifrost` si hace falta multi-protocolo) de modo que
+   **ninguna llamada de herramienta la esquive**. Una frontera esquivable no es una frontera.
+5. **Escribir la acción y el `grant_id` JUNTOS** en la evidencia. 🔴 **Es el paso que el pase 66 midió
+   ausente en 7 de 7: hay trazas y no hay acta.** La traza sin el id del grant no responde la pregunta
+   de la Puerta 41.
+6. **Solapar vigencias al cambiar una concesión** (`valid_from`/`thru`, patrón del `encarregado
+   substituto` brasileño de la `Receta 172`): **nunca cerrar la anterior antes de abrir la nueva**, o
+   queda una ventana en que el agente actúa sin concesión vigente.
+
+### Lo que hay que decirle al cliente, y conviene decirlo antes de firmar
+
+- 🔴 **Esto NO es cumplimiento normativo. No hay norma que lo exija en ninguna de las cuatro
+  regiones.** Se está **añadiendo** una capacidad de prueba, no cerrando un incumplimiento. Venderlo
+  como cumplimiento es exactamente el error que `verticals/solutions.md` lleva seis pases advirtiendo.
+- ⚠️ **No existe formato estándar donde publicarlo.** CycloneDX 1.6 no tiene campo de concesión y su
+  único `scope` **ordena** registrar el componente prohibido-por-política como `required`; SPDX 3.0.1
+  clasifica fase, no autorización. ⇒ **El `GrantRecord` es un artefacto PROPIO**, y eso hay que decirlo
+  —con la ventaja de que, al no haber estándar, **tampoco hay nada a lo que migrar a la fuerza**.
+- ⚠️ **Verificar la rama por defecto antes de clonar nada**: `bifrost`@`dev`, `opal`@`master`,
+  `oauth2-proxy`@`master`, y en plataformas base `odoo`@`20.0`, `ofbiz`@`trunk`, `nocobase`@`v3`,
+  `erpnext`/`dolibarr`/`huly`@`develop`, `krayin`@`2.2`. **Suponer `main` fabrica una ausencia.**
+- 🔴 **Y la licencia se lee por BYTES, nunca por insignia ni por artículo de blog.** Tres de las nueve
+  plataformas base son **API-MUDA** (`NOASSERTION`) y el fichero sí habla: Odoo es **LGPL-3.0**, Twenty
+  **AGPL «mostly»**, y **NocoBase no es OSI en absoluto** — `NocoBase License Agreement`, con
+  **cláusula de no competencia (§ 5.5)** que prohíbe publicar extensiones con funciones sustancialmente
+  similares a su Commercial Edition. **Hoy mismo el canal agregador volvió a publicar «NocoBase es
+  AGPL-3.0», que es falso desde el 2026-11-16.**
+- 🔴 **Al leer una licencia por bytes, anclar el peldaño a la LÍNEA DE TÍTULO** (`67-L1`): la GPL-3.0
+  cita a la AGPL en su § 13 y la LGPL-3.0 incorpora el texto íntegro de la GPL-3.0, de modo que una
+  escalera que haga `grep` en cualquier parte del fichero **declara AGPL a todo GPL-3.0 y a todo
+  LGPL-3.0** — sobre-declarando copyleft, que es la dirección que rompe la arquitectura del encargo.

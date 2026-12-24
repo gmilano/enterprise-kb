@@ -1,0 +1,11 @@
+repo	api_spdx	default_branch	path	bytes	sha12	family_from_bytes	agree
+odoo/odoo	NOASSERTION	20.0	LICENSE	43529	abc09dad5f84	AGPL	NO
+frappe/erpnext	GPL-3.0	develop	license.txt	35148	8b1ba204bb69	AGPL	NO
+apache/ofbiz-framework	Apache-2.0	trunk	LICENSE	11905	e5268bb253fb	Apache	YES
+hcengineering/platform	EPL-2.0	develop	LICENSE	14196	209fe24bf556	EPL	YES
+nocobase/nocobase	NOASSERTION	v3	LICENSE.txt	13857	c75fb6f9570a	Apache	NO
+twentyhq/twenty	NOASSERTION	main	LICENSE	39965	caece25ff05e	AGPL	NO
+krayin/laravel-crm	MIT	2.2	LICENSE	1077	c6dca3b0db5b	MIT	YES
+espocrm/espocrm	AGPL-3.0	master	LICENSE.txt	34522	4df3c306ddda	AGPL	YES
+Dolibarr/dolibarr	GPL-3.0	develop	COPYING	35150	9edff9732822	AGPL	NO
+gmilano/repo-inventado-control-p67	{"message":"Validation Failed","errors":[{"message":"The listed users and repositories cannot be searched either because the resources do not exist or you do not have permission to view them.","resource":"Search","field":"q","code":"invalid"}],"documentation_url":"https://docs.github.com/v3/search/","status":"422"}	{"message":"Validation Failed","errors":[{"message":"The listed users and repositories cannot be searched either because the resources do not exist or you do not have permission to view them.","resource":"Search","field":"q","code":"invalid"}],"documentation_url":"https://docs.github.com/v3/search/","status":"422"}	NO-FILE-11-PATHS	0	-	UNKNOWN-FAMILY	NO

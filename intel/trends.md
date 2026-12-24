@@ -1,7 +1,7 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 📡 Tendencias — Enterprise
@@ -5533,3 +5533,93 @@ En MCP no lo está (indecidible); en Twenty sí (decidible, leyendo 934 cabecera
 buscar `@license` en las cabeceras y `license` en los manifiestos de paquete antes de concluir nada. Y
 cuando el `LICENSE` describa una **transición**, el censo **no resuelve a un SPDX** — registra **la
 fecha de la copia**, que a partir de ese momento es un dato jurídico del proyecto.
+
+## 53. El hueco no está en la previsibilidad: está en la palabra MAL USO. Todas las normas del mundo castigan la DESVIACIÓN, y el fallo agéntico que importa es el CONFORME
+
+Es la tendencia que cierra la Puerta 41, y se sostiene sobre **texto primario leído por bytes** en una
+región y sobre **doctrina citada** en otra.
+
+**Las cuatro regiones construyen su responsabilidad sobre un concepto de DESVIACIÓN:**
+
+| Región | Concepto | Qué tiene que pasar para que la norma enganche |
+| --- | --- | --- |
+| **EMEA** | `reasonably foreseeable misuse`, **AI Act art. 3 (13)** | que el uso **«is not in accordance with its intended purpose»** |
+| **North America** | `scope of authority` (common law de agencia) | que la conducta **salga** del ámbito — y entonces **exculpa al principal** |
+| **APAC** | «comportamiento imprevisible» (IMDA, 20-05-2026) | que sea imprevisible — **término no definido** |
+| **LATAM** | responsabilidad por el **hecho del dependiente** | 🥇 **nada: imputa por el hecho mismo, sin test de previsibilidad** |
+
+🔑 **Tres de las cuatro necesitan una desviación. El fallo agéntico que de verdad produce pérdidas no
+es una desviación: es un fallo CONFORME.** El agente hace exactamente lo que se le autorizó —consulta
+el sistema permitido, llama la herramienta permitida, gasta dentro del presupuesto permitido— y el
+resultado agregado es el daño. **Para el art. 3 (13) eso literalmente no es «misuse» de nada**, porque
+el uso **sí** fue conforme al `intended purpose`. ⇒ **No hay cobertura que ampliar: falta una
+CATEGORÍA.** No existe en ninguna de las cuatro regiones un nombre jurídico para *«hizo lo que se le
+dijo y eso fue el problema»*.
+
+🥇🥇 **Y la contradicción que lo demuestra está DENTRO de un solo artículo.** El AI Act define el
+objeto en el **art. 3 (1)** como *«designed to operate with varying levels of autonomy… may exhibit
+**adaptiveness after deployment**»* y define su ámbito en el **art. 3 (12)** como lo que el
+**PROVEEDOR** fijó *«in the **instructions for use**»*, materiales promocionales y documentación
+técnica. **El sistema cambia después del despliegue; su permiso está escrito antes.** El ámbito que
+gobierna de verdad a un agente —qué herramientas llama, cuánto gasta, qué toca— lo fija el
+**DESPLEGADOR en runtime**, y ese objeto **no aparece en la norma**.
+
+**So what — y son tres consecuencias operativas, no una moraleja:**
+
+1. **No se vende cumplimiento de la Puerta 41, porque no hay nada que cumplir.** Se vende **prueba
+   propia**: el registro de qué se concedió, para poder enfrentarlo después a lo que se hizo.
+2. **El argumento cambia por región y el código no.** EMEA: reconciliar el art. 3 (12) con el runtime,
+   y el art. 26 pone la obligación en el cliente que construyó el agente sobre un GPAI. North America:
+   **California cerró la defensa «fue la IA» y el `Restatement (Third) of Agency` impide tratar al
+   programa como agente** ⇒ el cliente responde y **no tiene con qué demostrar qué autorizó**. APAC:
+   la IMDA dice que **quien tiene control no puede descargarse** y a la vez que **lo imprevisible puede
+   no tener titular** ⇒ el entregable sitúa la frontera. LATAM: se exporta la **categoría**.
+3. **Y la mitad técnica ya está medida: no existe dónde escribirlo.** CycloneDX 1.6 (**262.666 B**,
+   `sha256_12 18f57f748259`) tiene **0** campos de `permission`/`grant`/`entitlement`/`privilege`, sus
+   **5** `authoriz*` son **firmantes humanos de una atestación**, y su único `scope`
+   🔴 **ORDENA colapsar el caso**: *«Components that are installed but due to configuration or other
+   restrictions are **prohibited from being called** must be scoped as **`required`**»* — el componente
+   prohibido por política y el plenamente permitido **comparten valor**. SPDX 3.0.1
+   `LifecycleScopeType` clasifica **CUÁNDO** (`design`…`runtime`), nunca **QUIÉN AUTORIZÓ**.
+
+⚠️ **Reserva de fuente, y va en la tendencia porque la tendencia se apoya en ella:** el art. 3 se leyó
+en un **mirror de GitHub** ([`mcekikj/eu-ai-act-knowledge-graph`](https://github.com/mcekikj/eu-ai-act-knowledge-graph),
+**1 ★**, `NOASSERTION`), cuyos ficheros declaran `source: "OJ L, 2024/1689, 12.7.2024"` y
+`status: "authoritative-text"`. **Es transcripción de tercero leída por bytes, no el DOUE**; `eur-lex`
+no resuelve desde esta sesión (**33.º pase**). Las citas de North America y APAC son **extractos
+servidos por el buscador**. **La estructura del argumento no depende de una sola cita, pero cada cita
+vale lo que vale su canal, y aquí está dicho cuál es.**
+
+## 54. La industria construye el MOMENTO y se salta el REGISTRO — dos pases, dos ejes, misma forma
+
+No es una tendencia de mercado: es una **regularidad medida dos veces sobre los mismos siete marcos**,
+y se publica como regularidad **y no como ley**, con sus dos puntos a la vista.
+
+| Pase | Lo que un reclamo necesita | Lo efímero (construido) | Lo durable (omitido) |
+| --- | --- | --- | --- |
+| **66** | **qué se hizo** | **trazas: 7 de 7** (`tracing\|telemetry\|otel` — crewAI 5.494) | **manifiesto: 0 de 7** (`sbom\|cyclonedx\|spdx`) |
+| **67** | **qué se autorizó** | **portón de aprobación: `approval` = 2.090 · 774 · 659 · 455** | **módulo de permisos: 1 de 7** (`allowed_tools` = 3 · 44 · 61 · 3) |
+
+🔑 **Las dos mitades de la prueba son justamente las dos cosas que nadie persiste.** Hay observabilidad
+sin procedencia y hay portón sin concesión. **El patrón es el mismo: se construye el instante de la
+decisión y se tira el acta.**
+
+🥇 **Y el único marco que modela una concesión de verdad la trajo prestada:**
+`modelcontextprotocol/python-sdk` tiene `scope` con semántica de **autorización** porque lo heredó de
+**OAuth 2.1** (`tests/interaction/auth/test_scopes.py`), no porque la ingeniería de agentes lo
+inventara. **`pydantic/pydantic-ai` es el único con módulo propio** (`permissions/README.md` dentro del
+paquete de harness). Los demás llaman `scope` a otra cosa: **memoria** (crewAI `memory_scope.py`),
+**telemetría/workflow** (`ScopeId.cs`, `BaseUserAgentScope.cs`), **streaming** (`test_scoped_handles.py`).
+
+**So what:** al auditar un marco de agentes, **`approval` ≠ `permission`**. Preguntar por el portón da
+una respuesta tranquilizadora y no sirve: lo que decide un litigio es si existe **un objeto durable que
+diga qué estaba concedido en el momento del hecho**. Hoy, en código abierto, eso se compra en la capa
+de política —**OPA**, **Cedar**, **OPAL**, todos Apache-2.0— o en
+[`GetBusbar/busbar`](https://github.com/GetBusbar/busbar) (**Apache-2.0**, **256 ★**), el único
+artefacto medido que trae **concesión** (*approved destinations*, presupuestos) **y registro**
+(*audit evidence*) en la misma pieza.
+
+⚠️ **Números de `search/code`: son COINCIDENCIAS, no ficheros** (`64-L9`), y órdenes de magnitud.
+🔴 **Y `microsoft/autogen` no entra en la cuenta de 2026-12-23: está ARCHIVADO (62.042 ★) y
+`search/code` devuelve 0 donde el mismo canal devolvió 1.837 horas antes, mientras `ls-remote` y
+`search/repositories` siguen contestando. La causa queda declarada como INDETERMINADA.**

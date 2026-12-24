@@ -1,10 +1,73 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 🏭 Verticales de partida — Enterprise
+
+> ## 🔄 Pase 67, 2026-12-23 — **el catálogo de plataformas base REPRODUCE 9 de 9 (la corrección de NocoBase del pase 66 se sostiene por bytes), y la nominación nº 4 queda CONTESTADA: el riesgo no es que las licencias cambien, es que el CANAL AGREGADOR siga sirviendo la vieja — hoy volvió a publicar «NocoBase AGPL-3.0»**
+>
+> 🥇 **`P5` ACERTADA, 9 de 9.** La nominación nº 4 del pase 66 pedía re-auditar el catálogo *«porque
+> si una plataforma cambió sin que nadie lo notara, hay que suponer que otras también»*. **Se
+> re-auditó. Ninguna otra cambió** — las nueve devuelven exactamente la licencia y la rama que el pase
+> 66 publicó, leídas por bytes en su **rama por defecto correcta** y con la escalera **anclada al
+> título** (`67-L1`; sin anclar rompía 4 de 9).
+>
+> 🔴🔴 **PERO LA AMENAZA REAL APARECIÓ POR OTRO LADO, Y ES PEOR QUE UN CAMBIO DE LICENCIA: la consulta
+> global `open source platform enterprise ERP CRM MIT Apache`, corrida HOY, devolvió literalmente
+> *«NocoBase is fully open-source under the AGPL v3 license»*.** Es **falso desde el 2026-11-16** y el
+> pase 66 ya lo corrigió leyendo **13.857 B** de `LICENSE.txt` en la rama **`v3`**.
+>
+> 🔑 **El dato viejo no está «desactualizado» en el catálogo de esta KB: está VIVO en el canal que
+> alimentaría cualquier catálogo que no lea bytes.** ⇒ **La re-auditoría periódica no es la defensa
+> correcta** —hoy habría salido limpia nueve de nueve y el error seguiría en circulación—; **la
+> defensa correcta es que la celda de licencia NO ACEPTE una fuente que no sea el fichero.** Es la
+> `Receta 204` convertida en política de catálogo.
+>
+> **Las tres filas que hay que llevar a una reunión antes de firmar nada, y las tres son API-MUDA:**
+>
+> | Plataforma | Lo que dice la API | Lo que dicen los bytes | Qué cambia en la arquitectura |
+> | --- | --- | --- | --- |
+> | [odoo/odoo](https://github.com/odoo/odoo) `@20.0` | 🔴 `NOASSERTION` | **LGPL-3.0** (L15, 43.529 B) | **Todo.** Con `NOASSERTION` un comité de arquitectura bloquea; con LGPL-3.0 se despliega sin forkear y la capa de agente queda limpia |
+> | [nocobase/nocobase](https://github.com/nocobase/nocobase) `@v3` | 🔴 `NOASSERTION` | 🔴 **`NocoBase License Agreement`** (L3, 13.857 B) — **no OSI** | **§ 5.5, cláusula de NO COMPETENCIA**: prohibido publicar plugin/skill/template con funciones sustancialmente similares a la Commercial Edition. **El núcleo Community es Apache-2.0 (§ 4.3) y la frontera es el riesgo** |
+> | [twentyhq/twenty](https://github.com/twentyhq/twenty) `@main` | 🔴 `NOASSERTION` | **AGPL-3.0 «mostly»** (L59, 39.965 B) — su L2 dice *«mostly licensed… with two qualifications»* | **«Mostly» no es un SPDX.** Se trata como AGPL y se pregunta por las dos salvedades antes de empaquetar nada encima |
+
+## 🏭 Plataformas base — la celda que decide la Puerta 41: ¿dónde vive el ÁMBITO que el agente recibe?, 2026-12-23 (pase 67)
+
+La Puerta 41 pregunta por el agente que actúa **dentro** de lo concedido. Para una plataforma base eso
+se traduce en una pregunta que **ninguna de las nueve contesta**: *¿existe en el sistema un objeto que
+diga qué le fue concedido a este ejecutor, legible después del hecho?*
+
+| Plataforma | Licencia (bytes) | Rama | Modelo de permisos propio | ¿Es una CONCESIÓN contrastable después? |
+| --- | --- | --- | --- | --- |
+| **Odoo** | **LGPL-3.0** | `20.0` | ✅ grupos y reglas de registro (`ir.rule`), maduro | ⚠️ **es del USUARIO, no del EJECUTOR.** Un agente que actúa con credencial de usuario hereda su ámbito y **no deja constancia de que el actor fue un agente** |
+| **ERPNext** | **GPL-3.0** | `develop` | ✅ roles + permisos por `DocType` | ⚠️ igual: la concesión es al rol humano |
+| **Apache OFBiz** | **Apache-2.0** | `trunk` | ✅ `security` por servicio | ⚠️ igual |
+| **Huly** | **EPL-2.0** | `develop` | ✅ por espacio | ⚠️ igual |
+| **NocoBase** | 🔴 **propietaria** | `v3` | ✅ ACL por colección | ⚠️ igual · 🔴 **y la frontera comercial del § 5.5 limita qué se puede PUBLICAR encima** |
+| **Twenty** | **AGPL «mostly»** | `main` | ✅ roles | ⚠️ igual |
+| **Krayin** | **MIT** | `2.2` | ✅ ACL Laravel | ⚠️ igual |
+| **EspoCRM** | **AGPL-3.0** | `master` | ✅ roles + equipos | ⚠️ igual |
+| **Dolibarr** | **GPL-3.0** | `develop` | ✅ permisos por módulo | ⚠️ igual |
+
+🥇🥇 **EL HALLAZGO DE VERTICALES, Y ES EL MISMO EN 9 DE 9: todas tienen un modelo de permisos MADURO y
+ninguna tiene el objeto que la Puerta 41 necesita.** El modelo de permisos de un ERP concede a un
+**USUARIO**. Cuando un agente actúa con la credencial de ese usuario:
+
+1. **Hereda un ámbito que no se le concedió a él** — nadie decidió «este agente puede emitir notas de
+   crédito»; se decidió que **esa persona** podía.
+2. **No queda registro de que el actor fue un agente**, de modo que *«qué se autorizó»* y *«qué se
+   hizo»* **no se pueden enfrentar después**, que es la prueba entera de un reclamo.
+3. 🔴 **Y para la norma europea eso significa que el `intended purpose` del art. 3 (12) —fijado por el
+   PROVEEDOR en las instrucciones de uso— no tiene en el sistema ninguna contrapartida verificable.**
+
+⚠️ **El aviso de alcance, que es de este plano y no de las plataformas:** esto **no es un defecto de
+producto**. Ninguna de las nueve se diseñó para tener actores no humanos, y la norma tampoco se lo
+pide. Se implementa como **capa explícita** (`Receta 204`) sobre
+[`GetBusbar/busbar`](https://github.com/GetBusbar/busbar) (**Apache-2.0**) u
+[`open-policy-agent/opa`](https://github.com/open-policy-agent/opa) (**Apache-2.0**), y **se le dice
+al cliente que lo está AÑADIENDO él, no cumpliendo una obligación existente.**
 
 > ## 🔄 Pase 66, 2026-12-23 — **🔴 CORRECCIÓN DE CATÁLOGO GRAVE: NocoBase YA NO ES AGPL-3.0 — cambió de licencia el 16 de noviembre de 2026 y esta KB lleva cinco semanas publicando el dato viejo. Y la rama por defecto del tramo ERP/CRM no es `main` en 8 de 9 filas**
 >

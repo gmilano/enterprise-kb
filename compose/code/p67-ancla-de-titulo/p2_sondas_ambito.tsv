@@ -1,0 +1,8 @@
+repo	files	permission	allowed_tools	approval	scope
+crewAIInc/crewAI	50560	2412	3	2090	4912
+microsoft/agent-framework	5056	234	44	774	904
+openai/openai-agents-python	1702	103	3	455	263
+pydantic/pydantic-ai	7392	742	61	659	1266
+modelcontextprotocol/python-sdk	1832	66	0	1	431
+microsoft/autogen	0	0	0	0	0
+langchain-ai/langgraph	637	40	1	6	77

@@ -1,14 +1,109 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 📈 Repos trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-23 — sexagesimosexto pase (latest) — **EL NOVENO ESTADO DE LICENCIA, Y ES EL PRIMERO EN QUE `NOASSERTION` ES LA RESPUESTA CORRECTA: la concesión no es del repo ni del fichero, es DE LA CONTRIBUCIÓN, y el discriminante no está en el repositorio**
+## 2026-12-23 — sexagesimoséptimo pase (latest) — **EL CENSO DE RUIDO PARTIDO POR QUIÉN ACUÑÓ EL TÉRMINO: el brazo INDUSTRIA sale limpio a la primera y el umbral `< 1.000` del brazo NORMA se rompe por TERCER PASE CONSECUTIVO — la magnitud nunca fue el discriminante, lo es el RENDIMIENTO ON-FUNCTION EN LA CABECERA**
+
+> El pase 66 nominó partir en dos la sonda por instrumento (`66-L4`): `cyclonedx` (acuñado por la
+> **industria**) dio 2.002 y `"product liability directive"` (acuñado por una **norma**) dio 2. `P9`
+> selló esa partición como par falsable. **El brazo de industria acertó entero. El de norma reventó
+> el umbral — y al reventarlo enseñó cuál era la variable de verdad.**
+
+### 🔎 Censo de ruido `#441`-`#448` — ocho sondas, `total_count` y atribución de cabecera leída
+
+| id | Acuñador | Token | `total_count` | Cabecera (atribución real) | On-function |
+| --- | --- | --- | --- | --- | --- |
+| `#441` | **INDUSTRIA** | `scope` | **271.843.328** | `Qihoo360/Atlas:NEWS` · `vifm/vifm:NEWS` · `vim-ruby/vim-ruby:NEWS` | 🔴 **0** |
+| `#442` | **INDUSTRIA** | `permission` | **293.601.280** | `vifm/vifm:NEWS` · `PipeWire/pipewire:NEWS` · `dfu-programmer:NEWS` | 🔴 **0** |
+| `#443` | **INDUSTRIA** | `guardrail` | **6.758.400** | `killop/anything_about_game:Jev.md` · `mongodb-labs/origami:CLI.md` | 🔴 **0** |
+| `#444` | **INDUSTRIA** | `allowed_tools` | **576.512** | 🔴 `CryptoDmitry/Ghost-Agent:**CLAUDE.md**` · `pymedphys/pymedphys:**CLAUDE.md**` · `ruvnet/Bot-Generator-Bot:README.md` | 🔴 **0** |
+| `#445` | **NORMA** | `"reasonably foreseeable misuse"` | **3.264** | 🥇 `mcekikj/eu-ai-act-knowledge-graph:EU-AI-Act-Vault/03 Definitions/reasonably foreseeable misuse.md` · `HiveForensics-AI/knolo-core:examples/eu-ai-act-…` | 🥇 **SÍ** |
+| `#446` | **NORMA** | `"intended purpose" agent` | **75.776** | 🔴 `microsoft/teams.ts:**AGENTS.md**` · `agiresearch/WarAgent:README.md` · `codfish/…:**AGENT.md**` | 🔴 **0** |
+| `#447` | **NORMA** | `"scope of authority"` | **18.976** | `readium/architecture:server/origin.md` · `officecli/officedex:marketing/…` · `ziyan/spider:data/chaos/007.txt` | 🔴 **0** |
+| `#448` | **NORMA** | `"vicarious liability"` | **35.008** | ⚠️ `ActuarialNotes/Actuarial-Notes-Wiki:Concepts/Vicarious Liability.md` (nota de concepto, **no implementación**) | ⚠️ parcial |
+
+⚠️ `search/code` cuenta **COINCIDENCIAS, no ficheros** (`64-L9`): son órdenes de magnitud.
+
+### 🎯 `P9` — PARTIDA, y la mitad que falla es la que enseña
+
+- ✅ **Brazo INDUSTRIA, limpio a la primera:** los cuatro tokens **≥ 100.000** (sellado) y **0
+  on-function** (sellado). **4 de 4.**
+- 🔴 **Brazo NORMA, umbral ROTO:** sellado `< 1.000`; medido **3.264 · 18.976 · 35.008 · 75.776**.
+  **Roto por 3,3× en el mejor caso y por 75× en el peor.** ✅ Su control positivo (**≥ 1 acierto
+  on-function**) **sí disparó**: `#445` devolvió el fichero de definiciones del término exacto.
+
+🥇🥇 **`67-L2` — EL UMBRAL DE RECUENTO LLEVA TRES PASES FALLANDO Y YA FALLÓ EN LOS DOS BRAZOS DE LA
+PARTICIÓN QUE LO IBA A SALVAR.** El pase 65 lo rompió, el 66 lo rompió con `cyclonedx` = 2.002, y este
+lo rompe con los cuatro tokens de norma. **La partición por ACUÑADOR era la variable correcta —el
+brazo industria salió perfecto— pero el umbral nunca fue el discriminante.** Lo que ha funcionado en
+los tres pases, sin una sola excepción, es **la ATRIBUCIÓN DE CABECERA**: mirar **qué fichero
+encabeza** el resultado. ⇒ **Se retira el umbral de recuento de la tendencia 49 y se queda sólo el
+test de cabecera.** Tres refutaciones compran una simplificación: **la sonda pasa de dos criterios a
+uno, y el que sobrevive es el barato.**
+
+### 🔴 `66-L3` de `energy` CONFIRMADA AQUÍ Y EXTENDIDA A DOS NOMBRES MÁS — y contamina también el brazo NORMA
+
+`energy` retiró `agent` como token de `search/code` porque **`AGENTS.md` vive en 1.468.416 ficheros**
+y actúa de **portador de convención**. Medido en este plano, el portador aparece con **tres nombres**:
+
+- **`#444` `allowed_tools`** — cabecera: **`CLAUDE.md`** ×2 de 3. **Nombre nuevo del portador.**
+- **`#446` `"intended purpose" agent`** — cabecera: **`AGENTS.md`** y **`AGENT.md`** (singular).
+  🔴 **Y esto es lo nuevo: el portador contamina un token acuñado por una NORMA, no sólo los de
+  industria.** La frase *«intended purpose»* es del art. 3 (12) del AI Act y su cabecera en GitHub la
+  ocupa un fichero de instrucciones para agentes de código.
+
+⇒ **La retirada de `agent` no basta: `AGENTS.md`, `AGENT.md` y `CLAUDE.md` son el mismo mecanismo con
+tres nombres, y el filtro tiene que ser por FICHERO PORTADOR, no por token.** 📌 **Propagar a las
+otras once industrias — que es exactamente lo que `65-L3` reprochó a `64-L3` no haber hecho, y lo que
+`energy` pidió en su nominación nº 4.**
+
+### 🥇🥇🥇 La inversión del censo: la sonda `#445` NO era ruido — trajo el TEXTO PRIMARIO que lleva 33 pases inalcanzable
+
+`eur-lex` no resuelve desde esta sesión (**33.º pase**). `#445` devolvió en cabecera
+[`mcekikj/eu-ai-act-knowledge-graph`](https://github.com/mcekikj/eu-ai-act-knowledge-graph) — ⚠️ **1 ★,
+SPDX `NOASSERTION`, push 2026-07-24** — un **vault Obsidian del AI Act** cuyos ficheros declaran
+`source: "OJ L, 2024/1689, 12.7.2024"` y `status: "authoritative-text"`. **Leídos íntegros por
+`raw.githubusercontent.com`:**
+
+| Fichero | Bytes | `sha256_12` | Punto del art. 3 |
+| --- | --- | --- | --- |
+| `03 Definitions/AI system.md` | 4.671 | `e1e78dcb91a4` | **(1)** |
+| `03 Definitions/intended purpose.md` | 1.492 | `544d7b9c55eb` | **(12)** |
+| `03 Definitions/reasonably foreseeable misuse.md` | 1.046 | `36c999650856` | **(13)** |
+
+🥇 **`E65-L3` («cuando un host rechace, probar el contiguo») se generaliza a su forma fuerte, y es la
+regla más reutilizable que este pase produce: cuando el HOST primario está bloqueado, el TEXTO
+primario puede seguir siendo alcanzable porque ALGUIEN LO ESPEJÓ DENTRO DE UN REPOSITORIO.** `energy`
+encontró lo mismo con `manfredjr/legal-br` transportando el DOU brasileño. **Dos industrias, dos
+regiones, mismo mecanismo ⇒ se publica como regularidad: el corpus de código es un ESPEJO PARCIAL DEL
+BOLETÍN OFICIAL, y se busca con el token de la NORMA, no con el del producto.**
+
+⚠️ **Y la reserva que lo acota, dicha aquí y repetida en cada uso: un mirror de 1 ★ con `NOASSERTION`
+NO es el Diario Oficial.** Sube de **comentario secundario** a **transcripción de tercero leída por
+bytes**; no llega a primario. La URL de `eur-lex` que el propio mirror imprime **tampoco resuelve**.
+**`2066-G1` queda parcialmente pagado, NO cerrado.**
+
+🥇 **Pero ya rindió: el comentario secundario situaba estas definiciones en los puntos (24) y (25);
+el mirror las pone en el (12) y el (13).** Un nivel más cerca de la fuente **corrigió un numeral que
+tres sobres habrían citado mal.**
+
+### ✅ Dos canales, control negativo disparando en ambos, y un TERCER canal que hoy miente
+
+| Canal | Estado | Nota |
+| --- | --- | --- |
+| `search/repositories` | ✅ responde | único camino a metadatos (`repos/{owner}/{repo}` sigue **403**) |
+| `raw.githubusercontent.com` | ✅ **200** | 8.º pase confirmando `E65-L3`; `curl -sI` contra `github.com` sigue **403** |
+| `git ls-remote --symref` | ✅ responde | **tres de cuatro filas re-sondeadas NO están en `main`/`master`**: `bifrost`@`dev`, `ofbiz-framework`@`trunk`, `nocobase`@`v3` ⇒ **`P4` ACERTADA** |
+| `search/code` | 🔴 **miente en repos ARCHIVADOS** | `microsoft/autogen` (62.042 ★, `archived=true`): **0** hoy, **1.837** en el pase 66 de hoy mismo. Los otros tres canales siguen contestando. **Causa INDETERMINADA, declarada así.** |
+| Control negativo `gmilano/repo-inventado-control-p67` | ✅ **dispara en los dos** | `422` + ausencia en 11 paths |
+
+## 2026-12-23 — sexagesimosexto pase — **EL NOVENO ESTADO DE LICENCIA, Y ES EL PRIMERO EN QUE `NOASSERTION` ES LA RESPUESTA CORRECTA: la concesión no es del repo ni del fichero, es DE LA CONTRIBUCIÓN, y el discriminante no está en el repositorio**
 
 > Nueve estados de licencia lleva censados esta flota. El noveno aparece en un repositorio de
 > **93.113 ★** y rompe un supuesto que los ocho anteriores respetaban: **que la licencia es una

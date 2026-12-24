@@ -1,14 +1,110 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 📈 Agentes trending — Enterprise
 
 > **APPEND-ONLY.** Newest dated section first; history is kept below it.
 
-## 2026-12-23 — sexagesimosexto pase (latest) — **Puerta 40: ¿quién responde del componente que NADIE integró, sino que el AGENTE eligió en runtime? — 7 DE 7 FRAMEWORKS TIENEN TRAZAS Y 0 DE 7 TIENEN MANIFIESTO: la industria construyó OBSERVABILIDAD y se saltó PROCEDENCIA**
+## 2026-12-23 — sexagesimoséptimo pase (latest) — **Puerta 41: ¿quién responde cuando el agente actúa DENTRO del ámbito que se le dio? — LA INDUSTRIA CONSTRUYÓ LA PUERTA Y SE SALTÓ LA CONCESIÓN: ~7 de 7 marcos tienen PORTÓN DE APROBACIÓN y 1 de 7 tiene MÓDULO DE PERMISOS**
+
+> **El pase 66 midió que 7 de 7 marcos tienen trazas y 0 de 7 tienen manifiesto.** Un reclamo de
+> responsabilidad necesita **dos** piezas: **qué se autorizó** y **qué se hizo**. El pase 66 midió la
+> segunda. Este mide la primera, y **sale peor**.
+
+### 🥇🥇🥇 El hallazgo del pase, medido por ÁRBOL y por RUTA en los 7 marcos del pase 66
+
+| Marco | `permission` | `approval` | `allowed_tools` | Módulo de permisos persistido | Veredicto |
+| --- | --- | --- | --- | --- | --- |
+| [crewAIInc/crewAI](https://github.com/crewAIInc/crewAI) | 2.412 | **2.090** | 3 | 🔴 **no** — su `scope` es `memory_scope.py` (ámbito de MEMORIA) | portón |
+| [microsoft/agent-framework](https://github.com/microsoft/agent-framework) | 234 | **774** | 44 | 🔴 **no** — `ScopeId.cs`, `BaseUserAgentScope.cs` son workflow/telemetría; los permisos sólo aparecen en una **muestra** de proveedor | portón |
+| [openai/openai-agents-python](https://github.com/openai/openai-agents-python) | 103 | **455** | 3 | ⚠️ **parcial** — `docs/ref/sandbox/permissions.md` y `tests/test_agent_scoped_approvals.py`, pero es permiso de **SANDBOX** (parcheo de ficheros), no concesión de herramienta | portón + sandbox |
+| [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai) | 742 | 659 | **61** | 🥇 **SÍ, DE PRIMERA CLASE** — `docs/harness/permissions.md` + `src/pydantic_ai_harness/.../permissions/README.md` | **concesión** |
+| [modelcontextprotocol/python-sdk](https://github.com/modelcontextprotocol/python-sdk) | 66 | **1** | 0 | ⚠️ **SÍ, PERO PRESTADO** — `tests/interaction/auth/test_scopes.py`: *scopes* de **OAuth**, bajo `auth/` | concesión heredada |
+| [microsoft/autogen](https://github.com/microsoft/autogen) | 🔴 **0** | 🔴 **0** | 🔴 **0** | 🔴 **NO MEDIBLE — repositorio ARCHIVADO** | — |
+| [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) | 40 | 6 | 1 | 🔴 **no** — `test_scoped_handles.py` es streaming | nada |
+
+⚠️ **Los números son COINCIDENCIAS, no ficheros** (`64-L9`), y son órdenes de magnitud.
+
+🔑 **La asimetría es el hallazgo: `approval` saca 2.090 · 774 · 659 · 455 y `allowed_tools` saca
+3 · 44 · 61 · 3.** ⇒ **La industria construyó el MOMENTO (el portón que pregunta «¿autorizas esto
+ahora?») y se saltó el REGISTRO (qué quedó autorizado, de forma durable y contrastable después).**
+**Es exactamente la misma forma que el pase 66 encontró en el otro eje** — trazas sí, manifiesto no —
+y con eso ya son **dos puntos en la misma dirección**, que se publican como **regularidad, no como
+ley**: *de lo que un reclamo de responsabilidad necesita, el ecosistema construye lo efímero y omite
+lo durable.*
+
+🥇 **Y el único que modela una CONCESIÓN de verdad la heredó: el MCP SDK tiene `scope` con semántica
+de AUTORIZACIÓN porque lo trajo de OAuth 2.1.** ⇒ **El modelo de concesión de este ecosistema no lo
+diseñó la ingeniería de agentes: lo diseñó la autorización web hace quince años, y el agente lo está
+usando prestado.** `P2` **ACERTADA: 3 de 7 = 42,9 %** (sellado < 50 %), con su control positivo
+**disparado** (`pydantic-ai` sí lo tiene ⇒ **no** es canal caído).
+
+### 🥇🥇 El artefacto que SÍ tiene las dos mitades, y pesa 256 estrellas
+
+[`GetBusbar/busbar`](https://github.com/GetBusbar/busbar) — **Apache-2.0**, `main`, **474** ficheros
+indexados, README **15.393 B** (`sha256_12 b141dd1d7433`), último push **2026-12-23**:
+
+> *«The self-hosted **execution boundary** for AI systems… puts policy, budgets, routing, resilience
+> and **audit evidence** [in the path]… **approved destinations**… **MCP tool governance and A2A
+> agent trust use the same execution-boundary model**… An **enforcement boundary** only works if
+> teams can deploy it on every [path].»*
+
+🔑 **Concesión (`approved destinations`, presupuestos, política) + registro (`audit evidence`) en el
+mismo artefacto y bajo licencia permisiva.** Es el único del plano. **256 ★ contra las 396.682 de
+`openclaw`**: la pieza que la norma necesita vuelve a ser la que nadie mira (`T47` se repite).
+
+### 🔴 El décimo estado del canal de licencia/censo: **DE-INDEXACIÓN POR ARCHIVO**, y zeroea UN canal de tres
+
+[`microsoft/autogen`](https://github.com/microsoft/autogen) — **62.042 ★**, `archived=true`, último
+push **2026-11-12**:
+
+| Canal | Respuesta hoy | Respuesta del pase 66 (mismo día, horas antes) |
+| --- | --- | --- |
+| `search/code` (`repo:microsoft/autogen`) | 🔴 **0** | **1.837 ficheros** |
+| `search/repositories` | ✅ metadatos completos (★, SPDX `CC-BY-4.0`, `main`) | ✅ |
+| `git ls-remote --symref HEAD` | ✅ `ref: refs/heads/main` + SHA vivo | ✅ |
+
+🔴 **Un censo que use SÓLO `search/code` habría publicado «este marco no tiene modelo de permisos»
+cuando la verdad es «este marco ya no está indexado».** Es el defecto del pase 64 —*una sonda que no
+distingue «no existe» de «no llego» fabrica una ausencia*— reproducido sobre un **eje nuevo: el
+estado ARCHIVADO**. ⚠️ **Honestidad sobre la causa: el flag de archivo es del 2026-11-12 y el pase 66
+aún leyó 1.837 ficheros hoy mismo. La causa del cero queda INDETERMINADA entre (a) de-indexación
+ocurrida en las últimas horas y (b) diferencia en la forma de la consulta. Se publica el par de
+números con su hora y la ambigüedad declarada, no una explicación elegida.**
+
+### 🔴 `67-L3` — `in:path` se equivocó en LAS DOS DIRECCIONES en la misma medición
+
+- **Falso positivo:** `pydantic-ai` devolvió **33** para `scope in:path`, encabezado por
+  **`.macroscope/`** — `scope` es substring de *macroscope*, *periscope*, *scoped_handles*.
+- **Falso negativo:** **`busbar` dio 0 y 0**, siendo el artefacto más on-function del plano.
+
+⇒ **Retirada como sonda de capacidad salvo anclada por palabra.** Mecanismo **distinto** del portador
+de fichero de convención (`66-L3`, `AGENTS.md`): allí el ruido lo trae un FICHERO, aquí un
+**SUBSTRING de ruta**.
+
+### ⛔ Las cuatro consultas globales del encargo, corridas y puntuadas POR NOMBRE (56.ª medición)
+
+`top open source AI agents enterprise 2026 github MIT` · `github trending enterprise AI 2026` ·
+`open source platform enterprise ERP CRM MIT Apache` · `AI enterprise industry trends 2026`.
+
+🥇 **ROMPEN 55 PASES DE CERO: la segunda consulta devolvió DOS ALTAS ADOPTABLES**, ambas verificadas
+por API y por `ls-remote` — **`GetBusbar/busbar`** (*«Control what AI can do before it acts»*, en la
+lista de Trendshift de mediados de noviembre) y **`maximhq/bifrost`**. **La sonda que llevaba 55
+pases sin rendir, rindió cuando la puerta pasó a preguntar por la FRONTERA DE EJECUCIÓN, que es
+vocabulario de producto y no de norma.** 📌 **Lección: la consulta no era mala; estaba desalineada con
+el objeto de las puertas anteriores.**
+
+🔴 **Y las otras tres siguen a cero, con el precio medido:** la tercera republicó **«NocoBase es
+AGPL-3.0»** —**falso desde el 2026-11-16**, corregido por el pase 66 leyendo 13.857 B— y la cuarta
+republicó **«Colorado efectiva 2026-06-30»**, que el pase 66 ya registró **en disputa**. ⇒ **El canal
+agregador no sólo no aporta: transporta activamente el dato que esta KB ya corrigió.** Con el numeral
+equivocado del AI Act (puntos 24/25 en vez de 12/13), son **tres datos secundarios erróneos medidos en
+un solo pase.**
+
+## 2026-12-23 — sexagesimosexto pase — **Puerta 40: ¿quién responde del componente que NADIE integró, sino que el AGENTE eligió en runtime? — 7 DE 7 FRAMEWORKS TIENEN TRAZAS Y 0 DE 7 TIENEN MANIFIESTO: la industria construyó OBSERVABILIDAD y se saltó PROCEDENCIA**
 
 > **La Puerta 39 cerró con «nadie paga, y quien recibe el parche tampoco responde».** La 40 va al
 > eslabón que esta KB construye con sus propias manos: **el componente que el agente resuelve solo.**

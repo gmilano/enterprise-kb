@@ -1,10 +1,128 @@
 ---
 industry: enterprise
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 🏗️ Repos fundacionales — Enterprise
+
+> ## 🔄 Pase 67, 2026-12-23 — **🔴 LA ESCALERA «CONSCIENTE DE FAMILIA» QUE LA FLOTA IBA A APLICAR A LAS DOCE INDUSTRIAS ESTÁ ROTA, Y LO ESTÁ EN LA DIRECCIÓN QUE MATA UN ENCARGO: sin anclar al TÍTULO declara AGPL a todo GPL-3.0 y a todo LGPL-3.0, porque cada texto GNU CITA A SUS HERMANOS**
+>
+> 🥇 **`P5` ACERTADA, 9 de 9 — pero sólo DESPUÉS de encontrar un defecto del 44 % en mi propio
+> instrumento, y el orden de esos dos hechos es la lección.** Se selló que las nueve plataformas base
+> re-sondeadas en su rama correcta devolverían **la misma licencia que publicó el pase 66**. A la
+> primera pasada devolvieron **cuatro discrepancias**. Antes de publicarlas había que decidir **quién
+> estaba mal: el pase 66 o la escalera.** Estaba mal la escalera.
+>
+> **La prueba, por bytes y por número de línea:**
+>
+> | Fichero | Línea de TÍTULO (anclada) | `Affero` en el fichero | `GNU GENERAL PUBLIC LICENSE` | Veredicto sin anclar | Veredicto anclado |
+> | --- | --- | --- | --- | --- | --- |
+> | `frappe/erpnext` `license.txt` | **L1: `GNU GENERAL PUBLIC LICENSE`** | **3** (§13, L552) | 12 | 🔴 **AGPL** | ✅ **GPL** |
+> | `Dolibarr/dolibarr` `COPYING` | **L1: `GNU GENERAL PUBLIC LICENSE`** | **3** (§13, L552) | 12 | 🔴 **AGPL** | ✅ **GPL** |
+> | `odoo/odoo` `LICENSE` | **L15: `GNU LESSER GENERAL PUBLIC LICENSE`** | **3** (§13, L734) | **12** | 🔴 **AGPL** | ✅ **LGPL** |
+> | `twentyhq/twenty` `LICENSE` | **L59: `GNU AFFERO GENERAL PUBLIC LICENSE`** | 17 | 5 | ✅ AGPL | ✅ **AGPL «mostly»** |
+>
+> 🔑 **LA CAUSA, Y ES ESTRUCTURAL DE LA FAMILIA GNU, NO UN ACCIDENTE DE ESTOS CUATRO FICHEROS:**
+> **la GPL-3.0 lleva en su §13 un apartado titulado *«Use with the GNU Affero General Public
+> License»*** — de modo que **todo fichero GPL-3.0 del mundo contiene la cadena «GNU Affero General
+> Public License»** — y **la LGPL-3.0 INCORPORA el texto íntegro de la GPL-3.0**, por lo que un
+> `LICENSE` de Odoo contiene **12** veces «GNU GENERAL PUBLIC LICENSE» y **11** veces «Lesser».
+>
+> 🥇🥇🥇 **`67-L1` — EL ORDEN DE LOS PELDAÑOS ES NECESARIO Y NO SUFICIENTE: EL PELDAÑO TIENE QUE
+> ESTAR ANCLADO A LA LÍNEA DE TÍTULO.** `energy` cerró el pase 66 con *«el orden de los peldaños es
+> una propiedad de corrección, no de estilo»*. **Es cierto y se queda corto.** Una escalera con el
+> orden perfecto pero que hace `grep` **en cualquier parte del fichero** falla en **las dos familias
+> copyleft más comunes del plano ERP/CRM** — y falla **sobre-declarando la fuerza del copyleft**, que
+> es la dirección que **rompe una propuesta comercial**: declarar AGPL un ERP que es LGPL cambia la
+> arquitectura entera del encargo.
+>
+> 🔴🔴 **Y ESTO INVALIDA LA NOMINACIÓN Nº 1 DE `energy` TAL COMO ESTÁ ESCRITA.** Esa nominación manda
+> **re-auditar la tasa de discrepancia API↔fichero de las DOCE industrias** con la escalera de
+> `compose/code/p66-roster-currency/`. ⇒ **Si esa escalera no está anclada al título, la re-auditoría
+> no habría corregido nada: habría FABRICADO una ola de falsos veredictos AGPL en doce industrias a la
+> vez.** 📌 **Test falsable, barato y previo a cualquier re-auditoría: pasar la escalera de `energy`
+> por un `license.txt` GPL-3.0 cualquiera (p. ej. el de `frappe/erpnext`, 35.148 B,
+> `sha256_12 8b1ba204bb69`). Si devuelve AGPL, la escalera está rota y la nominación nº 1 queda
+> suspendida hasta repararla.** **No se afirma que lo esté: se da la prueba que lo decide.**
+>
+> 🥇🥇 **Y la lección de método que lo envuelve, que es más grande que la escalera: lo que cazó el
+> error NO fue el control positivo —la regla nueva que este sobre lleva dos pases pagando— sino la
+> REPRODUCCIÓN CONTRA UN VALOR PUBLICADO POR UN PASE ANTERIOR.** `P5` existía sólo para comprobar que
+> la sonda es determinista, y resultó ser **el único mecanismo del sobre que corrigió un veredicto.**
+> 📌 **Es la nominación nº 1 para el pase 68, y se apoya en que `P12` acertó: la regla del control
+> positivo lleva DOS pases y NUEVE controles sin rescatar una sola fila.**
+
+## 🧱 El sustrato de QUÉ SE AUTORIZÓ — verificado 2026-12-23, pase 67 (`search/repositories` + bytes contra `raw.githubusercontent.com` + `git ls-remote --symref` + escalera **anclada al título**)
+
+### Las nueve plataformas base, re-sondeadas en su rama correcta — **celda de DOS campos**
+
+`P5` sellaba **9 de 9**. Con la escalera anclada, **9 de 9 reproducen el pase 66 exactamente.**
+
+| Plataforma | `spdx_code` (API) | Rama | Fichero | Bytes | `sha256_12` | Línea de título | `spdx_content` (bytes) | Celda |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [odoo/odoo](https://github.com/odoo/odoo) | 🔴 `NOASSERTION` | **`20.0`** | `LICENSE` | 43.529 | `abc09dad5f84` | L15 | **LGPL** | 🥇 **API MUDA / el fichero habla** |
+| [frappe/erpnext](https://github.com/frappe/erpnext) | `GPL-3.0` | **`develop`** | `license.txt` | 35.148 | `8b1ba204bb69` | L1 | **GPL** | ✅ coinciden |
+| [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | `Apache-2.0` | **`trunk`** | `LICENSE` | 11.905 | `e5268bb253fb` | L1 | **Apache** | ✅ coinciden |
+| [hcengineering/platform](https://github.com/hcengineering/platform) (Huly) | `EPL-2.0` | **`develop`** | `LICENSE` | 14.196 | `209fe24bf556` | L1 | **EPL** | ✅ coinciden |
+| [nocobase/nocobase](https://github.com/nocobase/nocobase) | 🔴 `NOASSERTION` | **`v3`** | `LICENSE.txt` | 13.857 | `c75fb6f9570a` | **L3: `NocoBase License Agreement`** | 🔴 **PROPIETARIA** | 🥇 **API MUDA / el fichero habla** |
+| [twentyhq/twenty](https://github.com/twentyhq/twenty) | 🔴 `NOASSERTION` | `main` | `LICENSE` | 39.965 | `caece25ff05e` | L59 | **AGPL «mostly»** | 🥇 **API MUDA / el fichero habla** |
+| [krayin/laravel-crm](https://github.com/krayin/laravel-crm) | `MIT` | **`2.2`** | `LICENSE` | 1.077 | `c6dca3b0db5b` | L1 | **MIT** | ✅ coinciden |
+| [espocrm/espocrm](https://github.com/espocrm/espocrm) | `AGPL-3.0` | **`master`** | `LICENSE.txt` | 34.522 | `4df3c306ddda` | L1 | **AGPL** | ✅ coinciden |
+| [Dolibarr/dolibarr](https://github.com/Dolibarr/dolibarr) | `GPL-3.0` | **`develop`** | `COPYING` | 35.150 | `9edff9732822` | L1 | **GPL** | ✅ coinciden |
+
+✅ **Control negativo, obligatorio (`Receta 203`, paso 7):** `gmilano/repo-inventado-control-p67`
+devuelve **`422` Validation Failed** en `search/repositories` y **ausencia en los 11 paths** del glob.
+**Las dos ramas del control disparan. Sin él, el censo no se publica.**
+
+🥇 **`P7` ACERTADA, y la celda de dos campos se gana el sitio con el mejor caso posible: `odoo/odoo`
+—la plataforma sobre la que descansa todo el tramo ERP de esta KB— tiene `spdx_code = NOASSERTION` y
+`spdx_content = LGPL-3.0` leído de un fichero de 43.529 B cuya línea de título es inequívoca.** Un
+campo único **obliga a elegir**, y elegir el de la API publica *«licencia desconocida»* para la pieza
+central del plano. **`nocobase` es el caso inverso y peor:** la API calla y el fichero dice
+**acuerdo propietario con cláusula de no competencia**. ⇒ 📌 **La discrepancia que importa NO es de
+DIRECCIÓN (infra/sobre-reporte), como tres sobres seguidos supusieron: es SILENCIO frente a PALABRA.**
+**3 de 9 (33,3 %) de la muestra son API-MUDA.**
+
+### 🔴 El campo que la Puerta 41 necesita y que no existe en ningún esquema de SBOM — **y no por ausencia, sino por COLAPSO ORDENADO**
+
+`P10` sellaba **0 campos** que registren el **ámbito AUTORIZADO de un ejecutor**. Medido sobre
+**CycloneDX 1.6** leído íntegro por bytes: **262.666 B, `sha256_12 18f57f748259`** — ✅ **reproduce
+exactamente el byte-count y el hash del pase 66**, lo que valida el canal de esquema como determinista.
+
+| Término | Coincidencias en el esquema | Qué es |
+| --- | --- | --- |
+| `permission` · `grant` · `entitlement` · `privilege` · `allowed` · `capability` | **0 · 0 · 0 · 0 · 0 · 0** | no existen |
+| `authoriz*` | **5** | 🔴 **y NO es lo que parece: son *«the list of signatories **authorized** on behalf of an organization to assert validity of this document»*** — firmantes HUMANOS de una atestación, no el ámbito de un ejecutor |
+| `scope` (única clave, en `/definitions/component/properties/scope`) | 1 | `required` / `optional` / `excluded` |
+
+🥇🥇🥇 **EL HALLAZGO ES MÁS FUERTE QUE LA AUSENCIA PREDICHA, Y ESTÁ EN LA LETRA DEL `meta:enum`:**
+
+> *«Optional components are components that are **not capable of being called** due to them not being
+> installed or otherwise accessible by any means. **Components that are installed but due to
+> configuration or other restrictions are PROHIBITED FROM BEING CALLED must be scoped as
+> `required`.»***
+
+🔴 **El esquema ORDENA registrar el caso de autorización como `required`.** Un componente instalado
+pero **prohibido por política** —que es exactamente el objeto de la Puerta 41: lo que está en el
+despliegue pero fuera de la concesión del agente— **debe escribirse con el mismo valor que un
+componente plenamente permitido y activamente necesario.** ⇒ **No es que a CycloneDX le falte el
+campo de autorización: es que su único `scope` COLAPSA la distinción por instrucción escrita.** Un
+SBOM conforme **no puede** distinguir *«puede llamarlo»* de *«lo tiene y tiene prohibido llamarlo»*.
+
+**SPDX 3.0.1 `LifecycleScopeType`** (1.125 B, leído por bytes) confirma el otro lado: sus seis
+entradas —`design`, `development`, `build`, `test`, `runtime`, `other`— clasifican **CUÁNDO**, y
+ninguna **QUIÉN AUTORIZÓ**. ✅ Control positivo de `P10` **disparado** (el esquema se leyó y devolvió
+≥ 1 campo `scope`) ⇒ **ausencia MEDIDA, no canal caído.**
+
+### 🔴 Huecos de este sustrato, nombrados
+
+- **`2067-G1` — el texto del art. 3 viene de un MIRROR de 1 ★ y `NOASSERTION`.** Ver la reserva en
+  `agents/top.md`. **No es el DOUE.**
+- **`2067-G2` — la escalera de `energy` NO se ha ejecutado.** La acusación contra la nominación nº 1
+  es un **test propuesto**, no un resultado: no se adjuntó `energy-kb` en esta sesión.
+- **`2067-G3` — `GetBusbar/busbar` no se leyó más allá del README** (15.393 B). Que persista la
+  concesión y la evidencia **lo dice su propia documentación**, no un fichero de código leído.
 
 > ## 🔄 Pase 66, 2026-12-23 — **los dos esquemas que gobiernan el plano tienen CUATRO términos de «runtime» entre ellos y NINGUNO dice quién eligió el componente: hay vocabulario para CUÁNDO SE NECESITA y para SI ES ALCANZABLE, y cero para QUIÉN LO SELECCIONÓ**
 >
